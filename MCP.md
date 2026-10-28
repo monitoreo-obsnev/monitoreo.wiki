@@ -128,6 +128,8 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   37.13, -3.42."* (`download_image`)
 - *"Estadísticas de la temperatura de superficie de julio de 2023 en los parques nacionales de Sierra Nevada y
   Doñana."* (`region_stats`, región `{"wdpa_id": [389011, 389012]}`)
+- *"Calcula la severidad del incendio de agosto de 2023 en el Parque Nacional del Teide con el dNBR de
+  Sentinel-2."* (`burn_severity`)
 - *"Exporta a mi Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada a 10 m"* y después *"¿Ha
   terminado?"* (`export_image_to_drive`, `task_status`)
 - *"Prepara las variables de entrada de un modelo: NDVI p5 y p95 de Sentinel-2 y LST máxima anual de MODIS de 2021 a
@@ -158,6 +160,7 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |
 | `trend_table`, `trend_map`, `download_trend` | Tendencias estacionales: tabla, mapa de teselas y GeoTIFF |
 | `compare_series`, `compare_map`, `download_comparison` | Comparación de dos periodos: tabla, mapa y GeoTIFF |
+| `burn_severity` | Severidad de un incendio: dNBR con las clases del USGS, hectáreas por clase y GeoTIFF |
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exportaciones a Google Drive y su estado |
 
 Las opciones de cada herramienta son las de la función de Python del mismo nombre ([Python](Python)); las regiones

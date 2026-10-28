@@ -23,6 +23,7 @@ Las del catálogo de la app de MonitorEO, calculadas con Google Earth Engine:
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
+| `NBR` | Índice normalizado de quema (incendios); no está en la app | Sentinel-2, Landsat | – |
 
 Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`.
 Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
@@ -174,6 +175,26 @@ Como el modo de comparación de MonitorEO-TEST: un **periodo de referencia** (`s
   sobre los años de cada periodo, y su diferencia (otro − referencia).
 - **En mapa** (`compare_map`, `download_comparison`): la variable agregada en el tiempo (como en los mapas) en
   cada periodo y su diferencia; el GeoTIFF tiene las bandas `difference`, `reference` y `other`.
+
+## Severidad de incendios (dNBR)
+
+La severidad de un incendio se mide con el **dNBR**: el NBR de un periodo antes del fuego menos el de un periodo
+después (cada uno, la mediana de sus imágenes con los filtros por píxel), clasificado con la escala del USGS (Key y
+Benson, 2006), como la [práctica recomendada de UN-SPIDER](https://un-spider.org/advisory-support/recommended-practices/recommended-practice-burn-severity/burn-severity-earth-engine):
+
+| Clase | dNBR |
+|---|---|
+| Rebrote alto | < −0,25 |
+| Rebrote bajo | −0,25 a −0,1 |
+| No quemado | −0,1 a 0,1 |
+| Severidad baja | 0,1 a 0,27 |
+| Severidad moderada-baja | 0,27 a 0,44 |
+| Severidad moderada-alta | 0,44 a 0,66 |
+| Severidad alta | ≥ 0,66 |
+
+`burn_severity` da las hectáreas de cada clase en cada polígono y un GeoTIFF con las bandas `dnbr`, `severity` (clase
+−2 a 4), `nbr_before` y `nbr_after`. Conviene que los dos periodos sean de la misma época del año o cercanos al
+incendio: entre estaciones distintas, el cambio estacional de la vegetación se confunde con el del fuego.
 
 ## Ficheros que se generan
 

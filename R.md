@@ -208,7 +208,16 @@ head(cmp[, c("label", "reference", "other", "difference")], 3)
 El mapa de la diferencia: `mo_compare_map()` (teselas) o `mo_download_comparison()` (GeoTIFF con las bandas
 `difference`, `reference` y `other`).
 
-## 7. Exportaciones y recetas
+## 7. Severidad de un incendio
+
+```r
+s <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2023-09-15", "2023-11-30",
+                      path = "severidad.tif")          # Sentinel-2; sensor = "Landsat" para incendios anteriores
+s[s$class >= 1, c("label", "ha")]                     # hectáreas de cada clase de severidad
+terra::plot(terra::rast(attr(s, "file"))$severity)
+```
+
+## 8. Exportaciones y recetas
 
 ```r
 tarea <- mo_export_image(sn, "NDVI", "Sentinel-2", "2023-01-01", "2023-12-31", resolution = 10, folder = "MonitorEO")
@@ -236,6 +245,7 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF en el ordenador |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparación de periodos |
+| `mo_burn_severity()` | Severidad de un incendio (dNBR, clases del USGS) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exportaciones a Google Drive |
 
 Los argumentos son los de las funciones de [Python](Python) del mismo nombre.

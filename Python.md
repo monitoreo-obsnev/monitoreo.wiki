@@ -29,7 +29,7 @@ mo.list_variables(sensor='Sentinel-2', text='NDVI')
   'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]'}]
 ```
 
-`mo.list_variables()` da las 32 del catálogo. `mo.describe_variable('NDSI', 'Sentinel-2')` da su fórmula
+`mo.list_variables()` da las 34 del catálogo (las 32 de la app y el NBR). `mo.describe_variable('NDSI', 'Sentinel-2')` da su fórmula
 (`N(B3, B11)`), escala, filtros por píxel que se le aplican y qué filtros quitarían su señal (`'measures':
 ['snow']`: con el NDSI hay que dejar la nieve, `quality={'snow': False}`).
 
@@ -241,6 +241,19 @@ mo.download_comparison(sn, 'NDVI', 'Modis', '2005-01-01', '2009-12-31', '2020-01
 
 ![Diferencia de la mediana del NDVI de MODIS entre 2020-2024 y 2005-2009: verde, aumento; rojo, descenso](images/diferencia_ndvi.png)
 
+### Severidad de un incendio
+
+El incendio de agosto de 2023 en el Parque Nacional del Teide, con Sentinel-2 (ver
+[Conceptos](Conceptos#severidad-de-incendios-dnbr)):
+
+```python
+s = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14',   # antes
+                     '2023-09-15', '2023-11-30', path='severidad.tif', csv='severidad.csv')   # después
+s['burned_ha']                                  # {'El Teide': 956.4}: hectáreas con dNBR >= 0,1
+[(r['label'], round(r['ha'])) for r in s['classes'] if r['class'] >= 1]
+# [('Severidad baja', 559), ('Severidad moderada-baja', 318), ('Severidad moderada-alta', 79), ('Severidad alta', 0)]
+```
+
 ## 10. Leer los GeoTIFF
 
 Con GDAL (viene en el entorno de conda) o rasterio:
@@ -340,6 +353,7 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `download_trend(..., step, part, path)` | Tendencias por píxel en GeoTIFF | `file`, `bands`, ... |
 | `compare_series(..., other_start, other_end, step)` | Comparación de periodos | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Mapa de la diferencia | como `map_layer` / `download_image` |
+| `burn_severity(region, sensor, start, end, other_start, other_end, path, csv)` | Severidad de un incendio (dNBR, clases del USGS) | `classes`, `burned_ha`, `file` |
 | `export_image(...)` / `time_series_to_drive(...)` | Exportaciones a Google Drive | `operation`, `file`, `folder` |
 | `task_status(operation)` | Estado de una exportación | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Receta de variables en GeoTIFF | resumen |

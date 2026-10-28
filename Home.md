@@ -38,7 +38,7 @@ evapotranspiración, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
 | **Series temporales**: un valor por día, 16 días, mes o año, en tabla, CSV y gráfica.<br><img src="images/ndvi_sierra_nevada.png" width="420" alt="Serie mensual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada, 2022-2023"> | **Mapas** de la variable resumida en el tiempo, como teselas o GeoTIFF con valores.<br><img src="images/ndvi_verano_2023.png" width="420" alt="Mediana del NDVI de Sentinel-2 del verano de 2023 en el Parque Nacional de Sierra Nevada"> |
 | **Tendencias estacionales** (Mann-Kendall y pendiente de Sen) de cada mes, 16 días o año.<br><img src="images/tendencias_ndvi.png" width="420" alt="Tendencias mensuales del NDVI de MODIS de 2005 a 2024 en el Parque Nacional de Sierra Nevada"> | **Comparación de dos periodos**, en gráfica y en mapa de diferencias.<br><img src="images/comparacion_ndvi.png" width="420" alt="NDVI mensual de MODIS en 2005-2009 y en 2020-2024 en el Parque Nacional de Sierra Nevada"> |
 
-Y además: estadísticas de un mapa en cada polígono, descargas de GeoTIFF (una variable o una receta de varias en
+Y además: la severidad de los incendios (dNBR con las clases del USGS), estadísticas de un mapa en cada polígono, descargas de GeoTIFF (una variable o una receta de varias en
 rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a Google Drive.
 
 ## Por dónde empezar
