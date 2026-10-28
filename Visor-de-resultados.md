@@ -1,0 +1,216 @@
+# Visor de resultados: publicar los análisis para que los vea cualquiera
+
+El visor de resultados es una web estática con los análisis de seguimiento que publica el OBSNEV. Quien la visita
+elige un informe en el catálogo y ve sus mapas y gráficos interactivos, sus textos y sus datos, **sin cuenta de Earth
+Engine**: los resultados ya están calculados y se leen de ficheros, sin gastar la cuota de ningún proyecto.
+
+Solo publican los **administradores** (el equipo del OBSNEV): el sitio no tiene cuentas ni formularios, y publica
+quien puede escribir en la carpeta del sitio o en su repositorio. Esta página explica qué ve quien lo visita y cómo
+se publica, se revisa y se mantiene.
+
+El sitio público es **<https://monitoreo-obsnev.github.io/resultados/>**, del repositorio
+[monitoreo-obsnev/resultados](https://github.com/monitoreo-obsnev/resultados). Sus datos y mapas se publican con
+licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es): se pueden copiar, redistribuir y adaptar
+para cualquier fin, también comercial, citando la fuente.
+
+## Qué ve quien lo visita
+
+**El catálogo** (`index.html`) tiene una tarjeta por informe, con su imagen, la zona, la pregunta, la respuesta
+breve, las variables, los años de los datos y los tipos de análisis. Se filtra por parque o zona, variable, tipo de
+análisis y año de los datos, y se busca por texto. Los filtros quedan en la dirección de la página, que se puede
+enviar.
+
+<p align="center"><img src="images/visor_catalogo.jpg" width="760" alt="Catálogo del visor de resultados con los informes de siete parques nacionales y los filtros por parque, variable, análisis y año"></p>
+
+**Cada informe** (`report.html?id=...`) muestra:
+
+- La zona (con su enlace a la WDPA), su superficie, las variables, los periodos, los análisis, la fecha, la autoría y
+  la serie a la que pertenece.
+- La respuesta breve y el resultado.
+- **Un mapa por cada GeoTIFF**, sobre OpenStreetMap o la ortofoto del PNOA: se elige la capa del GeoTIFF (p. ej. la
+  pendiente, el p-valor o los años con datos de una tendencia), y en las tendencias, los píxeles sin tendencia
+  significativa se pueden ver en gris. **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
+  GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón.
+- **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
+  vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
+  una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase
+  de severidad de un incendio. Cada gráfico tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar
+  el ratón.
+- El método y las secciones del informe, las descargas (GeoTIFF, CSV, gráficos, PDF) y, en cada resultado, **cómo se
+  calculó**: la herramienta, la llamada equivalente en Python y sus argumentos.
+- Cómo citarlo y su licencia, y la descripción, los agradecimientos y los logos de MonitorEO-OBSNEV.
+
+<p align="center"><img src="images/visor_mapa.jpg" width="760" alt="Mapa de la tendencia del NDVI de verano de 1985 a 2024 en el Parque Nacional de Ordesa y Monte Perdido, con los valores de las seis capas de un píxel"></p>
+
+<p align="center"><img src="images/visor_serie.jpg" width="760" alt="NDVI medio de julio y agosto en Ordesa de 1985 a 2024, con las rectas de Sen de toda la serie y de cada generación de Landsat, y las cifras de la tendencia"></p>
+
+Funciona en el móvil y en modo oscuro, y no necesita instalar nada.
+
+## Publicar un informe
+
+Hace falta el entorno de Python de MonitorEO con GDAL (el de conda de [Primeros pasos](Primeros-pasos)): los GeoTIFF
+se convierten a **Cloud Optimized GeoTIFF** (COG), que el navegador lee por partes.
+
+### 1. Calcular los resultados
+
+Con el [servidor MCP](MCP), [Python](Python), la [línea de comandos](Línea-de-comandos) o [R](R). Se publican los
+GeoTIFF y los CSV de `download_trend`, `download_comparison`, `download_image`, `burn_severity`, `time_series`,
+`trend_table` y `compare_series`, con los PNG de sus gráficos y cualquier otro fichero (un PDF, una figura).
+
+### 2. Describir el informe
+
+Un fichero YAML con los textos, en español, y los resultados en el orden de la página:
+
+```yaml
+id: 2026-10-teide-incendio              # minúsculas, cifras y guiones; por defecto, la fecha y el título
+title: ¿Qué parte del parque quemó el incendio de agosto de 2023, y con qué severidad?
+summary: 956 ha quemadas en el borde nororiental según el dNBR y la escala del USGS.
+answer: |-
+  La severidad se clasificó con el dNBR y la escala oficial del USGS...
+
+  Durante la emergencia se habló de unas 2.300 ha...
+method: Datos: NBR de Sentinel-2 (10 m), mediana del 15 de mayo al 14 de agosto de 2023 (antes)...
+sections:
+  - title: Frente a REMOTE
+    text: REMOTE no tiene índices de incendios...
+region: {name: Teide, full_name: Parque Nacional del Teide, area_km2: 188}
+authors: [Observatorio de Cambio Global de Sierra Nevada (OBSNEV), Universidad de Granada]
+published: 2026-10-29                   # por defecto, hoy
+collection: Red de Parques Nacionales, octubre de 2026
+files: mcp_out                          # dónde buscar por su nombre los ficheros de los resultados
+results:
+  - answer: data/te_burn.json           # la respuesta de una herramienta MCP guardada con su llamada
+    title: Severidad del incendio de agosto de 2023 (dNBR y escala del USGS)
+    caption: Clase de severidad de cada píxel de 10 m.
+    chart_title: Superficie de cada clase de severidad dentro del parque
+downloads:
+  - {path: informe.pdf, title: Informe completo (PDF)}
+```
+
+Cada resultado puede ser:
+
+| Forma | Para |
+|---|---|
+| `answer: data/x.json` | la respuesta de una herramienta MCP guardada con su llamada (`{call: {tool, args}, text: [resultado]}`) |
+| `tool:`, `args:` y `result:` | la llamada y lo que devolvió una función de `monitoreo.services` |
+| `file: ruta/del/fichero.tif` | un fichero que escribió el servidor MCP: su llamada se busca en su registro `calls.jsonl` |
+
+y llevar `title`, `caption`, `palette` (los colores de la capa principal de un mapa, p. ej. `[8c510a, f2efe6, 01665e]`),
+`band` (la capa que se ve primero), `significance: false` (sin gris en las tendencias), `chart_title` y
+`chart_caption` (los del gráfico de `burn_severity`). Del informe se pueden dar también `question`, `keywords`,
+`license` y `thumbnail` (la imagen del catálogo; por defecto, el primer mapa).
+
+**Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:
+`CC-BY-SA-4.0`, `CC0-1.0` o `{name: ..., url: ..., text: ...}` (el texto sigue a dos puntos: «se pueden...»). El
+visor la muestra en la ficha del informe y en «Cómo citar», y la del sitio en el pie de cada página.
+
+La zona, su ID de WDPA, las variables, los periodos y los tipos de análisis se sacan de las llamadas. Un YAML puede
+tener varios informes en `reports:`; sus otras claves valen para todos.
+
+### 3. Publicar en la carpeta del sitio
+
+```bash
+monitoreo publish informe.yaml --site ~/visor
+```
+
+Convierte los GeoTIFF a COG, copia los CSV y las descargas, hace la imagen del catálogo, escribe el `report.json` del
+informe y vuelve a hacer `catalog.json` con todos los informes, y copia el visor. Antes de escribir nada comprueba el
+informe: si falta un fichero o un dato, no publica nada. Volver a publicar el mismo `id` sustituye el informe.
+
+```bash
+monitoreo serve ~/visor          # el visor en este ordenador: http://127.0.0.1:8000/
+```
+
+### 4. Publicarlo en internet
+
+La carpeta del sitio es una web estática: se publica con cualquier servidor web que atienda peticiones por rangos de
+bytes (los mapas se leen por partes), como GitHub Pages, nginx o Apache.
+
+- **GitHub Pages** (el sitio del OBSNEV): la carpeta es un clon del repositorio
+  [monitoreo-obsnev/resultados](https://github.com/monitoreo-obsnev/resultados), aparte del de código para no
+  cargarlo con los mapas, con Pages activado en su rama `main` (carpeta raíz). Publicar es `git add -A`, `git commit`
+  y `git push`, y el sitio se actualiza en un minuto; solo puede quien tiene permiso de escritura en ese repositorio,
+  y el historial guarda quién publicó qué y cuándo.
+
+  ```bash
+  git clone git@github.com:monitoreo-obsnev/resultados.git ~/resultados    # una vez
+  monitoreo publish informe.yaml --site ~/resultados
+  cd ~/resultados && git add -A && git commit -m "Informe ..." && git push
+  ```
+
+- **Servidor web del OBSNEV**: `rsync -av --delete ~/visor/ servidor:/var/www/visor/`. Publica quien tiene acceso
+  al servidor.
+
+Comprobar el sitio antes de subirlo (o en la integración continua del repositorio del sitio):
+
+```bash
+monitoreo publish --check --site ~/visor
+```
+
+### Desde el asistente (MCP)
+
+La herramienta `publish_report` publica en la carpeta del sitio (`site`, la variable `MONITOREO_SITE` o
+`~/MonitorEO/visor`) los ficheros que acaban de escribir las otras herramientas, con los textos del informe. El
+servidor guarda cada llamada que escribe ficheros en `MONITOREO_OUTPUT/calls.jsonl`, y de ahí saca la llamada de cada
+fichero. Por ejemplo: *"Publica en el visor el mapa y la tabla de la tendencia que acabas de calcular, con el título
+'¿Ha cambiado el verdor de Sierra Nevada?' y un resumen de una frase"*. El informe queda en la carpeta; se hace
+público al subirla (paso 4).
+
+### Desde Python
+
+```python
+import monitoreo.services as mo
+
+mo.publish_report('informe.yaml', site='~/visor')          # o un diccionario con las mismas claves
+mo.check_site('~/visor')                                    # [] si todo está bien
+mo.remove_report('2026-10-teide-incendio', site='~/visor')
+```
+
+## Qué guarda cada informe
+
+```
+visor/
+  index.html, report.html, assets/      el visor
+  catalog.json                          los informes, del más reciente al más antiguo
+  reports/2026-10-teide-incendio/
+    report.json                         textos, zona, variables, periodos, resultados, ficheros y llamadas
+    maps/*.tif                          los mapas en COG, con todas sus capas
+    data/*.csv                          las tablas
+    files/                              los gráficos PNG de las herramientas y las demás descargas
+    thumbnail.png                       la imagen del catálogo
+```
+
+`report.json` describe cada resultado: un mapa (su COG, su sistema de referencia, sus límites en grados, su resolución
+y, de cada capa, su nombre, su unidad, su leyenda y sus estadísticas) o un gráfico (su CSV, su tipo y su unidad), con
+la herramienta y los argumentos que lo produjeron y la llamada equivalente en Python. Son datos abiertos: cualquiera
+puede usar `catalog.json` y `report.json` para leer los resultados desde otro programa.
+
+## Mantenimiento
+
+- **Retirar un informe**: `monitoreo publish --remove ID --site ~/visor`.
+- **Corregir un informe**: cambiar el YAML y publicarlo otra vez (mismo `id`).
+- **Actualizar el visor** tras actualizar `monitoreo`: `monitoreo publish --site ~/visor` copia el visor nuevo y
+  rehace el catálogo, sin tocar los informes.
+- Las bibliotecas del navegador (OpenLayers, proj4, geotiff.js y Vega-Lite) se cargan de jsDelivr en versiones fijas
+  y con su huella (SRI): el visor no cambia hasta que se actualicen en `src/monitoreo/viewer`.
+- Tamaño: un COG ocupa algo más que su GeoTIFF (lleva vistas generales para verlo de lejos). GitHub admite ficheros
+  de hasta 100 MB y sitios de Pages de hasta 1 GB; para más, el servidor del OBSNEV.
+
+## Primeros informes: la Red de Parques Nacionales
+
+Los siete análisis del informe *MonitorEO para el seguimiento de la Red de Parques Nacionales* (octubre de 2026),
+calculados con el servidor MCP, se publican con un solo YAML (`publicar.yaml`, junto al informe):
+
+| Parque | Pregunta | Resultados |
+|---|---|---|
+| Sierra Nevada | ¿En qué época del año ha cambiado el verdor desde 2001, y dónde? | mapa de la tendencia del EVI, tendencias por meses, serie mensual |
+| Sierra de Guadarrama | ¿Se está calentando la superficie del parque en verano? | mapa de la temperatura de 2023 (Landsat), serie y tendencia de verano (MODIS) |
+| Picos de Europa | ¿Tiene hoy el parque menos nieve que a comienzos de siglo? | mapa de la diferencia de nieve en primavera, comparación por meses |
+| Aigüestortes i Estany de Sant Maurici | ¿En qué meses se está perdiendo la nieve? | tendencias por meses, serie mensual |
+| Ordesa y Monte Perdido | ¿Cómo ha cambiado la vegetación en 40 años? | mapa de la tendencia del NDVI, serie con las rectas de Sen, tres tendencias |
+| Sierra de las Nieves | ¿Cuánto verdor perdió el parque en la sequía de 2023? | mapa de la diferencia del NDVI en verano, comparación por meses |
+| Teide | ¿Qué parte del parque quemó el incendio de agosto de 2023? | mapa de la severidad (dNBR), hectáreas de cada clase |
+
+```bash
+monitoreo publish publicar.yaml --site ~/resultados
+```

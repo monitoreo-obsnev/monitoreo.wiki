@@ -12,6 +12,7 @@
 - [Python](Python)
   - [Línea de comandos](Línea-de-comandos)
 - [R](R)
+- [Visor de resultados](Visor-de-resultados)
 
 **Ayuda**
 

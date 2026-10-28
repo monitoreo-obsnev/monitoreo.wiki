@@ -22,6 +22,7 @@ disponible.
 | Automatizar análisis en scripts o cuadernos | Paquete de Python | [Python](Python) |
 | Lanzar cálculos desde la terminal | Línea de comandos (viene con el paquete de Python) | [Línea de comandos](Línea-de-comandos) |
 | Trabajar en R con `sf`, `terra`, `ggplot2` o `rgee` | Paquete de R | [R](R) |
+| Publicar resultados para que los vea cualquiera, sin cuenta | Visor de resultados (administradores) | [Visor de resultados](Visor-de-resultados) |
 
 Las cuatro usan **las mismas funciones** del paquete de Python `monitoreo`: el mismo cálculo da el mismo resultado en
 todas. Todo se calcula en [Google Earth Engine](https://earthengine.google.com) con la cuenta de cada usuario, sin
