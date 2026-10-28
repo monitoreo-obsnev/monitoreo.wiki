@@ -20,7 +20,7 @@ encima.
 
 ## El panel
 
-<img src="images/qgis_panel.png" width="480" align="right" alt="Panel de MonitorEO en QGIS">
+<img src="images/qgis_panel.png" width="340" align="right" alt="Panel de MonitorEO en QGIS">
 
 De arriba abajo:
 
