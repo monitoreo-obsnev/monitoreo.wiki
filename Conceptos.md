@@ -1,0 +1,204 @@
+# Conceptos
+
+Lo que comparten todas las herramientas: qué variables hay, cómo se indica la región y el periodo, cómo se resume
+el tiempo y el espacio y qué filtros se aplican. Python, R, el servidor MCP y el plugin de QGIS usan los mismos
+nombres de opción, así que esta página vale para las cuatro.
+
+## Variables
+
+Las del catálogo de la app de MonitorEO, calculadas con Google Earth Engine:
+
+| Variable | Qué mide | Sensores (píxel) | Unidad |
+|---|---|---|---|
+| `NDVI` | Índice de vegetación de diferencia normalizada | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 y Aqua MYD13Q1 (250 m) | – |
+| `EVI` | Índice de vegetación mejorado | Sentinel-2, Landsat, MODIS MOD13Q1 y MYD13Q1 | – |
+| `LAI` | Índice de área foliar | MODIS MCD15A3H (500 m) | – |
+| `Chl-a` | Concentración de clorofila (agua) | Sentinel-2, MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
+| `NDCI` | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 | – |
+| `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023) | – |
+| `LSWI` | Índice de agua superficial terrestre | Sentinel-2, Landsat | – |
+| `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
+| `ET` | Evapotranspiración | MODIS MOD16A2 (500 m) | kg/m²/8 días |
+| `LE` | Calor latente | MODIS MOD16A2 | J/m²/día |
+| `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
+| `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
+| `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
+
+Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`.
+Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
+2002).
+
+Cuando un sensor tiene varias colecciones para la misma variable (el NDVI de MODIS está en MOD13Q1, de Terra, y en
+MYD13Q1, de Aqua), se usa la primera del catálogo; para elegir otra, se indica `collection`
+(`'MODIS/061/MYD13Q1'`) o `ref`, el número de la variable en el catálogo. La lista completa, con su número, colección,
+fórmula y notas, está en cada herramienta: `list_variables` y `describe_variable` en Python y MCP, `mo_variables()`
+y `mo_describe()` en R, `monitoreo list` y `monitoreo info` en la línea de comandos, y el desplegable **Variable**
+del plugin de QGIS.
+
+**Otros datos de Earth Engine.** En Python, R y el MCP también vale cualquier colección (`collection` y `band`, p. ej.
+`IDAHO_EPSCOR/TERRACLIMATE` y `pr`) o imagen fija (`image` y `band`, p. ej. `COPERNICUS/DEM/GLO30_2024_1` y `DEM`, con
+`terrain='slope'` para la pendiente).
+
+## Regiones
+
+Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en el MCP y la línea de comandos) con
+**una** de estas claves:
+
+| Región | Python / JSON | R | QGIS |
+|---|---|---|---|
+| Área protegida de [WDPA](https://www.protectedplanet.net) por su ID | `{'wdpa_id': 389011}` o una lista de ID | `mo_wdpa(389011)` | Área protegida (WDPA) |
+| Área protegida por su nombre exacto | `{'wdpa_name': 'Sierra Nevada'}` | – | – |
+| Ecorregión de [RESOLVE 2017](https://ecoregions.appspot.com) por su ID | `{'ecoregion_id': 793}` | `mo_ecoregion(793)` | – |
+| La ecorregión de un punto | `{'ecoregion_at': [-3.3, 37.1]}` | `mo_ecoregion(lon = -3.3, lat = 37.1)` | Ecorregión del centro del mapa |
+| Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Extensión del mapa |
+| Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
+| GeoJSON (geometría, Feature o FeatureCollection) | `{'geojson': ..., 'name_field': 'nombre'}` | `mo_geojson(...)` | – |
+| Fichero vectorial (GeoPackage, shapefile...) | `{'file': 'zonas.gpkg', 'name_field': 'nombre'}` (y `layer`) | `mo_sf(sf::st_read("zonas.gpkg"), "nombre")` | Capa (entidades seleccionadas o todas) |
+
+- **Varios polígonos dan varias series**: una por área protegida, ecorregión o entidad, con su nombre (de
+  `name_field`, o del campo `name` o `NAME`).
+- **El ID de WDPA** (`SITE_ID`) se busca por nombre: `find_protected_areas('Doñana')` en Python y MCP,
+  `mo_protected_areas("Doñana")` en R, `monitoreo parks Doñana` o el botón **Buscar** de QGIS. Un mismo nombre suele
+  tener varias figuras (parque nacional, parque natural, ZEC, ZEPA...) con límites distintos. Algunos ejemplos:
+
+  | Área protegida | ID de WDPA |
+  |---|---|
+  | Parque Nacional de Sierra Nevada | 389011 |
+  | Parque Natural de Sierra Nevada | 349467 |
+  | Parque Nacional de Doñana | 389012 |
+  | Parque Natural de Doñana | 349268 |
+
+- Los ficheros vectoriales necesitan GDAL (lo trae el entorno de conda y QGIS).
+
+## Periodo y temporada
+
+- **Periodo**: primer y último día, ambos incluidos, como `AAAA-MM-DD` (`'2022-01-01'`, `'2023-12-31'`).
+- **Temporada** (opcional, `season`): solo esos días de cada año, como `['MM-DD', 'MM-DD']`. `['06-01', '09-30']` es
+  el verano de cada año; `['11-01', '02-28']` cruza el año y cuenta en el año en que empieza.
+
+## Del montón de imágenes a un número: métrica y estadístico
+
+Una serie temporal resume los datos dos veces:
+
+1. **En el tiempo, en cada píxel** (`metric`): las imágenes de cada paso (`step`) se reducen a una por píxel. Pasos:
+   `'daily'` (cada día con imágenes), `'16-day'` (bloques de 16 días desde el 1 de enero), `'monthly'` y `'annual'`.
+2. **En el espacio, sobre la región** (`stat`): los píxeles de esa imagen se reducen a un valor por polígono.
+
+Métricas y estadísticos: `mean` (media), `median` (mediana), `min`, `max`, `std` (desviación típica) y percentiles
+`pN` (`p5`, `p95`...). Cada fila de la serie lleva además `n_images`, las imágenes de ese paso, y `n_pixels`, los
+píxeles válidos que entraron en el valor: un valor con pocos píxeles (casi todo nublado) es poco fiable.
+
+**Tamaño del píxel de las series.** Por defecto, el de los datos; en regiones grandes, uno mayor (10, 20, 50, 100...
+m) para que la mayor tenga alrededor de un millón de píxeles: el Parque Nacional de Sierra Nevada con Sentinel-2 se
+calcula con píxeles de 50 m. Se puede fijar con `scale` (metros).
+
+## Mapas: agregación en el tiempo
+
+Un mapa es la variable resumida en el tiempo en cada píxel, con `metric` (por defecto la mediana) y:
+
+- `temporal='period'`: la métrica de todas las imágenes del periodo.
+- `temporal='annual'`: la métrica de cada año y después, entre años, `interannual` (`mean`, `median`, `min` o `max`).
+  P. ej. `metric='max', temporal='annual', interannual='median'` es la mediana de los máximos anuales.
+- `temporal='monthly'`: lo mismo con cada mes.
+
+Los mapas se obtienen de tres formas:
+
+- **Teselas de Earth Engine** (`map_layer`): una URL XYZ para QGIS, Leaflet o cualquier visor. Valen unas horas y
+  solo tienen colores, no valores.
+- **GeoTIFF en el ordenador** (`download_image`): float32, NoData −9999, en el sistema de coordenadas UTM del centro
+  de la región (`crs='auto'`) u otro (`crs='EPSG:25830'`), con el píxel de los datos o el de `resolution`. Earth
+  Engine lo calcula por teselas, así que vale para regiones pequeñas o medianas (unos millones de píxeles).
+- **GeoTIFF en Google Drive** (`export_image`): sin límite de tamaño ni de tiempo, para regiones grandes a
+  resolución completa.
+
+## Filtros por píxel
+
+Por defecto se quitan los píxeles con **nubes** (y sus sombras), **agua**, **nieve** y, donde hay banda de calidad
+para ello (Landsat 8 y 9, y el NDVI, EVI y LAI de MODIS), **aerosoles**. En la app de MonitorEO estos filtros están
+desactivados por defecto. Se cambian con `quality`:
+
+```python
+quality={'snow': False}                       # dejar la nieve
+quality={'water': 'auto', 'snow': 'auto'}     # 'auto': desactivado en las variables que lo miden
+quality={'cloud_score': None}                 # nubes de Sentinel-2 con la máscara SCL, como la app
+quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % de nubes
+```
+
+- Las nubes de Sentinel-2 se quitan con [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
+  (`cloud_score`: un píxel es claro si su puntuación es al menos 0,6). Con `None` se usa la clasificación SCL de
+  Sentinel-2, como la app.
+- **Cuidado con las variables que miden lo que quita un filtro**: el NDSI mide la nieve y el NDWI, la Chl-a y el
+  NDCI miden el agua. Para ellas, desactiva ese filtro (`{'snow': False}` con el NDSI, `{'water': False}` con el
+  NDWI) o usa `'auto'`.
+- Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
+
+En QGIS son las casillas **Quitar píxeles con** del grupo **Variable**.
+
+## Tendencias estacionales (Mann-Kendall y Sen)
+
+Como el análisis "Tendencias Estacionales" de MonitorEO-TEST: ¿ha cambiado la variable a lo largo de los años, y
+en qué época del año?
+
+1. Cada año da un valor de cada **parte del año** (`step`):
+   - `'annual'`: el año entero (o la temporada de cada año), clave `all`.
+   - `'monthly'`: los 12 meses, claves `m01` (enero) ... `m12`.
+   - `'16-day'`: 23 bloques de 16 días desde el 1 de enero (días 1-16, 17-32... 353-366), claves `p01` ... `p23`.
+
+   Ese valor es la métrica (`metric`, la media por defecto) de las imágenes de esa parte en ese año: en la tabla, el
+   estadístico (`stat`) de la región; en el mapa, en cada píxel.
+2. La tendencia de cada parte se calcula sobre sus valores anuales:
+
+   | Columna o banda | Significado |
+   |---|---|
+   | `n` | años con datos (al menos 2; mejor 8-10 o más) |
+   | `tau` | τ de Kendall: de −1 (siempre baja) a 1 (siempre sube) |
+   | `z` | Z de Mann-Kendall: τ·√(9n(n−1) / (2(2n+5))), aproximación normal sin corrección por empates |
+   | `p_value` | p-valor bilateral de Z: 2·(1 − Φ(\|Z\|)) |
+   | `significant` | `p_value < alpha` (0,05 por defecto) |
+   | `slope` | pendiente de Sen: la mediana de las pendientes entre cada par de años (unidades de la variable por año) |
+   | `intercept` | valor de la recta de Sen en el primer año del periodo |
+
+Diferencias con MonitorEO-TEST: `n` es el número de años con datos de cada píxel o región, no el del periodo; el
+p-valor de MonitorEO-TEST es el doble (`2·(1 − erf(|Z|/√2))`), y su ordenada es la del año 0.
+
+Interpretación: una pendiente de +0,0019 NDVI/año con p = 0,005 en agosto de 2005 a 2024 es un aumento de unas
+0,036 unidades de NDVI en 19 años, poco probable por azar. Un p-valor alto no prueba que no haya cambio: con pocos
+años o mucha variabilidad, el test no tiene potencia para verlo.
+
+## Comparación de dos periodos
+
+Como el modo de comparación de MonitorEO-TEST: un **periodo de referencia** (`start` a `end`) y **otro**
+(`other_start` a `other_end`).
+
+- **En tabla y gráfica** (`compare_series`): la media de cada parte del año (`step`: meses, 16 días o el año)
+  sobre los años de cada periodo, y su diferencia (otro − referencia).
+- **En mapa** (`compare_map`, `download_comparison`): la variable agregada en el tiempo (como en los mapas) en
+  cada periodo y su diferencia; el GeoTIFF tiene las bandas `difference`, `reference` y `other`.
+
+## Ficheros que se generan
+
+- **CSV**: una fila por región y paso (series), por región y parte del año (tendencias y comparaciones), con las
+  columnas de los datos y, al final, con qué se hicieron (variable, sensor, paso, métrica, estadístico, unidad y
+  píxel en metros).
+- **PNG**: las gráficas de series, tendencias y comparaciones, y las vistas previas de los mapas.
+- **GeoTIFF**: float32, NoData −9999, con nombres de banda (`value`, o `slope`, `tau`, `z`, `p_value`,
+  `intercept`, `n`, o `difference`, `reference`, `other`).
+
+## Cuota y tiempos
+
+Todo se calcula con la cuenta de Earth Engine de quien lo usa. El uso no comercial es gratuito, con una cuota
+mensual de cómputo por proyecto de Google Cloud. Earth Engine guarda en caché lo ya calculado: repetir un cálculo
+es mucho más rápido.
+
+Tiempos medidos en el Parque Nacional de Sierra Nevada (860 km²), la primera vez que se calcula cada cosa:
+
+| Cálculo | Tiempo |
+|---|---|
+| Serie mensual de NDVI de Sentinel-2 de 2 años (24 valores, píxeles de 50 m) | ~50 s |
+| Tendencias mensuales del NDVI de MODIS de 20 años (240 valores) | ~40 s |
+| Comparación mensual del NDVI de MODIS de 2005-2009 con 2020-2024 | ~20 s |
+| Vista previa del mapa de la mediana del NDVI de Sentinel-2 de un verano | ~1 min |
+| GeoTIFF de la tendencia anual del NDVI de MODIS de 20 años (250 m) | ~10 s |
+
+Las series muy largas sobre áreas grandes (años de datos diarios, o muchas regiones) van mejor con paso mensual o
+anual, o exportadas a Google Drive.

@@ -1,0 +1,102 @@
+# Problemas frecuentes
+
+## Earth Engine
+
+**"Please authorize access to your Earth Engine account" o "credentials not found".** Falta autenticarse en este
+ordenador: `earthengine authenticate` en la terminal del entorno, o el botón **Autenticar…** de QGIS
+([Primeros pasos](Primeros-pasos#2-autenticación)).
+
+**"Project ... is not registered" o "Caller does not have required permission to use project".** El proyecto no
+está registrado en Earth Engine o tu cuenta no tiene permiso en él. Comprueba el identificador (no el nombre visible)
+y regístralo en https://code.earthengine.google.com/register.
+
+**"No project found" o "EE_PROJECT".** Falta el proyecto: dalo en la herramienta (`mo.init('mi-proyecto-ee')`,
+`mo_init("mi-proyecto-ee")`, `--project`, el campo **Proyecto** de QGIS) o en la variable de entorno `EE_PROJECT`.
+
+**"Computation timed out", "User memory limit exceeded" o "Too many concurrent aggregations".** El cálculo es
+demasiado grande para una petición interactiva. MonitorEO ya parte las series en trozos y reintenta cuando Earth
+Engine lo pide, pero si persiste:
+
+- usa un paso más largo (mensual o anual en lugar de diario),
+- acorta el periodo o divide la región,
+- usa un píxel mayor (`scale` en las series, `resolution` en los mapas),
+- o exporta a Google Drive, que no tiene esos límites.
+
+**Va lento.** La primera vez que se calcula algo, Earth Engine procesa todas las imágenes; repetirlo es mucho más
+rápido. Sentinel-2 y Landsat sobre áreas grandes y periodos largos son lo más costoso: para tendencias de muchos años,
+MODIS suele bastar.
+
+**Las URL de teselas de un mapa dejan de funcionar.** Caducan a las pocas horas: vuelve a pedir el mapa.
+
+## Datos
+
+**Los valores no coinciden con los de la app de MonitorEO.** Diferencias esperables:
+
+- aquí los filtros por píxel (nubes, agua, nieve, aerosoles) están activados por defecto y en la app no;
+- las nubes de Sentinel-2 se quitan con Cloud Score+ (`quality={'cloud_score': None}` usa la máscara SCL, como la
+  app);
+- se corrigen algunos detalles del catálogo de la app: la escala del LAI de MODIS, la aplicación de la escala de las
+  bandas antes de las fórmulas, los valores de relleno de MODIS y las fechas de Landsat 7.
+
+**El NDSI sale vacío o muy bajo; el NDWI no ve el agua.** El filtro de nieve quita la nieve que mide el NDSI y el de
+agua, el agua del NDWI, la Chl-a y el NDCI. Desactívalo: `quality={'snow': False}` o `{'water': False}`, o las
+casillas de QGIS ([Conceptos](Conceptos#filtros-por-píxel)).
+
+**Un mes tiene un valor raro.** Mira `n_images` y `n_pixels`: con una sola imagen o pocos píxeles válidos (nubes,
+nieve) el valor es poco representativo. Una métrica robusta (`median`) o un paso más largo ayudan.
+
+**"no protected area of WDPA".** El ID no existe o no es un `SITE_ID` de WDPA. Búscalo por nombre
+(`find_protected_areas`).
+
+**La tendencia sale sin valores (`n` < 2) o con p-valores altos.** Hacen falta al menos 2 años con datos, y para que
+el test tenga sentido, 8-10 o más. Un p-valor alto no prueba que no haya cambio.
+
+## Python y MCP
+
+**`ModuleNotFoundError: No module named 'monitoreo'`.** Estás en otro Python: activa el entorno
+(`conda activate monitoreo`) o instala el paquete en el tuyo ([Primeros pasos](Primeros-pasos)).
+
+**Errores raros al importar (`typing_extensions`, `pydantic`, `numpy`) en el MCP.** Paquetes instalados con
+`pip install --user` en `~/.local` sustituyen a los del entorno. Pon `PYTHONNOUSERSITE=1` en el `env` del servidor
+MCP (ya está en la configuración de ejemplo).
+
+**Leer regiones desde ficheros o descargar GeoTIFF falla con "No module named 'osgeo'".** Falta GDAL: usa el
+entorno de conda (`conda install -c conda-forge gdal`).
+
+**El servidor MCP no aparece en Claude Desktop.** Revisa que la ruta de `command` existe (`which monitoreo` o `where
+monitoreo` con el entorno activado), que el JSON es válido y reinicia Claude Desktop. Los registros del servidor
+están en el menú **Developer** de Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`).
+
+**El MCP no se actualiza.** Necesita conexión con GitHub al arrancar y que el paquete esté instalado en el entorno
+(no una copia de desarrollo). Reinicia el cliente para que arranque de nuevo.
+
+## R
+
+**"the Python package monitoreo is not in the Python of reticulate".** R está usando otro Python. Fija
+`RETICULATE_PYTHON` con la ruta del Python del entorno de conda **antes** de `library(monitoreo)` (mejor en
+`~/.Renviron`) y reinicia R, o instala el paquete en el Python de reticulate con `mo_install()`.
+
+**Las búsquedas con tildes o eñes no encuentran nada** (`mo_protected_areas("Doñana")`). La sesión de R no está en
+UTF-8 (`Sys.getlocale()`). R 4.2 o posterior en Windows y RStudio usan UTF-8; en una terminal, define
+`LANG=es_ES.UTF-8`.
+
+## QGIS
+
+**El plugin no aparece tras instalar el zip.** Actívalo en **Complementos > Administrar e instalar complementos >
+Instalados**. Si da un error al cargar, desinstálalo, reinicia QGIS e instala el zip de nuevo.
+
+**La capa se añade pero no se ve.** Comprueba que el mapa está centrado en la región (el plugin lo hace al añadirla)
+y que la capa está encendida en el panel de capas. Si la región es muy grande, se descarga con píxeles mayores; si
+no se puede descargar, el plugin añade las teselas de Earth Engine, que solo tienen colores.
+
+**Identificar no da valores.** Funciona con las capas GeoTIFF (el caso normal). Las capas de teselas de Earth Engine
+(el recurso cuando la descarga falla) no tienen valores: usa **Exportar a Google Drive**.
+
+**El mapa sale con píxeles más grandes que los de los datos.** Los mapas del plugin tienen como mucho 4 millones de
+píxeles. Para la resolución completa: **Exportar a Google Drive**.
+
+**QGIS se cierra o se congela al calcular.** Actualiza el plugin a la última versión: las primeras versiones dibujaban
+las gráficas fuera del hilo principal, lo que en QGIS 4 para macOS podía cerrar QGIS.
+
+¿Otro problema? Abre un [issue](https://github.com/monitoreo-obsnev/monitoreo/issues) con la herramienta, la versión
+(`monitoreo --version` o la del plugin) y el mensaje de error.
