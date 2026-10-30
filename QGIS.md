@@ -33,6 +33,10 @@ De arriba abajo:
 - **Exportar a Google Drive**: mapas y series grandes.
 - **Acerca de MonitorEO**: descripción, agradecimientos y enlaces.
 
+Cada opción tiene a su derecha un botón ⓘ: al pulsarlo, explica la opción en pocas líneas, con un enlace a su
+sección de este manual. El de **Variable** describe además la variable elegida: unidad, píxel, fechas y qué filtros
+se le pueden aplicar.
+
 Los cálculos van en tareas de QGIS (barra de estado, abajo): QGIS no se bloquea mientras tanto y se pueden lanzar
 varios a la vez. Los avisos salen en la barra de mensajes, sobre el mapa, y quedan en el panel **Mensajes de
 registro**.
