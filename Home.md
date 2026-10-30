@@ -52,6 +52,20 @@ rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a G
 El código está en el [repositorio](https://github.com/monitoreo-obsnev/monitoreo); las dudas y errores, en sus
 [issues](https://github.com/monitoreo-obsnev/monitoreo/issues).
 
+## Cómo citar
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23814894.svg)](https://doi.org/10.5281/zenodo.23814894)
+
+Si usas MonitorEO en un trabajo, cítalo con su DOI de Zenodo, que lleva siempre a la última versión:
+
+> Observatorio de Cambio Global de Sierra Nevada (2026). *MonitorEO* [Software]. Zenodo.
+> https://doi.org/10.5281/zenodo.23814894
+
+Cada versión tiene además su propio DOI, en su página de [Zenodo](https://doi.org/10.5281/zenodo.23814894), para
+citar exactamente la que usaste. El [repositorio](https://github.com/monitoreo-obsnev/monitoreo) da la cita en APA y
+BibTeX en «Cite this repository». Los informes del [visor de resultados](Visor-de-resultados) se citan aparte: cada
+uno dice cómo.
+
 ## Agradecimientos
 
 MonitorEO es un resultado del Proyecto EVEREST (PID2023-151939OB-I00), financiado por MICIU/AEI
