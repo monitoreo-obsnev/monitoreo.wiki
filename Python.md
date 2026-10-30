@@ -29,7 +29,7 @@ mo.list_variables(sensor='Sentinel-2', text='NDVI')
   'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]'}]
 ```
 
-`mo.list_variables()` da las 34 del catálogo (las 32 de la app y el NBR). `mo.describe_variable('NDSI', 'Sentinel-2')` da su fórmula
+`mo.list_variables()` da las 34 del catálogo (con el NBR). `mo.describe_variable('NDSI', 'Sentinel-2')` da su fórmula
 (`N(B3, B11)`), escala, filtros por píxel que se le aplican y qué filtros quitarían su señal (`'measures':
 ['snow']`: con el NDSI hay que dejar la nieve, `quality={'snow': False}`).
 

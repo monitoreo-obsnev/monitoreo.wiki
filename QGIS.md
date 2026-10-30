@@ -72,9 +72,9 @@ un parque natural, una ZEC y una ZEPA, con límites distintos.
 - **Periodo**: del `2023-06-01` al `2023-08-31` (el verano de 2023).
 - **Temporada**: con la casilla **solo** y dos fechas `MM-DD`, solo esos días de cada año (útil en periodos de
   varios años).
-- **Quitar píxeles con**: nubes, agua, nieve y aerosoles, marcados por defecto (en la app de MonitorEO no lo están).
-  Con el NDSI desmarca **nieve** y con el NDWI, **agua**: son lo que miden. La última casilla quita las nubes de
-  Sentinel-2 con Cloud Score+; sin marcar, con la clasificación SCL, como la app.
+- **Quitar píxeles con**: nubes, agua, nieve y aerosoles, marcados por defecto. Con el NDSI desmarca **nieve** y con
+  el NDWI, **agua**: son lo que miden. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
+  con la clasificación de escena (SCL) de Sentinel-2.
 
 ### 4. Añadir el mapa
 

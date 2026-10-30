@@ -30,14 +30,6 @@ MODIS suele bastar.
 
 ## Datos
 
-**Los valores no coinciden con los de la app de MonitorEO.** Diferencias esperables:
-
-- aquí los filtros por píxel (nubes, agua, nieve, aerosoles) están activados por defecto y en la app no;
-- las nubes de Sentinel-2 se quitan con Cloud Score+ (`quality={'cloud_score': None}` usa la máscara SCL, como la
-  app);
-- se corrigen algunos detalles del catálogo de la app: la escala del LAI de MODIS, la aplicación de la escala de las
-  bandas antes de las fórmulas, los valores de relleno de MODIS y las fechas de Landsat 7.
-
 **El NDSI sale vacío o muy bajo; el NDWI no ve el agua.** El filtro de nieve quita la nieve que mide el NDSI y el de
 agua, el agua del NDWI, la Chl-a y el NDCI. Desactívalo: `quality={'snow': False}` o `{'water': False}`, o las
 casillas de QGIS ([Conceptos](Conceptos#filtros-por-píxel)).

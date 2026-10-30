@@ -21,6 +21,5 @@
 
 ---
 
-[App de MonitorEO](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo-obsnev) ·
 [Código](https://github.com/monitoreo-obsnev/monitoreo) ·
 [Plugin de QGIS](https://github.com/monitoreo-obsnev/monitoreo/releases/latest)

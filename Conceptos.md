@@ -6,7 +6,7 @@ nombres de opción, así que esta página vale para las cuatro.
 
 ## Variables
 
-Las del catálogo de la app de MonitorEO, calculadas con Google Earth Engine:
+Las del catálogo de MonitorEO, calculadas con Google Earth Engine:
 
 | Variable | Qué mide | Sensores (píxel) | Unidad |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Las del catálogo de la app de MonitorEO, calculadas con Google Earth Engine:
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
-| `NBR` | Índice normalizado de quema (incendios); no está en la app | Sentinel-2, Landsat | – |
+| `NBR` | Índice normalizado de quema (incendios) | Sentinel-2, Landsat | – |
 
 Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`.
 Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
@@ -115,19 +115,18 @@ Los mapas se obtienen de tres formas:
 ## Filtros por píxel
 
 Por defecto se quitan los píxeles con **nubes** (y sus sombras), **agua**, **nieve** y, donde hay banda de calidad
-para ello (Landsat 8 y 9, y el NDVI, EVI y LAI de MODIS), **aerosoles**. En la app de MonitorEO estos filtros están
-desactivados por defecto. Se cambian con `quality`:
+para ello (Landsat 8 y 9, y el NDVI, EVI y LAI de MODIS), **aerosoles**. Se cambian con `quality`:
 
 ```python
 quality={'snow': False}                       # dejar la nieve
 quality={'water': 'auto', 'snow': 'auto'}     # 'auto': desactivado en las variables que lo miden
-quality={'cloud_score': None}                 # nubes de Sentinel-2 con la máscara SCL, como la app
+quality={'cloud_score': None}                 # nubes de Sentinel-2 con la máscara SCL
 quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % de nubes
 ```
 
 - Las nubes de Sentinel-2 se quitan con [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
   (`cloud_score`: un píxel es claro si su puntuación es al menos 0,6). Con `None` se usa la clasificación SCL de
-  Sentinel-2, como la app.
+  Sentinel-2.
 - **Cuidado con las variables que miden lo que quita un filtro**: el NDSI mide la nieve y el NDWI, la Chl-a y el
   NDCI miden el agua. Para ellas, desactiva ese filtro (`{'snow': False}` con el NDSI, `{'water': False}` con el
   NDWI) o usa `'auto'`.
@@ -137,8 +136,7 @@ En QGIS son las casillas **Quitar píxeles con** del grupo **Variable**.
 
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
-Como el análisis "Tendencias Estacionales" de MonitorEO-TEST: ¿ha cambiado la variable a lo largo de los años, y
-en qué época del año?
+¿Ha cambiado la variable a lo largo de los años, y en qué época del año?
 
 1. Cada año da un valor de cada **parte del año** (`step`):
    - `'annual'`: el año entero (o la temporada de cada año), clave `all`.
@@ -159,8 +157,7 @@ en qué época del año?
    | `slope` | pendiente de Sen: la mediana de las pendientes entre cada par de años (unidades de la variable por año) |
    | `intercept` | valor de la recta de Sen en el primer año del periodo |
 
-Diferencias con MonitorEO-TEST: `n` es el número de años con datos de cada píxel o región, no el del periodo; el
-p-valor de MonitorEO-TEST es el doble (`2·(1 − erf(|Z|/√2))`), y su ordenada es la del año 0.
+`n` es el número de años con datos de cada píxel o región, no el del periodo.
 
 Interpretación: una pendiente de +0,0019 NDVI/año con p = 0,005 en agosto de 2005 a 2024 es un aumento de unas
 0,036 unidades de NDVI en 19 años, poco probable por azar. Un p-valor alto no prueba que no haya cambio: con pocos
@@ -168,8 +165,7 @@ años o mucha variabilidad, el test no tiene potencia para verlo.
 
 ## Comparación de dos periodos
 
-Como el modo de comparación de MonitorEO-TEST: un **periodo de referencia** (`start` a `end`) y **otro**
-(`other_start` a `other_end`).
+Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `other_end`).
 
 - **En tabla y gráfica** (`compare_series`): la media de cada parte del año (`step`: meses, 16 días o el año)
   sobre los años de cada periodo, y su diferencia (otro − referencia).
