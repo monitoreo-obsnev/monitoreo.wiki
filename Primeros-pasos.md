@@ -46,7 +46,7 @@ herramientas:
 2. En QGIS: **Complementos > Administrar e instalar complementos > Instalar a partir de ZIP**, elige el zip e
    **Instalar complemento**.
 
-Funciona en QGIS 3.22 o posterior, incluido QGIS 4, en Windows, macOS y Linux. Detalles en [QGIS](QGIS).
+Funciona en QGIS 4.0.3 o posterior, en Windows, macOS y Linux. Detalles en [QGIS](QGIS).
 
 ### Paquete de Python (también para el MCP y R)
 

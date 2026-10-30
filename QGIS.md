@@ -15,8 +15,8 @@ Las opciones (variables, regiones, métricas, filtros, tendencias) se explican e
 3. Aparece el botón **MonitorEO** en la barra de herramientas (y en el menú **Web**). Abre el panel.
 
 El zip lleva dentro el paquete `monitoreo` y la librería de Earth Engine: no hay que instalar nada más. Funciona en
-QGIS 3.22 o posterior y en QGIS 4, en Windows, macOS y Linux. Para actualizar, instala el zip de la nueva versión
-encima.
+QGIS 4.0.3 o posterior, en Windows, macOS y Linux (en QGIS 3, las versiones del plugin hasta la 0.3.3). Para
+actualizar, instala el zip de la nueva versión encima.
 
 ## El panel
 
