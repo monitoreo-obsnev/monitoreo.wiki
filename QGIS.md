@@ -13,6 +13,8 @@ Las opciones (variables, regiones, métricas, filtros, tendencias) se explican e
 2. En QGIS: **Complementos > Administrar e instalar complementos > Instalar a partir de ZIP**, elige el zip y pulsa
    **Instalar complemento**.
 3. Aparece el botón **MonitorEO** en la barra de herramientas (y en el menú **Web**). Abre el panel.
+4. Identifícate en Earth Engine por el navegador: pulsa **Autenticar…** e inicia sesión con tu cuenta de Google en la
+   página que se abre (una vez por ordenador; no hace falta terminal ni `earthengine authenticate`).
 
 El zip lleva dentro el paquete `monitoreo` y la librería de Earth Engine: no hay que instalar nada más. Funciona en
 QGIS 4.0.3 o posterior, en Windows, macOS y Linux (en QGIS 3, las versiones del plugin hasta la 0.3.3). Para

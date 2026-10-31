@@ -3,6 +3,7 @@
 **Empezar**
 
 - [Primeros pasos](Primeros-pasos)
+- [Instalación paso a paso](Instalación-paso-a-paso)
 - [Conceptos](Conceptos)
 
 **Herramientas**

@@ -11,6 +11,9 @@ MonitorEO. Conviene revisar qué herramienta ha llamado y con qué opciones (los
 
 ## Instalación
 
+**¿No has usado nunca Python ni una terminal?** Sigue la [instalación paso a paso](Instalación-paso-a-paso), para
+Windows y macOS, desde la cuenta de Earth Engine hasta la primera pregunta a Claude.
+
 1. Instala el entorno de Python de MonitorEO y autentícate en Earth Engine ([Primeros pasos](Primeros-pasos)).
 2. Busca la ruta de la orden `monitoreo` del entorno:
 
@@ -24,10 +27,11 @@ MonitorEO. Conviene revisar qué herramienta ha llamado y con qué opciones (los
 
 ### Claude Desktop
 
-En Claude Desktop: **Settings > Developer > Edit Config** (Configuración > Desarrollador), que abre
+En Claude Desktop: **Settings > Developer > Edit Config** (Configuración > Desarrollador), desde el menú de la
+aplicación (macOS: menú **Claude**; Windows: menú **☰** > **File**), que abre la carpeta de
 `claude_desktop_config.json`
 (en macOS, `~/Library/Application Support/Claude/`; en Windows, `%APPDATA%\Claude\`). Añade `monitoreo` dentro de
-`mcpServers`, con tu ruta y tu proyecto:
+`mcpServers`, con tu ruta y tu proyecto, sin borrar lo que ya tenga el fichero (p. ej. `"preferences"`):
 
 ```json
 {
@@ -47,7 +51,8 @@ En Claude Desktop: **Settings > Developer > Edit Config** (Configuración > Desa
 
 En Windows, las barras de la ruta van dobladas: `"C:\\Users\\ana\\miniforge3\\envs\\monitoreo\\Scripts\\monitoreo.exe"`.
 
-Cierra y abre Claude Desktop. Las herramientas de MonitorEO aparecen en el menú de herramientas de la caja de texto.
+Cierra Claude Desktop del todo (macOS: `Cmd+Q`; Windows: **☰ > File > Exit**, no basta con cerrar la ventana) y
+vuelve a abrirlo. MonitorEO aparece en el botón **+** de la caja de texto > **Connectors** (Conectores).
 
 ### Claude Code
 

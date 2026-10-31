@@ -42,7 +42,9 @@ rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a G
 
 ## Por dónde empezar
 
-1. [Primeros pasos](Primeros-pasos): la cuenta de Earth Engine y la instalación de cada herramienta.
+1. [Primeros pasos](Primeros-pasos): la cuenta de Earth Engine y la instalación de cada herramienta. Si nunca has
+   usado Python ni una terminal, el plugin de [QGIS](QGIS) no necesita nada más, y para usar MonitorEO con Claude
+   está la [instalación paso a paso](Instalación-paso-a-paso).
 2. [Conceptos](Conceptos): variables, regiones, periodos, métricas, filtros, tendencias y comparaciones. Es común a
    todas las herramientas.
 3. El manual de tu herramienta: [QGIS](QGIS), [MCP](MCP), [Python](Python) (y [Línea de comandos](Línea-de-comandos))

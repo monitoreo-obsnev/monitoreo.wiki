@@ -56,8 +56,11 @@ MCP (ya está en la configuración de ejemplo).
 entorno de conda (`conda install -c conda-forge gdal`).
 
 **El servidor MCP no aparece en Claude Desktop.** Revisa que la ruta de `command` existe (`which monitoreo` o `where
-monitoreo` con el entorno activado), que el JSON es válido y reinicia Claude Desktop. Los registros del servidor
-están en el menú **Developer** de Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`).
+monitoreo` con el entorno activado), que el JSON es válido (si no lo es, Claude Desktop avisa al abrirse: suele faltar
+o sobrar una coma) y que no has borrado lo que ya tenía el fichero, y cierra Claude Desktop del todo antes de
+abrirlo (macOS: `Cmd+Q`; Windows: **☰ > File > Exit**). Los registros del servidor están en el menú **Developer** de
+Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; en Windows, en
+`%APPDATA%\Claude\logs\`). Paso a paso: [instalación paso a paso](Instalación-paso-a-paso#paso-6-añadir-monitoreo-a-claude-desktop).
 
 **El MCP no se actualiza.** Necesita conexión con GitHub al arrancar y que el paquete esté instalado en el entorno
 (no una copia de desarrollo). Reinicia el cliente para que arranque de nuevo.

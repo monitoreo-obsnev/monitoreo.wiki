@@ -22,7 +22,8 @@ Si ya usas el editor de código de Earth Engine, ya tienes un proyecto: es el qu
 Una vez por ordenador. Las credenciales se guardan en `~/.config/earthengine/credentials` y valen para todas las
 herramientas:
 
-- **QGIS**: botón **Autenticar…** del panel de MonitorEO.
+- **QGIS**: botón **Autenticar…** del panel de MonitorEO, que abre el navegador para iniciar sesión con tu cuenta de
+  Google. Es la forma recomendada en QGIS: no hace falta terminal.
 - **Python, línea de comandos, MCP y R**: en una terminal con el entorno de MonitorEO activado,
 
   ```bash
@@ -37,7 +38,7 @@ herramientas:
 |---|---|
 | [QGIS](QGIS) | El zip del plugin. Lleva todo dentro: no hace falta Python ni conda. |
 | [Python](Python) y [Línea de comandos](Línea-de-comandos) | El paquete `monitoreo` (mejor con el entorno de conda) |
-| [MCP](MCP) | El paquete `monitoreo` y una entrada en la configuración de Claude Desktop, Claude Code u otro cliente |
+| [MCP](MCP) | El paquete `monitoreo` y una entrada en la configuración de Claude Desktop, Claude Code u otro cliente. Sin saber Python: [instalación paso a paso](Instalación-paso-a-paso) |
 | [R](R) | El paquete `monitoreo` de Python y el paquete de R `monitoreo` |
 
 ### Plugin de QGIS
@@ -45,10 +46,15 @@ herramientas:
 1. Descarga `monitoreo_qgis-<versión>.zip` de la [última release](https://github.com/monitoreo-obsnev/monitoreo/releases/latest).
 2. En QGIS: **Complementos > Administrar e instalar complementos > Instalar a partir de ZIP**, elige el zip e
    **Instalar complemento**.
+3. Abre el panel con el botón **MonitorEO**, pulsa **Autenticar…** e inicia sesión con tu cuenta de Google en el
+   navegador que se abre. Después escribe tu proyecto y pulsa **Conectar**.
 
 Funciona en QGIS 4.0.3 o posterior, en Windows, macOS y Linux. Detalles en [QGIS](QGIS).
 
 ### Paquete de Python (también para el MCP y R)
+
+Esta sección da por hecho que sabes usar una terminal y conda. Si no, sigue la
+[instalación paso a paso](Instalación-paso-a-paso), que explica cada orden.
 
 Con [Miniforge](https://github.com/conda-forge/miniforge) (conda solo con conda-forge; el canal `defaults` de
 Anaconda exige licencia a organizaciones grandes):
