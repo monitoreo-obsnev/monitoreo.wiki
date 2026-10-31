@@ -1,7 +1,8 @@
 # Primeros pasos
 
 Dos cosas, una sola vez: una **cuenta de Earth Engine** con un proyecto de Google Cloud, y la **instalación** de la
-herramienta que vayas a usar.
+herramienta que vayas a usar. La [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) no necesita ninguna de las dos: se abre en el navegador
+([manual](App-de-Earth-Engine)).
 
 ## 1. Cuenta y proyecto de Earth Engine
 
@@ -36,6 +37,7 @@ herramientas:
 
 | Herramienta | Qué instalar |
 |---|---|
+| [App de Earth Engine](App-de-Earth-Engine) | Nada, y sin cuenta de Earth Engine. |
 | [QGIS](QGIS) | El zip del plugin. Lleva todo dentro: no hace falta Python ni conda. |
 | [Python](Python) y [Línea de comandos](Línea-de-comandos) | El paquete `monitoreo` (mejor con el entorno de conda) |
 | [MCP](MCP) | El paquete `monitoreo` y una entrada en la configuración de Claude Desktop, Claude Code u otro cliente. Sin saber Python: [instalación paso a paso](Instalación-paso-a-paso) |

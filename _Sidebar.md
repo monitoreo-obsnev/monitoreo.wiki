@@ -8,6 +8,7 @@
 
 **Herramientas**
 
+- [App de Earth Engine](App-de-Earth-Engine)
 - [QGIS](QGIS)
 - [MCP: Claude y otros asistentes](MCP)
 - [Python](Python)
