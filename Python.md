@@ -333,11 +333,35 @@ mo.time_series(sn, collection='IDAHO_EPSCOR/TERRACLIMATE', band='pr', start='200
 mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='slope')   # pendiente del terreno
 ```
 
+## 14. Sin Earth Engine: en tu ordenador
+
+Las series temporales y los mapas en GeoTIFF de Sentinel-2 y Landsat se calculan también en tu ordenador, sin cuenta
+ni credenciales, con los datos abiertos de Microsoft Planetary Computer: `where='local'` (por defecto, `'gee'`).
+`plan` dice antes dónde se calcula y qué credenciales hacen falta y, en tu ordenador, cuántas imágenes y megas va a
+leer; cada resultado lo repite (`where`, `computed_on`, `credentials`, `notes`). Las regiones son rectángulos,
+puntos, GeoJSON o ficheros (las áreas protegidas y las ecorregiones se buscan en Earth Engine).
+
+```python
+caja = {'bbox': [-3.62, 36.86, -3.50, 36.93]}
+mo.plan(caja, 'NDVI', 'Sentinel-2', '2024-06-01', '2024-07-31', step='monthly', where='local')
+# {'where': 'local', 'computed_on': 'on this computer', 'credentials': 'none', 'images': 13, 'read_mb': 46.6, ...}
+ts = mo.time_series(caja, 'NDVI', 'Sentinel-2', '2024-06-01', '2024-07-31', step='monthly', where='local')
+[(r['date'], round(r['value'], 3)) for r in ts['rows']]   # [('2024-06-01', 0.304), ('2024-07-01', 0.273)]
+mo.download_image(caja, 'NDVI', 'Landsat', '2024-06-01', '2024-08-31', path='ndvi.tif', where='local')
+mo.where_info('gee')   # {'computed_on': "in Google's cloud (Google Earth Engine)", 'credentials': 'a Google account ...'}
+```
+
+Con las mismas imágenes da los mismos valores que Earth Engine, con tres diferencias: las nubes de Sentinel-2 se quitan con la clasificación SCL
+(Cloud Score+ solo está en Earth Engine), Sentinel-2 antes del 25 de enero de 2022 difiere en torno a 0,01 de NDVI (Planetary
+Computer tiene otros procesados) y a Planetary Computer le faltan algunas imágenes. En este ejemplo, Earth Engine da 0,288 y 0,273: la diferencia de junio
+son las nubes (Cloud Score+ en Earth Engine, SCL en tu ordenador).
+
 ## Referencia
 
 | Función | Qué hace | Devuelve |
 |---|---|---|
 | `init(project)` | Conecta con Earth Engine | el proyecto |
+| `where_info(where)`, `plan(region, ..., where)` | Dónde se calcula, qué credenciales necesita y, en tu ordenador, qué lee | dict |
 | `about(lang)` | Descripción, agradecimientos, logotipos y enlaces | dict |
 | `list_variables(sensor, text)` | Variables del catálogo | lista |
 | `describe_variable(variable, sensor)` | Todo sobre una variable | dict |

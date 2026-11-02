@@ -231,11 +231,33 @@ terra::rast(list.files("variables", "\\.tif$", full.names = TRUE))
 La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato está en
 [Python](Python#12-varias-variables-para-un-modelo-recetas).
 
+## 9. Sin Earth Engine: en tu ordenador
+
+`mo_time_series()` y `mo_download_image()` de Sentinel-2 y Landsat se calculan también en tu ordenador, sin cuenta ni
+credenciales, con los datos abiertos de Microsoft Planetary Computer: `where = "local"` (por defecto, `"gee"`; no hace
+falta `mo_init()`). Antes de calcular, cada función de MonitorEO dice con un mensaje dónde se calcula y qué
+credenciales necesita y, en tu ordenador, cuántas imágenes y megas va a leer (`suppressMessages()` lo oculta):
+
+```r
+caja <- mo_bbox(-3.62, 36.86, -3.50, 36.93)
+mo_plan(caja, "NDVI", "Sentinel-2", "2024-06-01", "2024-07-31", step = "monthly", where = "local")$read_mb   # 46.6
+ts <- mo_time_series(caja, "NDVI", "Sentinel-2", "2024-06-01", "2024-07-31", where = "local")
+#> Computing on this computer, with Microsoft Planetary Computer (open data: Sentinel-2 L2A, Landsat Collection 2
+#> Level 2); credentials: none. 13 images, about 46.6 MB to read. Sentinel-2 clouds: SCL classes (...).
+attr(ts, "where")   # "local"
+mo_where("gee")$credentials   # "a Google account with access to Earth Engine (earthengine authenticate) and ..."
+```
+
+Con las mismas imágenes da los mismos valores que Earth Engine, con tres diferencias: las nubes de Sentinel-2 se quitan con la clasificación SCL
+(Cloud Score+ solo está en Earth Engine), Sentinel-2 antes del 25 de enero de 2022 difiere en torno a 0,01 de NDVI (Planetary
+Computer tiene otros procesados) y a Planetary Computer le faltan algunas imágenes. Ver [Python](Python#14-sin-earth-engine-en-tu-ordenador).
+
 ## Funciones
 
 | Función | Qué hace |
 |---|---|
 | `mo_init()`, `mo_install()`, `mo_about()` | Conectar, instalar el paquete de Python, descripción y agradecimientos |
+| `mo_where()`, `mo_plan()` | Dónde se calcula, qué credenciales necesita y, en tu ordenador, qué lee |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones |

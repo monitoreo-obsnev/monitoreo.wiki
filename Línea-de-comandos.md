@@ -110,6 +110,21 @@ Opciones: `--layer` (capa del fichero), `--only study|ecoregion`, `--overwrite`,
 `--drive-dir` (carpeta local de Google Drive), `--no-wait` (no esperar a las exportaciones: se importan al repetir la
 orden), `--tile` y `--workers`.
 
+## Sin Earth Engine: en tu ordenador
+
+Antes de calcular, cada orden dice dónde lo hace y qué credenciales necesita. `series` e `image` (un mapa en GeoTIFF)
+calculan en tu ordenador con `--local`, sin cuenta ni credenciales, con los datos abiertos de Microsoft Planetary
+Computer (Sentinel-2 y Landsat; regiones `bbox`, `point`, `geojson` o `file`), y dicen además cuántas imágenes y
+megas van a leer. `--plan` dice solo eso, sin calcular:
+
+```bash
+monitoreo series NDVI --sensor Sentinel-2 --region '{"bbox": [-3.62, 36.86, -3.50, 36.93]}' --start 2024-06-01 --end 2024-07-31 --local --plan
+# Computing on this computer, with Microsoft Planetary Computer (...); credentials: none. 13 images, about 46.6 MB to read. ...
+monitoreo image NDVI --sensor Landsat --region '{"file": "zona.gpkg"}' --start 2024-06-01 --end 2024-08-31 --local --out ndvi.tif
+```
+
+Ver [Python](Python#14-sin-earth-engine-en-tu-ordenador) para las diferencias con Earth Engine.
+
 ## Otras órdenes
 
 ```bash
