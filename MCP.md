@@ -9,6 +9,10 @@ tabla, la gráfica y los ficheros.
 Las funciones son las mismas que las de [Python](Python): el asistente no inventa los datos, los calcula con
 MonitorEO. Conviene revisar qué herramienta ha llamado y con qué opciones (los clientes lo muestran).
 
+**¿Sin Claude ni otro servicio de IA?** El [asistente para gestores](Asistente) usa este servidor desde un chat en el
+navegador, con un modelo de lenguaje abierto en tu ordenador (Ollama). Muestra los resultados sin interpretarlos y
+los reúne en un informe para imprimir o guardar en PDF.
+
 ## Instalación
 
 **¿No has usado nunca Python ni una terminal?** Sigue la [instalación paso a paso](Instalación-paso-a-paso), para

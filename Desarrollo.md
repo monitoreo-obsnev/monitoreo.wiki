@@ -14,6 +14,7 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Paquete de Python `monitoreo` y línea de comandos | `src/monitoreo` (`cli.py`) | [Python](Python), [Línea de comandos](Línea-de-comandos) |
 | Plugin de QGIS **MonitorEO** | `qgis/monitoreo_qgis` | [QGIS](QGIS) |
 | Servidor MCP | `src/monitoreo/mcp_server.py` | [MCP](MCP) |
+| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web y cliente del MCP), `ui/assistant.html` (la página) y `report.py` (el informe) | [Asistente](Asistente) |
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
 
@@ -40,7 +41,7 @@ Detalles del cálculo, en el código:
 ## Pruebas
 
 ```bash
-pytest tests/test_offline.py tests/test_publish.py   # sin Earth Engine ni red
+pytest tests/test_offline.py tests/test_publish.py tests/test_assistant.py   # sin Earth Engine ni red
 EE_PROJECT=mi-proyecto pytest -m ee                  # con Earth Engine (la app de gee, con npm install en gee)
 ```
 
@@ -49,7 +50,13 @@ instalados con `pip install --user`, añade `PYTHONNOUSERSITE=1` (ver [Problemas
 
 Para probar la línea de comandos o el servidor MCP con cambios sin publicar:
 `PYTHONPATH=src python -m monitoreo.cli mcp --no-update` (o `pip install -e .` en un entorno aparte, que ni
-`monitoreo mcp` ni eHabitat+ actualizan).
+`monitoreo mcp` ni eHabitat+ actualizan). El asistente, igual: `PYTHONPATH=src python -m monitoreo.cli assistant --no-update`.
+
+En el asistente, el modelo solo ve las respuestas de `list_variables`, `describe_variable` y
+`find_protected_areas` (`ADVICE` en `assistant.py`); las de las herramientas de cálculo (`RESULTS`) van a la página
+y al informe, y el modelo recibe un acuse sin valores. `tests/test_assistant.py` lo comprueba con un modelo de
+prueba. Las instrucciones del modelo (`PROMPT`, con la guía de sensores y la lista de variables del catálogo) están
+en el mismo fichero y se actualizan con el paquete.
 
 ## Plugin de QGIS
 

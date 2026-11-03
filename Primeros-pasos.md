@@ -47,6 +47,7 @@ herramientas:
 | [QGIS](QGIS) | El zip del plugin. Lleva todo dentro: no hace falta Python ni conda. |
 | [Python](Python) y [Línea de comandos](Línea-de-comandos) | El paquete `monitoreo` (mejor con el entorno de conda) |
 | [MCP](MCP) | El paquete `monitoreo` y una entrada en la configuración de Claude Desktop, Claude Code u otro cliente. Sin saber Python: [instalación paso a paso](Instalación-paso-a-paso) |
+| [Asistente para gestores](Asistente) | El paquete `monitoreo` (con el entorno de conda) y [Ollama](https://ollama.com/download), aparte |
 | [R](R) | El paquete `monitoreo` de Python y el paquete de R `monitoreo` |
 
 ### Plugin de QGIS
@@ -94,7 +95,7 @@ Debe listar las áreas protegidas con ese nombre y su ID de WDPA.
 ### Actualizar
 
 - **Python y R**: repite la instalación con pip añadiendo `--force-reinstall` (o `mo_install()` en R).
-- **MCP**: se actualiza solo a la última versión de GitHub cada vez que arranca.
+- **MCP y asistente**: se actualizan solos a la última versión de GitHub cada vez que arrancan.
 - **QGIS**: descarga el zip de la nueva release e instálalo encima.
 
 `monitoreo --version` (o `monitoreo.__version__`) da la versión instalada.

@@ -11,6 +11,7 @@
 - [App de Earth Engine](App-de-Earth-Engine)
 - [QGIS](QGIS)
 - [MCP: Claude y otros asistentes](MCP)
+  - [Asistente para gestores](Asistente)
 - [Python](Python)
   - [Línea de comandos](Línea-de-comandos)
 - [R](R)

@@ -65,6 +65,30 @@ Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; e
 **El MCP no se actualiza.** Necesita conexión con GitHub al arrancar y que el paquete esté instalado en el entorno
 (no una copia de desarrollo). Reinicia el cliente para que arranque de nuevo.
 
+## Asistente
+
+**«Ollama no responde en http://localhost:11434».** Ollama no está instalado o no está abierto. Instálalo desde
+[ollama.com](https://ollama.com/download) y ábrelo: en macOS queda en la barra de menús; en Windows, en la bandeja del
+sistema. Después recarga la página.
+
+**El modelo sale «sin descargar».** Pulsa **Descargar** en la configuración (unos 5 GB la primera vez). Si la descarga
+falla, comprueba la conexión y el espacio libre en disco.
+
+**«Antes de calcular, inicia sesión…» o «…escribe tu proyecto».** Completa la configuración: **Iniciar sesión con
+Google** y el proyecto de Google Cloud registrado en Earth Engine, con **Guardar**.
+
+**«El puerto 8765 está en uso».** Otro programa usa ese puerto: arranca con `monitoreo assistant --port 8800`.
+
+**«Esta página es de una sesión anterior del asistente».** El asistente se ha cerrado o reiniciado: cierra la
+pestaña y abre el asistente otra vez con `monitoreo assistant`.
+
+**Una capa no se puede leer.** Tiene que tener polígonos y un sistema de coordenadas (el `.prj` de un shapefile, que
+va dentro del `.zip`). Leer capas necesita GDAL: usa el entorno de conda.
+
+**El asistente se equivoca de área o de opciones.** Mira **Cómo se calcula** en la tarjeta del resultado y pídele
+que lo repita con lo correcto (por ejemplo, el WDPA del área que quieres); pulsar el área en la lista de la búsqueda
+evita la mayoría de las confusiones.
+
 ## R
 
 **"the Python package monitoreo is not in the Python of reticulate".** R está usando otro Python. Fija
