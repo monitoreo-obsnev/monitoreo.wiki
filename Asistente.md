@@ -9,7 +9,9 @@ reúne los resultados en un informe para imprimir o guardar en PDF.
 **El asistente no interpreta los resultados.** Las cifras, gráficas y mapas van directamente a tu pantalla y al
 informe. Al modelo solo le llega un acuse de recibo ("calculado y mostrado"), sin los valores, así que no puede
 describirlos ni sacar conclusiones. Si se lo pides, responde que la interpretación corresponde a personal técnico. Sí
-aconseja sobre qué variable, sensor, periodo o herramienta conviene, con la información del catálogo de MonitorEO.
+aconseja sobre qué variable, sensor, periodo o herramienta conviene, con la información del catálogo de MonitorEO,
+responde preguntas sobre MonitorEO con este manual (la wiki) y, si algo no se puede hacer con el asistente, te dice
+qué otra herramienta de MonitorEO lo hace.
 
 Usa las mismas herramientas que el [servidor MCP](MCP), con los mismos resultados. La diferencia es para quién está
 pensado:
@@ -63,7 +65,8 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco; en un Mac, un minuto). No hay que
    escribir nada.
 4. Al terminar se abre el asistente en el navegador, y en el **Escritorio** queda **Asistente de MonitorEO** para
-   abrirlo otra vez. Su ventana tiene que seguir abierta mientras lo usas: para cerrar el asistente, ciérrala.
+   abrirlo otra vez. Su ventana tiene que seguir abierta mientras lo usas. Para cerrar el asistente, pulsa **Cerrar
+   el asistente**, arriba a la derecha de la página (o cierra esa ventana).
 5. En **Configuración**, la primera vez:
    - **Iniciar sesión con Google**: abre el navegador para iniciar sesión, como `earthengine authenticate`. Se hace
      una vez por ordenador y vale también para QGIS, Python, R y el MCP.
@@ -100,6 +103,7 @@ Todo queda en tu carpeta de usuario, sin tocar el sistema:
 | `MonitorEO/entorno` | Python, Earth Engine, GDAL y MonitorEO (lo instala el instalador, con [micromamba](https://mamba.readthedocs.io)) |
 | `MonitorEO/micromamba` | El programa que instala los paquetes de conda-forge |
 | `MonitorEO/ollama` | El motor de los modelos, si no tenías Ollama |
+| `MonitorEO/wiki` | Este manual, para responder preguntas (se actualiza cada día) |
 | `.ollama/models` | Los modelos de lenguaje (unos 5 GB) |
 | `MonitorEO` | Además: la configuración (`assistant.json`), tus capas (`capas`), los informes (`informes`) y los resultados |
 
@@ -117,7 +121,7 @@ conda activate monitoreo
 monitoreo assistant
 ```
 
-Para cerrarlo, `Ctrl+C` en la terminal.
+Para cerrarlo, **Cerrar el asistente** en la página o `Ctrl+C` en la terminal.
 
 ### El motor de los modelos (Ollama)
 
@@ -160,6 +164,11 @@ siendo con tu cuenta de Earth Engine.
 Como `monitoreo mcp`, al arrancar `monitoreo assistant` comprueba si hay una versión más reciente en GitHub y, si la
 hay, la instala y arranca con ella. Sin conexión, arranca con la instalada.
 
+Mientras está abierto, lo comprueba también cada 6 horas: si sale una versión nueva, aparece arriba el botón
+**Actualizar MonitorEO**. Al pulsarlo, la instala, el asistente se reinicia y la página se recarga sola (en un minuto).
+Se pierde la conversación de la página, pero no los resultados, las capas ni los informes, que están en la carpeta
+`MonitorEO`.
+
 ```bash
 monitoreo assistant --no-update     # sin comprobar la versión
 monitoreo assistant --port 8800     # en otro puerto (por defecto, 8765)
@@ -184,6 +193,19 @@ Escribe en la caja de abajo (Intro para enviar) o pulsa uno de los ejemplos de l
 
 Cuanto más concreta la petición (variable, sensor, lugar y fechas), mejor. Si falta algo, el asistente propone una
 opción y pregunta.
+
+### Preguntas sobre MonitorEO
+
+También responde preguntas sobre la herramienta con este manual, que descarga de GitHub (y guarda en
+`MonitorEO/wiki` para usarlo sin conexión): *"¿Qué es el NDVI?"*, *"¿Cada cuánto hay imágenes de Sentinel-2 y cuál es
+su resolución?"*, *"¿Qué filtros de nubes se aplican?"*, *"¿Cómo cito MonitorEO?"*. Debajo de la respuesta salen los
+apartados del manual de los que la ha sacado (**Del manual: …**), con su enlace.
+
+Si pides algo que el asistente no hace, te dice qué herramienta de MonitorEO lo hace, con su manual: cálculos que se
+repiten solos o de muchas regiones a la vez, el [paquete de Python](Python) o la [línea de comandos](Línea-de-comandos);
+editar capas o hacer mapas para imprimir, el [plugin de QGIS](QGIS); trabajar en R, el [paquete de R](R); usarlo sin
+instalar nada, la [app de Earth Engine](App-de-Earth-Engine); publicar informes, el
+[visor de resultados](Visor-de-resultados).
 
 ### Espacios protegidos
 
@@ -227,9 +249,10 @@ tiene ningún texto del modelo ni interpretación de los resultados.
 
 ## Límites
 
-- **El modelo es pequeño y a veces se equivoca**: lee mal una lista, pide permiso para algo que podría hacer o
-  nombra mal el área en su respuesta. Por eso los resultados se comprueban en su ficha, y la app no deja calcular con
-  un identificador de área protegida que no haya salido de la búsqueda (o que no hayas escrito tú).
+- **El modelo es pequeño y a veces se equivoca**: lee mal una lista, pide permiso para algo que podría hacer, nombra
+  mal el área en su respuesta o se alarga. Por eso los resultados se comprueban en su ficha, la app no deja calcular
+  con un identificador de área protegida que no haya salido de la búsqueda (o que no hayas escrito tú), y los enlaces
+  al manual que no existen se cambian por el apartado que responde a la pregunta.
 - **Las exportaciones a Google Drive** van al Drive de tu cuenta de Earth Engine: el asistente dice cuándo terminan,
   pero los ficheros se abren desde Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
   administradores, con el [MCP](MCP) o [Python](Python).

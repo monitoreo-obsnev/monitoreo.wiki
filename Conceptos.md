@@ -29,6 +29,19 @@ Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 200
 Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
 2002).
 
+### Sensores
+
+Cada sensor tiene su tamaño de píxel (la resolución espacial), su frecuencia y sus fechas:
+
+| Sensor | Píxel | Una imagen cada | Desde | Para |
+|---|---|---|---|---|
+| Sentinel-2 | 10 m (20 m las bandas del infrarrojo de onda corta, que usan el LSWI y el NBR) | unos 5 días | 28-3-2017 | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
+| Landsat | 30 m | 16 días (8 cuando hay dos satélites a la vez) | 1984 | Series largas y tendencias de décadas. Entre mayo de 2012 y marzo de 2013 no hay imágenes |
+| MODIS | 250 m a 1 km (4,6 km la clorofila) | 1 día, o compuestos de 4, 8 o 16 días según la variable | 2000 | Regiones grandes, la estacionalidad y las variables que solo da MODIS (evapotranspiración, LAI, aerosoles) |
+
+Las nubes, el agua, la nieve o los aerosoles dejan menos imágenes útiles que estas (ver
+[Filtros por píxel](#filtros-por-píxel)); cuántas hay en cada paso lo dicen los resultados (`n_images`).
+
 Cuando un sensor tiene varias colecciones para la misma variable (el NDVI de MODIS está en MOD13Q1, de Terra, y en
 MYD13Q1, de Aqua), se usa la primera del catálogo; para elegir otra, se indica `collection`
 (`'MODIS/061/MYD13Q1'`) o `ref`, el número de la variable en el catálogo. La lista completa, con su número, colección,

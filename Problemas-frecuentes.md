@@ -79,7 +79,11 @@ Sistema > Privacidad y seguridad** y pulsar **Abrir igualmente**, con la contras
 falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otra vez.
 
 **Al cerrar la ventana del asistente se cierra la página.** Es así: la ventana es el asistente. Déjala abierta (puedes
-minimizarla) mientras lo usas.
+minimizarla) mientras lo usas, y ciérralo con **Cerrar el asistente**, arriba a la derecha de la página.
+
+**El asistente no responde a una pregunta sobre MonitorEO.** Necesita el manual, que descarga de GitHub la primera vez:
+con conexión, vuelve a preguntar. Si el manual no lo dice, el asistente lo dice; la wiki entera está en
+https://github.com/monitoreo-obsnev/monitoreo/wiki.
 
 **El modelo sale «sin descargar».** Pulsa **Instalar** (o **Descargar**) en la configuración: la primera vez descarga
 unos 5 GB. Si la descarga falla, comprueba la conexión y el espacio libre en disco (al menos 10 GB) y pulsa otra vez (el

@@ -14,7 +14,7 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Paquete de Python `monitoreo` y línea de comandos | `src/monitoreo` (`cli.py`) | [Python](Python), [Línea de comandos](Línea-de-comandos) |
 | Plugin de QGIS **MonitorEO** | `qgis/monitoreo_qgis` | [QGIS](QGIS) |
 | Servidor MCP | `src/monitoreo/mcp_server.py` | [MCP](MCP) |
-| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web y cliente del MCP), `ui/assistant.html` (la página), `report.py` (el informe) y `engine.py` (Ollama) | [Asistente](Asistente) |
+| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web y cliente del MCP), `ui/assistant.html` (la página), `report.py` (el informe), `engine.py` (Ollama) y `manual.py` (búsqueda en esta wiki) | [Asistente](Asistente) |
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
 
@@ -55,7 +55,11 @@ Para probar la línea de comandos o el servidor MCP con cambios sin publicar:
 En el asistente, el modelo solo ve las respuestas de `list_variables`, `describe_variable` y
 `find_protected_areas` (`ADVICE` en `assistant.py`) y las de las exportaciones a Google Drive y `task_status`
 (`TASKS`, sin valores: el identificador y el estado de la tarea); las de las herramientas de cálculo y de descarga
-(`RESULTS`) van a la página y al informe, y el modelo recibe un acuse sin valores. `tests/test_assistant.py` lo comprueba con un modelo de
+(`RESULTS`) van a la página y al informe, y el modelo recibe un acuse sin valores. La herramienta `manual` no es del
+servidor MCP: la responde el asistente con `manual.search`, que busca en esta wiki (descargada de
+`raw.githubusercontent.com/wiki/...` a `~/MonitorEO/wiki`); por eso lo que se escriba aquí es lo que el asistente sabe
+de MonitorEO. `OTHER_TOOLS` reconoce las peticiones para otras herramientas, y `fix_links` cambia los enlaces a la
+wiki que no existen. `tests/test_assistant.py` lo comprueba con un modelo de
 prueba. Las instrucciones del modelo (`PROMPT`, con la guía de sensores y la lista de variables del catálogo) están
 en el mismo fichero y se actualizan con el paquete.
 
