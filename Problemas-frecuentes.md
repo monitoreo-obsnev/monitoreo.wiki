@@ -67,6 +67,20 @@ Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; e
 
 ## Asistente
 
+**Windows no deja abrir el instalador («Windows protegió su PC»).** El instalador no está firmado: pulsa **Más
+información** y **Ejecutar de todas formas**.
+
+**macOS no deja abrir el instalador («no se ha podido verificar…» o «de un desarrollador no identificado»).** Pulsa
+**Hecho**, ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta el aviso y pulsa **Abrir igualmente**.
+Si dice que no tienes permiso para abrirlo, descomprime el zip con doble clic (no con otro programa) y abre el
+fichero que sale.
+
+**El instalador se para con un ERROR.** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
+falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otra vez.
+
+**Al cerrar la ventana del asistente se cierra la página.** Es así: la ventana es el asistente. Déjala abierta (puedes
+minimizarla) mientras lo usas.
+
 **El modelo sale «sin descargar».** Pulsa **Instalar** (o **Descargar**) en la configuración: la primera vez descarga
 unos 5 GB. Si la descarga falla, comprueba la conexión y el espacio libre en disco (al menos 10 GB) y pulsa otra vez (el
 modelo sigue donde se quedó).

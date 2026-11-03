@@ -20,7 +20,7 @@ pensado:
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
 | Herramientas | Las de cálculo en pantalla y la búsqueda de áreas | Todas, también descargas de GeoTIFF y exportaciones a Drive |
-| Instalación | Paquete de Python (el asistente descarga el resto la primera vez) | Paquete de Python y un cliente MCP |
+| Instalación | Un instalador de doble clic (Windows y macOS); el resto lo descarga el asistente la primera vez | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
 
@@ -35,20 +35,25 @@ La página lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 
 ## Instalación
 
+No hace falta saber usar una terminal: el instalador lo hace todo, sin permisos de administrador.
+
 1. **Cuenta y proyecto de Earth Engine**: ver [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine).
-2. **El paquete de Python** con el entorno de conda: ver
-   [Primeros pasos](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r). El entorno trae GDAL, que hace falta
-   para leer tus capas.
-3. **Arranca el asistente**:
+2. **Descarga el instalador** de tu sistema:
+   - Windows 10 u 11: [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip)
+   - macOS: [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip)
+3. **Ábrelo** con doble clic:
+   - **Windows**: abre el zip y haz doble clic en **Instalar el asistente de MonitorEO**. Como el instalador no está
+     firmado, Windows puede avisar «Windows protegió su PC»: pulsa **Más información** y **Ejecutar de todas formas**.
+   - **macOS**: haz doble clic en el zip, que se descomprime en Descargas, y después en **Instalar el asistente de
+     MonitorEO**. Como no está firmado, la primera vez macOS no deja abrirlo: pulsa **Hecho**, ve a **Ajustes del
+     Sistema > Privacidad y seguridad**, baja hasta el aviso del instalador, pulsa **Abrir igualmente** y confirma.
 
-   ```bash
-   conda activate monitoreo
-   monitoreo assistant
-   ```
-
-   Se abre en el navegador. Para cerrarlo, `Ctrl+C` en la terminal.
-
-4. En **Configuración**, la primera vez:
+   Se abre una ventana que va contando lo que hace. Descarga e instala Python, Earth Engine, GDAL y MonitorEO en la
+   carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco; en un Mac, un minuto). No hay que
+   escribir nada.
+4. Al terminar se abre el asistente en el navegador, y en el **Escritorio** queda **Asistente de MonitorEO** para
+   abrirlo otra vez. Su ventana tiene que seguir abierta mientras lo usas: para cerrar el asistente, ciérrala.
+5. En **Configuración**, la primera vez:
    - **Iniciar sesión con Google**: abre el navegador para iniciar sesión, como `earthengine authenticate`. Se hace
      una vez por ordenador y vale también para QGIS, Python, R y el MCP.
    - **Proyecto de Google Cloud**: el de tu cuenta registrado en Earth Engine (el que ves arriba a la derecha en el
@@ -61,6 +66,34 @@ La página lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 > **La primera vez hay que descargar unos 5 GB** (5,4 GB en macOS y 6,7 GB en Windows y Linux, con el motor), así que
 > conviene una buena conexión. **Solo ocurre la primera vez**: después el asistente arranca sin descargar nada, salvo
 > las actualizaciones de MonitorEO, que son pequeñas.
+
+### Qué instala y dónde
+
+Todo queda en tu carpeta de usuario, sin tocar el sistema:
+
+| Carpeta | Qué es |
+|---|---|
+| `MonitorEO/entorno` | Python, Earth Engine, GDAL y MonitorEO (lo instala el instalador, con [micromamba](https://mamba.readthedocs.io)) |
+| `MonitorEO/micromamba` | El programa que instala los paquetes de conda-forge |
+| `MonitorEO/ollama` | El motor de los modelos, si no tenías Ollama |
+| `.ollama/models` | Los modelos de lenguaje (unos 5 GB) |
+| `MonitorEO` | Además: la configuración (`assistant.json`), tus capas (`capas`), los informes (`informes`) y los resultados |
+
+Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` y `.ollama`, y el acceso del
+Escritorio (los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
+borra `MonitorEO/entorno` y abre otra vez el instalador.
+
+### Con el entorno de conda
+
+Si ya tienes el entorno de MonitorEO ([Primeros pasos](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r)), no
+necesitas el instalador:
+
+```bash
+conda activate monitoreo
+monitoreo assistant
+```
+
+Para cerrarlo, `Ctrl+C` en la terminal.
 
 ### El motor de los modelos (Ollama)
 

@@ -9,6 +9,9 @@ cosas.
 > ni Python: haz el paso 1 de esta guía (la cuenta de Earth Engine), instala el zip del plugin en QGIS
 > ([Plugin de QGIS](Primeros-pasos#plugin-de-qgis)) y, en el panel de MonitorEO, identifícate en Earth Engine por el
 > navegador con el botón **Autenticar…**.
+>
+> **¿Quieres pedir cálculos en lenguaje natural sin Claude?** El [asistente para gestores](Asistente) tiene un
+> instalador de doble clic para Windows y macOS: sin terminal ni órdenes que copiar.
 
 ## Qué vas a instalar
 
