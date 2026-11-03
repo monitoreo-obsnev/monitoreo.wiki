@@ -53,8 +53,9 @@ Para probar la línea de comandos o el servidor MCP con cambios sin publicar:
 `monitoreo mcp` ni eHabitat+ actualizan). El asistente, igual: `PYTHONPATH=src python -m monitoreo.cli assistant --no-update`.
 
 En el asistente, el modelo solo ve las respuestas de `list_variables`, `describe_variable` y
-`find_protected_areas` (`ADVICE` en `assistant.py`); las de las herramientas de cálculo (`RESULTS`) van a la página
-y al informe, y el modelo recibe un acuse sin valores. `tests/test_assistant.py` lo comprueba con un modelo de
+`find_protected_areas` (`ADVICE` en `assistant.py`) y las de las exportaciones a Google Drive y `task_status`
+(`TASKS`, sin valores: el identificador y el estado de la tarea); las de las herramientas de cálculo y de descarga
+(`RESULTS`) van a la página y al informe, y el modelo recibe un acuse sin valores. `tests/test_assistant.py` lo comprueba con un modelo de
 prueba. Las instrucciones del modelo (`PROMPT`, con la guía de sensores y la lista de variables del catálogo) están
 en el mismo fichero y se actualizan con el paquete.
 

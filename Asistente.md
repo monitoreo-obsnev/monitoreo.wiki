@@ -19,7 +19,7 @@ pensado:
 | Modelo de lenguaje | Abierto, en tu ordenador (Ollama) | El de tu cliente: Claude, etc. |
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
-| Herramientas | Las de cálculo en pantalla y la búsqueda de áreas | Todas, también descargas de GeoTIFF y exportaciones a Drive |
+| Herramientas | Las de cálculo, las descargas de GeoTIFF y las exportaciones a Google Drive | Todas, también la publicación en el visor (administradores) |
 | Instalación | Un instalador de doble clic (Windows y macOS); el resto lo descarga el asistente la primera vez | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
@@ -149,6 +149,10 @@ Escribe en la caja de abajo (Intro para enviar) o pulsa uno de los ejemplos de l
 - *"Serie anual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada de 2019 a 2024"*
 - *"Compara los veranos de 2023 a 2025 con los de 2018 a 2022 en Doñana con el NDVI"*
 - *"Mapa de la mediana del NDVI del verano de 2024 en la capa parcelas"*
+- *"Descarga en GeoTIFF la mediana del NDVI de Sentinel-2 del verano de 2024 en la capa parcelas"* (para abrirlo en
+  QGIS u otro SIG)
+- *"Exporta a mi Google Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada"* y, más tarde,
+  *"¿Ha terminado la exportación?"* (para regiones grandes a resolución completa)
 - *"Tendencia anual de la temperatura de superficie de MODIS de 2005 a 2024 en el Parque Natural de Cazorla"*
 
 Cuanto más concreta la petición (variable, sensor, lugar y fechas), mejor. Si falta algo, el asistente propone una
@@ -175,7 +179,10 @@ ahí la próxima vez.
 ### Resultados
 
 Cada resultado sale en una tarjeta: la gráfica o el mapa (con su leyenda), la tabla, **Cómo se calcula** (región,
-variable, sensor, periodo, métricas, filtros y método) y **Descargar CSV**. Revisa **Cómo se calcula** antes de usar
+variable, sensor, periodo, métricas, filtros y método) y **Descargar CSV** o **Descargar TIF**. Los GeoTIFF (float32,
+NoData -9999, en la proyección UTM de la región) se guardan también en la carpeta `MonitorEO`, con una vista previa
+del mapa en la tarjeta y en el informe. Las regiones grandes se descargan con píxeles más grandes (pídelo: *"a 100
+m"*) o se exportan a Google Drive. Revisa **Cómo se calcula** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 
 ### Informe
@@ -196,9 +203,9 @@ tiene ningún texto del modelo ni interpretación de los resultados.
 - **El modelo es pequeño y a veces se equivoca**: lee mal una lista, pide permiso para algo que podría hacer o
   nombra mal el área en su respuesta. Por eso los resultados se comprueban en su ficha, y la app no deja calcular con
   un identificador de área protegida que no haya salido de la búsqueda (o que no hayas escrito tú).
-- **Solo las herramientas de cálculo en pantalla**: series, mapas, estadísticas, tendencias, comparación de periodos
-  y severidad de incendios. Para descargar GeoTIFF o exportar a Google Drive, usa [QGIS](QGIS), [Python](Python) o el
-  [MCP](MCP).
+- **Las exportaciones a Google Drive** van al Drive de tu cuenta de Earth Engine: el asistente dice cuándo terminan,
+  pero los ficheros se abren desde Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
+  administradores, con el [MCP](MCP) o [Python](Python).
 - **Una consulta a la vez.** Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual.
 - **Solo en tu ordenador**: la página solo responde en `127.0.0.1` y con la clave de la dirección que abre el
   asistente.
