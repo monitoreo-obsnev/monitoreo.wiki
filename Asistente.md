@@ -213,6 +213,10 @@ El asistente busca el espacio por su nombre en la base de datos mundial de área
 lista: un mismo lugar suele tener varias figuras con límites distintos (Parque Nacional, Parque Natural, ZEC, ZEPA,
 sitio Ramsar...). La que coincide con lo que has pedido sale la primera y resaltada. Pulsa la que quieras usar.
 
+Si el modelo se equivoca de identificador (se lo inventa o copia uno), el asistente busca él mismo el lugar que has
+nombrado y, si solo uno coincide con la designación que has pedido (*"el Parque Nacional de Sierra Nevada"*), calcula
+con ese; si no, te enseña la lista para que elijas.
+
 ### Tu área de estudio
 
 Para calcular sobre tus polígonos (fincas, parcelas, zonas de gestión...), pulsa **Subir área de estudio** o arrastra
@@ -255,8 +259,8 @@ resultados que hayan llegado mientras tanto.
 
 - **El modelo es pequeño y a veces se equivoca**: lee mal una lista, pide permiso para algo que podría hacer, nombra
   mal el área en su respuesta o se alarga. Por eso los resultados se comprueban en su ficha, la app no deja calcular
-  con un identificador de área protegida que no haya salido de la búsqueda (o que no hayas escrito tú), y los enlaces
-  al manual que no existen se cambian por el apartado que responde a la pregunta.
+  con un identificador de área protegida que no haya salido de la búsqueda (o que no hayas escrito tú): busca el lugar
+  que has nombrado. Los enlaces al manual que no existen se cambian por el apartado que responde a la pregunta.
 - **Las exportaciones a Google Drive** van al Drive de tu cuenta de Earth Engine: el asistente dice cuándo terminan,
   pero los ficheros se abren desde Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
   administradores, con el [MCP](MCP) o [Python](Python).
