@@ -8,11 +8,17 @@ herramienta que vayas a usar. La [app de Earth Engine](https://ee-ugr-default-pr
 
 MonitorEO calcula todo en Google Earth Engine con tu cuenta. Necesitas:
 
-1. Una cuenta de Google.
-2. Un **proyecto de Google Cloud registrado en Earth Engine**. Para uso no comercial (investigación, docencia,
-   gestión pública, ONG) es gratuito, con una cuota mensual de cómputo. Se crea en
+1. Una cuenta de Google. En una administración pública, Google exige la cuenta institucional de Google del organismo.
+2. Un **proyecto de Google Cloud registrado en Earth Engine**. Para uso no comercial (investigación, docencia, ONG,
+   uso personal sin ánimo de lucro) es gratuito, con una cuota mensual de cómputo. Se crea en
    https://code.earthengine.google.com/register (elige *Unpaid usage* y el tipo de uso) o desde la consola de Google
-   Cloud; los detalles están en https://developers.google.com/earth-engine/guides/access.
+   Cloud; los detalles están en https://developers.google.com/earth-engine/guides/access. Según las
+   [condiciones de Google](https://earthengine.google.com/noncommercial/), las empresas necesitan en general un
+   proyecto comercial (*Paid usage*), y una administración solo puede usarlo gratis para investigación académica
+   (artículos, tesis, informes), salvo las de países menos desarrollados y los gobiernos indígenas: la gestión operativa
+   (seguimiento continuado, herramientas o productos para la gestión) y las pruebas internas necesitan un proyecto
+   comercial. El uso no comercial tampoco cubre el trabajo por encargo o remunerado para administraciones o empresas.
+   Google revisa cada caso.
 3. El **identificador del proyecto** (p. ej. `mi-proyecto-ee`, no su nombre visible): se indica en cada herramienta o,
    una vez para todas, en la variable de entorno `EE_PROJECT`.
 

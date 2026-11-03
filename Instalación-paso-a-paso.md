@@ -27,10 +27,20 @@ aparecer el cursor parpadeando, sin texto nuevo) antes de pegar la siguiente.
 
 ## Paso 1. Cuenta y proyecto de Earth Engine
 
-1. Entra con tu cuenta de Google (la de Gmail vale) en https://console.cloud.google.com/earth-engine.
+1. Entra con tu cuenta de Google en https://console.cloud.google.com/earth-engine. Para uso personal vale una de
+   Gmail; si trabajas en una administración pública, Google exige la cuenta institucional de Google de tu organismo.
 2. Crea un proyecto (**Create a Cloud project**) y regístralo para uso **no comercial** (*noncommercial*,
-   *Unpaid usage*): investigación, docencia, gestión pública, ONG... Hay que contestar unas preguntas sobre el uso; no
-   hace falta tarjeta de crédito. Detalles en https://developers.google.com/earth-engine/guides/access.
+   *Unpaid usage*) si es para investigación, docencia, una ONG o uso personal sin ánimo de lucro. Hay que contestar
+   unas preguntas sobre el uso; no hace falta tarjeta de crédito. Detalles en
+   https://developers.google.com/earth-engine/guides/access.
+
+   > **Administraciones públicas y empresas.** Según las
+   > [condiciones de Google](https://earthengine.google.com/noncommercial/), las empresas necesitan en general un
+   > proyecto comercial (*Paid usage*), y una administración solo puede usar Earth Engine gratis para investigación
+   > académica (artículos, tesis, informes), salvo las de países menos desarrollados y los gobiernos indígenas. La
+   > gestión operativa (seguimiento continuado, herramientas o productos para la gestión) y las pruebas internas
+   > necesitan un proyecto comercial, y el uso no comercial tampoco cubre el trabajo por encargo o remunerado para
+   > administraciones o empresas. Google revisa cada caso.
 3. **Apunta el identificador del proyecto** (*Project ID*), por ejemplo `mi-proyecto-ee`: va en minúsculas y con
    guiones, y puede ser distinto del nombre que le pusiste. Lo necesitarás en los pasos 5 y 6.
 
