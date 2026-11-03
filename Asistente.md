@@ -220,7 +220,9 @@ instalar nada, la [app de Earth Engine](App-de-Earth-Engine); publicar informes,
 
 El asistente busca el espacio por su nombre en la base de datos mundial de áreas protegidas (WDPA) y te muestra la
 lista: un mismo lugar suele tener varias figuras con límites distintos (Parque Nacional, Parque Natural, ZEC, ZEPA,
-sitio Ramsar...). La que coincide con lo que has pedido sale la primera y resaltada. Pulsa la que quieras usar.
+sitio Ramsar...). La que coincide con lo que has pedido sale la primera y resaltada, y es la que se usa. Para
+calcular con otra, púlsala: el asistente repite el cálculo con ella. Si lo pulsas mientras calcula, lo hace al
+terminar.
 
 Si el modelo se equivoca de identificador (se lo inventa o copia uno), el asistente busca él mismo el lugar que has
 nombrado y, si solo uno coincide con la designación que has pedido (*"el Parque Nacional de Sierra Nevada"*), calcula
@@ -255,8 +257,15 @@ que hayas pedido (de una variable, de tendencia o de la comparación de dos peri
 comparación o tendencia sobre una región, el de la **mediana de la variable en su periodo**, que el asistente pide a
 Earth Engine al terminar el resultado (tarda unos segundos). Si el periodo es de más de un año, este mapa es el de
 su **último año** (la mediana de varios años de imágenes tarda minutos en dibujarse), con la escala de colores fija de
-la variable; su título dice las fechas. Si hay varios mapas, se elige en **Mapa** o con **Ver en el mapa** en la
-tarjeta.
+la variable; el de unas estadísticas es el mapa del que se han calculado. Si hay varios mapas, se elige en **Mapa** o
+con **Ver en el mapa** en la tarjeta.
+
+En **Fecha** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie
+(mensual: cada mes; anual: cada año, o cada verano si se pidió una temporada) o, en un mapa de varios años, cada año.
+El primero de la lista es el del resultado: el **valor interanual** si se pidió (por ejemplo, la media de las medianas
+anuales), todo el periodo o su último año. Cada fecha se prepara en Earth Engine al elegirla (unos segundos) y usa la
+misma escala de colores que el mapa del resultado, para poder compararlas. El valor de un píxel es el de la fecha que
+se ve, y **Añadir esta vista al informe** guarda esa fecha.
 También se elige:
 
 - **Fondo**: **Mapa (OpenStreetMap)**; **Sentinel-2 sin nubes (EOX, todo el mundo)**, el mosaico de Sentinel-2 de
