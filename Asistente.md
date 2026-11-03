@@ -254,19 +254,23 @@ un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra co
 ### Mapas
 
 Los mapas que sirve Earth Engine se ven en grande arriba de los resultados, con zoom y desplazamiento: el de un mapa
-que hayas pedido (de una variable, de tendencia o de la comparación de dos periodos) y, con cada serie, estadística,
-comparación o tendencia sobre una región, el de la **mediana de la variable en su periodo**, que el asistente pide a
-Earth Engine al terminar el resultado (tarda unos segundos). Si el periodo es de más de un año, este mapa es el de
-su **último año** (la mediana de varios años de imágenes tarda minutos en dibujarse), con la escala de colores fija de
-la variable; el de unas estadísticas es el mapa del que se han calculado. Si hay varios mapas, se elige en **Mapa** o
-con **Ver en el mapa** en la tarjeta.
+que hayas pedido (de una variable, de tendencia o de la comparación de dos periodos) y, con cada serie, estadística o
+comparación sobre una región, el de la **mediana de la variable en su periodo**, que el asistente pide a Earth Engine
+al terminar el resultado (tarda unos segundos). Si el periodo es de más de un año, este mapa es el de su **último
+año** (la mediana de varios años de imágenes tarda minutos en dibujarse), con la escala de colores fija de la
+variable; el de unas estadísticas es el mapa del que se han calculado. Con una **tendencia** (Mann-Kendall y Sen), el
+mapa es el de la **tendencia en cada píxel**: la pendiente de Sen por año (en verde, sube; en rojo, baja), con una
+escala fija de ±2 % del rango de la variable por año. Si hay varios mapas, se elige en **Mapa** (cada uno con el
+título de su resultado, que lleva el área) o con **Ver en el mapa** en la tarjeta.
 
 En **Fecha** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie
 (mensual: cada mes; anual: cada año, o cada verano si se pidió una temporada) o, en un mapa de varios años, cada año.
 El primero de la lista es el del resultado: el **valor interanual** si se pidió (por ejemplo, la media de las medianas
 anuales), todo el periodo o su último año. Cada fecha se prepara en Earth Engine al elegirla (unos segundos) y usa la
 misma escala de colores que el mapa del resultado, para poder compararlas. El valor de un píxel es el de la fecha que
-se ve, y **Añadir esta vista al informe** guarda esa fecha.
+se ve, y **Añadir esta vista al informe** guarda esa fecha. En una tendencia de cada mes (o de cada 16 días), en
+**Parte del año** se elige la **tendencia anual** (la de los valores de cada año, la primera) o la de **cada mes**.
+
 También se elige:
 
 - **Fondo**: **Mapa (OpenStreetMap)**; **Sentinel-2 sin nubes (EOX, todo el mundo)**, el mosaico de Sentinel-2 de
@@ -275,10 +279,11 @@ También se elige:
   va en el mapa y en el informe); u **Ortofoto PNOA (solo España)**, del IGN, más detallada.
 - **Opacidad** del mapa de Earth Engine sobre el fondo.
 
-**Pincha en el mapa** para ver el valor del píxel en ese mapa y la **serie temporal de ese píxel** (con el paso de la
-serie del resultado; en un mapa, de 16 días, mensual o anual según el periodo), calculados en Google Earth Engine con
-tu cuenta. **Guardar la serie como
-resultado** la añade a los resultados, para el informe.
+Para consultar un píxel, pulsa **Consultar píxel** (el cursor pasa a ser una flecha) y pincha en el mapa: sale el
+valor del píxel en ese mapa (en uno de tendencia, su pendiente de Sen y su p-valor) y la **serie temporal de ese
+píxel** (con el paso de la serie del resultado; en un mapa, de 16 días, mensual o anual según el periodo), calculados
+en Google Earth Engine con tu cuenta. Vuelve a pulsar el botón para terminar y mover el mapa sin consultar.
+**Guardar la serie como resultado** la añade a los resultados, para el informe.
 
 **Añadir esta vista al informe** guarda lo que se ve (el encuadre, el fondo, la opacidad y el píxel marcado) como un
 resultado más, con la leyenda y los créditos del fondo. Los mapas de Earth Engine caducan a las pocas horas; el
