@@ -272,6 +272,9 @@ anuales), todo el periodo o su último año. Cada fecha se prepara en Earth Engi
 misma escala de colores que el mapa del resultado, para poder compararlas. El valor de un píxel es el de la fecha que
 se ve, y **Añadir esta vista al informe** guarda esa fecha. En una tendencia de cada mes (o de cada 16 días), en
 **Parte del año** se elige la **tendencia anual** (la de los valores de cada año, la primera) o la de **cada mes**.
+En los mapas de tendencia, la casilla **Solo píxeles significativos (p < 0,05)** deja solo los píxeles cuya tendencia
+es significativa según la prueba de Mann-Kendall; se mantiene al cambiar de mes y se puede desmarcar en cualquier
+momento. La vista que se añade al informe es la que se ve, con la casilla marcada o no.
 
 También se elige:
 
