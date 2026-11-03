@@ -47,7 +47,13 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      ```
 
      Es la única vez que hace falta el Terminal. macOS bloquea los programas sin firmar que se descargan con el
-     navegador, y el instalador no está firmado; lo que descarga esta orden no se bloquea.
+     navegador, y el instalador no está firmado; lo que descarga esta orden no se bloquea. Paso a paso:
+
+     <img src="images/asistente-mac-1-terminal.png" width="600" alt="Paso 1: Cmd y Espacio abren la búsqueda de Spotlight; se escribe Terminal y se pulsa Intro con la aplicación Terminal seleccionada">
+
+     <img src="images/asistente-mac-2-orden.png" width="600" alt="Paso 2: en la ventana del Terminal se pega la orden de instalación con Cmd y V, detrás de usuario@Mac ~ %, y se pulsa Intro">
+
+     <img src="images/asistente-mac-3-listo.png" width="600" alt="Paso 3: el Terminal muestra los pasos 1/3, 2/3 y 3/3 y termina con Listo; el asistente se abre en el navegador y la ventana debe quedar abierta">
    - **Windows 10 u 11**: descarga
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), ábrelo y haz doble clic en
      **Instalar el asistente de MonitorEO**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:
