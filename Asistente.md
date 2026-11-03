@@ -31,7 +31,7 @@ pensado:
   administración necesita un proyecto comercial de Earth Engine, no uno de uso no comercial (ver
   [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
 - **El modelo de lenguaje**, en tu ordenador. Solo recibe el texto de la conversación.
-- **Tus capas** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
+- **Tus áreas de estudio** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
 
 La página lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 
@@ -105,7 +105,7 @@ Todo queda en tu carpeta de usuario, sin tocar el sistema:
 | `MonitorEO/ollama` | El motor de los modelos, si no tenías Ollama |
 | `MonitorEO/wiki` | Este manual, para responder preguntas (se actualiza cada día) |
 | `.ollama/models` | Los modelos de lenguaje (unos 5 GB) |
-| `MonitorEO` | Además: la configuración (`assistant.json`), tus capas (`capas`), los informes (`informes`) y los resultados |
+| `MonitorEO` | Además: la configuración (`assistant.json`), tus áreas de estudio (`capas`), los informes (`informes`) y los resultados |
 
 Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` y `.ollama`, y el acceso del
 Escritorio (los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
@@ -184,8 +184,8 @@ Escribe en la caja de abajo (Intro para enviar) o pulsa uno de los ejemplos de l
 - *"¿Qué sensor me conviene para seguir la vegetación de una finca pequeña desde 2015?"* (consejo, sin calcular)
 - *"Serie anual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada de 2019 a 2024"*
 - *"Compara los veranos de 2023 a 2025 con los de 2018 a 2022 en Doñana con el NDVI"*
-- *"Mapa de la mediana del NDVI del verano de 2024 en la capa parcelas"*
-- *"Descarga en GeoTIFF la mediana del NDVI de Sentinel-2 del verano de 2024 en la capa parcelas"* (para abrirlo en
+- *"Mapa de la mediana del NDVI del verano de 2024 en el área de estudio parcelas"*
+- *"Descarga en GeoTIFF la mediana del NDVI de Sentinel-2 del verano de 2024 en el área de estudio parcelas"* (para abrirlo en
   QGIS u otro SIG)
 - *"Exporta a mi Google Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada"* y, más tarde,
   *"¿Ha terminado la exportación?"* (para regiones grandes a resolución completa)
@@ -213,17 +213,17 @@ El asistente busca el espacio por su nombre en la base de datos mundial de área
 lista: un mismo lugar suele tener varias figuras con límites distintos (Parque Nacional, Parque Natural, ZEC, ZEPA,
 sitio Ramsar...). La que coincide con lo que has pedido sale la primera y resaltada. Pulsa la que quieras usar.
 
-### Tus capas
+### Tu área de estudio
 
-Para calcular sobre tus polígonos (fincas, parcelas, zonas de gestión...), pulsa **Añadir capa…** o arrastra el
-archivo a la página. Valen un GeoPackage, un GeoJSON, un KML o un shapefile comprimido en `.zip`, en cualquier
+Para calcular sobre tus polígonos (fincas, parcelas, zonas de gestión...), pulsa **Subir área de estudio** o arrastra
+el archivo a la página. Valen un GeoPackage, un GeoJSON, un KML o un shapefile comprimido en `.zip`, en cualquier
 sistema de coordenadas. El asistente comprueba la capa y dice cuántos polígonos tiene y su superficie; después
-aparece bajo la cabecera con su nombre (la × la quita) y puedes pedir cálculos sobre ella: *"Serie anual del NDVI en
-la capa parcelas desde 2018"*.
+aparece bajo la cabecera, en **Áreas de estudio**, con su nombre (la × la quita), y puedes pedir cálculos sobre ella:
+*"Serie anual del NDVI en el área de estudio parcelas desde 2018"*.
 
 Cada polígono da su propia serie o fila de la tabla. Si la capa tiene un campo con un nombre distinto para cada
-polígono (`nombre`, `name`, `id`...), se usa para etiquetarlos. Las capas se copian a `~/MonitorEO/capas` y siguen
-ahí la próxima vez.
+polígono (`nombre`, `name`, `id`...), se usa para etiquetarlos. Las áreas de estudio se copian a `~/MonitorEO/capas`
+y siguen ahí la próxima vez.
 
 ### Resultados
 
