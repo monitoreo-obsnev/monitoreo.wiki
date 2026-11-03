@@ -260,7 +260,9 @@ al terminar el resultado (tarda unos segundos). Si el periodo es de más de un a
 año** (la mediana de varios años de imágenes tarda minutos en dibujarse), con la escala de colores fija de la
 variable; el de unas estadísticas es el mapa del que se han calculado. Con una **tendencia** (Mann-Kendall y Sen), el
 mapa es el de la **tendencia en cada píxel**: la pendiente de Sen por año (en verde, sube; en rojo, baja), con una
-escala fija de ±2 % del rango de la variable por año. Si hay varios mapas, se elige en **Mapa** (cada uno con el
+escala fija de ±2 % del rango de la variable por año. Una tendencia sobre un área sale siempre completa, aunque pidas
+solo la de cada píxel: la tabla (pendiente de Sen, τ de Kendall y p-valor de cada mes o parte del año, para toda el
+área), su gráfica y el mapa de cada píxel. Si hay varios mapas, se elige en **Mapa** (cada uno con el
 título de su resultado, que lleva el área) o con **Ver en el mapa** en la tarjeta.
 
 En **Fecha** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie
