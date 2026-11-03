@@ -26,8 +26,6 @@ actualizar, instala el zip de la nueva versión encima.
 
 De arriba abajo:
 
-- **Dónde se calcula**: en la nube de Google (Earth Engine) o en este ordenador, y qué credenciales hacen falta
-  (ver [abajo](#dónde-se-calcula)).
 - **Google Earth Engine**: el proyecto de Google Cloud, **Conectar** y **Autenticar…**.
 - **Región**: sobre qué se calcula.
 - **Variable**: variable y sensor, periodo, otro periodo para comparar, temporada y filtros por píxel.
@@ -46,32 +44,6 @@ varios a la vez. Los avisos salen en la barra de mensajes, sobre el mapa, y qued
 registro**.
 
 <br clear="right">
-
-## Dónde se calcula
-
-La primera caja del panel elige dónde se hacen los cálculos, y la línea de debajo dice siempre dónde se van a hacer y
-qué credenciales necesitan:
-
-| | En la nube de Google (Earth Engine) | En este ordenador (sin cuenta) |
-|---|---|---|
-| Credenciales | tu cuenta de Google con acceso a Earth Engine (**Autenticar…**) y un proyecto de Google Cloud registrado en Earth Engine | ninguna |
-| Datos | el catálogo de Earth Engine | los datos abiertos de [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com) |
-| Variables | Sentinel-2, Landsat y MODIS | Sentinel-2 y Landsat |
-| Regiones | todas | una capa o la extensión del mapa |
-| Cálculos | todos | series temporales y mapas |
-
-En este ordenador, el plugin lee de cada imagen solo los píxeles de la región y hace el cálculo en tu ordenador, con
-las mismas variables, filtros, pasos y métricas que en Earth Engine. Antes de cada cálculo dice en la barra de
-mensajes cuántas imágenes y megas va a leer, y si son más de 1000 MB pregunta antes de empezar. Las cajas y opciones
-que solo funcionan con Earth Engine (tendencias, comparación de periodos, Cloud Score+, exportaciones, áreas
-protegidas, ecorregiones y MODIS) se desactivan. Para un área protegida, descarga su polígono de
-[protectedplanet.net](https://www.protectedplanet.net) y úsalo como capa.
-
-Con las mismas imágenes da los mismos valores que Earth Engine, con tres diferencias: las nubes de Sentinel-2 se
-quitan con la clasificación SCL, Sentinel-2 antes del 25 de enero de 2022 difiere en torno a 0,01 de NDVI (Planetary
-Computer tiene otros procesados de esas imágenes) y a Planetary Computer le faltan algunas imágenes. Los cálculos
-largos tardan más que en Earth Engine, porque las imágenes se leen por internet: un año de Sentinel-2 a 10 m sobre
-80 km² tarda unos 20 segundos.
 
 ## Tutorial: el NDVI del Parque Nacional de Sierra Nevada
 

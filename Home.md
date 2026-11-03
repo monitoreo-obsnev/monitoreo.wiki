@@ -54,7 +54,8 @@ rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a G
    o [R](R).
 5. Si algo falla: [Problemas frecuentes](Problemas-frecuentes).
 
-El código está en el [repositorio](https://github.com/monitoreo-obsnev/monitoreo); las dudas y errores, en sus
+El código está en el [repositorio](https://github.com/monitoreo-obsnev/monitoreo) (cómo está organizado y cómo se
+prueba y se publica: [Desarrollo](Desarrollo)); las dudas y errores, en sus
 [issues](https://github.com/monitoreo-obsnev/monitoreo/issues).
 
 ## Cómo citar
@@ -68,7 +69,9 @@ Si usas MonitorEO en un trabajo, cítalo con su DOI de Zenodo, que lleva siempre
 
 Cada versión tiene además su propio DOI, en su página de [Zenodo](https://doi.org/10.5281/zenodo.23814894), para
 citar exactamente la que usaste. El [repositorio](https://github.com/monitoreo-obsnev/monitoreo) da la cita en APA y
-BibTeX en «Cite this repository». Los informes del [visor de resultados](Visor-de-resultados) se citan aparte: cada
+BibTeX en «Cite this repository». Las herramientas dan la misma cita: `monitoreo about`, la herramienta `about` del
+servidor MCP, `mo_about()` y `citation("monitoreo")` en R, «Acerca de MonitorEO» en el plugin de QGIS y en la app de
+Earth Engine, y el pie del visor de resultados. Los informes del [visor de resultados](Visor-de-resultados) se citan aparte: cada
 uno dice cómo.
 
 ## Agradecimientos
@@ -90,4 +93,6 @@ Los logotipos de las entidades financiadoras están al pie de cada página.
 ## Licencia
 
 Copyright (C) 2026 OBSNEV, Universidad de Granada.
-[GNU General Public License v3.0 o posterior](https://github.com/monitoreo-obsnev/monitoreo/blob/main/LICENSE).
+[GNU General Public License v3.0 o posterior](https://github.com/monitoreo-obsnev/monitoreo/blob/main/LICENSE): se
+puede usar, modificar y redistribuir, también con fines comerciales, manteniendo los avisos de autoría y con la misma
+licencia (detalles en [Desarrollo](Desarrollo#licencia)).

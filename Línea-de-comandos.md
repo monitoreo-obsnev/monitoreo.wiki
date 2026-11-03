@@ -66,6 +66,25 @@ NDVI Modis | 2023-01-01 / 2023-12-31 | monthly mean, spatial mean | scale 250 m 
 Opciones: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (en el tiempo: `mean`, `median`, `max`,
 `p95`...), `--stat` (sobre la región), `--scale` (píxel en metros), `--csv` y `--png`.
 
+## Mapa en GeoTIFF
+
+La mediana del NDVI de Sentinel-2 del verano de 2023 en un círculo de 1,5 km de radio en Sierra Nevada, a la
+resolución de los datos (10 m):
+
+```bash
+monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "buffer": 1500}' \
+    --start 2023-06-01 --end 2023-08-31 --out ndvi_verano.tif
+```
+
+```
+ndvi_verano.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 pixels of 10 m | 19 images | p5-p95 0.2322 to 0.8115 [unitless]
+```
+
+Opciones: `--metric` (`median` por defecto), `--temporal` y `--interannual` (la métrica de cada año y después entre
+años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros) y `--out`. Es
+`download_image` de [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes, mejor
+exportadas a Google Drive.
+
 ## Tendencias y comparación de periodos
 
 La tendencia de la temperatura de superficie media anual de Doñana de 2005 a 2024:
@@ -109,21 +128,6 @@ monitoreo download receta.yaml --area '{"wdpa_id": 389011}' --out variables --on
 Opciones: `--layer` (capa del fichero), `--only study|ecoregion`, `--overwrite`, `--drive` (todo vía Google Drive),
 `--drive-dir` (carpeta local de Google Drive), `--no-wait` (no esperar a las exportaciones: se importan al repetir la
 orden), `--tile` y `--workers`.
-
-## Sin Earth Engine: en tu ordenador
-
-Antes de calcular, cada orden dice dónde lo hace y qué credenciales necesita. `series` e `image` (un mapa en GeoTIFF)
-calculan en tu ordenador con `--local`, sin cuenta ni credenciales, con los datos abiertos de Microsoft Planetary
-Computer (Sentinel-2 y Landsat; regiones `bbox`, `point`, `geojson` o `file`), y dicen además cuántas imágenes y
-megas van a leer. `--plan` dice solo eso, sin calcular:
-
-```bash
-monitoreo series NDVI --sensor Sentinel-2 --region '{"bbox": [-3.62, 36.86, -3.50, 36.93]}' --start 2024-06-01 --end 2024-07-31 --local --plan
-# Computing on this computer, with Microsoft Planetary Computer (...); credentials: none. 13 images, about 46.6 MB to read. ...
-monitoreo image NDVI --sensor Landsat --region '{"file": "zona.gpkg"}' --start 2024-06-01 --end 2024-08-31 --local --out ndvi.tif
-```
-
-Ver [Python](Python#14-sin-earth-engine-en-tu-ordenador) para las diferencias con Earth Engine.
 
 ## Otras órdenes
 

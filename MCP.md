@@ -147,10 +147,6 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 - Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual, o la exportación a Google Drive.
 - Pide el CSV para comprobar los datos y para usarlos en otros programas.
 - Si un valor llama la atención, pregunta cuántas imágenes y píxeles válidos tiene (`n_images`, `n_pixels`).
-- Todo se calcula en tu cuenta de Earth Engine, salvo que pidas calcular **en tu ordenador**: `time_series` y
-  `download_image` de Sentinel-2 y Landsat con `where: "local"`, sin cuenta ni credenciales, con los datos abiertos de
-  Microsoft Planetary Computer. El asistente debe decirte antes dónde va a calcular y qué credenciales hacen falta y,
-  en tu ordenador, cuántas imágenes y megas va a leer (la herramienta `plan`); cada respuesta dice dónde se calculó.
 - Los filtros por píxel están activados por defecto. Para el NDSI pide que no quite la nieve y para el NDWI, que no
   quite el agua (ver [Conceptos](Conceptos#filtros-por-píxel)).
 
@@ -159,14 +155,13 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 | Herramienta | Qué hace |
 |---|---|
 | `about` | Qué es MonitorEO-OBSNEV y quién lo financia |
-| `plan` | Dónde se calcula, qué credenciales necesita y, en tu ordenador, cuántas imágenes y megas lee |
 | `connect` | Conecta con otro proyecto de Earth Engine |
 | `list_variables`, `describe_variable` | Variables del catálogo y sus detalles |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID |
-| `time_series` | Serie temporal (tabla, CSV y gráfica); en tu ordenador con `where: "local"` |
+| `time_series` | Serie temporal (tabla, CSV y gráfica) |
 | `map_layer` | Mapa: URL de teselas y vista previa |
 | `region_stats` | Estadísticas de un mapa en cada polígono |
-| `download_image` | Mapa en GeoTIFF en el ordenador; calculado en él con `where: "local"` |
+| `download_image` | Mapa en GeoTIFF en el ordenador |
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |
 | `trend_table`, `trend_map`, `download_trend` | Tendencias estacionales: tabla, mapa de teselas y GeoTIFF |
 | `compare_series`, `compare_map`, `download_comparison` | Comparación de dos periodos: tabla, mapa y GeoTIFF |

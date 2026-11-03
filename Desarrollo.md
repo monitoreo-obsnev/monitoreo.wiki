@@ -1,0 +1,104 @@
+# Desarrollo
+
+Para quien cambia el código de MonitorEO o publica sus versiones. Para usar las herramientas, empieza por
+[Primeros pasos](Primeros-pasos).
+
+## Dónde está cada herramienta
+
+Todas usan **las mismas funciones** (`monitoreo.services`), así que el mismo cálculo da el mismo resultado en todas;
+la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
+
+| Herramienta | Carpeta del [repositorio](https://github.com/monitoreo-obsnev/monitoreo) | Manual |
+|---|---|---|
+| App de Earth Engine | `gee` | [App de Earth Engine](App-de-Earth-Engine) |
+| Paquete de Python `monitoreo` y línea de comandos | `src/monitoreo` (`cli.py`) | [Python](Python), [Línea de comandos](Línea-de-comandos) |
+| Plugin de QGIS **MonitorEO** | `qgis/monitoreo_qgis` | [QGIS](QGIS) |
+| Servidor MCP | `src/monitoreo/mcp_server.py` | [MCP](MCP) |
+| Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
+| Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
+
+Todo se calcula en Google Earth Engine, con la cuenta y el proyecto de cada usuario (la app, con el proyecto de
+MonitorEO): no hay servidor que alojar.
+
+## Catálogo
+
+`src/monitoreo/catalog.json` es el catálogo de variables y se mantiene a mano en este repositorio: colección,
+fórmula, escala y desplazamiento de las bandas, unidad, bandas de calidad y rampa de colores de cada una.
+`catalog.EXTRA` añade el NBR de Sentinel-2 y Landsat (incendios). La app de Earth Engine lleva una copia, que escribe
+`gee/build.py`.
+
+Detalles del cálculo, en el código:
+
+- `FIXES` en `catalog.py`: la escala del LAI de MCD15A3H es 0.1, no 0.01.
+- La escala y el desplazamiento de las bandas se aplican antes de la fórmula (EVI, el albedo y la clorofila de
+  Sentinel-2 necesitan reflectancias, no las bandas sin escalar).
+- Los nombres de banda de las fórmulas se comparan sin mayúsculas (`LST_day_1km` de las entradas 15 y 16).
+- Los valores de bandera de MODIS (p. ej. 250 = nube en `NDSI_Snow_Cover`) se descartan siempre.
+- Landsat 7 solo se usa hasta el 31-5-2003, como dice el catálogo.
+- WDPA cambió su esquema en Earth Engine: el ID es ahora `SITE_ID` (antes `WDPAID`).
+
+## Pruebas
+
+```bash
+pytest tests/test_offline.py tests/test_publish.py   # sin Earth Engine ni red
+EE_PROJECT=mi-proyecto pytest -m ee                  # con Earth Engine (la app de gee, con npm install en gee)
+```
+
+Las pruebas usan el código de `src/` del clon aunque el entorno tenga instalada la versión de GitHub. Si hay paquetes
+instalados con `pip install --user`, añade `PYTHONNOUSERSITE=1` (ver [Problemas frecuentes](Problemas-frecuentes)).
+
+Para probar la línea de comandos o el servidor MCP con cambios sin publicar:
+`PYTHONPATH=src python -m monitoreo.cli mcp --no-update` (o `pip install -e .` en un entorno aparte, que ni
+`monitoreo mcp` ni eHabitat+ actualizan).
+
+## Plugin de QGIS
+
+**Generar el zip** a mano: `python qgis/build_plugin.py` (descarga las dependencias, así que necesita
+internet; queda en `dist/`). El zip lleva dentro `monitoreo` y la librería de Earth Engine con sus dependencias
+(Python puro, válido en Windows, macOS y Linux). Con `bandit` y `detect-secrets` instalados, lo analiza como
+plugins.qgis.org y falla si el plugin o `monitoreo` tienen algún hallazgo.
+
+**Probarlo sin ventana** con el Python de QGIS (calcula en Earth Engine):
+
+```bash
+PYTHONNOUSERSITE=1 EE_PROJECT=mi-proyecto /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
+```
+
+**Publicar una versión**:
+
+1. Sube `version=` en `qgis/monitoreo_qgis/metadata.txt`, haz commit y push.
+2. Publica una release en GitHub (*Releases > Draft a new release*, etiqueta nueva con esa versión, p. ej. `v0.3.7`,
+   *Publish release*). También vale subir la etiqueta desde GitHub Desktop (*History*, botón derecho sobre el commit,
+   *Create Tag…*, *Push origin*): el flujo crea la release.
+3. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub,
+   lo adjunta a la release y, si el repositorio tiene el secreto `QGIS_PLUGINS_TOKEN`, lo sube a
+   [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), donde pasa el análisis de seguridad y la
+   aprobación antes de publicarse. Falla si la etiqueta no coincide con `version=` (`0.2` y `v0.2.0` valen para
+   `0.2.0`).
+
+Para adjuntar el zip a una release que ya existe: *Actions > Plugin de QGIS > Run workflow*, con su etiqueta.
+
+## Paquetes de Python y R
+
+La versión está en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION`. Se instalan desde
+GitHub (rama `main` o una etiqueta), así que basta con subir el cambio; el servidor MCP se actualiza solo a la
+última versión de GitHub cada vez que arranca ([MCP](MCP#siempre-la-última-versión)).
+
+## App de Earth Engine y visor de resultados
+
+- La app se genera con `gee/build.py` y se publica desde el Code Editor: ver
+  [App de Earth Engine](App-de-Earth-Engine#para-los-administradores).
+- El visor es una carpeta estática que escribe `monitoreo publish`: ver
+  [Visor de resultados](Visor-de-resultados#mantenimiento).
+
+## Licencia
+
+Copyright (C) 2026 OBSNEV, Universidad de Granada.
+
+[GNU General Public License v3.0 o posterior](https://www.gnu.org/licenses/gpl-3.0.html) (GPL-3.0-or-later; texto
+completo en [`LICENSE`](https://github.com/monitoreo-obsnev/monitoreo/blob/main/LICENSE)): se puede usar, copiar,
+modificar y redistribuir, también con fines comerciales, manteniendo los avisos de autoría (MonitorEO, OBSNEV,
+Universidad de Granada) y distribuyendo las versiones modificadas con la misma licencia y su código fuente. Es la
+licencia de los plugins de QGIS (QGIS es GPL v2 o posterior) y admite las librerías con licencia Apache 2.0 que lleva
+el plugin (earthengine-api y las de Google). Los datos y mapas del visor de resultados tienen su propia licencia
+([CC BY 4.0](Visor-de-resultados) por defecto).
