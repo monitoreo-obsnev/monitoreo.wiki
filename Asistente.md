@@ -247,6 +247,10 @@ tiene ningún texto del modelo ni interpretación de los resultados.
 
 **Nueva consulta** empieza otra conversación. Los archivos de los resultados se quedan en `~/MonitorEO`.
 
+Si cierras la pestaña o el navegador mientras calcula, el cálculo sigue. Al abrir el asistente otra vez (doble clic en
+**Asistente de MonitorEO** del Escritorio), la página muestra toda la conversación, con lo que esté en marcha y los
+resultados que hayan llegado mientras tanto.
+
 ## Límites
 
 - **El modelo es pequeño y a veces se equivoca**: lee mal una lista, pide permiso para algo que podría hacer, nombra

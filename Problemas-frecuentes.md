@@ -81,6 +81,11 @@ falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otr
 **Al cerrar la ventana del asistente se cierra la página.** Es así: la ventana es el asistente. Déjala abierta (puedes
 minimizarla) mientras lo usas, y ciérralo con **Cerrar el asistente**, arriba a la derecha de la página.
 
+**El asistente hace algo raro o falla una y otra vez.** Cada llamada del modelo a una herramienta, con su respuesta o
+su error, queda en `MonitorEO/assistant.log`: adjúntalo al escribir a OBSNEV o en un
+[issue](https://github.com/monitoreo-obsnev/monitoreo/issues). Sale lo que se ha pedido (regiones, fechas), no los
+valores de los resultados.
+
 **El asistente no responde a una pregunta sobre MonitorEO.** Necesita el manual, que descarga de GitHub la primera vez:
 con conexión, vuelve a preguntar. Si el manual no lo dice, el asistente lo dice; la wiki entera está en
 https://github.com/monitoreo-obsnev/monitoreo/wiki.
