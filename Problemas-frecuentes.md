@@ -78,8 +78,8 @@ Sistema > Privacidad y seguridad** y pulsar **Abrir igualmente**, con la contras
 **El instalador se para con un ERROR.** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
 falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otra vez.
 
-**Al cerrar la ventana se cierra el asistente.** Es así, como con **Cerrar el asistente**: lo que esté calculando se
-para. Minimízala mientras esperas un cálculo largo.
+**Al cerrar la ventana se cierra el asistente.** Es así: la ventana es el asistente. Si está calculando, antes
+pregunta, porque el cálculo se perdería; minimízala mientras esperas un cálculo largo.
 
 **El asistente no se abre con el doble clic.** Espera un minuto: si hay una versión nueva, antes la instala (se ve la
 ventanita **Actualizando MonitorEO…**). Si no se abre, sus mensajes están en `MonitorEO/assistant-output.log`:

@@ -67,8 +67,8 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    escribir nada.
 4. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **Asistente de MonitorEO** (una
    app en macOS, un acceso directo en Windows) para abrirlo otra vez con doble clic, sin Terminal ni consola. La
-   ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana o pulsa **Cerrar el
-   asistente**, arriba a la derecha.
+   ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana (o, en macOS, `Cmd+Q`): se
+   cierra también el motor de los modelos. Si está calculando, antes pregunta, porque el cálculo se perdería.
 5. En **Configuración**, la primera vez:
    - **Iniciar sesión con Google**: abre el navegador para iniciar sesión, como `earthengine authenticate`. Se hace
      una vez por ordenador y vale también para QGIS, Python, R y el MCP.
@@ -124,7 +124,8 @@ monitoreo assistant
 ```
 
 Se abre en su ventana (con [pywebview](https://pywebview.flowrl.com), que va en el entorno); si el ordenador no puede
-abrirla, en el navegador. Para cerrarlo, cierra la ventana, pulsa **Cerrar el asistente** o `Ctrl+C` en la terminal.
+abrirla, en el navegador. Para cerrarlo, cierra la ventana o pulsa `Ctrl+C` en la terminal; en el navegador, con
+**Cerrar el asistente**, arriba a la derecha (cerrar la pestaña no lo cierra).
 
 ### El motor de los modelos (Ollama)
 
@@ -300,7 +301,7 @@ tiene ningún texto del modelo ni interpretación de los resultados.
 
 Con `--browser`, si cierras la pestaña o el navegador mientras calcula, el cálculo sigue: al abrir el asistente otra
 vez, la página muestra toda la conversación, con lo que esté en marcha y los resultados que hayan llegado mientras
-tanto. En su ventana, cerrarla cierra el asistente (como **Cerrar el asistente**).
+tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes pregunta).
 
 ## Límites
 

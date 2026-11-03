@@ -65,7 +65,8 @@ en el mismo fichero y se actualizan con el paquete.
 
 La página se abre en una ventana propia con [pywebview](https://pywebview.flowrl.com) (WebKit en macOS, WebView2 en
 Windows, GTK o Qt en Linux): `run` arranca el servidor en un hilo y la ventana en el principal, y cerrarla para el
-servidor; sin pywebview, o si no puede abrirla, usa el navegador (`--browser` lo fuerza). La actualización al
+servidor (si hay un cálculo en marcha, pywebview pregunta antes: el evento `closing` pone `confirm_close`, y
+`WINDOW_TEXTS` traduce la pregunta y el menú de macOS; la página no muestra entonces **Cerrar el asistente**); sin pywebview, o si no puede abrirla, usa el navegador (`--browser` lo fuerza). La actualización al
 arrancar (`_update_in_window` en `cli.py`) muestra una ventanita mientras pip instala y después arranca el asistente
 en otro proceso, porque pywebview solo arranca una vez en cada uno. Los mapas de la página usan
 [Leaflet](https://leafletjs.com) 1.9.4, copiado en `ui/vendor/leaflet` (licencia BSD-2) para que funcione sin
