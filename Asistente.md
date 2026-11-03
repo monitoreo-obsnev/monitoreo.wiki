@@ -1,8 +1,8 @@
 # Asistente para gestores
 
 El asistente es una forma más sencilla de usar el [servidor MCP](MCP): un chat en el navegador, en tu ordenador, con
-un modelo de lenguaje abierto que funciona en el propio ordenador ([Ollama](https://ollama.com)), sin Claude ni otro
-servicio de IA. Le pides en lenguaje natural lo que quieres calcular, por ejemplo *"Serie mensual del NDVI en el
+un modelo de lenguaje abierto que funciona en el propio ordenador (con [Ollama](https://ollama.com), que el asistente
+instala solo), sin Claude ni otro servicio de IA. Le pides en lenguaje natural lo que quieres calcular, por ejemplo *"Serie mensual del NDVI en el
 Parque Nacional de Doñana en 2024"*. El asistente busca el área, elige la variable y el sensor, lanza el cálculo y
 reúne los resultados en un informe para imprimir o guardar en PDF.
 
@@ -20,7 +20,7 @@ pensado:
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
 | Herramientas | Las de cálculo en pantalla y la búsqueda de áreas | Todas, también descargas de GeoTIFF y exportaciones a Drive |
-| Instalación | Paquete de Python y Ollama | Paquete de Python y un cliente MCP |
+| Instalación | Paquete de Python (el asistente descarga el resto la primera vez) | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
 
@@ -39,10 +39,7 @@ La página lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 2. **El paquete de Python** con el entorno de conda: ver
    [Primeros pasos](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r). El entorno trae GDAL, que hace falta
    para leer tus capas.
-3. **Ollama**, aparte: no viene con MonitorEO. Descarga el instalador de [ollama.com](https://ollama.com/download)
-   (macOS, Windows y Linux), instálalo y ábrelo; se queda funcionando en segundo plano. Se instala una vez por
-   ordenador.
-4. **Arranca el asistente**:
+3. **Arranca el asistente**:
 
    ```bash
    conda activate monitoreo
@@ -51,20 +48,37 @@ La página lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 
    Se abre en el navegador. Para cerrarlo, `Ctrl+C` en la terminal.
 
-5. En **Configuración**, la primera vez:
+4. En **Configuración**, la primera vez:
    - **Iniciar sesión con Google**: abre el navegador para iniciar sesión, como `earthengine authenticate`. Se hace
      una vez por ordenador y vale también para QGIS, Python, R y el MCP.
    - **Proyecto de Google Cloud**: el de tu cuenta registrado en Earth Engine (el que ves arriba a la derecha en el
      Code Editor). Escríbelo y pulsa **Guardar**.
-   - **Modelo de lenguaje**: pulsa **Descargar** para bajar el modelo con Ollama, una vez. Por defecto es
-     `qwen3:8b`, de unos 5 GB.
+   - **Modelo de lenguaje**: pulsa **Instalar**. El asistente descarga el modelo (`qwen3:8b`, unos 5 GB) y el motor
+     que lo hace funcionar, Ollama (0,2 GB en macOS y 1,5 GB en Windows y Linux).
 
    Cuando está todo, la configuración se pliega y dice «todo listo». Se guarda en `~/MonitorEO/assistant.json`.
+
+> **La primera vez hay que descargar unos 5 GB** (5,4 GB en macOS y 6,7 GB en Windows y Linux, con el motor), así que
+> conviene una buena conexión. **Solo ocurre la primera vez**: después el asistente arranca sin descargar nada, salvo
+> las actualizaciones de MonitorEO, que son pequeñas.
+
+### El motor de los modelos (Ollama)
+
+El asistente usa [Ollama](https://ollama.com), un programa abierto que hace funcionar modelos de lenguaje en el
+ordenador:
+
+- Si ya tienes Ollama instalado (su aplicación, abierta o no), usa ese y sus modelos.
+- Si no, **Instalar** descarga la versión oficial de Ollama de GitHub, comprueba que es la publicada (su SHA-256) y
+  la guarda en `~/MonitorEO/ollama`, sin permisos de administrador ni instalar nada en el sistema. El asistente la
+  arranca al abrirse y la para al cerrarse.
+
+Los modelos se guardan donde los guarda Ollama (`~/.ollama/models`), así que también los aprovecha una aplicación de
+Ollama que instales más adelante. La versión de Ollama la fija MonitorEO y se actualiza con él.
 
 ### Qué modelo
 
 Cualquier modelo de [Ollama](https://ollama.com/library) que use herramientas sirve: escribe su nombre junto a
-**Descargar**.
+**Descargar** (o **Instalar**, la primera vez).
 
 | Modelo | Descarga | Comentario |
 |---|---|---|
@@ -76,8 +90,8 @@ Conviene un ordenador con 16 GB de memoria para `qwen3:8b`.
 
 ### Ollama en un servidor
 
-Si Ollama funciona en otro ordenador (por ejemplo, un servidor de tu organización para que los gestores no tengan
-que instalarlo), cambia `"ollama"` en `~/MonitorEO/assistant.json` por su dirección, p. ej.
+Si Ollama funciona en otro ordenador (por ejemplo, un servidor de tu organización, para no descargar los modelos en
+cada ordenador), cambia `"ollama": "auto"` en `~/MonitorEO/assistant.json` por su dirección, p. ej.
 `"ollama": "http://servidor:11434"`. El texto de la conversación viaja entonces a ese servidor; los cálculos siguen
 siendo con tu cuenta de Earth Engine.
 

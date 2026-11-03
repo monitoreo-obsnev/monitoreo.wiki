@@ -67,12 +67,16 @@ Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; e
 
 ## Asistente
 
-**«Ollama no responde en http://localhost:11434».** Ollama no está instalado o no está abierto. Instálalo desde
-[ollama.com](https://ollama.com/download) y ábrelo: en macOS queda en la barra de menús; en Windows, en la bandeja del
-sistema. Después recarga la página.
+**El modelo sale «sin descargar».** Pulsa **Instalar** (o **Descargar**) en la configuración: la primera vez descarga
+unos 5 GB. Si la descarga falla, comprueba la conexión y el espacio libre en disco (al menos 10 GB) y pulsa otra vez (el
+modelo sigue donde se quedó).
 
-**El modelo sale «sin descargar».** Pulsa **Descargar** en la configuración (unos 5 GB la primera vez). Si la descarga
-falla, comprueba la conexión y el espacio libre en disco.
+**«Ollama no arranca».** El registro del motor está en `~/MonitorEO/ollama/ollama.log`. Si ya tienes la aplicación de
+Ollama, ábrela y recarga la página: el asistente la usará. En un sistema para el que MonitorEO no tiene Ollama (p. ej.
+Windows en ARM), instálalo desde [ollama.com](https://ollama.com/download).
+
+**«Ollama no responde en http://servidor:11434».** Con un Ollama en otro ordenador (`"ollama"` en
+`~/MonitorEO/assistant.json`), comprueba que ese servidor está encendido y accesible.
 
 **«Antes de calcular, inicia sesión…» o «…escribe tu proyecto».** Completa la configuración: **Iniciar sesión con
 Google** y el proyecto de Google Cloud registrado en Earth Engine, con **Guardar**.

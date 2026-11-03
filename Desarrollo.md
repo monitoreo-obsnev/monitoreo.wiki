@@ -14,7 +14,7 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Paquete de Python `monitoreo` y línea de comandos | `src/monitoreo` (`cli.py`) | [Python](Python), [Línea de comandos](Línea-de-comandos) |
 | Plugin de QGIS **MonitorEO** | `qgis/monitoreo_qgis` | [QGIS](QGIS) |
 | Servidor MCP | `src/monitoreo/mcp_server.py` | [MCP](MCP) |
-| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web y cliente del MCP), `ui/assistant.html` (la página) y `report.py` (el informe) | [Asistente](Asistente) |
+| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web y cliente del MCP), `ui/assistant.html` (la página), `report.py` (el informe) y `engine.py` (Ollama) | [Asistente](Asistente) |
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
 
@@ -57,6 +57,11 @@ En el asistente, el modelo solo ve las respuestas de `list_variables`, `describe
 y al informe, y el modelo recibe un acuse sin valores. `tests/test_assistant.py` lo comprueba con un modelo de
 prueba. Las instrucciones del modelo (`PROMPT`, con la guía de sensores y la lista de variables del catálogo) están
 en el mismo fichero y se actualizan con el paquete.
+
+La versión de Ollama que instala el asistente es `OLLAMA` en `engine.py`, con el tamaño y el SHA-256 del fichero de
+cada sistema en `ASSETS` (el `digest` de cada fichero en
+`https://api.github.com/repos/ollama/ollama/releases/tags/<versión>`). Quien ya tiene instalada otra versión la sigue
+usando (`Engine.installed`); la nueva se descarga cuando no hay ninguna.
 
 ## Plugin de QGIS
 
