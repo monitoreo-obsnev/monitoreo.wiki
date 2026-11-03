@@ -1,10 +1,11 @@
 # Asistente para gestores
 
-El asistente es una forma más sencilla de usar el [servidor MCP](MCP): un chat en el navegador, en tu ordenador, con
-un modelo de lenguaje abierto que funciona en el propio ordenador (con [Ollama](https://ollama.com), que el asistente
+El asistente es una forma más sencilla de usar el [servidor MCP](MCP): un chat en una ventana propia, en tu
+ordenador, con un modelo de lenguaje abierto que funciona en el propio ordenador (con [Ollama](https://ollama.com), que el asistente
 instala solo), sin Claude ni otro servicio de IA. Le pides en lenguaje natural lo que quieres calcular, por ejemplo *"Serie mensual del NDVI en el
-Parque Nacional de Doñana en 2024"*. El asistente busca el área, elige la variable y el sensor, lanza el cálculo y
-reúne los resultados en un informe para imprimir o guardar en PDF.
+Parque Nacional de Doñana en 2024"*. El asistente busca el área, elige la variable y el sensor, lanza el cálculo,
+muestra los mapas de Earth Engine (pinchando en un píxel, su valor y su serie temporal) y reúne los resultados en un
+informe para imprimir o guardar en PDF.
 
 **El asistente no interpreta los resultados.** Las cifras, gráficas y mapas van directamente a tu pantalla y al
 informe. Al modelo solo le llega un acuse de recibo ("calculado y mostrado"), sin los valores, así que no puede
@@ -33,7 +34,7 @@ pensado:
 - **El modelo de lenguaje**, en tu ordenador. Solo recibe el texto de la conversación.
 - **Tus áreas de estudio** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
 
-La página lo recuerda en su cabecera, con el proyecto y el modelo que usa.
+La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 
 ## Instalación
 
@@ -55,7 +56,7 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
 
      <img src="images/asistente-mac-2-orden.png" width="600" alt="Paso 2: en la ventana del Terminal se pega la orden de instalación con Cmd y V, detrás de usuario@Mac ~ %, y se pulsa Intro">
 
-     <img src="images/asistente-mac-3-listo.png" width="600" alt="Paso 3: el Terminal muestra los pasos 1/3, 2/3 y 3/3 y termina con Listo; el asistente se abre en el navegador y la ventana debe quedar abierta">
+     <img src="images/asistente-mac-3-listo.png" width="600" alt="Paso 3: el Terminal muestra los pasos 1/3, 2/3 y 3/3 y termina con Listo; el asistente se abre en su ventana y el Terminal ya se puede cerrar">
    - **Windows 10 u 11**: descarga
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), ábrelo y haz doble clic en
      **Instalar el asistente de MonitorEO**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:
@@ -64,9 +65,10 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    Se abre una ventana que va contando lo que hace. Descarga e instala Python, Earth Engine, GDAL y MonitorEO en la
    carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco; en un Mac, un minuto). No hay que
    escribir nada.
-4. Al terminar se abre el asistente en el navegador, y en el **Escritorio** queda **Asistente de MonitorEO** para
-   abrirlo otra vez. Su ventana tiene que seguir abierta mientras lo usas. Para cerrar el asistente, pulsa **Cerrar
-   el asistente**, arriba a la derecha de la página (o cierra esa ventana).
+4. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **Asistente de MonitorEO** (una
+   app en macOS, un acceso directo en Windows) para abrirlo otra vez con doble clic, sin Terminal ni consola. La
+   ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana o pulsa **Cerrar el
+   asistente**, arriba a la derecha.
 5. En **Configuración**, la primera vez:
    - **Iniciar sesión con Google**: abre el navegador para iniciar sesión, como `earthengine authenticate`. Se hace
      una vez por ordenador y vale también para QGIS, Python, R y el MCP.
@@ -107,8 +109,8 @@ Todo queda en tu carpeta de usuario, sin tocar el sistema:
 | `.ollama/models` | Los modelos de lenguaje (unos 5 GB) |
 | `MonitorEO` | Además: la configuración (`assistant.json`), tus áreas de estudio (`capas`), los informes (`informes`) y los resultados |
 
-Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` y `.ollama`, y el acceso del
-Escritorio (los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
+Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` y `.ollama`, y
+**Asistente de MonitorEO** del Escritorio (los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
 borra `MonitorEO/entorno` y abre otra vez el instalador.
 
 ### Con el entorno de conda
@@ -121,7 +123,8 @@ conda activate monitoreo
 monitoreo assistant
 ```
 
-Para cerrarlo, **Cerrar el asistente** en la página o `Ctrl+C` en la terminal.
+Se abre en su ventana (con [pywebview](https://pywebview.flowrl.com), que va en el entorno); si el ordenador no puede
+abrirla, en el navegador. Para cerrarlo, cierra la ventana, pulsa **Cerrar el asistente** o `Ctrl+C` en la terminal.
 
 ### El motor de los modelos (Ollama)
 
@@ -162,24 +165,30 @@ siendo con tu cuenta de Earth Engine.
 ### Siempre la última versión
 
 Como `monitoreo mcp`, al arrancar `monitoreo assistant` comprueba si hay una versión más reciente en GitHub y, si la
-hay, la instala y arranca con ella. Sin conexión, arranca con la instalada.
+hay, la instala y arranca con ella; mientras tanto (un minuto) se ve una ventanita **Actualizando MonitorEO…**. Sin
+conexión, arranca con la instalada.
 
 Mientras está abierto, lo comprueba también cada 6 horas: si sale una versión nueva, aparece arriba el botón
-**Actualizar MonitorEO**. Al pulsarlo, la instala, el asistente se reinicia y la página se recarga sola (en un minuto).
-Se pierde la conversación de la página, pero no los resultados, las capas ni los informes, que están en la carpeta
+**Actualizar MonitorEO**. Al pulsarlo, la instala y el asistente se reinicia solo (en un minuto: su ventana se cierra
+y se vuelve a abrir). Se pierde la conversación, pero no los resultados, las capas ni los informes, que están en la carpeta
 `MonitorEO`.
 
 ```bash
 monitoreo assistant --no-update     # sin comprobar la versión
 monitoreo assistant --port 8800     # en otro puerto (por defecto, 8765)
-monitoreo assistant --no-browser    # sin abrir el navegador
+monitoreo assistant --browser       # en el navegador, en vez de en su ventana
+monitoreo assistant --no-browser    # sin abrir ni la ventana ni el navegador (solo el servidor)
 ```
 
-Si ya está abierto, `monitoreo assistant` solo abre la página otra vez.
+Si ya está abierto, `monitoreo assistant` (o el doble clic en el Escritorio) no arranca otro: muestra el que está
+abierto.
 
 ## Uso
 
-Escribe en la caja de abajo (Intro para enviar) o pulsa uno de los ejemplos de la página. Más ejemplos:
+La ventana tiene dos partes: a la izquierda, la **conversación**; a la derecha, los **resultados**, con el mapa
+arriba. En una ventana estrecha, las dos partes van en pestañas (**Conversación** y **Resultados**).
+
+Escribe en la caja de abajo (Intro para enviar) o pulsa uno de los ejemplos. Más ejemplos:
 
 - *"¿Qué sensor me conviene para seguir la vegetación de una finca pequeña desde 2015?"* (consejo, sin calcular)
 - *"Serie anual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada de 2019 a 2024"*
@@ -238,22 +247,44 @@ del mapa en la tarjeta y en el informe. Las regiones grandes se descargan con p�
 m"*) o se exportan a Google Drive. Revisa **Cómo se calcula** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 
+### Mapas
+
+Los mapas que sirve Earth Engine (el de una variable, el de tendencia o el de la comparación de dos periodos) se ven
+en grande arriba de los resultados, con zoom y desplazamiento. Si hay varios, se elige en **Mapa**. También se
+elige:
+
+- **Fondo**: **Mapa (OpenStreetMap)**; **Sentinel-2 sin nubes (EOX, todo el mundo)**, el mosaico de Sentinel-2 de
+  2023 de EOX, que sirve de ortofoto fuera de España (hasta unos 10 m de píxel; licencia
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), de uso no comercial, con su cita, que
+  va en el mapa y en el informe); u **Ortofoto PNOA (solo España)**, del IGN, más detallada.
+- **Opacidad** del mapa de Earth Engine sobre el fondo.
+
+**Pincha en el mapa** para ver el valor del píxel en ese mapa y la **serie temporal de ese píxel** (paso de 16 días,
+mensual o anual según el periodo), calculados en Google Earth Engine con tu cuenta. **Guardar la serie como
+resultado** la añade a los resultados, para el informe.
+
+**Añadir esta vista al informe** guarda lo que se ve (el encuadre, el fondo, la opacidad y el píxel marcado) como un
+resultado más, con la leyenda y los créditos del fondo. Los mapas de Earth Engine caducan a las pocas horas; el
+asistente los pide otra vez solo.
+
 ### Informe
 
-**Crear informe** reúne los resultados marcados con **En el informe**: pide un título, lo guarda en
+**Crear informe** reúne los resultados marcados con **En el informe** (también las vistas del mapa y las series de
+un píxel que hayas guardado): pide un título, lo guarda en
 `~/MonitorEO/informes` y lo abre en el navegador. Es un solo archivo HTML, con las gráficas y los mapas dentro, que
 se puede mover, enviar o abrir sin conexión. Para el PDF: **Imprimir** y, como destino, **Guardar como PDF**
 (desactiva «Encabezados y pies de página» en las opciones del diálogo).
 
-Cada resultado lleva su ficha (cómo se calculó), la gráfica o el mapa, la tabla (las largas, en un anexo al final) y
-la llamada de Python que lo reproduce. Al final van la cita de MonitorEO, la financiación y los logos. El informe no
+Cada resultado lleva su ficha (cómo se calculó), la gráfica o el mapa y la llamada de Python que lo reproduce. La
+tabla de valores solo va si marcas **Tabla en el informe** en su tarjeta (las largas, en un anexo al final); los
+valores están siempre en el CSV. Al final van la cita de MonitorEO, la financiación y los logos. El informe no
 tiene ningún texto del modelo ni interpretación de los resultados.
 
 **Nueva consulta** empieza otra conversación. Los archivos de los resultados se quedan en `~/MonitorEO`.
 
-Si cierras la pestaña o el navegador mientras calcula, el cálculo sigue. Al abrir el asistente otra vez (doble clic en
-**Asistente de MonitorEO** del Escritorio), la página muestra toda la conversación, con lo que esté en marcha y los
-resultados que hayan llegado mientras tanto.
+Con `--browser`, si cierras la pestaña o el navegador mientras calcula, el cálculo sigue: al abrir el asistente otra
+vez, la página muestra toda la conversación, con lo que esté en marcha y los resultados que hayan llegado mientras
+tanto. En su ventana, cerrarla cierra el asistente (como **Cerrar el asistente**).
 
 ## Límites
 
@@ -265,7 +296,7 @@ resultados que hayan llegado mientras tanto.
   pero los ficheros se abren desde Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
   administradores, con el [MCP](MCP) o [Python](Python).
 - **Una consulta a la vez.** Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual.
-- **Solo en tu ordenador**: la página solo responde en `127.0.0.1` y con la clave de la dirección que abre el
-  asistente.
+- **Solo en tu ordenador**: el asistente solo responde en `127.0.0.1` y con la clave de la dirección que abre su
+  ventana.
 
 Si algo falla, ver [Problemas frecuentes](Problemas-frecuentes#asistente).

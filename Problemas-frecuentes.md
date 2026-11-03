@@ -78,8 +78,13 @@ Sistema > Privacidad y seguridad** y pulsar **Abrir igualmente**, con la contras
 **El instalador se para con un ERROR.** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
 falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otra vez.
 
-**Al cerrar la ventana del asistente se cierra la página.** Es así: la ventana es el asistente. Déjala abierta (puedes
-minimizarla) mientras lo usas, y ciérralo con **Cerrar el asistente**, arriba a la derecha de la página.
+**Al cerrar la ventana se cierra el asistente.** Es así, como con **Cerrar el asistente**: lo que esté calculando se
+para. Minimízala mientras esperas un cálculo largo.
+
+**El asistente no se abre con el doble clic.** Espera un minuto: si hay una versión nueva, antes la instala (se ve la
+ventanita **Actualizando MonitorEO…**). Si no se abre, sus mensajes están en `MonitorEO/assistant-output.log`:
+adjúntalo al escribir a OBSNEV. Si el ordenador no puede abrir la ventana propia del asistente, lo abre en el
+navegador; en Linux, la ventana necesita GTK o Qt.
 
 **El asistente hace algo raro o falla una y otra vez.** Cada llamada del modelo a una herramienta, con su respuesta o
 su error, queda en `MonitorEO/assistant.log`: adjúntalo al escribir a OBSNEV o en un
@@ -95,7 +100,7 @@ unos 5 GB. Si la descarga falla, comprueba la conexión y el espacio libre en di
 modelo sigue donde se quedó).
 
 **«Ollama no arranca».** El registro del motor está en `~/MonitorEO/ollama/ollama.log`. Si ya tienes la aplicación de
-Ollama, ábrela y recarga la página: el asistente la usará. En un sistema para el que MonitorEO no tiene Ollama (p. ej.
+Ollama, ábrela y abre el asistente otra vez: la usará. En un sistema para el que MonitorEO no tiene Ollama (p. ej.
 Windows en ARM), instálalo desde [ollama.com](https://ollama.com/download).
 
 **«Ollama no responde en http://servidor:11434».** Con un Ollama en otro ordenador (`"ollama"` en
@@ -107,7 +112,11 @@ Google** y el proyecto de Google Cloud registrado en Earth Engine, con **Guardar
 **«El puerto 8765 está en uso».** Otro programa usa ese puerto: arranca con `monitoreo assistant --port 8800`.
 
 **«Esta página es de una sesión anterior del asistente».** El asistente se ha cerrado o reiniciado: cierra la
-pestaña y abre el asistente otra vez con `monitoreo assistant`.
+pestaña y abre el asistente otra vez (doble clic en el Escritorio o `monitoreo assistant`).
+
+**El mapa sale en gris o sin la capa de Earth Engine.** Los mapas de Earth Engine caducan a las pocas horas: el
+asistente los pide otra vez al moverte por el mapa. Si sigue sin verse, pide de nuevo el mapa. El fondo **Ortofoto
+PNOA** solo cubre España: fuera, elige **Sentinel-2 sin nubes (EOX)**.
 
 **Una capa no se puede leer.** Tiene que tener polígonos y un sistema de coordenadas (el `.prj` de un shapefile, que
 va dentro del `.zip`). Leer capas necesita GDAL: usa el entorno de conda.

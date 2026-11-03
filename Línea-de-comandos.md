@@ -134,6 +134,6 @@ orden), `--tile` y `--workers`.
 ```bash
 monitoreo about --lang es       # descripción y agradecimientos
 monitoreo mcp                   # servidor MCP (ver la página MCP)
-monitoreo assistant             # asistente para gestores en el navegador (ver la página Asistente)
+monitoreo assistant             # asistente para gestores, en su ventana (ver la página Asistente)
 monitoreo --version
 ```

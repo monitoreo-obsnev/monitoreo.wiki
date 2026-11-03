@@ -14,7 +14,7 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Paquete de Python `monitoreo` y línea de comandos | `src/monitoreo` (`cli.py`) | [Python](Python), [Línea de comandos](Línea-de-comandos) |
 | Plugin de QGIS **MonitorEO** | `qgis/monitoreo_qgis` | [QGIS](QGIS) |
 | Servidor MCP | `src/monitoreo/mcp_server.py` | [MCP](MCP) |
-| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web y cliente del MCP), `ui/assistant.html` (la página), `report.py` (el informe), `engine.py` (Ollama) y `manual.py` (búsqueda en esta wiki) | [Asistente](Asistente) |
+| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web, ventana y cliente del MCP), `ui/assistant.html` (la página, con Leaflet en `ui/vendor`), `report.py` (el informe y las vistas del mapa), `engine.py` (Ollama) y `manual.py` (búsqueda en esta wiki) | [Asistente](Asistente) |
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
 
@@ -63,9 +63,23 @@ wiki que no existen. `tests/test_assistant.py` lo comprueba con un modelo de
 prueba. Las instrucciones del modelo (`PROMPT`, con la guía de sensores y la lista de variables del catálogo) están
 en el mismo fichero y se actualizan con el paquete.
 
+La página se abre en una ventana propia con [pywebview](https://pywebview.flowrl.com) (WebKit en macOS, WebView2 en
+Windows, GTK o Qt en Linux): `run` arranca el servidor en un hilo y la ventana en el principal, y cerrarla para el
+servidor; sin pywebview, o si no puede abrirla, usa el navegador (`--browser` lo fuerza). La actualización al
+arrancar (`_update_in_window` en `cli.py`) muestra una ventanita mientras pip instala y después arranca el asistente
+en otro proceso, porque pywebview solo arranca una vez en cada uno. Los mapas de la página usan
+[Leaflet](https://leafletjs.com) 1.9.4, copiado en `ui/vendor/leaflet` (licencia BSD-2) para que funcione sin
+depender de un CDN, con las teselas de Earth Engine de `map_layer`, `trend_map` y `compare_map`. El valor y la serie
+de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **Añadir esta vista al informe** compone en
+el servidor (`report.map_view`, con Pillow) las teselas del fondo y las de Earth Engine del encuadre, con el píxel
+marcado y los créditos, en un PNG que va dentro del informe.
+
 Los instaladores están en `installer/`: `macos/instalar.sh` y `windows/instalar.bat` (guardado con los finales de
 línea de Windows, `-text` en `.gitattributes`, y sin acentos). Instalan el `environment.yml` de `main` con micromamba
-en `~/MonitorEO/entorno` y abren el asistente con `python -m monitoreo.cli assistant`. Se descargan de
+en `~/MonitorEO/entorno`, crean el acceso del Escritorio y abren el asistente con `python -s -m monitoreo.cli
+assistant`, sin terminal: en macOS, la app `Asistente de MonitorEO.app` (un `Info.plist` y un script; como la crea el
+propio ordenador, no está en cuarentena y no hace falta firmarla); en Windows, un acceso a `pythonw.exe`. Sin
+terminal, los mensajes van a `~/MonitorEO/assistant-output.log`. Se descargan de
 `raw.githubusercontent.com` con las órdenes de una línea de [Asistente](Asistente#instalación) (lo que descarga curl no
 queda en cuarentena en macOS ni con la marca de Internet en Windows, así que no los bloquean por no estar firmados) o
 en zip: el flujo `.github/workflows/installers.yml` los comprime (`asistente-monitoreo-macos.zip`, como `.command` con
@@ -73,7 +87,8 @@ el permiso de ejecución, y `asistente-monitoreo-windows.zip`) y los adjunta a c
 `releases/latest/download/`. Para adjuntarlos a una release que ya existe: *Actions > Instaladores del asistente > Run
 workflow*, con su etiqueta. Para que macOS y Windows abran los zips sin avisos habría que firmarlos (en macOS, con un
 certificado Developer ID de Apple y su notarización). Para probar el de macOS sin tocar tu carpeta:
-`HOME=/tmp/prueba bash installer/macos/instalar.sh`.
+`HOME=/tmp/prueba bash installer/macos/instalar.sh` (la app que abre al final usa tu `HOME` de verdad, porque macOS
+no le pasa el de la orden: ciérrala).
 
 La versión de Ollama que instala el asistente es `OLLAMA` en `engine.py`, con el tamaño y el SHA-256 del fichero de
 cada sistema en `ASSETS` (el `digest` de cada fichero en
