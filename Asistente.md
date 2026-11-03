@@ -240,8 +240,9 @@ y siguen ahí la próxima vez.
 
 ### Resultados
 
-Cada resultado sale en una tarjeta: la gráfica o el mapa (con su leyenda), la tabla, **Cómo se calcula** (región,
-variable, sensor, periodo, métricas, filtros y método) y **Descargar CSV** o **Descargar TIF**. Los GeoTIFF (float32,
+Cada resultado sale en una tarjeta: la gráfica o el mapa (con su leyenda), la tabla (sus 6 primeras filas; **Ver las
+N filas** las muestra todas), **Ver en el mapa**, **Cómo se calcula** (región, variable, sensor, periodo, métricas,
+filtros y método) y **Descargar CSV** o **Descargar TIF**. Los GeoTIFF (float32,
 NoData -9999, en la proyección UTM de la región) se guardan también en la carpeta `MonitorEO`, con una vista previa
 del mapa en la tarjeta y en el informe. Las regiones grandes se descargan con píxeles más grandes (pídelo: *"a 100
 m"*) o se exportan a Google Drive. Revisa **Cómo se calcula** antes de usar
@@ -249,9 +250,14 @@ un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra co
 
 ### Mapas
 
-Los mapas que sirve Earth Engine (el de una variable, el de tendencia o el de la comparación de dos periodos) se ven
-en grande arriba de los resultados, con zoom y desplazamiento. Si hay varios, se elige en **Mapa**. También se
-elige:
+Los mapas que sirve Earth Engine se ven en grande arriba de los resultados, con zoom y desplazamiento: el de un mapa
+que hayas pedido (de una variable, de tendencia o de la comparación de dos periodos) y, con cada serie, estadística,
+comparación o tendencia sobre una región, el de la **mediana de la variable en su periodo**, que el asistente pide a
+Earth Engine al terminar el resultado (tarda unos segundos). Si el periodo es de más de un año, este mapa es el de
+su **último año** (la mediana de varios años de imágenes tarda minutos en dibujarse), con la escala de colores fija de
+la variable; su título dice las fechas. Si hay varios mapas, se elige en **Mapa** o con **Ver en el mapa** en la
+tarjeta.
+También se elige:
 
 - **Fondo**: **Mapa (OpenStreetMap)**; **Sentinel-2 sin nubes (EOX, todo el mundo)**, el mosaico de Sentinel-2 de
   2023 de EOX, que sirve de ortofoto fuera de España (hasta unos 10 m de píxel; licencia
@@ -259,8 +265,9 @@ elige:
   va en el mapa y en el informe); u **Ortofoto PNOA (solo España)**, del IGN, más detallada.
 - **Opacidad** del mapa de Earth Engine sobre el fondo.
 
-**Pincha en el mapa** para ver el valor del píxel en ese mapa y la **serie temporal de ese píxel** (paso de 16 días,
-mensual o anual según el periodo), calculados en Google Earth Engine con tu cuenta. **Guardar la serie como
+**Pincha en el mapa** para ver el valor del píxel en ese mapa y la **serie temporal de ese píxel** (con el paso de la
+serie del resultado; en un mapa, de 16 días, mensual o anual según el periodo), calculados en Google Earth Engine con
+tu cuenta. **Guardar la serie como
 resultado** la añade a los resultados, para el informe.
 
 **Añadir esta vista al informe** guarda lo que se ve (el encuadre, el fondo, la opacidad y el píxel marcado) como un

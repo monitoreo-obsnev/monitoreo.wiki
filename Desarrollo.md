@@ -69,7 +69,12 @@ servidor; sin pywebview, o si no puede abrirla, usa el navegador (`--browser` lo
 arrancar (`_update_in_window` en `cli.py`) muestra una ventanita mientras pip instala y después arranca el asistente
 en otro proceso, porque pywebview solo arranca una vez en cada uno. Los mapas de la página usan
 [Leaflet](https://leafletjs.com) 1.9.4, copiado en `ui/vendor/leaflet` (licencia BSD-2) para que funcione sin
-depender de un CDN, con las teselas de Earth Engine de `map_layer`, `trend_map` y `compare_map`. El valor y la serie
+depender de un CDN, con las teselas de Earth Engine de `map_layer`, `trend_map` y `compare_map`; los resultados sobre regiones
+(`PERIOD_MAP`) traen además el mapa de la mediana de su periodo, o de su último año si es más largo (`Assistant.period_map`: `map_layer` con
+`quick=True`, solo las teselas, sin vista previa y con la rampa de color del catálogo, porque calcular los percentiles
+de la mediana de años de imágenes sobre un espacio grande tarda o agota la memoria de Earth Engine; `quick` está oculto
+al modelo como los argumentos de `HIDDEN`). Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
+la rampa del catálogo. El valor y la serie
 de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **Añadir esta vista al informe** compone en
 el servidor (`report.map_view`, con Pillow) las teselas del fondo y las de Earth Engine del encuadre, con el píxel
 marcado y los créditos, en un PNG que va dentro del informe.
