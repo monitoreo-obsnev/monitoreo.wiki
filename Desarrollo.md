@@ -59,13 +59,17 @@ En el asistente, el modelo solo ve las respuestas de `list_variables`, `describe
 prueba. Las instrucciones del modelo (`PROMPT`, con la guía de sensores y la lista de variables del catálogo) están
 en el mismo fichero y se actualizan con el paquete.
 
-Los instaladores de doble clic están en `installer/` (`macos/…command`, `windows/…bat`, con finales de línea de
-Windows y sin acentos): instalan el `environment.yml` de `main` con micromamba en `~/MonitorEO/entorno` y abren el
-asistente con `python -m monitoreo.cli assistant`. El flujo `.github/workflows/installers.yml` los comprime
-(`asistente-monitoreo-macos.zip`, con el permiso de ejecución, y `asistente-monitoreo-windows.zip`) y los adjunta a
-cada release; la wiki los enlaza en `releases/latest/download/`. Para adjuntarlos a una release que ya existe:
-*Actions > Instaladores del asistente > Run workflow*, con su etiqueta. Para probar el de macOS sin tocar tu carpeta:
-`HOME=/tmp/prueba bash "installer/macos/Instalar el asistente de MonitorEO.command"`.
+Los instaladores están en `installer/`: `macos/instalar.sh` y `windows/instalar.bat` (guardado con los finales de
+línea de Windows, `-text` en `.gitattributes`, y sin acentos). Instalan el `environment.yml` de `main` con micromamba
+en `~/MonitorEO/entorno` y abren el asistente con `python -m monitoreo.cli assistant`. Se descargan de
+`raw.githubusercontent.com` con las órdenes de una línea de [Asistente](Asistente#instalación) (lo que descarga curl no
+queda en cuarentena en macOS ni con la marca de Internet en Windows, así que no los bloquean por no estar firmados) o
+en zip: el flujo `.github/workflows/installers.yml` los comprime (`asistente-monitoreo-macos.zip`, como `.command` con
+el permiso de ejecución, y `asistente-monitoreo-windows.zip`) y los adjunta a cada release; la wiki los enlaza en
+`releases/latest/download/`. Para adjuntarlos a una release que ya existe: *Actions > Instaladores del asistente > Run
+workflow*, con su etiqueta. Para que macOS y Windows abran los zips sin avisos habría que firmarlos (en macOS, con un
+certificado Developer ID de Apple y su notarización). Para probar el de macOS sin tocar tu carpeta:
+`HOME=/tmp/prueba bash installer/macos/instalar.sh`.
 
 La versión de Ollama que instala el asistente es `OLLAMA` en `engine.py`, con el tamaño y el SHA-256 del fichero de
 cada sistema en `ASSETS` (el `digest` de cada fichero en

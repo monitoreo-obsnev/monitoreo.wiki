@@ -11,7 +11,7 @@ cosas.
 > navegador con el botón **Autenticar…**.
 >
 > **¿Quieres pedir cálculos en lenguaje natural sin Claude?** El [asistente para gestores](Asistente) tiene un
-> instalador de doble clic para Windows y macOS: sin terminal ni órdenes que copiar.
+> instalador para Windows (doble clic) y macOS (una sola orden en el Terminal), sin nada más que instalar.
 
 ## Qué vas a instalar
 

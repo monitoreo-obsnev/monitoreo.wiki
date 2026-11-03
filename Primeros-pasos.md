@@ -47,7 +47,7 @@ herramientas:
 | [QGIS](QGIS) | El zip del plugin. Lleva todo dentro: no hace falta Python ni conda. |
 | [Python](Python) y [Línea de comandos](Línea-de-comandos) | El paquete `monitoreo` (mejor con el entorno de conda) |
 | [MCP](MCP) | El paquete `monitoreo` y una entrada en la configuración de Claude Desktop, Claude Code u otro cliente. Sin saber Python: [instalación paso a paso](Instalación-paso-a-paso) |
-| [Asistente para gestores](Asistente) | El [instalador de doble clic](Asistente#instalación) de Windows o macOS (o el entorno de conda). La primera vez, el asistente descarga su modelo de lenguaje y su motor (unos 5 GB) |
+| [Asistente para gestores](Asistente) | Su [instalador](Asistente#instalación): doble clic en Windows, una orden en el Terminal de macOS (o el entorno de conda). La primera vez, el asistente descarga su modelo de lenguaje y su motor (unos 5 GB) |
 | [R](R) | El paquete `monitoreo` de Python y el paquete de R `monitoreo` |
 
 ### Plugin de QGIS

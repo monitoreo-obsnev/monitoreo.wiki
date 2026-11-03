@@ -20,7 +20,7 @@ pensado:
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
 | Herramientas | Las de cálculo, las descargas de GeoTIFF y las exportaciones a Google Drive | Todas, también la publicación en el visor (administradores) |
-| Instalación | Un instalador de doble clic (Windows y macOS); el resto lo descarga el asistente la primera vez | Paquete de Python y un cliente MCP |
+| Instalación | Un instalador (doble clic en Windows, una orden en macOS); el resto lo descarga el asistente la primera vez | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
 
@@ -35,18 +35,23 @@ La página lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 
 ## Instalación
 
-No hace falta saber usar una terminal: el instalador lo hace todo, sin permisos de administrador.
+El instalador lo hace todo, sin permisos de administrador ni saber usar una terminal.
 
 1. **Cuenta y proyecto de Earth Engine**: ver [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine).
-2. **Descarga el instalador** de tu sistema:
-   - Windows 10 u 11: [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip)
-   - macOS: [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip)
-3. **Ábrelo** con doble clic:
-   - **Windows**: abre el zip y haz doble clic en **Instalar el asistente de MonitorEO**. Como el instalador no está
-     firmado, Windows puede avisar «Windows protegió su PC»: pulsa **Más información** y **Ejecutar de todas formas**.
-   - **macOS**: haz doble clic en el zip, que se descomprime en Descargas, y después en **Instalar el asistente de
-     MonitorEO**. Como no está firmado, la primera vez macOS no deja abrirlo: pulsa **Hecho**, ve a **Ajustes del
-     Sistema > Privacidad y seguridad**, baja hasta el aviso del instalador, pulsa **Abrir igualmente** y confirma.
+2. **Abre el instalador**:
+   - **macOS**: abre el **Terminal** (pulsa `Cmd+Espacio`, escribe *Terminal* e Intro), pega esta orden y pulsa
+     Intro:
+
+     ```bash
+     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/macos/instalar.sh)"
+     ```
+
+     Es la única vez que hace falta el Terminal. macOS bloquea los programas sin firmar que se descargan con el
+     navegador, y el instalador no está firmado; lo que descarga esta orden no se bloquea.
+   - **Windows 10 u 11**: descarga
+     [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), ábrelo y haz doble clic en
+     **Instalar el asistente de MonitorEO**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:
+     pulsa **Más información** y **Ejecutar de todas formas**.
 
    Se abre una ventana que va contando lo que hace. Descarga e instala Python, Earth Engine, GDAL y MonitorEO en la
    carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco; en un Mac, un minuto). No hay que
@@ -66,6 +71,19 @@ No hace falta saber usar una terminal: el instalador lo hace todo, sin permisos 
 > **La primera vez hay que descargar unos 5 GB** (5,4 GB en macOS y 6,7 GB en Windows y Linux, con el motor), así que
 > conviene una buena conexión. **Solo ocurre la primera vez**: después el asistente arranca sin descargar nada, salvo
 > las actualizaciones de MonitorEO, que son pequeñas.
+
+### Si no funciona así
+
+- **macOS, sin Terminal**: descarga [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip), ábrelo
+  y haz doble clic en **Instalar el asistente de MonitorEO**. macOS no lo deja abrir la primera vez («Apple no ha
+  podido verificar…»): pulsa **Hecho**, ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta el aviso del
+  instalador y pulsa **Abrir igualmente**, que pide la contraseña de un administrador del Mac.
+- **Windows, si el ordenador no deja abrir el zip** (SmartScreen o una política de tu organización): abre el
+  **Símbolo del sistema** (menú Inicio, escribe *cmd* e Intro), pega esta orden y pulsa Intro:
+
+  ```bat
+  curl -fsSLo "%TEMP%\instalar-monitoreo.bat" https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/windows/instalar.bat && "%TEMP%\instalar-monitoreo.bat"
+  ```
 
 ### Qué instala y dónde
 

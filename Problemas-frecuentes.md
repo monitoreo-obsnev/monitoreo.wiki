@@ -70,10 +70,10 @@ Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; e
 **Windows no deja abrir el instalador («Windows protegió su PC»).** El instalador no está firmado: pulsa **Más
 información** y **Ejecutar de todas formas**.
 
-**macOS no deja abrir el instalador («no se ha podido verificar…» o «de un desarrollador no identificado»).** Pulsa
-**Hecho**, ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta el aviso y pulsa **Abrir igualmente**.
-Si dice que no tienes permiso para abrirlo, descomprime el zip con doble clic (no con otro programa) y abre el
-fichero que sale.
+**macOS no deja abrir el instalador («Apple no ha podido verificar…» o «de un desarrollador no identificado»).**
+macOS bloquea los programas sin firmar descargados con el navegador. Instálalo con la orden del Terminal de
+[Asistente](Asistente#instalación), que no se bloquea y no pide contraseña. Con el zip, hay que ir a **Ajustes del
+Sistema > Privacidad y seguridad** y pulsar **Abrir igualmente**, con la contraseña de un administrador del Mac.
 
 **El instalador se para con un ERROR.** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
 falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otra vez.
