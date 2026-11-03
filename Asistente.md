@@ -134,8 +134,11 @@ Ollama que instales más adelante. La versión de Ollama la fija MonitorEO y se 
 
 ### Qué modelo
 
-Cualquier modelo de [Ollama](https://ollama.com/library) que use herramientas sirve: escribe su nombre junto a
-**Descargar** (o **Instalar**, la primera vez).
+En **Configuración**, el desplegable **Modelo de lenguaje** tiene los tres modelos recomendados, con su tamaño;
+`qwen3:8b (recomendado)` es el primero. Los que ya están en tu ordenador llevan **✓ descargado**, y debajo se avisa
+de que no hay que descargar nada. Si el modelo elegido no está descargado pero otro de la lista sí, el asistente
+usa ese al abrirse. Para otro modelo de [Ollama](https://ollama.com/library) que use herramientas, escribe su
+nombre en la caja de al lado y pulsa **Descargar** (o **Instalar**, la primera vez).
 
 | Modelo | Descarga | Comentario |
 |---|---|---|
