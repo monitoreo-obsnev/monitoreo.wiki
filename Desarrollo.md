@@ -75,9 +75,11 @@ depender de un CDN, con las teselas de Earth Engine de `map_layer`, `trend_map` 
 (`PERIOD_MAP`) traen además el mapa de la mediana de su periodo, o de su último año si es más largo (`Assistant.period_map`: `map_layer` con
 `quick=True`, solo las teselas, sin vista previa y con la rampa de color del catálogo, porque calcular los percentiles
 de la mediana de años de imágenes sobre un espacio grande tarda o agota la memoria de Earth Engine; `quick` está oculto
-al modelo como los argumentos de `HIDDEN`). Los mapas de cada paso (`map_steps`, con las ventanas de
+al modelo como los argumentos de `HIDDEN`). Los mapas de cada paso (`steps.map_steps`, con las ventanas de
 `composite.windows` y `composite.bins`, las mismas de las series) se hacen al elegirlos en la página
-(`/api/map/step`, `Assistant.step_map`), con `quick` y el `vmin` y `vmax` del mapa del resultado. Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
+(`/api/map/step`, `Assistant.step_map`), con `quick` y el `vmin` y `vmax` del mapa del resultado. El plugin de QGIS
+ofrece los mismos pasos en las ventanas de sus series y tendencias (`result_maps` en `dock.py`), pero como GeoTIFF
+(`download_image` y `download_trend`), con la rampa del primer mapa del resultado aplicada en QGIS. Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
 la rampa del catálogo. El valor y la serie
 de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **Añadir esta vista al informe** compone en
 el servidor (`report.map_view`, con Pillow) las teselas del fondo y las de Earth Engine del encuadre, con el píxel

@@ -112,6 +112,13 @@ Se abre una ventana con la gráfica, la tabla (con las imágenes y los píxeles 
 Pasos: `Mensual`, `Anual`, `16 días` o `Diario (días con imágenes)`. Con una capa de varios polígonos, hay una línea
 por polígono.
 
+**El mapa de cada fecha**: en la ventana de la serie, **Mapa de** ofrece el mapa de todo el periodo y el de cada
+fecha de la serie: cada mes, año o bloque de 16 días según el **Paso** (con el paso diario, cada mes), con la
+**Métrica de cada paso**. Elige uno y pulsa **Añadir al mapa**. Llega como GeoTIFF con valores, en un grupo de capas
+con el nombre de la serie, y todos los mapas de la serie se pintan con los colores del primero para poder
+compararlos. Los de cada fecha llevan sus días en el **Controlador temporal** de QGIS: con varias fechas añadidas,
+el controlador las muestra una tras otra, como una animación.
+
 ### 6. Tendencias
 
 ¿Ha cambiado la vegetación del parque en los últimos 20 años, y en qué meses? Para series largas conviene MODIS
@@ -130,6 +137,11 @@ En el ejemplo, el EVI sube en casi todos los meses, pero solo de forma significa
 **solo píxeles con tendencia significativa (p < 0,05)** y pulsa **Mapa de tendencia**. Se añade un GeoTIFF con seis
 bandas por píxel: pendiente de Sen (la que se pinta, de rojo, descenso, a verde, aumento), τ, Z, p-valor, valor
 inicial y número de años. **Identificar** da las seis.
+
+También desde la ventana de las tendencias: **Mapa de** ofrece la tendencia anual (la de los valores de cada año) y,
+con **Partes del año** `Meses` o `16 días`, la de cada mes o bloque. Marca si quieres **Solo píxeles significativos
+(p < 0,05)** y pulsa **Añadir al mapa**: se añade el mismo GeoTIFF de seis bandas, en un grupo con el nombre de las
+tendencias y con los colores de su primer mapa, para comparar los meses entre sí.
 
 Cómo se calculan y cómo leerlas: [Conceptos](Conceptos#tendencias-estacionales-mann-kendall-y-sen).
 
