@@ -6,17 +6,18 @@ copiar y pegar unas órdenes. Se hace una sola vez y lleva una media hora, casi 
 cosas.
 
 > **¿Solo quieres mapas y gráficas, sin conversar con un asistente?** El [plugin de QGIS](QGIS) no necesita terminal
-> ni Python: haz el paso 1 de esta guía (la cuenta de Earth Engine), instala el zip del plugin en QGIS
-> ([Plugin de QGIS](Primeros-pasos#plugin-de-qgis)) y, en el panel de MonitorEO, identifícate en Earth Engine por el
-> navegador con el botón **Autenticar…**.
+> ni Python: instala el zip del plugin en QGIS ([Plugin de QGIS](Primeros-pasos#plugin-de-qgis)) y ya calcula con
+> la cuenta compartida de MonitorEO. Para usar tu cuenta, haz el paso 1 de esta guía y, en el panel de MonitorEO,
+> identifícate en Earth Engine por el navegador con el botón **Autenticar…**.
 >
 > **¿Quieres pedir cálculos en lenguaje natural sin Claude?** El [asistente para gestores](Asistente) tiene un
 > instalador para Windows (doble clic) y macOS (una sola orden en el Terminal), sin nada más que instalar.
 
 ## Qué vas a instalar
 
-- **Una cuenta de Earth Engine**: Google Earth Engine es donde se calculan los datos de satélite, gratis para uso no
-  comercial.
+- **Una cuenta de Earth Engine, si quieres**: Google Earth Engine es donde se calculan los datos de satélite. Sin
+  cuenta propia, MonitorEO calcula con su cuenta compartida; con la tuya (gratis para uso no comercial), los cálculos
+  cuentan en tu cuota y puedes exportar a Google Drive.
 - **Claude Desktop**: la aplicación de escritorio de Claude.
 - **Miniforge**: instala Python, el lenguaje en el que está escrito MonitorEO, en una carpeta propia
   (`miniforge3`), sin tocar nada más del ordenador.
@@ -29,6 +30,12 @@ de esta guía: cópiala del recuadro gris (el botón de copiar está a la derech
 aparecer el cursor parpadeando, sin texto nuevo) antes de pegar la siguiente.
 
 ## Paso 1. Cuenta y proyecto de Earth Engine
+
+**Opcional.** Sin este paso, MonitorEO calcula con su cuenta compartida: puedes saltártelo y, en los pasos 5 y 6,
+seguir lo que se indica para la cuenta compartida. Hazlo para calcular con tu cuota o exportar a Google Drive. La
+cuenta compartida es de un proyecto de uso no comercial, así que vale para los mismos usos que se describen en el
+punto 2: para la gestión operativa de una administración, el trabajo por encargo o el de una empresa, usa tu propio
+proyecto comercial.
 
 1. Entra con tu cuenta de Google en https://console.cloud.google.com/earth-engine. Para uso personal vale una de
    Gmail; si trabajas en una administración pública, Google exige la cuenta institucional de Google de tu organismo.
@@ -112,6 +119,9 @@ Tarda varios minutos: descarga unos 200 MB, que ocupan algo más de 1 GB en el d
 `conda activate monitoreo`: es la señal de que ha ido bien.
 
 ## Paso 5. Conectar con tu cuenta de Google y comprobar
+
+Si te has saltado el paso 1, sáltate también `earthengine authenticate` y comprueba sin `--project`
+(`monitoreo parks "Sierra Nevada"`, o en macOS y Linux `~/miniforge3/envs/monitoreo/bin/monitoreo parks "Sierra Nevada"`).
 
 Esta orden abre el navegador para que entres con tu cuenta de Google (la del proyecto del paso 1) y des permiso a
 Earth Engine. Al terminar, el navegador dice que ya puedes cerrarlo.
@@ -203,7 +213,8 @@ Debe salir una tabla con las áreas protegidas que se llaman Sierra Nevada. Si s
    ```
 
    Cambia la ruta de `command` por la tuya (la del punto 1) y `mi-proyecto-ee` por tu proyecto, sin borrar las
-   comillas.
+   comillas. Si te saltaste el paso 1, borra `"EE_PROJECT": "mi-proyecto-ee",` (con su coma): MonitorEO calculará con
+   su cuenta compartida.
 
    Si el fichero **ya tiene contenido** (Claude Desktop guarda en él sus preferencias, en `"preferences"`), no lo
    borres: añade el bloque `"mcpServers"` justo después de la primera llave `{`, con una coma después de su llave de

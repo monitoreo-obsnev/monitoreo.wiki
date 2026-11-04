@@ -216,9 +216,11 @@ incendio: entre estaciones distintas, el cambio estacional de la vegetación se 
 
 ## Cuota y tiempos
 
-Todo se calcula con la cuenta de Earth Engine de quien lo usa. El uso no comercial es gratuito, con una cuota
-mensual de cómputo por proyecto de Google Cloud. Earth Engine guarda en caché lo ya calculado: repetir un cálculo
-es mucho más rápido.
+Sin proyecto propio, todo se calcula con la cuenta compartida de MonitorEO, cuya cuota comparten todos sus
+usuarios; con tu proyecto, con tu cuenta de Earth Engine y la cuota de ese proyecto (el uso no comercial es gratuito,
+con una cuota mensual de cómputo por proyecto de Google Cloud). Las exportaciones a Google Drive necesitan tu cuenta
+([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)). Earth Engine guarda en caché lo ya calculado:
+repetir un cálculo es mucho más rápido.
 
 Tiempos medidos en el Parque Nacional de Sierra Nevada (860 km²), la primera vez que se calcula cada cosa:
 

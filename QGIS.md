@@ -13,8 +13,10 @@ Las opciones (variables, regiones, métricas, filtros, tendencias) se explican e
 2. En QGIS: **Complementos > Administrar e instalar complementos > Instalar a partir de ZIP**, elige el zip y pulsa
    **Instalar complemento**.
 3. Aparece el botón **MonitorEO** en la barra de herramientas (y en el menú **Web**). Abre el panel.
-4. Identifícate en Earth Engine por el navegador: pulsa **Autenticar…** e inicia sesión con tu cuenta de Google en la
-   página que se abre (una vez por ordenador; no hace falta terminal ni `earthengine authenticate`).
+4. Ya puedes calcular: con el campo **Proyecto** vacío, MonitorEO usa su cuenta compartida, sin iniciar sesión. Para
+   calcular con tu cuenta de Earth Engine (y exportar a Google Drive), pulsa **Autenticar…**, inicia sesión con tu
+   cuenta de Google en la página que se abre (una vez por ordenador; no hace falta terminal ni
+   `earthengine authenticate`) y escribe tu proyecto en **Proyecto**.
 
 El zip lleva dentro el paquete `monitoreo` y la librería de Earth Engine: no hay que instalar nada más. Funciona en
 QGIS 4.0.3 o posterior, en Windows, macOS y Linux (en QGIS 3, las versiones del plugin hasta la 0.3.3). Para
@@ -26,7 +28,8 @@ actualizar, instala el zip de la nueva versión encima.
 
 De arriba abajo:
 
-- **Google Earth Engine**: el proyecto de Google Cloud, **Conectar** y **Autenticar…**.
+- **Google Earth Engine**: el proyecto de Google Cloud (vacío: la cuenta compartida de MonitorEO), **Conectar** y
+  **Autenticar…**.
 - **Región**: sobre qué se calcula.
 - **Variable**: variable y sensor, periodo, otro periodo para comparar, temporada y filtros por píxel.
 - **Serie temporal**: paso, métricas y la lista de **Series** calculadas.
@@ -49,9 +52,10 @@ registro**.
 
 ### 1. Conectar
 
-Escribe el identificador de tu proyecto de Earth Engine en **Proyecto** y pulsa **Conectar**. La primera vez en el
-ordenador, pulsa antes **Autenticar…** e inicia sesión con tu cuenta de Google en el navegador (ver
-[Primeros pasos](Primeros-pasos)). El proyecto se recuerda para la próxima vez.
+Con el campo **Proyecto** vacío, MonitorEO calcula con su cuenta compartida: no hay que hacer nada más (**Conectar**
+lo comprueba). Para usar tu cuenta, escribe el identificador de tu proyecto de Earth Engine en **Proyecto** y pulsa
+**Conectar**; la primera vez en el ordenador, pulsa antes **Autenticar…** e inicia sesión con tu cuenta de Google en
+el navegador (ver [Primeros pasos](Primeros-pasos)). El proyecto se recuerda para la próxima vez.
 
 ### 2. Elegir la región
 
@@ -143,7 +147,9 @@ referencia `2005-01-01` – `2009-12-31` y otro periodo `2020-01-01` – `2024-1
 
 Para regiones grandes a resolución completa o series muy largas: **Resolución** (vacía, la de los datos), **Carpeta
 de Drive** y **Mapa (GeoTIFF)** o **Serie (CSV)**. El panel sigue la tarea de Earth Engine y avisa al terminar. Si
-tienes Google Drive para escritorio, el GeoTIFF se carga en el proyecto en cuanto se sincroniza.
+tienes Google Drive para escritorio, el GeoTIFF se carga en el proyecto en cuanto se sincroniza. Exportar necesita
+tu cuenta y tu proyecto: con la cuenta compartida de MonitorEO no se puede, porque los ficheros van al Drive de la
+cuenta que calcula.
 
 ## Consejos
 

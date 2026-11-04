@@ -14,7 +14,8 @@ Los ejemplos de esta página son reales y usan el **Parque Nacional de Sierra Ne
 ```python
 from monitoreo import services as mo
 
-mo.init('mi-proyecto-ee')     # o mo.init() con la variable de entorno EE_PROJECT
+mo.init()                     # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
+# mo.init('mi-proyecto-ee')   # o tu cuenta y tu proyecto (o mo.init() con EE_PROJECT)
 ```
 
 ## 2. Elegir la variable
@@ -337,7 +338,7 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 
 | Función | Qué hace | Devuelve |
 |---|---|---|
-| `init(project)` | Conecta con Earth Engine | el proyecto |
+| `init(project, shared)` | Conecta con Earth Engine: con tu proyecto o, sin él (o con `shared=True`), con la cuenta compartida de MonitorEO, que no exporta a Google Drive | el proyecto |
 | `about(lang)` | Descripción, agradecimientos, logotipos y enlaces | dict |
 | `list_variables(sensor, text)` | Variables del catálogo | lista |
 | `describe_variable(variable, sensor)` | Todo sobre una variable | dict |

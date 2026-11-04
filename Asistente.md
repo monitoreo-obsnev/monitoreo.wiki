@@ -27,9 +27,10 @@ pensado:
 
 ## Dónde se calcula
 
-- **Los cálculos**, en Google Earth Engine, con **tu cuenta de Google y tu proyecto** de Google Cloud (cuentan en su
-  cuota), igual que en QGIS, Python o el MCP. Ojo: según las condiciones de Google, la gestión operativa de una
-  administración necesita un proyecto comercial de Earth Engine, no uno de uso no comercial (ver
+- **Los cálculos**, en Google Earth Engine, con la **cuenta compartida de MonitorEO** o, si escribes tu proyecto en
+  la configuración, con **tu cuenta de Google y tu proyecto** de Google Cloud (cuentan en su cuota), igual que en
+  QGIS, Python o el MCP. Ojo: según las condiciones de Google, la gestión operativa de una administración necesita un
+  proyecto comercial de Earth Engine, no uno de uso no comercial como el de la cuenta compartida (ver
   [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
 - **El modelo de lenguaje**, en tu ordenador. Solo recibe el texto de la conversación.
 - **Tus áreas de estudio** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
@@ -40,7 +41,9 @@ La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa.
 
 El instalador lo hace todo, sin permisos de administrador ni saber usar una terminal.
 
-1. **Cuenta y proyecto de Earth Engine**: ver [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine).
+1. **Cuenta y proyecto de Earth Engine**, solo si quieres calcular con los tuyos: ver
+   [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine). Sin ellos, el asistente usa la cuenta
+   compartida de MonitorEO.
 2. **Abre el instalador**:
    - **macOS**: abre el **Terminal** (pulsa `Cmd+Espacio`, escribe *Terminal* e Intro), pega esta orden y pulsa
      Intro:
@@ -70,10 +73,12 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana (o, en macOS, `Cmd+Q`): se
    cierra también el motor de los modelos. Si está calculando, antes pregunta, porque el cálculo se perdería.
 5. En **Configuración**, la primera vez:
-   - **Iniciar sesión con Google**: abre el navegador para iniciar sesión, como `earthengine authenticate`. Se hace
-     una vez por ordenador y vale también para QGIS, Python, R y el MCP.
-   - **Proyecto de Google Cloud**: el de tu cuenta registrado en Earth Engine (el que ves arriba a la derecha en el
-     Code Editor). Escríbelo y pulsa **Guardar**.
+   - **Cuenta de Earth Engine**: sin hacer nada, el asistente calcula con la cuenta compartida de MonitorEO. Para
+     calcular con la tuya (y exportar a Google Drive), pulsa **Usar mi cuenta de Google**, que abre el navegador
+     para iniciar sesión como `earthengine authenticate` (una vez por ordenador; vale también para QGIS, Python, R y
+     el MCP), y escribe en **Tu proyecto** el de tu cuenta registrado en Earth Engine (el que ves arriba a la derecha
+     en el Code Editor), con **Guardar**. Para volver a la cuenta compartida, deja el proyecto vacío y pulsa
+     **Guardar**.
    - **Modelo de lenguaje**: pulsa **Instalar**. El asistente descarga el modelo (`qwen3:8b`, unos 5 GB) y el motor
      que lo hace funcionar, Ollama (0,2 GB en macOS y 1,5 GB en Windows y Linux).
 
@@ -161,7 +166,7 @@ Conviene un ordenador con 16 GB de memoria para `qwen3:8b`.
 Si Ollama funciona en otro ordenador (por ejemplo, un servidor de tu organización, para no descargar los modelos en
 cada ordenador), cambia `"ollama": "auto"` en `~/MonitorEO/assistant.json` por su dirección, p. ej.
 `"ollama": "http://servidor:11434"`. El texto de la conversación viaja entonces a ese servidor; los cálculos siguen
-siendo con tu cuenta de Earth Engine.
+haciéndose en Earth Engine, con la cuenta compartida o con la tuya.
 
 ### Siempre la última versión
 
@@ -319,8 +324,9 @@ tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes p
   mal el área en su respuesta o se alarga. Por eso los resultados se comprueban en su ficha, la app no deja calcular
   con un identificador de área protegida que no haya salido de la búsqueda (o que no hayas escrito tú): busca el lugar
   que has nombrado. Los enlaces al manual que no existen se cambian por el apartado que responde a la pregunta.
-- **Las exportaciones a Google Drive** van al Drive de tu cuenta de Earth Engine: el asistente dice cuándo terminan,
-  pero los ficheros se abren desde Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
+- **Las exportaciones a Google Drive** van al Drive de tu cuenta de Earth Engine, así que necesitan tu cuenta y tu
+  proyecto (con la cuenta compartida no se puede): el asistente dice cuándo terminan, pero los ficheros se abren desde
+  Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
   administradores, con el [MCP](MCP) o [Python](Python).
 - **Una consulta a la vez.** Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual.
 - **Solo en tu ordenador**: el asistente solo responde en `127.0.0.1` y con la clave de la dirección que abre su

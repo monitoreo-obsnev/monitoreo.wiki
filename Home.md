@@ -46,7 +46,8 @@ rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a G
 ## Por dónde empezar
 
 1. Para probar sin instalar nada: la [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
-2. [Primeros pasos](Primeros-pasos): la cuenta de Earth Engine y la instalación de cada herramienta. Si nunca has
+2. [Primeros pasos](Primeros-pasos): la instalación de cada herramienta y, si quieres, tu cuenta de Earth Engine
+   (sin ella, MonitorEO calcula con su cuenta compartida). Si nunca has
    usado Python ni una terminal, el plugin de [QGIS](QGIS) no necesita nada más, y para usar MonitorEO con Claude
    está la [instalación paso a paso](Instalación-paso-a-paso).
 3. [Conceptos](Conceptos): variables, regiones, periodos, métricas, filtros, tendencias y comparaciones. Es común a

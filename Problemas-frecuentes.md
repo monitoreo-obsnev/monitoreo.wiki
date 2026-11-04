@@ -10,8 +10,16 @@ ordenador: `earthengine authenticate` en la terminal del entorno, o el botón **
 está registrado en Earth Engine o tu cuenta no tiene permiso en él. Comprueba el identificador (no el nombre visible)
 y regístralo en https://code.earthengine.google.com/register.
 
-**"No project found" o "EE_PROJECT".** Falta el proyecto: dalo en la herramienta (`mo.init('mi-proyecto-ee')`,
-`mo_init("mi-proyecto-ee")`, `--project`, el campo **Proyecto** de QGIS) o en la variable de entorno `EE_PROJECT`.
+**"... needs your own Earth Engine account".** Las exportaciones a Google Drive no se pueden hacer con la cuenta
+compartida de MonitorEO: inicia sesión con tu cuenta y da tu proyecto en la herramienta (`mo.init('mi-proyecto-ee')`,
+`mo_init("mi-proyecto-ee")`, `--project`, el campo **Proyecto** de QGIS, **Tu proyecto** en el asistente) o en la
+variable de entorno `EE_PROJECT`. Con la cuenta compartida, los GeoTIFF de regiones no muy grandes se descargan al
+ordenador (`download_image`, **Mapa (GeoTIFF)** con **Añadir la capa al mapa**).
+
+**"cannot connect to Earth Engine with the shared account of MonitorEO".** La cuenta compartida no responde: no hay
+conexión a internet, se han pedido demasiadas conexiones desde tu red en una hora o el servicio está parado. Vuelve a
+intentarlo más tarde o usa tu cuenta y tu proyecto. Lo mismo si un cálculo grande falla por la cuota de la cuenta
+compartida, que comparten todos sus usuarios.
 
 **"Computation timed out", "User memory limit exceeded" o "Too many concurrent aggregations".** El cálculo es
 demasiado grande para una petición interactiva. MonitorEO ya parte las series en trozos y reintenta cuando Earth
@@ -106,8 +114,9 @@ Windows en ARM), instálalo desde [ollama.com](https://ollama.com/download).
 **«Ollama no responde en http://servidor:11434».** Con un Ollama en otro ordenador (`"ollama"` en
 `~/MonitorEO/assistant.json`), comprueba que ese servidor está encendido y accesible.
 
-**«Antes de calcular, inicia sesión…» o «…escribe tu proyecto».** Completa la configuración: **Iniciar sesión con
-Google** y el proyecto de Google Cloud registrado en Earth Engine, con **Guardar**.
+**«Antes de calcular con tu proyecto, inicia sesión…».** Has escrito un proyecto en **Tu proyecto** sin iniciar
+sesión: pulsa **Usar mi cuenta de Google**, o deja el proyecto vacío y pulsa **Guardar** para calcular con la cuenta
+compartida de MonitorEO.
 
 **«El puerto 8765 está en uso».** Otro programa usa ese puerto: arranca con `monitoreo assistant --port 8800`.
 

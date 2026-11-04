@@ -18,8 +18,9 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
 
-Todo se calcula en Google Earth Engine, con la cuenta y el proyecto de cada usuario (la app, con el proyecto de
-MonitorEO): no hay servidor que alojar.
+Todo se calcula en Google Earth Engine: con la cuenta y el proyecto de cada usuario o, sin proyecto, con la
+[cuenta compartida](#cuenta-compartida) de MonitorEO (la app, siempre con el proyecto de MonitorEO). El único servidor
+es el pequeño intermediario de la cuenta compartida, en Cloud Run.
 
 ## Catálogo
 
@@ -135,6 +136,31 @@ Para adjuntar el zip a una release que ya existe: *Actions > Plugin de QGIS > Ru
 La versión está en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION`. Se instalan desde
 GitHub (rama `main` o una etiqueta), así que basta con subir el cambio; el servidor MCP se actualiza solo a la
 última versión de GitHub cada vez que arranca ([MCP](MCP#siempre-la-última-versión)).
+
+## Cuenta compartida
+
+Sin proyecto (`init()` sin `EE_PROJECT`, `init(shared=True)`, el campo de proyecto vacío en QGIS y en el asistente,
+`mo_init("")` en R), las herramientas calculan con la cuenta de servicio `monitoreo-public` del proyecto
+`ee-ugr-default-project`. Su token, de una hora y solo para Earth Engine, lo da el intermediario de `broker/`
+(`main.py`, solo con la biblioteca estándar de Python), desplegado en Cloud Run en
+https://monitoreo-broker-872770286973.europe-west1.run.app (`GET /token`; su dirección está en `services.BROKER`, y
+`MONITOREO_BROKER` la cambia). El paquete pide otro token cuando caduca y no deja exportar a Google Drive con esta
+cuenta.
+
+No hay ninguna clave que pueda filtrarse: el servicio se ejecuta como `monitoreo-broker`, que solo puede crear tokens
+de `monitoreo-public`, y esta tiene el rol `monitoreoCompute`, que solo calcula (valores, píxeles, mapas, miniaturas y
+tablas del catálogo público de Earth Engine): no lee los assets del proyecto ni sus tareas, ni exporta. Por eso no se
+usa el rol `earthengine.viewer`, que dejaría a cualquiera con un token leer los assets del proyecto. El contenedor lo
+compila `monitoreo-build` (rol `run.builder`). Cada dirección puede pedir 60 tokens por hora; la cuota de Earth Engine
+es la del proyecto, compartida con la app.
+
+- **Desplegar o actualizar**: `broker/deploy.sh ee-ugr-default-project` con `gcloud` iniciado con una cuenta
+  propietaria del proyecto (everest@go.ugr.es). Se puede repetir: crea lo que falta y despliega una revisión nueva.
+- **Pararla al momento** (los tokens ya dados dejan de valer):
+  `gcloud iam service-accounts disable monitoreo-public@ee-ugr-default-project.iam.gserviceaccount.com --project ee-ugr-default-project`,
+  y `enable` para volver a abrirla.
+- **Uso**: los registros de Cloud Run (`monitoreo-broker`, región europe-west1) y la cuota de Earth Engine del
+  proyecto en la consola de Google Cloud.
 
 ## App de Earth Engine y visor de resultados
 

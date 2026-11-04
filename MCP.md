@@ -3,7 +3,8 @@
 El [Model Context Protocol](https://modelcontextprotocol.io) (MCP) permite a un asistente de IA usar herramientas
 externas. Con el servidor MCP de MonitorEO, le preguntas a Claude (u otro asistente compatible) en lenguaje natural,
 por ejemplo *"¿Ha cambiado el NDVI de verano del Parque Nacional de Doñana en los últimos 20 años?"*, y el asistente
-busca el área, elige la variable, lanza el cálculo en tu cuenta de Earth Engine y te explica el resultado, con la
+busca el área, elige la variable, lanza el cálculo en Earth Engine (con la cuenta compartida de MonitorEO o con la
+tuya) y te explica el resultado, con la
 tabla, la gráfica y los ficheros.
 
 Las funciones son las mismas que las de [Python](Python): el asistente no inventa los datos, los calcula con
@@ -18,7 +19,8 @@ interpretarlos y los reúne en un informe para imprimir o guardar en PDF.
 **¿No has usado nunca Python ni una terminal?** Sigue la [instalación paso a paso](Instalación-paso-a-paso), para
 Windows y macOS, desde la cuenta de Earth Engine hasta la primera pregunta a Claude.
 
-1. Instala el entorno de Python de MonitorEO y autentícate en Earth Engine ([Primeros pasos](Primeros-pasos)).
+1. Instala el entorno de Python de MonitorEO y, para usar tu cuenta de Earth Engine, autentícate
+   ([Primeros pasos](Primeros-pasos)).
 2. Busca la ruta de la orden `monitoreo` del entorno:
 
    ```bash
@@ -73,7 +75,7 @@ variables de entorno de arriba.
 
 | Variable | Para qué |
 |---|---|
-| `EE_PROJECT` | Proyecto de Google Cloud registrado en Earth Engine. También se puede dar en la conversación ("conéctate al proyecto ..."), con la herramienta `connect`. |
+| `EE_PROJECT` | Proyecto de Google Cloud registrado en Earth Engine, para calcular con tu cuenta (la de `earthengine authenticate`). Sin ella, el servidor calcula con la cuenta compartida de MonitorEO, que no exporta a Google Drive. También se puede dar en la conversación ("conéctate al proyecto ..."), con la herramienta `connect`. |
 | `MONITOREO_OUTPUT` | Carpeta de los CSV, PNG y GeoTIFF que genera (por defecto `~/MonitorEO`) |
 | `PYTHONNOUSERSITE` | `1` evita que paquetes instalados con `pip install --user` sustituyan a los del entorno |
 

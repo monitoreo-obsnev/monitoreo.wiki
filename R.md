@@ -9,8 +9,8 @@ son reales y usan el Parque Nacional de Sierra Nevada (ID de WDPA 389011).
 
 ## Instalación
 
-1. **El Python de MonitorEO.** Lo más sencillo es el entorno de conda de [Primeros pasos](Primeros-pasos) (con
-   `earthengine authenticate`).
+1. **El Python de MonitorEO.** Lo más sencillo es el entorno de conda de [Primeros pasos](Primeros-pasos) (y
+   `earthengine authenticate`, solo para usar tu cuenta de Earth Engine).
 2. **El paquete de R**, desde GitHub:
 
    ```r
@@ -34,7 +34,8 @@ son reales y usan el Parque Nacional de Sierra Nevada (ID de WDPA 389011).
 
 ```r
 library(monitoreo)
-mo_init("mi-proyecto-ee")        # o mo_init() con la variable de entorno EE_PROJECT
+mo_init()                        # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
+# mo_init("mi-proyecto-ee")      # o tu cuenta y tu proyecto (o mo_init() con EE_PROJECT); mo_init(""): la compartida
 ```
 
 Al cargarse, el paquete muestra la descripción y los agradecimientos de MonitorEO; `mo_about("es")` los da en

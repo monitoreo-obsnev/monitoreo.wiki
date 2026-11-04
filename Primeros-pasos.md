@@ -1,12 +1,25 @@
 # Primeros pasos
 
-Dos cosas, una sola vez: una **cuenta de Earth Engine** con un proyecto de Google Cloud, y la **instalación** de la
-herramienta que vayas a usar. La [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) no necesita ninguna de las dos: se abre en el navegador
+Solo hace falta **instalar** la herramienta que vayas a usar: sin más, MonitorEO calcula en Google Earth Engine con su
+**cuenta compartida**, sin cuenta propia ni inicio de sesión. Con **tu cuenta de Earth Engine** y tu proyecto de
+Google Cloud, los cálculos cuentan en tu cuota y además puedes exportar a Google Drive. La
+[app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) ni siquiera se instala: se abre en el navegador
 ([manual](App-de-Earth-Engine)).
 
 ## 1. Cuenta y proyecto de Earth Engine
 
-MonitorEO calcula todo en Google Earth Engine con tu cuenta. Necesitas:
+MonitorEO calcula todo en Google Earth Engine, con una de estas dos cuentas:
+
+- **La cuenta compartida de MonitorEO**, la de siempre que no des un proyecto: no hace falta cuenta de Earth Engine
+  ni iniciar sesión. Calcula con el proyecto de Google Cloud de MonitorEO mapas, series, tendencias, comparaciones,
+  incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y su cuota la comparten todos sus
+  usuarios: si un cálculo grande falla por la cuota o la cuenta no responde un rato, usa la tuya. Es un proyecto de
+  uso no comercial, así que vale para los mismos usos que se describen abajo: para la gestión operativa de una
+  administración, el trabajo por encargo o el de una empresa, usa tu propio proyecto comercial.
+- **Tu cuenta y tu proyecto**: los cálculos cuentan en la cuota de tu proyecto y puedes exportar a Google Drive
+  (mapas de regiones grandes a resolución completa, series largas). Basta con dar tu proyecto en la herramienta.
+
+Para usar tu cuenta necesitas:
 
 1. Una cuenta de Google. En una administración pública, Google exige la cuenta institucional de Google del organismo.
 2. Un **proyecto de Google Cloud registrado en Earth Engine**. Para uso no comercial (investigación, docencia, ONG,
@@ -26,8 +39,8 @@ Si ya usas el editor de código de Earth Engine, ya tienes un proyecto: es el qu
 
 ## 2. Autenticación
 
-Una vez por ordenador. Las credenciales se guardan en `~/.config/earthengine/credentials` y valen para todas las
-herramientas:
+Solo para usar tu cuenta, una vez por ordenador. Las credenciales se guardan en
+`~/.config/earthengine/credentials` y valen para todas las herramientas:
 
 - **QGIS**: botón **Autenticar…** del panel de MonitorEO, que abre el navegador para iniciar sesión con tu cuenta de
   Google. Es la forma recomendada en QGIS: no hace falta terminal.
@@ -55,8 +68,9 @@ herramientas:
 1. Descarga `monitoreo_qgis-<versión>.zip` de la [última release](https://github.com/monitoreo-obsnev/monitoreo/releases/latest).
 2. En QGIS: **Complementos > Administrar e instalar complementos > Instalar a partir de ZIP**, elige el zip e
    **Instalar complemento**.
-3. Abre el panel con el botón **MonitorEO**, pulsa **Autenticar…** e inicia sesión con tu cuenta de Google en el
-   navegador que se abre. Después escribe tu proyecto y pulsa **Conectar**.
+3. Abre el panel con el botón **MonitorEO**. Con el campo **Proyecto** vacío ya calcula con la cuenta compartida.
+   Para usar tu cuenta, pulsa **Autenticar…**, inicia sesión con tu cuenta de Google en el navegador que se abre,
+   escribe tu proyecto y pulsa **Conectar**.
 
 Funciona en QGIS 4.0.3 o posterior, en Windows, macOS y Linux. Detalles en [QGIS](QGIS).
 
@@ -72,7 +86,7 @@ Anaconda exige licencia a organizaciones grandes):
 curl -O https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/environment.yml
 conda env create -f environment.yml
 conda activate monitoreo
-earthengine authenticate
+earthengine authenticate        # solo para usar tu cuenta de Earth Engine
 ```
 
 El entorno `monitoreo` trae Python 3.12, Earth Engine, GDAL (para leer capas vectoriales y escribir GeoTIFF),
@@ -87,10 +101,11 @@ pip install "monitoreo[mcp,plot] @ https://github.com/monitoreo-obsnev/monitoreo
 Comprueba que todo va bien:
 
 ```bash
-monitoreo --project mi-proyecto-ee parks "Sierra Nevada"
+monitoreo parks "Sierra Nevada"
 ```
 
-Debe listar las áreas protegidas con ese nombre y su ID de WDPA.
+Debe listar las áreas protegidas con ese nombre y su ID de WDPA, calculadas con la cuenta compartida; con tu cuenta,
+`monitoreo --project mi-proyecto-ee parks "Sierra Nevada"`.
 
 ### Actualizar
 
