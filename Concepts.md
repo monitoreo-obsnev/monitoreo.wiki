@@ -53,6 +53,193 @@ in each tool: `list_variables` and `describe_variable` in Python and MCP, `mo_va
 `IDAHO_EPSCOR/TERRACLIMATE` and `pr`) or fixed image (`image` and `band`, e.g. `COPERNICUS/DEM/GLO30_2024_1` and `DEM`,
 with `terrain='slope'` for the slope) is also valid.
 
+## Remote sensing in a nutshell
+
+The basics to understand the variables and use them with care (true of any satellite, not only of MonitorEO):
+
+- **What an optical satellite measures.** The sunlight that the surface reflects in several **bands** of the spectrum:
+  blue, green, red, near infrared (NIR) and shortwave infrared (SWIR). Corrected for the atmosphere, it is the **surface
+  reflectance**, from 0 to 1; Sentinel-2, Landsat and MODIS deliver it already corrected. The **thermal** bands
+  measure instead the radiation that the surface emits, from which its temperature is obtained.
+- **Normalized indices.** Almost all the variables are indices of the form (A − B) / (A + B) between two bands in which
+  the target behaves very differently: healthy vegetation reflects much near infrared and absorbs red; water and snow
+  absorb shortwave infrared. They range from −1 to 1 and have no units: they are **relative indicators**, good for
+  comparing dates and places with the same sensor, not direct measurements of biomass or moisture.
+- **Derived products.** LAI, evapotranspiration, surface temperature, the MODIS albedo, aerosols and the MODIS
+  chlorophyll are estimates by the science teams of each mission, with their own models and assumptions and physical
+  units. They carry an uncertainty, described in their reference papers (below).
+- **A pixel mixes what is inside it.** A Sentinel-2 pixel (10 m) can be a forest gap; a MODIS one (500 m) mixes forest,
+  scrub, rock or a village. In small or narrow areas (a pond, a river, a plot), the edge pixels mix the inside with the
+  outside.
+- **Clouds, shadows and snow** hide the surface: MonitorEO removes those pixels (see [Per-pixel filters](#per-pixel-filters))
+  and summarizes the images that are left. In winter, in high mountains, few may be left: look at `n_images` and
+  `n_pixels`.
+- **Each sensor gives somewhat different values.** Their bands are not identical, so the Sentinel-2 NDVI is not exactly
+  that of Landsat or of MODIS: do not mix sensors in a series or a trend. `Landsat` merges Landsat 5, 7, 8 and 9 without
+  adjusting them to one another; the differences between them are small but systematic
+  ([Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024)), something to bear in mind in trends of decades.
+- **It is an estimate.** For management decisions, check the values against field data or knowledge of the place.
+
+On the sensors: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.rse.2011.11.026)), Landsat
+([Wulder et al., 2019](https://doi.org/10.1016/j.rse.2019.02.015)) and MODIS
+([Justice et al., 2002](https://doi.org/10.1016/S0034-4257(02)00084-6)).
+
+## What each variable measures
+
+What each variable of the catalog measures, how MonitorEO computes it and what to bear in mind when reading it. The
+values given are **indicative**: they depend on the place, the season and the sensor. The Sentinel-2 bands that appear
+are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B8 (near infrared), B11 and B12 (shortwave infrared, 20 m).
+
+### NDVI: Normalized Difference Vegetation Index
+
+- **What it measures**: the greenness of vegetation, linked to its amount and its photosynthetic activity. It is the
+  most used vegetation index.
+- **In MonitorEO**: (NIR − red) / (NIR + red), with B8 and B4 in Sentinel-2 and `nir` and `red` in Landsat; in MODIS, the
+  NDVI of MOD13Q1 and MYD13Q1 (16-day composites, 250 m).
+- **How to read it**: water and snow give negative values or values close to 0; bare soil and rock, low ones (around
+  0.1–0.2); dense and healthy vegetation, high ones (above 0.6).
+- **Beware**: it saturates with very dense vegetation (it stops rising even if there are more leaves) and, in sparse
+  vegetation, the soil seen between the plants changes it. Sudden drops on a single date are usually unfiltered clouds
+  or snow.
+- **References**: [Tucker (1979)](https://doi.org/10.1016/0034-4257(79)90013-0); for MODIS,
+  [Huete et al. (2002)](https://doi.org/10.1016/S0034-4257(02)00096-2).
+
+### EVI: Enhanced Vegetation Index
+
+- **What it measures**: like the NDVI, the greenness of vegetation, with a correction for the soil and the atmosphere
+  that uses the blue band.
+- **In MonitorEO**: 2.5 × (NIR − red) / (NIR + 6 × red − 7.5 × blue + 1), with B8, B4 and B2 in Sentinel-2 and the same
+  bands in Landsat; in MODIS, the EVI of MOD13Q1 and MYD13Q1.
+- **How to read it**: it gives lower values than the NDVI on the same vegetation.
+- **Beware**: it was designed to saturate less than the NDVI in dense vegetation
+  ([Huete et al., 2002](https://doi.org/10.1016/S0034-4257(02)00096-2)), but not every study finds that it detects
+  changes better ([Hilker et al., 2015](https://doi.org/10.1016/j.rse.2015.05.020)): do not choose it for that alone.
+  It is more sensitive to errors in the blue band.
+
+### LAI: Leaf Area Index
+
+- **What it measures**: the leaf area over each square metre of ground (m²/m², counting one side of the leaf): a LAI of
+  3 is three layers of leaves.
+- **In MonitorEO**: the MODIS product MCD15A3H (Terra and Aqua together, every 4 days, 500 m).
+- **How to read it**: 0 on bare soil; 5 or more in dense forests.
+- **Beware**: it is an estimate from a model of how light goes through vegetation, from the reflectance
+  ([Myneni et al., 2002](https://doi.org/10.1016/S0034-4257(02)00074-3)). With a 500 m pixel, in mixed landscapes it is
+  an average of several covers.
+
+### Chl-a: chlorophyll a in water
+
+- **What it measures**: the concentration of chlorophyll a of phytoplankton (mg/m³), an indicator of the trophic state
+  of the water: more chlorophyll, more algae.
+- **In MonitorEO**:
+  - **MODIS** (Aqua and Terra, NASA's L3SMI product, 4.6 km pixel): NASA's standard ocean colour algorithm, which
+    combines band ratios ([O'Reilly et al., 1998](https://doi.org/10.1029/98JC02160)) with an index for waters poor in
+    chlorophyll ([Hu et al., 2012](https://doi.org/10.1029/2011JC007395)).
+  - **Sentinel-2**: an empirical formula with B8, B3 and B4 **calibrated only in Sierra Nevada**: elsewhere its values are
+    not reliable.
+- **Beware**: the MODIS product is meant for the sea: on turbid coasts, reservoirs and lakes its values are unreliable,
+  and with a 4.6 km pixel it is only valid for very large water bodies. Turn off the water filter (`{'water': False}` or
+  `'auto'`).
+
+### NDCI: Normalized Difference Chlorophyll Index
+
+- **What it measures**: chlorophyll a in turbid and productive waters (reservoirs, ponds, estuaries), where the ocean
+  algorithms fail ([Mishra and Mishra, 2012](https://doi.org/10.1016/j.rse.2011.10.016)).
+- **In MonitorEO**: (B5 − B4) / (B5 + B4) of Sentinel-2: the red edge, where chlorophyll reflects, against the red,
+  where it absorbs.
+- **How to read it**: it rises with chlorophyll. It is a relative index, not a concentration: to turn it into mg/m³ it
+  has to be calibrated with water samples.
+- **Beware**: it only makes sense on water pixels, so turn off the water filter. The bottom of shallow waters and aquatic
+  vegetation alter it.
+
+### NDWI: Normalized Difference Water Index
+
+There are two indices with this name, and MonitorEO uses one or the other depending on the sensor:
+
+- **Sentinel-2 and Landsat: the open-water NDWI** ([McFeeters, 1996](https://doi.org/10.1080/01431169608948714)),
+  (green − NIR) / (green + NIR), with B3 and B8 in Sentinel-2. Water gives positive values and vegetation and soil,
+  negative ones: it serves to outline water bodies (ponds, reservoirs, flooded areas). The threshold that separates
+  water changes from one site to another: 0 is only a starting point.
+- **MODIS (MOD09GA, 463 m, from 2000 to February 2023): the NDWI of the water in vegetation**
+  ([Gao, 1996](https://doi.org/10.1016/S0034-4257(96)00067-3)), with the NIR and an infrared of ~1.24 µm: it rises with
+  the water in the leaves. **It is not comparable** with that of Sentinel-2 and Landsat.
+- **Beware**: with the open-water NDWI, turn off the water filter (`{'water': False}` or `'auto'`); otherwise it removes
+  exactly what you want to measure.
+
+### LSWI: Land Surface Water Index
+
+- **What it measures**: the water in vegetation and the soil moisture: it falls with drought and rises after rain or
+  with irrigation ([Xiao et al., 2004](https://doi.org/10.1016/j.rse.2004.03.010)).
+- **In MonitorEO**: (NIR − SWIR1) / (NIR + SWIR1), with B8 and B11 in Sentinel-2 (20 m) and `nir` and `swir1` in Landsat:
+  Gao's NDWI formula with the ~1.6 µm infrared.
+- **How to read it**: higher, more water.
+- **Beware**: it adds up the signal of the leaves and that of the soil, and does not separate them.
+
+### NDSI: Normalized Difference Snow Index
+
+- **What it measures**: snow, which reflects much in the visible and absorbs the shortwave infrared (clouds reflect in
+  both) ([Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P)).
+- **In MonitorEO**:
+  - **Sentinel-2 and Landsat**: (green − SWIR1) / (green + SWIR1), with B3 and B11 in Sentinel-2; from −1 to 1.
+  - **MODIS** (MOD10A1 and MYD10A1, daily, 500 m): the band `NDSI_Snow_Cover`, the Collection 6 NDSI **on a scale from
+    0 to 100**, not from −1 to 1.
+- **How to read it**: the classic products took an NDSI of 0.4 or more as snow, but snow at the edges or under trees
+  gives lower values; that is why MODIS now gives the NDSI itself instead of a yes or no
+  ([Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)).
+- **Beware**: the snow filter removes exactly what it measures: turn it off (`{'snow': False}` or `'auto'`).
+
+### ET and LE: evapotranspiration and latent heat
+
+- **What they measure**: ET, the water that goes from the soil and the plants to the atmosphere (evaporation and
+  transpiration), in kg/m² every 8 days (1 kg/m² is 1 mm of water); LE, the energy spent in it (J/m²/day).
+- **In MonitorEO**: the MODIS product MOD16A2 (500 m, 8-day sums), which estimates it with the Penman-Monteith equation
+  from MODIS and weather data ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)).
+- **How to read it**: each value is the total of 8 days; the monthly mean of a series is the mean of those totals, not
+  the total of the month.
+- **Beware**: it is a model, not a measurement, with a 500 m pixel: its uncertainty grows at fine scales.
+
+### LST: Land Surface Temperature
+
+- **What it measures**: the temperature of the "skin" of the land (soil, canopies, rock, roofs), in °C, from the
+  thermal radiation it emits. **It is not the air temperature**: in full sun, bare soil can be many degrees above it
+  ([Li et al., 2013](https://doi.org/10.1016/j.rse.2012.12.008)).
+- **In MonitorEO**:
+  - **MODIS** (MOD11A1 of Terra and MYD11A1 of Aqua, daily, 1 km): the daytime temperature, with the split-window
+    algorithm ([Wan and Dozier, 1996](https://doi.org/10.1109/36.508406); [Wan, 2014](https://doi.org/10.1016/j.rse.2013.08.027)).
+    Terra passes in the morning and Aqua in the early afternoon: their values are not comparable with each other.
+  - **Landsat**: the Collection 2 surface temperature ([Cook et al., 2014](https://doi.org/10.3390/rs61111244)), served
+    at 30 m but measured with thermal pixels of 60 to 120 m depending on the satellite.
+- **Beware**: there are data only under clear skies, so the series have gaps and lean towards the days without clouds.
+  The time of the pass, the slope and the aspect (sunny or shady slopes) change it a lot.
+
+### ALBEDO
+
+- **What it measures**: the fraction of the solar radiation that the surface reflects, from 0 (it absorbs it all) to 1
+  (it reflects it all): fresh snow is above 0.8 and a dark forest is around 0.1. Less albedo is more energy absorbed,
+  for example when snow melts or after a fire.
+- **In MonitorEO**:
+  - **MODIS** (MCD43A3, 500 m): the mean of the shortwave albedo with direct light (*black-sky*) and with diffuse light
+    (*white-sky*), from a model of how the surface reflects in each direction
+    ([Schaaf et al., 2002](https://doi.org/10.1016/S0034-4257(02)00091-3)).
+  - **Landsat**: the conversion of the bands to shortwave albedo of [Liang (2001)](https://doi.org/10.1016/S0034-4257(00)00205-4).
+  - **Sentinel-2**: a combination of the bands B2 to B8, B11 and B12 on the same principle.
+- **Beware**: those of Landsat and Sentinel-2 assume that the surface reflects equally in all directions, and on slopes
+  the illumination changes the value. Do not mix the albedo of different sensors.
+
+### ARSL: Aerosol Optical Depth
+
+- **What it measures**: how much the particles suspended in the atmosphere (dust, smoke, pollution, sea salt) dim the
+  light, at 550 nm and without units: low values, clean atmosphere; high ones, episodes of dust or smoke from fires.
+- **In MonitorEO**: `Optical_Depth_055` of the MODIS product MCD19A2, from the MAIAC algorithm (1 km, at each pass of
+  Terra and Aqua) ([Lyapustin et al., 2018](https://doi.org/10.5194/amt-11-5741-2018)).
+- **Beware**: it is the column of the whole atmosphere, not the air quality at ground level, and there are no data
+  under clouds.
+
+### NBR and RBR: fires
+
+The NBR, (NIR − SWIR2) / (NIR + SWIR2), falls sharply after a fire: burnt vegetation reflects less near infrared and
+more shortwave infrared. Its difference between before and after the fire (dNBR) and the RBR measure the severity: see
+[Burn severity](#burn-severity-dnbr).
+
 ## Regions
 
 A region is a dictionary (in Python), a list (in R) or a JSON object (in the MCP and the command line) with **one** of
