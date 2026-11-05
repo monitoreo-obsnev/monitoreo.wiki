@@ -29,7 +29,8 @@ actualizar, instala el zip de la nueva versión encima.
 De arriba abajo:
 
 - **Google Earth Engine**: el proyecto de Google Cloud (vacío: la cuenta compartida de MonitorEO), **Conectar** y
-  **Autenticar…**.
+  **Autenticar…**, y la barra de tus EECU gastados este mes (con la cuenta compartida, tus **research EECUs**), con
+  el nivel de tu proyecto y **Consultar** (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
 - **Región**: sobre qué se calcula.
 - **Variable**: variable y sensor, periodo, otro periodo para comparar, temporada y filtros por píxel.
 - **Serie temporal**: paso, métricas y la lista de **Series** calculadas.
@@ -56,6 +57,11 @@ Con el campo **Proyecto** vacío, MonitorEO calcula con su cuenta compartida: no
 lo comprueba). Para usar tu cuenta, escribe el identificador de tu proyecto de Earth Engine en **Proyecto** y pulsa
 **Conectar**; la primera vez en el ordenador, pulsa antes **Autenticar…** e inicia sesión con tu cuenta de Google en
 el navegador (ver [Primeros pasos](Primeros-pasos)). El proyecto se recuerda para la próxima vez.
+
+La barra de debajo dice qué parte de tus EECU de este mes has gastado; se actualiza después de cada cálculo. Con la
+cuenta compartida son tus **research EECUs** (10 EECU-h al mes, solo para investigación): si te queda menos del 10 %,
+la barra de mensajes pide pasar a tu cuenta, y cuando los gastas la cuenta compartida no calcula para ti hasta el mes
+siguiente. Con tu proyecto, elige su nivel en la lista (Community si no lo sabes).
 
 ### 2. Elegir la región
 

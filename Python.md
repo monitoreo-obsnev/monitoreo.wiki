@@ -16,7 +16,15 @@ from monitoreo import services as mo
 
 mo.init()                     # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
 # mo.init('mi-proyecto-ee')   # o tu cuenta y tu proyecto (o mo.init() con EE_PROJECT)
+
+u = mo.eecu_usage(lang='es')  # tus EECU de este mes (con tu proyecto: mo.eecu_usage('Contributor') si es su nivel)
+print(u['bar'], u['text'])
+# [######------------------------] 20% research EECUs: 20,0 % gastado (2,00 de tus 10 EECU-h de este mes con ...
 ```
+
+Con la cuenta compartida son tus **research EECUs**: 10 EECU-h al mes, solo para investigación. Si te queda menos del
+10 %, `init()` da un aviso (`EECUWarning`) y `u['warning']` dice qué hacer; cuando se acaban, `init()` no conecta con
+la cuenta compartida hasta el mes siguiente ([Conceptos](Conceptos#eecu-gastados-este-mes)).
 
 ## 2. Elegir la variable
 
@@ -339,6 +347,7 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | Función | Qué hace | Devuelve |
 |---|---|---|
 | `init(project, shared)` | Conecta con Earth Engine: con tu proyecto o, sin él (o con `shared=True`), con la cuenta compartida de MonitorEO, que no exporta a Google Drive | el proyecto |
+| `eecu_usage(limit, refresh, lang)` | Tus EECU gastados este mes (research EECUs con la cuenta compartida; con tu cuenta, la cuota de tu proyecto) | `used_percent`, `left_percent`, `used_hours`, `limit_hours`, `warning`, `text`, `bar` |
 | `about(lang)` | Descripción, agradecimientos, logotipos y enlaces | dict |
 | `list_variables(sensor, text)` | Variables del catálogo | lista |
 | `describe_variable(variable, sensor)` | Todo sobre una variable | dict |

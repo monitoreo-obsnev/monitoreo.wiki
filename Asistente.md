@@ -35,7 +35,11 @@ pensado:
 - **El modelo de lenguaje**, en tu ordenador. Solo recibe el texto de la conversación.
 - **Tus áreas de estudio** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
 
-La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa.
+La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Debajo, una barra dice qué parte de tus
+EECU de cálculo de Earth Engine de este mes has gastado (con la cuenta compartida, tus **research EECUs**: 10 EECU-h al
+mes, solo para investigación) y **Consultar** la pregunta otra vez; si te queda menos del 10 %, el asistente lo avisa
+en la conversación, y cuando se acaban hay que pasar a tu cuenta. Con tu proyecto, elige su nivel en la configuración
+(ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
 
 ## Instalación
 

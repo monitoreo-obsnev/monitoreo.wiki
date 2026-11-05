@@ -156,6 +156,20 @@ usa el rol `earthengine.viewer`, que dejaría a cualquiera con un token leer los
 compila `monitoreo-build` (rol `run.builder`). Cada dirección puede pedir 60 tokens por hora; la cuota de Earth Engine
 es la del proyecto, compartida con la app.
 
+Cada usuario de la cuenta compartida tiene sus **research EECUs**: `USER_LIMIT` EECU-h al mes (10 por defecto), para
+que nadie gaste la cuota del proyecto, que es de todos. El usuario es el identificador anónimo de cada instalación
+(`services.user_id()`: `mo-` y 16 cifras hexadecimales al azar, en `~/.config/monitoreo/user_id`), que el paquete
+manda al pedir el token (`/token?user=`) y pone como *workload tag* de Earth Engine en todo lo que calcula. El
+intermediario (`monitoreo-broker`, con el rol Monitoring Viewer del proyecto) lee la métrica «Completed EECU-seconds»
+de Cloud Monitoring agrupada por *workload tag* desde el día 1 del mes (una consulta para todos, cada 5 minutos) y no
+da tokens a quien ha gastado los suyos hasta el mes siguiente (403 con `code: spent`; el token que ya tiene dura como
+mucho una hora más). `GET /usage?user=` dice lo gastado por el usuario y por el proyecto (`EECU_LIMIT`, la cuota del
+nivel del proyecto, 150 por defecto). Sin identificador (las versiones anteriores a la 0.3.21) no hay token, salvo con
+`REQUIRE_USER=0`; si Cloud Monitoring no responde, se dan tokens. Se cambian al desplegar:
+`USER_LIMIT=20 broker/deploy.sh ee-ugr-default-project`. El límite se basa en la buena fe: quien borre el fichero del
+identificador empieza con uno nuevo (el interruptor de abajo sigue ahí). Con su cuenta, las herramientas leen la
+métrica de su proyecto directamente (`services.eecu_usage`).
+
 - **Desplegar o actualizar**: `broker/deploy.sh ee-ugr-default-project` con `gcloud` iniciado con una cuenta
   propietaria del proyecto (everest@go.ugr.es). Se puede repetir: crea lo que falta y despliega una revisión nueva.
 - **Pararla al momento** (los tokens ya dados dejan de valer):

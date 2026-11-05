@@ -12,8 +12,9 @@ MonitorEO calcula todo en Google Earth Engine, con una de estas dos cuentas:
 
 - **La cuenta compartida de MonitorEO**, la de siempre que no des un proyecto: no hace falta cuenta de Earth Engine
   ni iniciar sesión. Calcula con el proyecto de Google Cloud de MonitorEO mapas, series, tendencias, comparaciones,
-  incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y su cuota la comparten todos sus
-  usuarios: si un cálculo grande falla por la cuota o la cuenta no responde un rato, usa la tuya. Es un proyecto de
+  incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y cada usuario tiene 10 EECU-h de
+  cálculo al mes, sus **research EECUs**, solo para investigación ([Conceptos](Conceptos#eecu-gastados-este-mes)):
+  cuando los gastes, o si la cuenta no responde un rato, usa la tuya. Es un proyecto de
   uso no comercial, así que vale para los mismos usos que se describen abajo: para la gestión operativa de una
   administración, el trabajo por encargo o el de una empresa, usa tu propio proyecto comercial.
 - **Tu cuenta y tu proyecto**: los cálculos cuentan en la cuota de tu proyecto y puedes exportar a Google Drive

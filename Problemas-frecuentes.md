@@ -21,6 +21,18 @@ conexión a internet, se han pedido demasiadas conexiones desde tu red en una ho
 intentarlo más tarde o usa tu cuenta y tu proyecto. Lo mismo si un cálculo grande falla por la cuota de la cuenta
 compartida, que comparten todos sus usuarios.
 
+**«Te quedan menos del 10 % de tus research EECUs» o «you have spent your research EECUs of this month».** Con la
+cuenta compartida, cada usuario tiene 10 EECU-h de cálculo al mes, solo para investigación; cuando los gasta, la
+cuenta compartida no calcula para él hasta el día 1 del mes siguiente. Pasa a tu cuenta de Earth Engine y tu proyecto
+(como arriba) ([Conceptos](Conceptos#eecu-gastados-este-mes)).
+
+**"this version of MonitorEO is too old for the shared account: update it".** Las versiones anteriores a la 0.3.21
+no pueden usar la cuenta compartida: actualiza el paquete (`pip install -U` o `mo_install()`) o el plugin de QGIS.
+
+**"para ver los EECU gastados, activa la API de Cloud Monitoring" (o «necesita el rol Monitoring Viewer»).** Para
+leer los EECU que gasta tu proyecto, actívala en ese proyecto (gratuita, en el enlace del mensaje) o pide a su
+propietario el rol Monitoring Viewer. Los cálculos funcionan igual sin ella; solo falta la barra.
+
 **"Computation timed out", "User memory limit exceeded" o "Too many concurrent aggregations".** El cálculo es
 demasiado grande para una petición interactiva. MonitorEO ya parte las series en trozos y reintenta cuando Earth
 Engine lo pide, pero si persiste:

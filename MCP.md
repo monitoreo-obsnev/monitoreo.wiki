@@ -77,6 +77,7 @@ variables de entorno de arriba.
 |---|---|
 | `EE_PROJECT` | Proyecto de Google Cloud registrado en Earth Engine, para calcular con tu cuenta (la de `earthengine authenticate`). Sin ella, el servidor calcula con la cuenta compartida de MonitorEO, que no exporta a Google Drive. También se puede dar en la conversación ("conéctate al proyecto ..."), con la herramienta `connect`. |
 | `MONITOREO_OUTPUT` | Carpeta de los CSV, PNG y GeoTIFF que genera (por defecto `~/MonitorEO`) |
+| `MONITOREO_EECU_LIMIT` | Cuota mensual de EECU de tu proyecto: `Community` (por defecto, 150 EECU-h), `Contributor`, `Partner` o un número de EECU-h ([Conceptos](Conceptos#eecu-gastados-este-mes)) |
 | `PYTHONNOUSERSITE` | `1` evita que paquetes instalados con `pip install --user` sustituyan a los del entorno |
 
 ### Siempre la última versión
@@ -155,6 +156,9 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 - Si un valor llama la atención, pregunta cuántas imágenes y píxeles válidos tiene (`n_images`, `n_pixels`).
 - Los filtros por píxel están activados por defecto. Para el NDSI pide que no quite la nieve y para el NDWI, que no
   quite el agua (ver [Conceptos](Conceptos#filtros-por-píxel)).
+- Pregunta «¿cuántos EECU me quedan este mes?» para ver qué parte de tus EECU de cálculo has gastado. Con la cuenta
+  compartida son tus research EECUs (10 EECU-h al mes, solo para investigación): si queda menos del 10 %, las
+  respuestas lo avisan, y cuando se acaban hay que pasar a tu cuenta y tu proyecto.
 
 ## Herramientas
 
@@ -162,6 +166,7 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 |---|---|
 | `about` | Qué es MonitorEO-OBSNEV y quién lo financia |
 | `connect` | Conecta con otro proyecto de Earth Engine |
+| `eecu_usage` | Tus EECU gastados este mes (con la cuenta compartida, tus research EECUs; con tu cuenta, la cuota de tu proyecto) |
 | `list_variables`, `describe_variable` | Variables del catálogo y sus detalles |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID |
 | `time_series` | Serie temporal (tabla, CSV y gráfica) |

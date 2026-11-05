@@ -133,8 +133,14 @@ orden), `--tile` y `--workers`.
 ## Otras órdenes
 
 ```bash
+monitoreo eecu --lang es        # tus EECU de Earth Engine de este mes (research EECUs con la cuenta compartida)
+monitoreo --project mi-proyecto-ee eecu --limit Contributor   # los de tu proyecto, de nivel Contributor
 monitoreo about --lang es       # descripción y agradecimientos
 monitoreo mcp                   # servidor MCP (ver la página MCP)
 monitoreo assistant             # asistente para gestores, en su ventana (ver la página Asistente)
 monitoreo --version
 ```
+
+`monitoreo eecu` dibuja una barra con la parte de tus EECU del mes gastada (con la cuenta compartida, tus research
+EECUs; ver [Conceptos](Conceptos#eecu-gastados-este-mes)); las órdenes que calculan avisan al terminar si queda menos
+del 10 %.

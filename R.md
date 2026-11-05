@@ -36,7 +36,12 @@ son reales y usan el Parque Nacional de Sierra Nevada (ID de WDPA 389011).
 library(monitoreo)
 mo_init()                        # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
 # mo_init("mi-proyecto-ee")      # o tu cuenta y tu proyecto (o mo_init() con EE_PROJECT); mo_init(""): la compartida
+mo_eecu(lang = "es")             # tus EECU de este mes; con tu proyecto, mo_eecu("Contributor") si es su nivel
 ```
+
+Con la cuenta compartida son tus **research EECUs** (10 EECU-h al mes, solo para investigación): si te queda menos del
+10 %, `mo_init()` y las funciones que calculan dan un `warning()` (una vez al mes) que pide pasar a tu cuenta, y cuando
+se acaban la cuenta compartida no calcula hasta el mes siguiente ([Conceptos](Conceptos#eecu-gastados-este-mes)).
 
 Al cargarse, el paquete muestra la descripción y los agradecimientos de MonitorEO; `mo_about("es")` los da en
 español.
@@ -240,6 +245,7 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 | Función | Qué hace |
 |---|---|
 | `mo_init()`, `mo_install()`, `mo_about()` | Conectar, instalar el paquete de Python, descripción y agradecimientos |
+| `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones |
