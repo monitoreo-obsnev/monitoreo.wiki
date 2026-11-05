@@ -1,3 +1,5 @@
+*[English version](Earth-Engine-app)*
+
 # App de Earth Engine
 
 **https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo**
@@ -8,31 +10,32 @@ tendencias, comparación de periodos y severidad de incendios, con las mismas va
 [Conceptos](Conceptos)). Da los mismos resultados que el paquete de Python: el mismo cálculo en las dos herramientas
 da los mismos valores (lo comprueban las pruebas del repositorio).
 
-Está en español y en inglés (botón de arriba a la derecha del panel).
+Se abre en inglés; el botón **Español** / **English** (arriba a la derecha del panel) cambia el idioma. Esta página cita los textos en inglés.
 
 ## El panel
 
 De arriba abajo:
 
-- **Región**: un **área protegida de WDPA** (escribe parte del nombre, **Buscar** y elígela; las grandes tardan unos
-  segundos en cargar), la **ecorregión** de RESOLVE 2017 en la que pulses en el mapa, la **vista del mapa** o un
-  **polígono dibujado** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie.
+- **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
+  segundos en cargar), la **Ecoregion** de RESOLVE 2017 en la que pulses en el mapa, el **Map view** o un
+  **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie.
 - **Variable**: variable, sensor, píxel y colección; debajo, su nombre, unidad, fechas y fórmula.
-- **Periodo** (AAAA-MM-DD), con dos casillas: **solo esta temporada de cada año** (MM-DD) y **comparar con otro
-  periodo**.
-- **Quitar píxeles con**: los filtros de nubes, agua, nieve y aerosoles. Al elegir una variable se desmarcan los que
+- **Period (YYYY-MM-DD)**, con dos casillas: **Only this season of each year (MM-DD)** y **Compare with another
+  period**.
+- **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que
   quitan lo que mide (agua con el NDWI, nieve con el NDSI).
-- **Mapa**: métrica, agregación temporal y **Añadir al mapa**.
-- **Serie temporal**: paso, métrica de cada paso, estadístico de la región y **Calcular la serie temporal**. Con
-  **comparar con otro periodo** marcado, compara los dos periodos por mes, 16 días o año.
-- **Tendencias (Mann-Kendall y Sen)**: **Tabla de tendencias** de la región y **Mapa de tendencia** de una parte del
-  año (pendiente de Sen, τ, Z, p-valor, valor inicial o años con datos).
-- **Severidad de un incendio (dNBR)**: sensor y periodos antes y después del fuego; da el mapa de las clases del USGS
-  y la superficie de cada una.
-- **Acerca de MonitorEO**: financiación, cómo citar y enlaces.
+- **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) y **Add to the map**.
+- **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
+  **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
+- **Trends (Mann-Kendall and Sen)**: **Trend table** de la región y **Trend map** de una parte del
+  año (**Part of the year of the map**) (pendiente de Sen, τ, Z, p-valor, valor inicial o años con datos).
+- **Burn severity of a fire (dNBR or RBR)**: **Sensor**, **Index** y periodos **Before the fire** y **After the fire**; con **Compute the severity** da el mapa de las clases del USGS
+  y la superficie de cada una con el dNBR, o el mapa continuo del RBR y sus estadísticas (ver
+  [Conceptos](Conceptos#rbr-relativized-burn-ratio)).
+- **About MonitorEO**: financiación, cómo citar (**How to cite**) y enlaces.
 
-Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y los botones **Descargar CSV** y
-**Descargar GeoTIFF**, que preparan un enlace de descarga. El GeoTIFF va en la proyección UTM de la región, con NoData
+Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y los botones **Download CSV** y
+**Download GeoTIFF**, que preparan un enlace de descarga. El GeoTIFF va en la proyección UTM de la región, con NoData
 -9999, y con píxeles más grandes que los de los datos si la región es grande. El botón ⤢ de una gráfica la abre en
 otra pestaña, desde donde se descarga como imagen.
 

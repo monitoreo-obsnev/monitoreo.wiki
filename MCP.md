@@ -1,3 +1,5 @@
+*[English version](MCP-server)*
+
 # Servidor MCP: MonitorEO en Claude y otros modelos de lenguaje
 
 El [Model Context Protocol](https://modelcontextprotocol.io) (MCP) permite a un asistente de IA usar herramientas
@@ -121,7 +123,7 @@ válida. El CSV y la gráfica están en `~/MonitorEO`.
  "chart": "/Users/ana/MonitorEO/trend_LST_Modis_annual_2005-01-01_2024-12-31_20261028-224359.png",
  "slope_unit": "[ºC] / year",
  "trends": [
-  {"region": "Doñana", "key": "all", "label": "año", "n": 20, "tau": 0.063, "z": 0.389, "p_value": 0.697,
+  {"region": "Doñana", "key": "all", "label": "year", "n": 20, "tau": 0.063, "z": 0.389, "p_value": 0.697,
    "significant": false, "slope": 0.0252, "intercept": 32.92, "first_year": 2005, "last_year": 2024}
  ]
 }
@@ -157,7 +159,7 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 - Los filtros por píxel están activados por defecto. Para el NDSI pide que no quite la nieve y para el NDWI, que no
   quite el agua (ver [Conceptos](Conceptos#filtros-por-píxel)).
 - Pregunta «¿cuántos EECU me quedan este mes?» para ver qué parte de tus EECU de cálculo has gastado. Con la cuenta
-  compartida son tus research EECUs (10 EECU-h al mes, solo para investigación): si queda menos del 10 %, las
+  compartida son tus research EECUs (25 EECU-h al mes, solo para investigación): si queda menos del 10 %, las
   respuestas lo avisan, y cuando se acaban hay que pasar a tu cuenta y tu proyecto.
 
 ## Herramientas
@@ -176,7 +178,7 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |
 | `trend_table`, `trend_map`, `download_trend` | Tendencias estacionales: tabla, mapa de teselas y GeoTIFF |
 | `compare_series`, `compare_map`, `download_comparison` | Comparación de dos periodos: tabla, mapa y GeoTIFF |
-| `burn_severity` | Severidad de un incendio: dNBR con las clases del USGS, hectáreas por clase y GeoTIFF |
+| `burn_severity` | Severidad de un incendio: dNBR con las clases del USGS, hectáreas por clase y GeoTIFF; o el RBR (`index: "RBR"`), continuo |
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exportaciones a Google Drive y su estado |
 
 Las opciones de cada herramienta son las de la función de Python del mismo nombre ([Python](Python)); las regiones

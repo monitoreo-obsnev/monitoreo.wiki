@@ -1,3 +1,5 @@
+*[English version](R-package)*
+
 # R
 
 El paquete de R `monitoreo` llama, con [reticulate](https://rstudio.github.io/reticulate/), a las funciones del
@@ -36,15 +38,15 @@ son reales y usan el Parque Nacional de Sierra Nevada (ID de WDPA 389011).
 library(monitoreo)
 mo_init()                        # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
 # mo_init("mi-proyecto-ee")      # o tu cuenta y tu proyecto (o mo_init() con EE_PROJECT); mo_init(""): la compartida
-mo_eecu(lang = "es")             # tus EECU de este mes; con tu proyecto, mo_eecu("Contributor") si es su nivel
+mo_eecu()                       # tus EECU de este mes; con tu proyecto, mo_eecu("Contributor") si es su nivel
 ```
 
-Con la cuenta compartida son tus **research EECUs** (10 EECU-h al mes, solo para investigación): si te queda menos del
+Con la cuenta compartida son tus **research EECUs** (25 EECU-h al mes, solo para investigación): si te queda menos del
 10 %, `mo_init()` y las funciones que calculan dan un `warning()` (una vez al mes) que pide pasar a tu cuenta, y cuando
 se acaban la cuenta compartida no calcula hasta el mes siguiente ([Conceptos](Conceptos#eecu-gastados-este-mes)).
 
 Al cargarse, el paquete muestra la descripción y los agradecimientos de MonitorEO; `mo_about("es")` los da en
-español.
+español (por defecto, en inglés).
 
 ## 2. Variables y regiones
 
@@ -155,19 +157,19 @@ tr[, c("label", "n", "tau", "p_value", "significant", "slope")]
 ```
 
 ```
-        label  n         tau     p_value significant         slope
-1       enero 20 -0.06315789 0.697031003       FALSE -0.0002659812
-2     febrero 20  0.07368421 0.649670504       FALSE  0.0006624354
-3       marzo 20  0.25263158 0.119393190       FALSE  0.0014753512
-4       abril 20  0.04210526 0.795207612       FALSE  0.0003653394
-5        mayo 20  0.10526316 0.516412268       FALSE  0.0008568967
-6       junio 20  0.18947368 0.242809091       FALSE  0.0011871008
-7       julio 20  0.17894737 0.269981282       FALSE  0.0013375445
-8      agosto 20  0.45263158 0.005267412        TRUE  0.0018529123
-9  septiembre 20  0.36842105 0.023140931        TRUE  0.0019901468
-10    octubre 20  0.13684211 0.398920137       FALSE  0.0010093510
-11  noviembre 20  0.12631579 0.436178362       FALSE  0.0011457025
-12  diciembre 20  0.10526316 0.516412268       FALSE  0.0004527001
+       label  n         tau     p_value significant         slope
+1    January 20 -0.06315789 0.697031003       FALSE -0.0002659812
+2   February 20  0.07368421 0.649670504       FALSE  0.0006624354
+3      March 20  0.25263158 0.119393190       FALSE  0.0014753512
+4      April 20  0.04210526 0.795207612       FALSE  0.0003653394
+5        May 20  0.10526316 0.516412268       FALSE  0.0008568967
+6       June 20  0.18947368 0.242809091       FALSE  0.0011871008
+7       July 20  0.17894737 0.269981282       FALSE  0.0013375445
+8     August 20  0.45263158 0.005267412        TRUE  0.0018529123
+9  September 20  0.36842105 0.023140931        TRUE  0.0019901468
+10   October 20  0.13684211 0.398920137       FALSE  0.0010093510
+11  November 20  0.12631579 0.436178362       FALSE  0.0011457025
+12  December 20  0.10526316 0.516412268       FALSE  0.0004527001
 ```
 
 Solo agosto y septiembre tienen una tendencia significativa (p < 0,05): unas +0,002 unidades de NDVI por año.
@@ -208,10 +210,10 @@ head(cmp[, c("label", "reference", "other", "difference")], 3)
 ```
 
 ```
-    label reference     other    difference
-1   enero 0.4954321 0.4952818 -0.0001502843
-2 febrero 0.4680880 0.4829461  0.0148581591
-3   marzo 0.4335899 0.4606720  0.0270820311
+     label reference     other    difference
+1  January 0.4954321 0.4952818 -0.0001502843
+2 February 0.4680880 0.4829461  0.0148581591
+3    March 0.4335899 0.4606720  0.0270820311
 ```
 
 El mapa de la diferencia: `mo_compare_map()` (teselas) o `mo_download_comparison()` (GeoTIFF con las bandas
@@ -224,6 +226,8 @@ s <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2023-09-15",
                       path = "severidad.tif")          # Sentinel-2; sensor = "Landsat" para incendios anteriores
 s[s$class >= 1, c("label", "ha")]                     # hectáreas de cada clase de severidad
 terra::plot(terra::rast(attr(s, "file"))$severity)
+r <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2023-09-15", "2023-11-30",
+                      index = "RBR", path = "rbr.tif")  # el RBR: media, mediana, p10, p90, mín., máx. y ha
 ```
 
 ## 8. Exportaciones y recetas
@@ -255,7 +259,7 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF en el ordenador |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparación de periodos |
-| `mo_burn_severity()` | Severidad de un incendio (dNBR, clases del USGS) |
+| `mo_burn_severity()` | Severidad de un incendio (dNBR, clases del USGS; o el RBR con `index = "RBR"`) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exportaciones a Google Drive |
 
 Los argumentos son los de las funciones de [Python](Python) del mismo nombre.

@@ -1,7 +1,17 @@
+*[English version](Development)*
+
 # Desarrollo
 
 Para quien cambia el código de MonitorEO o publica sus versiones. Para usar las herramientas, empieza por
 [Primeros pasos](Primeros-pasos).
+
+## Idiomas de los textos
+
+Los textos de las herramientas (plugin de QGIS, asistente para gestores, app de Earth Engine, visor de resultados,
+informes, instaladores, línea de comandos, paquetes de R y de Python, servidor MCP) están en inglés; la documentación,
+en español e inglés. Cada página de la wiki tiene su página en inglés (y el README, los dos idiomas). Así, los textos
+nuevos de una herramienta se escriben en inglés y las secciones nuevas del manual, en los dos idiomas. El asistente
+para gestores sigue respondiendo en el idioma de cada pregunta.
 
 ## Dónde está cada herramienta
 
@@ -67,7 +77,7 @@ en el mismo fichero y se actualizan con el paquete.
 La página se abre en una ventana propia con [pywebview](https://pywebview.flowrl.com) (WebKit en macOS, WebView2 en
 Windows, GTK o Qt en Linux): `run` arranca el servidor en un hilo y la ventana en el principal, y cerrarla para el
 servidor (si hay un cálculo en marcha, pywebview pregunta antes: el evento `closing` pone `confirm_close`, y
-`WINDOW_TEXTS` traduce la pregunta y el menú de macOS; la página no muestra entonces **Cerrar el asistente**); sin pywebview, o si no puede abrirla, usa el navegador (`--browser` lo fuerza). La actualización al
+`WINDOW_TEXTS` traduce la pregunta y el menú de macOS; la página no muestra entonces **Close the assistant**); sin pywebview, o si no puede abrirla, usa el navegador (`--browser` lo fuerza). La actualización al
 arrancar (`_update_in_window` en `cli.py`) muestra una ventanita mientras pip instala y después arranca el asistente
 en otro proceso, porque pywebview solo arranca una vez en cada uno. Los mapas de la página usan
 [Leaflet](https://leafletjs.com) 1.9.4, copiado en `ui/vendor/leaflet` (licencia BSD-2) para que funcione sin
@@ -81,21 +91,22 @@ al modelo como los argumentos de `HIDDEN`). Los mapas de cada paso (`steps.map_s
 ofrece los mismos pasos en las ventanas de sus series y tendencias (`result_maps` en `dock.py`), pero como GeoTIFF
 (`download_image` y `download_trend`), con la rampa del primer mapa del resultado aplicada en QGIS. Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
 la rampa del catálogo. El valor y la serie
-de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **Añadir esta vista al informe** compone en
+de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **Add this view to the report** compone en
 el servidor (`report.map_view`, con Pillow) las teselas del fondo y las de Earth Engine del encuadre, con el píxel
 marcado y los créditos, en un PNG que va dentro del informe.
 
 Los instaladores están en `installer/`: `macos/instalar.sh` y `windows/instalar.bat` (guardado con los finales de
 línea de Windows, `-text` en `.gitattributes`, y sin acentos). Instalan el `environment.yml` de `main` con micromamba
-en `~/MonitorEO/entorno`, crean el acceso del Escritorio y abren el asistente con `python -s -m monitoreo.cli
-assistant`, sin terminal: en macOS, la app `Asistente de MonitorEO.app` (un `Info.plist` y un script; como la crea el
+en `~/MonitorEO/entorno`, crean el acceso del Escritorio (en Windows, un acceso con el mismo nombre) y abren el asistente con `python -s -m monitoreo.cli
+assistant`, sin terminal: en macOS, la app `MonitorEO Assistant.app` (un `Info.plist` y un script; como la crea el
 propio ordenador, no está en cuarentena y no hace falta firmarla); en Windows, un acceso a `pythonw.exe`. Sin
 terminal, los mensajes van a `~/MonitorEO/assistant-output.log`. Se descargan de
 `raw.githubusercontent.com` con las órdenes de una línea de [Asistente](Asistente#instalación) (lo que descarga curl no
 queda en cuarentena en macOS ni con la marca de Internet en Windows, así que no los bloquean por no estar firmados) o
-en zip: el flujo `.github/workflows/installers.yml` los comprime (`asistente-monitoreo-macos.zip`, como `.command` con
-el permiso de ejecución, y `asistente-monitoreo-windows.zip`) y los adjunta a cada release; la wiki los enlaza en
-`releases/latest/download/`. Para adjuntarlos a una release que ya existe: *Actions > Instaladores del asistente > Run
+en zip: el flujo `.github/workflows/installers.yml` los comprime (`asistente-monitoreo-macos.zip`, como
+`Install the MonitorEO assistant.command` con el permiso de ejecución, y `asistente-monitoreo-windows.zip`, con
+`Install the MonitorEO assistant.bat`) y los adjunta a cada release; la wiki los enlaza en
+`releases/latest/download/`. Para adjuntarlos a una release que ya existe: *Actions > Assistant installers > Run
 workflow*, con su etiqueta. Para que macOS y Windows abran los zips sin avisos habría que firmarlos (en macOS, con un
 certificado Developer ID de Apple y su notarización). Para probar el de macOS sin tocar tu carpeta:
 `HOME=/tmp/prueba bash installer/macos/instalar.sh` (la app que abre al final usa tu `HOME` de verdad, porque macOS
@@ -131,7 +142,7 @@ PYTHONNOUSERSITE=1 EE_PROJECT=mi-proyecto /Applications/QGIS-final-4_0_3.app/Con
    aprobación antes de publicarse. Falla si la etiqueta no coincide con `version=` (`0.2` y `v0.2.0` valen para
    `0.2.0`).
 
-Para adjuntar el zip a una release que ya existe: *Actions > Plugin de QGIS > Run workflow*, con su etiqueta.
+Para adjuntar el zip a una release que ya existe: *Actions > QGIS plugin > Run workflow*, con su etiqueta.
 
 ## Paquetes de Python y R
 

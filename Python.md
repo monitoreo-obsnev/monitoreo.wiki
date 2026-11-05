@@ -1,3 +1,5 @@
+*[English version](Python-package)*
+
 # Python
 
 El paquete `monitoreo` es la base de todas las herramientas: el plugin de QGIS, el servidor MCP y el paquete de R
@@ -17,12 +19,12 @@ from monitoreo import services as mo
 mo.init()                     # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
 # mo.init('mi-proyecto-ee')   # o tu cuenta y tu proyecto (o mo.init() con EE_PROJECT)
 
-u = mo.eecu_usage(lang='es')  # tus EECU de este mes (con tu proyecto: mo.eecu_usage('Contributor') si es su nivel)
+u = mo.eecu_usage()  # tus EECU de este mes (con tu proyecto: mo.eecu_usage('Contributor') si es su nivel)
 print(u['bar'], u['text'])
-# [######------------------------] 20% research EECUs: 20,0 % gastado (2,00 de tus 10 EECU-h de este mes con ...
+# [##----------------------------] 8% research EECUs: 8.0% used (2.00 of your 25 EECU-hours of this month with ...
 ```
 
-Con la cuenta compartida son tus **research EECUs**: 10 EECU-h al mes, solo para investigación. Si te queda menos del
+Con la cuenta compartida son tus **research EECUs**: 25 EECU-h al mes, solo para investigación. Si te queda menos del
 10 %, `init()` da un aviso (`EECUWarning`) y `u['warning']` dice qué hacer; cuando se acaban, `init()` no conecta con
 la cuenta compartida hasta el mes siguiente ([Conceptos](Conceptos#eecu-gastados-este-mes)).
 
@@ -34,7 +36,7 @@ mo.list_variables(sensor='Sentinel-2', text='NDVI')
 
 ```python
 [{'ref': 27, 'variable': 'NDVI', 'sensor': 'Sentinel-2', 'collection': 'COPERNICUS/S2_SR_HARMONIZED',
-  'name': 'Índice de Vegetación de Diferencia Normalizada', 'group': 'Carbono (Producción Primaria)',
+  'name': 'Normalized Difference Vegetation Index', 'group': 'Carbon (Primary Production)',
   'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]'}]
 ```
 
@@ -185,10 +187,10 @@ t = mo.trend_table(sn, 'NDVI', 'Modis', '2005-01-01', '2024-12-31', step='monthl
 ```
 
 ```python
-[('enero', -0.0003, 0.697, False), ('febrero', 0.0007, 0.65, False), ('marzo', 0.0015, 0.119, False),
- ('abril', 0.0004, 0.795, False), ('mayo', 0.0009, 0.516, False), ('junio', 0.0012, 0.243, False),
- ('julio', 0.0013, 0.27, False), ('agosto', 0.0019, 0.005, True), ('septiembre', 0.002, 0.023, True),
- ('octubre', 0.001, 0.399, False), ('noviembre', 0.0011, 0.436, False), ('diciembre', 0.0005, 0.516, False)]
+[('January', -0.0003, 0.697, False), ('February', 0.0007, 0.65, False), ('March', 0.0015, 0.119, False),
+ ('April', 0.0004, 0.795, False), ('May', 0.0009, 0.516, False), ('June', 0.0012, 0.243, False),
+ ('July', 0.0013, 0.27, False), ('August', 0.0019, 0.005, True), ('September', 0.002, 0.023, True),
+ ('October', 0.001, 0.399, False), ('November', 0.0011, 0.436, False), ('December', 0.0005, 0.516, False)]
 ```
 
 El NDVI medio del parque sube en todos los meses salvo enero, pero la subida solo es significativa (p < 0,05) a
@@ -230,9 +232,9 @@ c['profile'][:2]
 ```
 
 ```python
-[{'region': 'Sierra Nevada', 'part': 1, 'key': 'm01', 'label': 'enero', 'reference': 0.4954, 'other': 0.4953,
+[{'region': 'Sierra Nevada', 'part': 1, 'key': 'm01', 'label': 'January', 'reference': 0.4954, 'other': 0.4953,
   'difference': -0.0002, 'n_reference': 5, 'n_other': 5},
- {'region': 'Sierra Nevada', 'part': 2, 'key': 'm02', 'label': 'febrero', 'reference': 0.4681, 'other': 0.4829,
+ {'region': 'Sierra Nevada', 'part': 2, 'key': 'm02', 'label': 'February', 'reference': 0.4681, 'other': 0.4829,
   'difference': 0.0149, 'n_reference': 5, 'n_other': 5}]
 ```
 
@@ -260,8 +262,13 @@ s = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-1
                      '2023-09-15', '2023-11-30', path='severidad.tif', csv='severidad.csv')   # después
 s['burned_ha']                                  # {'El Teide': 956.4}: hectáreas con dNBR >= 0,1
 [(r['label'], round(r['ha'])) for r in s['classes'] if r['class'] >= 1]
-# [('Severidad baja', 559), ('Severidad moderada-baja', 318), ('Severidad moderada-alta', 79), ('Severidad alta', 0)]
+# [('Low severity', 559), ('Moderate-low severity', 318), ('Moderate-high severity', 79), ('High severity', 0)]
+r = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14',
+                     '2023-09-15', '2023-11-30', index='RBR', path='rbr.tif')   # el RBR, continuo
+r['stats']                                      # [{'region', 'mean', 'median', 'p10', 'p90', 'min', 'max', 'ha'}]
 ```
+
+Con `index='RBR'` da el RBR en lugar del dNBR y sus clases (ver [Conceptos](Conceptos#rbr-relativized-burn-ratio)).
 
 ## 10. Leer los GeoTIFF
 
@@ -363,7 +370,7 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `download_trend(..., step, part, path)` | Tendencias por píxel en GeoTIFF | `file`, `bands`, ... |
 | `compare_series(..., other_start, other_end, step)` | Comparación de periodos | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Mapa de la diferencia | como `map_layer` / `download_image` |
-| `burn_severity(region, sensor, start, end, other_start, other_end, path, csv)` | Severidad de un incendio (dNBR, clases del USGS) | `classes`, `burned_ha`, `file` |
+| `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index)` | Severidad de un incendio (dNBR, clases del USGS; o, con `index='RBR'`, el RBR) | `classes`, `burned_ha` (o `stats` del RBR), `file` |
 | `export_image(...)` / `time_series_to_drive(...)` | Exportaciones a Google Drive | `operation`, `file`, `folder` |
 | `task_status(operation)` | Estado de una exportación | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Receta de variables en GeoTIFF | resumen |

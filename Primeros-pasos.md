@@ -1,3 +1,5 @@
+*[English version](Getting-started)*
+
 # Primeros pasos
 
 Solo hace falta **instalar** la herramienta que vayas a usar: sin más, MonitorEO calcula en Google Earth Engine con su
@@ -12,7 +14,7 @@ MonitorEO calcula todo en Google Earth Engine, con una de estas dos cuentas:
 
 - **La cuenta compartida de MonitorEO**, la de siempre que no des un proyecto: no hace falta cuenta de Earth Engine
   ni iniciar sesión. Calcula con el proyecto de Google Cloud de MonitorEO mapas, series, tendencias, comparaciones,
-  incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y cada usuario tiene 10 EECU-h de
+  incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y cada usuario tiene 25 EECU-h de
   cálculo al mes, sus **research EECUs**, solo para investigación ([Conceptos](Conceptos#eecu-gastados-este-mes)):
   cuando los gastes, o si la cuenta no responde un rato, usa la tuya. Es un proyecto de
   uso no comercial, así que vale para los mismos usos que se describen abajo: para la gestión operativa de una
@@ -43,7 +45,7 @@ Si ya usas el editor de código de Earth Engine, ya tienes un proyecto: es el qu
 Solo para usar tu cuenta, una vez por ordenador. Las credenciales se guardan en
 `~/.config/earthengine/credentials` y valen para todas las herramientas:
 
-- **QGIS**: botón **Autenticar…** del panel de MonitorEO, que abre el navegador para iniciar sesión con tu cuenta de
+- **QGIS**: botón **Authenticate…** del panel de MonitorEO, que abre el navegador para iniciar sesión con tu cuenta de
   Google. Es la forma recomendada en QGIS: no hace falta terminal.
 - **Python, línea de comandos, MCP y R**: en una terminal con el entorno de MonitorEO activado,
 
@@ -69,9 +71,9 @@ Solo para usar tu cuenta, una vez por ordenador. Las credenciales se guardan en
 1. Descarga `monitoreo_qgis-<versión>.zip` de la [última release](https://github.com/monitoreo-obsnev/monitoreo/releases/latest).
 2. En QGIS: **Complementos > Administrar e instalar complementos > Instalar a partir de ZIP**, elige el zip e
    **Instalar complemento**.
-3. Abre el panel con el botón **MonitorEO**. Con el campo **Proyecto** vacío ya calcula con la cuenta compartida.
-   Para usar tu cuenta, pulsa **Autenticar…**, inicia sesión con tu cuenta de Google en el navegador que se abre,
-   escribe tu proyecto y pulsa **Conectar**.
+3. Abre el panel con el botón **MonitorEO**. Con el campo **Project** vacío ya calcula con la cuenta compartida.
+   Para usar tu cuenta, pulsa **Authenticate…**, inicia sesión con tu cuenta de Google en el navegador que se abre,
+   escribe tu proyecto y pulsa **Connect**.
 
 Funciona en QGIS 4.0.3 o posterior, en Windows, macOS y Linux. Detalles en [QGIS](QGIS).
 

@@ -1,3 +1,5 @@
+*[English version](Concepts)*
+
 # Conceptos
 
 Lo que comparten todas las herramientas: qué variables hay, cómo se indica la región y el periodo, cómo se resume
@@ -60,19 +62,19 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 
 | Región | Python / JSON | R | QGIS |
 |---|---|---|---|
-| Área protegida de [WDPA](https://www.protectedplanet.net) por su ID | `{'wdpa_id': 389011}` o una lista de ID | `mo_wdpa(389011)` | Área protegida (WDPA) |
+| Área protegida de [WDPA](https://www.protectedplanet.net) por su ID | `{'wdpa_id': 389011}` o una lista de ID | `mo_wdpa(389011)` | Protected area (WDPA) |
 | Área protegida por su nombre exacto | `{'wdpa_name': 'Sierra Nevada'}` | – | – |
 | Ecorregión de [RESOLVE 2017](https://ecoregions.appspot.com) por su ID | `{'ecoregion_id': 793}` | `mo_ecoregion(793)` | – |
-| La ecorregión de un punto | `{'ecoregion_at': [-3.3, 37.1]}` | `mo_ecoregion(lon = -3.3, lat = 37.1)` | Ecorregión del centro del mapa |
-| Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Extensión del mapa |
+| La ecorregión de un punto | `{'ecoregion_at': [-3.3, 37.1]}` | `mo_ecoregion(lon = -3.3, lat = 37.1)` | Ecoregion at the center of the map |
+| Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometría, Feature o FeatureCollection) | `{'geojson': ..., 'name_field': 'nombre'}` | `mo_geojson(...)` | – |
-| Fichero vectorial (GeoPackage, shapefile...) | `{'file': 'zonas.gpkg', 'name_field': 'nombre'}` (y `layer`) | `mo_sf(sf::st_read("zonas.gpkg"), "nombre")` | Capa (entidades seleccionadas o todas) |
+| Fichero vectorial (GeoPackage, shapefile...) | `{'file': 'zonas.gpkg', 'name_field': 'nombre'}` (y `layer`) | `mo_sf(sf::st_read("zonas.gpkg"), "nombre")` | Layer (selected features or all) |
 
 - **Varios polígonos dan varias series**: una por área protegida, ecorregión o entidad, con su nombre (de
   `name_field`, o del campo `name` o `NAME`).
 - **El ID de WDPA** (`SITE_ID`) se busca por nombre: `find_protected_areas('Doñana')` en Python y MCP,
-  `mo_protected_areas("Doñana")` en R, `monitoreo parks Doñana` o el botón **Buscar** de QGIS. Un mismo nombre suele
+  `mo_protected_areas("Doñana")` en R, `monitoreo parks Doñana` o el botón **Search** de QGIS. Un mismo nombre suele
   tener varias figuras (parque nacional, parque natural, ZEC, ZEPA...) con límites distintos. Algunos ejemplos:
 
   | Área protegida | ID de WDPA |
@@ -145,7 +147,7 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
   NDWI) o usa `'auto'`.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 
-En QGIS son las casillas **Quitar píxeles con** del grupo **Variable**.
+En QGIS son las casillas **Remove pixels with** del grupo **Variable**.
 
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
@@ -189,21 +191,43 @@ Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `othe
 
 La severidad de un incendio se mide con el **dNBR**: el NBR de un periodo antes del fuego menos el de un periodo
 después (cada uno, la mediana de sus imágenes con los filtros por píxel), clasificado con la escala del USGS (Key y
-Benson, 2006), como la [práctica recomendada de UN-SPIDER](https://un-spider.org/advisory-support/recommended-practices/recommended-practice-burn-severity/burn-severity-earth-engine):
+Benson, 2006), como la [práctica recomendada de UN-SPIDER](https://un-spider.org/advisory-support/recommended-practices/recommended-practice-burn-severity/burn-severity-earth-engine),
+y se pinta con los colores de esa práctica en los mapas, leyendas y gráficas de todas las herramientas (que dan los
+nombres de las clases en inglés):
 
-| Clase | dNBR |
-|---|---|
-| Rebrote alto | < −0,25 |
-| Rebrote bajo | −0,25 a −0,1 |
-| No quemado | −0,1 a 0,1 |
-| Severidad baja | 0,1 a 0,27 |
-| Severidad moderada-baja | 0,27 a 0,44 |
-| Severidad moderada-alta | 0,44 a 0,66 |
-| Severidad alta | ≥ 0,66 |
+| Clase | En las herramientas | dNBR | Color |
+|---|---|---|---|
+| Rebrote alto | Enhanced regrowth, high | < −0,25 | `#7a8737` |
+| Rebrote bajo | Enhanced regrowth, low | −0,25 a −0,1 | `#acbe4d` |
+| No quemado | Unburned | −0,1 a 0,1 | `#0ae042` |
+| Severidad baja | Low severity | 0,1 a 0,27 | `#fff70b` |
+| Severidad moderada-baja | Moderate-low severity | 0,27 a 0,44 | `#ffaf38` |
+| Severidad moderada-alta | Moderate-high severity | 0,44 a 0,66 | `#ff641b` |
+| Severidad alta | High severity | ≥ 0,66 | `#a41fd6` |
 
 `burn_severity` da las hectáreas de cada clase en cada polígono y un GeoTIFF con las bandas `dnbr`, `severity` (clase
 −2 a 4), `nbr_before` y `nbr_after`. Conviene que los dos periodos sean de la misma época del año o cercanos al
 incendio: entre estaciones distintas, el cambio estacional de la vegetación se confunde con el del fuego.
+
+### RBR (Relativized Burn Ratio)
+
+Como alternativa al dNBR, `burn_severity` con `index="RBR"` (y **Index** > **RBR** en la app de Earth Engine) da el
+**RBR** de Parks et al. (2014) tal y como lo calculan
+[Silva-Cardoza et al. (2022)](https://doi.org/10.3390/rs14133122), que lo encontraron el índice que mejor se
+corresponde con la severidad medida en campo:
+
+RBR = dNBR / (NBR antes + 1,001)
+
+- El NBR es el de las bandas **B8A y B12** de Sentinel-2 (20 m; su NBR5n), y el NIR y el SWIR2 en Landsat. Está en el
+  catálogo como la variable `RBR` (Sentinel-2 y Landsat), pero compara dos periodos, así que solo `burn_severity` la
+  calcula: las series, mapas y tendencias de un periodo la rechazan.
+- Va **sin corrección fenológica** y **en la escala del dNBR de MonitorEO**: el artículo multiplica dNBR y RBR por 1000
+  (un RBR de 0,478 aquí es 478 allí).
+- Es un índice **continuo, sin clases** (no hay aún una paleta ni unos umbrales para él): da su media, mediana,
+  percentiles 10 y 90, mínimo y máximo y las hectáreas con datos en cada polígono, y un GeoTIFF con las bandas `rbr`,
+  `dnbr`, `nbr_before` y `nbr_after`.
+- El artículo obtuvo los mejores resultados con compuestos del mínimo de un mes antes y otro después del incendio
+  (`metric="min"`); MonitorEO usa la mediana por defecto, como para el dNBR.
 
 ## Ficheros que se generan
 
@@ -228,8 +252,11 @@ Earth Engine mide el cálculo en **EECU** (Earth Engine Compute Units, sus unida
 hora de uno de sus procesadores. Todas las herramientas dicen qué parte de tus EECU del mes has gastado, y avisan
 cuando queda menos del 10 %. Se renuevan el día 1 de cada mes, a medianoche de la hora del Pacífico.
 
-**Con la cuenta compartida**, cada usuario tiene sus **research EECUs**: **10 EECU-h al mes**, solo para
-investigación, para que nadie gaste los de todos. Cuando los gastas, la cuenta compartida no calcula para ti hasta el
+**Con la cuenta compartida**, cada usuario tiene sus **research EECUs**: **25 EECU-h al mes**, solo para
+investigación, para que nadie gaste los de todos. El proyecto de MonitorEO tiene 1.000 EECU-h al mes (nivel
+Contributor) y guarda 100 para la app de Earth Engine: lo que te queda es lo menor entre tus research EECUs y lo que le
+queda al proyecto para todos los usuarios de la cuenta compartida, y si el proyecto llega a esa reserva, la cuenta
+compartida deja de calcular para todos hasta el mes siguiente. Cuando los gastas, la cuenta compartida no calcula para ti hasta el
 mes siguiente (el cálculo que estaba en marcha puede seguir hasta una hora): pasa a tu propia cuenta de Earth Engine y
 tu proyecto ([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)). El usuario es cada instalación de
 MonitorEO en un ordenador: la primera vez que usa la cuenta compartida crea un identificador al azar
@@ -242,15 +269,15 @@ todos los proyectos no comerciales); **Contributor**, 1000 (con una cuenta de fa
 100 000 (bajo solicitud). Por defecto, Community; si es otro, elígelo en QGIS o en el asistente, o dalo con `limit`
 (`--limit` en la línea de comandos) o con la variable de entorno `MONITOREO_EECU_LIMIT` (`Contributor`, `Partner` o un
 número de EECU-h). Earth Engine no dice el nivel de un proyecto: se ve en la consola de Google Cloud, en Earth Engine >
-Configuración. Al agotar la cuota, Earth Engine no se para, pero calcula mucho más despacio hasta el mes siguiente.
+Configuración (Settings). Al agotar la cuota, Earth Engine no se para, pero calcula mucho más despacio hasta el mes siguiente.
 Para leer el consumo, el proyecto tiene que tener activada la **API de Cloud Monitoring** (gratuita:
 https://console.cloud.google.com/apis/library/monitoring.googleapis.com) y tu cuenta, el rol Monitoring Viewer (lo
 tienen los propietarios y editores del proyecto).
 
 | Herramienta | Consulta | Aviso con menos del 10 % |
 |---|---|---|
-| QGIS | barra **research EECUs** (con tu proyecto, **EECU del mes**) del grupo Google Earth Engine, con **Consultar** | en la barra de mensajes, una vez al mes |
-| Asistente | barra bajo la cabecera, con **Consultar** | en la conversación, una vez al mes |
+| QGIS | barra **research EECUs** (con tu proyecto, **EECUs of the month**) del grupo **Google Earth Engine**, con **Check** | en la barra de mensajes, una vez al mes |
+| Asistente | barra bajo la cabecera, con **Check** | en la conversación, una vez al mes |
 | Python | `mo.eecu_usage()` | `EECUWarning` al conectar; `mo.eecu_warning()` |
 | R | `mo_eecu()` | `warning()` al conectar y al calcular, una vez al mes |
 | Línea de comandos | `monitoreo eecu` | al final de cada orden que calcula |

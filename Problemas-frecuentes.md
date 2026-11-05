@@ -1,9 +1,11 @@
+*[English version](Troubleshooting)*
+
 # Problemas frecuentes
 
 ## Earth Engine
 
 **"Please authorize access to your Earth Engine account" o "credentials not found".** Falta autenticarse en este
-ordenador: `earthengine authenticate` en la terminal del entorno, o el botón **Autenticar…** de QGIS
+ordenador: `earthengine authenticate` en la terminal del entorno, o el botón **Authenticate…** de QGIS
 ([Primeros pasos](Primeros-pasos#2-autenticación)).
 
 **"Project ... is not registered" o "Caller does not have required permission to use project".** El proyecto no
@@ -12,24 +14,24 @@ y regístralo en https://code.earthengine.google.com/register.
 
 **"... needs your own Earth Engine account".** Las exportaciones a Google Drive no se pueden hacer con la cuenta
 compartida de MonitorEO: inicia sesión con tu cuenta y da tu proyecto en la herramienta (`mo.init('mi-proyecto-ee')`,
-`mo_init("mi-proyecto-ee")`, `--project`, el campo **Proyecto** de QGIS, **Tu proyecto** en el asistente) o en la
+`mo_init("mi-proyecto-ee")`, `--project`, el campo **Project** de QGIS, **Your project (optional)** en el asistente) o en la
 variable de entorno `EE_PROJECT`. Con la cuenta compartida, los GeoTIFF de regiones no muy grandes se descargan al
-ordenador (`download_image`, **Mapa (GeoTIFF)** con **Añadir la capa al mapa**).
+ordenador (`download_image`, **Map (GeoTIFF)** con **Add the layer to the map**).
 
 **"cannot connect to Earth Engine with the shared account of MonitorEO".** La cuenta compartida no responde: no hay
 conexión a internet, se han pedido demasiadas conexiones desde tu red en una hora o el servicio está parado. Vuelve a
 intentarlo más tarde o usa tu cuenta y tu proyecto. Lo mismo si un cálculo grande falla por la cuota de la cuenta
 compartida, que comparten todos sus usuarios.
 
-**«Te quedan menos del 10 % de tus research EECUs» o «you have spent your research EECUs of this month».** Con la
-cuenta compartida, cada usuario tiene 10 EECU-h de cálculo al mes, solo para investigación; cuando los gasta, la
+**"Less than 10% of your research EECUs of this month are left" o "You have spent your research EECUs of this month".** Con la
+cuenta compartida, cada usuario tiene 25 EECU-h de cálculo al mes, solo para investigación; cuando los gasta, la
 cuenta compartida no calcula para él hasta el día 1 del mes siguiente. Pasa a tu cuenta de Earth Engine y tu proyecto
 (como arriba) ([Conceptos](Conceptos#eecu-gastados-este-mes)).
 
 **"this version of MonitorEO is too old for the shared account: update it".** Las versiones anteriores a la 0.3.21
 no pueden usar la cuenta compartida: actualiza el paquete (`pip install -U` o `mo_install()`) o el plugin de QGIS.
 
-**"para ver los EECU gastados, activa la API de Cloud Monitoring" (o «necesita el rol Monitoring Viewer»).** Para
+**"to see the EECUs spent, enable the Cloud Monitoring API" (o "it needs the roles Monitoring Viewer...").** Para
 leer los EECU que gasta tu proyecto, actívala en ese proyecto (gratuita, en el enlace del mensaje) o pide a su
 propietario el rol Monitoring Viewer. Los cálculos funcionan igual sin ella; solo falta la barra.
 
@@ -87,7 +89,7 @@ Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; e
 
 ## Asistente
 
-**Windows no deja abrir el instalador («Windows protegió su PC»).** El instalador no está firmado: pulsa **Más
+**Windows no deja abrir el instalador («Windows protegió su PC», en un Windows en español).** El instalador no está firmado: pulsa **Más
 información** y **Ejecutar de todas formas**.
 
 **macOS no deja abrir el instalador («Apple no ha podido verificar…» o «de un desarrollador no identificado»).**
@@ -95,14 +97,14 @@ macOS bloquea los programas sin firmar descargados con el navegador. Instálalo 
 [Asistente](Asistente#instalación), que no se bloquea y no pide contraseña. Con el zip, hay que ir a **Ajustes del
 Sistema > Privacidad y seguridad** y pulsar **Abrir igualmente**, con la contraseña de un administrador del Mac.
 
-**El instalador se para con un ERROR.** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
+**El instalador se para con un «ERROR: ...».** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
 falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otra vez.
 
 **Al cerrar la ventana se cierra el asistente.** Es así: la ventana es el asistente. Si está calculando, antes
 pregunta, porque el cálculo se perdería; minimízala mientras esperas un cálculo largo.
 
 **El asistente no se abre con el doble clic.** Espera un minuto: si hay una versión nueva, antes la instala (se ve la
-ventanita **Actualizando MonitorEO…**). Si no se abre, sus mensajes están en `MonitorEO/assistant-output.log`:
+ventanita **Updating MonitorEO…**). Si no se abre, sus mensajes están en `MonitorEO/assistant-output.log`:
 adjúntalo al escribir a OBSNEV. Si el ordenador no puede abrir la ventana propia del asistente, lo abre en el
 navegador; en Linux, la ventana necesita GTK o Qt.
 
@@ -115,35 +117,35 @@ valores de los resultados.
 con conexión, vuelve a preguntar. Si el manual no lo dice, el asistente lo dice; la wiki entera está en
 https://github.com/monitoreo-obsnev/monitoreo/wiki.
 
-**El modelo sale «sin descargar».** Pulsa **Instalar** (o **Descargar**) en la configuración: la primera vez descarga
+**El modelo sale como no descargado** (o dice «The model ... has to be downloaded»). Pulsa **Install** (o **Download**) en **Settings**: la primera vez descarga
 unos 5 GB. Si la descarga falla, comprueba la conexión y el espacio libre en disco (al menos 10 GB) y pulsa otra vez (el
 modelo sigue donde se quedó).
 
-**«Ollama no arranca».** El registro del motor está en `~/MonitorEO/ollama/ollama.log`. Si ya tienes la aplicación de
+**"Ollama does not start: see ...".** El registro del motor está en `~/MonitorEO/ollama/ollama.log`. Si ya tienes la aplicación de
 Ollama, ábrela y abre el asistente otra vez: la usará. En un sistema para el que MonitorEO no tiene Ollama (p. ej.
 Windows en ARM), instálalo desde [ollama.com](https://ollama.com/download).
 
-**«Ollama no responde en http://servidor:11434».** Con un Ollama en otro ordenador (`"ollama"` en
+**"Ollama does not answer at http://servidor:11434".** Con un Ollama en otro ordenador (`"ollama"` en
 `~/MonitorEO/assistant.json`), comprueba que ese servidor está encendido y accesible.
 
-**«Antes de calcular con tu proyecto, inicia sesión…».** Has escrito un proyecto en **Tu proyecto** sin iniciar
-sesión: pulsa **Usar mi cuenta de Google**, o deja el proyecto vacío y pulsa **Guardar** para calcular con la cuenta
+**"before computing with your project, sign in with your Google account...".** Has escrito un proyecto en **Your project (optional)** sin iniciar
+sesión: pulsa **Use my Google account**, o deja el proyecto vacío y pulsa **Save** para calcular con la cuenta
 compartida de MonitorEO.
 
-**«El puerto 8765 está en uso».** Otro programa usa ese puerto: arranca con `monitoreo assistant --port 8800`.
+**"ERROR: the port 8765 is in use".** Otro programa usa ese puerto: arranca con `monitoreo assistant --port 8800`.
 
-**«Esta página es de una sesión anterior del asistente».** El asistente se ha cerrado o reiniciado: cierra la
-pestaña y abre el asistente otra vez (doble clic en el Escritorio o `monitoreo assistant`).
+**"This page is of an earlier session of the assistant".** El asistente se ha cerrado o reiniciado: cierra la
+pestaña y abre el asistente otra vez (doble clic en **MonitorEO Assistant** del Escritorio o `monitoreo assistant`).
 
 **El mapa sale en gris o sin la capa de Earth Engine.** Los mapas de Earth Engine caducan a las pocas horas: el
-asistente los pide otra vez al moverte por el mapa. Si sigue sin verse, pide de nuevo el mapa. El fondo **Ortofoto
-PNOA** solo cubre España: fuera, elige **Sentinel-2 sin nubes (EOX)**.
+asistente los pide otra vez al moverte por el mapa. Si sigue sin verse, pide de nuevo el mapa. El fondo **PNOA orthophoto
+(Spain only)** solo cubre España: fuera, elige **Sentinel-2 cloudless (EOX, whole world)**.
 
 **Una capa no se puede leer.** Tiene que tener polígonos y un sistema de coordenadas (el `.prj` de un shapefile, que
 va dentro del `.zip`). Leer capas necesita GDAL: usa el entorno de conda.
 
-**El asistente se equivoca de área o de opciones.** Mira **Cómo se calcula** en la tarjeta del resultado y pídele
-que lo repita con lo correcto (por ejemplo, el WDPA del área que quieres); pulsar el área en la lista de la búsqueda
+**El asistente se equivoca de área o de opciones.** Mira **How it is computed** en la tarjeta del resultado y pídele
+que lo repita con lo correcto (por ejemplo, el WDPA del área que quieres); pulsar el área en la lista de «Protected areas named...»
 evita la mayoría de las confusiones.
 
 ## R
@@ -165,11 +167,11 @@ Instalados**. Si da un error al cargar, desinstálalo, reinicia QGIS e instala e
 y que la capa está encendida en el panel de capas. Si la región es muy grande, se descarga con píxeles mayores; si
 no se puede descargar, el plugin añade las teselas de Earth Engine, que solo tienen colores.
 
-**Identificar no da valores.** Funciona con las capas GeoTIFF (el caso normal). Las capas de teselas de Earth Engine
-(el recurso cuando la descarga falla) no tienen valores: usa **Exportar a Google Drive**.
+**Identify Features no da valores.** Funciona con las capas GeoTIFF (el caso normal). Las capas de teselas de Earth Engine
+(el recurso cuando la descarga falla) no tienen valores: usa **Export to Google Drive**.
 
 **El mapa sale con píxeles más grandes que los de los datos.** Los mapas del plugin tienen como mucho 4 millones de
-píxeles. Para la resolución completa: **Exportar a Google Drive**.
+píxeles. Para la resolución completa: **Export to Google Drive**.
 
 **QGIS se cierra o se congela al calcular.** Actualiza el plugin a la última versión: las primeras versiones dibujaban
 las gráficas fuera del hilo principal, lo que en QGIS 4 para macOS podía cerrar QGIS.

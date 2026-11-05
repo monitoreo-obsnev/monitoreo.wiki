@@ -1,3 +1,5 @@
+*[English version](English)*
+
 <p align="center"><img src="images/monitoreo_obsnev.png" alt="Observatorio de Cambio Global de Sierra Nevada, Universidad de Granada, Ministerio de Ciencia, Innovación y Universidades, Cofinanciado por la Unión Europea, Agencia Estatal de Investigación y Junta de Andalucía" width="850"></p>
 
 **MonitorEO-OBSNEV** es una herramienta abierta de monitorización de Variables Esenciales de la Biodiversidad basada
@@ -72,7 +74,7 @@ Si usas MonitorEO en un trabajo, cítalo con su DOI de Zenodo, que lleva siempre
 Cada versión tiene además su propio DOI, en su página de [Zenodo](https://doi.org/10.5281/zenodo.23814894), para
 citar exactamente la que usaste. El [repositorio](https://github.com/monitoreo-obsnev/monitoreo) da la cita en APA y
 BibTeX en «Cite this repository». Las herramientas dan la misma cita: `monitoreo about`, la herramienta `about` del
-servidor MCP, `mo_about()` y `citation("monitoreo")` en R, «Acerca de MonitorEO» en el plugin de QGIS y en la app de
+servidor MCP, `mo_about()` y `citation("monitoreo")` en R, «About MonitorEO» en el plugin de QGIS y en la app de
 Earth Engine, y el pie del visor de resultados. Los informes del [visor de resultados](Visor-de-resultados) se citan aparte: cada
 uno dice cómo.
 

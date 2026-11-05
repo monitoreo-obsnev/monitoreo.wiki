@@ -1,9 +1,11 @@
+*[English version](Assistant)*
+
 # Asistente para gestores
 
 El asistente es una forma más sencilla de usar el [servidor MCP](MCP): un chat en una ventana propia, en tu
 ordenador, con un modelo de lenguaje abierto que funciona en el propio ordenador (con [Ollama](https://ollama.com), que el asistente
 instala solo), sin Claude ni otro servicio de IA. Le pides en lenguaje natural lo que quieres calcular, por ejemplo *"Serie mensual del NDVI en el
-Parque Nacional de Doñana en 2024"*. El asistente busca el área, elige la variable y el sensor, lanza el cálculo,
+Parque Nacional de Doñana en 2024"*. Los textos de la ventana están en inglés, pero puedes escribir en español o en inglés: el asistente responde en el idioma de cada pregunta. El asistente busca el área, elige la variable y el sensor, lanza el cálculo,
 muestra los mapas de Earth Engine (pinchando en un píxel, su valor y su serie temporal) y reúne los resultados en un
 informe para imprimir o guardar en PDF.
 
@@ -28,7 +30,7 @@ pensado:
 ## Dónde se calcula
 
 - **Los cálculos**, en Google Earth Engine, con la **cuenta compartida de MonitorEO** o, si escribes tu proyecto en
-  la configuración, con **tu cuenta de Google y tu proyecto** de Google Cloud (cuentan en su cuota), igual que en
+  **Settings** (la configuración), con **tu cuenta de Google y tu proyecto** de Google Cloud (cuentan en su cuota), igual que en
   QGIS, Python o el MCP. Ojo: según las condiciones de Google, la gestión operativa de una administración necesita un
   proyecto comercial de Earth Engine, no uno de uso no comercial como el de la cuenta compartida (ver
   [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
@@ -36,9 +38,9 @@ pensado:
 - **Tus áreas de estudio** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
 
 La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Debajo, una barra dice qué parte de tus
-EECU de cálculo de Earth Engine de este mes has gastado (con la cuenta compartida, tus **research EECUs**: 10 EECU-h al
-mes, solo para investigación) y **Consultar** la pregunta otra vez; si te queda menos del 10 %, el asistente lo avisa
-en la conversación, y cuando se acaban hay que pasar a tu cuenta. Con tu proyecto, elige su nivel en la configuración
+EECU de cálculo de Earth Engine de este mes has gastado (con la cuenta compartida, tus **research EECUs**: 25 EECU-h al
+mes, solo para investigación) y **Check** (Consultar) la pregunta otra vez; si te queda menos del 10 %, el asistente lo avisa
+en la conversación, y cuando se acaban hay que pasar a tu cuenta. Con tu proyecto, elige su nivel en **Settings**
 (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
 
 ## Instalación
@@ -66,27 +68,29 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      <img src="images/asistente-mac-3-listo.png" width="600" alt="Paso 3: el Terminal muestra los pasos 1/3, 2/3 y 3/3 y termina con Listo; el asistente se abre en su ventana y el Terminal ya se puede cerrar">
    - **Windows 10 u 11**: descarga
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), ábrelo y haz doble clic en
-     **Instalar el asistente de MonitorEO**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:
+     **Install the MonitorEO assistant.bat**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:
      pulsa **Más información** y **Ejecutar de todas formas**.
 
    Se abre una ventana que va contando lo que hace. Descarga e instala Python, Earth Engine, GDAL y MonitorEO en la
    carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco; en un Mac, un minuto). No hay que
    escribir nada.
-4. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **Asistente de MonitorEO** (una
+4. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **MonitorEO Assistant** (una
    app en macOS, un acceso directo en Windows) para abrirlo otra vez con doble clic, sin Terminal ni consola. La
    ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana (o, en macOS, `Cmd+Q`): se
    cierra también el motor de los modelos. Si está calculando, antes pregunta, porque el cálculo se perdería.
-5. En **Configuración**, la primera vez:
-   - **Cuenta de Earth Engine**: sin hacer nada, el asistente calcula con la cuenta compartida de MonitorEO. Para
-     calcular con la tuya (y exportar a Google Drive), pulsa **Usar mi cuenta de Google**, que abre el navegador
+5. En **Settings** (Configuración), la primera vez:
+   - **Earth Engine account**: sin hacer nada, el asistente calcula con la cuenta compartida de MonitorEO. Para
+     calcular con la tuya (y exportar a Google Drive), pulsa **Use my Google account**, que abre el navegador
      para iniciar sesión como `earthengine authenticate` (una vez por ordenador; vale también para QGIS, Python, R y
-     el MCP), y escribe en **Tu proyecto** el de tu cuenta registrado en Earth Engine (el que ves arriba a la derecha
-     en el Code Editor), con **Guardar**. Para volver a la cuenta compartida, deja el proyecto vacío y pulsa
-     **Guardar**.
-   - **Modelo de lenguaje**: pulsa **Instalar**. El asistente descarga el modelo (`qwen3:8b`, unos 5 GB) y el motor
+     el MCP), y escribe en **Your project (optional)** el de tu cuenta registrado en Earth Engine (el que ves arriba a la derecha
+     en el Code Editor), con **Save**. Para volver a la cuenta compartida, deja el proyecto vacío y pulsa
+     **Save**. Con tu cuenta, **Change account** inicia sesión con otra y **Log out** cierra la sesión de tu cuenta
+     de Google en Earth Engine en este ordenador (revoca su permiso y borra sus credenciales, también para QGIS,
+     Python, R, la línea de comandos y `earthengine`): el asistente vuelve a la cuenta compartida.
+   - **Language model**: pulsa **Install**. El asistente descarga el modelo (`qwen3:8b`, unos 5 GB) y el motor
      que lo hace funcionar, Ollama (0,2 GB en macOS y 1,5 GB en Windows y Linux).
 
-   Cuando está todo, la configuración se pliega y dice «todo listo». Se guarda en `~/MonitorEO/assistant.json`.
+   Cuando está todo, **Settings** se pliega y dice «· all ready». Se guarda en `~/MonitorEO/assistant.json`.
 
 > **La primera vez hay que descargar unos 5 GB** (5,4 GB en macOS y 6,7 GB en Windows y Linux, con el motor), así que
 > conviene una buena conexión. **Solo ocurre la primera vez**: después el asistente arranca sin descargar nada, salvo
@@ -95,7 +99,7 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
 ### Si no funciona así
 
 - **macOS, sin Terminal**: descarga [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip), ábrelo
-  y haz doble clic en **Instalar el asistente de MonitorEO**. macOS no lo deja abrir la primera vez («Apple no ha
+  y haz doble clic en **Install the MonitorEO assistant.command**. macOS no lo deja abrir la primera vez («Apple no ha
   podido verificar…»): pulsa **Hecho**, ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta el aviso del
   instalador y pulsa **Abrir igualmente**, que pide la contraseña de un administrador del Mac.
 - **Windows, si el ordenador no deja abrir el zip** (SmartScreen o una política de tu organización): abre el
@@ -119,7 +123,7 @@ Todo queda en tu carpeta de usuario, sin tocar el sistema:
 | `MonitorEO` | Además: la configuración (`assistant.json`), tus áreas de estudio (`capas`), los informes (`informes`) y los resultados |
 
 Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` y `.ollama`, y
-**Asistente de MonitorEO** del Escritorio (los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
+**MonitorEO Assistant** del Escritorio (**Asistente de MonitorEO**, si viene de una versión anterior; al reinstalar se sustituye; los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
 borra `MonitorEO/entorno` y abre otra vez el instalador.
 
 ### Con el entorno de conda
@@ -134,7 +138,7 @@ monitoreo assistant
 
 Se abre en su ventana (con [pywebview](https://pywebview.flowrl.com), que va en el entorno); si el ordenador no puede
 abrirla, en el navegador. Para cerrarlo, cierra la ventana o pulsa `Ctrl+C` en la terminal; en el navegador, con
-**Cerrar el asistente**, arriba a la derecha (cerrar la pestaña no lo cierra).
+**Close the assistant**, arriba a la derecha (cerrar la pestaña no lo cierra).
 
 ### El motor de los modelos (Ollama)
 
@@ -142,7 +146,7 @@ El asistente usa [Ollama](https://ollama.com), un programa abierto que hace func
 ordenador:
 
 - Si ya tienes Ollama instalado (su aplicación, abierta o no), usa ese y sus modelos.
-- Si no, **Instalar** descarga la versión oficial de Ollama de GitHub, comprueba que es la publicada (su SHA-256) y
+- Si no, **Install** descarga la versión oficial de Ollama de GitHub, comprueba que es la publicada (su SHA-256) y
   la guarda en `~/MonitorEO/ollama`, sin permisos de administrador ni instalar nada en el sistema. El asistente la
   arranca al abrirse y la para al cerrarse.
 
@@ -151,11 +155,11 @@ Ollama que instales más adelante. La versión de Ollama la fija MonitorEO y se 
 
 ### Qué modelo
 
-En **Configuración**, el desplegable **Modelo de lenguaje** tiene los tres modelos recomendados, con su tamaño;
-`qwen3:8b (recomendado)` es el primero. Los que ya están en tu ordenador llevan **✓ descargado**, y debajo se avisa
+En **Settings**, el desplegable **Language model** tiene los tres modelos recomendados, con su tamaño;
+`qwen3:8b (recommended)` es el primero. Los que ya están en tu ordenador llevan **✓ downloaded**, y debajo se avisa
 de que no hay que descargar nada. Si el modelo elegido no está descargado pero otro de la lista sí, el asistente
 usa ese al abrirse. Para otro modelo de [Ollama](https://ollama.com/library) que use herramientas, escribe su
-nombre en la caja de al lado y pulsa **Descargar** (o **Instalar**, la primera vez).
+nombre en la caja de al lado y pulsa **Download** (o **Install**, la primera vez).
 
 | Modelo | Descarga | Comentario |
 |---|---|---|
@@ -175,11 +179,11 @@ haciéndose en Earth Engine, con la cuenta compartida o con la tuya.
 ### Siempre la última versión
 
 Como `monitoreo mcp`, al arrancar `monitoreo assistant` comprueba si hay una versión más reciente en GitHub y, si la
-hay, la instala y arranca con ella; mientras tanto (un minuto) se ve una ventanita **Actualizando MonitorEO…**. Sin
+hay, la instala y arranca con ella; mientras tanto (un minuto) se ve una ventanita **Updating MonitorEO…**. Sin
 conexión, arranca con la instalada.
 
 Mientras está abierto, lo comprueba también cada 6 horas: si sale una versión nueva, aparece arriba el botón
-**Actualizar MonitorEO**. Al pulsarlo, la instala y el asistente se reinicia solo (en un minuto: su ventana se cierra
+**Update MonitorEO**. Al pulsarlo, la instala y el asistente se reinicia solo (en un minuto: su ventana se cierra
 y se vuelve a abrir). Se pierde la conversación, pero no los resultados, las capas ni los informes, que están en la carpeta
 `MonitorEO`.
 
@@ -196,9 +200,9 @@ abierto.
 ## Uso
 
 La ventana tiene dos partes: a la izquierda, la **conversación**; a la derecha, los **resultados**, con el mapa
-arriba. En una ventana estrecha, las dos partes van en pestañas (**Conversación** y **Resultados**).
+arriba. En una ventana estrecha, las dos partes van en pestañas (**Conversation** y **Results**).
 
-Escribe en la caja de abajo (Intro para enviar) o pulsa uno de los ejemplos. Más ejemplos:
+Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o pulsa uno de los ejemplos. Más ejemplos:
 
 - *"¿Qué sensor me conviene para seguir la vegetación de una finca pequeña desde 2015?"* (consejo, sin calcular)
 - *"Serie anual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada de 2019 a 2024"*
@@ -218,7 +222,7 @@ opción y pregunta.
 También responde preguntas sobre la herramienta con este manual, que descarga de GitHub (y guarda en
 `MonitorEO/wiki` para usarlo sin conexión): *"¿Qué es el NDVI?"*, *"¿Cada cuánto hay imágenes de Sentinel-2 y cuál es
 su resolución?"*, *"¿Qué filtros de nubes se aplican?"*, *"¿Cómo cito MonitorEO?"*. Debajo de la respuesta salen los
-apartados del manual de los que la ha sacado (**Del manual: …**), con su enlace.
+apartados del manual de los que la ha sacado (**From the manual: …**), con su enlace.
 
 Si pides algo que el asistente no hace, te dice qué herramienta de MonitorEO lo hace, con su manual: cálculos que se
 repiten solos o de muchas regiones a la vez, el [paquete de Python](Python) o la [línea de comandos](Línea-de-comandos);
@@ -240,10 +244,10 @@ con ese; si no, te enseña la lista para que elijas.
 
 ### Tu área de estudio
 
-Para calcular sobre tus polígonos (fincas, parcelas, zonas de gestión...), pulsa **Subir área de estudio** o arrastra
+Para calcular sobre tus polígonos (fincas, parcelas, zonas de gestión...), pulsa **Upload study area** o arrastra
 el archivo a la página. Valen un GeoPackage, un GeoJSON, un KML o un shapefile comprimido en `.zip`, en cualquier
 sistema de coordenadas. El asistente comprueba la capa y dice cuántos polígonos tiene y su superficie; después
-aparece bajo la cabecera, en **Áreas de estudio**, con su nombre (la × la quita), y puedes pedir cálculos sobre ella:
+aparece bajo la cabecera, en **Study areas**, con su nombre (la × la quita), y puedes pedir cálculos sobre ella:
 *"Serie anual del NDVI en el área de estudio parcelas desde 2018"*.
 
 Cada polígono da su propia serie o fila de la tabla. Si la capa tiene un campo con un nombre distinto para cada
@@ -252,12 +256,12 @@ y siguen ahí la próxima vez.
 
 ### Resultados
 
-Cada resultado sale en una tarjeta: la gráfica o el mapa (con su leyenda), la tabla (sus 6 primeras filas; **Ver las
-N filas** las muestra todas), **Ver en el mapa**, **Cómo se calcula** (región, variable, sensor, periodo, métricas,
-filtros y método) y **Descargar CSV** o **Descargar TIF**. Los GeoTIFF (float32,
+Cada resultado sale en una tarjeta: la gráfica o el mapa (con su leyenda), la tabla (sus 6 primeras filas; **See the
+N rows** las muestra todas), **See on the map**, **How it is computed** (región, variable, sensor, periodo, métricas,
+filtros y método) y **Download CSV** o **Download TIF**. Los GeoTIFF (float32,
 NoData -9999, en la proyección UTM de la región) se guardan también en la carpeta `MonitorEO`, con una vista previa
 del mapa en la tarjeta y en el informe. Las regiones grandes se descargan con píxeles más grandes (pídelo: *"a 100
-m"*) o se exportan a Google Drive. Revisa **Cómo se calcula** antes de usar
+m"*) o se exportan a Google Drive. Revisa **How it is computed** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 
 ### Mapas
@@ -271,52 +275,52 @@ variable; el de unas estadísticas es el mapa del que se han calculado. Con una 
 mapa es el de la **tendencia en cada píxel**: la pendiente de Sen por año (en verde, sube; en rojo, baja), con una
 escala fija de ±2 % del rango de la variable por año. Una tendencia sobre un área sale siempre completa, aunque pidas
 solo la de cada píxel: la tabla (pendiente de Sen, τ de Kendall y p-valor de cada mes o parte del año, para toda el
-área), su gráfica y el mapa de cada píxel. Si hay varios mapas, se elige en **Mapa** (cada uno con el
-título de su resultado, que lleva el área) o con **Ver en el mapa** en la tarjeta.
+área), su gráfica y el mapa de cada píxel. Si hay varios mapas, se elige en **Map** (cada uno con el
+título de su resultado, que lleva el área) o con **See on the map** en la tarjeta.
 
-En **Fecha** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie
+En **Date** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie
 (mensual: cada mes; anual: cada año, o cada verano si se pidió una temporada) o, en un mapa de varios años, cada año.
 El primero de la lista es el del resultado: el **valor interanual** si se pidió (por ejemplo, la media de las medianas
 anuales), todo el periodo o su último año. Cada fecha se prepara en Earth Engine al elegirla (unos segundos) y usa la
 misma escala de colores que el mapa del resultado, para poder compararlas. El valor de un píxel es el de la fecha que
-se ve, y **Añadir esta vista al informe** guarda esa fecha. En una tendencia de cada mes (o de cada 16 días), en
-**Parte del año** se elige la **tendencia anual** (la de los valores de cada año, la primera) o la de **cada mes**.
-En los mapas de tendencia, la casilla **Solo píxeles significativos (p < 0,05)** deja solo los píxeles cuya tendencia
+se ve, y **Add this view to the report** guarda esa fecha. En una tendencia de cada mes (o de cada 16 días), en
+**Part of the year** se elige la **tendencia anual** (la de los valores de cada año, la primera) o la de **cada mes**.
+En los mapas de tendencia, la casilla **Significant pixels only (p < 0.05)** deja solo los píxeles cuya tendencia
 es significativa según la prueba de Mann-Kendall; se mantiene al cambiar de mes y se puede desmarcar en cualquier
 momento. La vista que se añade al informe es la que se ve, con la casilla marcada o no.
 
 También se elige:
 
-- **Fondo**: **Mapa (OpenStreetMap)**; **Sentinel-2 sin nubes (EOX, todo el mundo)**, el mosaico de Sentinel-2 de
+- **Base map**: **Map (OpenStreetMap)**; **Sentinel-2 cloudless (EOX, whole world)**, el mosaico de Sentinel-2 de
   2023 de EOX, que sirve de ortofoto fuera de España (hasta unos 10 m de píxel; licencia
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), de uso no comercial, con su cita, que
-  va en el mapa y en el informe); u **Ortofoto PNOA (solo España)**, del IGN, más detallada.
-- **Opacidad** del mapa de Earth Engine sobre el fondo.
+  va en el mapa y en el informe); u **PNOA orthophoto (Spain only)**, del IGN, más detallada.
+- **Opacity** del mapa de Earth Engine sobre el fondo.
 
-Para consultar un píxel, pulsa **Consultar píxel** (el cursor pasa a ser una flecha) y pincha en el mapa: sale el
+Para consultar un píxel, pulsa **Query pixel** (el cursor pasa a ser una flecha) y pincha en el mapa: sale el
 valor del píxel en ese mapa (en uno de tendencia, su pendiente de Sen y su p-valor) y la **serie temporal de ese
 píxel** (con el paso de la serie del resultado; en un mapa, de 16 días, mensual o anual según el periodo), calculados
 en Google Earth Engine con tu cuenta. Vuelve a pulsar el botón para terminar y mover el mapa sin consultar.
-**Guardar la serie como resultado** la añade a los resultados, para el informe.
+**Keep the series as a result** la añade a los resultados, para el informe.
 
-**Añadir esta vista al informe** guarda lo que se ve (el encuadre, el fondo, la opacidad y el píxel marcado) como un
+**Add this view to the report** guarda lo que se ve (el encuadre, el fondo, la opacidad y el píxel marcado) como un
 resultado más, con la leyenda y los créditos del fondo. Los mapas de Earth Engine caducan a las pocas horas; el
 asistente los pide otra vez solo.
 
 ### Informe
 
-**Crear informe** reúne los resultados marcados con **En el informe** (también las vistas del mapa y las series de
+**Create report** reúne los resultados marcados con **In the report** (también las vistas del mapa y las series de
 un píxel que hayas guardado): pide un título, lo guarda en
 `~/MonitorEO/informes` y lo abre en el navegador. Es un solo archivo HTML, con las gráficas y los mapas dentro, que
-se puede mover, enviar o abrir sin conexión. Para el PDF: **Imprimir** y, como destino, **Guardar como PDF**
-(desactiva «Encabezados y pies de página» en las opciones del diálogo).
+se puede mover, enviar o abrir sin conexión. Para el PDF: **Print or save as PDF** y, como destino, **Guardar como PDF**
+(desactiva «Encabezados y pies de página» en las opciones del diálogo del navegador).
 
 Cada resultado lleva su ficha (cómo se calculó), la gráfica o el mapa y la llamada de Python que lo reproduce. La
-tabla de valores solo va si marcas **Tabla en el informe** en su tarjeta (las largas, en un anexo al final); los
+tabla de valores solo va si marcas **Table in the report** en su tarjeta (las largas, en un anexo al final); los
 valores están siempre en el CSV. Al final van la cita de MonitorEO, la financiación y los logos. El informe no
 tiene ningún texto del modelo ni interpretación de los resultados.
 
-**Nueva consulta** empieza otra conversación. Los archivos de los resultados se quedan en `~/MonitorEO`.
+**New request** empieza otra conversación. Los archivos de los resultados se quedan en `~/MonitorEO`.
 
 Con `--browser`, si cierras la pestaña o el navegador mientras calcula, el cálculo sigue: al abrir el asistente otra
 vez, la página muestra toda la conversación, con lo que esté en marcha y los resultados que hayan llegado mientras

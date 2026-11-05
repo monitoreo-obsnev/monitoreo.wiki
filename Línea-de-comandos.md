@@ -1,3 +1,5 @@
+*[English version](Command-line)*
+
 # Línea de comandos
 
 El paquete de Python instala la orden `monitoreo`, que hace lo mismo que las funciones de [Python](Python) desde la
@@ -24,9 +26,9 @@ monitoreo list --sensor Landsat
 
 ```
 ref  variable  sensor   collection  resolution_m  unit        name
-3    LSWI      Landsat  LANDSAT     30            [unitless]  Índice de Agua Superficial Terrestre
-5    NDSI      Landsat  LANDSAT     30            [unitless]  Índice de Nieve de Diferencia Normalizada
-9    NDWI      Landsat  LANDSAT     30            [unitless]  Índice de Agua de Diferencia Normalizada
+3    LSWI      Landsat  LANDSAT     30            [unitless]  Land Surface Water Index
+5    NDSI      Landsat  LANDSAT     30            [unitless]  Normalized Difference Snow Index
+9    NDWI      Landsat  LANDSAT     30            [unitless]  Normalized Difference Water Index
 ...
 ```
 
@@ -96,7 +98,7 @@ monitoreo trend LST --sensor Modis --region '{"wdpa_id": 389012}' --start 2005-0
 
 ```
 region  key  label  n   tau      z       p_value  significant  slope   intercept
-Doñana  all  año    20  0.06316  0.3893  0.697    False        0.0252  32.92
+Doñana  all  year   20  0.06316  0.3893  0.697    False        0.0252  32.92
 
 LST Modis | 2005-01-01 / 2024-12-31 | trends of the annual mean, spatial mean | scale 1000 m | slope in [ºC] / year
 ```
@@ -133,9 +135,9 @@ orden), `--tile` y `--workers`.
 ## Otras órdenes
 
 ```bash
-monitoreo eecu --lang es        # tus EECU de Earth Engine de este mes (research EECUs con la cuenta compartida)
+monitoreo eecu                  # tus EECU de Earth Engine de este mes (research EECUs con la cuenta compartida)
 monitoreo --project mi-proyecto-ee eecu --limit Contributor   # los de tu proyecto, de nivel Contributor
-monitoreo about --lang es       # descripción y agradecimientos
+monitoreo about                 # descripción y agradecimientos
 monitoreo mcp                   # servidor MCP (ver la página MCP)
 monitoreo assistant             # asistente para gestores, en su ventana (ver la página Asistente)
 monitoreo --version

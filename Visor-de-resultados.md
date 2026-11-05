@@ -1,3 +1,5 @@
+*[English version](Results-viewer)*
+
 # Visor de resultados: publicar los análisis para que los vea cualquiera
 
 El visor de resultados es una web estática con los análisis de seguimiento que publica el OBSNEV. Quien la visita
@@ -27,9 +29,9 @@ enviar.
 - La zona (con su enlace a la WDPA), su superficie, las variables, los periodos, los análisis, la fecha, la autoría y
   la serie a la que pertenece.
 - La respuesta breve y el resultado.
-- **Un mapa por cada GeoTIFF**, sobre OpenStreetMap o la ortofoto del PNOA: se elige la capa del GeoTIFF (p. ej. la
+- **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»), con su **Opacity**: se elige la capa del GeoTIFF en **Layer** (p. ej. la
   pendiente, el p-valor o los años con datos de una tendencia), y en las tendencias, los píxeles sin tendencia
-  significativa se pueden ver en gris. **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
+  significativa se pueden ver en gris («Gray where the trend is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
   GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón.
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
@@ -37,14 +39,14 @@ enviar.
   de severidad de un incendio. Cada gráfico tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar
   el ratón.
 - El método y las secciones del informe, las descargas (GeoTIFF, CSV, gráficos, PDF) y, en cada resultado, **cómo se
-  calculó**: la herramienta, la llamada equivalente en Python y sus argumentos.
+  calculó** («How it was computed»): la herramienta, la llamada equivalente en Python y sus argumentos.
 - Cómo citarlo y su licencia, y la descripción, los agradecimientos y los logos de MonitorEO-OBSNEV.
 
 <p align="center"><img src="images/visor_mapa.jpg" width="760" alt="Mapa de la tendencia del NDVI de verano de 1985 a 2024 en el Parque Nacional de Ordesa y Monte Perdido, con los valores de las seis capas de un píxel"></p>
 
 <p align="center"><img src="images/visor_serie.jpg" width="760" alt="NDVI medio de julio y agosto en Ordesa de 1985 a 2024, con las rectas de Sen de toda la serie y de cada generación de Landsat, y las cifras de la tendencia"></p>
 
-Funciona en el móvil y en modo oscuro, y no necesita instalar nada.
+Funciona en el móvil y en modo oscuro, y no necesita instalar nada. Los textos del visor están en inglés («Results of MonitorEO», «Choose a report to see its maps, charts and data.»); los de cada informe (título, respuesta, método) están como los escribió quien lo publicó.
 
 ## Publicar un informe
 
@@ -59,7 +61,7 @@ GeoTIFF y los CSV de `download_trend`, `download_comparison`, `download_image`, 
 
 ### 2. Describir el informe
 
-Un fichero YAML con los textos, en español, y los resultados en el orden de la página:
+Un fichero YAML con los textos (en el idioma del informe), y los resultados en el orden de la página:
 
 ```yaml
 id: 2026-10-teide-incendio              # minúsculas, cifras y guiones; por defecto, la fecha y el título
@@ -102,7 +104,7 @@ y llevar `title`, `caption`, `palette` (los colores de la capa principal de un m
 
 **Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:
 `CC-BY-SA-4.0`, `CC0-1.0` o `{name: ..., url: ..., text: ...}` (el texto sigue a dos puntos: «se pueden...»). El
-visor la muestra en la ficha del informe y en «Cómo citar», y la del sitio en el pie de cada página.
+visor la muestra en la ficha del informe y en «How to cite», y la del sitio en el pie de cada página.
 
 La zona, su ID de WDPA, las variables, los periodos y los tipos de análisis se sacan de las llamadas. Un YAML puede
 tener varios informes en `reports:`; sus otras claves valen para todos.

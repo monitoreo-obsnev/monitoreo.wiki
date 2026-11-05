@@ -1,3 +1,5 @@
+*[English version](Step-by-step-installation)*
+
 # Instalación paso a paso (sin saber programar)
 
 Esta guía instala MonitorEO para preguntarle a **Claude** en lenguaje natural (por ejemplo, *"¿Ha cambiado el NDVI de
@@ -8,7 +10,7 @@ cosas.
 > **¿Solo quieres mapas y gráficas, sin conversar con un asistente?** El [plugin de QGIS](QGIS) no necesita terminal
 > ni Python: instala el zip del plugin en QGIS ([Plugin de QGIS](Primeros-pasos#plugin-de-qgis)) y ya calcula con
 > la cuenta compartida de MonitorEO. Para usar tu cuenta, haz el paso 1 de esta guía y, en el panel de MonitorEO,
-> identifícate en Earth Engine por el navegador con el botón **Autenticar…**.
+> identifícate en Earth Engine por el navegador con el botón **Authenticate…**.
 >
 > **¿Quieres pedir cálculos en lenguaje natural sin Claude?** El [asistente para gestores](Asistente) tiene un
 > instalador para Windows (doble clic) y macOS (una sola orden en el Terminal), sin nada más que instalar.

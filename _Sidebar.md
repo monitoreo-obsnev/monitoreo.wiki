@@ -1,4 +1,4 @@
-**[Inicio](Home)**
+**[Inicio](Home)** · **[English](English)**
 
 **Empezar**
 
@@ -25,5 +25,32 @@
 
 ---
 
-[Código](https://github.com/monitoreo-obsnev/monitoreo) ·
-[Plugin de QGIS](https://github.com/monitoreo-obsnev/monitoreo/releases/latest)
+**[English](English)**
+
+**Start**
+
+- [Getting started](Getting-started)
+- [Step-by-step installation](Step-by-step-installation)
+- [Concepts](Concepts)
+
+**Tools**
+
+- [Earth Engine app](Earth-Engine-app)
+- [QGIS plugin](QGIS-plugin)
+- [MCP: Claude and other assistants](MCP-server)
+  - [Assistant for managers](Assistant)
+- [Python package](Python-package)
+  - [Command line](Command-line)
+- [R package](R-package)
+- [Results viewer](Results-viewer)
+
+**Help**
+
+- [Troubleshooting](Troubleshooting)
+- [Issues](https://github.com/monitoreo-obsnev/monitoreo/issues)
+- [Development](Development)
+
+---
+
+[Código / Code](https://github.com/monitoreo-obsnev/monitoreo) ·
+[Plugin de QGIS / QGIS plugin](https://github.com/monitoreo-obsnev/monitoreo/releases/latest)
