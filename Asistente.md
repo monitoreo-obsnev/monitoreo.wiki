@@ -3,8 +3,9 @@
 # Asistente para gestores
 
 El asistente es una forma más sencilla de usar el [servidor MCP](MCP): un chat en una ventana propia, en tu
-ordenador, con un modelo de lenguaje abierto que funciona en el propio ordenador (con [Ollama](https://ollama.com), que el asistente
-instala solo), sin Claude ni otro servicio de IA. Le pides en lenguaje natural lo que quieres calcular, por ejemplo *"Serie mensual del NDVI en el
+ordenador, con el modelo de lenguaje de MonitorEO, **Claude Sonnet 5.5** de Anthropic, que funciona en la nube a
+través de MonitorEO, sin instalar nada ni tener cuenta ni clave; o, si lo prefieres, con un modelo abierto que funciona
+en tu propio ordenador (con [Ollama](https://ollama.com)), que responde peor (ver [Qué modelo](#qué-modelo)). Le pides en lenguaje natural lo que quieres calcular, por ejemplo *"Serie mensual del NDVI en el
 Parque Nacional de Doñana en 2024"*. Los textos de la ventana están en inglés, pero puedes escribir en español o en inglés: el asistente responde en el idioma de cada pregunta. El asistente busca el área, elige la variable y el sensor, lanza el cálculo,
 muestra los mapas de Earth Engine (pinchando en un píxel, su valor y su serie temporal) y reúne los resultados en un
 informe para imprimir o guardar en PDF.
@@ -21,11 +22,11 @@ pensado:
 
 | | Asistente | MCP con Claude u otro asistente |
 |---|---|---|
-| Modelo de lenguaje | Abierto, en tu ordenador (Ollama) | El de tu cliente: Claude, etc. |
+| Modelo de lenguaje | El de MonitorEO en la nube (Claude Sonnet 5.5) o uno abierto en tu ordenador (Ollama) | El de tu cliente: Claude, etc. |
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
 | Herramientas | Las de cálculo, las descargas de GeoTIFF y las exportaciones a Google Drive | Todas, también la publicación en el visor (administradores) |
-| Instalación | Un instalador (doble clic en Windows, una orden en macOS); el resto lo descarga el asistente la primera vez | Paquete de Python y un cliente MCP |
+| Instalación | Un instalador (doble clic en Windows, una orden en macOS); con un modelo de tu ordenador, el asistente lo descarga la primera vez | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
 
@@ -34,7 +35,12 @@ pensado:
   QGIS, Python o el MCP. Ojo: según las condiciones de Google, la gestión operativa de una administración necesita un
   proyecto comercial de Earth Engine, no uno de uso no comercial como el de la cuenta compartida (ver
   [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
-- **El modelo de lenguaje**, en tu ordenador. Solo recibe el texto de la conversación.
+- **El modelo de lenguaje**, por defecto el de MonitorEO: **Claude Sonnet 5.5**, de Anthropic, a través del servidor
+  de MonitorEO (no hace falta cuenta ni clave). Solo recibe el texto de la conversación, que va a Anthropic, que no lo
+  usa para entrenar sus modelos ([sus condiciones](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)).
+  Si se acaban los créditos de MonitorEO en Anthropic, responde **Gemini 3.8 Flash**, de Google, que con el nivel de
+  pago de su API tampoco usa la conversación para mejorar sus productos ([sus condiciones](https://aistudio.google.com/docs/terms)).
+  Con **un modelo de tu ordenador** (ver [Qué modelo](#qué-modelo)), la conversación no sale de él.
 - **Tus áreas de estudio** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
 
 La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Debajo, una barra dice qué parte de tus
@@ -117,9 +123,9 @@ Todo queda en tu carpeta de usuario, sin tocar el sistema:
 |---|---|
 | `MonitorEO/entorno` | Python, Earth Engine, GDAL y MonitorEO (lo instala el instalador, con [micromamba](https://mamba.readthedocs.io)) |
 | `MonitorEO/micromamba` | El programa que instala los paquetes de conda-forge |
-| `MonitorEO/ollama` | El motor de los modelos, si no tenías Ollama |
+| `MonitorEO/ollama` | El motor de los modelos de tu ordenador, si eliges uno y no tenías Ollama |
 | `MonitorEO/wiki` | Este manual, para responder preguntas (se actualiza cada día) |
-| `.ollama/models` | Los modelos de lenguaje (unos 5 GB) |
+| `.ollama/models` | Los modelos de lenguaje de tu ordenador, si eliges uno (unos 5 GB) |
 | `MonitorEO` | Además: la configuración (`assistant.json`), tus áreas de estudio (`capas`), los informes (`informes`) y los resultados |
 
 Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` y `.ollama`, y
@@ -140,10 +146,28 @@ Se abre en su ventana (con [pywebview](https://pywebview.flowrl.com), que va en 
 abrirla, en el navegador. Para cerrarlo, cierra la ventana o pulsa `Ctrl+C` en la terminal; en el navegador, con
 **Close the assistant**, arriba a la derecha (cerrar la pestaña no lo cierra).
 
-### El motor de los modelos (Ollama)
+### Qué modelo
 
-El asistente usa [Ollama](https://ollama.com), un programa abierto que hace funcionar modelos de lenguaje en el
-ordenador:
+En **Settings**, **Language model** tiene dos opciones:
+
+- **The model of MonitorEO, in the cloud** (el modelo de MonitorEO, en la nube), por defecto: Claude Sonnet 5.5, a
+  través del servidor de MonitorEO. No hay que instalar ni descargar nada, pero necesita conexión. Se eligió en
+  noviembre de 2026 comparando varios modelos con preguntas típicas del asistente: acertó en casi todas y es rápido.
+  Cada usuario puede hacerle hasta 400 consultas al día (un mensaje son de 1 a 8 consultas).
+- **A model on this computer (Ollama): answers worse** (un modelo de tu ordenador, responde peor): un modelo abierto
+  que funciona en tu ordenador, para quien prefiera que la conversación no salga de él o trabaje sin conexión. Los
+  modelos que caben en un ordenador son mucho más pequeños y **se equivocan más**: eligen mal la variable, el lugar o
+  las fechas, o piden permiso para lo que podrían hacer. Si lo usas, comprueba siempre **How it is computed** en cada
+  resultado.
+
+La cabecera de la ventana dice qué modelo responde. Los modelos de la nube tienen además instrucciones más largas: dan
+explicaciones paso a paso de cómo usar el asistente y de los conceptos de teledetección, con más apartados de este
+manual.
+
+### El motor de los modelos de tu ordenador (Ollama)
+
+Solo si eliges un modelo de tu ordenador. El asistente usa [Ollama](https://ollama.com), un programa abierto que hace
+funcionar modelos de lenguaje en el ordenador:
 
 - Si ya tienes Ollama instalado (su aplicación, abierta o no), usa ese y sus modelos.
 - Si no, **Install** descarga la versión oficial de Ollama de GitHub, comprueba que es la publicada (su SHA-256) y
@@ -153,9 +177,10 @@ ordenador:
 Los modelos se guardan donde los guarda Ollama (`~/.ollama/models`), así que también los aprovecha una aplicación de
 Ollama que instales más adelante. La versión de Ollama la fija MonitorEO y se actualiza con él.
 
-### Qué modelo
+### Los modelos de tu ordenador
 
-En **Settings**, el desplegable **Language model** tiene los tres modelos recomendados, con su tamaño;
+Con **A model on this computer (Ollama)**, el desplegable **Model on this computer** tiene los tres modelos
+recomendados, con su tamaño;
 `qwen3:8b (recommended)` es el primero. Los que ya están en tu ordenador llevan **✓ downloaded**, y debajo se avisa
 de que no hay que descargar nada. Si el modelo elegido no está descargado pero otro de la lista sí, el asistente
 usa ese al abrirse. Para otro modelo de [Ollama](https://ollama.com/library) que use herramientas, escribe su
@@ -328,14 +353,16 @@ tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes p
 
 ## Límites
 
-- **El modelo es pequeño y a veces se equivoca**: lee mal una lista, pide permiso para algo que podría hacer, nombra
-  mal el área en su respuesta o se alarga. Por eso los resultados se comprueban en su ficha, la app no deja calcular
+- **El modelo puede equivocarse**, sobre todo los de tu ordenador, que son pequeños: lee mal una lista, pide permiso
+  para algo que podría hacer, nombra mal el área en su respuesta o se alarga. Por eso los resultados se comprueban en su ficha, la app no deja calcular
   con un identificador de área protegida que no haya salido de la búsqueda (o que no hayas escrito tú): busca el lugar
   que has nombrado. Los enlaces al manual que no existen se cambian por el apartado que responde a la pregunta.
 - **Las exportaciones a Google Drive** van al Drive de tu cuenta de Earth Engine, así que necesitan tu cuenta y tu
   proyecto (con la cuenta compartida no se puede): el asistente dice cuándo terminan, pero los ficheros se abren desde
   Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
   administradores, con el [MCP](MCP) o [Python](Python).
+- **El modelo de MonitorEO necesita conexión** y tiene un límite de consultas al día por usuario; sin conexión, o si
+  lo alcanzas, usa un modelo de tu ordenador.
 - **Una consulta a la vez.** Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual.
 - **Solo en tu ordenador**: el asistente solo responde en `127.0.0.1` y con la clave de la dirección que abre su
   ventana.
