@@ -73,7 +73,7 @@ not exist. `tests/test_assistant.py` checks it with a test model. The instructio
 guide of sensors and the list of variables of the catalog) are in the same file and are updated with the package.
 
 The page opens in its own window with [pywebview](https://pywebview.flowrl.com) (WebKit on macOS, WebView2 on Windows,
-GTK or Qt on Linux): `run` starts the server in a thread and the window in the main one, and closing it stops the
+Qt WebEngine or GTK on Linux): `run` starts the server in a thread and the window in the main one, and closing it stops the
 server (if a computation is running, pywebview asks first: the `closing` event sets `confirm_close`, and
 `WINDOW_TEXTS` translates the question and the macOS menu; the page then does not show **Close the assistant**);
 without pywebview, or if it cannot open it, it uses the browser (`--browser` forces it). The update at startup
@@ -94,7 +94,7 @@ steps in the windows of its series and trends (`result_maps` in `dock.py`), but 
 with Pillow) the background tiles and the Earth Engine ones of the frame, with the pixel marked and the credits, in a
 PNG that goes inside the report.
 
-The installers are in `installer/`: `macos/instalar.sh` and `windows/instalar.bat` (saved with Windows line endings,
+The installers are in `installer/`: `macos/instalar.sh`, `linux/instalar.sh` and `windows/instalar.bat` (saved with Windows line endings,
 `-text` in `.gitattributes`, and without accents). They install the `environment.yml` of `main` with micromamba in
 `~/MonitorEO/entorno`, create the Desktop shortcut and open the assistant with `python -s -m monitoreo.cli assistant`,
 without a terminal: on macOS, the app `MonitorEO Assistant.app` (an `Info.plist` and a script; since the computer
@@ -110,6 +110,21 @@ Run workflow*, with its tag. For macOS and Windows to open the zips without warn
 macOS, with an Apple Developer ID certificate and its notarization). To test the macOS one without touching your
 folder: `HOME=/tmp/test bash installer/macos/instalar.sh` (the app it opens at the end uses your real `HOME`, because
 macOS does not pass it the one of the command: close it).
+
+The Ubuntu one (`linux/instalar.sh`, for 22.04, 24.04 and 26.04 LTS, on x86_64 and aarch64) is downloaded with
+`wget`, which Ubuntu always has (curl not), and is not zipped: the file manager of Ubuntu does not run scripts. It
+adds `pyqt6-webengine` and `qtpy` to the `environment.yml`, because pywebview needs Qt WebEngine on Linux (the
+`pyside6` that `matplotlib` brings does not have it), and writes the launcher `entorno/bin/monitoreo-assistant`,
+which `~/.local/share/applications/monitoreo-assistant.desktop` and its copy on the Desktop open (trusted with
+`gio set ... metadata::trusted true`, so that Ubuntu opens it). The launcher chooses PyQt6 (`QT_API`), X11 (XWayland
+on Wayland) and `RESOURCE_NAME=monitoreo-assistant`, which gives the window the `WM_CLASS` of the `.desktop` (else it
+is `cli.py` and the dock does not match it to its icon), and removes the sandbox of Chromium
+(`QTWEBENGINE_DISABLE_SANDBOX=1`): its seccomp filter kills the process of the page (SIGSYS) with recent kernels and
+glibc, and Ubuntu 24.04 only gives user namespaces to the programs with an AppArmor profile; the window only shows the
+local page of the assistant. The job `linux` of `installers.yml` tests it on Ubuntu 22.04 and 24.04 (also on each
+push that changes `installer/`, `environment.yml` or the workflow): it installs it, opens the assistant in a virtual
+screen (Xvfb) and checks that the screenshot is not blank. Locally, with Docker and an `ubuntu:24.04` image with
+`wget`, `xvfb`, `x11-utils` and `imagemagick`, as a user that is not root.
 
 The version of Ollama that the assistant installs is `OLLAMA` in `engine.py`, with the size and the SHA-256 of the
 file of each system in `ASSETS` (the `digest` of each file in

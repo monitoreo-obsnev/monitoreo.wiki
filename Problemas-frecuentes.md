@@ -106,7 +106,7 @@ pregunta, porque el cálculo se perdería; minimízala mientras esperas un cálc
 **El asistente no se abre con el doble clic.** Espera un minuto: si hay una versión nueva, antes la instala (se ve la
 ventanita **Updating MonitorEO…**). Si no se abre, sus mensajes están en `MonitorEO/assistant-output.log`:
 adjúntalo al escribir a OBSNEV. Si el ordenador no puede abrir la ventana propia del asistente, lo abre en el
-navegador; en Linux, la ventana necesita GTK o Qt.
+navegador; en Linux, la ventana necesita Qt WebEngine, que pone el instalador de Ubuntu.
 
 **El asistente hace algo raro o falla una y otra vez.** Cada llamada del modelo a una herramienta, con su respuesta o
 su error, queda en `MonitorEO/assistant.log`: adjúntalo al escribir a OBSNEV o en un
