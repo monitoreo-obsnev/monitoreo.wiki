@@ -98,7 +98,15 @@ blocks unsigned programs downloaded with the browser. Install it with the Termin
 to **System Settings > Privacy & Security** and press **Open Anyway**, with the password of an administrator of the Mac.
 
 **The installer stops with an "ERROR: ...".** It is almost always the connection: open it again, and it starts over. If it
-fails again, delete the `MonitorEO/entorno` folder of your user and open it again.
+fails again, delete the `MonitorEO/entorno` folder of your user (on Windows, also `C:\MonitorEO-pkgs`, if it is
+there) and open it again.
+
+**Windows: "micromamba needs the runtime of Visual C++ of Microsoft".** micromamba needs the Visual C++ runtime, which
+a newly installed Windows does not have. The installer puts its DLLs next to micromamba (those of the package
+`vc14_runtime` of conda-forge, if Microsoft signs them); this error appears when it could not download them. Open it
+again with a connection, or install the runtime of Microsoft,
+[vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe) (it asks for an administrator), and open the
+installer again.
 
 **Closing the window closes the assistant.** That is how it is: the window is the assistant. If it is computing, it asks
 first, because the computation would be lost; minimize it while you wait for a long computation.
