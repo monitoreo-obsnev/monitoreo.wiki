@@ -106,7 +106,7 @@ first, because the computation would be lost; minimize it while you wait for a l
 **The assistant does not open with the double click.** Wait a minute: if there is a new version, it installs it first
 (you see the small window **Updating MonitorEO…**). If it does not open, its messages are in
 `MonitorEO/assistant-output.log`: attach it when you write to OBSNEV. If the computer cannot open the own window of the
-assistant, it opens it in the browser; on Linux, the window needs GTK or Qt.
+assistant, it opens it in the browser; on Linux, the window needs Qt WebEngine, which the Ubuntu installer adds.
 
 **The assistant does something strange or fails again and again.** Each call of the model to a tool, with its answer or
 its error, is saved in `MonitorEO/assistant.log`: attach it when you write to OBSNEV or in an

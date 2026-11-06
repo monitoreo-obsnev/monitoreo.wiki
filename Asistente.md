@@ -26,7 +26,7 @@ pensado:
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
 | Herramientas | Las de cálculo, las descargas de GeoTIFF y las exportaciones a Google Drive | Todas, también la publicación en el visor (administradores) |
-| Instalación | Un instalador (doble clic en Windows, una orden en macOS); con un modelo de tu ordenador, el asistente lo descarga la primera vez | Paquete de Python y un cliente MCP |
+| Instalación | Un instalador (doble clic en Windows, una orden en macOS y en Ubuntu); con un modelo de tu ordenador, el asistente lo descarga la primera vez | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
 
@@ -76,12 +76,22 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), ábrelo y haz doble clic en
      **Install the MonitorEO assistant.bat**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:
      pulsa **Más información** y **Ejecutar de todas formas**.
+   - **Ubuntu 22.04, 24.04 o 26.04 LTS** (en un PC o en ARM): abre la **Terminal** (pulsa `Ctrl+Alt+T`), pega esta
+     orden con `Ctrl+Mayús+V` y pulsa Intro:
+
+     ```bash
+     bash -c "$(wget -qO- https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/linux/instalar.sh)"
+     ```
+
+     No pide tu contraseña, porque no toca el sistema. Además instala la ventana del asistente (Qt WebEngine), así
+     que en Ubuntu son unos 0,6 GB de descarga y 2,5 GB en disco.
 
    Se abre una ventana que va contando lo que hace. Descarga e instala Python, Earth Engine, GDAL y MonitorEO en la
    carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco; en un Mac, un minuto). No hay que
    escribir nada.
 4. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **MonitorEO Assistant** (una
-   app en macOS, un acceso directo en Windows) para abrirlo otra vez con doble clic, sin Terminal ni consola. La
+   app en macOS, un acceso directo en Windows y en Ubuntu, donde está también entre las aplicaciones: pulsa la tecla
+   Super y escribe *MonitorEO*) para abrirlo otra vez con doble clic, sin Terminal ni consola. La
    ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana (o, en macOS, `Cmd+Q`): se
    cierra también el motor de los modelos. Si está calculando, antes pregunta, porque el cálculo se perdería.
 5. En **Settings** (Configuración), la primera vez:
@@ -114,6 +124,9 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
   ```bat
   curl -fsSLo "%TEMP%\instalar-monitoreo.bat" https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/windows/instalar.bat && "%TEMP%\instalar-monitoreo.bat"
   ```
+- **Ubuntu, si el icono del Escritorio no abre el asistente** (sale con un aspa o abre un texto): haz clic derecho en él
+  y elige **Permitir lanzar**, o ábrelo desde las aplicaciones (tecla Super y *MonitorEO*). Si la Terminal dice que
+  no encuentra `wget`, instálalo con `sudo apt install wget` (pide tu contraseña) y pega otra vez la orden.
 
 ### Qué instala y dónde
 
@@ -132,6 +145,11 @@ Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorE
 **MonitorEO Assistant** del Escritorio (**Asistente de MonitorEO**, si viene de una versión anterior; al reinstalar se sustituye; los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
 borra `MonitorEO/entorno` y abre otra vez el instalador.
 
+En Ubuntu, el instalador pone además **MonitorEO Assistant** entre las aplicaciones
+(`.local/share/applications/monitoreo-assistant.desktop`, con su icono, `.local/share/icons/monitoreo-assistant.png`),
+que abre el asistente con `MonitorEO/entorno/bin/monitoreo-assistant`: para desinstalarlo, borra también esos dos
+ficheros.
+
 ### Con el entorno de conda
 
 Si ya tienes el entorno de MonitorEO ([Primeros pasos](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r)), no
@@ -145,6 +163,11 @@ monitoreo assistant
 Se abre en su ventana (con [pywebview](https://pywebview.flowrl.com), que va en el entorno); si el ordenador no puede
 abrirla, en el navegador. Para cerrarlo, cierra la ventana o pulsa `Ctrl+C` en la terminal; en el navegador, con
 **Close the assistant**, arriba a la derecha (cerrar la pestaña no lo cierra).
+
+En Linux, la ventana necesita Qt WebEngine, que no va en el entorno (sin él, se abre en el navegador). Para tenerla:
+`conda install -n monitoreo -c conda-forge pyqt6-webengine qtpy`, y ábrelo con
+`QT_API=pyqt6 QTWEBENGINE_DISABLE_SANDBOX=1 monitoreo assistant`, como el instalador de Ubuntu (con el sandbox de
+Chromium, la página puede quedarse en blanco).
 
 ### Qué modelo
 

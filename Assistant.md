@@ -28,7 +28,7 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
 | The results | Shown, not interpreted | The assistant reads and explains them |
 | Reports | HTML to print or save as PDF | Whatever you ask the assistant for |
 | Tools | The computation ones, the GeoTIFF downloads and the exports to Google Drive | All of them, also publishing in the viewer (administrators) |
-| Installation | An installer (double click on Windows, one command on macOS); with a model on your computer, the assistant downloads it the first time | Python package and an MCP client |
+| Installation | An installer (double click on Windows, one command on macOS and on Ubuntu); with a model on your computer, the assistant downloads it the first time | Python package and an MCP client |
 
 ## Where it computes
 
@@ -78,12 +78,22 @@ The installer does everything, with no administrator rights and no need to know 
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), open it and double-click
      **Install the MonitorEO assistant.bat**. As it is not signed, Windows may warn "Windows protected your PC":
      click **More info** and **Run anyway**.
+   - **Ubuntu 22.04, 24.04 or 26.04 LTS** (on a PC or on ARM): open the **Terminal** (press `Ctrl+Alt+T`), paste this
+     command with `Ctrl+Shift+V` and press Enter:
+
+     ```bash
+     bash -c "$(wget -qO- https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/linux/instalar.sh)"
+     ```
+
+     It does not ask for your password, because it does not touch the system. It also installs the window of the
+     assistant (Qt WebEngine), so on Ubuntu it is about 0.6 GB to download and 2.5 GB on disk.
 
    A window opens that tells you what it is doing. It downloads and installs Python, Earth Engine, GDAL and MonitorEO in
    the `MonitorEO` folder of your user (about 0.2 GB to download and 1 GB on disk; on a Mac, one minute). You do not
    have to type anything.
 4. When it finishes, the assistant opens in its own window, and **MonitorEO Assistant** is left on the **Desktop** (an
-   app on macOS, a shortcut on Windows) to open it again with a double click, with no Terminal or console. The
+   app on macOS, a shortcut on Windows and on Ubuntu, where it is also among the applications: press the Super key
+   and type *MonitorEO*) to open it again with a double click, with no Terminal or console. The
    installer window can be closed. To close the assistant, close its window (or, on macOS, `Cmd+Q`): the engine of the
    models closes too. If it is computing, it asks first, because the computation would be lost.
 5. In **Settings**, the first time:
@@ -116,6 +126,10 @@ The installer does everything, with no administrator rights and no need to know 
   ```bat
   curl -fsSLo "%TEMP%\instalar-monitoreo.bat" https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/windows/instalar.bat && "%TEMP%\instalar-monitoreo.bat"
   ```
+- **Ubuntu, if the Desktop icon does not open the assistant** (it shows a cross or opens a text): right-click it and
+  choose **Allow Launching**, or open it from the applications (Super key and *MonitorEO*). If the Terminal says that
+  it cannot find `wget`, install it with `sudo apt install wget` (it asks for your password) and paste the command
+  again.
 
 ### What it installs and where
 
@@ -134,6 +148,11 @@ To uninstall it, delete `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/
 **MonitorEO Assistant** (or **Asistente de MonitorEO**, if it comes from an earlier version; reinstalling replaces it) from the Desktop (the results, the layers and the reports are in the rest of `MonitorEO`). To install it again,
 delete `MonitorEO/entorno` and open the installer again.
 
+On Ubuntu, the installer also puts **MonitorEO Assistant** among the applications
+(`.local/share/applications/monitoreo-assistant.desktop`, with its icon, `.local/share/icons/monitoreo-assistant.png`),
+which opens the assistant with `MonitorEO/entorno/bin/monitoreo-assistant`: to uninstall it, delete those two files
+too.
+
 ### With the conda environment
 
 If you already have the MonitorEO environment ([Getting started](Getting-started#python-package-also-for-the-mcp-and-r)), you
@@ -147,6 +166,11 @@ monitoreo assistant
 It opens in its own window (with [pywebview](https://pywebview.flowrl.com), which is in the environment); if the
 computer cannot open it, in the browser. To close it, close the window or press `Ctrl+C` in the terminal; in the
 browser, use **Close the assistant**, at the top right (closing the tab does not close it).
+
+On Linux, the window needs Qt WebEngine, which is not in the environment (without it, it opens in the browser). To
+have it: `conda install -n monitoreo -c conda-forge pyqt6-webengine qtpy`, and open it with
+`QT_API=pyqt6 QTWEBENGINE_DISABLE_SANDBOX=1 monitoreo assistant`, as the Ubuntu installer does (with the sandbox of
+Chromium, the page may stay blank).
 
 ### Which model
 

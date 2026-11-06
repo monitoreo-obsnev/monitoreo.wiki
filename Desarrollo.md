@@ -75,7 +75,7 @@ prueba. Las instrucciones del modelo (`PROMPT`, con la guía de sensores y la li
 en el mismo fichero y se actualizan con el paquete.
 
 La página se abre en una ventana propia con [pywebview](https://pywebview.flowrl.com) (WebKit en macOS, WebView2 en
-Windows, GTK o Qt en Linux): `run` arranca el servidor en un hilo y la ventana en el principal, y cerrarla para el
+Windows, Qt WebEngine o GTK en Linux): `run` arranca el servidor en un hilo y la ventana en el principal, y cerrarla para el
 servidor (si hay un cálculo en marcha, pywebview pregunta antes: el evento `closing` pone `confirm_close`, y
 `WINDOW_TEXTS` traduce la pregunta y el menú de macOS; la página no muestra entonces **Close the assistant**); sin pywebview, o si no puede abrirla, usa el navegador (`--browser` lo fuerza). La actualización al
 arrancar (`_update_in_window` en `cli.py`) muestra una ventanita mientras pip instala y después arranca el asistente
@@ -95,7 +95,7 @@ de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **A
 el servidor (`report.map_view`, con Pillow) las teselas del fondo y las de Earth Engine del encuadre, con el píxel
 marcado y los créditos, en un PNG que va dentro del informe.
 
-Los instaladores están en `installer/`: `macos/instalar.sh` y `windows/instalar.bat` (guardado con los finales de
+Los instaladores están en `installer/`: `macos/instalar.sh`, `linux/instalar.sh` y `windows/instalar.bat` (guardado con los finales de
 línea de Windows, `-text` en `.gitattributes`, y sin acentos). Instalan el `environment.yml` de `main` con micromamba
 en `~/MonitorEO/entorno`, crean el acceso del Escritorio (en Windows, un acceso con el mismo nombre) y abren el asistente con `python -s -m monitoreo.cli
 assistant`, sin terminal: en macOS, la app `MonitorEO Assistant.app` (un `Info.plist` y un script; como la crea el
@@ -111,6 +111,21 @@ workflow*, con su etiqueta. Para que macOS y Windows abran los zips sin avisos h
 certificado Developer ID de Apple y su notarización). Para probar el de macOS sin tocar tu carpeta:
 `HOME=/tmp/prueba bash installer/macos/instalar.sh` (la app que abre al final usa tu `HOME` de verdad, porque macOS
 no le pasa el de la orden: ciérrala).
+
+El de Ubuntu (`linux/instalar.sh`, para 22.04, 24.04 y 26.04 LTS, en x86_64 y aarch64) se baja con `wget`, que
+Ubuntu trae siempre (curl no), y no va en zip: el gestor de archivos de Ubuntu no ejecuta scripts. Añade al
+`environment.yml` `pyqt6-webengine` y `qtpy`, porque pywebview necesita en Linux Qt WebEngine (el `pyside6` que trae
+`matplotlib` no lo tiene), y escribe el lanzador `entorno/bin/monitoreo-assistant`, con el que se abren
+`~/.local/share/applications/monitoreo-assistant.desktop` y su copia del Escritorio (de confianza con
+`gio set ... metadata::trusted true`, para que Ubuntu la abra). El lanzador elige PyQt6 (`QT_API`), X11 (XWayland en
+Wayland) y `RESOURCE_NAME=monitoreo-assistant`, que da a la ventana el `WM_CLASS` del `.desktop` (si no, es
+`cli.py` y el dock no la asocia a su icono), y quita el sandbox de Chromium (`QTWEBENGINE_DISABLE_SANDBOX=1`): su
+filtro seccomp mata el proceso de la página (SIGSYS) con kernels y glibc recientes, y Ubuntu 24.04 solo da los user
+namespaces a los programas con perfil de AppArmor; la ventana solo muestra la página local del asistente. El job
+`linux` de `installers.yml` lo prueba en Ubuntu 22.04 y 24.04 (también en cada push que cambie `installer/`,
+`environment.yml` o el flujo): lo instala, abre el asistente en una pantalla virtual (Xvfb) y comprueba que la
+captura no está en blanco. En local, con Docker y una imagen `ubuntu:24.04` con `wget`, `xvfb`, `x11-utils` e
+`imagemagick`, como un usuario que no sea root.
 
 La versión de Ollama que instala el asistente es `OLLAMA` en `engine.py`, con el tamaño y el SHA-256 del fichero de
 cada sistema en `ASSETS` (el `digest` de cada fichero en
