@@ -111,6 +111,21 @@ macOS, with an Apple Developer ID certificate and its notarization). To test the
 folder: `HOME=/tmp/test bash installer/macos/instalar.sh` (the app it opens at the end uses your real `HOME`, because
 macOS does not pass it the one of the command: close it).
 
+The Windows one checks that `micromamba.exe` starts: it needs the Visual C++ runtime (`MSVCP140.dll`,
+`VCRUNTIME140.dll`...), which a newly installed Windows does not have (the error `0xC0000135`). If it is missing, it
+copies next to `micromamba.exe` the DLLs of the package `vc14_runtime` of conda-forge (a `.conda`: a zip with a
+`.tar.zst`, which the `tar` of Windows 11 opens), only if Microsoft signs them (`Get-AuthenticodeSignature`), without
+installing anything in the system. It installs with `CONDA_PKGS_DIRS=%SystemDrive%\MonitorEO-pkgs`, which it deletes
+at the end: micromamba keeps the packages under the address of their channel
+(`pkgs\https\conda.anaconda.org\conda-forge\win-64\...`) and, in the folder of the user, some paths pass the 260
+characters of `MAX_PATH` (the long paths of Windows need an administrator); there the longest has 234 with any user
+name. For the same reason the environment has `matplotlib-base` and not `matplotlib`, which on Windows brings PySide6
+and Qt (`qt6-main`, with paths of 261 characters for a user name of 6 letters), which it does not use. The Desktop
+shortcut opens the assistant with `pythonw.exe`, without a console: `update._pip` gives pip a stderr (its stdout),
+because otherwise `subprocess` would give it a closed pipe, where writing makes it end with the status 120 even when
+it has installed the package. It was tested in a newly installed Windows 11 in a virtual machine (UTM on a Mac), with
+an administrator user.
+
 The icon of the app, of the Windows shortcut and of the Ubuntu launcher is the logo of the QGIS plugin
 (`qgis/monitoreo_qgis/icon.png`, of 64 px) drawn again at a larger size, with its geometry and its colours and
 transparent corners: `installer/icons/make_icons.py` (with Pillow; the `.icns`, only on a Mac, with `iconutil`)
@@ -118,8 +133,8 @@ writes `monitoreo-assistant.icns`, `.ico` and `.png` in `installer/icons`, from 
 
 The Ubuntu one (`linux/instalar.sh`, for 22.04, 24.04 and 26.04 LTS, on x86_64 and aarch64) is downloaded with
 `wget`, which Ubuntu always has (curl not), and is not zipped: the file manager of Ubuntu does not run scripts. It
-adds `pyqt6-webengine` and `qtpy` to the `environment.yml`, because pywebview needs Qt WebEngine on Linux (the
-`pyside6` that `matplotlib` brings does not have it), and writes the launcher `entorno/bin/monitoreo-assistant`,
+adds `pyqt6-webengine` and `qtpy` to the `environment.yml`, because pywebview needs Qt WebEngine on Linux (the environment has
+no Qt: it has `matplotlib-base`, matplotlib without it), and writes the launcher `entorno/bin/monitoreo-assistant`,
 which `~/.local/share/applications/monitoreo-assistant.desktop` and its copy on the Desktop open (trusted with
 `gio set ... metadata::trusted true`, so that Ubuntu opens it). The launcher chooses PyQt6 (`QT_API`), X11 (XWayland
 on Wayland) and `RESOURCE_NAME=monitoreo-assistant`, which gives the window the `WM_CLASS` of the `.desktop` (else it

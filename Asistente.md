@@ -87,7 +87,7 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      que en Ubuntu son unos 0,6 GB de descarga y 2,5 GB en disco.
 
    Se abre una ventana que va contando lo que hace. Descarga e instala Python, Earth Engine, GDAL y MonitorEO en la
-   carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco; en un Mac, un minuto). No hay que
+   carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco, y en Windows 0,3 y 1,7 GB; en un Mac, un minuto). No hay que
    escribir nada.
 4. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **MonitorEO Assistant** (una
    app en macOS, un acceso directo en Windows y en Ubuntu, donde está también entre las aplicaciones: pulsa la tecla
@@ -135,7 +135,7 @@ Todo queda en tu carpeta de usuario, sin tocar el sistema:
 | Carpeta | Qué es |
 |---|---|
 | `MonitorEO/entorno` | Python, Earth Engine, GDAL y MonitorEO (lo instala el instalador, con [micromamba](https://mamba.readthedocs.io)) |
-| `MonitorEO/micromamba` | El programa que instala los paquetes de conda-forge |
+| `MonitorEO/micromamba` | El programa que instala los paquetes de conda-forge (en Windows, con las DLL del runtime de Visual C++ que necesita, si Windows no las tiene) |
 | `MonitorEO/ollama` | El motor de los modelos de tu ordenador, si eliges uno y no tenías Ollama |
 | `MonitorEO/wiki` | Este manual, para responder preguntas (se actualiza cada día) |
 | `.ollama/models` | Los modelos de lenguaje de tu ordenador, si eliges uno (unos 5 GB) |
@@ -144,6 +144,10 @@ Todo queda en tu carpeta de usuario, sin tocar el sistema:
 Para desinstalarlo, borra `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` y `.ollama`, y
 **MonitorEO Assistant** del Escritorio (**Asistente de MonitorEO**, si viene de una versión anterior; al reinstalar se sustituye; los resultados, las capas y los informes están en el resto de `MonitorEO`). Para instalarlo de nuevo,
 borra `MonitorEO/entorno` y abre otra vez el instalador.
+
+En Windows, mientras instala, los paquetes están en `C:\MonitorEO-pkgs`, que borra al terminar: en tu carpeta de
+usuario, la ruta de algunos de sus ficheros pasaría de los 260 caracteres que admite Windows. Si una instalación
+se queda a medias, puedes borrar esa carpeta.
 
 En Ubuntu, el instalador pone además **MonitorEO Assistant** entre las aplicaciones
 (`.local/share/applications/monitoreo-assistant.desktop`, con su icono, `.local/share/icons/monitoreo-assistant.png`),

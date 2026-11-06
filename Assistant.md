@@ -89,7 +89,7 @@ The installer does everything, with no administrator rights and no need to know 
      assistant (Qt WebEngine), so on Ubuntu it is about 0.6 GB to download and 2.5 GB on disk.
 
    A window opens that tells you what it is doing. It downloads and installs Python, Earth Engine, GDAL and MonitorEO in
-   the `MonitorEO` folder of your user (about 0.2 GB to download and 1 GB on disk; on a Mac, one minute). You do not
+   the `MonitorEO` folder of your user (about 0.2 GB to download and 1 GB on disk, and on Windows 0.3 and 1.7 GB; on a Mac, one minute). You do not
    have to type anything.
 4. When it finishes, the assistant opens in its own window, and **MonitorEO Assistant** is left on the **Desktop** (an
    app on macOS, a shortcut on Windows and on Ubuntu, where it is also among the applications: press the Super key
@@ -138,7 +138,7 @@ Everything stays in your user folder, without touching the system:
 | Folder | What it is |
 |---|---|
 | `MonitorEO/entorno` | Python, Earth Engine, GDAL and MonitorEO (installed by the installer, with [micromamba](https://mamba.readthedocs.io)) |
-| `MonitorEO/micromamba` | The program that installs the conda-forge packages |
+| `MonitorEO/micromamba` | The program that installs the conda-forge packages (on Windows, with the DLLs of the Visual C++ runtime that it needs, if Windows does not have them) |
 | `MonitorEO/ollama` | The engine of the models on your computer, if you choose one and did not have Ollama |
 | `MonitorEO/wiki` | This manual, to answer questions (updated every day) |
 | `.ollama/models` | The language models on your computer, if you choose one (about 5 GB) |
@@ -147,6 +147,10 @@ Everything stays in your user folder, without touching the system:
 To uninstall it, delete `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` and `.ollama`, and
 **MonitorEO Assistant** (or **Asistente de MonitorEO**, if it comes from an earlier version; reinstalling replaces it) from the Desktop (the results, the layers and the reports are in the rest of `MonitorEO`). To install it again,
 delete `MonitorEO/entorno` and open the installer again.
+
+On Windows, while it installs, the packages are in `C:\MonitorEO-pkgs`, which it deletes at the end: in your user
+folder, the path of some of their files would pass the 260 characters that Windows allows. If an installation
+stops halfway, you can delete that folder.
 
 On Ubuntu, the installer also puts **MonitorEO Assistant** among the applications
 (`.local/share/applications/monitoreo-assistant.desktop`, with its icon, `.local/share/icons/monitoreo-assistant.png`),

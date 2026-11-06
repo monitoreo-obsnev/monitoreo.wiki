@@ -98,7 +98,15 @@ macOS bloquea los programas sin firmar descargados con el navegador. Instálalo 
 Sistema > Privacidad y seguridad** y pulsar **Abrir igualmente**, con la contraseña de un administrador del Mac.
 
 **El instalador se para con un «ERROR: ...».** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
-falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario y ábrelo otra vez.
+falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario (en Windows, también `C:\MonitorEO-pkgs`, si está)
+y ábrelo otra vez.
+
+**Windows: «micromamba needs the runtime of Visual C++ of Microsoft».** micromamba necesita el runtime de Visual C++,
+que un Windows recién instalado no tiene. El instalador pone sus DLL junto a micromamba (las del paquete
+`vc14_runtime` de conda-forge, si las firma Microsoft); este error sale cuando no ha podido descargarlas. Vuelve a
+abrirlo con conexión o instala el runtime de Microsoft,
+[vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe) (pide un administrador), y abre otra vez el
+instalador.
 
 **Al cerrar la ventana se cierra el asistente.** Es así: la ventana es el asistente. Si está calculando, antes
 pregunta, porque el cálculo se perdería; minimízala mientras esperas un cálculo largo.
