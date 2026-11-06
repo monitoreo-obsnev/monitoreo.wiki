@@ -111,6 +111,11 @@ macOS, with an Apple Developer ID certificate and its notarization). To test the
 folder: `HOME=/tmp/test bash installer/macos/instalar.sh` (the app it opens at the end uses your real `HOME`, because
 macOS does not pass it the one of the command: close it).
 
+The icon of the app, of the Windows shortcut and of the Ubuntu launcher is the logo of the QGIS plugin
+(`qgis/monitoreo_qgis/icon.png`, of 64 px) drawn again at a larger size, with its geometry and its colours and
+transparent corners: `installer/icons/make_icons.py` (with Pillow; the `.icns`, only on a Mac, with `iconutil`)
+writes `monitoreo-assistant.icns`, `.ico` and `.png` in `installer/icons`, from where the installers download them.
+
 The Ubuntu one (`linux/instalar.sh`, for 22.04, 24.04 and 26.04 LTS, on x86_64 and aarch64) is downloaded with
 `wget`, which Ubuntu always has (curl not), and is not zipped: the file manager of Ubuntu does not run scripts. It
 adds `pyqt6-webengine` and `qtpy` to the `environment.yml`, because pywebview needs Qt WebEngine on Linux (the

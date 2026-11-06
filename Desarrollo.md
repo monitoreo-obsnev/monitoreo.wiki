@@ -112,6 +112,11 @@ certificado Developer ID de Apple y su notarización). Para probar el de macOS s
 `HOME=/tmp/prueba bash installer/macos/instalar.sh` (la app que abre al final usa tu `HOME` de verdad, porque macOS
 no le pasa el de la orden: ciérrala).
 
+El icono de la app, del acceso de Windows y del lanzador de Ubuntu es el logotipo del plugin de QGIS
+(`qgis/monitoreo_qgis/icon.png`, de 64 px) dibujado otra vez a más resolución, con su geometría y sus colores y las
+esquinas transparentes: `installer/icons/make_icons.py` (con Pillow; el `.icns`, solo en un Mac, con `iconutil`)
+escribe `monitoreo-assistant.icns`, `.ico` y `.png` en `installer/icons`, de donde los descargan los instaladores.
+
 El de Ubuntu (`linux/instalar.sh`, para 22.04, 24.04 y 26.04 LTS, en x86_64 y aarch64) se baja con `wget`, que
 Ubuntu trae siempre (curl no), y no va en zip: el gestor de archivos de Ubuntu no ejecuta scripts. Añade al
 `environment.yml` `pyqt6-webengine` y `qtpy`, porque pywebview necesita en Linux Qt WebEngine (el `pyside6` que trae
