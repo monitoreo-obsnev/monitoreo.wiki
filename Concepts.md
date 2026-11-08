@@ -218,8 +218,8 @@ There are two indices with this name, and MonitorEO uses one or the other depend
     snow of the massif and its glacial lakes of the OBSNEV (1985–2026). Elsewhere, and above all the limit of 1500 m of the
     rule of the shadow, check them before trusting the values.
   - The NDSI does not tell snow from ice: over a lake, «snow» means a frozen or snow-covered lake.
-  - It has its own pixel filters, of clouds and water (`{'clouds': False}` or `{'water': False}` turn them off); the
-    snow and aerosol filters do not apply.
+  - Its pixel filters are fixed: it always removes clouds and water, and never snow or aerosols; `quality` does not
+    change them. In the Earth Engine app and in QGIS the boxes are greyed out, with those of clouds and water checked.
   - The SRTM covers from 60° N to 56° S: outside, there is no shadow and no data.
   - Like the other Landsat variables, a series of decades mixes Landsat 5 and 7 with 8 and 9, and between May 2012 and
     March 2013 there are no images.

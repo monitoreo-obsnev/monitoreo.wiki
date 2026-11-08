@@ -221,8 +221,8 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
     la nieve del macizo y de sus lagunas glaciares del OBSNEV (1985–2026). En otros lugares, y sobre todo el límite de
     1500 m de la regla de la sombra, compruébalos antes de fiarte de los valores.
   - El NDSI no distingue la nieve del hielo: sobre un lago, «nieve» quiere decir lago helado o nevado.
-  - Tiene sus propios filtros por píxel, de nubes y de agua (`{'clouds': False}` o `{'water': False}` los quitan); los
-    filtros de nieve y de aerosoles no se aplican.
+  - Sus filtros por píxel son fijos: siempre quita las nubes y el agua, y nunca la nieve ni los aerosoles; `quality` no
+    los cambia. En la app de Earth Engine y en QGIS las casillas salen en gris, con las de nubes y agua marcadas.
   - El SRTM cubre de 60° N a 56° S: fuera no hay sombra ni dato.
   - Como las demás variables de Landsat, una serie de décadas mezcla Landsat 5 y 7 con 8 y 9, y entre mayo de 2012 y
     marzo de 2013 no hay imágenes.

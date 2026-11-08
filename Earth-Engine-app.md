@@ -23,7 +23,8 @@ From top to bottom:
 - **Period (YYYY-MM-DD)**, with two boxes: **Only this season of each year (MM-DD)** and **Compare with another
   period**.
 - **Remove pixels with**: the filters for **clouds and shadows**, **water**, **snow** and **aerosols**. When you choose a variable, the ones that
-  remove what it measures are unchecked (water with the NDWI, snow with the NDSI).
+  remove what it measures are unchecked (water with the NDWI, snow with the NDSI). With the snow cover frequency (SCF)
+  they are fixed: all of them greyed out, with clouds and water checked.
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) and **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** and **Compute the time series**. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.

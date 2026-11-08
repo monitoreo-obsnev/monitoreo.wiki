@@ -23,7 +23,8 @@ De arriba abajo:
 - **Period (YYYY-MM-DD)**, con dos casillas: **Only this season of each year (MM-DD)** y **Compare with another
   period**.
 - **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que
-  quitan lo que mide (agua con el NDWI, nieve con el NDSI).
+  quitan lo que mide (agua con el NDWI, nieve con el NDSI). Con la frecuencia de nieve (SCF) son fijos: salen todos
+  en gris, con nubes y agua marcados.
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) y **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
