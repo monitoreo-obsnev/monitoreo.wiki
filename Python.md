@@ -126,7 +126,7 @@ La rampa de colores es la de MonitorEO para el NDVI: del azul (agua, roca o niev
 (vegetación densa).
 
 La elevación y la pendiente son capas fijas, sin fechas: van sin periodo ni métrica, p. ej.
-`mo.map_layer(sn, 'SLOPE', 'DEM')` (ver [Conceptos](Conceptos#elevation-y-slope-elevación-y-pendiente)).
+`mo.map_layer(sn, 'SLOPE', 'Copernicus')` (ver [Conceptos](Conceptos#elevation-y-slope-elevación-y-pendiente)).
 
 La URL vale unas horas en cualquier visor de teselas XYZ. Con folium:
 

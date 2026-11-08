@@ -83,7 +83,7 @@ natural park, a SAC and a SPA, with different boundaries.
 ### 3. Choose the variable and the period
 
 - **Variable**: `NDVI · Sentinel-2 · 10 m · S2_SR_HARMONIZED`. Each entry gives the sensor, the pixel and the collection.
-  The elevation and the slope (`ELEVATION · DEM` and `SLOPE · DEM`) are fixed layers, without dates: the period, the
+  The elevation and the slope (`ELEVATION · Copernicus` and `SLOPE · Copernicus`) are fixed layers, without dates: the period, the
   metrics, the filters, the time series and the trends are greyed out, and only the map is computed.
 - **Period**: from `2023-06-01` to `2023-08-31` (summer 2023).
 - **Season**: with the **only** box and two `MM-DD` dates, only those days of each year (useful in periods of

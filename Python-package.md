@@ -126,7 +126,7 @@ The colour ramp is the one of MonitorEO for the NDVI: from blue (water, rock or 
 (dense vegetation).
 
 The elevation and the slope are fixed layers, without dates: they go without period or metric, e.g.
-`mo.map_layer(sn, 'SLOPE', 'DEM')` (see [Concepts](Concepts#elevation-and-slope-elevation-and-slope)).
+`mo.map_layer(sn, 'SLOPE', 'Copernicus')` (see [Concepts](Concepts#elevation-and-slope-elevation-and-slope)).
 
 The URL is valid for a few hours in any XYZ tile viewer. With folium:
 

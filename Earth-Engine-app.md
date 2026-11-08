@@ -20,7 +20,7 @@ From top to bottom:
   to load), the **Ecoregion** of RESOLVE 2017 where you click on the map, the **Map view** or a **Drawn polygon** (one
   click per vertex and double-click to close it). Below, its area is shown.
 - **Variable**: variable, sensor, pixel and collection; below, its name, unit, dates and formula. The elevation and
-  the slope (sensor `DEM`) are fixed layers, without dates: the period, the filters, the metrics, the time series and
+  the slope (sensor `Copernicus`) are fixed layers, without dates: the period, the filters, the metrics, the time series and
   the trends are greyed out, and only the map (and its GeoTIFF) is computed.
 - **Period (YYYY-MM-DD)**, with two boxes: **Only this season of each year (MM-DD)** and **Compare with another
   period**.

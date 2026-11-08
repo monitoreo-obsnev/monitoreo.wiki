@@ -27,11 +27,11 @@ Las del catálogo de MonitorEO, calculadas con Google Earth Engine:
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Índice normalizado de quema (incendios) | Sentinel-2, Landsat | – |
-| `ELEVATION` | Elevación | DEM: Copernicus DEM GLO-30 (30 m) | m |
-| `SLOPE` | Pendiente | DEM | grados |
+| `ELEVATION` | Elevación | Copernicus DEM GLO-30 (30 m) | m |
+| `SLOPE` | Pendiente | Copernicus DEM GLO-30 | grados |
 
 Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`; la elevación y la
-pendiente, `DEM` (capas fijas, sin fechas). Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
+pendiente, `Copernicus` (capas fijas, sin fechas). Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
 2002).
 
 ### Sensores
@@ -294,7 +294,7 @@ GLO-30** (`COPERNICUS/DEM/GLO30_2024_1`), hecho con el radar de los satélites T
 de 30 m. La pendiente es la de `ee.Terrain.slope`; en píxeles más del doble de grandes que los de los datos, es la
 media de las pendientes de sus píxeles de 30 m.
 
-- Sensor `DEM`. Son **capas fijas, sin fechas**: tienen mapa, GeoTIFF y estadísticas de la región, pero no series
+- Sensor `Copernicus`. Son **capas fijas, sin fechas**: tienen mapa, GeoTIFF y estadísticas de la región, pero no series
   temporales, tendencias ni comparación de periodos. No hacen falta `start` ni `end`, y el periodo, la métrica y los
   filtros por píxel no se aplican. En la app de Earth Engine y en QGIS esas opciones salen en gris.
 - **Cuidado**: es un modelo de superficie, así que da la altura de las copas de los árboles y de los edificios, no la
@@ -302,8 +302,8 @@ media de las pendientes de sus píxeles de 30 m.
 
 ```python
 # Elevación y pendiente del Parque Nacional de Sierra Nevada
-mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'DEM')     # media, mínimo, percentiles y máximo
-mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'DEM', path='pendiente.tif')
+mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # media, mínimo, percentiles y máximo
+mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='pendiente.tif')
 ```
 
 ## Regiones

@@ -83,7 +83,7 @@ un parque natural, una ZEC y una ZEPA, con límites distintos.
 ### 3. Elegir la variable y el periodo
 
 - **Variable**: `NDVI · Sentinel-2 · 10 m · S2_SR_HARMONIZED`. Cada entrada dice el sensor, el píxel y la colección.
-  La elevación y la pendiente (`ELEVATION · DEM` y `SLOPE · DEM`) son capas fijas, sin fechas: el periodo, las
+  La elevación y la pendiente (`ELEVATION · Copernicus` y `SLOPE · Copernicus`) son capas fijas, sin fechas: el periodo, las
   métricas, los filtros, la serie temporal y las tendencias salen en gris, y solo se calcula el mapa.
 - **Period**: del `2023-06-01` al `2023-08-31` (el verano de 2023).
 - **Season**: con la casilla **only** y dos fechas `MM-DD`, solo esos días de cada año (útil en periodos de

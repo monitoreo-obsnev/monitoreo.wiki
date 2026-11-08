@@ -27,11 +27,11 @@ Those of the MonitorEO catalog, computed with Google Earth Engine:
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Normalized burn ratio (fires) | Sentinel-2, Landsat | – |
-| `ELEVATION` | Elevation | DEM: Copernicus DEM GLO-30 (30 m) | m |
-| `SLOPE` | Slope | DEM | degrees |
+| `ELEVATION` | Elevation | Copernicus DEM GLO-30 (30 m) | m |
+| `SLOPE` | Slope | Copernicus DEM GLO-30 | degrees |
 
 The sensors are written `Sentinel-2`, `Landsat` (Landsat 5, 7 until May 2003, 8 and 9 together) and `Modis`; the elevation and the
-slope, `DEM` (fixed layers, without dates).
+slope, `Copernicus` (fixed layers, without dates).
 Available dates: Sentinel-2 from 28-3-2017, Landsat from 1984 and MODIS from 2000 (Aqua from July 2002).
 
 ### Sensors
@@ -293,7 +293,7 @@ GLO-30** (`COPERNICUS/DEM/GLO30_2024_1`), made with the radar of the TanDEM-X sa
 30 m pixels. The slope is that of `ee.Terrain.slope`; on pixels more than twice as big as those of the data, it is the
 mean of the slopes of their 30 m pixels.
 
-- Sensor `DEM`. They are **fixed layers, without dates**: they have a map, a GeoTIFF and statistics of the region, but
+- Sensor `Copernicus`. They are **fixed layers, without dates**: they have a map, a GeoTIFF and statistics of the region, but
   no time series, trends or comparison of periods. `start` and `end` are not needed, and the period, the metric and the
   pixel filters do not apply. In the Earth Engine app and in QGIS those options are greyed out.
 - **Beware**: it is a surface model, so it gives the height of the tree canopy and of the buildings, not that of the
@@ -301,8 +301,8 @@ mean of the slopes of their 30 m pixels.
 
 ```python
 # Elevation and slope of the Sierra Nevada National Park
-mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'DEM')     # mean, minimum, percentiles and maximum
-mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'DEM', path='slope.tif')
+mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # mean, minimum, percentiles and maximum
+mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='slope.tif')
 ```
 
 ## Regions
