@@ -104,6 +104,8 @@ mo.time_series(sn, 'NDVI', 'Landsat', '1985-01-01', '2023-12-31', step='annual',
                season=['06-01', '09-30'])                                           # only the summers
 mo.time_series(sn, 'NDSI', 'Modis', '2022-10-01', '2023-06-30', step='16-day',
                quality={'snow': False})                                             # the snow is not removed
+mo.time_series(sn, 'SCF', 'Landsat', '1990-10-01', '2023-05-31', step='annual',
+               season=['10-01', '05-31'])                      # snow cover frequency of each season (with the mean)
 mo.time_series(point, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', step='daily')  # every image
 ```
 
