@@ -134,8 +134,8 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B8 (near infrared), 
   - **MODIS** (Aqua and Terra, NASA's L3SMI product, 4.6 km pixel): NASA's standard ocean colour algorithm, which
     combines band ratios ([O'Reilly et al., 1998](https://doi.org/10.1029/98JC02160)) with an index for waters poor in
     chlorophyll ([Hu et al., 2012](https://doi.org/10.1029/2011JC007395)).
-  - **Sentinel-2**: an empirical formula with B8, B3 and B4 **calibrated only in Sierra Nevada**: elsewhere its values are
-    not reliable.
+  - **Sentinel-2**: an empirical formula with B8, B3 and B4 **calibrated only in Sierra Nevada**, with samples of five of
+    its lakes ([Llodrà-Llabrés et al., 2026](https://doi.org/10.1029/2026WR043523)): elsewhere its values are not reliable.
 - **Beware**: the MODIS product is meant for the sea: on turbid coasts, reservoirs and lakes its values are unreliable,
   and with a 4.6 km pixel it is only valid for very large water bodies. Turn off the water filter (`{'water': False}` or
   `'auto'`).
@@ -419,7 +419,41 @@ RBR = dNBR / (NBR before + 1.001)
   pixel in meters).
 - **PNG**: the charts of time series, trends and comparisons, and the previews of the maps.
 - **GeoTIFF**: float32, NoData −9999, with band names (`value`, or `slope`, `tau`, `z`, `p_value`, `intercept`, `n`, or
-  `difference`, `reference`, `other`).
+  `difference`, `reference`, `other`) and, in their metadata (item `references`, seen with `gdalinfo` or in the
+  properties of the layer), the references of the result.
+
+## References of the results
+
+Every result says what to cite with it, with its DOI:
+
+- the article of the **formula or algorithm** of the variable (e.g. Tucker, 1979, for the NDVI; Huete et al., 2002, for
+  the EVI and the MODIS NDVI);
+- its **Earth Engine datasets**, cited as their pages of the
+  [Earth Engine catalog](https://developers.google.com/earth-engine/datasets) suggest (e.g. the DOI of the MODIS product
+  MOD13Q1.061, or those of the Landsat collections of the period);
+- the **pixel filters** (Cloud Score+ and the SCL of Sen2Cor for Sentinel-2, CFMask for Landsat);
+- the **method**: Mann (1945), Kendall (1938) and Sen (1968) for the trends; García and Caselles (1991) and Key and
+  Benson (2006) for the dNBR; Parks et al. (2014) and Silva-Cardoza et al. (2022) for the RBR;
+- the **region**: the WDPA (with the month of the version used) or the RESOLVE ecoregions (Dinerstein et al., 2017);
+- **Google Earth Engine** (Gorelick et al., 2017), where everything is computed, and **MonitorEO**.
+
+With them come the **credits** that the terms of use of the data ask for, such as *Contains modified Copernicus
+Sentinel data 2018-2021* or *Landsat Collection 2 Level-2 data courtesy of the U.S. Geological Survey*. Where to find
+them:
+
+- **Python**: `references` and `credits` in the answer of each function of `monitoreo.services`;
+  `describe_variable()` gives those of a variable, and `monitoreo.references.cite(tool, args)` those of any call.
+- **R**: `mo_references(x)` prints those of a result (they are in the attributes `references` and `credits` of the
+  data.frames and in the elements of the lists); `citation("monitoreo")` gives MonitorEO and Earth Engine.
+- **MCP server and assistant**: in each answer; the assistant shows them in **How to cite it** of each result, and its
+  printable report ends with all of them, numbered, each result with the numbers of its own.
+- **QGIS plugin**: in the help ⓘ of the variable and of the trends, at the end of the window of each result and in the
+  properties of each layer (Information, abstract).
+- **Results viewer**: at the end of each report, each result with the numbers of its own.
+
+The catalog (`catalog.json`) keeps the bibliography (`references`), how to cite each Earth Engine dataset (`datasets`)
+and the references of each variable and method. The albedo of Sentinel-2 (ALBEDO) has no reference of its formula yet;
+its data (Sentinel-2) are cited.
 
 ## Quota and times
 

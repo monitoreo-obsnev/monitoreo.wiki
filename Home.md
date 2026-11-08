@@ -78,6 +78,15 @@ servidor MCP, `mo_about()` y `citation("monitoreo")` en R, «About MonitorEO» e
 Earth Engine, y el pie del visor de resultados. Los informes del [visor de resultados](Visor-de-resultados) se citan aparte: cada
 uno dice cómo.
 
+MonitorEO calcula con Google Earth Engine: cítalo también,
+
+> Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine:
+> Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27.
+> https://doi.org/10.1016/j.rse.2017.06.031
+
+y las referencias de cada resultado (las de sus variables, conjuntos de datos de Earth Engine y métodos, con sus DOI),
+que todas las herramientas dan con él: ver [Referencias de los resultados](Conceptos#referencias-de-los-resultados).
+
 ## Agradecimientos
 
 MonitorEO es un resultado del Proyecto EVEREST (PID2023-151939OB-I00), financiado por MICIU/AEI

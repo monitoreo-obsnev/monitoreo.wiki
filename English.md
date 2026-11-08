@@ -76,6 +76,15 @@ one you used. The [repository](https://github.com/monitoreo-obsnev/monitoreo) gi
 the footer of the results viewer. The reports of the [results viewer](Results-viewer) are cited separately: each one
 says how.
 
+MonitorEO computes with Google Earth Engine: cite it too,
+
+> Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine:
+> Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27.
+> https://doi.org/10.1016/j.rse.2017.06.031
+
+and the references of each result (those of its variables, Earth Engine datasets and methods, with their DOIs), which
+every tool gives with it: see [References of the results](Concepts#references-of-the-results).
+
 ## Acknowledgements
 
 *MonitorEO is an output of the EVEREST Project (PID2023-151939OB-I00), funded by MICIU/AEI 10.13039/501100011033, and

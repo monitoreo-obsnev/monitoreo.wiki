@@ -249,7 +249,8 @@ The recipe can be a YAML or an R list (`yaml::read_yaml()`); its format is in
 
 | Function | What it does |
 |---|---|
-| `mo_init()`, `mo_install()`, `mo_about()` | Connect, install the Python package, description and acknowledgements |
+| `mo_init()`, `mo_install()`, `mo_about()` | Connect, install the Python package, description, acknowledgements and how to cite |
+| `mo_references()` | References (with DOI) and credits of a result, to cite them ([more](Concepts#references-of-the-results)) |
 | `mo_eecu()` | Your Earth Engine EECUs spent this month (research EECUs with the shared account) |
 | `mo_variables()`, `mo_describe()` | Variables of the catalog |
 | `mo_protected_areas()` | Search WDPA protected areas |

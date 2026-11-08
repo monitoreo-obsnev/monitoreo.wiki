@@ -136,8 +136,8 @@ que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las 
   - **MODIS** (Aqua y Terra, producto L3SMI de la NASA, 4,6 km de píxel): el algoritmo estándar de color del océano de
     la NASA, que combina cocientes de bandas ([O'Reilly et al., 1998](https://doi.org/10.1029/98JC02160)) con un índice
     para aguas pobres en clorofila ([Hu et al., 2012](https://doi.org/10.1029/2011JC007395)).
-  - **Sentinel-2**: una fórmula empírica con B8, B3 y B4 **calibrada solo en Sierra Nevada**: fuera de allí sus valores
-    no son fiables.
+  - **Sentinel-2**: una fórmula empírica con B8, B3 y B4 **calibrada solo en Sierra Nevada**, con muestras de cinco de
+    sus lagunas ([Llodrà-Llabrés et al., 2026](https://doi.org/10.1029/2026WR043523)): fuera de allí sus valores no son fiables.
 - **Cuidado**: el producto de MODIS está pensado para el mar: en costas turbias, embalses y lagos sus valores son poco
   fiables, y con 4,6 km de píxel solo vale para masas de agua muy grandes. Desactiva el filtro de agua
   (`{'water': False}` o `'auto'`).
@@ -422,7 +422,40 @@ RBR = dNBR / (NBR antes + 1,001)
   píxel en metros).
 - **PNG**: las gráficas de series, tendencias y comparaciones, y las vistas previas de los mapas.
 - **GeoTIFF**: float32, NoData −9999, con nombres de banda (`value`, o `slope`, `tau`, `z`, `p_value`,
-  `intercept`, `n`, o `difference`, `reference`, `other`).
+  `intercept`, `n`, o `difference`, `reference`, `other`) y, en sus metadatos (elemento `references`, que se ve con
+  `gdalinfo` o en las propiedades de la capa), las referencias del resultado.
+
+## Referencias de los resultados
+
+Cada resultado dice qué citar con él, con su DOI:
+
+- el artículo de la **fórmula o el algoritmo** de la variable (p. ej. Tucker, 1979, para el NDVI; Huete et al., 2002,
+  para el EVI y el NDVI de MODIS);
+- sus **conjuntos de datos de Earth Engine**, citados como sugieren sus páginas del
+  [catálogo de Earth Engine](https://developers.google.com/earth-engine/datasets) (p. ej. el DOI del producto MODIS
+  MOD13Q1.061, o los de las colecciones de Landsat del periodo);
+- los **filtros por píxel** (Cloud Score+ y la SCL de Sen2Cor en Sentinel-2, CFMask en Landsat);
+- el **método**: Mann (1945), Kendall (1938) y Sen (1968) en las tendencias; García y Caselles (1991) y Key y Benson
+  (2006) en el dNBR; Parks et al. (2014) y Silva-Cardoza et al. (2022) en el RBR;
+- la **región**: la WDPA (con el mes de la versión usada) o las ecorregiones de RESOLVE (Dinerstein et al., 2017);
+- **Google Earth Engine** (Gorelick et al., 2017), donde se calcula todo, y **MonitorEO**.
+
+Con ellas van los **créditos** que piden las condiciones de uso de los datos, como *Contains modified Copernicus
+Sentinel data 2018-2021* o *Landsat Collection 2 Level-2 data courtesy of the U.S. Geological Survey*. Dónde están:
+
+- **Python**: `references` y `credits` en la respuesta de cada función de `monitoreo.services`; `describe_variable()`
+  da las de una variable, y `monitoreo.references.cite(herramienta, argumentos)` las de cualquier llamada.
+- **R**: `mo_references(x)` imprime las de un resultado (están en los atributos `references` y `credits` de los
+  data.frame y en los elementos de las listas); `citation("monitoreo")` da MonitorEO y Earth Engine.
+- **Servidor MCP y asistente**: en cada respuesta; el asistente las muestra en **How to cite it** de cada resultado,
+  y su informe imprimible termina con todas, numeradas, cada resultado con los números de las suyas.
+- **Plugin de QGIS**: en la ayuda ⓘ de la variable y de las tendencias, al final de la ventana de cada resultado y en
+  las propiedades de cada capa (Información, resumen).
+- **Visor de resultados**: al final de cada informe, cada resultado con los números de las suyas.
+
+El catálogo (`catalog.json`) guarda la bibliografía (`references`), cómo citar cada conjunto de datos de Earth Engine
+(`datasets`) y las referencias de cada variable y método. El albedo de Sentinel-2 (ALBEDO) aún no tiene referencia de
+su fórmula; sí se citan sus datos (Sentinel-2).
 
 ## Cuota y tiempos
 

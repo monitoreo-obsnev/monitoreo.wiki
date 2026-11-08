@@ -248,7 +248,8 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 
 | Función | Qué hace |
 |---|---|
-| `mo_init()`, `mo_install()`, `mo_about()` | Conectar, instalar el paquete de Python, descripción y agradecimientos |
+| `mo_init()`, `mo_install()`, `mo_about()` | Conectar, instalar el paquete de Python, descripción, agradecimientos y cómo citar |
+| `mo_references()` | Referencias (con DOI) y créditos de un resultado, para citarlos ([más](Conceptos#referencias-de-los-resultados)) |
 | `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA |
