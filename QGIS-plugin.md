@@ -87,7 +87,8 @@ natural park, a SAC and a SPA, with different boundaries.
 - **Season**: with the **only** box and two `MM-DD` dates, only those days of each year (useful in periods of
   several years).
 - **Remove pixels with**: clouds, water, snow and aerosols, checked by default. With the NDSI uncheck **snow** and with
-  the NDWI, **water**: they are what they measure. The last box removes the Sentinel-2 clouds with Cloud Score+;
+  the NDWI, **water**: they are what they measure. With the snow cover frequency (SCF) they are fixed: greyed out,
+  with **clouds** and **water** checked, and choosing another variable brings back the ones you had. The last box removes the Sentinel-2 clouds with Cloud Score+;
   unchecked, with the Sentinel-2 scene classification (SCL).
 
 ### 4. Add the map
