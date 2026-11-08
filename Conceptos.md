@@ -419,11 +419,24 @@ RBR = dNBR / (NBR antes + 1,001)
 
 - **CSV**: una fila por región y paso (series), por región y parte del año (tendencias y comparaciones), con las
   columnas de los datos y, al final, con qué se hicieron (variable, sensor, paso, métrica, estadístico, unidad y
-  píxel en metros).
+  píxel en metros). **Las celdas vacías son datos que faltan** (sin píxeles válidos o sin imágenes); un 0 es un 0 de
+  verdad.
 - **PNG**: las gráficas de series, tendencias y comparaciones, y las vistas previas de los mapas.
 - **GeoTIFF**: float32, NoData −9999, con nombres de banda (`value`, o `slope`, `tau`, `z`, `p_value`,
-  `intercept`, `n`, o `difference`, `reference`, `other`) y, en sus metadatos (elemento `references`, que se ve con
-  `gdalinfo` o en las propiedades de la capa), las referencias del resultado.
+  `intercept`, `n`, o `difference`, `reference`, `other`) y sus unidades. Sus metadatos (se ven con `gdalinfo` o en
+  las propiedades de la capa en QGIS) dicen qué los hizo: `call` (la herramienta y sus argumentos),
+  `monitoreo_version`, `computed` (fecha y hora, ISO 8601), `monitoreo` (variable, colección, fórmula, periodo,
+  métrica, unidad y filtros por píxel) y `references`.
+- **README**: junto a los ficheros de cada resultado, `<nombre>.README.txt`, para que se entiendan sin MonitorEO:
+  qué se calculó y cómo, cada columna del CSV o banda del GeoTIFF con su unidad, los valores que faltan, la llamada que
+  lo reproduce en Python y las referencias que hay que citar. Una receta (`download_variables`) escribe `README.txt`
+  en cada carpeta, con todos sus ficheros. La respuesta de cada herramienta da su ruta (`readme`); el asistente lo
+  enlaza y el plugin de QGIS lo guarda junto al CSV.
+- **Unidades**: en los textos y gráficas, como se leen (°C, kg/m²/8 días); en los ficheros, en
+  [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), las unidades de las convenciones CF que leen R, Python
+  (xarray, cf-units) y GDAL: `1` (adimensional, como los índices), `degC`, `kg m-2 (8 day)-1`, `J m-2 day-1`,
+  `mg m-3`, y las tendencias por año (`year-1`, `degC year-1`). Están en las columnas `unit` y `slope_unit` de los
+  CSV, en las unidades de las bandas y en `udunits` de los metadatos.
 
 ## Referencias de los resultados
 

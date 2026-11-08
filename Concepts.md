@@ -416,11 +416,23 @@ RBR = dNBR / (NBR before + 1.001)
 
 - **CSV**: one row per region and step (time series), per region and part of the year (trends and comparisons), with the
   columns of the data and, at the end, what they were made with (variable, sensor, step, metric, statistic, unit and
-  pixel in meters).
+  pixel in meters). **Empty cells are missing data** (no valid pixels or no images); a 0 is a real 0.
 - **PNG**: the charts of time series, trends and comparisons, and the previews of the maps.
 - **GeoTIFF**: float32, NoData −9999, with band names (`value`, or `slope`, `tau`, `z`, `p_value`, `intercept`, `n`, or
-  `difference`, `reference`, `other`) and, in their metadata (item `references`, seen with `gdalinfo` or in the
-  properties of the layer), the references of the result.
+  `difference`, `reference`, `other`) and their units. Their metadata (seen with `gdalinfo` or in the properties of
+  the layer in QGIS) say what made them: `call` (the tool and its arguments), `monitoreo_version`, `computed` (date and
+  time, ISO 8601), `monitoreo` (variable, collection, formula, period, metric, unit and pixel filters) and
+  `references`.
+- **README**: next to the files of each result, `<name>.README.txt`, so that they can be understood without
+  MonitorEO: what was computed and how, each column of the CSV or band of the GeoTIFF with its unit, the missing values,
+  the call that reproduces it in Python and the references to cite. A recipe (`download_variables`) writes
+  `README.txt` in each folder, with every file. The answer of each tool gives its path (`readme`); the assistant links
+  it and the QGIS plugin saves it next to the CSV.
+- **Units**: in the texts and charts, as they are read (°C, kg/m²/8 days); in the files, in
+  [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), the units of the CF conventions that R, Python (xarray,
+  cf-units) and GDAL read: `1` (dimensionless, such as the indices), `degC`, `kg m-2 (8 day)-1`, `J m-2 day-1`,
+  `mg m-3`, and the trends per year (`year-1`, `degC year-1`). They are in the columns `unit` and `slope_unit` of the
+  CSVs, in the units of the bands and in `udunits` of the metadata.
 
 ## References of the results
 
