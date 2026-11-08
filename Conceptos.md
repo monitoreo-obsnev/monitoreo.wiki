@@ -27,9 +27,11 @@ Las del catálogo de MonitorEO, calculadas con Google Earth Engine:
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Índice normalizado de quema (incendios) | Sentinel-2, Landsat | – |
+| `ELEVATION` | Elevación | DEM: Copernicus DEM GLO-30 (30 m) | m |
+| `SLOPE` | Pendiente | DEM | grados |
 
-Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`.
-Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
+Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`; la elevación y la
+pendiente, `DEM` (capas fijas, sin fechas). Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
 2002).
 
 ### Sensores
@@ -284,6 +286,25 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 El NBR, (NIR − SWIR2) / (NIR + SWIR2), baja mucho tras un incendio: la vegetación quemada refleja menos infrarrojo
 cercano y más infrarrojo de onda corta. Su diferencia entre antes y después del fuego (dNBR) y el RBR miden la
 severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr).
+
+### ELEVATION y SLOPE: elevación y pendiente
+
+La elevación (m) y la pendiente (grados: 0 es llano y 90, vertical) del modelo digital de elevaciones **Copernicus DEM
+GLO-30** (`COPERNICUS/DEM/GLO30_2024_1`), hecho con el radar de los satélites TanDEM-X entre 2011 y 2015, con píxeles
+de 30 m. La pendiente es la de `ee.Terrain.slope`; en píxeles más del doble de grandes que los de los datos, es la
+media de las pendientes de sus píxeles de 30 m.
+
+- Sensor `DEM`. Son **capas fijas, sin fechas**: tienen mapa, GeoTIFF y estadísticas de la región, pero no series
+  temporales, tendencias ni comparación de periodos. No hacen falta `start` ni `end`, y el periodo, la métrica y los
+  filtros por píxel no se aplican. En la app de Earth Engine y en QGIS esas opciones salen en gris.
+- **Cuidado**: es un modelo de superficie, así que da la altura de las copas de los árboles y de los edificios, no la
+  del suelo. En España, el MDT del IGN (LiDAR) da la del terreno, pero no está en el catálogo de Earth Engine.
+
+```python
+# Elevación y pendiente del Parque Nacional de Sierra Nevada
+mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'DEM')     # media, mínimo, percentiles y máximo
+mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'DEM', path='pendiente.tif')
+```
 
 ## Regiones
 

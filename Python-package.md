@@ -125,6 +125,9 @@ layer['min'], layer['max'], layer['bounds']   # ramp (percentiles 5 and 95) and 
 The colour ramp is the one of MonitorEO for the NDVI: from blue (water, rock or snow, NDVI close to 0) to dark green
 (dense vegetation).
 
+The elevation and the slope are fixed layers, without dates: they go without period or metric, e.g.
+`mo.map_layer(sn, 'SLOPE', 'DEM')` (see [Concepts](Concepts#elevation-and-slope-elevation-and-slope)).
+
 The URL is valid for a few hours in any XYZ tile viewer. With folium:
 
 ```python

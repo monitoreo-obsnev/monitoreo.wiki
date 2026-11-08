@@ -19,7 +19,9 @@ De arriba abajo:
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
   segundos en cargar), la **Ecoregion** de RESOLVE 2017 en la que pulses en el mapa, el **Map view** o un
   **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie.
-- **Variable**: variable, sensor, píxel y colección; debajo, su nombre, unidad, fechas y fórmula.
+- **Variable**: variable, sensor, píxel y colección; debajo, su nombre, unidad, fechas y fórmula. La elevación y la
+  pendiente (sensor `DEM`) son capas fijas, sin fechas: el periodo, los filtros, las métricas, las series temporales y
+  las tendencias salen en gris, y solo se calcula el mapa (y su GeoTIFF).
 - **Period (YYYY-MM-DD)**, con dos casillas: **Only this season of each year (MM-DD)** y **Compare with another
   period**.
 - **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que

@@ -19,7 +19,9 @@ From top to bottom:
 - **Region**: a **Protected area (WDPA)** (type part of the name, **Search** and choose it; large ones take a few seconds
   to load), the **Ecoregion** of RESOLVE 2017 where you click on the map, the **Map view** or a **Drawn polygon** (one
   click per vertex and double-click to close it). Below, its area is shown.
-- **Variable**: variable, sensor, pixel and collection; below, its name, unit, dates and formula.
+- **Variable**: variable, sensor, pixel and collection; below, its name, unit, dates and formula. The elevation and
+  the slope (sensor `DEM`) are fixed layers, without dates: the period, the filters, the metrics, the time series and
+  the trends are greyed out, and only the map (and its GeoTIFF) is computed.
 - **Period (YYYY-MM-DD)**, with two boxes: **Only this season of each year (MM-DD)** and **Compare with another
   period**.
 - **Remove pixels with**: the filters for **clouds and shadows**, **water**, **snow** and **aerosols**. When you choose a variable, the ones that

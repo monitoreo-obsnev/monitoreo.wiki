@@ -125,6 +125,9 @@ capa['min'], capa['max'], capa['bounds']   # rampa (percentiles 5 y 95) y extens
 La rampa de colores es la de MonitorEO para el NDVI: del azul (agua, roca o nieve, NDVI cercano a 0) al verde oscuro
 (vegetación densa).
 
+La elevación y la pendiente son capas fijas, sin fechas: van sin periodo ni métrica, p. ej.
+`mo.map_layer(sn, 'SLOPE', 'DEM')` (ver [Conceptos](Conceptos#elevation-y-slope-elevación-y-pendiente)).
+
 La URL vale unas horas en cualquier visor de teselas XYZ. Con folium:
 
 ```python

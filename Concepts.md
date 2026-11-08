@@ -27,8 +27,11 @@ Those of the MonitorEO catalog, computed with Google Earth Engine:
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Normalized burn ratio (fires) | Sentinel-2, Landsat | – |
+| `ELEVATION` | Elevation | DEM: Copernicus DEM GLO-30 (30 m) | m |
+| `SLOPE` | Slope | DEM | degrees |
 
-The sensors are written `Sentinel-2`, `Landsat` (Landsat 5, 7 until May 2003, 8 and 9 together) and `Modis`.
+The sensors are written `Sentinel-2`, `Landsat` (Landsat 5, 7 until May 2003, 8 and 9 together) and `Modis`; the elevation and the
+slope, `DEM` (fixed layers, without dates).
 Available dates: Sentinel-2 from 28-3-2017, Landsat from 1984 and MODIS from 2000 (Aqua from July 2002).
 
 ### Sensors
@@ -282,6 +285,25 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 The NBR, (NIR − SWIR2) / (NIR + SWIR2), falls sharply after a fire: burnt vegetation reflects less near infrared and
 more shortwave infrared. Its difference between before and after the fire (dNBR) and the RBR measure the severity: see
 [Burn severity](#burn-severity-dnbr).
+
+### ELEVATION and SLOPE: elevation and slope
+
+The elevation (m) and the slope (degrees: 0 is flat and 90, vertical) of the digital elevation model **Copernicus DEM
+GLO-30** (`COPERNICUS/DEM/GLO30_2024_1`), made with the radar of the TanDEM-X satellites between 2011 and 2015, with
+30 m pixels. The slope is that of `ee.Terrain.slope`; on pixels more than twice as big as those of the data, it is the
+mean of the slopes of their 30 m pixels.
+
+- Sensor `DEM`. They are **fixed layers, without dates**: they have a map, a GeoTIFF and statistics of the region, but
+  no time series, trends or comparison of periods. `start` and `end` are not needed, and the period, the metric and the
+  pixel filters do not apply. In the Earth Engine app and in QGIS those options are greyed out.
+- **Beware**: it is a surface model, so it gives the height of the tree canopy and of the buildings, not that of the
+  ground. In Spain, the MDT of the IGN (LiDAR) gives that of the terrain, but it is not in the Earth Engine catalog.
+
+```python
+# Elevation and slope of the Sierra Nevada National Park
+mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'DEM')     # mean, minimum, percentiles and maximum
+mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'DEM', path='slope.tif')
+```
 
 ## Regions
 
