@@ -20,6 +20,7 @@ Those of the MonitorEO catalog, computed with Google Earth Engine:
 | `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023) | – |
 | `LSWI` | Land surface water index | Sentinel-2, Landsat | – |
 | `NDSI` | Normalized difference snow index | Sentinel-2, Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
+| `SCF` | Snow cover frequency | Landsat | % |
 | `ET` | Evapotranspiration | MODIS MOD16A2 (500 m) | kg/m²/8 days |
 | `LE` | Latent heat | MODIS MOD16A2 | J/m²/day |
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
@@ -186,6 +187,48 @@ There are two indices with this name, and MonitorEO uses one or the other depend
   gives lower values; that is why MODIS now gives the NDSI itself instead of a yes or no
   ([Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)).
 - **Beware**: the snow filter removes exactly what it measures: turn it off (`{'snow': False}` or `'auto'`).
+
+### SCF: snow cover frequency
+
+- **What it measures**: how often there is snow or ice on each pixel: of all the times Landsat saw it without clouds in
+  the period, the percentage in which it had snow, from 0 to 100 %. A pixel seen without clouds 25 times in a season, 6
+  of them with snow, has an SCF of 24 %.
+- **In MonitorEO**: only with Landsat (30 m; Landsat 5, 7 until May 2003, 8 and 9). In each image, each pixel has snow
+  (100) or not (0):
+  - **In the sun**: snow if NDSI ≥ 0.35, green > 0.1 and NIR > 0.1 (surface reflectance). The last two discard dark
+    surfaces and water, which can also give a high NDSI. The pixels that Landsat flags as water are removed.
+  - **In the shadow of the relief**: in winter the sun is low and the steep north slopes are in shadow. Snow in shadow
+    only gets diffuse light and would not reach those thresholds, and there the surface reflectance of Landsat 8 and 9
+    is negative. So the shadow is computed for each image with the position of the sun and the SRTM elevation model
+    (Earth Engine's `hillShadow`, with a reach of 70 pixels, 2.1 km), and a pixel in shadow **above 1500 m** has snow if
+    its NDSI ≥ 0.35 and its green ≥ 0.08 in the top-of-atmosphere (TOA) reflectance. **Below 1500 m**, a pixel in shadow
+    has no data: snow is rare there and the threshold could not be checked. In shadow, the water flag is ignored: there
+    it marks shadow, not water.
+  - **Clouds**: the pixels flagged as cloud or with a medium or high cloud confidence (bits 3 and 9 of `QA_PIXEL`) are
+    removed; cloud shadows are kept. Only scenes with less than 80 % of clouds are used.
+
+  The SCF of a pixel is the **mean** of its images, so its metric is always the mean (`metric='mean'`), also in maps,
+  whose default is the median: the other metrics give an error, and QGIS and the Earth Engine app set it themselves.
+  The SCF of a region (with the statistic `mean`) is the mean of the SCF of its pixels.
+- **How to read it**: 0 % is a pixel never seen with snow; 100 %, always. For the snow season of each year, use a season
+  such as `['10-01', '05-31']` with the annual step: each value counts in the year in which its season starts (2020 is
+  October 2020 to May 2021). `n_images` says how many images went into each value.
+- **Beware**:
+  - The thresholds (NDSI 0.35, green 0.1 and 0.08, 1500 m) were set and checked in **Sierra Nevada**, in the study of the
+    snow of the massif and its glacial lakes of the OBSNEV (1985–2026). Elsewhere, and above all the limit of 1500 m of the
+    rule of the shadow, check them before trusting the values.
+  - The NDSI does not tell snow from ice: over a lake, «snow» means a frozen or snow-covered lake.
+  - It has its own pixel filters, of clouds and water (`{'clouds': False}` or `{'water': False}` turn them off); the
+    snow and aerosol filters do not apply.
+  - The SRTM covers from 60° N to 56° S: outside, there is no shadow and no data.
+  - Like the other Landsat variables, a series of decades mixes Landsat 5 and 7 with 8 and 9, and between May 2012 and
+    March 2013 there are no images.
+
+```python
+# SCF of each snow season (October to May) in the Sierra Nevada National Park
+mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31', step='annual', metric='mean',
+               season=['10-01', '05-31'])
+```
 
 ### ET and LE: evapotranspiration and latent heat
 

@@ -20,6 +20,7 @@ Las del catálogo de MonitorEO, calculadas con Google Earth Engine:
 | `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023) | – |
 | `LSWI` | Índice de agua superficial terrestre | Sentinel-2, Landsat | – |
 | `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
+| `SCF` | Frecuencia de nieve | Landsat | % |
 | `ET` | Evapotranspiración | MODIS MOD16A2 (500 m) | kg/m²/8 días |
 | `LE` | Calor latente | MODIS MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
@@ -188,6 +189,49 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
   árboles da valores menores; por eso MODIS da ahora el propio NDSI en vez de un sí o no
   ([Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)).
 - **Cuidado**: el filtro de nieve quita justo lo que mide: desactívalo (`{'snow': False}` o `'auto'`).
+
+### SCF: frecuencia de nieve
+
+- **Qué mide**: con qué frecuencia hay nieve o hielo en cada píxel: de todas las veces que Landsat lo vio sin nubes en
+  el periodo, el porcentaje en que tenía nieve, de 0 a 100 %. Un píxel visto sin nubes 25 veces en una temporada, 6 de
+  ellas con nieve, tiene una SCF del 24 %.
+- **En MonitorEO**: solo con Landsat (30 m; Landsat 5, 7 hasta mayo de 2003, 8 y 9). En cada imagen, cada píxel tiene
+  nieve (100) o no (0):
+  - **Al sol**: nieve si NDSI ≥ 0,35, verde > 0,1 e infrarrojo cercano > 0,1 (reflectancia de superficie). Las dos
+    últimas condiciones descartan superficies oscuras y agua, que también pueden dar un NDSI alto. Se quitan los píxeles
+    que Landsat marca como agua.
+  - **En la sombra del relieve**: en invierno el sol está bajo y las laderas norte empinadas quedan en sombra. La nieve
+    en sombra solo recibe luz difusa y no llegaría a esos umbrales, y allí la reflectancia de superficie de Landsat 8 y 9
+    sale negativa. Por eso la sombra se calcula en cada imagen con la posición del sol y el modelo de elevaciones SRTM
+    (`hillShadow` de Earth Engine, con un alcance de 70 píxeles, 2,1 km), y un píxel en sombra **por encima de 1500 m**
+    tiene nieve si su NDSI ≥ 0,35 y su verde ≥ 0,08 en la reflectancia en el techo de la atmósfera (TOA). **Por debajo
+    de 1500 m**, un píxel en sombra queda sin dato: allí casi nunca hay nieve y el umbral no se pudo comprobar. En
+    sombra no se hace caso de la marca de agua: allí marca sombra, no agua.
+  - **Nubes**: se quitan los píxeles marcados como nube o con confianza de nube media o alta (bits 3 y 9 de
+    `QA_PIXEL`); las sombras de las nubes no se quitan. Solo se usan las escenas con menos de un 80 % de nubes.
+
+  La SCF de un píxel es la **media** de sus imágenes, así que su métrica es siempre la media (`metric='mean'`), también
+  en los mapas, cuya métrica por defecto es la mediana: las demás métricas dan un error, y QGIS y la app de Earth Engine
+  la ponen solos. La SCF de una región (con el estadístico `mean`) es la media de la SCF de sus píxeles.
+- **Cómo se lee**: 0 % es un píxel que nunca se vio con nieve; 100 %, siempre. Para la temporada de nieve de cada año,
+  usa una temporada como `['10-01', '05-31']` con el paso anual: cada valor cuenta en el año en que empieza su temporada
+  (2020 es de octubre de 2020 a mayo de 2021). `n_images` dice cuántas imágenes entraron en cada valor.
+- **Cuidado**:
+  - Los umbrales (NDSI 0,35, verde 0,1 y 0,08, 1500 m) se fijaron y comprobaron en **Sierra Nevada**, en el estudio de
+    la nieve del macizo y de sus lagunas glaciares del OBSNEV (1985–2026). En otros lugares, y sobre todo el límite de
+    1500 m de la regla de la sombra, compruébalos antes de fiarte de los valores.
+  - El NDSI no distingue la nieve del hielo: sobre un lago, «nieve» quiere decir lago helado o nevado.
+  - Tiene sus propios filtros por píxel, de nubes y de agua (`{'clouds': False}` o `{'water': False}` los quitan); los
+    filtros de nieve y de aerosoles no se aplican.
+  - El SRTM cubre de 60° N a 56° S: fuera no hay sombra ni dato.
+  - Como las demás variables de Landsat, una serie de décadas mezcla Landsat 5 y 7 con 8 y 9, y entre mayo de 2012 y
+    marzo de 2013 no hay imágenes.
+
+```python
+# SCF de cada temporada de nieve (octubre a mayo) en el Parque Nacional de Sierra Nevada
+mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31', step='annual', metric='mean',
+               season=['10-01', '05-31'])
+```
 
 ### ET y LE: evapotranspiración y calor latente
 
