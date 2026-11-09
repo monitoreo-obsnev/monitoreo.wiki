@@ -1,5 +1,7 @@
 *[Versión en español](Home)*
 
+<p align="center"><img src="images/monitoreo_logo.png" width="120" alt="MonitorEO logo"></p>
+
 <p align="center"><img src="images/monitoreo_obsnev.png" alt="Observatorio de Cambio Global de Sierra Nevada, University of Granada, Ministry of Science, Innovation and Universities, Co-funded by the European Union, State Research Agency and Regional Government of Andalusia" width="850"></p>
 
 **MonitorEO-OBSNEV** is an open monitoring tool of Essential Biodiversity Variables based on satellite sensors and
