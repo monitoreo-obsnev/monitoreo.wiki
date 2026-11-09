@@ -79,6 +79,18 @@ fórmula, escala y desplazamiento de las bandas, unidad, bandas de calidad y ram
 `catalog.EXTRA` añade el NBR de Sentinel-2 y Landsat (incendios). La app de Earth Engine lleva una copia, que escribe
 `gee/build.py`.
 
+**Temas.** `catalog.THEMES` agrupa las variables para los menús del complemento de QGIS y de la app de Earth Engine
+(y el `theme` de `list_variables`): cada tema tiene sus variables (`indices`) y, si los hay, sus análisis propios
+(`analyses`, por ejemplo `burn_severity` en `fire`). Cada variable va en un tema (lo comprueban `tests/test_themes.py` y
+`check_change.py`); una funcionalidad de un tipo nuevo, como los modelos de distribución de especies, tiene su propio
+tema en los dos menús.
+
+**Sugerencias y errores.** `about.feedback(tool, version)` da los enlaces del botón **Suggest a change or report an
+error**: las plantillas de GitHub de `.github/ISSUE_TEMPLATE` (error y sugerencia, con los campos `tool` y `version`
+rellenos desde la URL) y el formulario anónimo de Google del equipo (cuenta everest@go.ugr.es; sin iniciar sesión, sin
+correo y sin archivos, para que siga siendo anónimo). Si cambian las preguntas del formulario, actualiza
+`about.FORM_FIELDS` (los ids `entry.`, en la vista previa del formulario, `FB_PUBLIC_LOAD_DATA_`) y `about.TOOLS`.
+
 Detalles del cálculo, en el código:
 
 - `FIXES` en `catalog.py`: la escala del LAI de MCD15A3H es 0.1, no 0.01.

@@ -30,11 +30,16 @@ zip of the new version over the old one.
 
 From top to bottom:
 
+- **Suggest a change or report an error** (top right): a new issue on GitHub (public, with a GitHub account; you can
+  paste screenshots and follow the answer) or the anonymous form (no account, name or email; screenshots as a link),
+  both filled with the plugin and its version. See [Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change).
 - **Google Earth Engine**: the Google Cloud project (empty: the shared account of MonitorEO), **Connect** and
   **Authenticate…**, and the bar of your EECUs spent this month (with the shared account, your **research EECUs**), with
   the level of your project and **Check** (see [Concepts](Concepts#eecus-spent-this-month)).
 - **Region**: what to compute on.
-- **Variable**: variable and sensor, period, another period to compare, season and per-pixel filters.
+- **Variable**: first the **Theme** (Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate,
+  Terrain, or **All the variables**), then the variable and sensor of that theme; period, another period to compare,
+  season, per-pixel filters and **Only the pixels where**.
 - **Time series**: step, metrics and the list of computed **Series**.
 - **Trends (Mann-Kendall and Sen)**: table of the region or map per pixel.
 - **Map**: the variable summarized over time as a layer.

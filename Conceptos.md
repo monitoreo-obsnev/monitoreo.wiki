@@ -8,7 +8,23 @@ nombres de opción, así que esta página vale para las cuatro.
 
 ## Variables
 
-Las del catálogo de MonitorEO, calculadas con Google Earth Engine:
+Las del catálogo de MonitorEO, calculadas con Google Earth Engine. El complemento de QGIS y la app de Earth Engine las
+agrupan por **temas**: primero el tema y después sus variables y sus análisis propios (la severidad de un incendio, en
+**Fire**/Incendios).
+
+| Tema | Variables |
+|---|---|
+| Vegetación (Vegetation) | NDVI, EVI, LAI |
+| Agua (Water) | NDWI, LSWI, Chl-a, NDCI |
+| Nieve (Snow) | NDSI, SCF |
+| Incendios (Fire) | NBR, RBR y la severidad de un incendio |
+| Energía y temperatura (Energy and temperature) | LST, ALBEDO, ET, LE |
+| Atmósfera (Atmosphere) | ARSL, CF |
+| Clima (Climate) | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, BIO01 a BIO19 |
+| Relieve (Terrain) | ELEVATION, SLOPE |
+
+En Python, la línea de órdenes, R y el servidor MCP, `list_variables` da el tema de cada variable y filtra por él
+(`theme='climate'`, `--theme climate`, `mo_variables(theme = "climate")`).
 
 | Variable | Qué mide | Sensores (píxel) | Unidad |
 |---|---|---|---|

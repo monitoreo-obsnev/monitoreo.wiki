@@ -30,11 +30,17 @@ actualizar, instala el zip de la nueva versión encima.
 
 De arriba abajo:
 
+- **Suggest a change or report an error** (arriba a la derecha): un issue nuevo en GitHub (público, con una cuenta de
+  GitHub; puedes pegar pantallazos y seguir la respuesta) o el formulario anónimo (sin cuenta, nombre ni correo; los
+  pantallazos, como enlace), los dos rellenos con el complemento y su versión. Ver
+  [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio).
 - **Google Earth Engine**: el proyecto de Google Cloud (vacío: la cuenta compartida de MonitorEO), **Connect** y
   **Authenticate…**, y la barra de tus EECU gastados este mes (con la cuenta compartida, tus **research EECUs**), con
   el nivel de tu proyecto y **Check** (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
 - **Region**: sobre qué se calcula.
-- **Variable**: variable y sensor, periodo, otro periodo para comparar, temporada y filtros por píxel.
+- **Variable**: primero el tema (**Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere,
+  Climate, Terrain o **All the variables**), y después la variable y el sensor de ese tema; periodo, otro periodo para
+  comparar, temporada, filtros por píxel y **Only the pixels where**.
 - **Time series**: paso, métricas y la lista de **Series** calculadas.
 - **Trends (Mann-Kendall and Sen)**: tabla de la región o mapa por píxel.
 - **Map**: la variable resumida en el tiempo como capa.
