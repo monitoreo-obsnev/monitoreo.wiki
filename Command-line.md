@@ -163,7 +163,8 @@ monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-1
     --other-start 2023-09-15 --other-end 2023-11-30 --index RBR --out rbr.tif
 ```
 
-Options: `--sensor` (`Sentinel-2`, 10 m since 2017, by default; `Landsat`, 30 m since 1984, for older fires),
+Options: `--sensor` (`Sentinel-2`, 10 m since 2017, by default, 20 m with `--index RBR`; `Landsat`, 30 m since 1984,
+for older fires),
 `--metric` (`median` by default), `--resolution` (pixel in metres), `--where` (only the pixels that pass conditions,
 computed over the period before the fire; see [Concepts](Concepts#filtering-the-study-area)), `--csv` and `--out`.
 

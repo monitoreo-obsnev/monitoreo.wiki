@@ -201,15 +201,16 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
    not in the other themes.
 3. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** for fires before 2017). **Index**: **dNBR (USGS classes)**.
 4. **Before the fire**: `2023-05-15` to `2023-08-14`; **After the fire**: `2023-09-15` to `2023-11-30` (the dates the
-   panel brings the first time). Each period is the median of its images on each pixel, with the per-pixel filters of
-   the group **Variable** and its **Only the pixels where** (computed over the period before the fire).
+   panel brings the first time). Each period is the median of its images on each pixel, with the per-pixel filters you
+   chose in the group **Variable** and its **Only the pixels where** (computed over the period before the fire).
 5. **Compute the severity**.
 
 A window opens with the hectares of each class of the USGS over each feature of the region, each class with its colour,
-and the burned area (dNBR ≥ 0.1). In big regions (more than 4 million pixels) it uses bigger pixels, as the maps do,
-and says so in the window and in the message bar: then the hectares can differ a little from those of the other tools
+and the burned area (dNBR ≥ 0.1), and the size of the pixels it used. In big regions (more than 4 million pixels) it
+uses bigger pixels, as the maps do, and the message bar says so: then the hectares can differ a little from those of the
+other tools
 (956.4 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 10 m). It has the
-references to cite and the buttons **Save CSV…** and **Save GeoTIFF…** (each one with its README). The map gets the
+references to cite and the buttons **Save CSV…** and **Save GeoTIFF…**. The map gets the
 layer of the GeoTIFF with the band `severity` drawn with the classes and colours of the USGS, as in the other tools of
 MonitorEO, and their names and dNBR in the legend of the layer; it also has the bands `dnbr`, `nbr_before` and
 `nbr_after`, which **Identify Features** shows.

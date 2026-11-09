@@ -203,14 +203,15 @@ El incendio de agosto de 2023 en el Parque Nacional del Teide, como en el [paque
    classes)**.
 4. **Before the fire**: `2023-05-15` a `2023-08-14`; **After the fire**: `2023-09-15` a `2023-11-30` (las fechas que
    trae el panel la primera vez). Cada periodo es la mediana de sus imágenes en cada píxel, con los filtros por píxel
-   del grupo **Variable** y su **Only the pixels where** (calculado sobre el periodo antes del incendio).
+   que elegiste en el grupo **Variable** y su **Only the pixels where** (calculado sobre el periodo antes del
+   incendio).
 5. **Compute the severity**.
 
 Se abre una ventana con las hectáreas de cada clase del USGS sobre cada polígono de la región, cada clase con su color,
-y la superficie quemada (dNBR ≥ 0,1). En regiones grandes (más de 4 millones de píxeles) usa píxeles mayores, como los
-mapas, y lo dice en la ventana y en la barra de mensajes: entonces las hectáreas pueden diferir un poco de las de las
-demás herramientas (956,4 ha quemadas en la [línea de comandos](Línea-de-comandos#severidad-de-un-incendio), con
-píxeles de 10 m). Trae las referencias que citar y los botones **Save CSV…** y **Save GeoTIFF…** (cada uno con su README). Al mapa llega
+y la superficie quemada (dNBR ≥ 0,1), y el tamaño de los píxeles que ha usado. En regiones grandes (más de 4 millones
+de píxeles) usa píxeles mayores, como los mapas, y la barra de mensajes lo dice: entonces las hectáreas pueden diferir un
+poco de las de las demás herramientas (956,4 ha quemadas en la [línea de comandos](Línea-de-comandos#severidad-de-un-incendio), con
+píxeles de 10 m). Trae las referencias que citar y los botones **Save CSV…** y **Save GeoTIFF…**. Al mapa llega
 la capa del GeoTIFF con la banda `severity` dibujada con las clases y colores del USGS, como en las demás herramientas
 de MonitorEO, y sus nombres y su dNBR en la leyenda de la capa; tiene también las bandas `dnbr`, `nbr_before` y
 `nbr_after`, que muestra **Identificar objetos**.
