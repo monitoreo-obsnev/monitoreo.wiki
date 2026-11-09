@@ -25,7 +25,7 @@ same path:
    tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
 6. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
    checked. Whoever opened it merges it when it is ready (`gh pr merge <n> --merge --delete-branch`); nothing is
-   pushed to `main` directly. Then the wiki branch is merged into its `master` and pushed.
+   pushed to `main` directly. Right after, the wiki branch is merged into its `master` and pushed.
 7. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
    branch on GitHub when its pull request is merged. Locally, delete them with `git branch -d <branch>` (it does not
    delete an unmerged branch), the wiki branch too. With `git config fetch.prune true`, `git fetch` forgets the
@@ -46,8 +46,9 @@ The checker looks at:
 - that the Earth Engine app, the wiki (with `--wiki`) and the help of the tools know the new variables;
 - the R help, `.zenodo.json` and the versions.
 
-Claude asks before pushing a branch, opening a pull request, pushing the wiki or publishing a version. Before it
-computes in Earth Engine, it says with which project. To improve the skill, change it in a pull request like any
+Claude asks before pushing a branch or opening or merging a pull request. After each merge it pushes the wiki and, if
+what users get changed, publishes a version, without asking again (team decisions of 2026-11-09). Before it computes
+in Earth Engine, it says with which project. To improve the skill, change it in a pull request like any
 other change; `evals/` has its test cases.
 
 ## Languages of the texts

@@ -25,7 +25,7 @@ siguen el mismo camino:
    pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
 6. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
    comprobado. Lo fusiona quien lo abrió cuando está listo (`gh pr merge <n> --merge --delete-branch`); a `main` no
-   se sube nada directamente. Después, la rama de la wiki se fusiona en su `master` y se sube.
+   se sube nada directamente. Justo después, la rama de la wiki se fusiona en su `master` y se sube.
 7. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
    de GitHub al fusionar su pull request. En local se borran con `git branch -d <rama>` (no borra una rama sin
    fusionar), igual que la de la wiki. Con `git config fetch.prune true`, `git fetch` olvida las ramas borradas en
@@ -46,9 +46,10 @@ El comprobador mira:
 - que la app de Earth Engine, la wiki (con `--wiki`) y la ayuda de las herramientas conocen las variables nuevas;
 - la ayuda de R, `.zenodo.json` y las versiones.
 
-Claude pide permiso antes de subir una rama, abrir un pull request, subir la wiki o publicar una versión. Antes de
-calcular en Earth Engine, dice con qué proyecto lo hará. Para mejorar el skill, cámbialo en un pull request como
-cualquier otro cambio; `evals/` tiene sus casos de prueba.
+Claude pide permiso antes de subir una rama o de abrir o fusionar un pull request. Tras cada fusión sube la wiki y, si
+cambia lo que reciben los usuarios, publica una versión, sin volver a preguntar (decisiones del equipo de 2026-11-09).
+Antes de calcular en Earth Engine, dice con qué proyecto lo hará. Para mejorar el skill, cámbialo en un pull request
+como cualquier otro cambio; `evals/` tiene sus casos de prueba.
 
 ## Idiomas de los textos
 
