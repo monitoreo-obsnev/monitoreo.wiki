@@ -560,7 +560,8 @@ assistant, R, Python, the command line and the MCP server of the same computer s
 **With your project** they are the EECUs of that project, against the monthly quota of its
 [tier](https://developers.google.com/earth-engine/guides/noncommercial_tiers): **Community**, 150 EECU-h per month (that
 of all non-commercial projects); **Contributor**, 1,000 (with a billing account, at no cost); **Partner**, 100,000 (on
-request). By default, Community; if it is another one, choose it in QGIS or in the assistant, or give it with `limit`
+request). The project of MonitorEO (`ee-ugr-default-project`) is Contributor, and the tools already know it. For the
+others, by default, Community; if it is another one, choose it in QGIS or in the assistant, or give it with `limit`
 (`--limit` in the command line) or with the environment variable `MONITOREO_EECU_LIMIT` (`Contributor`, `Partner` or a
 number of EECU-h). Earth Engine does not tell the tier of a project: it can be seen in the Google Cloud console, in
 Earth Engine > Configuration. When the quota runs out, Earth Engine does not stop, but it computes much more slowly
