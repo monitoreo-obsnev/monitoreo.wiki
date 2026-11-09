@@ -288,9 +288,13 @@ reports, the [results viewer](Results-viewer).
 
 The assistant looks for the area by its name in the World Database on Protected Areas (WDPA) and shows you the list:
 the same place often has several designations with different boundaries (National Park, Natural Park, SAC, SPA, Ramsar
-site...). The one that matches what you asked for comes first and highlighted, and it is the one used. To compute with
-another, click it: the assistant repeats the computation with it. If you click it while it is computing, it does so
-when it finishes.
+site...). If only one matches what you asked for (*"Doñana National Park"*), it comes first and highlighted, and the
+assistant computes with it. If several are possible, it asks you which one and **waits**: it computes nothing until you
+click one in the list (or write it). To compute later with another, click it: the assistant repeats the computation
+with it. If you click it while it is computing, it does so when it finishes.
+
+The same with any question: when the assistant asks you something (which area, which index or which dates), it
+computes nothing until you answer.
 
 If the model gets the identifier wrong (it invents one or copies one), the assistant looks up the place you named by
 itself and, if only one matches the designation you asked for (*"Sierra Nevada National Park"*), computes with that one;
@@ -310,7 +314,8 @@ and are still there next time.
 
 ### Results
 
-Each result comes in a card: the chart or the map (with its legend), the table (its first 6 rows; **See the N rows**
+Each result comes in a card, **the newest on top**: the chart or the map (with its legend), the table (its first 6
+rows; **See the N rows**
 shows them all), **See on the map**, **How it is computed** (region, variable, sensor, period, metrics, filters and
 method) and **Download CSV** or **Download TIF**. The GeoTIFFs (float32,
 NoData -9999, in the UTM projection of the region) are also saved in the `MonitorEO` folder, with a preview of the map
@@ -330,7 +335,9 @@ the **trend in each pixel**: Sen's slope per year (green, rising; red, falling),
 range of the variable per year. A trend on an area always comes complete, even if you ask only for the one of each
 pixel: the table (Sen's slope, Kendall's τ and p-value of each month or part of the year, for the whole area), its
 chart and the map of each pixel. If there are several maps, choose one in **Map** (each with the title of its result,
-which includes the area) or with **See on the map** in the card.
+which includes the area; the newest first) or with **See on the map** in the card. Above the map is its full title:
+the full name of the variable, the sensor, the period of the map itself and the area (for example, *Map of Normalized
+Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 · Doñana (Parque Nacional)*).
 
 In **Date** you choose the map of **each year, month or 16-day period** of the result: the steps of a series (monthly:
 each month; annual: each year, or each summer if a season was asked for) or, in a map of several years, each year. The

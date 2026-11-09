@@ -286,9 +286,13 @@ instalar nada, la [app de Earth Engine](App-de-Earth-Engine); publicar informes,
 
 El asistente busca el espacio por su nombre en la base de datos mundial de áreas protegidas (WDPA) y te muestra la
 lista: un mismo lugar suele tener varias figuras con límites distintos (Parque Nacional, Parque Natural, ZEC, ZEPA,
-sitio Ramsar...). La que coincide con lo que has pedido sale la primera y resaltada, y es la que se usa. Para
-calcular con otra, púlsala: el asistente repite el cálculo con ella. Si lo pulsas mientras calcula, lo hace al
-terminar.
+sitio Ramsar...). Si solo una coincide con lo que has pedido (*"el Parque Nacional de Doñana"*), sale la primera y
+resaltada, y el asistente calcula con ella. Si hay varias posibles, te pregunta cuál y **espera**: no calcula nada
+hasta que pulses una en la lista (o la escribas). Para calcular después con otra, púlsala: el asistente repite el
+cálculo con ella. Si lo pulsas mientras calcula, lo hace al terminar.
+
+Lo mismo con cualquier pregunta: cuando el asistente te pregunta algo (qué área, qué índice o qué fechas), no calcula
+nada hasta que contestas.
 
 Si el modelo se equivoca de identificador (se lo inventa o copia uno), el asistente busca él mismo el lugar que has
 nombrado y, si solo uno coincide con la designación que has pedido (*"el Parque Nacional de Sierra Nevada"*), calcula
@@ -308,7 +312,8 @@ y siguen ahí la próxima vez.
 
 ### Resultados
 
-Cada resultado sale en una tarjeta: la gráfica o el mapa (con su leyenda), la tabla (sus 6 primeras filas; **See the
+Cada resultado sale en una tarjeta, **el más reciente arriba**: la gráfica o el mapa (con su leyenda), la tabla (sus 6
+primeras filas; **See the
 N rows** las muestra todas), **See on the map**, **How it is computed** (región, variable, sensor, periodo, métricas,
 filtros y método) y **Download CSV** o **Download TIF**. Los GeoTIFF (float32,
 NoData -9999, en la proyección UTM de la región) se guardan también en la carpeta `MonitorEO`, con una vista previa
@@ -328,7 +333,10 @@ mapa es el de la **tendencia en cada píxel**: la pendiente de Sen por año (en 
 escala fija de ±2 % del rango de la variable por año. Una tendencia sobre un área sale siempre completa, aunque pidas
 solo la de cada píxel: la tabla (pendiente de Sen, τ de Kendall y p-valor de cada mes o parte del año, para toda el
 área), su gráfica y el mapa de cada píxel. Si hay varios mapas, se elige en **Map** (cada uno con el
-título de su resultado, que lleva el área) o con **See on the map** en la tarjeta.
+título de su resultado, que lleva el área; el más reciente, el primero) o con **See on the map** en la tarjeta.
+Encima del mapa está su título completo: el nombre entero de la variable, el sensor, el periodo del propio mapa y el
+área (por ejemplo, *Map of Normalized Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 ·
+Doñana (Parque Nacional)*).
 
 En **Date** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie
 (mensual: cada mes; anual: cada año, o cada verano si se pidió una temporada) o, en un mapa de varios años, cada año.
