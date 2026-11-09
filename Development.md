@@ -5,6 +5,46 @@
 For those who change the code of MonitorEO or publish its versions. To use the tools, start with
 [Getting started](Getting-started).
 
+## How a change is made
+
+Several people change MonitorEO at the same time, and each function reaches every tool. So every change follows the
+same path:
+
+1. **One branch per change**, from an up-to-date `origin/main` (`git fetch origin` and
+   `git switch -c <topic> origin/main`). There are never commits on `main`.
+2. **The change in every tool that has that function**, with its help:
+   - a new variable comes with its references with DOI (of the formula and of the Earth Engine data, with its credit
+     line), its unit in UDUNITS, and its place in the help of the MCP server, the assistant, QGIS and R;
+   - a new option reaches the command line, the MCP server, the assistant, QGIS, R, the Earth Engine app and the
+     viewer, or the pull request says why not.
+3. **Tests** that cover the change, and the offline tests pass (see [Tests](#tests)). If the roxygen of R changed,
+   the help is regenerated with roxygen2. If the catalog changed, the Earth Engine app is rebuilt with `gee/build.py`;
+   the test `test_app_has_the_catalog` warns if not.
+4. **The wiki**, in the Spanish and English pages, on a wiki branch with the same name.
+5. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
+   tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
+6. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
+   checked. Another member of the team merges it. Then the wiki branch is merged into its `master` and pushed.
+
+**With Claude Code**, the repository carries this methodology as a *skill*, `monitoreo-change`
+(`.claude/skills/monitoreo-change`). Claude follows it in every change without being asked, and a `CLAUDE.md`
+reminds it. It has guides for each kind of change (`references/`: a new variable, a function or option, the
+documentation, a version). It also has a checker of the branch, which works with or without Claude:
+
+```bash
+python .claude/skills/monitoreo-change/scripts/check_change.py --tests
+```
+
+The checker looks at:
+- that the work is on a branch, and that it merges into `origin/main` without conflicts;
+- the references, the data and the UDUNITS units of every variable;
+- that the Earth Engine app, the wiki (with `--wiki`) and the help of the tools know the new variables;
+- the R help, `.zenodo.json` and the versions.
+
+Claude asks before pushing a branch, opening a pull request, pushing the wiki or publishing a version. Before it
+computes in Earth Engine, it says with which project. To improve the skill, change it in a pull request like any
+other change; `evals/` has its test cases.
+
 ## Languages of the texts
 
 The texts of the tools (QGIS plugin, assistant for managers, Earth Engine app, results viewer, reports, installers,
@@ -164,17 +204,26 @@ and fails if the plugin or `monitoreo` have any finding.
 PYTHONNOUSERSITE=1 EE_PROJECT=my-project /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
 ```
 
-**Publish a version**:
+**Publish a version** (the team decides when: a merged pull request is not a version):
 
-1. Raise `version=` in `qgis/monitoreo_qgis/metadata.txt`, commit and push.
-2. Publish a release on GitHub (*Releases > Draft a new release*, new tag with that version, e.g. `v0.3.7`, *Publish
-   release*). It is also valid to push the tag from GitHub Desktop (*History*, right-click on the commit, *Create
-   Tag…*, *Push origin*): the workflow creates the release.
-3. A few minutes later, the workflow `.github/workflows/qgis-plugin.yml` (*Actions* tab) builds the zip on GitHub,
+1. A branch `release-<plugin version>` from an up-to-date `origin/main`, with a single commit that raises both
+   versions by one patch step: the plugin's, `version=` in `qgis/monitoreo_qgis/metadata.txt`, and the package's, in
+   `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION` (the three the same; see
+   [Python and R packages](#python-and-r-packages)). Subject of the commit:
+   `monitoreo <package version> and QGIS plugin <plugin version>: <what users get>`.
+2. Check what the workflows will check: the offline tests, `python qgis/build_plugin.py` (with `bandit` and
+   `detect-secrets` installed it runs the same security scan as plugins.qgis.org) and that `metadata.txt` has no `%`.
+3. Open the pull request of the release against `main`, like any other change, and wait for another member of the team
+   to merge it. Nothing is pushed directly to `main`.
+4. After the merge, put an annotated tag with the plugin version on the merge commit and push it:
+   `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` and `git push origin v0.3.16`. The workflow creates the release. It is
+   also valid to publish it on GitHub (*Releases > Draft a new release*, new tag on that commit, *Publish release*).
+5. A few minutes later, the workflow `.github/workflows/qgis-plugin.yml` (*Actions* tab) builds the zip on GitHub,
    attaches it to the release and, if the repository has the secret `QGIS_PLUGINS_TOKEN`, uploads it to
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), where it goes through the security analysis
    and the approval before being published. It fails if the tag does not match `version=` (`0.2` and `v0.2.0` are valid
-   for `0.2.0`).
+   for `0.2.0`). The workflow `installers.yml` attaches the installers of the assistant, and Zenodo archives the release
+   as a new version, with its DOI, with the metadata of `.zenodo.json`.
 
 To attach the zip to a release that already exists: *Actions > QGIS plugin > Run workflow*, with its tag.
 
