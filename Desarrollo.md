@@ -47,7 +47,8 @@ El comprobador mira:
 - la ayuda de R, `.zenodo.json` y las versiones.
 
 Claude pide permiso antes de subir una rama o de abrir o fusionar un pull request. Tras cada fusión sube la wiki y, si
-cambia lo que reciben los usuarios, publica una versión, sin volver a preguntar (decisiones del equipo de 2026-11-09).
+cambia lo que reciben los usuarios, publica una versión, sin volver a preguntar; la documentación que le pidas sin
+código la sube al terminarla (decisiones del equipo de 2026-11-09).
 Antes de calcular en Earth Engine, dice con qué proyecto lo hará. Para mejorar el skill, cámbialo en un pull request
 como cualquier otro cambio; `evals/` tiene sus casos de prueba.
 
@@ -245,8 +246,9 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
 3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y fusiónalo cuando esté listo.
    Nada se sube directamente a `main`.
 4. Tras la fusión, crea en el commit de la fusión una etiqueta anotada con la versión del complemento y súbela:
-   `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` y `git push origin v0.3.16`. El flujo crea la release. También vale
-   publicarla en GitHub (*Releases > Draft a new release*, etiqueta nueva sobre ese commit, *Publish release*).
+   `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` y `git push origin v0.3.16`. El flujo crea la release. Claude la
+   etiqueta siempre así. También vale publicarla en GitHub (*Releases > Draft a new release*, etiqueta nueva sobre ese
+   commit, *Publish release*), pero GitHub crea entonces una etiqueta ligera, sin autor ni mensaje.
 5. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub,
    lo adjunta a la release y, si el repositorio tiene el secreto `QGIS_PLUGINS_TOKEN`, lo sube a
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), donde pasa el análisis de seguridad y la
@@ -259,8 +261,9 @@ Para adjuntar el zip a una release que ya existe: *Actions > QGIS plugin > Run w
 ## Paquetes de Python y R
 
 La versión está en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION`. Se instalan desde
-GitHub (rama `main` o una etiqueta), así que basta con subir el cambio; el servidor MCP se actualiza solo a la
-última versión de GitHub cada vez que arranca ([MCP](MCP#siempre-la-última-versión)).
+GitHub (rama `main` o una etiqueta), así que un cambio llega a quien instala desde `main` en cuanto se fusiona su
+pull request; el servidor MCP se actualiza solo a la última versión de GitHub cada vez que arranca
+([MCP](MCP#siempre-la-última-versión)).
 
 ## Cuenta compartida
 

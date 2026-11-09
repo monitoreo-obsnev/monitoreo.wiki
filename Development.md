@@ -47,7 +47,8 @@ The checker looks at:
 - the R help, `.zenodo.json` and the versions.
 
 Claude asks before pushing a branch or opening or merging a pull request. After each merge it pushes the wiki and, if
-what users get changed, publishes a version, without asking again (team decisions of 2026-11-09). Before it computes
+what users get changed, publishes a version, without asking again; documentation you ask for without code is pushed
+when it is done (team decisions of 2026-11-09). Before it computes
 in Earth Engine, it says with which project. To improve the skill, change it in a pull request like any
 other change; `evals/` has its test cases.
 
@@ -243,8 +244,9 @@ gets a single version, after the last:
 3. Open the pull request of the release against `main`, like any other change, and merge it when it is ready.
    Nothing is pushed directly to `main`.
 4. After the merge, put an annotated tag with the plugin version on the merge commit and push it:
-   `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` and `git push origin v0.3.16`. The workflow creates the release. It is
-   also valid to publish it on GitHub (*Releases > Draft a new release*, new tag on that commit, *Publish release*).
+   `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` and `git push origin v0.3.16`. The workflow creates the release.
+   Claude always tags it this way. It is also valid to publish it on GitHub (*Releases > Draft a new release*, new tag
+   on that commit, *Publish release*), but GitHub then makes a lightweight tag, without author or message.
 5. A few minutes later, the workflow `.github/workflows/qgis-plugin.yml` (*Actions* tab) builds the zip on GitHub,
    attaches it to the release and, if the repository has the secret `QGIS_PLUGINS_TOKEN`, uploads it to
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), where it goes through the security analysis
@@ -257,8 +259,9 @@ To attach the zip to a release that already exists: *Actions > QGIS plugin > Run
 ## Python and R packages
 
 The version is in `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION`. They are installed from
-GitHub (branch `main` or a tag), so it is enough to push the change; the MCP server updates itself to the latest
-version of GitHub every time it starts ([MCP server](MCP-server#always-the-latest-version)).
+GitHub (branch `main` or a tag), so a change reaches whoever installs from `main` as soon as its pull request is
+merged; the MCP server updates itself to the latest version of GitHub every time it starts
+([MCP server](MCP-server#always-the-latest-version)).
 
 ## Shared account
 
