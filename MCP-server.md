@@ -141,6 +141,8 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
   37.13, -3.42."* (`download_image`)
 - *"Statistics of the land surface temperature of July 2023 in the national parks of Sierra Nevada and
   Doñana."* (`region_stats`, region `{"wdpa_id": [389011, 389012]}`)
+- *"Annual NDVI of MODIS since 2015 in Sierra Nevada National Park, only above 1,500 m and where it rains less
+  than 600 mm a year."* (`time_series` with `where`: [Concepts](Concepts#filtering-the-study-area))
 - *"Compute the burn severity of the August 2023 fire in Teide National Park with the Sentinel-2
   dNBR."* (`burn_severity`)
 - *"Export to my Drive the Sentinel-2 NDVI of 2023 of Sierra Nevada Natural Park at 10 m"* and then *"Has it

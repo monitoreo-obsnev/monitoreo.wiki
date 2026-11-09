@@ -96,6 +96,11 @@ natural park, a SAC and a SPA, with different boundaries.
   with **clouds** and **water** checked, and choosing another variable brings back the ones you had. The last box removes the Sentinel-2 clouds with Cloud Score+;
   unchecked, with the Sentinel-2 scene classification (SCL).
 
+- **Only the pixels where**: up to two conditions, each a variable between a min and a max (empty: no limit), e.g.
+  `ELEVATION · Copernicus` between `1500` and nothing for the pixels above 1,500 m. A variable with dates is its mean
+  over the **Period**. Series, maps, trends, comparisons and exports keep only those pixels
+  ([Concepts](Concepts#filtering-the-study-area)).
+
 ### 4. Add the map
 
 In the **Map** group: **Metric** `Median`, **Temporal aggregation** `Whole period` and **Add the layer to the map**.

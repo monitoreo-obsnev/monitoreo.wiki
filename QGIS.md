@@ -96,6 +96,11 @@ un parque natural, una ZEC y una ZEPA, con límites distintos.
   **water** marcados, y al elegir otra variable vuelven los que tenías. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
   con la clasificación de escena (SCL) de Sentinel-2.
 
+- **Only the pixels where** (solo los píxeles donde): hasta dos condiciones, cada una una variable entre un mínimo y un
+  máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada para los píxeles por encima de
+  1.500 m. Una variable con fechas es su media en el **Period**. Las series, mapas, tendencias, comparaciones y
+  exportaciones usan solo esos píxeles ([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
+
 ### 4. Añadir el mapa
 
 En el grupo **Map**: **Metric** `Median`, **Temporal aggregation** `Whole period` y **Add the layer to the map**.

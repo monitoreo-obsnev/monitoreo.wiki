@@ -29,6 +29,9 @@ From top to bottom:
 - **Remove pixels with**: the filters for **clouds and shadows**, **water**, **snow** and **aerosols**. When you choose a variable, the ones that
   remove what it measures are unchecked (water with the NDWI, snow with the NDSI). With the snow cover frequency (SCF)
   they are fixed: all of them greyed out, with clouds and water checked.
+- **Only the pixels where**: with **a variable is between two values**, a variable and its min and max (empty: no
+  limit), e.g. `ELEVATION · Copernicus` between `1500` and nothing; with dates, its mean over the period. Maps,
+  series, trends, comparisons and fires keep only those pixels ([Concepts](Concepts#filtering-the-study-area)).
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) and **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** and **Compute the time series**. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
