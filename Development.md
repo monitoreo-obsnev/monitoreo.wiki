@@ -96,9 +96,9 @@ under the theme of its main variable.
 new kind of functionality, such as species distribution models, gets its own theme in both menus. An analysis of a
 theme is in every tool (`tests/test_burn_tools.py` checks it): the command line (`monitoreo burn`), the R package, and
 the QGIS plugin and the Earth Engine app only in its theme (`theme_has` in `qgis/monitoreo_qgis/dock.py`, `themeHas`
-in `gee/ui.js`). The plugin colours its layers in `qgis/monitoreo_qgis/styles.py`, without QGIS, from `fire.legend()`
-and `fire.RBR_RANGE`, as the assistant does with `report.map_style` (the plugin bundles `monitoreo` without
-`report.py`).
+in `gee/ui.js`). The maps of the burn severity are drawn by `fire.map_style` (the band and its classes, or the ramp of
+the RBR) and `fire.class_label` (the legend) in the assistant (`report.map_style`) and in the QGIS plugin, which bundles
+`monitoreo` without `report.py`.
 
 **Suggestions and errors.** `about.feedback(tool, version)` gives the links of the button **Suggest a change or report
 an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggestion, with the fields `tool` and

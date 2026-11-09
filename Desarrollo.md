@@ -97,9 +97,9 @@ páginas con el mismo formato, en el tema de su variable principal.
 `check_change.py`); una funcionalidad de un tipo nuevo, como los modelos de distribución de especies, tiene su propio
 tema en los dos menús. Un análisis de un tema está en todas las herramientas (lo comprueba `tests/test_burn_tools.py`):
 la línea de comandos (`monitoreo burn`), el paquete de R, y el complemento de QGIS y la app de Earth Engine solo en su
-tema (`theme_has` en `qgis/monitoreo_qgis/dock.py`, `themeHas` en `gee/ui.js`). El complemento colorea sus capas en
-`qgis/monitoreo_qgis/styles.py`, sin QGIS, a partir de `fire.legend()` y `fire.RBR_RANGE`, como hace el asistente con
-`report.map_style` (el complemento lleva `monitoreo` sin `report.py`).
+tema (`theme_has` en `qgis/monitoreo_qgis/dock.py`, `themeHas` en `gee/ui.js`). Los mapas de la severidad los dibujan
+`fire.map_style` (la banda y sus clases, o la rampa del RBR) y `fire.class_label` (la leyenda) en el asistente
+(`report.map_style`) y en el complemento de QGIS, que lleva `monitoreo` sin `report.py`.
 
 **Sugerencias y errores.** `about.feedback(tool, version)` da los enlaces del botón **Suggest a change or report an
 error**: las plantillas de GitHub de `.github/ISSUE_TEMPLATE` (error y sugerencia, con los campos `tool` y `version`
