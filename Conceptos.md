@@ -581,7 +581,8 @@ asistente, R, Python, la línea de comandos y el MCP de un mismo ordenador lo co
 **Con tu proyecto** son los EECU de ese proyecto, frente a la cuota mensual de su
 [nivel](https://developers.google.com/earth-engine/guides/noncommercial_tiers): **Community**, 150 EECU-h al mes (el de
 todos los proyectos no comerciales); **Contributor**, 1000 (con una cuenta de facturación, sin coste); **Partner**,
-100 000 (bajo solicitud). Por defecto, Community; si es otro, elígelo en QGIS o en el asistente, o dalo con `limit`
+100 000 (bajo solicitud). El proyecto de MonitorEO (`ee-ugr-default-project`) es Contributor, y las herramientas ya
+lo saben. Para los demás, por defecto, Community; si es otro, elígelo en QGIS o en el asistente, o dalo con `limit`
 (`--limit` en la línea de comandos) o con la variable de entorno `MONITOREO_EECU_LIMIT` (`Contributor`, `Partner` o un
 número de EECU-h). Earth Engine no dice el nivel de un proyecto: se ve en la consola de Google Cloud, en Earth Engine >
 Configuración (Settings). Al agotar la cuota, Earth Engine no se para, pero calcula mucho más despacio hasta el mes siguiente.
