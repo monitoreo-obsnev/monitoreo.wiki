@@ -29,9 +29,16 @@ Those of the MonitorEO catalog, computed with Google Earth Engine:
 | `NBR` | Normalized burn ratio (fires) | Sentinel-2, Landsat | – |
 | `ELEVATION` | Elevation | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Slope | Copernicus DEM GLO-30 | degrees |
+| `CF` | Cloud frequency | MODIS Terra MOD09GA and Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
+| `PRECIP` | Precipitation | ERA5-Land (11 km) and TerraClimate (4.6 km), monthly; CHIRPS (5.5 km), daily | mm/month, mm/day |
+| `TMEAN`, `TMIN`, `TMAX` | Mean, minimum and maximum air temperature | ERA5-Land; `TMIN` and `TMAX`, also TerraClimate | °C |
+| `PET`, `AET`, `CWD` | Reference and actual evapotranspiration, climatic water deficit | TerraClimate | mm/month |
+| `SOILM` | Soil moisture | TerraClimate | mm |
+| `VPD` | Vapour pressure deficit | TerraClimate | kPa |
+| `BIO01` to `BIO19` | Bioclimatic variables (climate of 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
 
 The sensors are written `Sentinel-2`, `Landsat` (Landsat 5, 7 until May 2003, 8 and 9 together) and `Modis`; the elevation and the
-slope, `Copernicus` (fixed layers, without dates).
+slope, `Copernicus` (fixed layers, without dates); the climate, `ERA5-Land`, `TerraClimate`, `CHIRPS` and `WorldClim`.
 Available dates: Sentinel-2 from 28-3-2017, Landsat from 1984 and MODIS from 2000 (Aqua from July 2002).
 
 ### Sensors
@@ -304,6 +311,69 @@ mean of the slopes of their 30 m pixels.
 mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # mean, minimum, percentiles and maximum
 mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='slope.tif')
 ```
+
+### CF: cloud frequency
+
+- **What it measures**: how often there are clouds over each pixel: of all the times the satellite saw it in the period,
+  the percentage in which it had clouds, from 0 to 100 %. It is a variable of the habitat: clouds reduce radiation and
+  evaporation and bring water (fog), and their frequency explains the distribution of cloud forests and of many species
+  ([Wilson and Jetz, 2016](https://doi.org/10.1371/journal.pbio.1002415)).
+- **In MonitorEO**: each image is 100 where its cloud flags say cloud and 0 where they say clear, and the frequency is
+  their **mean** (its only metric). MODIS (`MOD09GA` of Terra and `MYD09GA` of Aqua, daily, 1 km): bits 0-1 of
+  `state_1km` cloudy or mixed, as Wilson and Jetz. Sentinel-2: Cloud Score+ below 0.6 (the threshold of the cloud filter
+  of MonitorEO). Landsat: `QA_PIXEL` cloud or medium or high cloud confidence. Cloud shadows do not count. It has no
+  pixel filters: clouds are what it measures.
+- **How to read it**: MODIS, which passes every day (Terra in the morning, Aqua in the afternoon), gives the climate of
+  clouds; Sentinel-2 and Landsat, every 5 to 16 days, only the cloudiness at the time they pass.
+
+### Climate: precipitation, temperature and water balance
+
+They are not satellite images but climate models and interpolations, with pixels of 1 to 11 km: the climate of a
+region, not of a plot. They have no pixel filters.
+
+- **ERA5-Land** (`ERA5-Land`): ECMWF reanalysis at 0.1° (some 11 km), monthly from 1950 to a few months ago
+  ([Muñoz-Sabater et al., 2021](https://doi.org/10.5194/essd-13-4349-2021)): `PRECIP` (mm of each month) and `TMEAN`,
+  `TMIN` and `TMAX` (°C of the air at 2 m).
+- **TerraClimate** (`TerraClimate`): monthly climate and water balance at some 4.6 km, 1958-2024
+  ([Abatzoglou et al., 2018](https://doi.org/10.1038/sdata.2017.191)): `PRECIP`, `TMIN`, `TMAX`, `PET` (reference
+  evapotranspiration), `AET` (actual), `CWD` (climatic water deficit, PET - AET), `SOILM` (soil moisture, mm) and `VPD`
+  (vapour pressure deficit, kPa).
+- **CHIRPS v3** (`CHIRPS`): daily precipitation at 0.05° (some 5.5 km) since 1981, from satellite and rain gauges, only
+  between 60°S and 60°N ([Funk et al., 2015](https://doi.org/10.1038/sdata.2015.66)).
+- **Totals**: the precipitation of a year is the metric `sum` of its images (`step='annual', metric='sum'`); in a map,
+  the mean of the annual totals is `temporal='annual', metric='sum', interannual='mean'`.
+
+```python
+mo.time_series({'wdpa_id': 389011}, 'PRECIP', 'ERA5-Land', '1991-01-01', '2020-12-31', step='annual', metric='sum')
+```
+
+### BIO01 to BIO19: bioclimatic variables of WorldClim
+
+The 19 bioclimatic variables of WorldClim 1.4 ([Hijmans et al., 2005](https://doi.org/10.1002/joc.1276), licence CC
+BY-SA 4.0): the climate of 1960-1990, interpolated from weather stations at some 1 km. They are **fixed layers,
+without dates** (like the elevation), sensor `WorldClim`:
+
+| Variable | What it is | Unit |
+|---|---|---|
+| `BIO01` | Annual mean temperature | °C |
+| `BIO02` | Mean diurnal range | °C |
+| `BIO03` | Isothermality (BIO02 / BIO07 × 100) | % |
+| `BIO04` | Temperature seasonality (standard deviation) | °C |
+| `BIO05` | Max temperature of the warmest month | °C |
+| `BIO06` | Min temperature of the coldest month | °C |
+| `BIO07` | Temperature annual range | °C |
+| `BIO08` | Mean temperature of the wettest quarter | °C |
+| `BIO09` | Mean temperature of the driest quarter | °C |
+| `BIO10` | Mean temperature of the warmest quarter | °C |
+| `BIO11` | Mean temperature of the coldest quarter | °C |
+| `BIO12` | Annual precipitation | mm |
+| `BIO13` | Precipitation of the wettest month | mm |
+| `BIO14` | Precipitation of the driest month | mm |
+| `BIO15` | Precipitation seasonality (coefficient of variation) | % |
+| `BIO16` | Precipitation of the wettest quarter | mm |
+| `BIO17` | Precipitation of the driest quarter | mm |
+| `BIO18` | Precipitation of the warmest quarter | mm |
+| `BIO19` | Precipitation of the coldest quarter | mm |
 
 ## Regions
 

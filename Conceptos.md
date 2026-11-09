@@ -29,9 +29,16 @@ Las del catálogo de MonitorEO, calculadas con Google Earth Engine:
 | `NBR` | Índice normalizado de quema (incendios) | Sentinel-2, Landsat | – |
 | `ELEVATION` | Elevación | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Pendiente | Copernicus DEM GLO-30 | grados |
+| `CF` | Frecuencia de nubes | MODIS Terra MOD09GA y Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
+| `PRECIP` | Precipitación | ERA5-Land (11 km) y TerraClimate (4,6 km), mensual; CHIRPS (5,5 km), diaria | mm/mes, mm/día |
+| `TMEAN`, `TMIN`, `TMAX` | Temperatura del aire media, mínima y máxima | ERA5-Land; `TMIN` y `TMAX`, también TerraClimate | °C |
+| `PET`, `AET`, `CWD` | Evapotranspiración de referencia y real, déficit hídrico climático | TerraClimate | mm/mes |
+| `SOILM` | Humedad del suelo | TerraClimate | mm |
+| `VPD` | Déficit de presión de vapor | TerraClimate | kPa |
+| `BIO01` a `BIO19` | Variables bioclimáticas (clima de 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
 
 Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`; la elevación y la
-pendiente, `Copernicus` (capas fijas, sin fechas). Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
+pendiente, `Copernicus` (capas fijas, sin fechas); el clima, `ERA5-Land`, `TerraClimate`, `CHIRPS` y `WorldClim`. Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
 2002).
 
 ### Sensores
@@ -305,6 +312,69 @@ media de las pendientes de sus píxeles de 30 m.
 mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # media, mínimo, percentiles y máximo
 mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='pendiente.tif')
 ```
+
+### CF: frecuencia de nubes
+
+- **Qué mide**: con qué frecuencia hay nubes sobre cada píxel: de todas las veces que el satélite lo vio en el periodo,
+  el porcentaje en que tenía nubes, de 0 a 100 %. Es una variable del hábitat: las nubes reducen la radiación y la
+  evaporación y aportan agua (nieblas), y su frecuencia explica la distribución de bosques de niebla y de muchas especies
+  ([Wilson y Jetz, 2016](https://doi.org/10.1371/journal.pbio.1002415)).
+- **En MonitorEO**: cada imagen vale 100 donde sus marcas de nubes dicen nube y 0 donde dicen despejado, y la frecuencia
+  es su **media** (su única métrica). MODIS (`MOD09GA` de Terra y `MYD09GA` de Aqua, diario, 1 km): bits 0-1 de
+  `state_1km` nuboso o mixto, como Wilson y Jetz. Sentinel-2: Cloud Score+ por debajo de 0,6 (el umbral del filtro de
+  nubes de MonitorEO). Landsat: `QA_PIXEL` nube o confianza de nube media o alta. Las sombras de nubes no cuentan. No
+  tiene filtros por píxel: las nubes son lo que mide.
+- **Cómo leerla**: MODIS, que pasa cada día (Terra por la mañana, Aqua por la tarde), da el clima de nubes; Sentinel-2 y
+  Landsat, cada 5 a 16 días, solo la nubosidad a la hora en que pasan.
+
+### Clima: precipitación, temperatura y balance de agua
+
+No son imágenes de satélite, sino modelos e interpolaciones de clima, con píxeles de 1 a 11 km: el clima de una región,
+no de una parcela. No tienen filtros por píxel.
+
+- **ERA5-Land** (`ERA5-Land`): reanálisis de ECMWF a 0,1° (unos 11 km), mensual desde 1950 hasta hace unos meses
+  ([Muñoz-Sabater et al., 2021](https://doi.org/10.5194/essd-13-4349-2021)): `PRECIP` (mm de cada mes) y `TMEAN`,
+  `TMIN` y `TMAX` (°C del aire a 2 m).
+- **TerraClimate** (`TerraClimate`): clima y balance de agua mensual a unos 4,6 km, 1958-2024
+  ([Abatzoglou et al., 2018](https://doi.org/10.1038/sdata.2017.191)): `PRECIP`, `TMIN`, `TMAX`, `PET`
+  (evapotranspiración de referencia), `AET` (real), `CWD` (déficit hídrico climático, PET - AET), `SOILM` (humedad del
+  suelo, mm) y `VPD` (déficit de presión de vapor, kPa).
+- **CHIRPS v3** (`CHIRPS`): precipitación diaria a 0,05° (unos 5,5 km) desde 1981, de satélite y pluviómetros, solo
+  entre 60°S y 60°N ([Funk et al., 2015](https://doi.org/10.1038/sdata.2015.66)).
+- **Totales**: la precipitación de un año es la métrica `sum` de sus imágenes (`step='annual', metric='sum'`); en un
+  mapa, la media de los totales anuales es `temporal='annual', metric='sum', interannual='mean'`.
+
+```python
+mo.time_series({'wdpa_id': 389011}, 'PRECIP', 'ERA5-Land', '1991-01-01', '2020-12-31', step='annual', metric='sum')
+```
+
+### BIO01 a BIO19: variables bioclimáticas de WorldClim
+
+Las 19 variables bioclimáticas de WorldClim 1.4 ([Hijmans et al., 2005](https://doi.org/10.1002/joc.1276), licencia CC
+BY-SA 4.0): el clima de 1960-1990, interpolado de estaciones meteorológicas a unos 1 km. Son **capas fijas, sin fechas**
+(como la elevación), sensor `WorldClim`:
+
+| Variable | Qué es | Unidad |
+|---|---|---|
+| `BIO01` | Temperatura media anual | °C |
+| `BIO02` | Oscilación diurna media | °C |
+| `BIO03` | Isotermalidad (BIO02 / BIO07 × 100) | % |
+| `BIO04` | Estacionalidad de la temperatura (desviación típica) | °C |
+| `BIO05` | Temperatura máxima del mes más cálido | °C |
+| `BIO06` | Temperatura mínima del mes más frío | °C |
+| `BIO07` | Oscilación anual de la temperatura | °C |
+| `BIO08` | Temperatura media del trimestre más húmedo | °C |
+| `BIO09` | Temperatura media del trimestre más seco | °C |
+| `BIO10` | Temperatura media del trimestre más cálido | °C |
+| `BIO11` | Temperatura media del trimestre más frío | °C |
+| `BIO12` | Precipitación anual | mm |
+| `BIO13` | Precipitación del mes más húmedo | mm |
+| `BIO14` | Precipitación del mes más seco | mm |
+| `BIO15` | Estacionalidad de la precipitación (coeficiente de variación) | % |
+| `BIO16` | Precipitación del trimestre más húmedo | mm |
+| `BIO17` | Precipitación del trimestre más seco | mm |
+| `BIO18` | Precipitación del trimestre más cálido | mm |
+| `BIO19` | Precipitación del trimestre más frío | mm |
 
 ## Regiones
 
