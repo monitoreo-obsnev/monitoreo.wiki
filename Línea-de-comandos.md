@@ -71,6 +71,14 @@ NDVI Modis | 2023-01-01 / 2023-12-31 | monthly mean, spatial mean | scale 250 m 
 Opciones: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (en el tiempo: `mean`, `median`, `max`,
 `p95`...), `--stat` (sobre la región), `--scale` (píxel en metros), `--csv` y `--png`.
 
+Solo los píxeles por encima de 1.500 m (`--where`, también en `image`, `trend` y `compare`; ver
+[Conceptos](Conceptos#filtrar-el-área-de-estudio)):
+
+```bash
+monitoreo series NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2015-01-01 --end 2024-12-31 \
+  --step annual --where '[{"variable": "ELEVATION", "sensor": "Copernicus", "min": 1500}]'
+```
+
 ## Mapa en GeoTIFF
 
 La mediana del NDVI de Sentinel-2 del verano de 2023 en un círculo de 1,5 km de radio en Sierra Nevada, a la

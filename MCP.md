@@ -142,6 +142,8 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   37.13, -3.42."* (`download_image`)
 - *"Estadísticas de la temperatura de superficie de julio de 2023 en los parques nacionales de Sierra Nevada y
   Doñana."* (`region_stats`, región `{"wdpa_id": [389011, 389012]}`)
+- *"NDVI anual de MODIS desde 2015 en el Parque Nacional de Sierra Nevada, solo por encima de 1.500 m y donde llueve
+  menos de 600 mm al año."* (`time_series` con `where`: [Conceptos](Conceptos#filtrar-el-área-de-estudio))
 - *"Calcula la severidad del incendio de agosto de 2023 en el Parque Nacional del Teide con el dNBR de
   Sentinel-2."* (`burn_severity`)
 - *"Exporta a mi Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada a 10 m"* y después *"¿Ha

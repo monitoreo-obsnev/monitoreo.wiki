@@ -489,6 +489,49 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
 
 En QGIS son las casillas **Remove pixels with** del grupo **Variable**.
 
+## Filtrar el área de estudio
+
+Solo una parte del área de estudio: la vegetación por encima de 1.500 m, los píxeles donde llueve menos de 600 mm al
+año, el terreno llano. Todas las herramientas con región admiten `where`, una lista de condiciones que los píxeles
+deben cumplir todas; los demás quedan fuera de las series, mapas, estadísticas, tendencias, comparaciones, severidades
+de incendios y descargas, como si estuvieran fuera de la región.
+
+Cada condición es una variable del catálogo (con su sensor) entre `min` y `max` (uno de ellos, o los dos, en la unidad
+de la variable):
+
+```python
+import monitoreo as mo
+alto_y_seco = [
+    {'variable': 'ELEVATION', 'sensor': 'Copernicus', 'min': 1500},
+    {'variable': 'PRECIP', 'sensor': 'TerraClimate', 'metric': 'sum', 'temporal': 'annual', 'max': 600},
+]
+mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=alto_y_seco)
+```
+
+- Una **capa fija** (ELEVATION, SLOPE, BIO01 a BIO19) no tiene fechas: la condición es su valor.
+- Una **variable con fechas** se agrega en el periodo del resultado (su `start`, `end` y `season`) con la `metric` de
+  la condición (por defecto `mean`; la CF y la SCF solo admiten la media) y, si se quiere, `temporal` e `interannual`
+  (la media de los totales anuales: `'metric': 'sum', 'temporal': 'annual'`) y `quality`. Con
+  `'period': [inicio, fin]` usa su propio periodo, por ejemplo el clima de 1991-2020; una capa fija filtrada por una
+  variable con fechas lo necesita.
+- **Una sola máscara para todo el resultado**: los mismos píxeles en cada paso de una serie o una tendencia y en los
+  dos periodos de una comparación (las condiciones del otro periodo se calculan en el periodo de referencia); en un
+  incendio, en el periodo anterior.
+- Un píxel donde una condición **no tiene datos** queda fuera (por ejemplo, un píxel siempre con nubes en el NDVI).
+- Las condiciones se calculan al tamaño de píxel del resultado: una condición de 1 km (WorldClim) sobre píxeles de
+  Sentinel-2 da bloques de 1 km.
+- El README y el informe dicen qué píxeles se usaron (*Pixels of the region: only where ELEVATION (Copernicus) ≥
+  1,500 m; ...*), y las referencias incluyen las de las variables de las condiciones.
+
+| Herramienta | Cómo |
+|---|---|
+| Python, servidor MCP | `where=[...]` en todas las funciones con región; en una receta de `download_variables`, para todas sus variables o para una |
+| Línea de órdenes | `--where '[{"variable": "ELEVATION", "sensor": "Copernicus", "min": 1500}]'` en `series`, `image`, `trend` y `compare` |
+| R | `where = list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))` |
+| Asistente | pídelo: *"NDVI por encima de 1.500 m en el Parque Nacional de Sierra Nevada"* |
+| QGIS | **Only the pixels where**, en el grupo **Variable**: hasta dos condiciones; las que tienen fechas son la media en el **Period** |
+| App de Earth Engine | **Solo los píxeles donde**, bajo los filtros: una condición; con fechas, la media en el periodo |
+
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
 ¿Ha cambiado la variable a lo largo de los años, y en qué época del año?

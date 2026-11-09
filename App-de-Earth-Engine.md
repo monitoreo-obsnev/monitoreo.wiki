@@ -29,6 +29,10 @@ De arriba abajo:
 - **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que
   quitan lo que mide (agua con el NDWI, nieve con el NDSI). Con la frecuencia de nieve (SCF) son fijos: salen todos
   en gris, con nubes y agua marcados.
+- **Only the pixels where** (solo los píxeles donde): con **a variable is between two values**, una variable y su
+  mínimo y máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada; con fechas, su media
+  en el periodo. Los mapas, series, tendencias, comparaciones e incendios usan solo esos píxeles
+  ([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) y **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.

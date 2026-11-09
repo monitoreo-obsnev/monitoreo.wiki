@@ -312,6 +312,11 @@ Each polygon gives its own series or table row. If the layer has a field with a 
 (`nombre`, `name`, `id`...), it is used to label them. The study areas are copied to `~/MonitorEO/capas`
 and are still there next time.
 
+To compute only on part of an area, say so: *"NDVI above 1,500 m in Sierra Nevada National Park"*, *"the
+trend of the NDVI on slopes under 20°"*, *"where it rains less than 600 mm a year"*. The assistant passes those
+conditions (`where`) to the tools, and the results say which pixels they kept
+([Concepts](Concepts#filtering-the-study-area)).
+
 ### Results
 
 Each result comes in a card, **the newest on top**: the chart or the map (with its legend), the table (its first 6

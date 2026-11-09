@@ -83,6 +83,14 @@ mo_point(-3.42, 37.13, buffer = 1500)          # círculo de 1,5 km
 zonas <- mo_sf(sf::st_read("zonas.gpkg"), "nombre")   # cualquier objeto sf de polígonos; una serie por polígono
 ```
 
+Solo una parte de la región: `where`, en todas las funciones con región
+([Conceptos](Conceptos#filtrar-el-área-de-estudio)):
+
+```r
+arriba <- list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))
+mo_time_series(sn, "NDVI", "Modis", "2015-01-01", "2024-12-31", step = "annual", where = arriba)
+```
+
 ## 3. Serie temporal
 
 ```r

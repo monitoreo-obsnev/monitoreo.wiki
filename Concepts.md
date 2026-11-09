@@ -487,6 +487,49 @@ quality={'scene_clouds': 20}                  # only scenes with less than 20 % 
 
 In QGIS they are the **Remove pixels with** check boxes of the **Variable** group.
 
+## Filtering the study area
+
+Only part of a study area: the vegetation above 1,500 m, the pixels where it rains less than 600 mm a year, the flat
+land. Every tool with a region takes `where`, a list of conditions that the pixels must all pass; the others are left
+out of the series, maps, statistics, trends, comparisons, burn severities and downloads, as if they were outside the
+region.
+
+Each condition is a variable of the catalog (with its sensor) between `min` and `max` (one of them, or both, in the
+unit of the variable):
+
+```python
+import monitoreo as mo
+high_and_dry = [
+    {'variable': 'ELEVATION', 'sensor': 'Copernicus', 'min': 1500},
+    {'variable': 'PRECIP', 'sensor': 'TerraClimate', 'metric': 'sum', 'temporal': 'annual', 'max': 600},
+]
+mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=high_and_dry)
+```
+
+- A **fixed layer** (ELEVATION, SLOPE, BIO01 to BIO19) has no dates: its value is the condition.
+- A **variable with dates** is aggregated over the period of the result (its `start`, `end` and `season`) with the
+  `metric` of the condition (by default `mean`; the CF and the SCF only take the mean), and optionally `temporal` and
+  `interannual` (the mean of the annual totals: `'metric': 'sum', 'temporal': 'annual'`) and `quality`. With
+  `'period': [start, end]` it takes its own period instead, e.g. the climate of 1991-2020; a fixed layer filtered by a
+  variable with dates needs it.
+- **One mask for the whole result**: the same pixels for every step of a series or a trend, and for both periods of a
+  comparison (the conditions of the other period are computed over the reference period); in a fire, over the period
+  before it.
+- A pixel where a condition has **no data** is left out (e.g. a pixel always under clouds in the NDVI).
+- The conditions are computed at the pixel size of the result: a condition of 1 km (WorldClim) over pixels of
+  Sentinel-2 gives blocks of 1 km.
+- The README and the report say which pixels were kept (*Pixels of the region: only where ELEVATION (Copernicus) ≥
+  1,500 m; ...*), and the references include those of the variables of the conditions.
+
+| Tool | How |
+|---|---|
+| Python, MCP server | `where=[...]` in every function with a region; in a recipe of `download_variables`, for all its variables or for one |
+| Command line | `--where '[{"variable": "ELEVATION", "sensor": "Copernicus", "min": 1500}]'` in `series`, `image`, `trend` and `compare` |
+| R | `where = list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))` |
+| Assistant | ask for it: *"NDVI above 1,500 m in Sierra Nevada National Park"* |
+| QGIS | **Only the pixels where**, in the group **Variable**: up to two conditions; those with dates are the mean over the **Period** |
+| Earth Engine app | **Only the pixels where**, below the filters: one condition; with dates, the mean over the period |
+
 ## Seasonal trends (Mann-Kendall and Sen)
 
 Has the variable changed over the years, and in which part of the year?

@@ -67,6 +67,16 @@ zonas = {'file': 'zonas.gpkg', 'name_field': 'nombre'}          # una serie por 
 punto = {'point': [-3.42, 37.13], 'buffer': 1500}               # círculo de 1,5 km de radio
 ```
 
+### Solo una parte de la región
+
+`where` deja solo los píxeles cuyas variables cumplen unas condiciones, en todas las funciones con región
+([Conceptos](Conceptos#filtrar-el-área-de-estudio)):
+
+```python
+arriba = [{'variable': 'ELEVATION', 'sensor': 'Copernicus', 'min': 1500}]
+mo.time_series(sn, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=arriba)
+```
+
 ## 4. Serie temporal
 
 La media mensual del NDVI de Sentinel-2 en el parque, de 2022 a 2023, con CSV y gráfica:

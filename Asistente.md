@@ -310,6 +310,11 @@ Cada polígono da su propia serie o fila de la tabla. Si la capa tiene un campo 
 polígono (`nombre`, `name`, `id`...), se usa para etiquetarlos. Las áreas de estudio se copian a `~/MonitorEO/capas`
 y siguen ahí la próxima vez.
 
+Para calcular solo en una parte de un área, dilo: *"NDVI por encima de 1.500 m en el Parque Nacional de Sierra
+Nevada"*, *"la tendencia del NDVI en pendientes de menos de 20°"*, *"donde llueve menos de 600 mm al año"*. El asistente
+pasa esas condiciones (`where`) a las herramientas, y los resultados dicen qué píxeles usaron
+([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
+
 ### Resultados
 
 Cada resultado sale en una tarjeta, **el más reciente arriba**: la gráfica o el mapa (con su leyenda), la tabla (sus 6
