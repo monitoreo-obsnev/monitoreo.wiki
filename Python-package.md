@@ -363,7 +363,8 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
 | `list_variables(sensor, text)` | Variables of the catalog | list |
 | `describe_variable(variable, sensor)` | Everything about a variable | dict |
-| `find_protected_areas(text)` | Protected areas of WDPA by name | list |
+| `find_protected_areas(text, designation=None)` | Protected areas of WDPA by name (`designation='ramsar'`: only Ramsar sites) | list |
+| `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code | list |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Time series | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Map tiles | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` |
 | `thumbnail(...)` | Preview of the map | PNG (bytes) |

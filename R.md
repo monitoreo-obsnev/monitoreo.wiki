@@ -252,8 +252,9 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 | `mo_references()` | Referencias (con DOI) y créditos de un resultado, para citarlos ([más](Conceptos#referencias-de-los-resultados)) |
 | `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
-| `mo_protected_areas()` | Buscar áreas protegidas de WDPA |
-| `mo_wdpa()`, `mo_ecoregion()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones |
+| `mo_protected_areas()` | Buscar áreas protegidas de WDPA (`designation = "ramsar"`: solo sitios Ramsar) |
+| `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025 |
+| `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones |
 | `mo_time_series()`, `mo_plot()` | Serie temporal y su gráfica |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet y rgee |
 | `mo_region_stats()` | Estadísticas de un mapa por polígono |

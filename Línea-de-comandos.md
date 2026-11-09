@@ -35,6 +35,8 @@ ref  variable  sensor   collection  resolution_m  unit        name
 ```bash
 monitoreo info NDSI --sensor Sentinel-2      # fórmula, colección, escala, filtros, notas (JSON)
 monitoreo parks "Doñana" --limit 4
+monitoreo parks "Doñana" --ramsar
+monitoreo units Granada --level 2 --country ESP
 ```
 
 ```

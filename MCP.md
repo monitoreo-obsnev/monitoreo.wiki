@@ -170,7 +170,8 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 | `connect` | Conecta con otro proyecto de Earth Engine |
 | `eecu_usage` | Tus EECU gastados este mes (con la cuenta compartida, tus research EECUs; con tu cuenta, la cuota de tu proyecto) |
 | `list_variables`, `describe_variable` | Variables del catálogo y sus detalles |
-| `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID |
+| `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
+| `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |
 | `time_series` | Serie temporal (tabla, CSV y gráfica) |
 | `map_layer` | Mapa: URL de teselas y vista previa |
 | `region_stats` | Estadísticas de un mapa en cada polígono |

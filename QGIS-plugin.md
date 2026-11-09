@@ -73,8 +73,11 @@ In **Region** there are four options:
 |---|---|
 | **Layer (selected features or all)** | A polygon layer of the project: the selected features or, if there are none, all of them. **Name** is the field with the name of each polygon; each one gives its own series. |
 | **Map extent** | The rectangle you see on the map |
-| **Protected area (WDPA)** | Type part of the name, click **Search** and choose the area in **Area** |
+| **Protected area (WDPA)** | Type part of the name, click **Search** and choose the area in **Area**; with **Ramsar only**, only the Ramsar sites |
+| **Administrative unit (FAO GAUL)** | Type part of the name, choose **Level 1** (regions, states...) or **Level 2** (provinces, districts, municipalities...) and, if you like, the country (ISO3), click **Search** and choose it in **Unit** |
+| **Country** | The ISO3 code of a country (e.g. `ESP`): the whole country (big: use MODIS or a coarse pixel) |
 | **Ecoregion at the center of the map** | The RESOLVE 2017 ecoregion of the center of the view |
+| **Island at the center of the map** | The island (of more than 1 km²) of the center of the view |
 
 For the tutorial: **Protected area (WDPA)**, type `Sierra Nevada`, **Search**, and in **Area** choose
 *Sierra Nevada · National Park · ESP · 859 km² (WDPA 389011)*. Look at the designation: the same name also has a

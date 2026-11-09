@@ -169,7 +169,8 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
 | `connect` | Connects to another Earth Engine project |
 | `eecu_usage` | Your EECUs spent this month (with the shared account, your research EECUs; with your account, the quota of your project) |
 | `list_variables`, `describe_variable` | Variables of the catalog and their details |
-| `find_protected_areas` | WDPA protected areas by name, with their ID |
+| `find_protected_areas` | WDPA protected areas by name, with their ID (`designation` `ramsar`: only Ramsar sites) |
+| `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code |
 | `time_series` | Time series (table, CSV and chart) |
 | `map_layer` | Map: tile URL and preview |
 | `region_stats` | Statistics of a map in each polygon |

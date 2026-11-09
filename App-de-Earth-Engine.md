@@ -17,7 +17,9 @@ Se abre en inglés; el botón **Español** / **English** (arriba a la derecha de
 De arriba abajo:
 
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
-  segundos en cargar), la **Ecoregion** de RESOLVE 2017 en la que pulses en el mapa, el **Map view** o un
+  segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit (FAO GAUL)** (de
+  nivel 1 o 2, por su nombre y, si quieres, su país), la **Ecoregion** de RESOLVE 2017 o la **Island** en la que pulses
+  en el mapa, el **Map view** o un
   **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie.
 - **Variable**: variable, sensor, píxel y colección; debajo, su nombre, unidad, fechas y fórmula. La elevación y la
   pendiente (sensor `Copernicus`) son capas fijas, sin fechas: el periodo, los filtros, las métricas, las series temporales y

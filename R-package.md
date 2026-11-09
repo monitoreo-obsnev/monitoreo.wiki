@@ -253,8 +253,9 @@ The recipe can be a YAML or an R list (`yaml::read_yaml()`); its format is in
 | `mo_references()` | References (with DOI) and credits of a result, to cite them ([more](Concepts#references-of-the-results)) |
 | `mo_eecu()` | Your Earth Engine EECUs spent this month (research EECUs with the shared account) |
 | `mo_variables()`, `mo_describe()` | Variables of the catalog |
-| `mo_protected_areas()` | Search WDPA protected areas |
-| `mo_wdpa()`, `mo_ecoregion()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions |
+| `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
+| `mo_admin_units()` | Search administrative units of FAO GAUL 2025 |
+| `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions |
 | `mo_time_series()`, `mo_plot()` | Time series and its chart |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Maps: tiles, leaflet and rgee |
 | `mo_region_stats()` | Statistics of a map by polygon |
