@@ -24,7 +24,8 @@ siguen el mismo camino:
 5. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
    pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
 6. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
-   comprobado. Lo fusiona otra persona del equipo. Después, la rama de la wiki se fusiona en su `master` y se sube.
+   comprobado. Lo fusiona quien lo abrió cuando está listo (`gh pr merge <n> --merge --delete-branch`); a `main` no
+   se sube nada directamente. Después, la rama de la wiki se fusiona en su `master` y se sube.
 7. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
    de GitHub al fusionar su pull request. En local se borran con `git branch -d <rama>` (no borra una rama sin
    fusionar), igual que la de la wiki. Con `git config fetch.prune true`, `git fetch` olvida las ramas borradas en
@@ -237,8 +238,8 @@ PYTHONNOUSERSITE=1 EE_PROJECT=mi-proyecto /Applications/QGIS-final-4_0_3.app/Con
 2. Comprueba lo que comprobarán los flujos: las pruebas sin conexión, `python qgis/build_plugin.py` (con `bandit` y
    `detect-secrets` instalados hace el mismo análisis de seguridad que plugins.qgis.org) y que `metadata.txt` no tenga
    ningún `%`.
-3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y espera a que otra persona del
-   equipo lo fusione. Nada se sube directamente a `main`.
+3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y fusiónalo cuando esté listo.
+   Nada se sube directamente a `main`.
 4. Tras la fusión, crea en el commit de la fusión una etiqueta anotada con la versión del complemento y súbela:
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` y `git push origin v0.3.16`. El flujo crea la release. También vale
    publicarla en GitHub (*Releases > Draft a new release*, etiqueta nueva sobre ese commit, *Publish release*).

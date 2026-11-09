@@ -24,7 +24,8 @@ same path:
 5. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
    tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
 6. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
-   checked. Another member of the team merges it. Then the wiki branch is merged into its `master` and pushed.
+   checked. Whoever opened it merges it when it is ready (`gh pr merge <n> --merge --delete-branch`); nothing is
+   pushed to `main` directly. Then the wiki branch is merged into its `master` and pushed.
 7. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
    branch on GitHub when its pull request is merged. Locally, delete them with `git branch -d <branch>` (it does not
    delete an unmerged branch), the wiki branch too. With `git config fetch.prune true`, `git fetch` forgets the
@@ -235,8 +236,8 @@ PYTHONNOUSERSITE=1 EE_PROJECT=my-project /Applications/QGIS-final-4_0_3.app/Cont
    `monitoreo <package version> and QGIS plugin <plugin version>: <what users get>`.
 2. Check what the workflows will check: the offline tests, `python qgis/build_plugin.py` (with `bandit` and
    `detect-secrets` installed it runs the same security scan as plugins.qgis.org) and that `metadata.txt` has no `%`.
-3. Open the pull request of the release against `main`, like any other change, and wait for another member of the team
-   to merge it. Nothing is pushed directly to `main`.
+3. Open the pull request of the release against `main`, like any other change, and merge it when it is ready.
+   Nothing is pushed directly to `main`.
 4. After the merge, put an annotated tag with the plugin version on the merge commit and push it:
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` and `git push origin v0.3.16`. The workflow creates the release. It is
    also valid to publish it on GitHub (*Releases > Draft a new release*, new tag on that commit, *Publish release*).
