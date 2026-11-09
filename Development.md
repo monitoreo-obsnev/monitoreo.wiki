@@ -46,7 +46,8 @@ The checker looks at:
 - that the Earth Engine app, the wiki (with `--wiki`) and the help of the tools know the new variables;
 - the R help, `.zenodo.json` and the versions.
 
-Claude asks before pushing a branch or opening or merging a pull request. After each merge it pushes the wiki and, if
+Claude asks before pushing a branch, opening or merging a pull request, updating the Earth Engine app in the Code
+Editor or deploying the broker of the shared account. After each merge it pushes the wiki and, if
 what users get changed, publishes a version, without asking again; documentation you ask for without code is pushed
 when it is done (team decisions of 2026-11-09). Before it computes
 in Earth Engine, it says with which project. To improve the skill, change it in a pull request like any
@@ -116,7 +117,7 @@ Details of the computation, in the code:
 ## Tests
 
 ```bash
-pytest tests/test_offline.py tests/test_publish.py tests/test_assistant.py   # without Earth Engine or network
+PYTHONPATH=src python -m pytest tests -q            # without Earth Engine or network
 EE_PROJECT=my-project pytest -m ee                  # with Earth Engine (the gee app, with npm install in gee)
 ```
 
@@ -161,7 +162,8 @@ PNG that goes inside the report.
 
 The installers are in `installer/`: `macos/instalar.sh`, `linux/instalar.sh` and `windows/instalar.bat` (saved with Windows line endings,
 `-text` in `.gitattributes`, and without accents). They install the `environment.yml` of `main` with micromamba in
-`~/MonitorEO/entorno`, create the Desktop shortcut and open the assistant with `python -s -m monitoreo.cli assistant`,
+`~/MonitorEO/entorno`, create the Desktop shortcut (on Windows, a shortcut with the same name) and open the assistant
+with `python -s -m monitoreo.cli assistant`,
 without a terminal: on macOS, the app `MonitorEO Assistant.app` (an `Info.plist` and a script; since the computer
 itself creates it, it is not quarantined and does not need to be signed); on Windows, a shortcut to `pythonw.exe`.
 Without a terminal, the messages go to `~/MonitorEO/assistant-output.log`. They are downloaded from

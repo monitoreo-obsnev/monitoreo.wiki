@@ -46,7 +46,8 @@ El comprobador mira:
 - que la app de Earth Engine, la wiki (con `--wiki`) y la ayuda de las herramientas conocen las variables nuevas;
 - la ayuda de R, `.zenodo.json` y las versiones.
 
-Claude pide permiso antes de subir una rama o de abrir o fusionar un pull request. Tras cada fusión sube la wiki y, si
+Claude pide permiso antes de subir una rama, de abrir o fusionar un pull request, de actualizar la app de Earth Engine
+en el Code Editor o de desplegar el intermediario de la cuenta compartida. Tras cada fusión sube la wiki y, si
 cambia lo que reciben los usuarios, publica una versión, sin volver a preguntar; la documentación que le pidas sin
 código la sube al terminarla (decisiones del equipo de 2026-11-09).
 Antes de calcular en Earth Engine, dice con qué proyecto lo hará. Para mejorar el skill, cámbialo en un pull request
@@ -118,7 +119,7 @@ Detalles del cálculo, en el código:
 ## Pruebas
 
 ```bash
-pytest tests/test_offline.py tests/test_publish.py tests/test_assistant.py   # sin Earth Engine ni red
+PYTHONPATH=src python -m pytest tests -q            # sin Earth Engine ni red
 EE_PROJECT=mi-proyecto pytest -m ee                  # con Earth Engine (la app de gee, con npm install en gee)
 ```
 
