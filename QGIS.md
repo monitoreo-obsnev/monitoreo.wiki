@@ -2,9 +2,10 @@
 
 # Plugin de QGIS
 
-El plugin **MonitorEO** calcula series temporales, mapas, tendencias y comparaciones de las variables de MonitorEO
-desde un panel de QGIS, sobre áreas protegidas, ecorregiones, la vista del mapa o tus propias capas. Los mapas llegan
-como capas GeoTIFF con valores que se consultan con **Identificar objetos** (*Identify Features*).
+El plugin **MonitorEO** calcula series temporales, mapas, tendencias y comparaciones de las variables de MonitorEO, y
+la severidad de un incendio, desde un panel de QGIS, sobre áreas protegidas, ecorregiones, la vista del mapa o tus
+propias capas. Los mapas llegan como capas GeoTIFF con valores que se consultan con **Identificar objetos** (*Identify
+Features*).
 
 Las opciones (variables, regiones, métricas, filtros, tendencias) se explican en [Conceptos](Conceptos).
 
@@ -45,6 +46,9 @@ De arriba abajo:
 - **Trends (Mann-Kendall and Sen)**: tabla de la región o mapa por píxel.
 - **Map**: la variable resumida en el tiempo como capa.
 - **Export to Google Drive**: mapas y series grandes.
+- **Burn severity of a fire (dNBR or RBR)**: solo en el tema **Fire** (y con **All the variables**), como en la
+  [app de Earth Engine](App-de-Earth-Engine): sensor, índice y los periodos antes y después del incendio (ver
+  [9. Severidad de un incendio](#9-severidad-de-un-incendio)).
 - **About MonitorEO**: descripción, agradecimientos y enlaces.
 
 Cada opción tiene a su derecha un botón ⓘ: al pulsarlo, explica la opción en pocas líneas, con un enlace a su
@@ -185,6 +189,36 @@ Para regiones grandes a resolución completa o series muy largas: **Resolution**
 tienes Google Drive para escritorio, el GeoTIFF se carga en el proyecto en cuanto se sincroniza. Exportar necesita
 tu cuenta y tu proyecto: con la cuenta compartida de MonitorEO no se puede, porque los ficheros van al Drive de la
 cuenta que calcula.
+
+### 9. Severidad de un incendio
+
+El incendio de agosto de 2023 en el Parque Nacional del Teide, como en el [paquete de Python](Python#severidad-de-un-incendio)
+(ver [Conceptos](Conceptos#severidad-de-incendios-dnbr)):
+
+1. **Region**: **Protected area (WDPA)**, busca `Teide` y elige en **Area** el parque nacional *El Teide* (WDPA
+   389013).
+2. **Theme**: **Fire**. El grupo **Burn severity of a fire (dNBR or RBR)** aparece al final del panel; no está en los
+   demás temas.
+3. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** para incendios anteriores a 2017). **Index**: **dNBR (USGS
+   classes)**.
+4. **Before the fire**: `2023-05-15` a `2023-08-14`; **After the fire**: `2023-09-15` a `2023-11-30` (las fechas que
+   trae el panel la primera vez). Cada periodo es la mediana de sus imágenes en cada píxel, con los filtros por píxel
+   del grupo **Variable** y su **Only the pixels where** (calculado sobre el periodo antes del incendio).
+5. **Compute the severity**.
+
+Se abre una ventana con las hectáreas de cada clase del USGS sobre cada polígono de la región, cada clase con su color,
+y la superficie quemada (dNBR ≥ 0,1). En regiones grandes (más de 4 millones de píxeles) usa píxeles mayores, como los
+mapas, y lo dice en la ventana y en la barra de mensajes: entonces las hectáreas pueden diferir un poco de las de las
+demás herramientas (956,4 ha quemadas en la [línea de comandos](Línea-de-comandos#severidad-de-un-incendio), con
+píxeles de 10 m). Trae las referencias que citar y los botones **Save CSV…** y **Save GeoTIFF…** (cada uno con su README). Al mapa llega
+la capa del GeoTIFF con la banda `severity` dibujada con las clases y colores del USGS, como en las demás herramientas
+de MonitorEO, y sus nombres y su dNBR en la leyenda de la capa; tiene también las bandas `dnbr`, `nbr_before` y
+`nbr_after`, que muestra **Identificar objetos**.
+
+Con **Index** > **RBR (continuous, no classes)**, la ventana da la media, mediana, percentiles 10 y 90, mínimo, máximo y
+hectáreas con datos del RBR, y la capa, su banda `rbr` del rojo (quemado) al verde (rebrote), de −0,5 a 0,5 (ver
+[Conceptos](Conceptos#rbr-relativized-burn-ratio)). El resultado queda en la lista **Series** del grupo **Time
+series**, para volver a abrir su ventana.
 
 ## Consejos
 

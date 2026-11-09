@@ -127,6 +127,46 @@ monitoreo compare NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 200
     --other-start 2020-01-01 --other-end 2024-12-31 --step monthly --csv comparison.csv --png comparison.png
 ```
 
+## Burn severity of a fire
+
+The fire of August 2023 in Teide National Park, with the dNBR of Sentinel-2: a period before the fire (`--start`,
+`--end`) and another after it (`--other-start`, `--other-end`), see [Concepts](Concepts#burn-severity-dnbr):
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2023-09-15 --other-end 2023-11-30 --csv severity.csv
+```
+
+```
+region    class  label                    dnbr_min  dnbr_max  ha
+El Teide  -2     Enhanced regrowth, high            -0.25     5.9
+El Teide  -1     Enhanced regrowth, low   -0.25     -0.1      525.8
+El Teide  0      Unburned                 -0.1      0.1       17204.4
+El Teide  1      Low severity             0.1       0.27      559.0
+El Teide  2      Moderate-low severity    0.27      0.44      317.9
+El Teide  3      Moderate-high severity   0.44      0.66      79.3
+El Teide  4      High severity            0.66                0.3
+
+El Teide: burned area (dNBR >= 0.1) 956.4 ha
+
+Burn severity (dNBR, USGS) Sentinel-2 (median) | before 2023-05-15 / 2023-08-14, after 2023-09-15 / 2023-11-30 | pixels of 10 m | CSV severity.csv | README severity.README.txt
+```
+
+The hectares of each class of the USGS and the burned area (dNBR ≥ 0.1) of each region, as in the
+[Python package](Python-package#burn-severity). With `--out severity.tif`, also the GeoTIFF, with the bands `dnbr`,
+`severity` (class −2 to 4), `nbr_before` and `nbr_after`. With `--index RBR`, the Relativized Burn Ratio, continuous and
+without classes (see [Concepts](Concepts#rbr-relativized-burn-ratio)): its mean, median, percentiles 10 and 90, minimum,
+maximum and hectares with data, and a GeoTIFF with the bands `rbr`, `dnbr`, `nbr_before` and `nbr_after`:
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2023-09-15 --other-end 2023-11-30 --index RBR --out rbr.tif
+```
+
+Options: `--sensor` (`Sentinel-2`, 10 m since 2017, by default; `Landsat`, 30 m since 1984, for older fires),
+`--metric` (`median` by default), `--resolution` (pixel in metres), `--where` (only the pixels that pass conditions,
+computed over the period before the fire; see [Concepts](Concepts#filtering-the-study-area)), `--csv` and `--out`.
+
 ## Download variables with a recipe
 
 With a YAML recipe (see [Python package](Python-package#12-several-variables-for-a-model-recipes)) and the study area,
