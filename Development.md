@@ -78,6 +78,17 @@ the small broker of the shared account, in Cloud Run.
 formula, scale and offset of the bands, unit, quality bands and colour ramp of each one. `catalog.EXTRA` adds the NBR
 of Sentinel-2 and Landsat (fires). The Earth Engine app carries a copy, written by `gee/build.py`.
 
+**Themes.** `catalog.THEMES` groups the variables for the menus of the QGIS plugin and the Earth Engine app (and the
+`theme` of `list_variables`): each theme has its variables (`indices`) and, if any, its own analyses (`analyses`, e.g.
+`burn_severity` in `fire`). Every variable goes in one theme (`tests/test_themes.py` and `check_change.py` check it); a
+new kind of functionality, such as species distribution models, gets its own theme in both menus.
+
+**Suggestions and errors.** `about.feedback(tool, version)` gives the links of the button **Suggest a change or report
+an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggestion, with the fields `tool` and
+`version` filled from the URL) and the anonymous Google Form of the team (account everest@go.ugr.es; no sign-in, no
+email and no files, so that it stays anonymous). If the questions of the form change, update `about.FORM_FIELDS` (the
+`entry.` ids, in the preview of the form, `FB_PUBLIC_LOAD_DATA_`) and `about.TOOLS`.
+
 Details of the computation, in the code:
 
 - `FIXES` in `catalog.py`: the scale of the LAI of MCD15A3H is 0.1, not 0.01.

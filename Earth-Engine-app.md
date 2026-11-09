@@ -16,6 +16,11 @@ It opens in English; the button **Español** / **English** (top right of the pan
 
 From top to bottom:
 
+- **Suggest a change or report an error**: shows two links, a new issue on GitHub (public, with a GitHub account; you
+  can paste screenshots) and the anonymous form (no account, name or email), both filled with the app and its version.
+- **Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain or **All the
+  variables**. The **Variable** list shows those of the theme, and the section **Burn severity of a fire** appears only
+  in **Fire** (and in **All the variables**).
 - **Region**: a **Protected area (WDPA)** (type part of the name, **Search** and choose it; large ones take a few seconds
   to load; **Ramsar sites only** keeps only the Ramsar sites), an **Administrative unit (FAO GAUL)** (level 1 or 2, by
   name and, optionally, country), the **Ecoregion** of RESOLVE 2017 or the **Island** where you click on the map, the

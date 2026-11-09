@@ -16,6 +16,12 @@ Se abre en inglés; el botón **Español** / **English** (arriba a la derecha de
 
 De arriba abajo:
 
+- **Suggest a change or report an error** (Sugerir un cambio o informar de un error): muestra dos enlaces, un issue
+  nuevo en GitHub (público, con una cuenta de GitHub; puedes pegar pantallazos) y el formulario anónimo (sin cuenta,
+  nombre ni correo), los dos rellenos con la app y su versión.
+- **Theme** (Tema): Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain o **All the
+  variables**. La lista **Variable** muestra las de ese tema, y la sección **Burn severity of a fire** solo aparece en
+  **Fire** (y en **All the variables**).
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
   segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit (FAO GAUL)** (de
   nivel 1 o 2, por su nombre y, si quieres, su país), la **Ecoregion** de RESOLVE 2017 o la **Island** en la que pulses

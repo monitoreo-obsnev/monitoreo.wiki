@@ -2,6 +2,18 @@
 
 # Troubleshooting
 
+## Report an error or suggest a change
+
+If something does not work, or you miss a variable or an option, tell us in one of two ways (the QGIS plugin and the
+Earth Engine app have the button **Suggest a change or report an error**, which fills in the tool and its version):
+
+- **[An issue on GitHub](https://github.com/monitoreo-obsnev/monitoreo/issues/new/choose)**: public, with a GitHub account. Choose *Report an error* or *Suggest a change*;
+  you can paste or drag screenshots, and you will see our answer.
+- **[The anonymous form](https://docs.google.com/forms/d/e/1FAIpQLSddJakYhTHL2sVhIQtUX5rC7gYuaAAWYQ4krgFxS3-nzZMg0w/viewform)**: without an account, a name or an email, so we cannot answer you. Screenshots go
+  as a link (upload them to Drive, Imgur or another site, share them with a link and paste it).
+
+For an error, say the tool, the variable, the sensor, the region, the dates and the message you saw.
+
 ## Earth Engine
 
 **"Please authorize access to your Earth Engine account" or "credentials not found".** You have not authenticated on
