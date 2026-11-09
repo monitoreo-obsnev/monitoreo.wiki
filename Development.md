@@ -25,6 +25,10 @@ same path:
    tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
 6. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
    checked. Another member of the team merges it. Then the wiki branch is merged into its `master` and pushed.
+7. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
+   branch on GitHub when its pull request is merged. Locally, delete them with `git branch -d <branch>` (it does not
+   delete an unmerged branch), the wiki branch too. With `git config fetch.prune true`, `git fetch` forgets the
+   branches deleted on GitHub.
 
 **With Claude Code**, the repository carries this methodology as a *skill*, `monitoreo-change`
 (`.claude/skills/monitoreo-change`). Claude follows it in every change without being asked, and a `CLAUDE.md`

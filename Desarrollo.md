@@ -25,6 +25,10 @@ siguen el mismo camino:
    pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
 6. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
    comprobado. Lo fusiona otra persona del equipo. Después, la rama de la wiki se fusiona en su `master` y se sube.
+7. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
+   de GitHub al fusionar su pull request. En local se borran con `git branch -d <rama>` (no borra una rama sin
+   fusionar), igual que la de la wiki. Con `git config fetch.prune true`, `git fetch` olvida las ramas borradas en
+   GitHub.
 
 **Con Claude Code**, el repositorio trae esta metodología como un *skill*, `monitoreo-change`
 (`.claude/skills/monitoreo-change`), que Claude sigue en cada cambio sin que haya que pedírselo, y un `CLAUDE.md`
