@@ -342,7 +342,8 @@ no de una parcela. No tienen filtros por píxel.
 - **CHIRPS v3** (`CHIRPS`): precipitación diaria a 0,05° (unos 5,5 km) desde 1981, de satélite y pluviómetros, solo
   entre 60°S y 60°N ([Funk et al., 2015](https://doi.org/10.1038/sdata.2015.66)).
 - **Totales**: la precipitación de un año es la métrica `sum` de sus imágenes (`step='annual', metric='sum'`); en un
-  mapa, la media de los totales anuales es `temporal='annual', metric='sum', interannual='mean'`.
+  mapa, la media de los totales anuales es `temporal='annual', metric='sum', interannual='mean'`. La suma de valores
+  mensuales o diarios es un total, así que su unidad es `mm` (no `mm/month`).
 
 ```python
 mo.time_series({'wdpa_id': 389011}, 'PRECIP', 'ERA5-Land', '1991-01-01', '2020-12-31', step='annual', metric='sum')

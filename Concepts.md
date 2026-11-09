@@ -341,7 +341,8 @@ region, not of a plot. They have no pixel filters.
 - **CHIRPS v3** (`CHIRPS`): daily precipitation at 0.05° (some 5.5 km) since 1981, from satellite and rain gauges, only
   between 60°S and 60°N ([Funk et al., 2015](https://doi.org/10.1038/sdata.2015.66)).
 - **Totals**: the precipitation of a year is the metric `sum` of its images (`step='annual', metric='sum'`); in a map,
-  the mean of the annual totals is `temporal='annual', metric='sum', interannual='mean'`.
+  the mean of the annual totals is `temporal='annual', metric='sum', interannual='mean'`. A sum of monthly or daily
+  values is a total, so its unit is `mm` (not `mm/month`).
 
 ```python
 mo.time_series({'wdpa_id': 389011}, 'PRECIP', 'ERA5-Land', '1991-01-01', '2020-12-31', step='annual', metric='sum')
