@@ -96,7 +96,12 @@ under the theme of its main variable.
 **Themes.** `catalog.THEMES` groups the variables for the menus of the QGIS plugin and the Earth Engine app (and the
 `theme` of `list_variables`): each theme has its variables (`indices`) and, if any, its own analyses (`analyses`, e.g.
 `burn_severity` in `fire`). Every variable goes in one theme (`tests/test_themes.py` and `check_change.py` check it); a
-new kind of functionality, such as species distribution models, gets its own theme in both menus.
+new kind of functionality, such as species distribution models, gets its own theme in both menus. An analysis of a
+theme is in every tool (`tests/test_burn_tools.py` checks it): the command line (`monitoreo burn`), the R package, and
+the QGIS plugin and the Earth Engine app only in its theme (`theme_has` in `qgis/monitoreo_qgis/dock.py`, `themeHas`
+in `gee/ui.js`). The maps of the burn severity are drawn by `fire.map_style` (the band and its classes, or the ramp of
+the RBR) and `fire.class_label` (the legend) in the assistant (`report.map_style`) and in the QGIS plugin, which bundles
+`monitoreo` without `report.py`.
 
 **Suggestions and errors.** `about.feedback(tool, version)` gives the links of the button **Suggest a change or report
 an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggestion, with the fields `tool` and

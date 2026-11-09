@@ -2,9 +2,9 @@
 
 # QGIS plugin
 
-The **MonitorEO** plugin computes time series, maps, trends and comparisons of the MonitorEO variables from a QGIS
-panel, over protected areas, ecoregions, the map view or your own layers. The maps arrive as GeoTIFF layers with values
-that you can query with **Identify Features**.
+The **MonitorEO** plugin computes time series, maps, trends and comparisons of the MonitorEO variables, and the burn
+severity of a fire, from a QGIS panel, over protected areas, ecoregions, the map view or your own layers. The maps
+arrive as GeoTIFF layers with values that you can query with **Identify Features**.
 
 The options (variables, regions, metrics, filters, trends) are explained in [Concepts](Concepts).
 
@@ -44,6 +44,9 @@ From top to bottom:
 - **Trends (Mann-Kendall and Sen)**: table of the region or map per pixel.
 - **Map**: the variable summarized over time as a layer.
 - **Export to Google Drive**: large maps and series.
+- **Burn severity of a fire (dNBR or RBR)**: only in the theme **Fire** (and with **All the variables**), as in the
+  [Earth Engine app](Earth-Engine-app): sensor, index and the periods before and after the fire (see
+  [9. Burn severity of a fire](#9-burn-severity-of-a-fire)).
 - **About MonitorEO**: description, acknowledgements and links.
 
 Each option has a ⓘ button to its right: when clicked, it explains the option in a few lines, with a link to its
@@ -186,6 +189,36 @@ and **Map (GeoTIFF)** or **Series (CSV)**. The panel follows the Earth Engine ta
 have Google Drive for desktop, the GeoTIFF is loaded into the project as soon as it syncs. Exporting needs your
 account and your project: it is not possible with the shared account of MonitorEO, because the files go to the Drive of
 the account that computes.
+
+### 9. Burn severity of a fire
+
+The fire of August 2023 in Teide National Park, as in the [Python package](Python-package#burn-severity) (see
+[Concepts](Concepts#burn-severity-dnbr)):
+
+1. **Region**: **Protected area (WDPA)**, search `Teide` and choose in **Area** the national park *El Teide* (WDPA
+   389013).
+2. **Theme**: **Fire**. The group **Burn severity of a fire (dNBR or RBR)** appears at the bottom of the panel; it is
+   not in the other themes.
+3. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** for fires before 2017). **Index**: **dNBR (USGS classes)**.
+4. **Before the fire**: `2023-05-15` to `2023-08-14`; **After the fire**: `2023-09-15` to `2023-11-30` (the dates the
+   panel brings the first time). Each period is the median of its images on each pixel, with the per-pixel filters you
+   chose in the group **Variable** and its **Only the pixels where** (computed over the period before the fire).
+5. **Compute the severity**.
+
+A window opens with the hectares of each class of the USGS over each feature of the region, each class with its colour,
+and the burned area (dNBR ≥ 0.1), and the size of the pixels it used. In big regions (more than 4 million pixels) it
+uses bigger pixels, as the maps do, and the message bar says so: then the hectares can differ a little from those of the
+other tools
+(956.4 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 10 m). It has the
+references to cite and the buttons **Save CSV…** and **Save GeoTIFF…**. The map gets the
+layer of the GeoTIFF with the band `severity` drawn with the classes and colours of the USGS, as in the other tools of
+MonitorEO, and their names and dNBR in the legend of the layer; it also has the bands `dnbr`, `nbr_before` and
+`nbr_after`, which **Identify Features** shows.
+
+With **Index** > **RBR (continuous, no classes)**, the window gives the mean, median, percentiles 10 and 90, minimum,
+maximum and hectares with data of the RBR, and the layer, its band `rbr` from red (burned) to green (regrowth), from
+−0.5 to 0.5 (see [Concepts](Concepts#rbr-relativized-burn-ratio)). The result stays in the list **Series** of the
+group **Time series**, to open its window again.
 
 ## Tips
 

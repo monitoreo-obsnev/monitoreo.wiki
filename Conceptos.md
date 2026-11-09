@@ -610,7 +610,8 @@ incendio: entre estaciones distintas, el cambio estacional de la vegetación se 
 
 ### RBR (Relativized Burn Ratio)
 
-Como alternativa al dNBR, `burn_severity` con `index="RBR"` (y **Index** > **RBR** en la app de Earth Engine) da el
+Como alternativa al dNBR, `burn_severity` con `index="RBR"` (**Index** > **RBR** en la app de Earth Engine y en el
+plugin de QGIS, y `--index RBR` en la línea de comandos) da el
 **RBR** de Parks et al. (2014) tal y como lo calculan
 [Silva-Cardoza et al. (2022)](https://doi.org/10.3390/rs14133122), que lo encontraron el índice que mejor se
 corresponde con la severidad medida en campo:
