@@ -78,6 +78,13 @@ the small broker of the shared account, in Cloud Run.
 formula, scale and offset of the bands, unit, quality bands and colour ramp of each one. `catalog.EXTRA` adds the NBR
 of Sentinel-2 and Landsat (fires). The Earth Engine app carries a copy, written by `gee/build.py`.
 
+**Publications of the team.** The pages [Publications](Publications) and [Publicaciones](Publicaciones) list
+articles of the team, each a section `###` with the question it answered (the title, which the assistant searches),
+the citation with its DOI, a summary in our own words and **With MonitorEO**: the variables, the tools and the request
+for the assistant. `manual.LISTS` makes the search skip their introduction, and a question that asks for articles or
+examples (`manual.EXAMPLES`) weighs them more. To add an article, write its section in both pages with the same format,
+under the theme of its main variable.
+
 **Themes.** `catalog.THEMES` groups the variables for the menus of the QGIS plugin and the Earth Engine app (and the
 `theme` of `list_variables`): each theme has its variables (`indices`) and, if any, its own analyses (`analyses`, e.g.
 `burn_severity` in `fire`). Every variable goes in one theme (`tests/test_themes.py` and `check_change.py` check it); a
