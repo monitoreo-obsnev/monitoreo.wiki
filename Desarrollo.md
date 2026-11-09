@@ -5,6 +5,46 @@
 Para quien cambia el código de MonitorEO o publica sus versiones. Para usar las herramientas, empieza por
 [Primeros pasos](Primeros-pasos).
 
+## Cómo se hace un cambio
+
+Varias personas cambian MonitorEO a la vez, y cada función llega a todas las herramientas. Por eso todos los cambios
+siguen el mismo camino:
+
+1. **Una rama por cambio**, desde `origin/main` al día (`git fetch origin` y `git switch -c <tema> origin/main`).
+   Nunca se hacen commits en `main`.
+2. **El cambio en todas las herramientas que tienen esa función**, con su ayuda:
+   - una variable nueva va con sus referencias con DOI (de la fórmula y de los datos de Earth Engine, con su línea de
+     créditos), con su unidad en UDUNITS y en la ayuda del servidor MCP, del asistente, de QGIS y de R;
+   - una opción nueva llega a la línea de comandos, al servidor MCP, al asistente, a QGIS, a R, a la app de Earth
+     Engine y al visor, o se explica en el pull request por qué no.
+3. **Pruebas** que cubren el cambio, y las pruebas sin conexión pasan (ver [Pruebas](#pruebas)). Si cambió el
+   roxygen de R, la ayuda se regenera con roxygen2. Si cambió el catálogo, la app de Earth Engine se rehace con
+   `gee/build.py`; la prueba `test_app_has_the_catalog` avisa si no.
+4. **La wiki**, en las páginas en español y en inglés, en una rama de la wiki con el mismo nombre.
+5. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
+   pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
+6. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
+   comprobado. Lo fusiona otra persona del equipo. Después, la rama de la wiki se fusiona en su `master` y se sube.
+
+**Con Claude Code**, el repositorio trae esta metodología como un *skill*, `monitoreo-change`
+(`.claude/skills/monitoreo-change`), que Claude sigue en cada cambio sin que haya que pedírselo, y un `CLAUDE.md`
+que se lo recuerda. Tiene guías para cada tipo de cambio (`references/`: una variable nueva, una función u opción,
+la documentación, una versión). También trae un comprobador de la rama, que se puede usar con o sin Claude:
+
+```bash
+python .claude/skills/monitoreo-change/scripts/check_change.py --tests
+```
+
+El comprobador mira:
+- que se trabaja en una rama y que se fusiona con `origin/main` sin conflictos;
+- las referencias, los datos y las unidades UDUNITS de cada variable;
+- que la app de Earth Engine, la wiki (con `--wiki`) y la ayuda de las herramientas conocen las variables nuevas;
+- la ayuda de R, `.zenodo.json` y las versiones.
+
+Claude pide permiso antes de subir una rama, abrir un pull request, subir la wiki o publicar una versión. Antes de
+calcular en Earth Engine, dice con qué proyecto lo hará. Para mejorar el skill, cámbialo en un pull request como
+cualquier otro cambio; `evals/` tiene sus casos de prueba.
+
 ## Idiomas de los textos
 
 Los textos de las herramientas (plugin de QGIS, asistente para gestores, app de Earth Engine, visor de resultados,
@@ -164,17 +204,27 @@ plugins.qgis.org y falla si el plugin o `monitoreo` tienen algún hallazgo.
 PYTHONNOUSERSITE=1 EE_PROJECT=mi-proyecto /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
 ```
 
-**Publicar una versión**:
+**Publicar una versión** (cuándo lo decide el equipo: un pull request fusionado no es una versión):
 
-1. Sube `version=` en `qgis/monitoreo_qgis/metadata.txt`, haz commit y push.
-2. Publica una release en GitHub (*Releases > Draft a new release*, etiqueta nueva con esa versión, p. ej. `v0.3.7`,
-   *Publish release*). También vale subir la etiqueta desde GitHub Desktop (*History*, botón derecho sobre el commit,
-   *Create Tag…*, *Push origin*): el flujo crea la release.
-3. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub,
+1. Una rama `release-<versión del complemento>` desde `origin/main` al día, con un solo commit que sube un paso de
+   parche las dos versiones: la del complemento, `version=` en `qgis/monitoreo_qgis/metadata.txt`, y la del paquete,
+   en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION` (las tres iguales; ver
+   [Paquetes de Python y R](#paquetes-de-python-y-r)). Asunto del commit:
+   `monitoreo <versión del paquete> and QGIS plugin <versión del complemento>: <lo que reciben los usuarios>`.
+2. Comprueba lo que comprobarán los flujos: las pruebas sin conexión, `python qgis/build_plugin.py` (con `bandit` y
+   `detect-secrets` instalados hace el mismo análisis de seguridad que plugins.qgis.org) y que `metadata.txt` no tenga
+   ningún `%`.
+3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y espera a que otra persona del
+   equipo lo fusione. Nada se sube directamente a `main`.
+4. Tras la fusión, crea en el commit de la fusión una etiqueta anotada con la versión del complemento y súbela:
+   `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` y `git push origin v0.3.16`. El flujo crea la release. También vale
+   publicarla en GitHub (*Releases > Draft a new release*, etiqueta nueva sobre ese commit, *Publish release*).
+5. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub,
    lo adjunta a la release y, si el repositorio tiene el secreto `QGIS_PLUGINS_TOKEN`, lo sube a
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), donde pasa el análisis de seguridad y la
    aprobación antes de publicarse. Falla si la etiqueta no coincide con `version=` (`0.2` y `v0.2.0` valen para
-   `0.2.0`).
+   `0.2.0`). El flujo `installers.yml` adjunta los instaladores del asistente, y Zenodo archiva la release como una
+   versión nueva, con su DOI, con los metadatos de `.zenodo.json`.
 
 Para adjuntar el zip a una release que ya existe: *Actions > QGIS plugin > Run workflow*, con su etiqueta.
 
