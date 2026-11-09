@@ -83,11 +83,14 @@ un parque natural, una ZEC y una ZEPA, con límites distintos.
 ### 3. Elegir la variable y el periodo
 
 - **Variable**: `NDVI · Sentinel-2 · 10 m · S2_SR_HARMONIZED`. Cada entrada dice el sensor, el píxel y la colección.
+  La elevación y la pendiente (`ELEVATION · Copernicus` y `SLOPE · Copernicus`) son capas fijas, sin fechas: el periodo, las
+  métricas, los filtros, la serie temporal y las tendencias salen en gris, y solo se calcula el mapa.
 - **Period**: del `2023-06-01` al `2023-08-31` (el verano de 2023).
 - **Season**: con la casilla **only** y dos fechas `MM-DD`, solo esos días de cada año (útil en periodos de
   varios años).
 - **Remove pixels with**: **clouds**, **water**, **snow** y **aerosols**, marcados por defecto. Con el NDSI desmarca **snow** y con
-  el NDWI, **water**: son lo que miden. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
+  el NDWI, **water**: son lo que miden. Con la frecuencia de nieve (SCF) son fijos: salen en gris, con **clouds** y
+  **water** marcados, y al elegir otra variable vuelven los que tenías. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
   con la clasificación de escena (SCL) de Sentinel-2.
 
 ### 4. Añadir el mapa

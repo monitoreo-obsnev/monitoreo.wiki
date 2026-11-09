@@ -104,6 +104,8 @@ mo.time_series(sn, 'NDVI', 'Landsat', '1985-01-01', '2023-12-31', step='annual',
                season=['06-01', '09-30'])                                           # only the summers
 mo.time_series(sn, 'NDSI', 'Modis', '2022-10-01', '2023-06-30', step='16-day',
                quality={'snow': False})                                             # the snow is not removed
+mo.time_series(sn, 'SCF', 'Landsat', '1990-10-01', '2023-05-31', step='annual',
+               season=['10-01', '05-31'])                      # snow cover frequency of each season (with the mean)
 mo.time_series(point, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', step='daily')  # every image
 ```
 
@@ -122,6 +124,9 @@ layer['min'], layer['max'], layer['bounds']   # ramp (percentiles 5 and 95) and 
 
 The colour ramp is the one of MonitorEO for the NDVI: from blue (water, rock or snow, NDVI close to 0) to dark green
 (dense vegetation).
+
+The elevation and the slope are fixed layers, without dates: they go without period or metric, e.g.
+`mo.map_layer(sn, 'SLOPE', 'Copernicus')` (see [Concepts](Concepts#elevation-and-slope-elevation-and-slope)).
 
 The URL is valid for a few hours in any XYZ tile viewer. With folium:
 

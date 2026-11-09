@@ -104,6 +104,8 @@ mo.time_series(sn, 'NDVI', 'Landsat', '1985-01-01', '2023-12-31', step='annual',
                season=['06-01', '09-30'])                                           # solo los veranos
 mo.time_series(sn, 'NDSI', 'Modis', '2022-10-01', '2023-06-30', step='16-day',
                quality={'snow': False})                                             # la nieve no se quita
+mo.time_series(sn, 'SCF', 'Landsat', '1990-10-01', '2023-05-31', step='annual',
+               season=['10-01', '05-31'])                      # frecuencia de nieve de cada temporada (con la media)
 mo.time_series(punto, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', step='daily')  # cada imagen
 ```
 
@@ -122,6 +124,9 @@ capa['min'], capa['max'], capa['bounds']   # rampa (percentiles 5 y 95) y extens
 
 La rampa de colores es la de MonitorEO para el NDVI: del azul (agua, roca o nieve, NDVI cercano a 0) al verde oscuro
 (vegetación densa).
+
+La elevación y la pendiente son capas fijas, sin fechas: van sin periodo ni métrica, p. ej.
+`mo.map_layer(sn, 'SLOPE', 'Copernicus')` (ver [Conceptos](Conceptos#elevation-y-slope-elevación-y-pendiente)).
 
 La URL vale unas horas en cualquier visor de teselas XYZ. Con folium:
 

@@ -19,11 +19,14 @@ De arriba abajo:
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
   segundos en cargar), la **Ecoregion** de RESOLVE 2017 en la que pulses en el mapa, el **Map view** o un
   **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie.
-- **Variable**: variable, sensor, píxel y colección; debajo, su nombre, unidad, fechas y fórmula.
+- **Variable**: variable, sensor, píxel y colección; debajo, su nombre, unidad, fechas y fórmula. La elevación y la
+  pendiente (sensor `Copernicus`) son capas fijas, sin fechas: el periodo, los filtros, las métricas, las series temporales y
+  las tendencias salen en gris, y solo se calcula el mapa (y su GeoTIFF).
 - **Period (YYYY-MM-DD)**, con dos casillas: **Only this season of each year (MM-DD)** y **Compare with another
   period**.
 - **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que
-  quitan lo que mide (agua con el NDWI, nieve con el NDSI).
+  quitan lo que mide (agua con el NDWI, nieve con el NDSI). Con la frecuencia de nieve (SCF) son fijos: salen todos
+  en gris, con nubes y agua marcados.
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) y **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.

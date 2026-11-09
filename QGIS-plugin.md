@@ -83,11 +83,14 @@ natural park, a SAC and a SPA, with different boundaries.
 ### 3. Choose the variable and the period
 
 - **Variable**: `NDVI · Sentinel-2 · 10 m · S2_SR_HARMONIZED`. Each entry gives the sensor, the pixel and the collection.
+  The elevation and the slope (`ELEVATION · Copernicus` and `SLOPE · Copernicus`) are fixed layers, without dates: the period, the
+  metrics, the filters, the time series and the trends are greyed out, and only the map is computed.
 - **Period**: from `2023-06-01` to `2023-08-31` (summer 2023).
 - **Season**: with the **only** box and two `MM-DD` dates, only those days of each year (useful in periods of
   several years).
 - **Remove pixels with**: clouds, water, snow and aerosols, checked by default. With the NDSI uncheck **snow** and with
-  the NDWI, **water**: they are what they measure. The last box removes the Sentinel-2 clouds with Cloud Score+;
+  the NDWI, **water**: they are what they measure. With the snow cover frequency (SCF) they are fixed: greyed out,
+  with **clouds** and **water** checked, and choosing another variable brings back the ones you had. The last box removes the Sentinel-2 clouds with Cloud Score+;
   unchecked, with the Sentinel-2 scene classification (SCL).
 
 ### 4. Add the map
