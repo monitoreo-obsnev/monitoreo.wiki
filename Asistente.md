@@ -276,6 +276,10 @@ También responde preguntas sobre la herramienta con este manual, que descarga d
 su resolución?"*, *"¿Qué filtros de nubes se aplican?"*, *"¿Cómo cito MonitorEO?"*. Debajo de la respuesta salen los
 apartados del manual de los que la ha sacado (**From the manual: …**), con su enlace.
 
+Si no sabes qué preguntar o cómo, pídele ejemplos: *"¿Hay algún artículo del equipo sobre la tendencia de la vegetación
+en espacios protegidos?"*. Busca en las [publicaciones del equipo](Publicaciones), cada una con la pregunta que
+respondió, y te propone la petición que lo hace con MonitorEO, ajustada a tu área y tus fechas.
+
 Si pides algo que el asistente no hace, te dice qué herramienta de MonitorEO lo hace, con su manual: cálculos que se
 repiten solos o de muchas regiones a la vez, el [paquete de Python](Python) o la [línea de comandos](Línea-de-comandos);
 editar capas o hacer mapas para imprimir, el [plugin de QGIS](QGIS); trabajar en R, el [paquete de R](R); usarlo sin

@@ -79,6 +79,13 @@ fórmula, escala y desplazamiento de las bandas, unidad, bandas de calidad y ram
 `catalog.EXTRA` añade el NBR de Sentinel-2 y Landsat (incendios). La app de Earth Engine lleva una copia, que escribe
 `gee/build.py`.
 
+**Publicaciones del equipo.** Las páginas [Publicaciones](Publicaciones) y [Publications](Publications) listan
+artículos del equipo, cada uno un apartado `###` con la pregunta que respondió (el título, que es lo que busca el
+asistente), la cita con su DOI, un resumen con nuestras palabras y **Con MonitorEO**: las variables, las herramientas y
+la petición para el asistente. `manual.LISTS` hace que la búsqueda se salte su introducción, y una pregunta que pide
+artículos o ejemplos (`manual.EXAMPLES`) les da más peso. Para añadir un artículo, escribe su apartado en las dos
+páginas con el mismo formato, en el tema de su variable principal.
+
 **Temas.** `catalog.THEMES` agrupa las variables para los menús del complemento de QGIS y de la app de Earth Engine
 (y el `theme` de `list_variables`): cada tema tiene sus variables (`indices`) y, si los hay, sus análisis propios
 (`analyses`, por ejemplo `burn_severity` en `fire`). Cada variable va en un tema (lo comprueban `tests/test_themes.py` y

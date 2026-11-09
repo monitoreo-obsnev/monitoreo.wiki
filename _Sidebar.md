@@ -20,6 +20,7 @@
 **Ayuda**
 
 - [Problemas frecuentes](Problemas-frecuentes)
+- [Publicaciones del equipo: ejemplos de preguntas](Publicaciones)
 - [Issues](https://github.com/monitoreo-obsnev/monitoreo/issues)
 - [Desarrollo](Desarrollo)
 
@@ -47,6 +48,7 @@
 **Help**
 
 - [Troubleshooting](Troubleshooting)
+- [Publications of the team: example questions](Publications)
 - [Issues](https://github.com/monitoreo-obsnev/monitoreo/issues)
 - [Development](Development)
 
