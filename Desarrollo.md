@@ -225,10 +225,13 @@ plugins.qgis.org y falla si el plugin o `monitoreo` tienen algún hallazgo.
 **Probarlo sin ventana** con el Python de QGIS (calcula en Earth Engine):
 
 ```bash
-PYTHONNOUSERSITE=1 EE_PROJECT=mi-proyecto /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
+PYTHONNOUSERSITE=1 PYTHONPATH=src EE_PROJECT=mi-proyecto /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
 ```
 
-**Publicar una versión** (cuándo lo decide el equipo: un pull request fusionado no es una versión):
+**Publicar una versión**, justo después de fusionar cada pull request que cambie lo que reciben los usuarios (lo que
+hay en `src/`, `qgis/`, `r/` o `gee/`, o el catálogo; decisión del equipo de 2026-11-09): el complemento de QGIS solo
+llega a sus usuarios con una versión. Los cambios de documentación, pruebas o flujos esperan a la siguiente, y una
+pila de pull requests fusionados juntos lleva una sola versión, tras el último:
 
 1. Una rama `release-<versión del complemento>` desde `origin/main` al día, con un solo commit que sube un paso de
    parche las dos versiones: la del complemento, `version=` en `qgis/monitoreo_qgis/metadata.txt`, y la del paquete,

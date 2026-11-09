@@ -224,10 +224,13 @@ and fails if the plugin or `monitoreo` have any finding.
 **Test it without a window** with the Python of QGIS (it computes in Earth Engine):
 
 ```bash
-PYTHONNOUSERSITE=1 EE_PROJECT=my-project /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
+PYTHONNOUSERSITE=1 PYTHONPATH=src EE_PROJECT=my-project /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
 ```
 
-**Publish a version** (the team decides when: a merged pull request is not a version):
+**Publish a version** right after merging each pull request that changes what users get (anything in `src/`,
+`qgis/`, `r/` or `gee/`, or the catalog; team decision of 2026-11-09): the QGIS plugin reaches its users only through
+a version. Changes of the docs, tests or workflows wait for the next one, and a stack of pull requests merged together
+gets a single version, after the last:
 
 1. A branch `release-<plugin version>` from an up-to-date `origin/main`, with a single commit that raises both
    versions by one patch step: the plugin's, `version=` in `qgis/monitoreo_qgis/metadata.txt`, and the package's, in
