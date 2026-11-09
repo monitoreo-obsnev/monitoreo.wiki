@@ -316,6 +316,10 @@ these keys:
 | Protected area by its exact name | `{'wdpa_name': 'Sierra Nevada'}` | – | – |
 | [RESOLVE 2017](https://ecoregions.appspot.com) ecoregion by its ID | `{'ecoregion_id': 793}` | `mo_ecoregion(793)` | – |
 | The ecoregion of a point | `{'ecoregion_at': [-3.3, 37.1]}` | `mo_ecoregion(lon = -3.3, lat = 37.1)` | Ecoregion at the center of the map |
+| A whole country (ISO3 code), of [FAO GAUL 2025](https://data.apps.fao.org) | `{'country': 'ESP'}` | `mo_country("ESP")` | Country |
+| Administrative unit of level 1 (region, state...) by its GAUL code | `{'admin1': 3880}` (Andalusia) | `mo_admin(3880, level = 1)` | Administrative unit (FAO GAUL) |
+| Administrative unit of level 2 (province, district, municipality...) by its GAUL code | `{'admin2': 141938}` (province of Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
+| The island of a point (of more than 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
 | Rectangle (degrees) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (west, south, east, north) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Point, with a buffer in meters | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometry, Feature or FeatureCollection) | `{'geojson': ..., 'name_field': 'name'}` | `mo_geojson(...)` | – |
@@ -334,6 +338,20 @@ these keys:
   | Doñana National Park | 389012 |
   | Doñana Natural Park | 349268 |
 
+- **Ramsar sites** (wetlands of international importance) are protected areas of the WDPA: search them with
+  `find_protected_areas('Doñana', designation='ramsar')`, `mo_protected_areas("Doñana", designation = "ramsar")`,
+  `monitoreo parks Doñana --ramsar`, the box **Ramsar only** of QGIS or of the app, or by asking the assistant. Those
+  that the WDPA only has as points (some 300 of the ~2,400) cannot be a region.
+- **The code of an administrative unit** is looked up by name: `find_admin_units('Granada', level=2,
+  country='ESP')` in Python and MCP, `mo_admin_units("Granada", level = 2, country = "ESP")` in R, `monitoreo units
+  Granada --level 2 --country ESP`, the **Search** button of QGIS or of the app, or by asking the assistant. The units
+  are those of [FAO GAUL 2025](https://data.apps.fao.org) (licence CC BY 4.0): level 1 (autonomous communities,
+  regions, states...) and level 2 (provinces, districts, municipalities..., depending on the country). Each is named
+  by its full name (*Granada, Andalucía, Spain*), because names repeat from one country to another. A country is the
+  union of its units of level 1, simplified to 500 m. A country or a big region is a large area: compute with MODIS
+  or with a coarse pixel.
+- Islands are those of more than 1 km² of Global Islands (Sayre et al. 2019, licence CC BY-SA 4.0), with their name
+  if they have one (in English: *Majorca*).
 - Vector files need GDAL (the conda environment and QGIS bring it).
 
 ## Period and season

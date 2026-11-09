@@ -317,6 +317,10 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | Área protegida por su nombre exacto | `{'wdpa_name': 'Sierra Nevada'}` | – | – |
 | Ecorregión de [RESOLVE 2017](https://ecoregions.appspot.com) por su ID | `{'ecoregion_id': 793}` | `mo_ecoregion(793)` | – |
 | La ecorregión de un punto | `{'ecoregion_at': [-3.3, 37.1]}` | `mo_ecoregion(lon = -3.3, lat = 37.1)` | Ecoregion at the center of the map |
+| País entero (código ISO3), de [FAO GAUL 2025](https://data.apps.fao.org) | `{'country': 'ESP'}` | `mo_country("ESP")` | Country |
+| Unidad administrativa de nivel 1 (región, comunidad, estado...) por su código GAUL | `{'admin1': 3880}` (Andalucía) | `mo_admin(3880, level = 1)` | Administrative unit (FAO GAUL) |
+| Unidad administrativa de nivel 2 (provincia, distrito, municipio...) por su código GAUL | `{'admin2': 141938}` (provincia de Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
+| La isla de un punto (de más de 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
 | Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometría, Feature o FeatureCollection) | `{'geojson': ..., 'name_field': 'nombre'}` | `mo_geojson(...)` | – |
@@ -335,6 +339,20 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
   | Parque Nacional de Doñana | 389012 |
   | Parque Natural de Doñana | 349268 |
 
+- **Los sitios Ramsar** (humedales de importancia internacional) son áreas protegidas de WDPA: búscalos con
+  `find_protected_areas('Doñana', designation='ramsar')`, `mo_protected_areas("Doñana", designation = "ramsar")`,
+  `monitoreo parks Doñana --ramsar`, la casilla **Ramsar only** de QGIS o la de la app, o pidiéndoselo al asistente.
+  Los que WDPA solo tiene como puntos (unos 300 de los ~2400) no sirven como región.
+- **El código de una unidad administrativa** se busca por nombre: `find_admin_units('Granada', level=2,
+  country='ESP')` en Python y MCP, `mo_admin_units("Granada", level = 2, country = "ESP")` en R, `monitoreo units
+  Granada --level 2 --country ESP`, el botón **Search** de QGIS o la app, o pidiéndoselo al asistente. Las unidades
+  son las de [FAO GAUL 2025](https://data.apps.fao.org) (licencia CC BY 4.0): nivel 1 (comunidades autónomas,
+  regiones, estados...) y nivel 2 (provincias, distritos, municipios..., según el país). Cada una se llama por su
+  nombre completo (*Granada, Andalucía, Spain*), porque los nombres se repiten de un país a otro. Un país es la unión
+  de sus unidades de nivel 1, simplificada a 500 m. Un país o una región grande es mucha superficie: calcula con MODIS
+  o con un píxel grueso.
+- Las islas son las de más de 1 km² de Global Islands (Sayre et al. 2019, licencia CC BY-SA 4.0), con su nombre si lo
+  tiene (en inglés: *Majorca*).
 - Los ficheros vectoriales necesitan GDAL (lo trae el entorno de conda y QGIS).
 
 ## Periodo y temporada
