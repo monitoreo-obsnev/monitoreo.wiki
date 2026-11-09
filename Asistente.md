@@ -326,7 +326,9 @@ primeras filas; **See the
 N rows** las muestra todas), **See on the map**, **How it is computed** (región, variable, sensor, periodo, métricas,
 filtros y método) y **Download CSV** o **Download TIF**. Los GeoTIFF (float32,
 NoData -9999, en la proyección UTM de la región) se guardan también en la carpeta `MonitorEO`, con una vista previa
-del mapa en la tarjeta y en el informe. Las regiones grandes se descargan con píxeles más grandes (pídelo: *"a 100
+del mapa en la tarjeta y en el informe: la de la severidad de un incendio, sus clases del USGS con sus colores y la
+leyenda de cada clase, como en las demás herramientas (ver [Severidad de incendios](Conceptos#severidad-de-incendios-dnbr));
+la del RBR, de −0,5 a 0,5 con los colores de la app de Earth Engine. Las regiones grandes se descargan con píxeles más grandes (pídelo: *"a 100
 m"*) o se exportan a Google Drive. Revisa **How it is computed** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 
