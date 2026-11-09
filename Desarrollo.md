@@ -119,7 +119,7 @@ Detalles del cálculo, en el código:
 ## Pruebas
 
 ```bash
-PYTHONPATH=src python -m pytest tests -q            # sin Earth Engine ni red
+PYTHONPATH=src python -m pytest tests -q -m "not ee"   # sin Earth Engine ni red
 EE_PROJECT=mi-proyecto pytest -m ee                  # con Earth Engine (la app de gee, con npm install en gee)
 ```
 

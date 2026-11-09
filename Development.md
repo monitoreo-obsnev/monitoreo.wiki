@@ -117,7 +117,7 @@ Details of the computation, in the code:
 ## Tests
 
 ```bash
-PYTHONPATH=src python -m pytest tests -q            # without Earth Engine or network
+PYTHONPATH=src python -m pytest tests -q -m "not ee"   # without Earth Engine or network
 EE_PROJECT=my-project pytest -m ee                  # with Earth Engine (the gee app, with npm install in gee)
 ```
 
