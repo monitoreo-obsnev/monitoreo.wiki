@@ -328,7 +328,9 @@ rows; **See the N rows**
 shows them all), **See on the map**, **How it is computed** (region, variable, sensor, period, metrics, filters and
 method) and **Download CSV** or **Download TIF**. The GeoTIFFs (float32,
 NoData -9999, in the UTM projection of the region) are also saved in the `MonitorEO` folder, with a preview of the map
-in the card and in the report. Large regions are downloaded with larger pixels (ask for it: *"at 100
+in the card and in the report: that of the burn severity of a fire, its USGS classes with their colours and the
+legend of each class, as in the other tools (see [Burn severity](Concepts#burn-severity-dnbr)); that of the RBR, from
+−0.5 to 0.5 with the colours of the Earth Engine app. Large regions are downloaded with larger pixels (ask for it: *"at 100
 m"*) or exported to Google Drive. Check **How it is computed** before using
 a result: it is what has really been computed, whatever the model says.
 
