@@ -58,10 +58,12 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    compartida de MonitorEO.
 2. **Abre el instalador**:
    - **macOS**: elige cómo instalarlo, con una orden en el Terminal o con el archivo `.command`. Los dos instalan
-     lo mismo.
+     lo mismo. Con las dos, si macOS pregunta si **Terminal** puede acceder a los archivos de tu carpeta
+     **Escritorio** (o, con el archivo `.command`, de **Descargas**), pulsa **Permitir**: el instalador deja la app en
+     el Escritorio.
 
-     **Con el Terminal** (no hay que permitir nada): abre el **Terminal** (pulsa `Cmd+Espacio`, escribe *Terminal* e
-     Intro), pega esta orden y pulsa Intro:
+     **Con el Terminal** (sin permitir nada en Privacidad y seguridad): abre el **Terminal** (pulsa `Cmd+Espacio`,
+     escribe *Terminal* e Intro), pega esta orden y pulsa Intro:
 
      ```bash
      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/macos/instalar.sh)"
@@ -83,19 +85,20 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      primera vez macOS no lo abre: avisa «No se ha abierto…» o «Apple no ha podido verificar…». Para permitirlo, una
      sola vez:
 
-     1. Pulsa **Hecho** (no **Trasladar a la Papelera**).
+     1. Pulsa **Aceptar** (no **Trasladar a la Papelera**; en el español de América, **Listo** y no **Mover al
+        basurero**).
      2. Abre el menú Apple > **Ajustes del Sistema** > **Privacidad y seguridad** y baja hasta **Seguridad**, donde
         avisa de que se ha bloqueado *Install the MonitorEO assistant.command*.
-     3. Pulsa **Abrir igualmente** y confirma con tu contraseña del Mac o con Touch ID (si tu usuario no es
-        administrador, con la de un administrador). El botón sale durante una hora después del aviso: si no está,
-        haz doble clic otra vez en el archivo y vuelve a **Privacidad y seguridad**.
-     4. Si vuelve a preguntar, pulsa **Abrir igualmente**. Se abre el Terminal con el instalador; si no, haz doble
-        clic otra vez en el archivo, que ya no se bloquea.
+     3. Pulsa **Abrir igualmente** (en el español de América, **Abrir de todos modos**). El botón sale durante una
+        hora después del aviso: si no está, haz doble clic otra vez en el archivo y vuelve a **Privacidad y
+        seguridad**.
+     4. macOS vuelve a preguntar si quieres abrirlo: pulsa otra vez **Abrir igualmente** y, cuando lo pida, confirma
+        con tu contraseña del Mac o con Touch ID (si tu usuario no es administrador, con la de un administrador). Se
+        abre el Terminal con el instalador; si no, haz doble clic otra vez en el archivo, que ya no se bloquea.
 
-     Si macOS pregunta si **Terminal** puede acceder a la carpeta **Descargas** o al **Escritorio**, pulsa
-     **Permitir**: el instalador está en Descargas y deja la app en el Escritorio. En macOS 14 (Sonoma) o anterior
-     basta con hacer clic derecho (o Control+clic) en el archivo, **Abrir** y otra vez **Abrir**. Si tu Mac lo
-     gestiona tu organización y no aparece **Abrir igualmente**, instálalo con la orden del Terminal.
+     En macOS 14 (Sonoma) o anterior basta con hacer clic derecho (o Control+clic) en el archivo, **Abrir** y otra
+     vez **Abrir**. Si tu Mac lo gestiona tu organización y no aparece **Abrir igualmente**, instálalo con la orden del
+     Terminal.
    - **Windows 10 u 11**: descarga
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), ábrelo y haz doble clic en
      **Install the MonitorEO assistant.bat**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:

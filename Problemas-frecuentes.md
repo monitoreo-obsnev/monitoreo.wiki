@@ -107,7 +107,7 @@ información** y **Ejecutar de todas formas**.
 
 **macOS no deja abrir el instalador («No se ha abierto…», «Apple no ha podido verificar…» o «de un desarrollador no
 identificado»).** macOS bloquea los programas sin firmar descargados con el navegador, como el archivo `.command` del
-zip. Permítelo una vez: pulsa **Hecho**, ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta
+zip. Permítelo una vez: pulsa **Aceptar** (o **Listo**), ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta
 **Seguridad** y pulsa **Abrir igualmente**, con tu contraseña del Mac (o la de un administrador); los pasos están en
 [Asistente](Asistente#instalación). O instálalo con la orden del Terminal, que no se bloquea ni pide contraseña.
 
@@ -115,6 +115,11 @@ zip. Permítelo una vez: pulsa **Hecho**, ve a **Ajustes del Sistema > Privacida
 permiso de ejecutarse: descarga
 [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip)
 y abre el archivo que lleva dentro.
+
+**En macOS, el instalador se para con «Operation not permitted» en el Escritorio.** Pulsaste **No permitir** cuando
+macOS preguntó si **Terminal** puede acceder a tu carpeta Escritorio, y ya no lo vuelve a preguntar. Ve a **Ajustes del
+Sistema > Privacidad y seguridad > Archivos y carpetas > Terminal**, activa **Escritorio** (y **Descargas**, si usas el
+archivo `.command`) y abre otra vez el instalador.
 
 **El instalador se para con un «ERROR: ...».** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
 falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario (en Windows, también `C:\MonitorEO-pkgs`, si está)
