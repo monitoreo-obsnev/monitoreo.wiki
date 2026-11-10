@@ -13,7 +13,8 @@ cosas.
 > identifícate en Earth Engine por el navegador con el botón **Authenticate…**.
 >
 > **¿Quieres pedir cálculos en lenguaje natural sin Claude?** El [asistente para gestores](Asistente) tiene un
-> instalador para Windows (doble clic) y macOS (una sola orden en el Terminal), sin nada más que instalar.
+> instalador para Windows (doble clic) y macOS (doble clic o una sola orden en el Terminal), sin nada más que
+> instalar.
 
 ## Qué vas a instalar
 

@@ -105,10 +105,16 @@ Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; e
 **Windows no deja abrir el instalador («Windows protegió su PC», en un Windows en español).** El instalador no está firmado: pulsa **Más
 información** y **Ejecutar de todas formas**.
 
-**macOS no deja abrir el instalador («Apple no ha podido verificar…» o «de un desarrollador no identificado»).**
-macOS bloquea los programas sin firmar descargados con el navegador. Instálalo con la orden del Terminal de
-[Asistente](Asistente#instalación), que no se bloquea y no pide contraseña. Con el zip, hay que ir a **Ajustes del
-Sistema > Privacidad y seguridad** y pulsar **Abrir igualmente**, con la contraseña de un administrador del Mac.
+**macOS no deja abrir el instalador («No se ha abierto…», «Apple no ha podido verificar…» o «de un desarrollador no
+identificado»).** macOS bloquea los programas sin firmar descargados con el navegador, como el archivo `.command` del
+zip. Permítelo una vez: pulsa **Hecho**, ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta
+**Seguridad** y pulsa **Abrir igualmente**, con tu contraseña del Mac (o la de un administrador); los pasos están en
+[Asistente](Asistente#instalación). O instálalo con la orden del Terminal, que no se bloquea ni pide contraseña.
+
+**El archivo `.command` se abre como texto o dice que no tienes permiso.** Se descargó fuera del zip y perdió el
+permiso de ejecutarse: descarga
+[asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip)
+y abre el archivo que lleva dentro.
 
 **El instalador se para con un «ERROR: ...».** Casi siempre es la conexión: vuelve a abrirlo, que empieza de nuevo. Si
 falla otra vez, borra la carpeta `MonitorEO/entorno` de tu usuario (en Windows, también `C:\MonitorEO-pkgs`, si está)

@@ -104,10 +104,16 @@ environment (not a development copy). Restart the client so it starts again.
 **Windows does not let you open the installer ("Windows protected your PC").** The installer is not signed: press **More
 info** and **Run anyway**.
 
-**macOS does not let you open the installer ("Apple could not verify..." or "from an unidentified developer").** macOS
-blocks unsigned programs downloaded with the browser. Install it with the Terminal command of
-[Assistant](Assistant#installation), which is not blocked and does not ask for a password. With the zip, you have to go
-to **System Settings > Privacy & Security** and press **Open Anyway**, with the password of an administrator of the Mac.
+**macOS does not let you open the installer ("… Not Opened", "Apple could not verify…" or "from an unidentified
+developer").** macOS blocks unsigned programs downloaded with the browser, such as the `.command` file of the zip. Allow
+it once: click **Done**, go to **System Settings > Privacy & Security**, scroll down to **Security** and click **Open
+Anyway**, with your Mac password (or that of an administrator); the steps are in [Assistant](Assistant#installation).
+Or install it with the Terminal command, which is not blocked and does not ask for a password.
+
+**The `.command` file opens as text or says that you do not have permission.** It was downloaded outside the zip and
+lost its permission to run: download
+[asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip)
+and open the file inside it.
 
 **The installer stops with an "ERROR: ...".** It is almost always the connection: open it again, and it starts over. If it
 fails again, delete the `MonitorEO/entorno` folder of your user (on Windows, also `C:\MonitorEO-pkgs`, if it is

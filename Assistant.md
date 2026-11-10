@@ -28,7 +28,7 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
 | The results | Shown, not interpreted | The assistant reads and explains them |
 | Reports | HTML to print or save as PDF | Whatever you ask the assistant for |
 | Tools | The computation ones, the GeoTIFF downloads and the exports to Google Drive | All of them, also publishing in the viewer (administrators) |
-| Installation | An installer (double click on Windows, one command on macOS and on Ubuntu); with a model on your computer, the assistant downloads it the first time | Python package and an MCP client |
+| Installation | An installer (double click on Windows; on macOS, double click or one command in the Terminal; one command on Ubuntu); with a model on your computer, the assistant downloads it the first time | Python package and an MCP client |
 
 ## Where it computes
 
@@ -59,8 +59,11 @@ The installer does everything, with no administrator rights and no need to know 
    [Getting started](Getting-started#1-earth-engine-account-and-project). Without them, the assistant uses the
    shared account of MonitorEO.
 2. **Open the installer**:
-   - **macOS**: open the **Terminal** (press `Cmd+Space`, type *Terminal* and Return), paste this command and press
-     Return:
+   - **macOS**: choose how to install it, with a command in the Terminal or with the `.command` file. Both install
+     the same.
+
+     **With the Terminal** (nothing to allow): open the **Terminal** (press `Cmd+Space`, type *Terminal* and Return),
+     paste this command and press Return:
 
      ```bash
      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/macos/instalar.sh)"
@@ -74,6 +77,26 @@ The installer does everything, with no administrator rights and no need to know 
      <img src="images/asistente-mac-2-orden.png" width="600" alt="Step 2: in the Terminal window, paste the installation command with Cmd and V, after user@Mac ~ %, and press Return">
 
      <img src="images/asistente-mac-3-listo.png" width="600" alt="Step 3: the Terminal shows steps 1/3, 2/3 and 3/3 and ends with Done; the assistant opens in its own window and the Terminal can be closed">
+
+     **With the `.command` file, without typing anything**: download
+     [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip) and double-click it
+     (Safari unzips it by itself). Inside is **Install the MonitorEO assistant.command**, the same installer; it comes
+     in a zip so that it keeps its permission to run. Double-click it. As it is not signed, macOS does not open it
+     the first time: it warns "… Not Opened" or "Apple could not verify…". To allow it, only once:
+
+     1. Click **Done** (not **Move to Trash**).
+     2. Open the Apple menu > **System Settings** > **Privacy & Security** and scroll down to **Security**, where it
+        says that *Install the MonitorEO assistant.command* was blocked.
+     3. Click **Open Anyway** and confirm with your Mac password or Touch ID (if your user is not an administrator,
+        with the password of an administrator). The button is there for an hour after the warning: if it is not,
+        double-click the file again and go back to **Privacy & Security**.
+     4. If it asks again, click **Open Anyway**. The Terminal opens with the installer; if not, double-click the file
+        again, which is no longer blocked.
+
+     If macOS asks whether **Terminal** may access the **Downloads** folder or the **Desktop**, click **Allow**: the
+     installer is in Downloads and leaves the app on the Desktop. On macOS 14 (Sonoma) or earlier it is enough to
+     right-click (or Control-click) the file, then **Open** and **Open** again. If your Mac is managed by your
+     organization and there is no **Open Anyway**, install it with the Terminal command.
    - **Windows 10 or 11**: download
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), open it and double-click
      **Install the MonitorEO assistant.bat**. As it is not signed, Windows may warn "Windows protected your PC":
@@ -116,10 +139,8 @@ The installer does everything, with no administrator rights and no need to know 
 
 ### If it does not work this way
 
-- **macOS, without the Terminal**: download [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip), open it
-  and double-click **Install the MonitorEO assistant.command**. macOS does not let you open it the first time ("Apple could
-  not verify…"): click **Done**, go to **System Settings > Privacy & Security**, scroll down to the warning about the
-  installer and click **Open Anyway**, which asks for the password of an administrator of the Mac.
+- **macOS**: if one of the two ways does not work, try the other. If the `.command` file opens as text or says
+  that you do not have permission, it was downloaded outside the zip: download the zip and open the file inside it.
 - **Windows, if the computer does not let you open the zip** (SmartScreen or a policy of your organization): open the
   **Command Prompt** (Start menu, type *cmd* and Enter), paste this command and press Enter:
 

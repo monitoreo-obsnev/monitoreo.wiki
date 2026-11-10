@@ -26,7 +26,7 @@ pensado:
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
 | Herramientas | Las de cálculo, las descargas de GeoTIFF y las exportaciones a Google Drive | Todas, también la publicación en el visor (administradores) |
-| Instalación | Un instalador (doble clic en Windows, una orden en macOS y en Ubuntu); con un modelo de tu ordenador, el asistente lo descarga la primera vez | Paquete de Python y un cliente MCP |
+| Instalación | Un instalador (doble clic en Windows; en macOS, doble clic o una orden en el Terminal; una orden en Ubuntu); con un modelo de tu ordenador, el asistente lo descarga la primera vez | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
 
@@ -57,8 +57,11 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine). Sin ellos, el asistente usa la cuenta
    compartida de MonitorEO.
 2. **Abre el instalador**:
-   - **macOS**: abre el **Terminal** (pulsa `Cmd+Espacio`, escribe *Terminal* e Intro), pega esta orden y pulsa
-     Intro:
+   - **macOS**: elige cómo instalarlo, con una orden en el Terminal o con el archivo `.command`. Los dos instalan
+     lo mismo.
+
+     **Con el Terminal** (no hay que permitir nada): abre el **Terminal** (pulsa `Cmd+Espacio`, escribe *Terminal* e
+     Intro), pega esta orden y pulsa Intro:
 
      ```bash
      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/installer/macos/instalar.sh)"
@@ -72,6 +75,27 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      <img src="images/asistente-mac-2-orden.png" width="600" alt="Paso 2: en la ventana del Terminal se pega la orden de instalación con Cmd y V, detrás de usuario@Mac ~ %, y se pulsa Intro">
 
      <img src="images/asistente-mac-3-listo.png" width="600" alt="Paso 3: el Terminal muestra los pasos 1/3, 2/3 y 3/3 y termina con Listo; el asistente se abre en su ventana y el Terminal ya se puede cerrar">
+
+     **Con el archivo `.command`, sin escribir nada**: descarga
+     [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip) y ábrelo con doble
+     clic (Safari lo descomprime solo). Dentro está **Install the MonitorEO assistant.command**, el mismo instalador;
+     va en un zip para que no pierda el permiso de ejecutarse. Haz doble clic en él. Como no está firmado, la
+     primera vez macOS no lo abre: avisa «No se ha abierto…» o «Apple no ha podido verificar…». Para permitirlo, una
+     sola vez:
+
+     1. Pulsa **Hecho** (no **Trasladar a la Papelera**).
+     2. Abre el menú Apple > **Ajustes del Sistema** > **Privacidad y seguridad** y baja hasta **Seguridad**, donde
+        avisa de que se ha bloqueado *Install the MonitorEO assistant.command*.
+     3. Pulsa **Abrir igualmente** y confirma con tu contraseña del Mac o con Touch ID (si tu usuario no es
+        administrador, con la de un administrador). El botón sale durante una hora después del aviso: si no está,
+        haz doble clic otra vez en el archivo y vuelve a **Privacidad y seguridad**.
+     4. Si vuelve a preguntar, pulsa **Abrir igualmente**. Se abre el Terminal con el instalador; si no, haz doble
+        clic otra vez en el archivo, que ya no se bloquea.
+
+     Si macOS pregunta si **Terminal** puede acceder a la carpeta **Descargas** o al **Escritorio**, pulsa
+     **Permitir**: el instalador está en Descargas y deja la app en el Escritorio. En macOS 14 (Sonoma) o anterior
+     basta con hacer clic derecho (o Control+clic) en el archivo, **Abrir** y otra vez **Abrir**. Si tu Mac lo
+     gestiona tu organización y no aparece **Abrir igualmente**, instálalo con la orden del Terminal.
    - **Windows 10 u 11**: descarga
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), ábrelo y haz doble clic en
      **Install the MonitorEO assistant.bat**. Como no está firmado, Windows puede avisar «Windows protegió su PC»:
@@ -114,10 +138,8 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
 
 ### Si no funciona así
 
-- **macOS, sin Terminal**: descarga [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip), ábrelo
-  y haz doble clic en **Install the MonitorEO assistant.command**. macOS no lo deja abrir la primera vez («Apple no ha
-  podido verificar…»): pulsa **Hecho**, ve a **Ajustes del Sistema > Privacidad y seguridad**, baja hasta el aviso del
-  instalador y pulsa **Abrir igualmente**, que pide la contraseña de un administrador del Mac.
+- **macOS**: si una de las dos formas no funciona, prueba la otra. Si el archivo `.command` se abre como texto o
+  dice que no tienes permiso, es que se descargó fuera del zip: descarga el zip y abre el archivo que lleva dentro.
 - **Windows, si el ordenador no deja abrir el zip** (SmartScreen o una política de tu organización): abre el
   **Símbolo del sistema** (menú Inicio, escribe *cmd* e Intro), pega esta orden y pulsa Intro:
 
