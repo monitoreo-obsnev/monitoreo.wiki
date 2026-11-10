@@ -33,6 +33,8 @@ JavaScript): el mismo cálculo da el mismo resultado en todas. Todo se calcula e
 [Google Earth Engine](https://earthengine.google.com) con la cuenta de cada usuario (la app, con la de MonitorEO), sin
 servidor propio ni coste para el uso no comercial.
 
+**Novedades.** Lo que trae cada versión está en el [registro de cambios](https://github.com/monitoreo-obsnev/monitoreo#changelog) (en inglés), al final del README.
+
 ## Qué se puede hacer
 
 Sobre un área protegida, una ecorregión, un rectángulo, un punto o tus propias capas, con las variables de satélite

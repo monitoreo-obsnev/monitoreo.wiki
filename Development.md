@@ -21,12 +21,16 @@ same path:
    the help is regenerated with roxygen2. If the catalog changed, the Earth Engine app is rebuilt with `gee/build.py`;
    the test `test_app_has_the_catalog` warns if not.
 4. **The wiki**, in the Spanish and English pages, on a wiki branch with the same name.
-5. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
+5. **The changelog**, at the end of `README.md`: what users notice goes, in English, under `### Unreleased`, one line
+   per change with the tools it reaches: `- **QGIS plugin, Earth Engine app**: <what users get>.`, or
+   `- **Assistant** (fix): <the error that no longer happens>.` for a fix. The next version gives it its heading.
+   `.github/changelog.py` has the format and the names of the tools; `tests/test_changelog.py` checks it.
+6. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
    tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
-6. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
+7. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
    checked. Whoever opened it merges it when it is ready (`gh pr merge <n> --merge --delete-branch`); nothing is
    pushed to `main` directly. Right after, the wiki branch is merged into its `master` and pushed.
-7. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
+8. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
    branch on GitHub when its pull request is merged. Locally, delete them with `git branch -d <branch>` (it does not
    delete an unmerged branch), the wiki branch too. With `git config fetch.prune true`, `git fetch` forgets the
    branches deleted on GitHub.
@@ -44,7 +48,9 @@ The checker looks at:
 - that the work is on a branch, and that it merges into `origin/main` without conflicts;
 - the references, the data and the UDUNITS units of every variable;
 - that the Earth Engine app, the wiki (with `--wiki`) and the help of the tools know the new variables;
-- the R help, `.zenodo.json` and the versions.
+- the R help, `.zenodo.json` and the versions;
+- the changelog of the README: its format, its last release against the versions of the files and, if the branch
+  changes what users get, that it has its lines.
 
 Claude asks before pushing a branch, opening or merging a pull request, updating the Earth Engine app in the Code
 Editor or deploying the broker of the shared account. After each merge it pushes the wiki and, if
@@ -244,9 +250,15 @@ gets a single version, after the last:
 1. A branch `release-<plugin version>` from an up-to-date `origin/main`, with a single commit that raises both
    versions by one patch step: the plugin's, `version=` in `qgis/monitoreo_qgis/metadata.txt`, and the package's, in
    `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION` (the three the same; see
-   [Python and R packages](#python-and-r-packages)). Subject of the commit:
+   [Python and R packages](#python-and-r-packages)). The same commit gives the version its lines in the changelog of
+   `README.md`: `### Unreleased` becomes the heading of the version,
+   `### [v<plugin version>](https://github.com/monitoreo-obsnev/monitoreo/releases/tag/v<plugin version>) · <date> · package <package version>`,
+   after checking its lines against what was merged since the last tag (`git log --oneline <tag>..origin/main`).
+   Subject of the commit:
    `monitoreo <package version> and QGIS plugin <plugin version>: <what users get>`.
-2. Check what the workflows will check: the offline tests, `python qgis/build_plugin.py` (with `bandit` and
+2. Check what the workflows will check: the offline tests (`tests/test_changelog.py` fails if the changelog does not
+   have the new version), `python .github/changelog.py notes v<version>` (the notes the release will have on GitHub),
+   `python qgis/build_plugin.py` (with `bandit` and
    `detect-secrets` installed it runs the same security scan as plugins.qgis.org) and that `metadata.txt` has no `%`.
 3. Open the pull request of the release against `main`, like any other change, and merge it when it is ready.
    Nothing is pushed directly to `main`.
@@ -254,8 +266,10 @@ gets a single version, after the last:
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` and `git push origin v0.3.16`. The workflow creates the release.
    Claude always tags it this way. It is also valid to publish it on GitHub (*Releases > Draft a new release*, new tag
    on that commit, *Publish release*), but GitHub then makes a lightweight tag, without author or message.
-5. A few minutes later, the workflow `.github/workflows/qgis-plugin.yml` (*Actions* tab) builds the zip on GitHub,
-   attaches it to the release and, if the repository has the secret `QGIS_PLUGINS_TOKEN`, uploads it to
+5. A few minutes later, the workflow `.github/workflows/qgis-plugin.yml` (*Actions* tab) builds the zip on GitHub
+   (its `metadata.txt` carries the changelog of the last versions, which the plugin manager of QGIS shows), writes the
+   notes of the release from its lines of the changelog, attaches the zip and, if the repository has the secret
+   `QGIS_PLUGINS_TOKEN`, uploads it to
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), where it goes through the security analysis
    and the approval before being published. It fails if the tag does not match `version=` (`0.2` and `v0.2.0` are valid
    for `0.2.0`). The workflow `installers.yml` attaches the installers of the assistant, and Zenodo archives the release

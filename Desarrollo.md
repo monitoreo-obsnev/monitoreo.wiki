@@ -21,12 +21,18 @@ siguen el mismo camino:
    roxygen de R, la ayuda se regenera con roxygen2. Si cambió el catálogo, la app de Earth Engine se rehace con
    `gee/build.py`; la prueba `test_app_has_the_catalog` avisa si no.
 4. **La wiki**, en las páginas en español y en inglés, en una rama de la wiki con el mismo nombre.
-5. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
+5. **El registro de cambios** (*changelog*), al final del `README.md`: lo que notan los usuarios va, en inglés, bajo
+   `### Unreleased`, una línea por cambio con las herramientas a las que llega:
+   `- **QGIS plugin, Earth Engine app**: <lo que reciben los usuarios>.`, o
+   `- **Assistant** (fix): <el error que ya no ocurre>.` para un error corregido. La versión siguiente le pone su
+   título. `.github/changelog.py` tiene el formato y los nombres de las herramientas; `tests/test_changelog.py` lo
+   comprueba.
+6. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
    pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
-6. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
+7. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
    comprobado. Lo fusiona quien lo abrió cuando está listo (`gh pr merge <n> --merge --delete-branch`); a `main` no
    se sube nada directamente. Justo después, la rama de la wiki se fusiona en su `master` y se sube.
-7. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
+8. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
    de GitHub al fusionar su pull request. En local se borran con `git branch -d <rama>` (no borra una rama sin
    fusionar), igual que la de la wiki. Con `git config fetch.prune true`, `git fetch` olvida las ramas borradas en
    GitHub.
@@ -44,7 +50,9 @@ El comprobador mira:
 - que se trabaja en una rama y que se fusiona con `origin/main` sin conflictos;
 - las referencias, los datos y las unidades UDUNITS de cada variable;
 - que la app de Earth Engine, la wiki (con `--wiki`) y la ayuda de las herramientas conocen las variables nuevas;
-- la ayuda de R, `.zenodo.json` y las versiones.
+- la ayuda de R, `.zenodo.json` y las versiones;
+- el registro de cambios del README: su formato, su última versión frente a las de los ficheros y, si la rama cambia
+  lo que reciben los usuarios, que tenga sus líneas.
 
 Claude pide permiso antes de subir una rama, de abrir o fusionar un pull request, de actualizar la app de Earth Engine
 en el Code Editor o de desplegar el intermediario de la cuenta compartida. Tras cada fusión sube la wiki y, si
@@ -243,9 +251,15 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
 1. Una rama `release-<versión del complemento>` desde `origin/main` al día, con un solo commit que sube un paso de
    parche las dos versiones: la del complemento, `version=` en `qgis/monitoreo_qgis/metadata.txt`, y la del paquete,
    en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION` (las tres iguales; ver
-   [Paquetes de Python y R](#paquetes-de-python-y-r)). Asunto del commit:
+   [Paquetes de Python y R](#paquetes-de-python-y-r)). El mismo commit da a la versión sus líneas en el registro de
+   cambios del `README.md`: `### Unreleased` pasa a ser el título de la versión,
+   `### [v<versión del complemento>](https://github.com/monitoreo-obsnev/monitoreo/releases/tag/v<versión del complemento>) · <fecha> · package <versión del paquete>`,
+   tras comprobar sus líneas frente a lo fusionado desde la última etiqueta (`git log --oneline <etiqueta>..origin/main`).
+   Asunto del commit:
    `monitoreo <versión del paquete> and QGIS plugin <versión del complemento>: <lo que reciben los usuarios>`.
-2. Comprueba lo que comprobarán los flujos: las pruebas sin conexión, `python qgis/build_plugin.py` (con `bandit` y
+2. Comprueba lo que comprobarán los flujos: las pruebas sin conexión (`tests/test_changelog.py` falla si el registro
+   de cambios no tiene la versión nueva), `python .github/changelog.py notes v<versión>` (las notas que tendrá la
+   release en GitHub), `python qgis/build_plugin.py` (con `bandit` y
    `detect-secrets` instalados hace el mismo análisis de seguridad que plugins.qgis.org) y que `metadata.txt` no tenga
    ningún `%`.
 3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y fusiónalo cuando esté listo.
@@ -254,8 +268,10 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` y `git push origin v0.3.16`. El flujo crea la release. Claude la
    etiqueta siempre así. También vale publicarla en GitHub (*Releases > Draft a new release*, etiqueta nueva sobre ese
    commit, *Publish release*), pero GitHub crea entonces una etiqueta ligera, sin autor ni mensaje.
-5. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub,
-   lo adjunta a la release y, si el repositorio tiene el secreto `QGIS_PLUGINS_TOKEN`, lo sube a
+5. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub
+   (su `metadata.txt` lleva el registro de cambios de las últimas versiones, que muestra el gestor de complementos de
+   QGIS), escribe las notas de la release con sus líneas del registro de cambios, adjunta el zip y, si el repositorio
+   tiene el secreto `QGIS_PLUGINS_TOKEN`, lo sube a
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), donde pasa el análisis de seguridad y la
    aprobación antes de publicarse. Falla si la etiqueta no coincide con `version=` (`0.2` y `v0.2.0` valen para
    `0.2.0`). El flujo `installers.yml` adjunta los instaladores del asistente, y Zenodo archiva la release como una
