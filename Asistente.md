@@ -279,6 +279,11 @@ abierto.
 La ventana tiene dos partes: a la izquierda, la **conversación**; a la derecha, los **resultados**, con el mapa
 arriba. En una ventana estrecha, las dos partes van en pestañas (**Conversation** y **Results**).
 
+Arriba a la derecha, **Suggest a change or report an error** (Sugerir un cambio o informar de un error) muestra dos
+enlaces, que ya llevan el asistente y su versión: un issue nuevo en GitHub (público, con una cuenta de GitHub; puedes
+pegar pantallazos y seguir la respuesta) o el formulario anónimo (sin cuenta, nombre ni correo; los pantallazos, como
+enlace). Ver [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio).
+
 Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o pulsa uno de los ejemplos. Más ejemplos:
 
 - *"¿Qué sensor me conviene para seguir la vegetación de una finca pequeña desde 2015?"* (consejo, sin calcular)
@@ -408,8 +413,10 @@ asistente los pide otra vez solo.
 **Create report** reúne los resultados marcados con **In the report** (también las vistas del mapa y las series de
 un píxel que hayas guardado): pide un título, lo guarda en
 `~/MonitorEO/informes` y lo abre en el navegador. Es un solo archivo HTML, con las gráficas y los mapas dentro, que
-se puede mover, enviar o abrir sin conexión. Para el PDF: **Print or save as PDF** y, como destino, **Guardar como PDF**
-(desactiva «Encabezados y pies de página» en las opciones del diálogo del navegador).
+se puede mover, enviar o abrir sin conexión. Para el PDF no hace falta ninguna impresora, ni una impresora PDF: pulsa
+**Print or save as PDF** y, como destino, **Guardar como PDF**, que traen todos los navegadores (en Safari, el menú
+**PDF** de abajo del diálogo > **Guardar como PDF**). Desactiva «Encabezados y pies de página» en las opciones del
+diálogo del navegador.
 
 Cada resultado lleva su ficha (cómo se calculó), la gráfica o el mapa y la llamada de Python que lo reproduce. La
 tabla de valores solo va si marcas **Table in the report** en su tarjeta (las largas, en un anexo al final); los
