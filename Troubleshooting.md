@@ -115,8 +115,9 @@ lost its permission to run: download
 [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip)
 and open the file inside it.
 
-**On macOS, the installer stops with "Operation not permitted" on the Desktop.** You clicked **Don't Allow** when macOS
-asked whether **Terminal** may access your Desktop folder, and it does not ask again. Go to **System Settings > Privacy
+**On macOS, the installer stops with "ERROR: the Terminal may not access the Desktop…"** (or, in earlier versions of
+the installer, with "Operation not permitted" on the Desktop). You clicked **Don't Allow** when macOS asked whether
+**Terminal** may access your Desktop folder, and it does not ask again. Go to **System Settings > Privacy
 & Security > Files & Folders > Terminal**, turn on **Desktop** (and **Downloads**, if you use the `.command` file) and
 open the installer again.
 

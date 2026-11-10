@@ -116,8 +116,9 @@ permiso de ejecutarse: descarga
 [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip)
 y abre el archivo que lleva dentro.
 
-**En macOS, el instalador se para con «Operation not permitted» en el Escritorio.** Pulsaste **No permitir** cuando
-macOS preguntó si **Terminal** puede acceder a tu carpeta Escritorio, y ya no lo vuelve a preguntar. Ve a **Ajustes del
+**En macOS, el instalador se para con «ERROR: the Terminal may not access the Desktop…»** (o, en versiones
+anteriores del instalador, con «Operation not permitted» en el Escritorio). Pulsaste **No permitir** cuando macOS
+preguntó si **Terminal** puede acceder a tu carpeta Escritorio, y ya no lo vuelve a preguntar. Ve a **Ajustes del
 Sistema > Privacidad y seguridad > Archivos y carpetas > Terminal**, activa **Escritorio** (y **Descargas**, si usas el
 archivo `.command`) y abre otra vez el instalador.
 
