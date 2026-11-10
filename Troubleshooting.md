@@ -4,8 +4,9 @@
 
 ## Report an error or suggest a change
 
-If something does not work, or you miss a variable or an option, tell us in one of two ways (the assistant, the
-QGIS plugin and the Earth Engine app have the button **Suggest a change or report an error**, which fills in the tool and its version):
+Found a bug, or have feedback or a suggestion? If something does not work, or you miss a variable or an option, tell
+us in one of two ways (the assistant, the QGIS plugin and the Earth Engine app have the button **Suggest a change or
+report an error**, which fills in the tool and its version):
 
 - **[An issue on GitHub](https://github.com/monitoreo-obsnev/monitoreo/issues/new/choose)**: public, with a GitHub account. Choose *Report an error* or *Suggest a change*;
   you can paste or drag screenshots, and you will see our answer.

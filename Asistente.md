@@ -411,9 +411,9 @@ asistente los pide otra vez solo.
 un píxel que hayas guardado): pide un título, lo guarda en
 `~/MonitorEO/informes` y lo abre en el navegador. Es un solo archivo HTML, con las gráficas y los mapas dentro, que
 se puede mover, enviar o abrir sin conexión. Para el PDF no hace falta ninguna impresora, ni una impresora PDF: pulsa
-**Print or save as PDF** y, como destino, **Guardar como PDF**, que traen todos los navegadores (en Firefox, **Guardar
-en PDF**; en Safari, el menú **PDF** de abajo del diálogo > **Guardar como PDF**). Desactiva «Encabezados y pies de
-página» en las opciones del diálogo del navegador.
+**Print or save as PDF** y, como destino, **Guardar como PDF**, que traen todos los navegadores (en Safari, el menú
+**PDF** de abajo del diálogo > **Guardar como PDF**). Desactiva «Encabezados y pies de página» en las opciones del
+diálogo del navegador.
 
 Cada resultado lleva su ficha (cómo se calculó), la gráfica o el mapa y la llamada de Python que lo reproduce. La
 tabla de valores solo va si marcas **Table in the report** en su tarjeta (las largas, en un anexo al final); los
