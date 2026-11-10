@@ -4,9 +4,9 @@
 
 ## Informar de un error o sugerir un cambio
 
-Si algo no funciona, o echas en falta una variable o una opción, cuéntanoslo de una de estas dos formas (el complemento
-de QGIS y la app de Earth Engine tienen el botón **Suggest a change or report an error**, que rellena la herramienta y
-su versión):
+¿Has encontrado un fallo (un *bug*) o tienes un comentario o una sugerencia? Si algo no funciona, o echas en falta
+una variable o una opción, cuéntanoslo de una de estas dos formas (el asistente, el complemento de QGIS y la app de
+Earth Engine tienen el botón **Suggest a change or report an error**, que rellena la herramienta y su versión):
 
 - **[Un issue en GitHub](https://github.com/monitoreo-obsnev/monitoreo/issues/new/choose)**: público, con una cuenta de GitHub. Elige *Report an error* o *Suggest a change*;
   puedes pegar o arrastrar pantallazos y verás nuestra respuesta.

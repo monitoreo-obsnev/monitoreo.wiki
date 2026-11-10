@@ -279,6 +279,11 @@ the one that is open.
 The window has two parts: on the left, the **conversation**; on the right, the **results**, with the map at the top. In
 a narrow window, the two parts are in tabs (**Conversation** and **Results**).
 
+At the top right, **Suggest a change or report an error** shows two links, already filled with the assistant and its
+version: a new issue on GitHub (public, with a GitHub account; you can paste screenshots and follow the answer) or the
+anonymous form (no account, no name and no email; screenshots as a link). See
+[Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change).
+
 Type in the box at the bottom (Enter to send, Shift+Enter for another line) or click one of the examples. More examples:
 
 - *"Which sensor suits me to follow the vegetation of a small farm since 2015?"* (advice, no computation)
@@ -407,8 +412,9 @@ assistant asks for them again by itself.
 **Create report (N)** gathers the results marked **In the report** (also the map views and the series of a pixel that you
 saved): it asks for a title, saves it in
 `~/MonitorEO/informes` and opens it in the browser. It is a single HTML file, with the charts and maps inside, that can
-be moved, sent or opened offline. For the PDF: **Print or save as PDF** and, as destination, **Save as PDF**
-(turn off "Headers and footers" in the options of the browser's dialog).
+be moved, sent or opened offline. The PDF needs no printer, nor a PDF printer: click **Print or save as PDF** and, as
+the destination, **Save as PDF**, which every browser has (in Firefox, **Save to PDF**; in Safari, the menu **PDF** at
+the bottom of the dialog > **Save as PDF**). Turn off "Headers and footers" in the options of the browser's dialog.
 
 Each result has its sheet (how it was computed), the chart or the map and the Python call that reproduces it. The
 table of values is only included if you check **Table in the report** in its card (the long ones, in an appendix at
