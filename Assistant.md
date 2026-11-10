@@ -28,7 +28,7 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
 | The results | Shown, not interpreted | The assistant reads and explains them |
 | Reports | HTML to print or save as PDF | Whatever you ask the assistant for |
 | Tools | The computation ones, the GeoTIFF downloads and the exports to Google Drive | All of them, also publishing in the viewer (administrators) |
-| Installation | An installer (double click on Windows; on macOS, double click or one command in the Terminal; one command on Ubuntu); with a model on your computer, the assistant downloads it the first time | Python package and an MCP client |
+| Installation | An installer (double click on Windows; on macOS, double click or one command in the Terminal; one command on Ubuntu); with the model of MonitorEO, nothing more to download; with a model on your computer (optional), the assistant downloads it the first time | Python package and an MCP client |
 
 ## Where it computes
 
@@ -114,12 +114,12 @@ The installer does everything, with no administrator rights and no need to know 
    A window opens that tells you what it is doing. It downloads and installs Python, Earth Engine, GDAL and MonitorEO in
    the `MonitorEO` folder of your user (about 0.2 GB to download and 1 GB on disk, and on Windows 0.3 and 1.7 GB; on a Mac, one minute). You do not
    have to type anything.
-4. When it finishes, the assistant opens in its own window, and **MonitorEO Assistant** is left on the **Desktop** (an
+3. When it finishes, the assistant opens in its own window, and **MonitorEO Assistant** is left on the **Desktop** (an
    app on macOS, a shortcut on Windows and on Ubuntu, where it is also among the applications: press the Super key
    and type *MonitorEO*) to open it again with a double click, with no Terminal or console. The
-   installer window can be closed. To close the assistant, close its window (or, on macOS, `Cmd+Q`): the engine of the
-   models closes too. If it is computing, it asks first, because the computation would be lost.
-5. In **Settings**, the first time:
+   installer window can be closed. To close the assistant, close its window (or, on macOS, `Cmd+Q`); with a model on
+   your computer, its engine closes too. If it is computing, it asks first, because the computation would be lost.
+4. In **Settings**, the first time:
    - **Earth Engine account**: if you do nothing, the assistant computes with the shared account of MonitorEO. To
      compute with your own (and export to Google Drive), click **Use my Google account**, which opens the browser to
      sign in as `earthengine authenticate` does (once per computer; it also works for QGIS, Python, R and the MCP), and
@@ -128,14 +128,16 @@ The installer does everything, with no administrator rights and no need to know 
      With your account, **Change account** signs in with another one and **Log out** signs your Google account out of
      Earth Engine on this computer (it revokes its permission and deletes its credentials, also for QGIS, Python, R,
      the command line and `earthengine`): the assistant goes back to the shared account.
-   - **Language model**: click **Install**. The assistant downloads the model (`qwen3:8b`, about 5 GB) and the engine
-     that runs it, Ollama (0.2 GB on macOS and 1.5 GB on Windows and Linux).
+   - **Language model**: nothing to do. By default it is **The model of MonitorEO, in the cloud: nothing to
+     install**, which downloads nothing and says "✓ ready". A model on your computer (Ollama) is optional and answers
+     worse; if you choose one, it has to be downloaded the first time (see [Which model](#which-model)).
 
    When everything is ready, Settings folds and says "· all ready". It is saved in `~/MonitorEO/assistant.json`.
 
-> **The first time, about 5 GB have to be downloaded** (5.4 GB on macOS and 6.7 GB on Windows and Linux, with the
-> engine), so a good connection helps. **It happens only the first time**: afterwards the assistant starts without
-> downloading anything, except the MonitorEO updates, which are small.
+> **With the model of MonitorEO, the default one, nothing more has to be downloaded**: the assistant starts without
+> downloading anything, except the MonitorEO updates, which are small. **Only a model on your computer (Ollama), which
+> is optional, needs a download of about 5 GB** (5.4 GB on macOS and 6.7 GB on Windows and Linux, with its engine),
+> once, when you choose it: a good connection helps.
 
 ### If it does not work this way
 

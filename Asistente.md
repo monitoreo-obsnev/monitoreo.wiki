@@ -26,7 +26,7 @@ pensado:
 | Los resultados | Se muestran, sin interpretar | El asistente los lee y los explica |
 | Informes | HTML para imprimir o guardar en PDF | Lo que pidas al asistente |
 | Herramientas | Las de cálculo, las descargas de GeoTIFF y las exportaciones a Google Drive | Todas, también la publicación en el visor (administradores) |
-| Instalación | Un instalador (doble clic en Windows; en macOS, doble clic o una orden en el Terminal; una orden en Ubuntu); con un modelo de tu ordenador, el asistente lo descarga la primera vez | Paquete de Python y un cliente MCP |
+| Instalación | Un instalador (doble clic en Windows; en macOS, doble clic o una orden en el Terminal; una orden en Ubuntu); con el modelo de MonitorEO, nada más que descargar; con uno de tu ordenador (opcional), el asistente lo descarga la primera vez | Paquete de Python y un cliente MCP |
 
 ## Dónde se calcula
 
@@ -113,12 +113,13 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    Se abre una ventana que va contando lo que hace. Descarga e instala Python, Earth Engine, GDAL y MonitorEO en la
    carpeta `MonitorEO` de tu usuario (unos 0,2 GB de descarga y 1 GB en disco, y en Windows 0,3 y 1,7 GB; en un Mac, un minuto). No hay que
    escribir nada.
-4. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **MonitorEO Assistant** (una
+3. Al terminar se abre el asistente en su ventana, y en el **Escritorio** queda **MonitorEO Assistant** (una
    app en macOS, un acceso directo en Windows y en Ubuntu, donde está también entre las aplicaciones: pulsa la tecla
    Super y escribe *MonitorEO*) para abrirlo otra vez con doble clic, sin Terminal ni consola. La
-   ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana (o, en macOS, `Cmd+Q`): se
-   cierra también el motor de los modelos. Si está calculando, antes pregunta, porque el cálculo se perdería.
-5. En **Settings** (Configuración), la primera vez:
+   ventana del instalador ya se puede cerrar. Para cerrar el asistente, cierra su ventana (o, en macOS, `Cmd+Q`); con
+   un modelo de tu ordenador, se cierra también su motor. Si está calculando, antes pregunta, porque el cálculo se
+   perdería.
+4. En **Settings** (Configuración), la primera vez:
    - **Earth Engine account**: sin hacer nada, el asistente calcula con la cuenta compartida de MonitorEO. Para
      calcular con la tuya (y exportar a Google Drive), pulsa **Use my Google account**, que abre el navegador
      para iniciar sesión como `earthengine authenticate` (una vez por ordenador; vale también para QGIS, Python, R y
@@ -127,14 +128,17 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      **Save**. Con tu cuenta, **Change account** inicia sesión con otra y **Log out** cierra la sesión de tu cuenta
      de Google en Earth Engine en este ordenador (revoca su permiso y borra sus credenciales, también para QGIS,
      Python, R, la línea de comandos y `earthengine`): el asistente vuelve a la cuenta compartida.
-   - **Language model**: pulsa **Install**. El asistente descarga el modelo (`qwen3:8b`, unos 5 GB) y el motor
-     que lo hace funcionar, Ollama (0,2 GB en macOS y 1,5 GB en Windows y Linux).
+   - **Language model**: no hay que hacer nada. Por defecto es **The model of MonitorEO, in the cloud: nothing to
+     install** (el modelo de MonitorEO, en la nube), que no descarga nada y dice «✓ ready». Un modelo de tu
+     ordenador (Ollama) es opcional y responde peor; si lo eliges, hay que descargarlo la primera vez (ver
+     [Qué modelo](#qué-modelo)).
 
    Cuando está todo, **Settings** se pliega y dice «· all ready». Se guarda en `~/MonitorEO/assistant.json`.
 
-> **La primera vez hay que descargar unos 5 GB** (5,4 GB en macOS y 6,7 GB en Windows y Linux, con el motor), así que
-> conviene una buena conexión. **Solo ocurre la primera vez**: después el asistente arranca sin descargar nada, salvo
-> las actualizaciones de MonitorEO, que son pequeñas.
+> **Con el modelo de MonitorEO, el de por defecto, no hay que descargar nada más**: el asistente arranca sin descargar
+> nada, salvo las actualizaciones de MonitorEO, que son pequeñas. **Solo un modelo de tu ordenador (Ollama), que es
+> opcional, necesita descargar unos 5 GB** (5,4 GB en macOS y 6,7 GB en Windows y Linux, con su motor), una sola vez,
+> al elegirlo: para él conviene una buena conexión.
 
 ### Si no funciona así
 
