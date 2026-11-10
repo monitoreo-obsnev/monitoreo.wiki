@@ -60,9 +60,10 @@ The installer does everything, with no administrator rights and no need to know 
    shared account of MonitorEO.
 2. **Open the installer**:
    - **macOS**: choose how to install it, with a command in the Terminal or with the `.command` file. Both install
-     the same.
+     the same. With either, if macOS asks whether **Terminal** may access files in your **Desktop** folder (or, with
+     the `.command` file, in **Downloads**), click **Allow**: the installer leaves the app on the Desktop.
 
-     **With the Terminal** (nothing to allow): open the **Terminal** (press `Cmd+Space`, type *Terminal* and Return),
+     **With the Terminal** (nothing to allow in Privacy & Security): open the **Terminal** (press `Cmd+Space`, type *Terminal* and Return),
      paste this command and press Return:
 
      ```bash
@@ -87,16 +88,15 @@ The installer does everything, with no administrator rights and no need to know 
      1. Click **Done** (not **Move to Trash**).
      2. Open the Apple menu > **System Settings** > **Privacy & Security** and scroll down to **Security**, where it
         says that *Install the MonitorEO assistant.command* was blocked.
-     3. Click **Open Anyway** and confirm with your Mac password or Touch ID (if your user is not an administrator,
-        with the password of an administrator). The button is there for an hour after the warning: if it is not,
-        double-click the file again and go back to **Privacy & Security**.
-     4. If it asks again, click **Open Anyway**. The Terminal opens with the installer; if not, double-click the file
-        again, which is no longer blocked.
+     3. Click **Open Anyway**. The button is there for an hour after the warning: if it is not, double-click the file
+        again and go back to **Privacy & Security**.
+     4. macOS asks again whether you want to open it: click **Open Anyway** again and, when it asks, confirm with your
+        Mac password or Touch ID (if your user is not an administrator, with the password of an administrator). The
+        Terminal opens with the installer; if not, double-click the file again, which is no longer blocked.
 
-     If macOS asks whether **Terminal** may access the **Downloads** folder or the **Desktop**, click **Allow**: the
-     installer is in Downloads and leaves the app on the Desktop. On macOS 14 (Sonoma) or earlier it is enough to
-     right-click (or Control-click) the file, then **Open** and **Open** again. If your Mac is managed by your
-     organization and there is no **Open Anyway**, install it with the Terminal command.
+     On macOS 14 (Sonoma) or earlier it is enough to right-click (or Control-click) the file, then **Open** and
+     **Open** again. If your Mac is managed by your organization and there is no **Open Anyway**, install it with the
+     Terminal command.
    - **Windows 10 or 11**: download
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), open it and double-click
      **Install the MonitorEO assistant.bat**. As it is not signed, Windows may warn "Windows protected your PC":
