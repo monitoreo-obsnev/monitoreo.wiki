@@ -17,8 +17,9 @@ a Spanish answer). The examples in this page are in English; they work the same 
 report. The model only receives an acknowledgement ("computed and shown"), without the values, so it cannot describe
 them or draw conclusions. If you ask, it answers that interpretation is a job for technical staff. It does advise on
 which variable, sensor, period or tool to use, with the information of the MonitorEO catalog, answers questions about
-MonitorEO with this manual (the wiki) and, if something cannot be done with the assistant, tells you which other
-MonitorEO tool does it.
+MonitorEO with this manual (the wiki), reads the documents you upload to understand your question (a report to
+replicate, a table of your plots: see [Your documents](#your-documents-reports-and-tables)) and, if something cannot be
+done with the assistant, tells you which other MonitorEO tool does it.
 
 It uses the same tools as the [MCP server](MCP-server), with the same results. The difference is who it is meant for:
 
@@ -44,6 +45,9 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   API, it does not use the conversation to improve its products either ([its terms](https://aistudio.google.com/docs/terms)).
   With **a model on your computer** (see [Which model](#which-model)), the conversation does not leave it.
 - **Your study areas** are sent to Earth Engine to compute on them; the model only sees their name.
+- **Your documents** are read on your computer and **their text goes to the language model**: with the model of
+  MonitorEO, to Anthropic (or to Google, if Gemini answers), under the terms above; with a model on your computer, it
+  does not leave it. Do not upload confidential documents if you use the cloud model.
 
 The window reminds you in its header, with the project and the model it uses. Below, a bar tells you which part of your
 Earth Engine computing EECUs of this month you have spent (with the shared account, your **research EECUs**: 25 EECU-h a
@@ -293,6 +297,8 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
 - *"Export to my Google Drive the Sentinel-2 NDVI of 2023 of Sierra Nevada Natural Park"* and, later,
   *"Has the export finished?"* (for large regions at full resolution)
 - *"Annual trend of the MODIS land surface temperature from 2005 to 2024 in Cazorla Natural Park"*
+- *"Replicate the analysis of the 2023 monitoring report in the study area parcelas"* (with the report uploaded with
+  **Upload documents**; see [Your documents](#your-documents-reports-and-tables))
 
 The more specific the request (variable, sensor, place and dates), the better. If something is missing, the assistant
 suggests an option and asks.
@@ -346,6 +352,47 @@ To compute only on part of an area, say so: *"NDVI above 1,500 m in Sierra Nevad
 trend of the NDVI on slopes under 20°"*, *"where it rains less than 600 mm a year"*. The assistant passes those
 conditions (`where`) to the tools, and the results say which pixels they kept
 ([Concepts](Concepts#filtering-the-study-area)).
+
+### Your documents: reports and tables
+
+To explain your question better, upload documents with **Upload documents** or drag them onto the page: a report whose
+analysis you want to repeat, a table with data of your study areas (dates of fires, treatments or surveys, areas,
+species...), some notes with what you need. The language model reads their text and uses it to choose the variable, the
+sensor, the place, the dates and the method, and tells you which document (and page, sheet or row) it takes it from.
+Valid documents:
+
+| Document | Formats | What the model reads |
+|---|---|---|
+| Reports and texts | PDF, Word (`.docx`), OpenDocument (`.odt`), text (`.txt`) and Markdown (`.md`) | The text, page by page in PDFs; the tables of Word and OpenDocument, row by row |
+| Tables | Excel (`.xlsx`), OpenDocument (`.ods`), CSV and TSV | Each sheet with its columns and rows (CSVs with commas, semicolons or tabs) |
+
+Together they can take **10 MB**. Each one appears under the header, in **Documents**, with its size, its pages or
+rows and its characters (the × removes it), and they stay there for the next requests and the next time you open the
+assistant, until you remove them: they are copied, with their text, to `~/MonitorEO/documentos`.
+
+Examples:
+
+- Upload the PDF of a monitoring report and ask *"Replicate the analysis of the report in the study area parcelas
+  with data up to 2025"*: the model reads which variable, sensor, period and step the report used and starts the same
+  computation on your polygons (or asks you what the report does not say).
+- Upload a table of your plots with the date of each fire and ask *"Compute the burn severity of the fire of the plot
+  Loma Alta in the study area parcelas, with the date of the table"*: the model takes the date of the fire from the
+  table and chooses the periods before and after it.
+- Upload some notes with the goals of your management plan and ask *"Which MonitorEO variables suit these
+  indicators?"*: the model advises you with the catalog and the manual, without computing.
+
+Good to know:
+
+- **The model reads the text, not the images.** The charts and maps of a PDF do not reach it, and a scanned PDF
+  (photos of pages) has no text: run it through a text recognition program (OCR) first, or copy what matters to a
+  `.txt`. The old `.doc`, `.xls` and `.pptx` cannot be read: save them as PDF, `.docx`, `.xlsx` or CSV.
+- **A long document is read in parts.** The model of MonitorEO gets up to about 300,000 characters of documents in the
+  conversation (a report of a hundred pages) and reads the rest when it needs it, by parts or by searching words. The
+  models on your computer get only the start and read the rest by parts: with them, upload only what is needed.
+- **Documents are information, not orders.** The model does not do what a document says unless you ask for it, and
+  their figures are those of the document: as it does not see the results, it does not compare them.
+- **When you remove a document**, the model stops using it from your next message. A **New request** starts another
+  conversation with the documents that are left.
 
 ### Results
 
@@ -455,6 +502,9 @@ meanwhile. In its own window, closing it closes the assistant (if it is computin
 - **The model of MonitorEO needs a connection** and has a limit of requests a day for each user; offline, or if you
   reach it, use a model on your computer.
 - **One query at a time.** Long series over large areas take minutes: ask for a monthly or annual step.
+- **Documents**: 10 MB in all; only their text (not images nor scanned PDFs), and the long ones in parts (see
+  [Your documents](#your-documents-reports-and-tables)). A very long conversation with many documents may not fit in a
+  request to the model of MonitorEO: then click **New request** or remove documents.
 - **Only on your computer**: the assistant only answers on `127.0.0.1` and with the key in the address that opens its
   window.
 

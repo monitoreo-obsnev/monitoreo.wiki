@@ -184,6 +184,12 @@ asistente los pide otra vez al moverte por el mapa. Si sigue sin verse, pide de 
 **Una capa no se puede leer.** Tiene que tener polígonos y un sistema de coordenadas (el `.prj` de un shapefile, que
 va dentro del `.zip`). Leer capas necesita GDAL: usa el entorno de conda.
 
+**Un documento no se puede leer.** El mensaje dice por qué: un PDF escaneado no tiene texto (pásalo por OCR o copia lo
+importante a un `.txt`); un PDF con contraseña, guárdalo sin ella; los `.doc`, `.xls` y `.pptx` antiguos, guárdalos como
+PDF, `.docx`, `.xlsx` o CSV. Los PDF necesitan el paquete `pypdf`, que el asistente instala al actualizarse: si dice que
+falta, ciérralo y ábrelo otra vez. Si los documentos superan los 10 MB, quita alguno (× en **Documents**). Ver
+[Tus documentos](Asistente#tus-documentos-informes-y-tablas).
+
 **El asistente se equivoca de área o de opciones.** Mira **How it is computed** en la tarjeta del resultado y pídele
 que lo repita con lo correcto (por ejemplo, el WDPA del área que quieres); pulsar el área en la lista de «Protected areas named...»
 evita la mayoría de las confusiones.

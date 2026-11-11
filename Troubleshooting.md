@@ -183,6 +183,12 @@ asks for them again when you move around the map. If it is still not visible, as
 **A layer cannot be read.** It must have polygons and a coordinate system (the `.prj` of a shapefile, which goes inside
 the `.zip`). Reading layers needs GDAL: use the conda environment.
 
+**A document cannot be read.** The message says why: a scanned PDF has no text (run it through OCR or copy what matters
+to a `.txt`); a PDF with a password, save it without one; the old `.doc`, `.xls` and `.pptx`, save them as PDF, `.docx`,
+`.xlsx` or CSV. PDFs need the package `pypdf`, which the assistant installs when it updates: if it says it is missing,
+close it and open it again. If the documents go over 10 MB, remove some (× in **Documents**). See
+[Your documents](Assistant#your-documents-reports-and-tables).
+
 **The assistant mistakes the area or the options.** Look at **How it is computed** on the result card and ask it to
 repeat with the right ones (for example, the WDPA of the area you want); pressing the area in the search list avoids most
 of the confusion.
