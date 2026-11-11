@@ -132,7 +132,8 @@ tiene datos (`_with_rgb`), para que sean los mismos píxeles. `composite` las ag
 datos, no la fórmula (`references.RGB`), y el visor todavía no los publica (`publish._results`). En el complemento de
 QGIS, `maps_work` (`dock.py`) calcula el índice y su color verdadero con las mismas opciones, el color verdadero con el
 tamaño de píxel del índice; en el asistente, **Layer** pide `/api/map/step` con `rgb` (`Assistant.step_map`: `rgb_map`
-con los argumentos del mapa y `quick`, con su clave más `|rgb`), y `report.map_view` dibuja **Both** como dos capas. La
+con los argumentos del mapa, con su clave más `|rgb`; el primer color verdadero de un resultado sin `quick`, que calcula
+sus percentiles 2 y 98, y los siguientes, de uno en uno, con `quick` y su `vmin` y `vmax`), y `report.map_view` dibuja **Both** como dos capas. La
 app de Earth Engine tiene lo mismo en `gee/core.js` (`RGB`, `rgbOf`, `checkRgb`, `image(..., rgb)`, `rgbVis`), con los
 mismos mensajes. Pruebas: `tests/test_rgb.py` (los servicios, sin Earth Engine) y el color verdadero de
 `tests/test_ee.py` (con él), `tests/test_rgb_tools.py` (línea de comandos y servidor MCP),

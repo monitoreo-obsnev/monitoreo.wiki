@@ -401,7 +401,8 @@ You also choose:
   snow, water, clouds; see [Concepts](Concepts#true-colour-rgb-of-the-images)); or **Both**, the index over its true
   colour. **Opacity** changes the true colour when it is alone and the index with **Both**. The first time, the true
   colour is prepared in Earth Engine (a few seconds); changing **Date** keeps the layer and prepares the true colour of
-  that date, all of them with the reflectance from 0 to 0.3, so that they can be compared. **Query pixel** always
+  that date, all of them with the range of reflectance of the first true colour of the map (its percentiles 2 and 98
+  over the region, or 0 to 0.3 if Earth Engine cannot compute them), so that they can be compared. **Query pixel** always
   gives the value and the series of the variable. If Earth Engine cannot prepare it, a notice says why and **Layer**
   goes back to **Index**.
 

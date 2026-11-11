@@ -404,8 +404,9 @@ También se elige:
   quemadas, suelo desnudo, nieve, agua, nubes; ver [Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)); o
   **Both**, el índice sobre su color verdadero. **Opacity** cambia el color verdadero cuando está solo y el índice con
   **Both**. La primera vez, el color verdadero se prepara en Earth Engine (unos segundos); al cambiar de **Date** se
-  mantiene la capa y se prepara el color verdadero de esa fecha, todos con la reflectancia de 0 a 0,3, para poder
-  compararlos. **Query pixel** da siempre el valor y la serie de la variable. Si Earth Engine no puede prepararlo, un
+  mantiene la capa y se prepara el color verdadero de esa fecha, todos con el rango de reflectancia del primer color
+  verdadero del mapa (sus percentiles 2 y 98 en la región, o de 0 a 0,3 si Earth Engine no puede calcularlos), para
+  poder compararlos. **Query pixel** da siempre el valor y la serie de la variable. Si Earth Engine no puede prepararlo, un
   aviso dice por qué y **Layer** vuelve a **Index**.
 
 Para consultar un píxel, pulsa **Query pixel** (el cursor pasa a ser una flecha) y pincha en el mapa: sale el

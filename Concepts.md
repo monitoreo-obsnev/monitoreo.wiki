@@ -510,8 +510,8 @@ mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # the true 
   [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/) in the files). Its GeoTIFF has three float32 bands, `red`,
   `green` and `blue`, NoData −9999, on the same grid as the GeoTIFF of the variable with the same arguments.
 - **References**: those of its data (the Earth Engine datasets, the pixel filters, the region, Earth Engine and
-  MonitorEO), not the formula of the variable, whose values it does not show (except the algorithms of the SCF and the
-  CF, which choose its pixels).
+  MonitorEO), not the formula of the variable, whose values it does not show, except when the variable chooses the
+  image or the pixels: with the metric max or min, and the algorithms of the SCF and the CF.
 
 It is `rgb_map` (tiles) and `download_rgb` (GeoTIFF) in [Python](Python-package#true-colour-of-the-images) and in the
 [MCP server](MCP-server#tools), `monitoreo image --rgb` in the [command line](Command-line#map-as-geotiff),
@@ -694,7 +694,7 @@ Every result says what to cite with it, with its DOI:
 
 - the article of the **formula or algorithm** of the variable (e.g. Tucker, 1979, for the NDVI; Huete et al., 2002, for
   the EVI and the MODIS NDVI), except in its [true colour](#true-colour-rgb-of-the-images), which does not show its
-  values;
+  values (unless its metric is max or min, with which the variable chooses the image of each pixel);
 - its **Earth Engine datasets**, cited as their pages of the
   [Earth Engine catalog](https://developers.google.com/earth-engine/datasets) suggest (e.g. the DOI of the MODIS product
   MOD13Q1.061, or those of the Landsat collections of the period);

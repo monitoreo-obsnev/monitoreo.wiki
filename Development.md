@@ -128,8 +128,9 @@ without computing them), and the tools call `services.rgb_map`, `download_rgb` a
 `list_variables` and `describe_variable`). They cite their data, not the formula (`references.RGB`), and the viewer
 does not publish them yet (`publish._results`). In the QGIS plugin, `maps_work` (`dock.py`) computes the index and its
 true colour with the same options, the true colour on the pixel size of the index; in the assistant, **Layer** asks
-`/api/map/step` with `rgb` (`Assistant.step_map`: `rgb_map` with the arguments of the map and `quick`, under its key
-plus `|rgb`), and `report.map_view` draws **Both** as two layers. The Earth Engine app has the same in `gee/core.js`
+`/api/map/step` with `rgb` (`Assistant.step_map`: `rgb_map` with the arguments of the map, under its key plus `|rgb`;
+the first true colour of a result without `quick`, which computes its percentiles 2 and 98, and the next ones, one at a
+time, with `quick` and its `vmin` and `vmax`), and `report.map_view` draws **Both** as two layers. The Earth Engine app has the same in `gee/core.js`
 (`RGB`, `rgbOf`, `checkRgb`, `image(..., rgb)`, `rgbVis`), with the same messages. Tests: `tests/test_rgb.py` (the
 services, without Earth Engine) and the true colour of `tests/test_ee.py` (with it), `tests/test_rgb_tools.py`
 (command line and MCP server), `tests/test_assistant_rgb.py`, `tests/test_rgb_qgis.py` and `qgis/test_rgb_offline.py`
