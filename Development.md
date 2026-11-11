@@ -111,21 +111,30 @@ the RBR) and `fire.class_label` (the legend) in the assistant (`report.map_style
 
 **Earth Engine data by its ID and the GEE Community Catalog.** Outside the catalog, the tools compute any image or
 collection of Earth Engine by its ID ([Concepts](Concepts#earth-engine-data-by-its-id)): `variable.py` has the kinds
-`collection` and `image` of a spec (with `band`, `scale`, `offset`, `unit` and `terrain`), `check_asset` and
-`check_dates` refuse what cannot be computed, and `_udunits_text` the units that are not UDUNITS. `assets.py` reads what
-an ID is (`describe`: `ee.data.getAsset` and `listImages`, and the STAC record of the Earth Engine data catalog, whose
-units it translates to UDUNITS with `UNITS`) and how to cite it (`cite`, used by `references.of_asset`). `community.py`
-lists the GEE Community Catalog from `community.json.gz`, a copy (compressed) of its index (`community_datasets.json` of
-`samapriya/awesome-gee-community-datasets`, CC BY 4.0) without its tables and its insiders-only datasets; refresh it
-with `python -m monitoreo.community`, which fails if the catalog has a theme that `community.THEMES` (its names in
-Spanish) does not know. `catalog.OTHER_THEMES` adds the themes `earth_engine` and `community` to the menus
-(`services.themes`). The reports and READMEs describe these data in `report.item_facts` (**Data**). Tests:
-`tests/test_assets.py`, without Earth Engine. In the tools: `monitoreo asset` and `monitoreo community` (`cli.py`); the
-tools `describe_asset`, `community_themes` and `community_datasets`, and `SOURCE_DOC` in the description of every tool
-with `band` (`mcp_server.py`); `mo_asset()`, `mo_community_themes()` and `mo_community()` (R); `data_block` in
+`collection` and `image` of a spec (with `band`, `scale`, `offset`, `unit` and `terrain`), `check_asset` (also a
+collection of tiles without dates, with `assets.first_date`) and `check_dates` refuse what cannot be computed,
+`given_unit` gives the unit of the data (`degree` with a `terrain`; empty is not given) and `_udunits_text` refuses the
+units that are not UDUNITS after translating `DIMENSIONLESS`, `UNIT_WORDS` and `assets.UNITS`; `data_name` names the
+data (ID, band and terrain) in every title. `services.make_spec` refuses an ID given as `variable` before anything else,
+and `_with_source_doc` adds `SOURCE_DOC` to the docstring of every function with `**source`; `catalog.unit_of` turns the
+sums of rates per month, per day or per N days into totals (`RATE_UDUNITS`). `assets.py` reads what an ID is
+(`describe`: `ee.data.getAsset` and `listImages`, and the STAC record of the Earth Engine data catalog, whose units it
+translates to UDUNITS with `UNITS`; a record that cannot be read now is read again after `RETRY` seconds, and the IDs of
+that catalog without a record are cited with its page, `in_data_catalog`) and how to cite it (`cite`, used by
+`references.of_asset`, which adds the credit lines of `references.FAMILIES`: Copernicus Sentinel, Copernicus DEM and
+Landsat). `community.py` lists the GEE Community Catalog from `community.json.gz`, a copy (compressed) of its index
+(`community_datasets.json` of `samapriya/awesome-gee-community-datasets`, CC BY 4.0) without its tables and its
+insiders-only datasets; refresh it with `python -m monitoreo.community`, which fails if the catalog has a theme that
+`community.THEMES` (its names in Spanish) does not know. `catalog.OTHER_THEMES` adds the themes `earth_engine` and
+`community` to the menus (`services.themes`). The reports and READMEs describe these data in `report.item_facts`
+(**Data**). Tests: `tests/test_assets.py`, `tests/test_assets_tools.py` (the tools) and `tests/test_assets_qgis.py` (the
+help ⓘ of QGIS), without Earth Engine. In the tools: `monitoreo asset` and `monitoreo community` (`cli.py`); the tools
+`describe_asset`, `community_themes` and `community_datasets`, and `SOURCE_DOC` in the description of every tool with
+`band` (`mcp_server.py`); `mo_asset()`, `mo_community_themes()` and `mo_community()` (R); `data_block` in
 `qgis/monitoreo_qgis/dock.py`; and, in the Earth Engine app, `customEntry`, `assetInfo` and `fromCollection` of
-`gee/core.js`, checked against Python by `tests/test_gee.py`. The app carries a slim copy of the index in
-`gee/catalog.js` (`community_index` of `gee/build.py`): rebuild it after refreshing the index.
+`gee/core.js`, checked against Python by `tests/test_gee.py` (in Earth Engine) and `tests/test_themes.py` (units, errors
+and the panel, without Earth Engine). The app carries a slim copy of the index in `gee/catalog.js` (`community_index` of
+`gee/build.py`): rebuild it after refreshing the index.
 
 **Suggestions and errors.** `about.feedback(tool, version)` gives the links of the button **Suggest a change or report
 an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggestion, with the fields `tool` and

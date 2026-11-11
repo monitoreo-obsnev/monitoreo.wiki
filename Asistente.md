@@ -366,9 +366,14 @@ elige con ello la banda, la unidad y la escala. Compruébalas en **How it is com
 Engine image collection IDAHO_EPSCOR/TERRACLIMATE, band pr; unit mm month-1*, y que no se descartó ningún píxel: estos
 datos no tienen filtros por píxel. Las tarjetas, los mapas con su **Date**, **Query pixel** y el informe funcionan como
 con las variables; una imagen (WorldClim, FABDEM) no tiene fechas, como la elevación: mapas, estadísticas y GeoTIFF,
-pero no series, tendencias ni comparaciones. **How to cite it** da las referencias de los datos: de su ficha en el
-catálogo de datos de Earth Engine, o el conjunto de datos y el propio catálogo en el catálogo de la comunidad de GEE.
-Con la cuenta compartida, solo datos públicos: tus propios *assets* necesitan tu proyecto en **Settings**.
+pero no series, tendencias ni comparaciones. La pendiente de un MDE (*"Pendiente de FABDEM en..."*) está en grados:
+**How it is computed** dice *Earth Engine image projects/sat-io/open-datasets/FABDEM, band b1, its slope; unit degree*.
+**How to cite it** da las referencias de los datos: de su ficha en el catálogo de datos de Earth Engine, o el conjunto
+de datos y el propio catálogo en el catálogo de la comunidad de GEE, con las líneas de crédito de los datos Copernicus
+Sentinel, el Copernicus DEM y Landsat. Si un tema del catálogo de la comunidad de GEE tiene más conjuntos de datos de
+los que caben en lo que lee el asistente, este lo dice: pídele los que tienen unas palabras (*"los de FABDEM"*) o los de
+un tipo (imágenes o colecciones). Con la cuenta compartida, solo datos públicos: tus propios *assets* necesitan tu
+proyecto en **Settings**.
 
 ### Resultados
 

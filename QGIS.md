@@ -262,10 +262,13 @@ muestra, en lugar de la lista de variables:
 - **Band**: las bandas del ID; también puedes escribir una.
 - **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
   lo elige: una colección con fechas, como imágenes con fechas; una imagen, o una colección de teselas sin fechas (un
-  MDE), como imagen fija. Una imagen solo puede ser una imagen fija: entonces la lista sale en gris.
+  MDE), como imagen fija. Una imagen solo puede ser una imagen fija: entonces la lista sale en gris. Una colección de
+  teselas sin fechas como imágenes con fechas da un error que dice que se use como imagen fija.
 - **Band scale**, **Band offset** y **Unit (UDUNITS)**: los de la banda elegida, cuando su ficha en el catálogo de datos
   de Earth Engine los da; si no, léelos en la página del conjunto de datos y escríbelos (cuando la ficha da una unidad
-  que no está en UDUNITS, el campo vacío la muestra). Vacíos, los valores tal como están guardados y sin unidad.
+  que no está en UDUNITS, el campo vacío la muestra). Vacíos, los valores tal como están guardados y sin unidad. La
+  unidad se comprueba como en las demás herramientas: `°C` o `C` es `degC`, `unitless` es `1`, y el código de una
+  variable (`NDVI`) no es una unidad.
 - Debajo, el título, la fuente (Earth Engine data catalog, GEE Community Catalog o Earth Engine asset), el proveedor, la
   licencia, el enlace a su página, sus fechas y cómo se usa.
 
@@ -282,6 +285,8 @@ Los grupos de abajo funcionan como con una variable, salvo:
   comparación y la exportación de series salen en gris: solo el mapa y su exportación a Google Drive.
 - **Layer** se queda en **Index**: el color verdadero es solo para las variables del catálogo.
 - **Only the pixels where** sigue: sus condiciones son variables del catálogo.
+- Las bandas con clases o con bits (cubiertas del suelo, calidad) son códigos, no cantidades: su media o su mediana no
+  significan nada; usa **Minimum** o **Maximum** (lo dice la ayuda ⓘ de **Earth Engine ID** y de **Band**).
 
 Las capas y las ventanas de los resultados nombran el ID y la banda (*IDAHO_EPSCOR/TERRACLIMATE pr*), con la unidad
 indicada, y sus referencias son las de los datos.

@@ -18,6 +18,9 @@ monitoreo series --help                     # options of a command
 Regions are written as JSON between single quotes (see [Concepts](Concepts#regions)):
 `'{"wdpa_id": 389012}'`, `'{"bbox": [-6.6, 36.8, -6.2, 37.2]}'`, `'{"file": "zonas.gpkg", "name_field": "nombre"}'`.
 
+Write the options in full (`--csv`, `--temporal`): some abbreviations that used to work, such as `--c` or `--te`, could
+now also be `--collection` or `--terrain`, and the command stops with `ambiguous option`.
+
 ## Find variables and areas
 
 ```bash
@@ -198,10 +201,14 @@ computed over the period before the fire; see [Concepts](Concepts#filtering-the-
 instead of a variable of the catalog (see [Concepts](Concepts#earth-engine-data-by-its-id)): without `VARIABLE` and
 `--sensor`, with `--collection ID` (images with dates) or, in `image`, `--image ID` (a fixed image, or a collection of
 tiles without dates), and `--band`; if needed, `--band-scale`, `--band-offset` and `--unit` (in UDUNITS), and in
-`image` with `--image`, `--terrain slope` or `aspect`. Either a variable with `--sensor`, or an ID with `--band`
-(`--collection` or `--image`, not both): if not, the command stops before Earth Engine, with its usage and an `error:`
-line that says what is missing. The mistakes in the data (an ID that this account cannot read, an image given with
-`--collection`, a unit that is not UDUNITS) end with an `ERROR:` line.
+`image` with `--image`, `--terrain slope` or `aspect` (in degrees: its unit is `degree`, so give no `--unit`, or
+`--unit degree`). Either a variable with `--sensor`, or an ID with `--band` (`--collection` or `--image`, not both): if
+not, the command stops before Earth Engine, with its usage and an `error:` line that says what is missing; an ID given
+as `VARIABLE`, also with `--sensor`, too (`monitoreo info ID` says to use `monitoreo asset ID`). The mistakes in the
+data (an ID that this account cannot read, an image or a collection of tiles without dates given with `--collection`, a
+unit that is not UDUNITS) end with an `ERROR:` line; when the data have to be given as an image, it adds how (in
+`image`, `--image ID` instead of `--collection`; in `series`, `trend` and `compare`, `monitoreo image --image ID --band
+B`, which gives its GeoTIFF).
 
 First, what the ID is: `monitoreo asset` prints `describe_asset` as JSON (whether it is an image or a collection, so
 `--collection` or `--image`, its bands with their unit, scale and pixel, its dates, its licence and how to cite it). It
@@ -234,8 +241,8 @@ monitoreo image --image WORLDCLIM/V1/BIO --band bio01 --band-scale 0.1 --unit de
 package, without Earth Engine ([Concepts](Concepts#gee-community-catalog)): without `--theme`, `--text` or `--kind`, a
 table of its themes, with how many datasets each one has (`--lang es`, their names in Spanish); with them, a table with
 the ID, the type and the title of each dataset of that theme (its name in English or in Spanish, or part of it), with
-those words in its title, ID, provider or tags, or of that kind (`--kind image` or `image_collection`). `--limit` gives
-at most that many:
+those words in its title, ID, provider or tags, or of that kind (`--kind image` or `image_collection`). All of them, or
+at most `--limit`:
 
 ```bash
 monitoreo community
@@ -254,9 +261,15 @@ in `--image`. The elevation of the ground (without trees or buildings) and its s
 ```bash
 monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --unit m \
     --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem.tif
-monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --terrain slope --unit degree \
+monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --terrain slope \
     --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem_slope.tif
 ```
+
+The slope is in degrees (unit `degree`), whatever the unit of the band: without `--unit`, or with `--unit degree`;
+`--unit m` is an error.
+
+`monitoreo list --theme community` (or `earth_engine`) has no variables of the catalog: it says which commands and
+options compute those data (`monitoreo community`, `monitoreo asset`, `--collection`, `--image` and `--band`).
 
 `--rgb` and `burn` are only for the variables of the catalog. The errors (an ID that this account cannot read, an image
 given with `--collection`, no `--band`, a unit that is not UDUNITS) are explained in

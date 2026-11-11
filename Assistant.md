@@ -364,9 +364,13 @@ it) and chooses with it the band, the unit and the scale. Check them in **How it
 *Earth Engine image collection IDAHO_EPSCOR/TERRACLIMATE, band pr; unit mm month-1*, and that no pixel was discarded:
 these data have no pixel filters. The cards, the maps with their **Date**, **Query pixel** and the report work as with
 the variables; an image (WorldClim, FABDEM) has no dates, like the elevation: maps, statistics and GeoTIFFs, but no
-series, trends or comparisons. **How to cite it** gives the references of the data: from their record in the Earth
-Engine data catalog, or the dataset and the catalog itself for the GEE Community Catalog. With the shared account, only
-public data: your own assets need your project in **Settings**.
+series, trends or comparisons. The slope of a DEM (*"Slope of FABDEM in..."*) is in degrees: **How it is computed**
+says *Earth Engine image projects/sat-io/open-datasets/FABDEM, band b1, its slope; unit degree*. **How to cite it**
+gives the references of the data: from their record in the Earth Engine data catalog, or the dataset and the catalog
+itself for the GEE Community Catalog, with the credit lines of the Copernicus Sentinel data, the Copernicus DEM and
+Landsat. If a theme of the GEE Community Catalog has more datasets than fit in what the assistant reads, it says so:
+ask it for those with some words (*"those of FABDEM"*) or of one kind (images or collections). With the shared
+account, only public data: your own assets need your project in **Settings**.
 
 ### Results
 

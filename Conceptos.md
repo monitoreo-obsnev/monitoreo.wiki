@@ -412,15 +412,16 @@ estadístico, `where`), con estos argumentos en lugar de `variable` y `sensor`:
 
 | Argumento | Qué es |
 |---|---|
-| `collection` | El ID de una colección de imágenes **con fechas**. Sus imágenes se agregan en el tiempo como las de una variable (paso, métrica, agregación temporal, temporada): series temporales, mapas, estadísticas, GeoTIFF, tendencias y comparaciones de periodos. |
+| `collection` | El ID de una colección de imágenes **con fechas**. Sus imágenes se agregan en el tiempo como las de una variable (paso, métrica, agregación temporal, temporada): series temporales, mapas, estadísticas, GeoTIFF, tendencias y comparaciones de periodos. Una imagen, o una colección de teselas sin fechas, indicada como `collection` da un error que dice que se indique como `image`. |
 | `image` | El ID de una **imagen fija**, sin fechas, o de una colección de teselas sin fechas (un MDE en trozos), que se unen en un mosaico. Como la [elevación](#elevation-y-slope-elevación-y-pendiente), tiene mapas, sus estadísticas y GeoTIFF, pero no series temporales, tendencias ni comparaciones, ni periodo ni métrica. |
 | `band` | La banda que se calcula: una, y es obligatoria. |
 | `band_scale`, `band_offset` | Muchos conjuntos de datos guardan sus valores como enteros: el valor es el guardado × `band_scale` + `band_offset` (p. ej. `band_scale=0.1` para una temperatura guardada en décimas de grado). Sin ellos, los valores tal como están guardados. |
-| `unit` | La unidad de los valores (después de `band_scale` y `band_offset`), en [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/): `mm`, `mm month-1`, `degC`, `m`, `kg m-2`, `W m-2` o `1` (adimensional). Sin ella, los resultados no tienen unidad. |
-| `terrain` | Solo con `image`: la pendiente (`slope`) o la orientación (`aspect`) de la banda, en grados (de un MDE). Indica entonces `unit='degree'`, la unidad del resultado: MonitorEO no cambia la `unit` indicada. No está en QGIS ni en la app de Earth Engine. |
+| `unit` | La unidad de los valores (después de `band_scale` y `band_offset`), en [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/): `mm`, `mm month-1`, `degC`, `m`, `kg m-2`, `W m-2` o `1` (adimensional). Sin ella (o vacía), los resultados no tienen unidad. `unitless`, `dimensionless`, `fraction` e `index` (en mayúsculas o no) son `1`, y las grafías de las fichas del catálogo de datos de Earth Engine se traducen a UDUNITS: `C` y `°C` son `degC`, `deg` y `°` son `degree`, `W/m^2` es `W m-2`, `mm/d` es `mm day-1`. El código de una variable del catálogo (`NDVI`) no es una unidad: da un error. |
+| `terrain` | Solo con `image`: la pendiente (`slope`) o la orientación (`aspect`) de la banda (de un MDE), en grados sea cual sea la unidad de la banda: la unidad del resultado es `degree`. No indiques `unit`, o indica `degree`: cualquier otra, como los `m` de la elevación que da `describe_asset` en sus `arguments`, da un error. No está en QGIS ni en la app de Earth Engine. |
 
 Con `variable`, `collection` mantiene su significado: una de las colecciones de esa variable en el catálogo (ver
-[Sensores](#sensores)).
+[Sensores](#sensores)). Un ID indicado como `variable` (con `sensor` o sin él) da un error que dice que se indique como
+`collection` o `image`, con su `band`: ninguna variable del catálogo tiene `/` en su nombre.
 
 **Primero, qué es el ID.** `describe_asset` lee en Earth Engine qué es un ID, sin calcular nada: si es una imagen o una
 colección, y por tanto si va en `collection` o en `image` (`use`; una colección sin fechas va en `image`), sus bandas
@@ -450,7 +451,8 @@ El manual de cada herramienta usa los mismos tres ejemplos:
   (la altura del suelo, no la de las copas: ver la [elevación](#elevation-y-slope-elevación-y-pendiente)), del tema
   *Elevation and Bathymetry* (Elevación y batimetría) del
   [catálogo de la comunidad de GEE](#catálogo-de-la-comunidad-de-gee). Es una colección de teselas sin fechas: `image`,
-  `unit='m'` y, para su pendiente, `terrain='slope'` y `unit='degree'`.
+  `unit='m'` y, para su pendiente, `terrain='slope'` sin `unit` (la pendiente está en grados: su unidad es `degree`, no
+  `m`).
 
 Qué cambia respecto a las variables del catálogo:
 
@@ -466,23 +468,38 @@ Qué cambia respecto a las variables del catálogo:
   El [color verdadero](#color-verdadero-rgb-de-las-imágenes) y la [severidad de incendios](#severidad-de-incendios-dnbr)
   son solo para las variables del catálogo.
 - **Las bandas con clases o con bits** (cubiertas del suelo, bandas de calidad) son códigos, no cantidades: la media o
-  la mediana de dos clases no es una clase. Usa la métrica `mode` (el valor más frecuente), `min` o `max`.
-  `describe_asset` avisa de ellas.
+  la mediana de dos clases no es una clase. Usa la métrica `mode` (el valor más frecuente), `min` o `max` en Python, la
+  línea de comandos, R, el servidor MCP y el asistente; QGIS y la app de Earth Engine no tienen la moda: **Minimum** o
+  **Maximum**. `describe_asset` avisa de ellas (en QGIS, la ayuda ⓘ de **Earth Engine ID** dice que se use el mínimo o
+  el máximo).
 - **El píxel** es el de la banda (`resolution_m` en `describe_asset`) y, en regiones grandes, uno mayor, como con las
   variables.
-- **Los resultados** nombran el ID y la banda (*IDAHO_EPSCOR/TERRACLIMATE pr*), y sus ficheros el final del ID y la banda
-  (`TERRACLIMATE_pr_...`). Su unidad es la indicada: en las gráficas como `[mm]`, y en UDUNITS en el CSV, el README y el
-  GeoTIFF. El README y los informes dicen qué datos, banda, escala, desplazamiento y unidad se calcularon y, en una
-  colección, que no se descartó ningún píxel.
+- **Los resultados** nombran el ID, la banda y, con `terrain`, `slope` o `aspect` (*IDAHO_EPSCOR/TERRACLIMATE pr*,
+  *COPERNICUS/DEM/GLO30 DEM slope*), también cuando el ID se indica como la llamada entera
+  (`ee.ImageCollection("...")`), y sus ficheros, el final del ID, la banda y `slope` o `aspect` (`TERRACLIMATE_pr_...`,
+  `GLO30_DEM_slope`). Su unidad es la indicada (con `terrain`, `degree`): en las gráficas como `[mm]`, y en UDUNITS en
+  el CSV, el README y el GeoTIFF. El README y los informes dicen qué datos, banda, escala, desplazamiento y unidad se
+  calcularon y, en una colección, que no se descartó ningún píxel.
+- **La unidad de una suma.** Con la métrica `sum`, una tasa por mes o por día (`mm month-1`, `mm day-1`, `mm d-1`,
+  `mm/d`) o por los días de cada imagen (`mm (5 day)-1` de las péntadas de CHIRPS, `kg m-2 (8 day)-1`) da un total
+  (`mm`, `kg m-2`), como la precipitación anual de TerraClimate; una tasa por hora o por segundo se queda como está.
 - **Cómo se citan.** Cada resultado da sus referencias y créditos (ver
   [Referencias de los resultados](#referencias-de-los-resultados)):
   - los conjuntos de datos que ya usa el catálogo de MonitorEO (TerraClimate, WorldClim...), como dice este
     (Abatzoglou et al., 2018; Hijmans et al., 2005);
   - los demás conjuntos de datos del catálogo de datos de Earth Engine, como dice su ficha (STAC): los artículos de su
-    cita, con su DOI, y el conjunto de datos con su DOI o su página; como crédito, su licencia o sus condiciones de uso;
+    cita, con su DOI (una referencia por cada DOI), y el conjunto de datos con su DOI o su página; como crédito, su
+    licencia o sus condiciones de uso. Si no se puede leer su ficha (sin internet), el conjunto de datos con su página
+    en ese catálogo y sus condiciones de uso, y `describe_asset` lo dice; la ficha se vuelve a leer un minuto después;
+  - los datos cuyas condiciones de uso piden una línea de crédito sea cual sea el conjunto de datos, también fuera del
+    catálogo de MonitorEO, con las mismas palabras que sus variables: los datos Copernicus Sentinel
+    (`COPERNICUS/S1...`, `COPERNICUS/S2...`, `COPERNICUS/S3/...`, `COPERNICUS/S5P/...`: *Contains modified Copernicus
+    Sentinel data* y los años), el Copernicus DEM (`COPERNICUS/DEM/...`, con sus referencias) y Landsat (`LANDSAT/...`:
+    *Landsat Collection 2 Level-1 data courtesy of the U.S. Geological Survey*, o Level-2 en los ID con `_L2`);
   - los del [catálogo de la comunidad de GEE](#catálogo-de-la-comunidad-de-gee): el conjunto de datos con su página, que
     dice cómo citarlo, su licencia, y el propio catálogo (Roy et al., 2026);
-  - cualquier otro *asset*: su ID, con su enlace al Code Editor. Añade la cita que pida su autor.
+  - cualquier otro *asset* (de `users/` o `projects/`): su ID, con su enlace al Code Editor. Añade la cita que pida su
+    autor.
 - **Los *assets* privados** (p. ej. `projects/mi-proyecto/assets/mi_mapa`) se leen con la cuenta que calcula. La cuenta
   compartida de MonitorEO y la app de Earth Engine leen **solo datos públicos**: el catálogo de datos de Earth Engine,
   el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Los tuyos, calcúlalos con tu
@@ -869,7 +886,8 @@ Cada resultado dice qué citar con él, con su DOI:
 - sus **conjuntos de datos de Earth Engine**, citados como sugieren sus páginas del
   [catálogo de Earth Engine](https://developers.google.com/earth-engine/datasets) (p. ej. el DOI del producto MODIS
   MOD13Q1.061, o los de las colecciones de Landsat del periodo); los que se dan por su ID, como dice su ficha en el
-  catálogo de datos de Earth Engine o en el catálogo de la comunidad de GEE
+  catálogo de datos de Earth Engine o en el catálogo de la comunidad de GEE, con las líneas de crédito de los datos
+  Copernicus Sentinel, el Copernicus DEM y Landsat
   ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id));
 - los **filtros por píxel** (Cloud Score+ y la SCL de Sen2Cor en Sentinel-2, CFMask en Landsat);
 - el **método**: Mann (1945), Kendall (1938) y Sen (1968) en las tendencias; García y Caselles (1991) y Key y Benson

@@ -84,14 +84,16 @@ list of variables:
   (`IDAHO_EPSCOR/TERRACLIMATE`), and **Read**, which asks Earth Engine what it is: an image or a collection, its bands
   and their pixel. Under it, its title, its source (Earth Engine data catalog, GEE Community Catalog or Earth Engine
   asset), whether it is an image or a collection, its licence (that of the GEE Community Catalog; for the others, in
-  its page) and the link **Page of the dataset**.
+  its page) and the link **Page of the dataset**. If Earth Engine cannot read it, the error stays in red under the ID
+  (and in the results, unless you have computed something since).
 - **Band**: one of its bands, with its pixel size.
-- **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** proposes one; a collection of tiles
-  without dates, such as a DEM, goes as a fixed image, and an image can only be a fixed image (the list is greyed out).
+- **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** proposes one; an image, or a
+  collection of tiles without dates such as a DEM, can only be a fixed image (the list is greyed out).
 - **Band scale**, **Band offset** and **Unit (UDUNITS)**: as the page of the dataset says (e.g. `0.1` and `degC` for
   `bio01` of WorldClim, stored in tenths of a degree). **Read** leaves them empty: unlike the
   [QGIS plugin](QGIS-plugin#earth-engine-data-by-its-id), the app does not read the record of the Earth Engine data
-  catalog. Empty, the values as they are stored and without unit.
+  catalog. Empty, the values as they are stored and without unit. The unit is checked as in the other tools: `°C` or
+  `C` is `degC`, `unitless` is `1`, and the code of a variable (`NDVI`) is not a unit.
 
 The app has no `terrain` (the slope or the aspect of a DEM given by its ID): compute them in another tool, e.g.
 [Python](Python-package#13-other-earth-engine-data-by-its-id) or the
@@ -104,6 +106,10 @@ Then the map, the time series, the trends and the comparison of periods work as 
   greyed out: only the map and its GeoTIFF.
 - **Layer** stays at **Index** (the true colour is only for the variables of the catalog), and **Only the pixels where**
   stays: its conditions are variables of the catalog.
+- Bands with classes or bit flags (land covers, quality) are codes, not quantities: their mean or median mean
+  nothing; use **Minimum** or **Maximum** (the app has no mode).
+- Collections of images with pixels of 20 m or less (such as Sentinel-2 or Sentinel-1 by their ID) only for regions up
+  to 5,000 km², as Sentinel-2 in the catalog ([Limits](#limits)); a fixed image, in any region of the app.
 
 The app computes with the project of MonitorEO, so it reads **public data only**: the Earth Engine data catalog, the
 GEE Community Catalog and the assets that their owner shares with anyone. For your own assets, use another tool with your
@@ -136,6 +142,7 @@ size:
 |---|---|
 | Region | up to 100,000 km² |
 | Sentinel-2 | regions of up to 5,000 km² (larger: Landsat or MODIS) |
+| Collections given by their ID with pixels of 20 m or less | regions of up to 5,000 km², like Sentinel-2 (fixed images: any region) |
 | Series, trends and comparisons | up to 400 steps (e.g. 33 years with a monthly step) |
 | GeoTIFF | about 32 MB: in large regions, with larger pixels (larger in the true colour, which has three bands, than in the index) |
 

@@ -87,15 +87,17 @@ variables:
   (`IDAHO_EPSCOR/TERRACLIMATE`), y **Read**, que pregunta a Earth Engine qué es: una imagen o una colección, sus bandas
   y su píxel. Debajo salen su título, su fuente (Earth Engine data catalog, GEE Community Catalog o Earth Engine asset),
   si es una imagen o una colección, su licencia (la del catálogo de la comunidad de GEE; la de los demás, en su página)
-  y el enlace **Page of the dataset**.
+  y el enlace **Page of the dataset**. Si Earth Engine no puede leerlo, el error se queda en rojo debajo del ID (y en
+  los resultados, salvo que hayas calculado algo después).
 - **Band**: una de sus bandas, con su tamaño de píxel.
 - **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
-  propone uno; una colección de teselas sin fechas, como un MDE, va como imagen fija, y una imagen solo puede ser una
-  imagen fija (la lista sale en gris).
+  propone uno; una imagen, o una colección de teselas sin fechas como un MDE, solo puede ser una imagen fija (la lista
+  sale en gris).
 - **Band scale**, **Band offset** y **Unit (UDUNITS)**: como dice la página del conjunto de datos (p. ej. `0.1` y
   `degC` para `bio01` de WorldClim, guardada en décimas de grado). **Read** los deja vacíos: a diferencia del
   [plugin de QGIS](QGIS#datos-de-earth-engine-por-su-id), la app no lee la ficha del catálogo de datos de Earth Engine.
-  Vacíos, los valores tal como están guardados y sin unidad.
+  Vacíos, los valores tal como están guardados y sin unidad. La unidad se comprueba como en las demás herramientas:
+  `°C` o `C` es `degC`, `unitless` es `1`, y el código de una variable (`NDVI`) no es una unidad.
 
 La app no tiene `terrain` (la pendiente o la orientación de un MDE que se da por su ID): calcúlalas en otra herramienta,
 p. ej. en [Python](Python#13-otros-datos-de-earth-engine-por-su-id) o con el
@@ -108,6 +110,11 @@ Después, el mapa, la serie temporal, las tendencias y la comparación de period
   en gris: solo el mapa y su GeoTIFF.
 - **Layer** se queda en **Index** (el color verdadero es solo para las variables del catálogo), y **Only the pixels
   where** sigue: sus condiciones son variables del catálogo.
+- Las bandas con clases o con bits (cubiertas del suelo, calidad) son códigos, no cantidades: su media o su mediana no
+  significan nada; usa **Minimum** o **Maximum** (la app no tiene la moda).
+- Las colecciones de imágenes con píxeles de 20 m o menos (como Sentinel-2 o Sentinel-1 por su ID) solo para regiones
+  de hasta 5000 km², como Sentinel-2 en el catálogo ([Límites](#límites)); una imagen fija, en cualquier región de la
+  app.
 
 La app calcula con el proyecto de MonitorEO, así que lee **solo datos públicos**: el catálogo de datos de Earth Engine,
 el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Para tus propios *assets*, usa
@@ -140,6 +147,7 @@ tiene un tamaño máximo:
 |---|---|
 | Región | hasta 100 000 km² |
 | Sentinel-2 | regiones de hasta 5000 km² (más grandes: Landsat o MODIS) |
+| Colecciones indicadas por su ID con píxeles de 20 m o menos | regiones de hasta 5000 km², como Sentinel-2 (imágenes fijas: cualquier región) |
 | Series, tendencias y comparaciones | hasta 400 pasos (p. ej. 33 años con paso mensual) |
 | GeoTIFF | unos 32 MB: en regiones grandes, con píxeles más grandes (más en el color verdadero, que tiene tres bandas, que en el índice) |
 

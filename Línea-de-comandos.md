@@ -18,6 +18,9 @@ monitoreo series --help                     # opciones de una orden
 Las regiones se escriben como JSON entre comillas simples (ver [Conceptos](Conceptos#regiones)):
 `'{"wdpa_id": 389012}'`, `'{"bbox": [-6.6, 36.8, -6.2, 37.2]}'`, `'{"file": "zonas.gpkg", "name_field": "nombre"}'`.
 
+Escribe las opciones enteras (`--csv`, `--temporal`): algunas abreviaturas que antes funcionaban, como `--c` o `--te`,
+ahora también podrían ser `--collection` o `--terrain`, y la orden se para con `ambiguous option`.
+
 ## Buscar variables y áreas
 
 ```bash
@@ -198,10 +201,14 @@ unas condiciones, calculadas sobre el periodo antes del incendio; ver
 ID, en lugar de una variable del catálogo (ver [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)): sin `VARIABLE`
 ni `--sensor`, con `--collection ID` (imágenes con fechas) o, en `image`, `--image ID` (una imagen fija, o una colección
 de teselas sin fechas), y `--band`; si hace falta, `--band-scale`, `--band-offset` y `--unit` (en UDUNITS), y en `image`
-con `--image`, `--terrain slope` o `aspect`. O una variable con `--sensor`, o un ID con `--band` (`--collection` o
-`--image`, no los dos): si no, la orden se para antes de Earth Engine, con su uso y una línea `error:` que dice qué
-falta. Los errores en los datos (un ID que esta cuenta no puede leer, una imagen dada con `--collection`, una unidad
-que no está en UDUNITS) terminan con una línea `ERROR:`.
+con `--image`, `--terrain slope` o `aspect` (en grados: su unidad es `degree`, así que no indiques `--unit`, o indica
+`--unit degree`). O una variable con `--sensor`, o un ID con `--band` (`--collection` o `--image`, no los dos): si no,
+la orden se para antes de Earth Engine, con su uso y una línea `error:` que dice qué falta; también con un ID dado como
+`VARIABLE`, aunque lleve `--sensor` (`monitoreo info ID` dice que se use `monitoreo asset ID`). Los errores en los datos
+(un ID que esta cuenta no puede leer, una imagen o una colección de teselas sin fechas dada con `--collection`, una
+unidad que no está en UDUNITS) terminan con una línea `ERROR:`; cuando los datos se tienen que dar como imagen, añade
+cómo (en `image`, `--image ID` en lugar de `--collection`; en `series`, `trend` y `compare`,
+`monitoreo image --image ID --band B`, que da su GeoTIFF).
 
 Primero, qué es el ID: `monitoreo asset` imprime `describe_asset` en JSON (si es una imagen o una colección, y por tanto
 `--collection` o `--image`, sus bandas con su unidad, escala y píxel, sus fechas, su licencia y cómo citarlo). Lee los
@@ -234,7 +241,7 @@ trae el paquete, sin Earth Engine ([Conceptos](Conceptos#catálogo-de-la-comunid
 ni `--kind`, una tabla de sus temas, con cuántos conjuntos de datos tiene cada uno (`--lang es`, sus nombres en
 español); con ellos, una tabla con el ID, el tipo y el título de cada conjunto de datos de ese tema (su nombre en inglés
 o en español, o parte de él), con esas palabras en su título, ID, proveedor o etiquetas, o de ese tipo (`--kind image` o
-`image_collection`). `--limit` da como mucho esos:
+`image_collection`). Todos, o como mucho `--limit`:
 
 ```bash
 monitoreo community --lang es
@@ -253,9 +260,15 @@ FABDEM es una colección de teselas sin fechas (lo dice `monitoreo asset project
 ```bash
 monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --unit m \
     --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem.tif
-monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --terrain slope --unit degree \
+monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --terrain slope \
     --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem_pendiente.tif
 ```
+
+La pendiente está en grados (unidad `degree`), sea cual sea la unidad de la banda: sin `--unit`, o con `--unit degree`;
+`--unit m` da un error.
+
+`monitoreo list --theme community` (o `earth_engine`) no tiene variables del catálogo: dice qué órdenes y opciones
+calculan esos datos (`monitoreo community`, `monitoreo asset`, `--collection`, `--image` y `--band`).
 
 `--rgb` y `burn` son solo para las variables del catálogo. Los errores (un ID que esta cuenta no puede leer, una imagen
 dada con `--collection`, sin `--band`, una unidad que no está en UDUNITS) se explican en

@@ -259,10 +259,13 @@ instead of the list of variables:
 - **Band**: the bands of the ID; you can also type one.
 - **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** chooses it: a collection with
   dates, as images with dates; an image, or a collection of tiles without dates (a DEM), as a fixed image. An image
-  can only be a fixed image: then the list is greyed out.
+  can only be a fixed image: then the list is greyed out. A collection of tiles without dates as images with dates
+  gives an error that says to use it as a fixed image.
 - **Band scale**, **Band offset** and **Unit (UDUNITS)**: those of the chosen band, when its record in the Earth Engine
   data catalog gives them; if not, read them in the page of the dataset and type them (when the record gives a unit
-  that is not UDUNITS, the empty field shows it). Empty, the values as they are stored and without unit.
+  that is not UDUNITS, the empty field shows it). Empty, the values as they are stored and without unit. The unit is
+  checked as in the other tools: `°C` or `C` is `degC`, `unitless` is `1`, and the code of a variable (`NDVI`) is not
+  a unit.
 - Below, the title, the source (Earth Engine data catalog, GEE Community Catalog or Earth Engine asset), the provider,
   the licence, the link to its page, its dates and how it is used.
 
@@ -279,6 +282,8 @@ The groups below work as with a variable, except:
   comparison and the export of series are greyed out: only the map and its export to Google Drive.
 - **Layer** stays at **Index**: the true colour is only for the variables of the catalog.
 - **Only the pixels where** stays: its conditions are variables of the catalog.
+- Bands with classes or bit flags (land covers, quality) are codes, not quantities: their mean or median mean
+  nothing; use the **Minimum** or the **Maximum** (the help ⓘ of **Earth Engine ID** and of **Band** says so).
 
 The layers and the windows of the results name the ID and the band (*IDAHO_EPSCOR/TERRACLIMATE pr*), with the unit
 given, and their references are those of the data.

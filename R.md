@@ -319,13 +319,18 @@ mo_asset("projects/sat-io/open-datasets/FABDEM")$use       # "image": teselas si
 
 mo_region_stats(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", unit = "m")
 f <- mo_download_image(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", terrain = "slope",
-                       unit = "degree", path = "fabdem_pendiente.tif")   # su pendiente, en grados
+                       path = "fabdem_pendiente.tif")   # su pendiente, en grados (unidad "degree")
 ```
 
+Con `terrain`, la pendiente o la orientación está en grados, sea cual sea la unidad de la banda: no indiques `unit`, o
+indica `"degree"` (no los `"m"` de la banda que da `mo_asset()` en sus `arguments`).
+
 Los resultados citan sus datos (`mo_references()`): su ficha en el catálogo de datos de Earth Engine o, en el catálogo
-de la comunidad de GEE, el conjunto de datos y el propio catálogo. Los errores (un ID que esta cuenta no puede leer, una
-imagen dada como `collection`, una serie de una `image`, sin `band`, una `unit` que no está en UDUNITS) dan un error que
-dice qué hacer ([Problemas frecuentes](Problemas-frecuentes#datos)). `mo_rgb_map()`, `mo_download_rgb()` y
+de la comunidad de GEE, el conjunto de datos y el propio catálogo, con las líneas de crédito de los datos Copernicus
+Sentinel, el Copernicus DEM y Landsat. Los errores (un ID que esta cuenta no puede leer, un ID dado como `variable`, una
+imagen o una colección de teselas sin fechas dada como `collection`, una serie de una `image`, sin `band`, una `unit`
+que no está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que dice qué hacer
+([Problemas frecuentes](Problemas-frecuentes#datos)). `mo_rgb_map()`, `mo_download_rgb()` y
 `mo_burn_severity()` son solo para las variables del catálogo.
 
 ## Funciones

@@ -319,13 +319,18 @@ mo_asset("projects/sat-io/open-datasets/FABDEM")$use       # "image": tiles with
 
 mo_region_stats(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", unit = "m")
 f <- mo_download_image(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", terrain = "slope",
-                       unit = "degree", path = "fabdem_slope.tif")       # its slope, in degrees
+                       path = "fabdem_slope.tif")       # its slope, in degrees (unit "degree")
 ```
 
+With `terrain`, the slope or the aspect is in degrees, whatever the unit of the band: give no `unit`, or `"degree"`
+(not the `"m"` of the band that `mo_asset()` gives in its `arguments`).
+
 The results cite their data (`mo_references()`): their record in the Earth Engine data catalog or, in the GEE
-Community Catalog, the dataset and the catalog itself. The mistakes (an ID that this account cannot read, an image
-given as `collection`, a series of an `image`, no `band`, a `unit` that is not UDUNITS) give an error that says what to
-do ([Troubleshooting](Troubleshooting#data)). `mo_rgb_map()`, `mo_download_rgb()` and `mo_burn_severity()` are only for
+Community Catalog, the dataset and the catalog itself, with the credit lines of the Copernicus Sentinel data, the
+Copernicus DEM and Landsat. The mistakes (an ID that this account cannot read, an ID given as `variable`, an image or a
+collection of tiles without dates given as `collection`, a series of an `image`, no `band`, a `unit` that is not
+UDUNITS or other than `"degree"` with `terrain`) give an error that says what to do
+([Troubleshooting](Troubleshooting#data)). `mo_rgb_map()`, `mo_download_rgb()` and `mo_burn_severity()` are only for
 the variables of the catalog.
 
 ## Functions

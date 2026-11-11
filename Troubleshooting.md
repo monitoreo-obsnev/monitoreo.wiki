@@ -100,12 +100,23 @@ data only), or its owner sharing it with your account ([Concepts](Concepts#earth
 collections of images. A table of polygons can be the region (as a file or a GeoJSON: [Regions](Concepts#regions)); in
 a folder, give the ID of an image or a collection inside it.
 
-**"... is an image, not a collection of images: give it as image='...'".** An image has no dates: give it as `image`
-(`--image` in the command line, **Use as** > **Fixed image (image)** in QGIS and in the app).
+**"... is an image, not a collection of images: give it as an image (a fixed layer, without dates: maps, GeoTIFFs and
+statistics of the region)"** or **"... is a collection of images without dates (tiles): give it as an image (their
+mosaic, a fixed layer, without dates)".** An image, or a collection of tiles without dates (a DEM in pieces, such as
+FABDEM), has no dates, and as a collection the period would leave it empty: give it as `image` (in the command line,
+`monitoreo image --image ID`, which the error adds; **Use as** > **Fixed image (image)** in QGIS; in the app, **Read**
+already leaves it as a fixed image).
 
 **"... is given as a fixed image, without dates (image=): it has maps, GeoTIFFs and statistics of the region ..., but
 no ...".** With `image` there are no dates, so only maps, their statistics and GeoTIFFs. If the ID is a collection
 with dates, give it as `collection`; a collection of tiles without dates (a DEM) has only maps.
+
+**"... is not a variable of the catalog: give an ID of Earth Engine as a collection or an image (describe_asset says
+which), with its band, instead of the variable"** (in the command line, *"... is not a variable of the catalog
+(monitoreo list): give an ID of Earth Engine with --collection ... and --band, instead of VARIABLE"*; in the MCP server
+and R, *"... as collection or image ..., with band, instead of variable"*). An ID of Earth Engine was given as the
+variable, with or without a sensor: give it as `collection` or `image`, with `band`, and without `variable` and
+`sensor`. `monitoreo info` and `describe_variable` of an ID point to `monitoreo asset` and `describe_asset`.
 
 **"variable ...: give the band of ... (one; describe_asset lists them)"** (*"give band"* in the MCP server and R,
 *"give --band"* in the command line). With `collection` or `image`, `band` is required, and it is one band:
@@ -114,8 +125,17 @@ with dates, give it as `collection`; a collection of tiles without dates (a DEM)
 **"the unit of ... is written in UDUNITS (the units of the CF conventions), e.g. 'mm', 'degC', 'kg m-2', 'mm day-1' or
 '1' (dimensionless), not ...".** `unit` is written in
 [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), with letters, digits, spaces and `. ^ ( ) * / % + -`: `mm`,
-`mm month-1`, `degC`, `m`, `W m-2`, `kg m-2`, `degree`, `1`. Not with accents or other symbols (`mm/día`, `µm`: `um`);
-`°C` is taken as `degC`.
+`mm month-1`, `degC`, `m`, `W m-2`, `kg m-2`, `degree`, `1`. Not with accents or other symbols (`mm/día`, `µm`: `um`),
+and not the code of a variable of the catalog (`NDVI`: an index is dimensionless, `1`). The spellings of the records of
+the Earth Engine data catalog are translated: `°C`, `C` and `deg C` are `degC`; `°`, `deg` and `degrees` are `degree`;
+`W/m^2` is `W m-2`; `mm/d` is `mm day-1`; `unitless`, `dimensionless`, `fraction` and `index` (in capitals or not) are
+`1`. An empty `unit` is a unit not given (the results have none), not a dimensionless one.
+
+**"the slope of ... is in degrees: give no unit, or 'degree' (not 'm', the unit of its band)"** (or *the aspect*).
+With `terrain`, the result is the slope or the aspect of the band, in degrees whatever the unit of the band: give no
+`unit` (it is then `degree`) or `degree`. The `arguments` of `describe_asset` carry the unit of the band (the `m` of a
+DEM): leave it out when you add `terrain`. And **"terrain is for an image (image=, e.g. a DEM), not for a
+collection"**: give the DEM as `image`.
 
 **"... has its unit in the catalog (...): unit is for the data of Earth Engine outside it".** The variables of the
 catalog have their unit: `unit` is only for `collection` or `image` without `variable`.
@@ -133,7 +153,14 @@ datasets of the Earth Engine data catalog give them in `describe_asset`; those o
 their page.
 
 **A map of land covers or classes with decimal values.** The bands with classes or bit flags are codes: their mean or
-median is not a class. Use the metric `mode`, `min` or `max`.
+median is not a class. Use the metric `mode`, `min` or `max` (in QGIS and the Earth Engine app, which have no mode,
+**Minimum** or **Maximum**).
+
+**`describe_asset` says that the record of the Earth Engine data catalog (STAC) could not be read.** MonitorEO reads it
+from `storage.googleapis.com` to give the units, scale and offset of the bands and how to cite the dataset: without
+internet, with a firewall that does not let it through or after a timeout, the results cite the dataset with its page
+in the Earth Engine data catalog and its terms of use. MonitorEO reads it again a minute later: repeat the request when
+the connection is back.
 
 ## Python and MCP
 
@@ -156,6 +183,14 @@ Desktop completely before opening it (macOS: `Cmd+Q`; Windows: **☰ > File > Ex
 
 **The MCP does not update.** It needs a connection to GitHub when it starts and the package must be installed in the
 environment (not a development copy). Restart the client so it starts again.
+
+**"Field required" for `start` or `end` in the MCP.** The tools of time series, trends and comparisons need their dates
+(`start` and `end`; the comparisons, also `other_start` and `other_end`), with a variable of the catalog or with data
+given by their ID: give them, as `YYYY-MM-DD`.
+
+**"ambiguous option: --c could match --collection, --csv"** (or *--te could match --terrain, --temporal*). Write the
+options of the command line in full (`--csv`, `--temporal`): with `--collection` and `--terrain`, some abbreviations
+that used to work no longer say which option they are.
 
 ## Assistant
 

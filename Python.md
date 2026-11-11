@@ -437,16 +437,18 @@ mo.describe_asset('projects/sat-io/open-datasets/FABDEM')['use']   # 'image': te
 
 fabdem = dict(image='projects/sat-io/open-datasets/FABDEM', band='b1')
 mo.region_stats(sn, **fabdem, unit='m')            # la elevación del suelo, sin árboles ni edificios
-mo.download_image(sn, **fabdem, terrain='slope', unit='degree', path='fabdem_pendiente.tif')   # su pendiente
+mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_pendiente.tif')   # su pendiente, en grados (degree)
 ```
 
-- Los errores dan un `ValueError` que dice qué hacer: un ID que esta cuenta no puede leer, una imagen dada como
-  `collection`, una serie temporal, una tendencia o una comparación de una `image`, sin `band`, o una `unit` que no está
-  en UDUNITS ([Problemas frecuentes](Problemas-frecuentes#datos)).
+- Los errores dan un `ValueError` que dice qué hacer: un ID que esta cuenta no puede leer, un ID dado como `variable`,
+  una imagen o una colección de teselas sin fechas dada como `collection`, una serie temporal, una tendencia o una
+  comparación de una `image`, sin `band`, una `unit` que no está en UDUNITS, o una `unit` distinta de `degree` con
+  `terrain` ([Problemas frecuentes](Problemas-frecuentes#datos)).
 - `rgb_map`, `download_rgb` y `burn_severity` son solo para las variables del catálogo.
 - En una receta de `download_variables` se indican con las mismas claves, con `scale` y `offset` en lugar de
   `band_scale` y `band_offset`: `{collection: IDAHO_EPSCOR/TERRACLIMATE, band: pr, unit: mm month-1, temporal:
-  annual, metric: sum}`.
+  annual, metric: sum}`. Una `unit` vacía (`unit: ''`) es una unidad no indicada, como en las funciones, no una
+  adimensional (`unit: '1'`).
 
 ## Referencia
 
@@ -482,4 +484,4 @@ mo.download_image(sn, **fabdem, terrain='slope', unit='degree', path='fabdem_pen
 Las funciones que calculan aceptan también, en lugar de `variable` y `sensor`, `collection` o `image`, con `band`,
 `band_scale`, `band_offset`, `unit` y `terrain`
 ([13. Otros datos de Earth Engine](#13-otros-datos-de-earth-engine-por-su-id)).
-Cada función tiene su documentación completa: `help(mo.time_series)`.
+Cada función tiene su documentación completa, también de estos argumentos: `help(mo.time_series)`.

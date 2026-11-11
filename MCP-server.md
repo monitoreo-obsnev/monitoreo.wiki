@@ -184,10 +184,18 @@ month, in mm; then `time_series`, region `{"wdpa_id": 389011}`, `collection` `ID
 
 [`community_themes`, then `community_datasets` with theme `Elevation and Bathymetry`; `describe_asset` of
 `projects/sat-io/open-datasets/FABDEM`: a collection of tiles without dates, so `image`; `download_image` with `image`
-`projects/sat-io/open-datasets/FABDEM`, `band` `b1`, `terrain` `slope` and `unit` `degree`]
+`projects/sat-io/open-datasets/FABDEM`, `band` `b1` and `terrain` `slope`, without `unit`]
 
 - The answers carry the references and credits of the data: those of the Earth Engine data catalog, from their record;
-  those of the GEE Community Catalog, the dataset with its page and licence and the catalog itself (Roy et al., 2026).
+  those of the GEE Community Catalog, the dataset with its page and licence and the catalog itself (Roy et al., 2026);
+  and the credit lines of the Copernicus Sentinel data, the Copernicus DEM and Landsat, also for their datasets outside
+  the catalog of MonitorEO.
+- The slope and the aspect (`terrain`) are in degrees, whatever the unit of the band: their unit is `degree`. Give no
+  `unit`, or `degree`: the `m` of a DEM, which `describe_asset` gives in its `arguments`, is an error.
+- An ID given as `variable`, also with a `sensor`, is an error that says to give it as `collection` or `image`, with
+  `band`; `describe_variable` of an ID says to use `describe_asset`.
+- `community_datasets` gives all the datasets of a theme (some have more than 100), or at most `limit`: ask for those
+  with some words (`text`) or of one kind (`kind`) to narrow them.
 - An `image` has no time series, trends or comparisons, and none of these data has pixel filters (`quality`) or true
   colour. The conditions of `where` are still variables of the catalog.
 - With the shared account, public data only: your own assets need your project (`EE_PROJECT` or the tool `connect`).
@@ -230,4 +238,6 @@ month, in mm; then `time_series`, region `{"wdpa_id": 389011}`, `collection` `ID
 The options of each tool are those of the Python function of the same name ([Python](Python-package)); the regions
 are JSON objects ([Concepts](Concepts#regions)). The tools that compute take, instead of `variable` and `sensor`,
 `collection` or `image` with `band`, `band_scale`, `band_offset`, `unit` and `terrain`
-([Other Earth Engine data](#other-earth-engine-data)).
+([Other Earth Engine data](#other-earth-engine-data)). So `variable` and `sensor` are optional, but the dates are not:
+`time_series`, `export_time_series_to_drive`, `trend_table`, `trend_map` and `download_trend` require `start` and
+`end`, and `compare_series`, `compare_map` and `download_comparison` also `other_start` and `other_end`.

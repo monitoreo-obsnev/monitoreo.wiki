@@ -435,16 +435,18 @@ mo.describe_asset('projects/sat-io/open-datasets/FABDEM')['use']   # 'image': ti
 
 fabdem = dict(image='projects/sat-io/open-datasets/FABDEM', band='b1')
 mo.region_stats(sn, **fabdem, unit='m')            # the elevation of the ground, without trees or buildings
-mo.download_image(sn, **fabdem, terrain='slope', unit='degree', path='fabdem_slope.tif')   # its slope
+mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # its slope, in degrees (degree)
 ```
 
-- The mistakes give a `ValueError` that says what to do: an ID that this account cannot read, an image given as
-  `collection`, a time series, a trend or a comparison of an `image`, no `band`, or a `unit` that is not UDUNITS
+- The mistakes give a `ValueError` that says what to do: an ID that this account cannot read, an ID given as
+  `variable`, an image or a collection of tiles without dates given as `collection`, a time series, a trend or a
+  comparison of an `image`, no `band`, a `unit` that is not UDUNITS, or a `unit` other than `degree` with `terrain`
   ([Troubleshooting](Troubleshooting#data)).
 - `rgb_map`, `download_rgb` and `burn_severity` are only for the variables of the catalog.
 - In a recipe of `download_variables` they are given with the same keys, with `scale` and `offset` instead of
   `band_scale` and `band_offset`: `{collection: IDAHO_EPSCOR/TERRACLIMATE, band: pr, unit: mm month-1, temporal:
-  annual, metric: sum}`.
+  annual, metric: sum}`. An empty `unit` (`unit: ''`) is a unit not given, as in the functions, not a dimensionless one
+  (`unit: '1'`).
 
 ## Reference
 
@@ -480,4 +482,4 @@ mo.download_image(sn, **fabdem, terrain='slope', unit='degree', path='fabdem_slo
 The functions that compute also take, instead of `variable` and `sensor`, `collection` or `image`, with `band`,
 `band_scale`, `band_offset`, `unit` and `terrain`
 ([13. Other Earth Engine data](#13-other-earth-engine-data-by-its-id)).
-Each function has its full documentation: `help(mo.time_series)`.
+Each function has its full documentation, also of these arguments: `help(mo.time_series)`.

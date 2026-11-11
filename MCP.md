@@ -187,11 +187,18 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 
 [`community_themes`, después `community_datasets` con el tema `Elevation and Bathymetry`; `describe_asset` de
 `projects/sat-io/open-datasets/FABDEM`: una colección de teselas sin fechas, así que `image`; `download_image` con
-`image` `projects/sat-io/open-datasets/FABDEM`, `band` `b1`, `terrain` `slope` y `unit` `degree`]
+`image` `projects/sat-io/open-datasets/FABDEM`, `band` `b1` y `terrain` `slope`, sin `unit`]
 
 - Las respuestas llevan las referencias y créditos de los datos: los del catálogo de datos de Earth Engine, de su ficha;
   los del catálogo de la comunidad de GEE, el conjunto de datos con su página y licencia y el propio catálogo (Roy et
-  al., 2026).
+  al., 2026); y las líneas de crédito de los datos Copernicus Sentinel, el Copernicus DEM y Landsat, también en sus
+  conjuntos de datos que no están en el catálogo de MonitorEO.
+- La pendiente y la orientación (`terrain`) están en grados, sea cual sea la unidad de la banda: su unidad es `degree`.
+  No indiques `unit`, o indica `degree`: los `m` de un MDE, que da `describe_asset` en sus `arguments`, dan un error.
+- Un ID dado como `variable`, aunque lleve `sensor`, da un error que dice que se indique como `collection` o `image`,
+  con `band`; `describe_variable` de un ID dice que se use `describe_asset`.
+- `community_datasets` da todos los conjuntos de datos de un tema (algunos tienen más de 100), o como mucho `limit`:
+  pide los que tienen unas palabras (`text`) o los de un tipo (`kind`) para acotarlos.
 - Una `image` no tiene series temporales, tendencias ni comparaciones, y ninguno de estos datos tiene filtros por píxel
   (`quality`) ni color verdadero. Las condiciones de `where` siguen siendo variables del catálogo.
 - Con la cuenta compartida, solo datos públicos: tus propios *assets* necesitan tu proyecto (`EE_PROJECT` o la
@@ -235,4 +242,6 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 Las opciones de cada herramienta son las de la función de Python del mismo nombre ([Python](Python)); las regiones
 son objetos JSON ([Conceptos](Conceptos#regiones)). Las herramientas que calculan aceptan, en lugar de `variable` y
 `sensor`, `collection` o `image` con `band`, `band_scale`, `band_offset`, `unit` y `terrain`
-([Otros datos de Earth Engine](#otros-datos-de-earth-engine)).
+([Otros datos de Earth Engine](#otros-datos-de-earth-engine)). Así que `variable` y `sensor` son opcionales, pero las
+fechas no: `time_series`, `export_time_series_to_drive`, `trend_table`, `trend_map` y `download_trend` piden `start` y
+`end`, y `compare_series`, `compare_map` y `download_comparison`, también `other_start` y `other_end`.
