@@ -36,13 +36,14 @@ mo.list_variables(sensor='Sentinel-2', text='NDVI')
 
 ```python
 [{'ref': 27, 'variable': 'NDVI', 'sensor': 'Sentinel-2', 'collection': 'COPERNICUS/S2_SR_HARMONIZED',
-  'name': 'Normalized Difference Vegetation Index', 'group': 'Carbon (Primary Production)',
-  'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]'}]
+  'name': 'Normalized Difference Vegetation Index', 'theme': 'Vegetation', 'group': 'Carbon (Primary Production)',
+  'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]', 'rgb': True}]
 ```
 
 `mo.list_variables()` da las 34 del catálogo (con el NBR). `mo.describe_variable('NDSI', 'Sentinel-2')` da su fórmula
 (`N(B3, B11)`), escala, filtros por píxel que se le aplican y qué filtros quitarían su señal (`'measures':
-['snow']`: con el NDSI hay que dejar la nieve, `quality={'snow': False}`).
+['snow']`: con el NDSI hay que dejar la nieve, `quality={'snow': False}`). En las dos, `rgb` dice si las imágenes de
+la variable tienen [color verdadero](#color-verdadero-de-las-imágenes), como `mo.has_rgb('NDVI', 'Modis')` (`False`).
 
 ## 3. Elegir la región
 
@@ -161,6 +162,34 @@ Agregaciones entre años (ver [Conceptos](Conceptos#mapas-agregación-en-el-tiem
 mo.map_layer(sn, 'LST', 'Modis', '2014-01-01', '2023-12-31', metric='max', temporal='annual', interannual='median')
 ```
 
+### Color verdadero de las imágenes
+
+`rgb_map` toma los mismos argumentos que `map_layer` y da el color verdadero de las mismas imágenes y píxeles: su
+reflectancia de superficie roja, verde y azul, con la misma métrica, con las tres bandas estiradas juntas entre el menor
+percentil 2 y el mayor percentil 98 de las bandas en la región (o `vmin` y `vmax`). Ayuda a leer el mapa de un índice:
+zonas quemadas, suelo desnudo, nieve, agua o nubes que dejaron los filtros (ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)).
+
+```python
+rgb = mo.rgb_map(sn, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', metric='median',
+                 thumbnail='rgb_verano_2023.png')
+rgb['bands'], rgb['min'], rgb['max']   # ['red', 'green', 'blue'] y el rango de reflectancia de las tres bandas
+```
+
+Con folium, añade su `TileLayer` antes que el del NDVI para tener el color verdadero debajo. En GeoTIFF,
+`download_rgb` toma los argumentos de `download_image` y escribe tres bandas float32, `red`, `green` y `blue` (NoData
+−9999), en la misma rejilla que el GeoTIFF de la variable:
+
+```python
+r = mo.download_rgb(punto, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', path='ndvi_verano_rgb.tif')
+r['bands'], r['min'], r['max']         # su 'min' y 'max': el rango para ver las tres bandas juntas
+```
+
+Solo lo tienen las variables de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS (`mo.has_rgb(variable,
+sensor)`), con las métricas `median`, `mean`, `min`, `max` o `pN` (con `max` y `min`, los colores de la imagen en la
+que la variable es más alta o más baja en cada píxel); las demás se rechazan con un `ValueError` antes de calcular
+nada.
+
 ## 6. Estadísticas de un mapa por polígono
 
 ```python
@@ -189,7 +218,9 @@ r = mo.download_image(punto, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', m
 El GeoTIFF es float32 con NoData −9999, en UTM (`crs='auto'`) u otro sistema (`crs='EPSG:25830'`), con el píxel de
 los datos o el que se pida (`resolution=20`). Earth Engine lo calcula por teselas en paralelo: para regiones de unos
 millones de píxeles. Con `max_pixels=4_000_000`, una región mayor se descarga con píxeles 2, 3... veces más grandes;
-a resolución completa, mejor [exportarlo a Google Drive](#11-exportar-a-google-drive).
+a resolución completa, mejor [exportarlo a Google Drive](#11-exportar-a-google-drive). El color verdadero de las
+mismas imágenes, en la misma rejilla: `download_rgb`
+([Color verdadero de las imágenes](#color-verdadero-de-las-imágenes)).
 
 ## 8. Tendencias estacionales
 
@@ -354,15 +385,70 @@ mo.download_variables('receta.yaml', 'area_estudio.gpkg', 'variables', log=print
   para escritorio al terminar. Si se interrumpe, al repetirlo se esperan las exportaciones en curso en vez de
   lanzarlas otra vez.
 
-## 13. Otros datos de Earth Engine
+## 13. Otros datos de Earth Engine, por su ID
 
-Todas las funciones aceptan, en lugar de una variable del catálogo, una colección o una imagen de Earth Engine:
+Todas las funciones que calculan aceptan, en lugar de `variable` y `sensor`, cualquier imagen o colección de imágenes
+de Earth Engine por su ID: `collection` (imágenes con fechas) o `image` (una imagen fija, o una colección de teselas
+sin fechas), con `band` y, si hace falta, `band_scale`, `band_offset` y `unit` (en UDUNITS); con `image`, también
+`terrain`. Qué son, qué análisis tiene cada uno y cómo se citan: [Conceptos](Conceptos#datos-de-earth-engine-por-su-id).
+
+Primero, qué es el ID (lee sus metadatos en Earth Engine, sin calcular):
 
 ```python
-mo.time_series(sn, collection='IDAHO_EPSCOR/TERRACLIMATE', band='pr', start='2000-01-01', end='2023-12-31',
-               step='annual', metric='sum')                                   # precipitación anual
-mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='slope')   # pendiente del terreno
+d = mo.describe_asset('IDAHO_EPSCOR/TERRACLIMATE')
+d['type'], d['use'], d['cadence']      # ('image_collection', 'collection', '1 month')
+d['dates']                             # ['1958-01-01', '2024-12-01'], como dice su ficha
+next(b for b in d['bands'] if b['band'] == 'pr')
+# {'band': 'pr', 'description': 'Precipitation accumulation', 'units': 'mm', 'unit': 'mm', 'resolution_m': 4638.3, ...}
+d['arguments']      # los que calculan su primera banda: {'collection': 'IDAHO_EPSCOR/TERRACLIMATE', 'band': ..., ...}
+d['references']     # cómo citarlo (Abatzoglou et al., 2018, con su DOI); d['credits'], los que piden sus condiciones
 ```
+
+La precipitación de cada mes de TerraClimate y la temperatura media anual de WorldClim (1960-1990), una imagen fija
+guardada en décimas de grado:
+
+```python
+pr = dict(collection='IDAHO_EPSCOR/TERRACLIMATE', band='pr', unit='mm month-1')    # mm de cada mes
+ts = mo.time_series(sn, **pr, start='1991-01-01', end='2020-12-31', step='annual', metric='sum',
+                    csv='precip_terraclimate.csv', chart='precip_terraclimate.png')
+ts['unit']          # 'mm': la suma de los 12 meses de cada año es el total anual
+mo.trend_table(sn, **pr, start='1991-01-01', end='2020-12-31', step='annual', metric='sum')   # ¿ha cambiado?
+
+bio01 = dict(image='WORLDCLIM/V1/BIO', band='bio01', band_scale=0.1, unit='degC')
+mo.region_stats(sn, **bio01)                       # media, mínimo, percentiles y máximo, en degC
+mo.download_image(sn, **bio01, path='bio01.tif')   # sin periodo ni métrica: una imagen fija
+```
+
+Los conjuntos de datos del catálogo de la comunidad de GEE, por sus temas
+([Conceptos](Conceptos#catálogo-de-la-comunidad-de-gee)), de la copia de su índice que trae el paquete (sin Earth
+Engine):
+
+```python
+mo.community_themes('es')[2]
+# {'theme': 'Elevation and Bathymetry', 'name': 'Elevación y batimetría', 'datasets': 15}
+[d['id'] for d in mo.community_datasets(theme='Elevación y batimetría')]     # o 'Elevation and Bathymetry'
+# ['projects/sat-io/open-datasets/ASTER/GDEM', ..., 'projects/sat-io/open-datasets/FABDEM', ...]
+mo.community_datasets(text='fabdem')
+# [{'id': 'projects/sat-io/open-datasets/FABDEM', 'title': 'FABDEM (Forest And Buildings removed Copernicus 30m DEM)',
+#   'type': 'image_collection', 'theme': 'Elevation and Bathymetry', 'provider': 'Hawker, L., Uhe, P., ...',
+#   'license': 'Creative Commons Attribution Non Commercial Share Alike 4.0 International', 'tags': '...',
+#   'docs': 'https://gee-community-catalog.org/projects/fabdem/'}]
+mo.describe_asset('projects/sat-io/open-datasets/FABDEM')['use']   # 'image': teselas sin fechas, en un mosaico
+
+fabdem = dict(image='projects/sat-io/open-datasets/FABDEM', band='b1')
+mo.region_stats(sn, **fabdem, unit='m')            # la elevación del suelo, sin árboles ni edificios
+mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_pendiente.tif')   # su pendiente, en grados (degree)
+```
+
+- Los errores dan un `ValueError` que dice qué hacer: un ID que esta cuenta no puede leer, un ID dado como `variable`,
+  una imagen o una colección de teselas sin fechas dada como `collection`, una serie temporal, una tendencia o una
+  comparación de una `image`, sin `band`, una `unit` que no está en UDUNITS, o una `unit` distinta de `degree` con
+  `terrain` ([Problemas frecuentes](Problemas-frecuentes#datos)).
+- `rgb_map`, `download_rgb` y `burn_severity` son solo para las variables del catálogo.
+- En una receta de `download_variables` se indican con las mismas claves, con `scale` y `offset` en lugar de
+  `band_scale` y `band_offset`: `{collection: IDAHO_EPSCOR/TERRACLIMATE, band: pr, unit: mm month-1, temporal:
+  annual, metric: sum}`. Una `unit` vacía (`unit: ''`) es una unidad no indicada, como en las funciones, no una
+  adimensional (`unit: '1'`).
 
 ## Referencia
 
@@ -373,14 +459,18 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `about(lang)` | Descripción, agradecimientos, logotipos y enlaces | dict |
 | `list_variables(sensor, text)` | Variables del catálogo | lista |
 | `describe_variable(variable, sensor)` | Todo sobre una variable | dict |
+| `describe_asset(asset)` | Qué es una imagen o colección de Earth Engine, por su ID: imagen o colección, bandas, unidades, escala, fechas, licencia y cómo citarla (lee sus metadatos en Earth Engine) | `type`, `use`, `bands`, `arguments`, `references`, ... |
+| `community_themes(lang)`, `community_datasets(theme, text, kind, limit)` | Temas y conjuntos de datos del catálogo de la comunidad de GEE (sin Earth Engine) | listas |
 | `find_protected_areas(text, designation=None)` | Áreas protegidas de WDPA por nombre (`designation='ramsar'`: solo sitios Ramsar) | lista |
 | `find_admin_units(text, level=1, country=None)` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código | lista |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Serie temporal | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Teselas del mapa | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` |
+| `rgb_map(...)`, `has_rgb(variable, sensor)` | Teselas del color verdadero de las mismas imágenes y píxeles que `map_layer`; si una variable lo tiene | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` o `False` |
 | `thumbnail(...)` | Vista previa del mapa | PNG (bytes) |
 | `composite_image(...)` | La imagen de Earth Engine del mapa | `(ee.Image, ee.FeatureCollection)` |
 | `region_stats(...)` | Estadísticas del mapa por polígono | `rows`, `scale`, `unit` |
 | `download_image(..., path)` | Mapa en GeoTIFF | `file`, `grid`, `resolution`, ... |
+| `download_rgb(..., path)` | Color verdadero en GeoTIFF (bandas `red`, `green`, `blue`), en la rejilla de `download_image` | `file`, `grid`, `bands`, `min`, `max`, ... |
 | `trend_table(..., step, alpha)` | Tendencias de la región | `rows`, `yearly`, `csv`, `chart` |
 | `trend_map(..., step, part, output, alpha)` | Teselas del mapa de tendencias | como `map_layer` |
 | `download_trend(..., step, part, path)` | Tendencias por píxel en GeoTIFF | `file`, `bands`, ... |
@@ -391,4 +481,7 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `task_status(operation)` | Estado de una exportación | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Receta de variables en GeoTIFF | resumen |
 
-Cada función tiene su documentación completa: `help(mo.time_series)`.
+Las funciones que calculan aceptan también, en lugar de `variable` y `sensor`, `collection` o `image`, con `band`,
+`band_scale`, `band_offset`, `unit` y `terrain`
+([13. Otros datos de Earth Engine](#13-otros-datos-de-earth-engine-por-su-id)).
+Cada función tiene su documentación completa, también de estos argumentos: `help(mo.time_series)`.

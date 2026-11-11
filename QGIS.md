@@ -41,10 +41,12 @@ De arriba abajo:
 - **Region**: sobre qué se calcula.
 - **Variable**: primero el tema (**Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere,
   Climate, Terrain o **All the variables**), y después la variable y el sensor de ese tema; periodo, otro periodo para
-  comparar, temporada, filtros por píxel y **Only the pixels where**.
+  comparar, temporada, filtros por píxel y **Only the pixels where**. Los temas **Earth Engine data (by its ID)** y
+  **GEE Community Catalog** calculan, en lugar de una variable, cualquier imagen o colección de Earth Engine (ver
+  [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)).
 - **Time series**: paso, métricas y la lista de **Series** calculadas.
 - **Trends (Mann-Kendall and Sen)**: tabla de la región o mapa por píxel.
-- **Map**: la variable resumida en el tiempo como capa.
+- **Map**: la variable resumida en el tiempo como capa, el color verdadero de sus imágenes o ambos.
 - **Export to Google Drive**: mapas y series grandes.
 - **Burn severity of a fire (dNBR or RBR)**: solo en el tema **Fire** (y con **All the variables**), como en la
   [app de Earth Engine](App-de-Earth-Engine): sensor, índice y los periodos antes y después del incendio (ver
@@ -128,6 +130,24 @@ valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa
   then between years` (la métrica de cada año o mes y después la **Metric between years**). P. ej. la mediana de los máximos
   anuales: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
 
+**Layer** (capa) elige qué añade **Add the layer to the map**: el **Index** (el mapa de la variable, como arriba), su
+**True colour (RGB)** (color verdadero) o **Both** (ambos). El color verdadero es un GeoTIFF temporal con las bandas
+roja, verde y azul (`red`, `green`, `blue`): la reflectancia de superficie de las mismas imágenes (sensor, periodo,
+temporada y filtros por píxel) y de los mismos píxeles (también los de **Only the pixels where**), con las mismas
+**Metric**, **Temporal aggregation** y **Metric between years**, con las tres bandas estiradas juntas entre sus
+percentiles 2 y 98 (ver [Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). Con `Minimum` o `Maximum`, son
+los colores de la imagen en la que la variable es más baja o más alta en cada píxel. Ayuda a leer el mapa de un índice:
+si una caída del NBR es una zona quemada, suelo desnudo, nieve, agua o nubes que dejaron los filtros. Su capa lleva el
+nombre del mapa seguido de `, true colour`; su resumen (*abstract*, la ayuda emergente en el panel **Capas**) da su
+rango, *True colour (red, green, blue): reflectance from* mín. *to* máx., e **Identificar objetos** da la reflectancia
+de cada banda. **Both** añade el color verdadero y, encima, el índice, en la misma rejilla: apaga el índice, o baja su
+opacidad, para ver lo que hay debajo.
+
+**Layer** sale en gris, en **Index**, con el motivo en su ayuda emergente, en las capas fijas (elevación, pendiente,
+BIO), en las variables sin color verdadero (el NDVI y el EVI de MODIS, el clima...: solo lo tienen las de Sentinel-2 y
+Landsat y la frecuencia de nubes de MODIS) y con **Compare with** marcado (el mapa es entonces la diferencia de dos
+periodos). Si con **Both** solo falla el color verdadero, un aviso lo dice y el índice se añade igualmente.
+
 ### 5. Calcular la serie temporal
 
 En **Time series**: **Step** `Monthly`, **Metric of each step** `Mean` (de las imágenes de cada mes, en cada
@@ -147,6 +167,12 @@ fecha de la serie: cada mes, año o bloque de 16 días según el **Step** (con e
 con el nombre de la serie, y todos los mapas de la serie se pintan con los colores del primero para poder
 compararlos. Los de cada fecha llevan sus días en el **Controlador temporal** (*Temporal Controller*) de QGIS: con varias fechas añadidas,
 el controlador las muestra una tras otra, como una animación.
+
+Si la variable tiene color verdadero, la fila es **Map of** [fecha] **Layer** [**Index** | **True colour (RGB)** |
+**Both**] **Add to the map**, como en [4. Añadir el mapa](#4-añadir-el-mapa). El color verdadero de una fecha va al
+mismo grupo, debajo de su índice (p. ej. *NDVI Sentinel-2 · Jun 2021 · true colour*), con los mismos días en el
+Controlador temporal, y todos los colores verdaderos de la serie se estiran como el primero, para poder comparar sus
+fechas. Las ventanas de las tendencias, las comparaciones y las severidades de incendios no tienen **Layer**.
 
 ### 6. Tendencias
 
@@ -220,6 +246,80 @@ Con **Index** > **RBR (continuous, no classes)**, la ventana da la media, median
 hectáreas con datos del RBR, y la capa, su banda `rbr` del rojo (quemado) al verde (rebrote), de −0,5 a 0,5 (ver
 [Conceptos](Conceptos#rbr-relativized-burn-ratio)). El resultado queda en la lista **Series** del grupo **Time
 series**, para volver a abrir su ventana.
+
+## Datos de Earth Engine por su ID
+
+Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**, en **Theme** después de **Terrain**, calculan
+cualquier imagen o colección de imágenes de Earth Engine en lugar de una variable del catálogo (ver
+[Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). Con **Earth Engine data (by its ID)**, el grupo **Variable**
+muestra, en lugar de la lista de variables:
+
+- **Earth Engine ID**: el ID de la imagen o de la colección, como en la página del conjunto de datos
+  (`IDAHO_EPSCOR/TERRACLIMATE`; también vale `ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")`, copiado de la
+  página).
+- **Read** (o Intro en el campo): lee en Earth Engine qué es el ID (una tarea de QGIS, con el proyecto del panel; no
+  calcula nada) y rellena los campos de abajo.
+- **Band**: las bandas del ID; también puedes escribir una.
+- **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
+  lo elige: una colección con fechas, como imágenes con fechas; una imagen, o una colección de teselas sin fechas (un
+  MDE), como imagen fija. Una imagen solo puede ser una imagen fija: entonces la lista sale en gris. Una colección de
+  teselas sin fechas como imágenes con fechas da un error que dice que se use como imagen fija.
+- **Band scale**, **Band offset** y **Unit (UDUNITS)**: los de la banda elegida, cuando su ficha en el catálogo de datos
+  de Earth Engine los da; si no, léelos en la página del conjunto de datos y escríbelos (cuando la ficha da una unidad
+  que no está en UDUNITS, el campo vacío la muestra). Vacíos, los valores tal como están guardados y sin unidad. La
+  unidad se comprueba como en las demás herramientas: `°C` o `C` es `degC`, `unitless` es `1`, y el código de una
+  variable (`NDVI`) no es una unidad.
+- Debajo, el título, la fuente (Earth Engine data catalog, GEE Community Catalog o Earth Engine asset), el proveedor, la
+  licencia, el enlace a su página, sus fechas y cómo se usa.
+
+El complemento no tiene `terrain`: la pendiente o la orientación de un MDE que se da por su ID se calculan en
+[Python](Python#13-otros-datos-de-earth-engine-por-su-id), [R](R#9-otros-datos-de-earth-engine-por-su-id), la
+[línea de comandos](Línea-de-comandos#otros-datos-de-earth-engine-por-su-id) o con el
+[asistente](Asistente#otros-datos-de-earth-engine) (la pendiente del MDE Copernicus es la variable `SLOPE` del tema
+**Terrain**).
+
+Los grupos de abajo funcionan como con una variable, salvo:
+
+- **Remove pixels with** sale en gris: estos datos conservan solo su propia máscara.
+- Con **Fixed image (image)**, como con la elevación, el periodo, las métricas, la serie temporal, las tendencias, la
+  comparación y la exportación de series salen en gris: solo el mapa y su exportación a Google Drive.
+- **Layer** se queda en **Index**: el color verdadero es solo para las variables del catálogo.
+- **Only the pixels where** sigue: sus condiciones son variables del catálogo.
+- Las bandas con clases o con bits (cubiertas del suelo, calidad) son códigos, no cantidades: su media o su mediana no
+  significan nada; usa **Minimum** o **Maximum** (lo dice la ayuda ⓘ de **Earth Engine ID** y de **Band**).
+
+Las capas y las ventanas de los resultados nombran el ID y la banda (*IDAHO_EPSCOR/TERRACLIMATE pr*), con la unidad
+indicada, y sus referencias son las de los datos.
+
+**Ejemplo: la precipitación de TerraClimate en el Parque Nacional de Sierra Nevada.** **Theme** **Earth Engine data (by
+its ID)**; **Earth Engine ID** `IDAHO_EPSCOR/TERRACLIMATE` y **Read**; **Band** `pr`; **Use as** **Images with dates
+(collection)**; **Unit (UDUNITS)** `mm month-1` (**Read** da `mm`, los de cada mes); **Period** `1991-01-01` –
+`2020-12-31`. **Compute the time series** con **Step** `Monthly` da la precipitación de cada mes y, en **Trends
+(Mann-Kendall and Sen)**, **Parts of the year** `Months` dice si la de cada mes ha cambiado. La precipitación anual (la
+suma de los 12 meses de cada año) necesita la métrica `sum`, que el complemento no ofrece: calcúlala en
+[Python](Python#13-otros-datos-de-earth-engine-por-su-id), [R](R#9-otros-datos-de-earth-engine-por-su-id), la
+[línea de comandos](Línea-de-comandos#otros-datos-de-earth-engine-por-su-id) o con el
+[asistente](Asistente#otros-datos-de-earth-engine).
+
+**Ejemplo: la temperatura media anual de WorldClim.** **Earth Engine ID** `WORLDCLIM/V1/BIO` y **Read**; **Band**
+`bio01`; **Use as** **Fixed image (image)**; **Band scale** `0.1` y **Unit (UDUNITS)** `degC` (guardada en décimas de
+grado: **Read** los rellena de su ficha); **Add the layer to the map**: el clima de 1960-1990, en °C.
+
+### Catálogo de la comunidad de GEE
+
+Con el tema **GEE Community Catalog** salen dos listas más encima de **Earth Engine ID**:
+
+- **Theme of the catalog**: los temas del [catálogo de la comunidad de GEE](Conceptos#catálogo-de-la-comunidad-de-gee),
+  con cuántos conjuntos de datos tiene cada uno, de la copia de su índice en MonitorEO (sin Earth Engine).
+- **Dataset**: los del tema. Al elegir uno, rellena **Earth Engine ID** y lo lee.
+
+Después, como arriba. El índice no tiene unidades ni escalas: búscalas en la página del conjunto de datos (el enlace
+bajo los campos) y escríbelas en **Band scale**, **Band offset** y **Unit (UDUNITS)**.
+
+**Ejemplo: FABDEM.** **Theme of the catalog** *Elevation and Bathymetry*; **Dataset** *FABDEM (Forest And Buildings
+removed Copernicus 30m DEM) (collection)*. **Read** encuentra una colección de teselas sin fechas, así que **Use as**
+**Fixed image (image)**, y su banda `b1`. **Unit (UDUNITS)** `m` y **Add the layer to the map**: la elevación del suelo,
+sin árboles ni edificios, con píxeles de 30 m. Su licencia es CC BY-NC-SA 4.0: solo para uso no comercial.
 
 ## Consejos
 

@@ -26,6 +26,12 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 En Python, la línea de órdenes, R y el servidor MCP, `list_variables` da el tema de cada variable y filtra por él
 (`theme='climate'`, `--theme climate`, `mo_variables(theme = "climate")`).
 
+Los menús tienen dos temas más, sin variables del catálogo: **Earth Engine data (by its ID)** (Datos de Earth Engine
+por su ID), cualquier imagen o colección de imágenes de Earth Engine
+([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)), y **GEE Community Catalog** (Catálogo de la
+comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
+([Catálogo de la comunidad de GEE](#catálogo-de-la-comunidad-de-gee)).
+
 | Variable | Qué mide | Sensores (píxel) | Unidad |
 |---|---|---|---|
 | `NDVI` | Índice de vegetación de diferencia normalizada | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 y Aqua MYD13Q1 (250 m) | – |
@@ -77,9 +83,9 @@ fórmula y notas, está en cada herramienta: `list_variables` y `describe_variab
 y `mo_describe()` en R, `monitoreo list` y `monitoreo info` en la línea de comandos, y el desplegable **Variable**
 del plugin de QGIS.
 
-**Otros datos de Earth Engine.** En Python, R y el MCP también vale cualquier colección (`collection` y `band`, p. ej.
-`IDAHO_EPSCOR/TERRACLIMATE` y `pr`) o imagen fija (`image` y `band`, p. ej. `COPERNICUS/DEM/GLO30_2024_1` y `DEM`, con
-`terrain='slope'` para la pendiente).
+**Otros datos de Earth Engine.** Cualquier otra imagen o colección de imágenes de Earth Engine se calcula por su ID, en
+todas las herramientas: `collection` (imágenes con fechas) o `image` (una imagen fija), con `band`, p. ej.
+`IDAHO_EPSCOR/TERRACLIMATE` y `pr`. Ver [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id).
 
 ## Teledetección en pocas palabras
 
@@ -393,6 +399,180 @@ BY-SA 4.0): el clima de 1960-1990, interpolado de estaciones meteorológicas a u
 | `BIO18` | Precipitación del trimestre más cálido | mm |
 | `BIO19` | Precipitación del trimestre más frío | mm |
 
+## Datos de Earth Engine por su ID
+
+Además de las variables de su catálogo, MonitorEO calcula **cualquier imagen o colección de imágenes de Earth Engine**
+que se indique por su ID, la ruta de su *asset*: el texto entre las comillas de `ee.Image('...')` o
+`ee.ImageCollection('...')` en la página del conjunto de datos, como `IDAHO_EPSCOR/TERRACLIMATE` (también vale la
+llamada entera, copiada de la página). Puede ser un conjunto de datos del
+[catálogo de datos de Earth Engine](https://developers.google.com/earth-engine/datasets), del
+[catálogo de la comunidad de GEE](#catálogo-de-la-comunidad-de-gee) o un *asset* de un proyecto que tu cuenta pueda
+leer. Se calculan con las mismas herramientas y opciones que las variables (región, periodo, temporada, paso, métrica,
+estadístico, `where`), con estos argumentos en lugar de `variable` y `sensor`:
+
+| Argumento | Qué es |
+|---|---|
+| `collection` | El ID de una colección de imágenes **con fechas**. Sus imágenes se agregan en el tiempo como las de una variable (paso, métrica, agregación temporal, temporada): series temporales, mapas, estadísticas, GeoTIFF, tendencias y comparaciones de periodos. Una imagen, o una colección de teselas sin fechas, indicada como `collection` da un error que dice que se indique como `image`. |
+| `image` | El ID de una **imagen fija**, sin fechas, o de una colección de teselas sin fechas (un MDE en trozos), que se unen en un mosaico. Como la [elevación](#elevation-y-slope-elevación-y-pendiente), tiene mapas, sus estadísticas y GeoTIFF, pero no series temporales, tendencias ni comparaciones, ni periodo ni métrica. |
+| `band` | La banda que se calcula: una, y es obligatoria. Solo se usan las imágenes que la tienen: algunas colecciones cambian de bandas de una imagen a otra (Sentinel-1, `COPERNICUS/S1_GRD`, tiene `VV` y `VH` o `HH` y `HV`), y `describe_asset` añade las de su ficha que no tiene su primera imagen. |
+| `band_scale`, `band_offset` | Muchos conjuntos de datos guardan sus valores como enteros: el valor es el guardado × `band_scale` + `band_offset` (p. ej. `band_scale=0.1` para una temperatura guardada en décimas de grado). Sin ellos, los valores tal como están guardados. |
+| `unit` | La unidad de los valores (después de `band_scale` y `band_offset`), en [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/): `mm`, `mm month-1`, `degC`, `m`, `kg m-2`, `W m-2` o `1` (adimensional). Sin ella (o vacía), los resultados no tienen unidad. `unitless`, `dimensionless`, `fraction` e `index` (en mayúsculas o no) son `1`, y las grafías de las fichas del catálogo de datos de Earth Engine se traducen a UDUNITS: `C` y `°C` son `degC`, `deg` y `°` son `degree`, `W/m^2` es `W m-2`, `mm/d` es `mm day-1`. El código de una variable del catálogo (`NDVI`) no es una unidad: da un error. |
+| `terrain` | Solo con `image`: la pendiente (`slope`) o la orientación (`aspect`) de la banda (de un MDE), en grados sea cual sea la unidad de la banda: la unidad del resultado es `degree`. No indiques `unit`, o indica `degree`: cualquier otra, como los `m` de la elevación que da `describe_asset` en sus `arguments`, da un error. No está en QGIS ni en la app de Earth Engine. |
+
+Con `variable`, `collection` mantiene su significado: una de las colecciones de esa variable en el catálogo (ver
+[Sensores](#sensores)). Un ID indicado como `variable` (con `sensor` o sin él) da un error que dice que se indique como
+`collection` o `image`, con su `band`: ninguna variable del catálogo tiene `/` en su nombre.
+
+**Primero, qué es el ID.** `describe_asset` lee en Earth Engine qué es un ID, sin calcular nada: si es una imagen o una
+colección, y por tanto si va en `collection` o en `image` (`use`; una colección sin fechas va en `image`), sus bandas
+con su tamaño de píxel, sus fechas y, en los conjuntos de datos del catálogo de datos de Earth Engine, lo que dice su
+ficha de cada banda (descripción, unidad, también en UDUNITS cuando se puede traducir, escala, desplazamiento y
+clases), su licencia, su página y cómo citarlo. Sus `arguments` son los que calculan su primera banda. En cada
+herramienta:
+
+| Herramienta | Qué es el ID | Calcularlo |
+|---|---|---|
+| [Python](Python#13-otros-datos-de-earth-engine-por-su-id) | `describe_asset('IDAHO_EPSCOR/TERRACLIMATE')` | `collection=` o `image=`, con `band=`, `band_scale=`, `band_offset=`, `unit=` y `terrain=`, en todas las funciones que calculan |
+| [Línea de comandos](Línea-de-comandos#otros-datos-de-earth-engine-por-su-id) | `monitoreo asset IDAHO_EPSCOR/TERRACLIMATE` | `--collection` (en `series`, `image`, `trend` y `compare`) o `--image` (en `image`), con `--band`, `--band-scale`, `--band-offset`, `--unit` y `--terrain` |
+| [R](R#9-otros-datos-de-earth-engine-por-su-id) | `mo_asset("IDAHO_EPSCOR/TERRACLIMATE")` | `collection =` o `image =`, con `band =`, `band_scale =`, `band_offset =`, `unit =` y `terrain =`, en todas las funciones `mo_*` que calculan |
+| [Servidor MCP](MCP#otros-datos-de-earth-engine) y [asistente](Asistente#otros-datos-de-earth-engine) | herramienta `describe_asset` | los mismos argumentos en todas las herramientas que calculan: pídelo con el ID |
+| [QGIS](QGIS#datos-de-earth-engine-por-su-id) y [app de Earth Engine](App-de-Earth-Engine#datos-de-earth-engine-por-su-id) | tema **Earth Engine data (by its ID)**: **Earth Engine ID** y **Read** | **Band**, **Use as**, **Band scale**, **Band offset** y **Unit (UDUNITS)** |
+
+El manual de cada herramienta usa los mismos tres ejemplos:
+
+- **`IDAHO_EPSCOR/TERRACLIMATE`, banda `pr`**: la precipitación de cada mes de TerraClimate (unos 4,6 km, desde 1958),
+  una colección con fechas. Su ficha dice `mm`, los de cada mes, así que `unit='mm month-1'`. La precipitación anual es
+  la métrica `sum` de las imágenes de cada año (`step='annual'`), y la suma de una tasa por mes es un total, en `mm`,
+  como en el [clima](#clima-precipitación-temperatura-y-balance-de-agua) del catálogo. Es `PRECIP` de `TerraClimate`,
+  lo que sirve para comprobarlo.
+- **`WORLDCLIM/V1/BIO`, banda `bio01`**: la temperatura media anual de WorldClim 1.4 (el clima de 1960-1990), una imagen
+  guardada en décimas de grado: `image`, `band_scale=0.1` y `unit='degC'`. Es `BIO01` de `WorldClim`.
+- **`projects/sat-io/open-datasets/FABDEM`, banda `b1`**: FABDEM, el MDE Copernicus de 30 m sin bosques ni edificios
+  (la altura del suelo, no la de las copas: ver la [elevación](#elevation-y-slope-elevación-y-pendiente)), del tema
+  *Elevation and Bathymetry* (Elevación y batimetría) del
+  [catálogo de la comunidad de GEE](#catálogo-de-la-comunidad-de-gee). Es una colección de teselas sin fechas: `image`,
+  `unit='m'` y, para su pendiente, `terrain='slope'` sin `unit` (la pendiente está en grados: su unidad es `degree`, no
+  `m`).
+
+Qué cambia respecto a las variables del catálogo:
+
+- **Sin filtros por píxel.** Los de MonitorEO (nubes, agua, nieve, aerosoles) están hechos para las variables de su
+  catálogo, con sus bandas de calidad: estos datos conservan solo su propia máscara, los píxeles sin datos en Earth
+  Engine. `quality` no se aplica (en QGIS y en la app sus casillas salen en gris) y, si el conjunto de datos tiene una
+  banda de calidad, MonitorEO no la usa.
+- **`where` funciona**: sus condiciones son variables del catálogo, p. ej. la precipitación de TerraClimate solo por
+  encima de 1.500 m de `ELEVATION` ([Filtrar el área de estudio](#filtrar-el-área-de-estudio)).
+- **Qué análisis.** Con `collection`: series temporales, mapas, estadísticas por polígono, GeoTIFF, tendencias,
+  comparaciones de periodos, exportaciones a Google Drive y recetas. Con `image`: mapas, estadísticas por polígono,
+  GeoTIFF y exportaciones de mapas; una serie temporal, una tendencia o una comparación dan un error antes de calcular.
+  El [color verdadero](#color-verdadero-rgb-de-las-imágenes) y la [severidad de incendios](#severidad-de-incendios-dnbr)
+  son solo para las variables del catálogo.
+- **Las bandas con clases o con bits** (cubiertas del suelo, bandas de calidad) son códigos, no cantidades: la media o
+  la mediana de dos clases no es una clase. Usa la métrica `mode` (el valor más frecuente), `min` o `max` en Python, la
+  línea de comandos, R, el servidor MCP y el asistente; QGIS y la app de Earth Engine no tienen la moda: **Minimum** o
+  **Maximum**. `describe_asset` avisa de ellas (en QGIS, la ayuda ⓘ de **Earth Engine ID** dice que se use el mínimo o
+  el máximo).
+- **El píxel** es el de la banda (`resolution_m` en `describe_asset`) y, en regiones grandes, uno mayor, como con las
+  variables.
+- **Los resultados** nombran el ID, la banda y, con `terrain`, `slope` o `aspect` (*IDAHO_EPSCOR/TERRACLIMATE pr*,
+  *COPERNICUS/DEM/GLO30 DEM slope*), también cuando el ID se indica como la llamada entera
+  (`ee.ImageCollection("...")`), y sus ficheros, el final del ID, la banda y `slope` o `aspect` (`TERRACLIMATE_pr_...`,
+  `GLO30_DEM_slope`). Su unidad es la indicada (con `terrain`, `degree`): en las gráficas como `[mm]`, y en UDUNITS en
+  el CSV, el README y el GeoTIFF. El README y los informes dicen qué datos, banda, escala, desplazamiento y unidad se
+  calcularon y, en una colección, que no se descartó ningún píxel.
+- **La unidad de una suma.** Con la métrica `sum`, una tasa por mes o por día (`mm month-1`, `mm day-1`, `mm d-1`,
+  `mm/d`) o por los días de cada imagen (`mm (5 day)-1` de las péntadas de CHIRPS, `kg m-2 (8 day)-1`) da un total
+  (`mm`, `kg m-2`), como la precipitación anual de TerraClimate; una tasa por hora o por segundo se queda como está.
+- **Cómo se citan.** Cada resultado da sus referencias y créditos (ver
+  [Referencias de los resultados](#referencias-de-los-resultados)):
+  - los conjuntos de datos que ya usa el catálogo de MonitorEO (TerraClimate, WorldClim...), como dice este
+    (Abatzoglou et al., 2018; Hijmans et al., 2005);
+  - los demás conjuntos de datos del catálogo de datos de Earth Engine, como dice su ficha (STAC): los artículos de su
+    cita, con su DOI (una referencia por cada DOI), y el conjunto de datos con su DOI o su página; como crédito, su
+    licencia o sus condiciones de uso. Si no se puede leer su ficha (sin internet), el conjunto de datos con su página
+    en ese catálogo y sus condiciones de uso, y `describe_asset` lo dice; la ficha se vuelve a leer un minuto después;
+  - los datos cuyas condiciones de uso piden una línea de crédito sea cual sea el conjunto de datos, también fuera del
+    catálogo de MonitorEO, con las mismas palabras que sus variables: los datos Copernicus Sentinel
+    (`COPERNICUS/S1...`, `COPERNICUS/S2...`, `COPERNICUS/S3/...`, `COPERNICUS/S5P/...`: *Contains modified Copernicus
+    Sentinel data* y los años), el Copernicus DEM (`COPERNICUS/DEM/...`, con sus referencias) y Landsat (`LANDSAT/...`:
+    *Landsat Collection 2 Level-1 data courtesy of the U.S. Geological Survey*, o Level-2 en los ID con `_L2`);
+  - los del [catálogo de la comunidad de GEE](#catálogo-de-la-comunidad-de-gee): el conjunto de datos con su página, que
+    dice cómo citarlo, su licencia, y el propio catálogo (Roy et al., 2026);
+  - cualquier otro *asset* (de `users/` o `projects/`): su ID, con su enlace al Code Editor. Añade la cita que pida su
+    autor.
+- **Los *assets* privados** (p. ej. `projects/mi-proyecto/assets/mi_mapa`) se leen con la cuenta que calcula. La cuenta
+  compartida de MonitorEO y la app de Earth Engine leen **solo datos públicos**: el catálogo de datos de Earth Engine,
+  el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Los tuyos, calcúlalos con tu
+  cuenta de Earth Engine y tu proyecto ([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
+
+## Catálogo de la comunidad de GEE
+
+El [catálogo de la comunidad de GEE](https://gee-community-catalog.org) (*GEE Community Catalog*) reúne conjuntos de
+datos que los usuarios de Earth Engine comparten como *assets* públicos, la mayoría en
+`projects/sat-io/open-datasets/...`: modelos de elevación, suelos, cubiertas del suelo, hidrología, clima, población,
+incendios... No están en el catálogo de datos de Earth Engine ni en el de MonitorEO, pero se calculan como cualquier
+[dato de Earth Engine por su ID](#datos-de-earth-engine-por-su-id). MonitorEO guarda una copia de su índice (licencia
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), con más de mil imágenes y colecciones de imágenes por sus
+temas, para que todas las herramientas las listen sin Earth Engine y sin internet. Deja fuera sus tablas, que no son
+ráster, y los conjuntos de datos de su tema *Insiders only*, que no son públicos.
+
+Los temas del catálogo, cuyo nombre en inglés o en español vale en `theme`:
+
+| Tema del catálogo | En español |
+|---|---|
+| Population & Socioeconomic | Población y socioeconomía |
+| Geophysical, Biological & Biogeochemical | Geofísica, biología y biogeoquímica |
+| Elevation and Bathymetry | Elevación y batimetría |
+| Terrain and Topography | Relieve y topografía |
+| Soil Properties | Propiedades del suelo |
+| Global Land Use and Land Cover | Usos y cubiertas del suelo globales |
+| Regional Land Use and Land Cover | Usos y cubiertas del suelo regionales |
+| Hydrology | Hidrología |
+| Oceans and Shorelines | Océanos y costas |
+| Agriculture, Vegetation and Forestry | Agricultura, vegetación y bosques |
+| Analysis Ready Data | Datos listos para el análisis |
+| Global Utilities, Assets and Amenities Layers | Infraestructuras y servicios globales |
+| Biodiversity, Ecosystems & Habitat Layers | Biodiversidad, ecosistemas y hábitats |
+| Weather and Climate Layers | Tiempo y clima |
+| Global Events Layers | Eventos globales |
+| Disaster Response | Respuesta a desastres |
+| Fire Monitoring and Analysis | Seguimiento y análisis de incendios |
+
+Para usar uno de sus conjuntos de datos:
+
+1. **Búscalo**: los temas, con cuántos conjuntos de datos tiene cada uno (`community_themes`), y los conjuntos de datos
+   de un tema (`community_datasets(theme='Elevación y batimetría')`), o los que tienen unas palabras en su título, ID,
+   proveedor o etiquetas (`text='fabdem'`), o de un tipo (`kind='image'` o `'image_collection'`). Cada uno tiene su
+   `id`, `title`, `type`, `theme`, `provider`, `license`, `tags` y `docs`, su página en el catálogo.
+2. **Lee qué es** con `describe_asset`: muchos son colecciones de teselas sin fechas, que van en `image`. El índice del
+   catálogo no tiene las unidades, la escala ni el desplazamiento de las bandas: léelos en su página e indícalos con
+   `unit`, `band_scale` y `band_offset`.
+3. **Calcúlalo** con `collection` o `image` y `band`, como cualquier
+   [dato por su ID](#datos-de-earth-engine-por-su-id).
+
+| Herramienta | Temas | Conjuntos de datos |
+|---|---|---|
+| Python | `community_themes(lang='es')` | `community_datasets(theme, text, kind, limit)` |
+| Línea de comandos | `monitoreo community` (`--lang es`: sus nombres en español) | `monitoreo community --theme "Elevation and Bathymetry"` (o `--text`, `--kind`, `--limit`) |
+| R | `mo_community_themes("es")` | `mo_community(theme = "Elevation and Bathymetry")` |
+| Servidor MCP y asistente | `community_themes` | `community_datasets`: *"¿Qué modelos de elevación tiene el catálogo de la comunidad de GEE?"* |
+| QGIS y app de Earth Engine | tema **GEE Community Catalog**: **Theme of the catalog** | **Dataset**, que rellena el **Earth Engine ID** y lo lee |
+
+- **Son públicos**: la cuenta compartida de MonitorEO y la app de Earth Engine los leen.
+- **Cada uno tiene su licencia** (`license` y su página): muchos son CC BY 4.0, y algunos solo para uso no comercial,
+  como FABDEM (CC BY-NC-SA 4.0). Los créditos de los resultados la dan.
+- **Los mantienen sus autores**, ni Google ni MonitorEO: sus fechas, unidades y calidad son las que dice su página.
+- **Cómo citarlos**: el conjunto de datos como pide su página (los resultados lo citan con su página y su proveedor) y
+  el catálogo, que los resultados también incluyen:
+
+  > Roy, S., Majumdar, S., & Swetnam, T. (2026). A community data commons for equitable Earth Science. EarthArXiv
+  > (preprint, accepted in Earth's Future). https://doi.org/10.31223/X5WN4J
+  >
+  > Roy, S., Majumdar, S., & Swetnam, T. (2026). samapriya/awesome-gee-community-datasets: Community Catalog [Computer
+  > software]. Zenodo. https://doi.org/10.5281/zenodo.7144933
+
+Los mantenedores de MonitorEO actualizan la copia del índice ([Desarrollo](Desarrollo#catálogo)).
+
 ## Regiones
 
 Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en el MCP y la línea de comandos) con
@@ -483,6 +663,47 @@ Los mapas se obtienen de tres formas:
 - **GeoTIFF en Google Drive** (`export_image`): sin límite de tamaño ni de tiempo, para regiones grandes a
   resolución completa.
 
+### Color verdadero (RGB) de las imágenes
+
+El mapa de un índice dice *cuánto*, no *qué*. En una serie del NBR de Landsat de 1986-2026 que cae de golpe en
+2005-2006, el mapa del NBR de 2006 muestra manchas rojas y verdes, pero no dice si son una zona quemada, suelo desnudo,
+nieve, agua o nubes que dejaron los filtros. El **color verdadero** de las imágenes lo muestra como lo vería el ojo: la
+reflectancia de superficie roja, verde y azul de las **mismas imágenes y píxeles** que el mapa de la variable (sensor,
+periodo, temporada, filtros por píxel y condiciones de `where`), resumida con los mismos `metric`, `temporal` e
+`interannual`:
+
+```python
+mo.map_layer(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')   # el NBR de 2006
+mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # su color verdadero: mismas imágenes y píxeles
+```
+
+- **Métrica**: `median`, `mean` y los percentiles `pN` se calculan banda a banda; `max` y `min` dan los colores de la
+  imagen en la que la variable es más alta o más baja en cada píxel (`qualityMosaic` de Earth Engine), para que sean los
+  colores de una fecha y no una mezcla de las bandas más brillantes de varias (nubes, nieve). `sum`, `std`, `count` y
+  `mode` no dan colores y se rechazan, también como métrica entre años (`interannual`).
+- **Estiramiento**: las tres bandas se estiran **juntas**, entre el menor de sus percentiles 2 y el mayor de sus
+  percentiles 98 en la región, para que los colores guarden su equilibrio (estirar cada banda por separado los
+  teñiría); `vmin` y `vmax` lo cambian. Cuando no se calcula (`quick`) o Earth Engine no puede calcularlo, la
+  reflectancia de 0 a 0,3.
+- **Qué variables**: las de Sentinel-2 (bandas B4, B3 y B2) y Landsat (Collection 2 Level-2: SR_B3, SR_B2 y SR_B1 de
+  Landsat 5 y 7; SR_B4, SR_B3 y SR_B2 de Landsat 8 y 9), y la frecuencia de nubes de MODIS (`MOD09GA` y `MYD09GA`:
+  `sur_refl_b01`, `b04` y `b03`). No los demás productos de MODIS (`MOD13Q1`, el del NDVI y el EVI, no tiene banda
+  verde), el clima, las capas fijas (elevación, pendiente, BIO) ni el RBR, que compara dos periodos. `list_variables` y
+  `describe_variable` lo dicen en `rgb`.
+- **Unidad**: reflectancia de superficie, sin unidades (`[unitless]` en los textos, `1` en
+  [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/) en los ficheros). Su GeoTIFF tiene tres bandas float32,
+  `red`, `green` y `blue`, NoData −9999, en la misma rejilla que el GeoTIFF de la variable con los mismos argumentos.
+- **Referencias**: las de sus datos (los conjuntos de datos de Earth Engine, los filtros por píxel, la región, Earth
+  Engine y MonitorEO), no la fórmula de la variable, cuyos valores no muestra, salvo cuando la variable elige la imagen
+  o los píxeles: con la métrica max o min, y los algoritmos de la SCF y la CF.
+
+Es `rgb_map` (teselas) y `download_rgb` (GeoTIFF) en [Python](Python#color-verdadero-de-las-imágenes) y en el
+[servidor MCP](MCP#herramientas), `monitoreo image --rgb` en la [línea de comandos](Línea-de-comandos#mapa-en-geotiff),
+`mo_rgb_map()` y `mo_download_rgb()` en [R](R#4-mapas), y la lista **Layer** (**Index**, **True colour (RGB)** o
+**Both**, el índice sobre su color verdadero) del [plugin de QGIS](QGIS#4-añadir-el-mapa), el
+[asistente](Asistente#mapas) y la [app de Earth Engine](App-de-Earth-Engine#color-verdadero). Todavía no se puede
+publicar en el [visor de resultados](Visor-de-resultados#1-calcular-los-resultados).
+
 ## Filtros por píxel
 
 Por defecto se quitan los píxeles con **nubes** (y sus sombras), **agua**, **nieve** y, donde hay banda de calidad
@@ -502,6 +723,8 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
   NDCI miden el agua. Para ellas, desactiva ese filtro (`{'snow': False}` con el NDSI, `{'water': False}` con el
   NDWI) o usa `'auto'`.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
+- Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
+  filtros por píxel: conservan solo su propia máscara.
 
 En QGIS son las casillas **Remove pixels with** del grupo **Variable**.
 
@@ -637,7 +860,8 @@ RBR = dNBR / (NBR antes + 1,001)
   verdad.
 - **PNG**: las gráficas de series, tendencias y comparaciones, y las vistas previas de los mapas.
 - **GeoTIFF**: float32, NoData −9999, con nombres de banda (`value`, o `slope`, `tau`, `z`, `p_value`,
-  `intercept`, `n`, o `difference`, `reference`, `other`) y sus unidades. Sus metadatos (se ven con `gdalinfo` o en
+  `intercept`, `n`, o `difference`, `reference`, `other`, o `red`, `green`, `blue` del
+  [color verdadero](#color-verdadero-rgb-de-las-imágenes)) y sus unidades. Sus metadatos (se ven con `gdalinfo` o en
   las propiedades de la capa en QGIS) dicen qué los hizo: `call` (la herramienta y sus argumentos),
   `monitoreo_version`, `computed` (fecha y hora, ISO 8601), `monitoreo` (variable, colección, fórmula, periodo,
   métrica, unidad y filtros por píxel) y `references`.
@@ -657,10 +881,14 @@ RBR = dNBR / (NBR antes + 1,001)
 Cada resultado dice qué citar con él, con su DOI:
 
 - el artículo de la **fórmula o el algoritmo** de la variable (p. ej. Tucker, 1979, para el NDVI; Huete et al., 2002,
-  para el EVI y el NDVI de MODIS);
+  para el EVI y el NDVI de MODIS), salvo en su [color verdadero](#color-verdadero-rgb-de-las-imágenes), que no muestra
+  sus valores (excepto con la métrica max o min, con la que la variable elige la imagen de cada píxel);
 - sus **conjuntos de datos de Earth Engine**, citados como sugieren sus páginas del
   [catálogo de Earth Engine](https://developers.google.com/earth-engine/datasets) (p. ej. el DOI del producto MODIS
-  MOD13Q1.061, o los de las colecciones de Landsat del periodo);
+  MOD13Q1.061, o los de las colecciones de Landsat del periodo); los que se dan por su ID, como dice su ficha en el
+  catálogo de datos de Earth Engine o en el catálogo de la comunidad de GEE, con las líneas de crédito de los datos
+  Copernicus Sentinel, el Copernicus DEM y Landsat
+  ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id));
 - los **filtros por píxel** (Cloud Score+ y la SCL de Sen2Cor en Sentinel-2, CFMask en Landsat);
 - el **método**: Mann (1945), Kendall (1938) y Sen (1968) en las tendencias; García y Caselles (1991) y Key y Benson
   (2006) en el dNBR; Parks et al. (2014) y Silva-Cardoza et al. (2022) en el RBR;

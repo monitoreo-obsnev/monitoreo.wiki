@@ -39,10 +39,12 @@ From top to bottom:
 - **Region**: what to compute on.
 - **Variable**: first the **Theme** (Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate,
   Terrain, or **All the variables**), then the variable and sensor of that theme; period, another period to compare,
-  season, per-pixel filters and **Only the pixels where**.
+  season, per-pixel filters and **Only the pixels where**. The themes **Earth Engine data (by its ID)** and **GEE
+  Community Catalog** compute, instead of a variable, any image or collection of Earth Engine (see
+  [Earth Engine data by its ID](#earth-engine-data-by-its-id)).
 - **Time series**: step, metrics and the list of computed **Series**.
 - **Trends (Mann-Kendall and Sen)**: table of the region or map per pixel.
-- **Map**: the variable summarized over time as a layer.
+- **Map**: the variable summarized over time as a layer, the true colour of its images or both.
 - **Export to Google Drive**: large maps and series.
 - **Burn severity of a fire (dNBR or RBR)**: only in the theme **Fire** (and with **All the variables**), as in the
   [Earth Engine app](Earth-Engine-app): sensor, index and the periods before and after the fire (see
@@ -126,6 +128,23 @@ the values: activate **Identify Features** and click on the map to see the NDVI 
   then between years` (the metric of each year or month and then the **Metric between years**). E.g. the median of the
   annual maxima: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
 
+**Layer** chooses what **Add the layer to the map** adds: the **Index** (the map of the variable, as above), its **True
+colour (RGB)** or **Both**. The true colour is a temporary GeoTIFF with the bands red, green and blue: the surface
+reflectance of the same images (sensor, period, season and pixel filters) and of the same pixels (also those of **Only
+the pixels where**), with the same **Metric**, **Temporal aggregation** and **Metric between years**, the three bands
+stretched together between their percentiles 2 and 98 (see [Concepts](Concepts#true-colour-rgb-of-the-images)). With
+`Minimum` or `Maximum`, they are the colours of the image where the variable is lowest or highest on each pixel. It
+helps to read the map of an index: whether a fall of the NBR is a burned area, bare soil, snow, water or clouds left by
+the filters. Its layer has the name of the map followed by `, true colour`; its abstract (the tooltip in the
+**Layers** panel) gives its range, *True colour (red, green, blue): reflectance from* min *to* max, and
+**Identify Features** gives the reflectance of each band. **Both** adds the true colour and, on top of it, the index, on
+the same grid: switch the index off, or lower its opacity, to see what is under it.
+
+**Layer** is greyed out at **Index**, with the reason in its tooltip, for the fixed layers (elevation, slope, BIO),
+the variables without true colour (the NDVI and EVI of MODIS, the climate...: only those of Sentinel-2 and Landsat and
+the cloud frequency of MODIS have it) and with **Compare with** checked (the map is then the difference of two
+periods). If only the true colour fails with **Both**, a warning says so and the index is added anyway.
+
 ### 5. Compute the time series
 
 In **Time series**: **Step** `Monthly`, **Metric of each step** `Mean` (of the images of each month, in each pixel) and
@@ -145,6 +164,12 @@ the **Metric of each step**. Choose one and click **Add to the map**. It arrives
 group with the name of the series, and all the maps of the series are painted with the colors of the first one so that
 they can be compared. Those of each date carry their days in the QGIS **Temporal Controller**: with several dates
 added, the controller shows them one after another, like an animation.
+
+If the variable has a true colour, the row reads **Map of** [date] **Layer** [**Index** | **True colour (RGB)** |
+**Both**] **Add to the map**, as in [4. Add the map](#4-add-the-map). The true colour of a date goes into the same
+group, under its index (e.g. *NDVI Sentinel-2 · Jun 2021 · true colour*), with the same days in the Temporal
+Controller, and all the true colours of the series are stretched as the first one, so that its dates can be compared.
+The windows of the trends, comparisons and burn severities have no **Layer**.
 
 ### 6. Trends
 
@@ -219,6 +244,79 @@ With **Index** > **RBR (continuous, no classes)**, the window gives the mean, me
 maximum and hectares with data of the RBR, and the layer, its band `rbr` from red (burned) to green (regrowth), from
 −0.5 to 0.5 (see [Concepts](Concepts#rbr-relativized-burn-ratio)). The result stays in the list **Series** of the
 group **Time series**, to open its window again.
+
+## Earth Engine data by its ID
+
+The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Terrain**, compute any
+image or collection of images of Earth Engine instead of a variable of the catalog (see
+[Concepts](Concepts#earth-engine-data-by-its-id)). With **Earth Engine data (by its ID)**, the group **Variable** shows,
+instead of the list of variables:
+
+- **Earth Engine ID**: the ID of the image or the collection, as in the page of the dataset (`IDAHO_EPSCOR/TERRACLIMATE`;
+  `ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")`, copied from the page, is also valid).
+- **Read** (or Enter in the field): reads in Earth Engine what the ID is (a QGIS task, with the project of the panel;
+  it computes nothing) and fills the fields below.
+- **Band**: the bands of the ID; you can also type one.
+- **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** chooses it: a collection with
+  dates, as images with dates; an image, or a collection of tiles without dates (a DEM), as a fixed image. An image
+  can only be a fixed image: then the list is greyed out. A collection of tiles without dates as images with dates
+  gives an error that says to use it as a fixed image.
+- **Band scale**, **Band offset** and **Unit (UDUNITS)**: those of the chosen band, when its record in the Earth Engine
+  data catalog gives them; if not, read them in the page of the dataset and type them (when the record gives a unit
+  that is not UDUNITS, the empty field shows it). Empty, the values as they are stored and without unit. The unit is
+  checked as in the other tools: `°C` or `C` is `degC`, `unitless` is `1`, and the code of a variable (`NDVI`) is not
+  a unit.
+- Below, the title, the source (Earth Engine data catalog, GEE Community Catalog or Earth Engine asset), the provider,
+  the licence, the link to its page, its dates and how it is used.
+
+The plugin has no `terrain`: the slope or the aspect of a DEM given by its ID are computed in
+[Python](Python-package#13-other-earth-engine-data-by-its-id), [R](R-package#9-other-earth-engine-data-by-its-id), the
+[command line](Command-line#other-earth-engine-data-by-its-id) or with the
+[assistant](Assistant#other-earth-engine-data) (the slope of the Copernicus DEM is the variable `SLOPE` of the theme
+**Terrain**).
+
+The groups below work as with a variable, except:
+
+- **Remove pixels with** is greyed out: these data keep only their own mask.
+- With **Fixed image (image)**, as with the elevation, the period, the metrics, the time series, the trends, the
+  comparison and the export of series are greyed out: only the map and its export to Google Drive.
+- **Layer** stays at **Index**: the true colour is only for the variables of the catalog.
+- **Only the pixels where** stays: its conditions are variables of the catalog.
+- Bands with classes or bit flags (land covers, quality) are codes, not quantities: their mean or median mean
+  nothing; use the **Minimum** or the **Maximum** (the help ⓘ of **Earth Engine ID** and of **Band** says so).
+
+The layers and the windows of the results name the ID and the band (*IDAHO_EPSCOR/TERRACLIMATE pr*), with the unit
+given, and their references are those of the data.
+
+**Example: the precipitation of TerraClimate in Sierra Nevada National Park.** **Theme** **Earth Engine data (by its
+ID)**; **Earth Engine ID** `IDAHO_EPSCOR/TERRACLIMATE` and **Read**; **Band** `pr`; **Use as** **Images with dates
+(collection)**; **Unit (UDUNITS)** `mm month-1` (**Read** gives `mm`, those of each month); **Period** `1991-01-01` –
+`2020-12-31`. **Compute the time series** with **Step** `Monthly` gives the precipitation of each month and, in
+**Trends (Mann-Kendall and Sen)**, **Parts of the year** `Months` tells whether that of each month has changed. The
+annual precipitation (the sum of the 12 months of each year) needs the metric `sum`, which the plugin does not offer:
+compute it in [Python](Python-package#13-other-earth-engine-data-by-its-id),
+[R](R-package#9-other-earth-engine-data-by-its-id), the [command line](Command-line#other-earth-engine-data-by-its-id)
+or with the [assistant](Assistant#other-earth-engine-data).
+
+**Example: the annual mean temperature of WorldClim.** **Earth Engine ID** `WORLDCLIM/V1/BIO` and **Read**; **Band**
+`bio01`; **Use as** **Fixed image (image)**; **Band scale** `0.1` and **Unit (UDUNITS)** `degC` (stored in tenths of a
+degree: **Read** fills them from its record); **Add the layer to the map**: the climate of 1960-1990, in °C.
+
+### GEE Community Catalog
+
+With the theme **GEE Community Catalog**, two more lists come above **Earth Engine ID**:
+
+- **Theme of the catalog**: the themes of the [GEE Community Catalog](Concepts#gee-community-catalog), with how many
+  datasets each one has, from the copy of its index in MonitorEO (without Earth Engine).
+- **Dataset**: those of the theme. Choosing one fills **Earth Engine ID** and reads it.
+
+Then as above. The index has no units or scales: look for them in the page of the dataset (the link below the fields)
+and type them in **Band scale**, **Band offset** and **Unit (UDUNITS)**.
+
+**Example: FABDEM.** **Theme of the catalog** *Elevation and Bathymetry*; **Dataset** *FABDEM (Forest And Buildings
+removed Copernicus 30m DEM) (collection)*. **Read** finds a collection of tiles without dates, so **Use as** **Fixed
+image (image)**, and its band `b1`. **Unit (UDUNITS)** `m` and **Add the layer to the map**: the elevation of the
+ground, without trees or buildings, with pixels of 30 m. Its licence is CC BY-NC-SA 4.0: only for non-commercial use.
 
 ## Tips
 

@@ -21,12 +21,16 @@ same path:
    the help is regenerated with roxygen2. If the catalog changed, the Earth Engine app is rebuilt with `gee/build.py`;
    the test `test_app_has_the_catalog` warns if not.
 4. **The wiki**, in the Spanish and English pages, on a wiki branch with the same name.
-5. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
+5. **The changelog**, at the end of `README.md`: what users notice goes, in English, under `### Unreleased`, one line
+   per change with the tools it reaches: `- **QGIS plugin, Earth Engine app**: <what users get>.`, or
+   `- **Assistant** (fix): <the error that no longer happens>.` for a fix. The next version gives it its heading.
+   `.github/changelog.py` has the format and the names of the tools; `tests/test_changelog.py` checks it.
+6. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
    tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
-6. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
+7. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
    checked. Whoever opened it merges it when it is ready (`gh pr merge <n> --merge --delete-branch`); nothing is
    pushed to `main` directly. Right after, the wiki branch is merged into its `master` and pushed.
-7. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
+8. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
    branch on GitHub when its pull request is merged. Locally, delete them with `git branch -d <branch>` (it does not
    delete an unmerged branch), the wiki branch too. With `git config fetch.prune true`, `git fetch` forgets the
    branches deleted on GitHub.
@@ -44,7 +48,9 @@ The checker looks at:
 - that the work is on a branch, and that it merges into `origin/main` without conflicts;
 - the references, the data and the UDUNITS units of every variable;
 - that the Earth Engine app, the wiki (with `--wiki`) and the help of the tools know the new variables;
-- the R help, `.zenodo.json` and the versions.
+- the R help, `.zenodo.json` and the versions;
+- the changelog of the README: its format, its last release against the versions of the files and, if the branch
+  changes what users get, that it has its lines.
 
 Claude asks before pushing a branch, opening or merging a pull request, updating the Earth Engine app in the Code
 Editor or deploying the broker of the shared account. After each merge it pushes the wiki and, if
@@ -103,11 +109,61 @@ in `gee/ui.js`). The maps of the burn severity are drawn by `fire.map_style` (th
 the RBR) and `fire.class_label` (the legend) in the assistant (`report.map_style`) and in the QGIS plugin, which bundles
 `monitoreo` without `report.py`.
 
+**Earth Engine data by its ID and the GEE Community Catalog.** Outside the catalog, the tools compute any image or
+collection of Earth Engine by its ID ([Concepts](Concepts#earth-engine-data-by-its-id)): `variable.py` has the kinds
+`collection` and `image` of a spec (with `band`, `scale`, `offset`, `unit` and `terrain`), `check_asset` (also a
+collection of tiles without dates, with `assets.first_date`) and `check_dates` refuse what cannot be computed,
+`given_unit` gives the unit of the data (`degree` with a `terrain`; empty is not given) and `_udunits_text` refuses the
+units that are not UDUNITS after translating `DIMENSIONLESS`, `UNIT_WORDS` and `assets.UNITS`; `data_name` names the
+data (ID, band and terrain) in every title. `services.make_spec` refuses an ID given as `variable` before anything else,
+and `_with_source_doc` adds `SOURCE_DOC` to the docstring of every function with `**source`; `catalog.unit_of` turns the
+sums of rates per month, per day or per N days into totals (`RATE_UDUNITS`). `assets.py` reads what an ID is
+(`describe`: `ee.data.getAsset` and `listImages`, and the STAC record of the Earth Engine data catalog, whose units it
+translates to UDUNITS with `UNITS`; a record that cannot be read now is read again after `RETRY` seconds, and the IDs of
+that catalog without a record are cited with its page, `in_data_catalog`) and how to cite it (`cite`, used by
+`references.of_asset`, which adds the credit lines of `references.FAMILIES`: Copernicus Sentinel, Copernicus DEM and
+Landsat). `community.py` lists the GEE Community Catalog from `community.json.gz`, a copy (compressed) of its index
+(`community_datasets.json` of `samapriya/awesome-gee-community-datasets`, CC BY 4.0) without its tables and its
+insiders-only datasets; refresh it with `python -m monitoreo.community`, which fails if the catalog has a theme that
+`community.THEMES` (its names in Spanish) does not know. `catalog.OTHER_THEMES` adds the themes `earth_engine` and
+`community` to the menus (`services.themes`). The reports and READMEs describe these data in `report.item_facts`
+(**Data**). Tests: `tests/test_assets.py`, `tests/test_assets_tools.py` (the tools) and `tests/test_assets_qgis.py` (the
+help ⓘ of QGIS), without Earth Engine. In the tools: `monitoreo asset` and `monitoreo community` (`cli.py`); the tools
+`describe_asset`, `community_themes` and `community_datasets`, and `SOURCE_DOC` in the description of every tool with
+`band` (`mcp_server.py`); `mo_asset()`, `mo_community_themes()` and `mo_community()` (R); `data_block` in
+`qgis/monitoreo_qgis/dock.py`; and, in the Earth Engine app, `customEntry`, `assetInfo` and `fromCollection` of
+`gee/core.js`, checked against Python by `tests/test_gee.py` (in Earth Engine) and `tests/test_themes.py` (units, errors
+and the panel, without Earth Engine). The app carries a slim copy of the index in `gee/catalog.js` (`community_index` of
+`gee/build.py`): rebuild it after refreshing the index.
+
 **Suggestions and errors.** `about.feedback(tool, version)` gives the links of the button **Suggest a change or report
 an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggestion, with the fields `tool` and
 `version` filled from the URL) and the anonymous Google Form of the team (account everest@go.ugr.es; no sign-in, no
 email and no files, so that it stays anonymous). If the questions of the form change, update `about.FORM_FIELDS` (the
 `entry.` ids, in the preview of the form, `FB_PUBLIC_LOAD_DATA_`) and `about.TOOLS`.
+
+**True colour.** The true colour of the images of a variable ([Concepts](Concepts#true-colour-rgb-of-the-images)) is
+computed with them, not apart. `sensors.RGB` has the red, green and blue bands of each sensor with their scale and
+offset (Sentinel-2, Landsat, and `MOD09GA` and `MYD09GA` of the cloud frequency), and `sensors.rgb_of(entry)` says
+whether a variable has them. With `rgb=True`, `sensors.collection` (and `scf_collection`, `cf_collection`) adds them to
+each image, masked where the variable has no data (`_with_rgb`), so that they are the same pixels. `composite`
+aggregates them with the metric (its `bands`) and, with `max` and `min`, takes them from the image of the extreme of
+the variable (`MOSAICS`, with `qualityMosaic`); `composite.check_rgb_metric` and `variable.check_rgb` refuse, without
+Earth Engine, what has no colours. `variable.image(spec, region, res, rgb=True)` gives the bands `red`, `green` and
+`blue`; `maps.rgb_vis` stretches them together (`RGB_STRETCH`, the percentiles 2 and 98; `RGB_RANGE`, 0 to 0.3,
+without computing them), and the tools call `services.rgb_map`, `download_rgb` and `has_rgb` (the field `rgb` of
+`list_variables` and `describe_variable`). They cite their data, not the formula (`references.RGB`), and the viewer
+does not publish them yet (`publish._results`). In the QGIS plugin, `maps_work` (`dock.py`) computes the index and its
+true colour with the same options, the true colour on the pixel size of the index; in the assistant, **Layer** asks
+`/api/map/step` with `rgb` (`Assistant.step_map`: `rgb_map` with the arguments of the map, under its key plus `|rgb`;
+the first true colour of a result without `quick`, which computes its percentiles 2 and 98, and the next ones, one at a
+time, with `quick` and its `vmin` and `vmax`), and `report.map_view` draws **Both** as two layers. The Earth Engine app has the same in `gee/core.js`
+(`RGB`, `rgbOf`, `checkRgb`, `image(..., rgb)`, `rgbVis`), with the same messages. Tests: `tests/test_rgb.py` (the
+services, without Earth Engine) and the true colour of `tests/test_ee.py` (with it), `tests/test_rgb_tools.py`
+(command line and MCP server), `tests/test_assistant_rgb.py`, `tests/test_rgb_qgis.py` and `qgis/test_rgb_offline.py`
+(QGIS plugin, see [QGIS plugin](#qgis-plugin)), `tests/test_rgb_gee.py` (the app: the same refusals as Python, with
+node, and `monitoreo_app.js` up to date), the `rgb_*` cases of `tests/test_gee.py` (the stretch of the app and of
+Python, with Earth Engine) and, in R, `r/monitoreo/tests/testthat/test-monitoreo.R`.
 
 Details of the computation, in the code:
 
@@ -236,6 +292,15 @@ and fails if the plugin or `monitoreo` have any finding.
 PYTHONNOUSERSITE=1 PYTHONPATH=src EE_PROJECT=my-project /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
 ```
 
+Without Earth Engine, `qgis/test_rgb_offline.py` checks the widgets and layers of the true colour (**Layer** in the
+group Map and in the window of a series, **Both**, the Temporal Controller, the tiles when the GeoTIFF cannot be
+downloaded) with the map services faked, offscreen, in a few seconds (`earthengine-api` from the `ext/` that
+`build_plugin.py` makes, or from `PYTHONPATH`):
+
+```bash
+PYTHONNOUSERSITE=1 PYTHONPATH=src /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_rgb_offline.py
+```
+
 **Publish a version** right after merging each pull request that changes what users get (anything in `src/`,
 `qgis/`, `r/` or `gee/`, or the catalog; team decision of 2026-11-09): the QGIS plugin reaches its users only through
 a version. Changes of the docs, tests or workflows wait for the next one, and a stack of pull requests merged together
@@ -244,9 +309,15 @@ gets a single version, after the last:
 1. A branch `release-<plugin version>` from an up-to-date `origin/main`, with a single commit that raises both
    versions by one patch step: the plugin's, `version=` in `qgis/monitoreo_qgis/metadata.txt`, and the package's, in
    `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION` (the three the same; see
-   [Python and R packages](#python-and-r-packages)). Subject of the commit:
+   [Python and R packages](#python-and-r-packages)). The same commit gives the version its lines in the changelog of
+   `README.md`: `### Unreleased` becomes the heading of the version,
+   `### [v<plugin version>](https://github.com/monitoreo-obsnev/monitoreo/releases/tag/v<plugin version>) · <date> · package <package version>`,
+   after checking its lines against what was merged since the last tag (`git log --oneline <tag>..origin/main`).
+   Subject of the commit:
    `monitoreo <package version> and QGIS plugin <plugin version>: <what users get>`.
-2. Check what the workflows will check: the offline tests, `python qgis/build_plugin.py` (with `bandit` and
+2. Check what the workflows will check: the offline tests (`tests/test_changelog.py` fails if the changelog does not
+   have the new version), `python .github/changelog.py notes v<version>` (the notes the release will have on GitHub),
+   `python qgis/build_plugin.py` (with `bandit` and
    `detect-secrets` installed it runs the same security scan as plugins.qgis.org) and that `metadata.txt` has no `%`.
 3. Open the pull request of the release against `main`, like any other change, and merge it when it is ready.
    Nothing is pushed directly to `main`.
@@ -254,8 +325,10 @@ gets a single version, after the last:
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` and `git push origin v0.3.16`. The workflow creates the release.
    Claude always tags it this way. It is also valid to publish it on GitHub (*Releases > Draft a new release*, new tag
    on that commit, *Publish release*), but GitHub then makes a lightweight tag, without author or message.
-5. A few minutes later, the workflow `.github/workflows/qgis-plugin.yml` (*Actions* tab) builds the zip on GitHub,
-   attaches it to the release and, if the repository has the secret `QGIS_PLUGINS_TOKEN`, uploads it to
+5. A few minutes later, the workflow `.github/workflows/qgis-plugin.yml` (*Actions* tab) builds the zip on GitHub
+   (its `metadata.txt` carries the changelog of the last versions, which the plugin manager of QGIS shows), writes the
+   notes of the release from its lines of the changelog, attaches the zip and, if the repository has the secret
+   `QGIS_PLUGINS_TOKEN`, uploads it to
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), where it goes through the security analysis
    and the approval before being published. It fails if the tag does not match `version=` (`0.2` and `v0.2.0` are valid
    for `0.2.0`). The workflow `installers.yml` attaches the installers of the assistant, and Zenodo archives the release

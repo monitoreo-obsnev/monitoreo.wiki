@@ -56,6 +56,9 @@ are converted to **Cloud Optimized GeoTIFF** (COG), which the browser reads in p
 With the [MCP server](MCP-server), [Python](Python-package), the [command line](Command-line) or [R](R-package). The
 GeoTIFF and CSV files of `download_trend`, `download_comparison`, `download_image`, `burn_severity`, `time_series`,
 `trend_table` and `compare_series` are published, with the PNGs of their charts and any other file (a PDF, a figure).
+The [true colour](Concepts#true-colour-rgb-of-the-images) of `download_rgb` cannot be published yet (the viewer colours
+one band of a GeoTIFF with a ramp, not three bands as colours): `monitoreo publish` refuses it, so leave it out of the
+report; its GeoTIFF and README stay on the computer.
 
 ### 2. Describe the report
 

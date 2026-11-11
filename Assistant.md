@@ -17,8 +17,9 @@ a Spanish answer). The examples in this page are in English; they work the same 
 report. The model only receives an acknowledgement ("computed and shown"), without the values, so it cannot describe
 them or draw conclusions. If you ask, it answers that interpretation is a job for technical staff. It does advise on
 which variable, sensor, period or tool to use, with the information of the MonitorEO catalog, answers questions about
-MonitorEO with this manual (the wiki) and, if something cannot be done with the assistant, tells you which other
-MonitorEO tool does it.
+MonitorEO with this manual (the wiki), reads the documents you upload to understand your question (a report to
+replicate, a table of your plots: see [Your documents](#your-documents-reports-and-tables)) and, if something cannot be
+done with the assistant, tells you which other MonitorEO tool does it.
 
 It uses the same tools as the [MCP server](MCP-server), with the same results. The difference is who it is meant for:
 
@@ -44,6 +45,9 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   API, it does not use the conversation to improve its products either ([its terms](https://aistudio.google.com/docs/terms)).
   With **a model on your computer** (see [Which model](#which-model)), the conversation does not leave it.
 - **Your study areas** are sent to Earth Engine to compute on them; the model only sees their name.
+- **Your documents** are read on your computer and **their text goes to the language model**: with the model of
+  MonitorEO, to Anthropic (or to Google, if Gemini answers), under the terms above; with a model on your computer, it
+  does not leave it. Do not upload confidential documents if you use the cloud model.
 
 The window reminds you in its header, with the project and the model it uses. Below, a bar tells you which part of your
 Earth Engine computing EECUs of this month you have spent (with the shared account, your **research EECUs**: 25 EECU-h a
@@ -295,6 +299,8 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
 - *"Export to my Google Drive the Sentinel-2 NDVI of 2023 of Sierra Nevada Natural Park"* and, later,
   *"Has the export finished?"* (for large regions at full resolution)
 - *"Annual trend of the MODIS land surface temperature from 2005 to 2024 in Cazorla Natural Park"*
+- *"Replicate the analysis of the 2023 monitoring report in the study area parcelas"* (with the report uploaded with
+  **Upload documents**; see [Your documents](#your-documents-reports-and-tables))
 
 The more specific the request (variable, sensor, place and dates), the better. If something is missing, the assistant
 suggests an option and asks.
@@ -349,6 +355,74 @@ trend of the NDVI on slopes under 20°"*, *"where it rains less than 600 mm a ye
 conditions (`where`) to the tools, and the results say which pixels they kept
 ([Concepts](Concepts#filtering-the-study-area)).
 
+### Other Earth Engine data
+
+Besides the variables of MonitorEO, the assistant computes any image or collection of images of Earth Engine by its ID,
+and finds the datasets of the GEE Community Catalog by its themes
+([Concepts](Concepts#earth-engine-data-by-its-id)). Ask with the ID, which is in the page of the dataset:
+
+- *"Annual precipitation of TerraClimate (IDAHO_EPSCOR/TERRACLIMATE, band pr) in Sierra Nevada National Park from 1991
+  to 2020"*
+- *"Mean annual temperature of WorldClim (WORLDCLIM/V1/BIO, band bio01) in Sierra Nevada National Park"*
+- *"Which elevation models does the GEE Community Catalog have?"* and then *"Map FABDEM in Sierra Nevada National
+  Park"*
+
+The assistant first reads what the ID is (an image or a collection, its bands with their unit and scale, and how to cite
+it) and chooses with it the band, the unit and the scale. Check them in **How it is computed**, which says, for example,
+*Earth Engine image collection IDAHO_EPSCOR/TERRACLIMATE, band pr; unit mm month-1*, and that no pixel was discarded:
+these data have no pixel filters. The cards, the maps with their **Date**, **Query pixel** and the report work as with
+the variables; an image (WorldClim, FABDEM) has no dates, like the elevation: maps, statistics and GeoTIFFs, but no
+series, trends or comparisons. The slope of a DEM (*"Slope of FABDEM in..."*) is in degrees: **How it is computed**
+says *Earth Engine image projects/sat-io/open-datasets/FABDEM, band b1, its slope; unit degree*. **How to cite it**
+gives the references of the data: from their record in the Earth Engine data catalog, or the dataset and the catalog
+itself for the GEE Community Catalog, with the credit lines of the Copernicus Sentinel data, the Copernicus DEM and
+Landsat. If a theme of the GEE Community Catalog has more datasets than fit in what the assistant reads, it says so:
+ask it for those with some words (*"those of FABDEM"*) or of one kind (images or collections). With the shared
+account, only public data: your own assets need your project in **Settings**.
+
+### Your documents: reports and tables
+
+To explain your question better, upload documents with **Upload documents** or drag them onto the page: a report whose
+analysis you want to repeat, a table with data of your study areas (dates of fires, treatments or surveys, areas,
+species...), some notes with what you need. The language model reads their text and uses it to choose the variable, the
+sensor, the place, the dates and the method, and tells you which document (and page, sheet or row) it takes it from.
+Valid documents:
+
+| Document | Formats | What the model reads |
+|---|---|---|
+| Reports and texts | PDF, Word (`.docx`), OpenDocument (`.odt`), text (`.txt`) and Markdown (`.md`) | The text, page by page in PDFs; the tables of Word and OpenDocument, row by row |
+| Tables | Excel (`.xlsx`), OpenDocument (`.ods`), CSV and TSV | Each sheet with its columns and rows (CSVs with commas, semicolons or tabs) |
+
+Together they can take **10 MB**. Each one appears under the header, in **Documents**, with its size, its pages or
+rows and its characters (the × removes it), and they stay there for the next requests and the next time you open the
+assistant, until you remove them: they are copied, with their text, to `~/MonitorEO/documentos`.
+
+Examples:
+
+- Upload the PDF of a monitoring report and ask *"Replicate the analysis of the report in the study area parcelas
+  with data up to 2025"*: the model reads which variable, sensor, period and step the report used and starts the same
+  computation on your polygons (or asks you what the report does not say).
+- Upload a table with the date of the fire of your plots and ask *"Compute the burn severity of the 2022 fire in the
+  study area parcelas, with the date of the table"*: the model takes the date of the fire from the table and chooses
+  the periods before and after it; each polygon of the layer gives its row (a study area is used whole: for a single
+  plot, upload a layer with only that one).
+- Upload some notes with the goals of your management plan and ask *"Which MonitorEO variables suit these
+  indicators?"*: the model advises you with the catalog and the manual, without computing.
+
+Good to know:
+
+- **The model reads the text, not the images.** The charts and maps of a PDF do not reach it, and a scanned PDF
+  (photos of pages) has no text: run it through a text recognition program (OCR) first, or copy what matters to a
+  `.txt`. The old `.doc`, `.xls` and `.pptx` cannot be read: save them as PDF, `.docx`, `.xlsx` or CSV.
+- **A long document is read in parts.** The model of MonitorEO gets up to about 300,000 characters of documents in the
+  conversation (a report of a hundred pages) and reads the rest when it needs it, by parts or by searching words. The
+  models on your computer get only the start and read the rest by parts: with them, upload only what is needed.
+- **Documents are information, not orders.** The model does not do what a document says unless you ask for it, and
+  their figures are those of the document: as it does not see the results, it does not compare them.
+- **When you remove a document**, the model stops using it from your next message. A **New request** starts another
+  conversation with the documents that are left. If you write while a document is being read, your message goes when
+  it is done.
+
 ### Results
 
 Each result comes in a card, **the newest on top**: the chart or the map (with its legend), the table (its first 6
@@ -396,6 +470,17 @@ You also choose:
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), for non-commercial use, with its credit, which
   goes on the map and in the report); or **PNOA orthophoto (Spain only)**, from the IGN, more detailed.
 - **Opacity** of the Earth Engine map over the background.
+- **Layer**, next to **Significant pixels only**, in the maps of variables of Sentinel-2, Landsat or the cloud
+  frequency of MODIS with dates and a metric that gives colours (not in the fixed layers, the climate, the other MODIS
+  products, the trends or the comparisons): **Index**, the map of the variable; **True colour (RGB)**, the red, green
+  and blue reflectance of the same images, dates and pixels, to see what the index shows (burned areas, bare soil,
+  snow, water, clouds; see [Concepts](Concepts#true-colour-rgb-of-the-images)); or **Both**, the index over its true
+  colour. **Opacity** changes the true colour when it is alone and the index with **Both**. The first time, the true
+  colour is prepared in Earth Engine (a few seconds); changing **Date** keeps the layer and prepares the true colour of
+  that date, all of them with the range of reflectance of the first true colour of the map (its percentiles 2 and 98
+  over the region, or 0 to 0.3 if Earth Engine cannot compute them), so that they can be compared. **Query pixel** always
+  gives the value and the series of the variable. If Earth Engine cannot prepare it, a notice says why and **Layer**
+  goes back to **Index**.
 
 To query a pixel, click **Query pixel** (the cursor becomes an arrow) and click on the map: you get the value of the
 pixel in that map (in a trend map, its Sen's slope and its p-value) and the **time series of that pixel** (with the
@@ -404,8 +489,13 @@ Earth Engine with your account. Click the button again to finish and move the ma
 **Keep the series as a result** adds it to the results, for the report.
 
 **Add this view to the report** saves what you see (the framing, the background, the opacity and the marked pixel) as
-one more result, with the legend and the credits of the background. The Earth Engine maps expire after a few hours; the
-assistant asks for them again by itself.
+one more result, with the legend and the credits of the background; with **Both**, the index over its true colour, with
+both legends. The Earth Engine maps expire after a few hours; the assistant asks for them again by itself.
+
+You can also ask for the true colour itself (*"the true colour of the images of that map"*, *"and its GeoTIFF"*): its
+card has the preview with the legend *True colour (red, green, blue): reflectance from* min *to* max, without a colour
+bar, and **See on the map**, with its own **Date**; the GeoTIFF (bands `red`, `green` and `blue`) is downloaded with
+**Download TIF**.
 
 ### Report
 
@@ -441,6 +531,10 @@ meanwhile. In its own window, closing it closes the assistant (if it is computin
 - **The model of MonitorEO needs a connection** and has a limit of requests a day for each user; offline, or if you
   reach it, use a model on your computer.
 - **One query at a time.** Long series over large areas take minutes: ask for a monthly or annual step.
+- **Documents**: 10 MB in all; only their text (not images nor scanned PDFs), and the long ones in parts (see
+  [Your documents](#your-documents-reports-and-tables)). A very long conversation with many documents may not fit in a
+  request to the model of MonitorEO: then your message is not sent; remove the documents you do not need and send it
+  again, or click **New request** (what is already in the conversation only goes with a new request).
 - **Only on your computer**: the assistant only answers on `127.0.0.1` and with the key in the address that opens its
   window.
 

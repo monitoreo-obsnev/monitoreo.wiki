@@ -155,6 +155,32 @@ f <- mo_download_image(mo_point(-3.42, 37.13, 1500), "NDVI", "Sentinel-2", "2023
 terra::plot(terra::rast(f$file))
 ```
 
+**Color verdadero.** `mo_rgb_map()` toma los argumentos de `mo_map_layer()` y da el color verdadero de las mismas
+imágenes y píxeles: su reflectancia de superficie roja, verde y azul, con la misma métrica, con las tres bandas
+estiradas juntas (min y max: el menor percentil 2 y el mayor percentil 98 de las bandas, o `vmin` y `vmax`; ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). `mo_leaflet()` toma varios mapas, el último encima, con
+un control para encender y apagar cada uno; un color verdadero lleva el rótulo "True colour (red, green, blue):
+reflectance from min to max":
+
+```r
+rgb <- mo_rgb_map(sn, "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31")
+mo_leaflet(rgb, capa)         # ambos: el color verdadero y, encima, el NDVI de las mismas imágenes
+```
+
+En GeoTIFF, `mo_download_rgb()` toma los argumentos de `mo_download_image()` y escribe las bandas `red`, `green` y
+`blue` (float32, NoData −9999) en la misma rejilla; con rgee, `mo_image(..., rgb = TRUE)` da la imagen con esas bandas
+y su `vis`:
+
+```r
+x <- mo_download_rgb(mo_point(-3.42, 37.13, 1500), "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31",
+                     path = "ndvi_verano_rgb.tif")
+terra::plotRGB(terra::rast(x$file), zlim = c(x$min, x$max), zcol = TRUE, stretch = "lin")
+```
+
+Solo lo tienen las variables de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS (columna `rgb` de
+`mo_variables()`, `mo_describe(variable, sensor)$rgb`), con `metric` `"median"`, `"mean"`, `"min"`, `"max"` o `"pN"`;
+las demás dan un error antes de calcular nada.
+
 ## 5. Tendencias
 
 La tendencia del NDVI de cada mes de 2005 a 2024 (MODIS):
@@ -252,6 +278,61 @@ terra::rast(list.files("variables", "\\.tif$", full.names = TRUE))
 La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato está en
 [Python](Python#12-varias-variables-para-un-modelo-recetas).
 
+## 9. Otros datos de Earth Engine, por su ID
+
+Todas las funciones `mo_*` que calculan aceptan, en lugar de `variable` y `sensor`, cualquier imagen o colección de
+imágenes de Earth Engine por su ID: `collection` (imágenes con fechas) o `image` (una imagen fija, o una colección de
+teselas sin fechas), con `band` y, si hace falta, `band_scale`, `band_offset` y `unit` (en UDUNITS); con `image`,
+también `terrain` (`?mo_params`). Qué son, qué análisis tiene cada uno y cómo se citan:
+[Conceptos](Conceptos#datos-de-earth-engine-por-su-id).
+
+```r
+a <- mo_asset("IDAHO_EPSCOR/TERRACLIMATE")   # qué es: lee sus metadatos en Earth Engine, sin calcular
+a$use                                        # "collection": imágenes con fechas
+a$arguments                                  # los que calculan su primera banda
+
+# la precipitación de cada mes (mm month-1); el total anual, la suma de los 12 meses de cada año, en mm
+pr <- mo_time_series(sn, collection = "IDAHO_EPSCOR/TERRACLIMATE", band = "pr", unit = "mm month-1",
+                     start = "1991-01-01", end = "2020-12-31", step = "annual", metric = "sum")
+attr(pr, "unit")                             # "mm"
+mo_plot(pr)
+mo_trend_table(sn, collection = "IDAHO_EPSCOR/TERRACLIMATE", band = "pr", unit = "mm month-1",
+               start = "1991-01-01", end = "2020-12-31", step = "annual", metric = "sum")
+
+# la temperatura media anual de WorldClim (1960-1990), una imagen fija guardada en décimas de grado
+mo_region_stats(sn, image = "WORLDCLIM/V1/BIO", band = "bio01", band_scale = 0.1, unit = "degC")
+f <- mo_download_image(sn, image = "WORLDCLIM/V1/BIO", band = "bio01", band_scale = 0.1, unit = "degC",
+                       path = "bio01.tif")
+terra::plot(terra::rast(f$file))
+```
+
+Los conjuntos de datos del catálogo de la comunidad de GEE, por sus temas
+([Conceptos](Conceptos#catálogo-de-la-comunidad-de-gee)), en data.frames, de la copia de su índice que trae el paquete
+(sin Earth Engine):
+
+```r
+mo_community_themes("es")                                  # sus temas, en español, y cuántos conjuntos de datos
+mde <- mo_community(theme = "Elevación y batimetría")      # o "Elevation and Bathymetry"
+mde[, c("id", "type", "title")]
+mo_community(text = "fabdem")$docs                         # su página: sus bandas, unidades y cómo citarlo
+mo_asset("projects/sat-io/open-datasets/FABDEM")$use       # "image": teselas sin fechas, en un mosaico
+
+mo_region_stats(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", unit = "m")
+f <- mo_download_image(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", terrain = "slope",
+                       path = "fabdem_pendiente.tif")   # su pendiente, en grados (unidad "degree")
+```
+
+Con `terrain`, la pendiente o la orientación está en grados, sea cual sea la unidad de la banda: no indiques `unit`, o
+indica `"degree"` (no los `"m"` de la banda que da `mo_asset()` en sus `arguments`).
+
+Los resultados citan sus datos (`mo_references()`): su ficha en el catálogo de datos de Earth Engine o, en el catálogo
+de la comunidad de GEE, el conjunto de datos y el propio catálogo, con las líneas de crédito de los datos Copernicus
+Sentinel, el Copernicus DEM y Landsat. Los errores (un ID que esta cuenta no puede leer, un ID dado como `variable`, una
+imagen o una colección de teselas sin fechas dada como `collection`, una serie de una `image`, sin `band`, una `unit`
+que no está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que dice qué hacer
+([Problemas frecuentes](Problemas-frecuentes#datos)). `mo_rgb_map()`, `mo_download_rgb()` y
+`mo_burn_severity()` son solo para las variables del catálogo.
+
 ## Funciones
 
 | Función | Qué hace |
@@ -260,11 +341,14 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 | `mo_references()` | Referencias (con DOI) y créditos de un resultado, para citarlos ([más](Conceptos#referencias-de-los-resultados)) |
 | `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
+| `mo_asset()` | Qué es una imagen o colección de Earth Engine, por su ID ([más](Conceptos#datos-de-earth-engine-por-su-id)) |
+| `mo_community_themes()`, `mo_community()` | Temas y conjuntos de datos del catálogo de la comunidad de GEE ([más](Conceptos#catálogo-de-la-comunidad-de-gee)) |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA (`designation = "ramsar"`: solo sitios Ramsar) |
 | `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025 |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones |
 | `mo_time_series()`, `mo_plot()` | Serie temporal y su gráfica |
-| `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet y rgee |
+| `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet (uno o varios mapas) y rgee (con `rgb = TRUE`, el color verdadero) |
+| `mo_rgb_map()`, `mo_download_rgb()` | Color verdadero de las imágenes de un mapa: teselas y GeoTIFF ([más](Conceptos#color-verdadero-rgb-de-las-imágenes)) |
 | `mo_region_stats()` | Estadísticas de un mapa por polígono |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF en el ordenador |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |
@@ -272,4 +356,6 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 | `mo_burn_severity()` | Severidad de un incendio (dNBR, clases del USGS; o el RBR con `index = "RBR"`) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exportaciones a Google Drive |
 
-Los argumentos son los de las funciones de [Python](Python) del mismo nombre.
+Los argumentos son los de las funciones de [Python](Python) del mismo nombre: las que calculan aceptan también
+`collection` o `image`, con `band`, `band_scale`, `band_offset`, `unit` y `terrain`
+([9. Otros datos de Earth Engine](#9-otros-datos-de-earth-engine-por-su-id)).

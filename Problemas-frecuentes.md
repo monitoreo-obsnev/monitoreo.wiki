@@ -78,6 +78,91 @@ nieve) el valor es poco representativo. Una métrica robusta (`median`) o un pas
 **La tendencia sale sin valores (`n` < 2) o con p-valores altos.** Hacen falta al menos 2 años con datos, y para que
 el test tenga sentido, 8-10 o más. Un p-valor alto no prueba que no haya cambio.
 
+**"has no true colour", "is a fixed layer, without dates: it has no images, nor true colour" o "the true colour of the
+images takes the metrics mean, median, min, max or pN, not ...".** Solo tienen color verdadero las variables de
+Sentinel-2 y Landsat y la frecuencia de nubes de MODIS (`rgb` en `list_variables` y `describe_variable`, `"rgb": true`
+en `monitoreo info`): no el NDVI, el EVI, la LST y los demás productos de MODIS, el clima, la elevación, la pendiente
+ni las variables BIO. Y la suma, la desviación típica, el recuento o la moda de las bandas roja, verde y azul no es un
+color: usa `median`, `mean`, `min`, `max` o un percentil, también como métrica entre años (`interannual`). Estos
+errores salen antes de calcular nada ([Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)).
+
+### Datos de Earth Engine por su ID
+
+**"Earth Engine has no image or collection ..., or this account cannot read it"** (en la app de Earth Engine, *"or this
+app cannot read it"*). El ID está mal, o el *asset* es privado. El ID es el texto entre las comillas de
+`ee.Image('...')` o `ee.ImageCollection('...')` en la página del conjunto de datos (p. ej. `IDAHO_EPSCOR/TERRACLIMATE`),
+con sus mayúsculas y sus barras; `describe_asset` (`monitoreo asset`, `mo_asset()`, **Read** en QGIS y en la app) lo
+comprueba. Los datos del catálogo de datos de Earth Engine y del catálogo de la comunidad de GEE son públicos; un
+*asset* privado necesita la cuenta que pueda leerlo: tu propia cuenta y proyecto (la cuenta compartida de MonitorEO y la
+app de Earth Engine leen solo datos públicos), o que su dueño lo comparta con tu cuenta
+([Conceptos](Conceptos#datos-de-earth-engine-por-su-id)).
+
+**"... is a table (ee.FeatureCollection), not an image" o "... is a folder".** MonitorEO calcula imágenes y colecciones
+de imágenes. Una tabla de polígonos puede ser la región (como fichero o GeoJSON: [Regiones](Conceptos#regiones)); en
+una carpeta, indica el ID de una imagen o una colección que haya dentro.
+
+**"... is an image, not a collection of images: give it as an image (a fixed layer, without dates: maps, GeoTIFFs and
+statistics of the region)"** o **"... is a collection of images without dates (tiles): give it as an image (their
+mosaic, a fixed layer, without dates)".** Una imagen, o una colección de teselas sin fechas (un MDE en trozos, como
+FABDEM), no tiene fechas, y como colección el periodo la dejaría vacía: indícala como `image` (en la línea de comandos,
+`monitoreo image --image ID`, que añade el error; **Use as** > **Fixed image (image)** en QGIS; en la app, **Read** ya
+la deja como imagen fija).
+
+**"... is given as a fixed image, without dates (image=): it has maps, GeoTIFFs and statistics of the region ..., but
+no ...".** Con `image` no hay fechas, así que solo mapas, sus estadísticas y GeoTIFF. Si el ID es una colección
+con fechas, indícala como `collection`; una colección de teselas sin fechas (un MDE) solo tiene mapas.
+
+**"... is not a variable of the catalog: give an ID of Earth Engine as a collection or an image (describe_asset says
+which), with its band, instead of the variable"** (en la línea de comandos, *"... is not a variable of the catalog
+(monitoreo list): give an ID of Earth Engine with --collection ... and --band, instead of VARIABLE"*; en el servidor
+MCP y en R, *"... as collection or image ..., with band, instead of variable"*). Se ha indicado un ID de Earth Engine
+como variable, con sensor o sin él: indícalo como `collection` o `image`, con `band`, y sin `variable` ni `sensor`.
+`monitoreo info` y `describe_variable` de un ID remiten a `monitoreo asset` y `describe_asset`.
+
+**"variable ...: give the band of ... (one; describe_asset lists them)"** (*"give band"* en el servidor MCP y en R,
+*"give --band"* en la línea de comandos). Con `collection` o `image`, `band` es obligatoria, y es una sola banda:
+`describe_asset` las lista.
+
+**"the unit of ... is written in UDUNITS (the units of the CF conventions), e.g. 'mm', 'degC', 'kg m-2', 'mm day-1' or
+'1' (dimensionless), not ...".** `unit` se escribe en
+[UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), con letras, cifras, espacios y `. ^ ( ) * / % + -`: `mm`,
+`mm month-1`, `degC`, `m`, `W m-2`, `kg m-2`, `degree`, `1`. Sin tildes ni otros símbolos (`mm/día`, `µm`: `um`), y no
+el código de una variable del catálogo (`NDVI`: un índice es adimensional, `1`). Las grafías de las fichas del catálogo
+de datos de Earth Engine se traducen: `°C`, `C` y `deg C` son `degC`; `°`, `deg` y `degrees` son `degree`; `W/m^2` es
+`W m-2`; `mm/d` es `mm day-1`; `unitless`, `dimensionless`, `fraction` e `index` (en mayúsculas o no) son `1`. Una
+`unit` vacía es una unidad no indicada (los resultados no tienen), no una adimensional.
+
+**"the slope of ... is in degrees: give no unit, or 'degree' (not 'm', the unit of its band)"** (o *the aspect*). Con
+`terrain`, el resultado es la pendiente o la orientación de la banda, en grados sea cual sea la unidad de la banda: no
+indiques `unit` (entonces es `degree`) o indica `degree`. Los `arguments` de `describe_asset` llevan la unidad de la
+banda (los `m` de un MDE): quítala al añadir `terrain`. Y **"terrain is for an image (image=, e.g. a DEM), not for a
+collection"**: indica el MDE como `image`.
+
+**"... has its unit in the catalog (...): unit is for the data of Earth Engine outside it".** Las variables del catálogo
+tienen su unidad: `unit` es solo para `collection` o `image` sin `variable`.
+
+**"only the variables of the catalog of MonitorEO have a true colour".** `rgb_map`, `download_rgb` (`--rgb`) y la
+severidad de un incendio son solo para las variables del catálogo, no para los datos que se dan por su ID.
+
+**"unknown theme ... of the GEE Community Catalog".** Indica uno de los temas de `community_themes` (`monitoreo
+community`, `mo_community_themes()`), con su nombre en inglés o en español
+([Conceptos](Conceptos#catálogo-de-la-comunidad-de-gee)).
+
+**Los valores de un ID son 10, 100 o 10.000 veces demasiado grandes.** El conjunto de datos los guarda como enteros:
+indica `band_scale` (y `band_offset`) como dice su página, p. ej. `band_scale=0.1` para `bio01` de WorldClim (décimas de
+grado). Los conjuntos de datos del catálogo de datos de Earth Engine los dan en `describe_asset`; los del catálogo de la
+comunidad de GEE, solo en su página.
+
+**Un mapa de cubiertas del suelo o de clases con valores decimales.** Las bandas con clases o con bits son códigos: su
+media o su mediana no es una clase. Usa la métrica `mode`, `min` o `max` (en QGIS y en la app de Earth Engine, que no
+tienen la moda, **Minimum** o **Maximum**).
+
+**`describe_asset` dice que no se pudo leer la ficha del catálogo de datos de Earth Engine (STAC).** MonitorEO la lee de
+`storage.googleapis.com` para dar las unidades, la escala y el desplazamiento de las bandas y cómo citar el conjunto de
+datos: sin internet, con un cortafuegos que no la deja pasar o tras agotarse el tiempo de espera, los resultados citan
+el conjunto de datos con su página en el catálogo de datos de Earth Engine y sus condiciones de uso. MonitorEO la vuelve
+a leer un minuto después: repite la petición cuando vuelva la conexión.
+
 ## Python y MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** Estás en otro Python: activa el entorno
@@ -99,6 +184,14 @@ Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; e
 
 **El MCP no se actualiza.** Necesita conexión con GitHub al arrancar y que el paquete esté instalado en el entorno
 (no una copia de desarrollo). Reinicia el cliente para que arranque de nuevo.
+
+**"Field required" para `start` o `end` en el MCP.** Las herramientas de series temporales, tendencias y comparaciones
+necesitan sus fechas (`start` y `end`; las comparaciones, también `other_start` y `other_end`), con una variable del
+catálogo o con datos indicados por su ID: indícalas, como `AAAA-MM-DD`.
+
+**"ambiguous option: --c could match --collection, --csv"** (o *--te could match --terrain, --temporal*). Escribe las
+opciones de la línea de comandos enteras (`--csv`, `--temporal`): con `--collection` y `--terrain`, algunas
+abreviaturas que antes funcionaban ya no dicen qué opción son.
 
 ## Asistente
 
@@ -177,6 +270,13 @@ asistente los pide otra vez al moverte por el mapa. Si sigue sin verse, pide de 
 **Una capa no se puede leer.** Tiene que tener polígonos y un sistema de coordenadas (el `.prj` de un shapefile, que
 va dentro del `.zip`). Leer capas necesita GDAL: usa el entorno de conda.
 
+**Un documento no se puede leer.** El mensaje dice por qué: un PDF escaneado no tiene texto (pásalo por OCR o copia lo
+importante a un `.txt`); un PDF con contraseña, guárdalo sin ella; los `.doc`, `.xls` y `.pptx` antiguos, guárdalos como
+PDF, `.docx`, `.xlsx` o CSV. Los PDF necesitan el paquete `pypdf`, que el asistente instala al abrirse: si dice que
+falta, ciérralo y ábrelo otra vez y, si sigue faltando (una red que no deja llegar a PyPI), instálalo con
+`pip install pypdf` en el entorno de MonitorEO. Si los documentos superan los 10 MB, quita alguno (× en **Documents**). Ver
+[Tus documentos](Asistente#tus-documentos-informes-y-tablas).
+
 **El asistente se equivoca de área o de opciones.** Mira **How it is computed** en la tarjeta del resultado y pídele
 que lo repita con lo correcto (por ejemplo, el WDPA del área que quieres); pulsar el área en la lista de «Protected areas named...»
 evita la mayoría de las confusiones.
@@ -202,6 +302,11 @@ no se puede descargar, el plugin añade las teselas de Earth Engine, que solo ti
 
 **Identify Features no da valores.** Funciona con las capas GeoTIFF (el caso normal). Las capas de teselas de Earth Engine
 (el recurso cuando la descarga falla) no tienen valores: usa **Export to Google Drive**.
+
+**Layer sale en gris (sin color verdadero).** Su ayuda emergente dice por qué: la variable es una capa fija, sus
+imágenes no tienen bandas roja, verde y azul (solo las tienen las de Sentinel-2 y Landsat y la frecuencia de nubes de
+MODIS) o **Compare with** está marcado, y el mapa es entonces una diferencia. Con **Both**, si solo falla el color
+verdadero, el índice se añade con un aviso ([QGIS](QGIS#4-añadir-el-mapa)).
 
 **El mapa sale con píxeles más grandes que los de los datos.** Los mapas del plugin tienen como mucho 4 millones de
 píxeles. Para la resolución completa: **Export to Google Drive**.

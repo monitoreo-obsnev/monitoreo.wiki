@@ -18,6 +18,9 @@ monitoreo series --help                     # options of a command
 Regions are written as JSON between single quotes (see [Concepts](Concepts#regions)):
 `'{"wdpa_id": 389012}'`, `'{"bbox": [-6.6, 36.8, -6.2, 37.2]}'`, `'{"file": "zonas.gpkg", "name_field": "nombre"}'`.
 
+Write the options in full (`--csv`, `--temporal`): some abbreviations that used to work, such as `--c` or `--te`, could
+now also be `--collection` or `--terrain`, and the command stops with `ambiguous option`.
+
 ## Find variables and areas
 
 ```bash
@@ -94,9 +97,33 @@ ndvi_summer.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 
 ```
 
 Options: `--metric` (`median` by default), `--temporal` and `--interannual` (the metric of each year and then across
-years, see [Concepts](Concepts#maps-aggregation-over-time)), `--resolution` (pixel in metres) and `--out`. It is
+years, see [Concepts](Concepts#maps-aggregation-over-time)), `--resolution` (pixel in metres), `--out` and `--rgb`
+(below). It is
 `download_image` of the [Python package](Python-package#7-download-a-map-as-geotiff): for small regions; large ones are
 better exported to Google Drive.
+
+**True colour.** `--rgb FILE` writes the true colour of the same images and pixels: a GeoTIFF with the bands `red`,
+`green` and `blue` (float32 surface reflectance, NoData −9999), with the same metric (see
+[Concepts](Concepts#true-colour-rgb-of-the-images)). With `--out` too, both files are written on the same grid (the map
+first); `--rgb` alone writes only the true colour, and without `--out` or `--rgb` the command stops before connecting
+to Earth Engine:
+
+```bash
+monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "buffer": 1500}' \
+    --start 2023-06-01 --end 2023-08-31 --out ndvi_summer.tif --rgb ndvi_summer_rgb.tif
+```
+
+After the line of the map comes that of the true colour, with the range of its reflectance (the lowest percentile 2
+and the highest percentile 98 of the three bands):
+
+```
+<file>: <name>, true colour | <width> x <height> pixels of <m> m | <n> images | bands red, green, blue | reflectance <min> to <max> (p2-p98)
+```
+
+It is `download_rgb` of the [Python package](Python-package#true-colour-of-the-images). Only the variables of
+Sentinel-2 and Landsat and the cloud frequency of MODIS have it (`"rgb": true` in `monitoreo info VARIABLE --sensor S`),
+with `--metric` `median`, `mean`, `min`, `max` or `pN`; the others end with an `ERROR:` line that says why, before
+anything is computed (see [Troubleshooting](Troubleshooting#data)).
 
 ## Trends and comparison of periods
 
@@ -167,6 +194,86 @@ Options: `--sensor` (`Sentinel-2`, 10 m since 2017, by default, 20 m with `--ind
 for older fires),
 `--metric` (`median` by default), `--resolution` (pixel in metres), `--where` (only the pixels that pass conditions,
 computed over the period before the fire; see [Concepts](Concepts#filtering-the-study-area)), `--csv` and `--out`.
+
+## Other Earth Engine data, by its ID
+
+`series`, `image`, `trend` and `compare` also compute any image or collection of images of Earth Engine by its ID,
+instead of a variable of the catalog (see [Concepts](Concepts#earth-engine-data-by-its-id)): without `VARIABLE` and
+`--sensor`, with `--collection ID` (images with dates) or, in `image`, `--image ID` (a fixed image, or a collection of
+tiles without dates), and `--band`; if needed, `--band-scale`, `--band-offset` and `--unit` (in UDUNITS), and in
+`image` with `--image`, `--terrain slope` or `aspect` (in degrees: its unit is `degree`, so give no `--unit`, or
+`--unit degree`). Either a variable with `--sensor`, or an ID with `--band` (`--collection` or `--image`, not both): if
+not, the command stops before Earth Engine, with its usage and an `error:` line that says what is missing; an ID given
+as `VARIABLE`, also with `--sensor`, too (`monitoreo info ID` says to use `monitoreo asset ID`). The mistakes in the
+data (an ID that this account cannot read, an image or a collection of tiles without dates given with `--collection`, a
+unit that is not UDUNITS) end with an `ERROR:` line; when the data have to be given as an image, it adds how (in
+`image`, `--image ID` instead of `--collection`; in `series`, `trend` and `compare`, `monitoreo image --image ID --band
+B`, which gives its GeoTIFF).
+
+First, what the ID is: `monitoreo asset` prints `describe_asset` as JSON (whether it is an image or a collection, so
+`--collection` or `--image`, its bands with their unit, scale and pixel, its dates, its licence and how to cite it). It
+reads the metadata in Earth Engine, without computing, with the shared account or your project, like the commands that
+compute:
+
+```bash
+monitoreo asset IDAHO_EPSCOR/TERRACLIMATE
+```
+
+The annual precipitation of TerraClimate (the sum of the precipitation of the 12 months of each year: its unit is `mm
+month-1`, and that of the sum, `mm`) and its trend, in Sierra Nevada National Park:
+
+```bash
+monitoreo series --collection IDAHO_EPSCOR/TERRACLIMATE --band pr --unit "mm month-1" \
+    --region '{"wdpa_id": 389011}' --start 1991-01-01 --end 2020-12-31 --step annual --metric sum \
+    --csv precip.csv --png precip.png
+monitoreo trend --collection IDAHO_EPSCOR/TERRACLIMATE --band pr --unit "mm month-1" \
+    --region '{"wdpa_id": 389011}' --start 1991-01-01 --end 2020-12-31 --metric sum
+```
+
+The annual mean temperature of WorldClim (1960-1990), a fixed image stored in tenths of a degree, as GeoTIFF:
+
+```bash
+monitoreo image --image WORLDCLIM/V1/BIO --band bio01 --band-scale 0.1 --unit degC \
+    --region '{"wdpa_id": 389011}' --out bio01.tif
+```
+
+**GEE Community Catalog.** `monitoreo community` lists its datasets from the copy of its index that comes with the
+package, without Earth Engine ([Concepts](Concepts#gee-community-catalog)): without `--theme`, `--text` or `--kind`, a
+table of its themes, with how many datasets each one has (`--lang es`, their names in Spanish); with them, a table with
+the ID, the type and the title of each dataset of that theme (its name in English or in Spanish, or part of it), with
+those words in its title, ID, provider or tags, or of that kind (`--kind image` or `image_collection`). All of them, or
+at most `--limit`:
+
+```bash
+monitoreo community
+monitoreo community --theme "Elevation and Bathymetry"
+monitoreo community --text fabdem
+```
+
+```
+id                                    type              title
+projects/sat-io/open-datasets/FABDEM  image_collection  FABDEM (Forest And Buildings removed Copernicus 30m DEM)
+```
+
+FABDEM is a collection of tiles without dates (`monitoreo asset projects/sat-io/open-datasets/FABDEM` says so): it goes
+in `--image`. The elevation of the ground (without trees or buildings) and its slope, in a circle of 1.5 km:
+
+```bash
+monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --unit m \
+    --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem.tif
+monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --terrain slope \
+    --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem_slope.tif
+```
+
+The slope is in degrees (unit `degree`), whatever the unit of the band: without `--unit`, or with `--unit degree`;
+`--unit m` is an error.
+
+`monitoreo list --theme community` (or `earth_engine`) has no variables of the catalog: it says which commands and
+options compute those data (`monitoreo community`, `monitoreo asset`, `--collection`, `--image` and `--band`).
+
+`--rgb` and `burn` are only for the variables of the catalog. The errors (an ID that this account cannot read, an image
+given with `--collection`, no `--band`, a unit that is not UDUNITS) are explained in
+[Troubleshooting](Troubleshooting#data).
 
 ## Download variables with a recipe
 

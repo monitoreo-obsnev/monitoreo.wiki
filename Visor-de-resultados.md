@@ -58,6 +58,9 @@ se convierten a **Cloud Optimized GeoTIFF** (COG), que el navegador lee por part
 Con el [servidor MCP](MCP), [Python](Python), la [línea de comandos](Línea-de-comandos) o [R](R). Se publican los
 GeoTIFF y los CSV de `download_trend`, `download_comparison`, `download_image`, `burn_severity`, `time_series`,
 `trend_table` y `compare_series`, con los PNG de sus gráficos y cualquier otro fichero (un PDF, una figura).
+El [color verdadero](Conceptos#color-verdadero-rgb-de-las-imágenes) de `download_rgb` todavía no se puede publicar (el
+visor colorea una banda de un GeoTIFF con una rampa, no tres bandas como colores): `monitoreo publish` lo rechaza, así
+que déjalo fuera del informe; su GeoTIFF y su README se quedan en el ordenador.
 
 ### 2. Describir el informe
 

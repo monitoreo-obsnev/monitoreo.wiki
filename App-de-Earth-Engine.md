@@ -21,7 +21,9 @@ De arriba abajo:
   nombre ni correo), los dos rellenos con la app y su versión.
 - **Theme** (Tema): Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain o **All the
   variables**. La lista **Variable** muestra las de ese tema, y la sección **Burn severity of a fire** solo aparece en
-  **Fire** (y en **All the variables**).
+  **Fire** (y en **All the variables**). Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**
+  calculan, en lugar de una variable, cualquier imagen o colección de Earth Engine (ver
+  [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)).
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
   segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit (FAO GAUL)** (de
   nivel 1 o 2, por su nombre y, si quieres, su país), la **Ecoregion** de RESOLVE 2017 o la **Island** en la que pulses
@@ -39,7 +41,8 @@ De arriba abajo:
   mínimo y máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada; con fechas, su media
   en el periodo. Los mapas, series, tendencias, comparaciones e incendios usan solo esos píxeles
   ([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
-- **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) y **Add to the map**.
+- **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
+  (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)) y **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** de la región y **Trend map** de una parte del
@@ -54,6 +57,87 @@ Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y 
 -9999, y con píxeles más grandes que los de los datos si la región es grande. El botón ⤢ de una gráfica la abre en
 otra pestaña, desde donde se descarga como imagen.
 
+### Color verdadero
+
+Con **Layer** en **True colour (RGB)** (en español, **Capa** en **Color verdadero (RGB)**), **Add to the map** añade el
+color verdadero de las mismas imágenes y píxeles que el mapa (sensor, periodo, temporada, filtros por píxel y **Only
+the pixels where**), con las mismas **Metric**, **Temporal aggregation** y **Metric between years** (ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)): una capa cuyo nombre termina en `· True colour (RGB)`,
+con las bandas roja, verde y azul estiradas juntas desde el menor percentil 2 hasta el mayor percentil 98 de las tres
+en la región. La leyenda dice *True colour (red, green, blue): reflectance from* mín. *to* máx. (de 0 a 0,3, con una
+nota, si Earth Engine no puede calcular los percentiles), y **Download GeoTIFF of the true colour (bands red, green,
+blue)** da su GeoTIFF: tres bandas float32 de reflectancia de superficie, NoData -9999. Con **Both** (Ambas), el color
+verdadero va debajo del índice, que lo tapa hasta que apagas el índice o lo haces transparente en el menú **Layers** del
+mapa; la leyenda tiene la barra de colores del índice y, debajo, la línea del color verdadero.
+
+**Layer** sale en gris, en **Index**, con una nota que dice por qué, en las capas fijas, en las variables sin color
+verdadero (solo lo tienen las de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS), con **Compare with another
+period** marcado (el mapa es la diferencia de los dos periodos) y con las métricas que no dan colores (la desviación
+típica o el recuento, también entre años). El mapa de tendencias y la severidad de un incendio no tienen **Layer**.
+
+## Datos de Earth Engine por su ID
+
+Los temas **Earth Engine data (by its ID)** (Datos de Earth Engine por su ID) y **GEE Community Catalog** (Catálogo de
+la comunidad de GEE), en **Theme** después de **Terrain**, calculan cualquier imagen o colección de imágenes de Earth
+Engine en lugar de una variable del catálogo, con los mismos valores que las demás herramientas (ver
+[Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). Con **Earth Engine data (by its ID)**, en lugar de la lista de
+variables:
+
+- **Earth Engine ID**: el ID de la imagen o de la colección, como en la página del conjunto de datos
+  (`IDAHO_EPSCOR/TERRACLIMATE`), y **Read**, que pregunta a Earth Engine qué es: una imagen o una colección, sus bandas
+  y su píxel. Debajo salen su título, su fuente (Earth Engine data catalog, GEE Community Catalog o Earth Engine asset),
+  si es una imagen o una colección, su licencia (la del catálogo de la comunidad de GEE; la de los demás, en su página)
+  y el enlace **Page of the dataset**. Si Earth Engine no puede leerlo, el error se queda en rojo debajo del ID (y en
+  los resultados, salvo que hayas calculado algo después).
+- **Band**: una de sus bandas, con su tamaño de píxel: las de su primera imagen. Una colección cuyas bandas cambian de una imagen a otra (Sentinel-1: `VV` y `VH`, o `HH` y `HV`) puede tener más de las que lista la app; el complemento de QGIS y las demás herramientas las listan todas (de la ficha del catálogo de datos de Earth Engine).
+- **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
+  propone uno; una imagen, o una colección de teselas sin fechas como un MDE, solo puede ser una imagen fija (la lista
+  sale en gris).
+- **Band scale**, **Band offset** y **Unit (UDUNITS)**: como dice la página del conjunto de datos (p. ej. `0.1` y
+  `degC` para `bio01` de WorldClim, guardada en décimas de grado). **Read** los deja vacíos: a diferencia del
+  [plugin de QGIS](QGIS#datos-de-earth-engine-por-su-id), la app no lee la ficha del catálogo de datos de Earth Engine.
+  Vacíos, los valores tal como están guardados y sin unidad. La unidad se comprueba como en las demás herramientas:
+  `°C` o `C` es `degC`, `unitless` es `1`, y el código de una variable (`NDVI`) no es una unidad.
+
+La app no tiene `terrain` (la pendiente o la orientación de un MDE que se da por su ID): calcúlalas en otra herramienta,
+p. ej. en [Python](Python#13-otros-datos-de-earth-engine-por-su-id) o con el
+[asistente](Asistente#otros-datos-de-earth-engine).
+
+Después, el mapa, la serie temporal, las tendencias y la comparación de periodos funcionan como con una variable, salvo:
+
+- **Remove pixels with** sale en gris: estos datos conservan solo su propia máscara.
+- Con **Fixed image (image)**, como con la elevación, el periodo, las métricas, la serie temporal y las tendencias salen
+  en gris: solo el mapa y su GeoTIFF.
+- **Layer** se queda en **Index** (el color verdadero es solo para las variables del catálogo), y **Only the pixels
+  where** sigue: sus condiciones son variables del catálogo.
+- Las bandas con clases o con bits (cubiertas del suelo, calidad) son códigos, no cantidades: su media o su mediana no
+  significan nada; usa **Minimum** o **Maximum** (la app no tiene la moda).
+- Las colecciones de imágenes con píxeles de 20 m o menos (como Sentinel-2 o Sentinel-1 por su ID) solo para regiones
+  de hasta 5000 km², como Sentinel-2 en el catálogo ([Límites](#límites)); una imagen fija, en cualquier región de la
+  app.
+
+La app calcula con el proyecto de MonitorEO, así que lee **solo datos públicos**: el catálogo de datos de Earth Engine,
+el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Para tus propios *assets*, usa
+otra herramienta con tu cuenta (p. ej. el [plugin de QGIS](QGIS#datos-de-earth-engine-por-su-id)).
+
+**Ejemplos.** La precipitación de TerraClimate: **Earth Engine ID** `IDAHO_EPSCOR/TERRACLIMATE`, **Read**, **Band**
+`pr`, **Use as** **Images with dates (collection)**, **Unit (UDUNITS)** `mm month-1`, y **Compute the time series** con
+**Step** `Monthly`: la precipitación de cada mes. La temperatura media anual de WorldClim (1960-1990):
+`WORLDCLIM/V1/BIO`, **Band** `bio01`, **Fixed image (image)**, **Band scale** `0.1`, **Unit (UDUNITS)** `degC`, y
+**Add to the map**.
+
+### Catálogo de la comunidad de GEE
+
+Con el tema **GEE Community Catalog** salen dos listas más encima de **Earth Engine ID**: **Theme of the catalog**, los
+temas del [catálogo de la comunidad de GEE](Conceptos#catálogo-de-la-comunidad-de-gee), y **Dataset**, los del tema, de
+una copia de su índice dentro de la app. Al elegir un conjunto de datos, rellena **Earth Engine ID** y lo lee. El índice
+no tiene unidades ni escalas: búscalas en la página del conjunto de datos.
+
+Por ejemplo, **Theme of the catalog** *Elevation and Bathymetry*, **Dataset** *FABDEM (Forest And Buildings removed
+Copernicus 30m DEM) · collection*, **Band** `b1`, **Use as** **Fixed image (image)** (es una colección de teselas sin
+fechas), **Unit (UDUNITS)** `m`, y **Add to the map**: la elevación del suelo, sin árboles ni edificios, con píxeles de
+30 m (licencia CC BY-NC-SA 4.0, solo para uso no comercial).
+
 ## Límites
 
 Todos los usuarios de la app comparten la cuota mensual de cálculo del proyecto de MonitorEO, así que cada petición
@@ -63,8 +147,9 @@ tiene un tamaño máximo:
 |---|---|
 | Región | hasta 100 000 km² |
 | Sentinel-2 | regiones de hasta 5000 km² (más grandes: Landsat o MODIS) |
+| Colecciones indicadas por su ID con píxeles de 20 m o menos | regiones de hasta 5000 km², como Sentinel-2 (imágenes fijas: cualquier región) |
 | Series, tendencias y comparaciones | hasta 400 pasos (p. ej. 33 años con paso mensual) |
-| GeoTIFF | unos 32 MB: en regiones grandes, con píxeles más grandes |
+| GeoTIFF | unos 32 MB: en regiones grandes, con píxeles más grandes (más en el color verdadero, que tiene tres bandas, que en el índice) |
 
 Para lo que la app no hace, usa el [plugin de QGIS](QGIS) o el paquete de [Python](Python) con tu propia cuenta:
 regiones de tus capas o ficheros, exportaciones a Google Drive, GeoTIFF a la resolución de los datos en regiones
@@ -78,7 +163,8 @@ El código está en la carpeta [`gee`](https://github.com/monitoreo-obsnev/monit
 nueva:
 
 1. `python gee/build.py --project ee-ugr-default-project` (tras cambiar `core.js`, `ui.js`, `catalog.json` o
-   `about.py`).
+   `about.py`; necesita Earth Engine para los nombres de las bandas). Tras cambiar solo `core.js` o `ui.js`,
+   `python gee/build.py --app-only` escribe `monitoreo_app.js` con el `catalog.js` que hay, sin Earth Engine.
 2. `EE_PROJECT=ee-ugr-default-project pytest tests/test_gee.py` (con `npm install` en `gee`): compara la app con el
    paquete de Python en los mismos casos.
 3. Pega `monitoreo_app.js` en un script nuevo del Code Editor, con la cuenta del proyecto, y en **Apps**, el lápiz de

@@ -36,13 +36,15 @@ mo.list_variables(sensor='Sentinel-2', text='NDVI')
 
 ```python
 [{'ref': 27, 'variable': 'NDVI', 'sensor': 'Sentinel-2', 'collection': 'COPERNICUS/S2_SR_HARMONIZED',
-  'name': 'Normalized Difference Vegetation Index', 'group': 'Carbon (Primary Production)',
-  'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]'}]
+  'name': 'Normalized Difference Vegetation Index', 'theme': 'Vegetation', 'group': 'Carbon (Primary Production)',
+  'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]', 'rgb': True}]
 ```
 
 `mo.list_variables()` gives the 34 of the catalog (with the NBR). `mo.describe_variable('NDSI', 'Sentinel-2')` gives its
 formula (`N(B3, B11)`), scale, the per-pixel filters applied to it and which filters would remove its signal
-(`'measures': ['snow']`: with the NDSI the snow must be kept, `quality={'snow': False}`).
+(`'measures': ['snow']`: with the NDSI the snow must be kept, `quality={'snow': False}`). In both, `rgb` tells
+whether the images of the variable have a [true colour](#true-colour-of-the-images), as `mo.has_rgb('NDVI', 'Modis')`
+(`False`).
 
 ## 3. Choose the region
 
@@ -161,6 +163,33 @@ Aggregations across years (see [Concepts](Concepts#maps-aggregation-over-time)):
 mo.map_layer(sn, 'LST', 'Modis', '2014-01-01', '2023-12-31', metric='max', temporal='annual', interannual='median')
 ```
 
+### True colour of the images
+
+`rgb_map` takes the same arguments as `map_layer` and gives the true colour of the same images and pixels: their red,
+green and blue surface reflectance, with the same metric, the three bands stretched together between the lowest
+percentile 2 and the highest percentile 98 of the bands over the region (or `vmin` and `vmax`). It helps to read the
+map of an index: burned areas, bare soil, snow, water or clouds left by the filters (see
+[Concepts](Concepts#true-colour-rgb-of-the-images)).
+
+```python
+rgb = mo.rgb_map(sn, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', metric='median',
+                 thumbnail='rgb_summer_2023.png')
+rgb['bands'], rgb['min'], rgb['max']   # ['red', 'green', 'blue'] and the reflectance range of the three bands
+```
+
+With folium, add its `TileLayer` before that of the NDVI to have the true colour under it. As GeoTIFF, `download_rgb`
+takes the arguments of `download_image` and writes three float32 bands, `red`, `green` and `blue` (NoData −9999), on
+the same grid as the GeoTIFF of the variable:
+
+```python
+r = mo.download_rgb(point, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', path='ndvi_summer_rgb.tif')
+r['bands'], r['min'], r['max']         # its 'min' and 'max': the range to show the three bands together
+```
+
+Only the variables of Sentinel-2 and Landsat and the cloud frequency of MODIS have it (`mo.has_rgb(variable, sensor)`),
+with the metrics `median`, `mean`, `min`, `max` or `pN` (with `max` and `min`, the colours of the image where the
+variable is highest or lowest on each pixel); the others are refused with a `ValueError` before computing anything.
+
 ## 6. Statistics of a map by polygon
 
 ```python
@@ -189,7 +218,8 @@ r = mo.download_image(point, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', m
 The GeoTIFF is float32 with NoData −9999, in UTM (`crs='auto'`) or another system (`crs='EPSG:25830'`), with the
 pixel of the data or the one requested (`resolution=20`). Earth Engine computes it in tiles, in parallel: for regions
 of a few million pixels. With `max_pixels=4_000_000`, a larger region is downloaded with pixels 2, 3... times larger;
-at full resolution, it is better to [export it to Google Drive](#11-export-to-google-drive).
+at full resolution, it is better to [export it to Google Drive](#11-export-to-google-drive). The true colour of the same
+images, on the same grid: `download_rgb` ([True colour of the images](#true-colour-of-the-images)).
 
 ## 8. Seasonal trends
 
@@ -354,15 +384,69 @@ mo.download_variables('recipe.yaml', 'study_area.gpkg', 'variables', log=print)
   desktop when they finish. If it is interrupted, when you repeat it the exports in progress are awaited instead of
   launching them again.
 
-## 13. Other Earth Engine data
+## 13. Other Earth Engine data, by its ID
 
-All the functions accept, instead of a variable of the catalog, an Earth Engine collection or image:
+Every function that computes takes, instead of `variable` and `sensor`, any image or collection of images of Earth
+Engine by its ID: `collection` (images with dates) or `image` (a fixed image, or a collection of tiles without dates),
+with `band` and, if needed, `band_scale`, `band_offset` and `unit` (in UDUNITS); with `image`, also `terrain`. What they
+are, which analyses each one has and how they are cited: [Concepts](Concepts#earth-engine-data-by-its-id).
+
+First, what the ID is (it reads its metadata in Earth Engine, without computing):
 
 ```python
-mo.time_series(sn, collection='IDAHO_EPSCOR/TERRACLIMATE', band='pr', start='2000-01-01', end='2023-12-31',
-               step='annual', metric='sum')                                   # annual precipitation
-mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='slope')   # slope of the terrain
+d = mo.describe_asset('IDAHO_EPSCOR/TERRACLIMATE')
+d['type'], d['use'], d['cadence']      # ('image_collection', 'collection', '1 month')
+d['dates']                             # ['1958-01-01', '2024-12-01'], as its record says
+next(b for b in d['bands'] if b['band'] == 'pr')
+# {'band': 'pr', 'description': 'Precipitation accumulation', 'units': 'mm', 'unit': 'mm', 'resolution_m': 4638.3, ...}
+d['arguments']      # those that compute its first band: {'collection': 'IDAHO_EPSCOR/TERRACLIMATE', 'band': ..., ...}
+d['references']     # how to cite it (Abatzoglou et al., 2018, with its DOI); d['credits'], those its terms ask for
 ```
+
+The precipitation of each month of TerraClimate and the annual mean temperature of WorldClim (1960-1990), a fixed image
+stored in tenths of a degree:
+
+```python
+pr = dict(collection='IDAHO_EPSCOR/TERRACLIMATE', band='pr', unit='mm month-1')    # mm of each month
+ts = mo.time_series(sn, **pr, start='1991-01-01', end='2020-12-31', step='annual', metric='sum',
+                    csv='precip_terraclimate.csv', chart='precip_terraclimate.png')
+ts['unit']          # 'mm': the sum of the 12 months of each year is the annual total
+mo.trend_table(sn, **pr, start='1991-01-01', end='2020-12-31', step='annual', metric='sum')   # has it changed?
+
+bio01 = dict(image='WORLDCLIM/V1/BIO', band='bio01', band_scale=0.1, unit='degC')
+mo.region_stats(sn, **bio01)                       # mean, minimum, percentiles and maximum, in degC
+mo.download_image(sn, **bio01, path='bio01.tif')   # without period or metric: a fixed image
+```
+
+The datasets of the GEE Community Catalog, by its themes ([Concepts](Concepts#gee-community-catalog)), from the copy of
+its index that comes with the package (without Earth Engine):
+
+```python
+mo.community_themes('es')[2]
+# {'theme': 'Elevation and Bathymetry', 'name': 'Elevación y batimetría', 'datasets': 15}
+[d['id'] for d in mo.community_datasets(theme='Elevation and Bathymetry')]     # or 'Elevación y batimetría'
+# ['projects/sat-io/open-datasets/ASTER/GDEM', ..., 'projects/sat-io/open-datasets/FABDEM', ...]
+mo.community_datasets(text='fabdem')
+# [{'id': 'projects/sat-io/open-datasets/FABDEM', 'title': 'FABDEM (Forest And Buildings removed Copernicus 30m DEM)',
+#   'type': 'image_collection', 'theme': 'Elevation and Bathymetry', 'provider': 'Hawker, L., Uhe, P., ...',
+#   'license': 'Creative Commons Attribution Non Commercial Share Alike 4.0 International', 'tags': '...',
+#   'docs': 'https://gee-community-catalog.org/projects/fabdem/'}]
+mo.describe_asset('projects/sat-io/open-datasets/FABDEM')['use']   # 'image': tiles without dates, in a mosaic
+
+fabdem = dict(image='projects/sat-io/open-datasets/FABDEM', band='b1')
+mo.region_stats(sn, **fabdem, unit='m')            # the elevation of the ground, without trees or buildings
+mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # its slope, in degrees (degree)
+```
+
+- The mistakes give a `ValueError` that says what to do: an ID that this account cannot read, an ID given as
+  `variable`, an image or a collection of tiles without dates given as `collection`, a time series, a trend or a
+  comparison of an `image`, no `band`, a `unit` that is not UDUNITS, or a `unit` other than `degree` with `terrain`
+  ([Troubleshooting](Troubleshooting#data)).
+- `rgb_map`, `download_rgb` and `burn_severity` are only for the variables of the catalog.
+- In a recipe of `download_variables` they are given with the same keys, with `scale` and `offset` instead of
+  `band_scale` and `band_offset`: `{collection: IDAHO_EPSCOR/TERRACLIMATE, band: pr, unit: mm month-1, temporal:
+  annual, metric: sum}`. An empty `unit` (`unit: ''`) is a unit not given, as in the functions, not a dimensionless one
+  (`unit: '1'`).
 
 ## Reference
 
@@ -373,14 +457,18 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
 | `list_variables(sensor, text)` | Variables of the catalog | list |
 | `describe_variable(variable, sensor)` | Everything about a variable | dict |
+| `describe_asset(asset)` | What an image or collection of Earth Engine is, by its ID: image or collection, bands, units, scale, dates, licence and how to cite it (it reads its metadata in Earth Engine) | `type`, `use`, `bands`, `arguments`, `references`, ... |
+| `community_themes(lang)`, `community_datasets(theme, text, kind, limit)` | Themes and datasets of the GEE Community Catalog (without Earth Engine) | lists |
 | `find_protected_areas(text, designation=None)` | Protected areas of WDPA by name (`designation='ramsar'`: only Ramsar sites) | list |
 | `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code | list |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Time series | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Map tiles | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` |
+| `rgb_map(...)`, `has_rgb(variable, sensor)` | Tiles of the true colour of the same images and pixels as `map_layer`; whether a variable has it | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` or `False` |
 | `thumbnail(...)` | Preview of the map | PNG (bytes) |
 | `composite_image(...)` | The Earth Engine image of the map | `(ee.Image, ee.FeatureCollection)` |
 | `region_stats(...)` | Statistics of the map by polygon | `rows`, `scale`, `unit` |
 | `download_image(..., path)` | Map as GeoTIFF | `file`, `grid`, `resolution`, ... |
+| `download_rgb(..., path)` | True colour as GeoTIFF (bands `red`, `green`, `blue`), on the grid of `download_image` | `file`, `grid`, `bands`, `min`, `max`, ... |
 | `trend_table(..., step, alpha)` | Trends of the region | `rows`, `yearly`, `csv`, `chart` |
 | `trend_map(..., step, part, output, alpha)` | Tiles of the trend map | like `map_layer` |
 | `download_trend(..., step, part, path)` | Trends by pixel as GeoTIFF | `file`, `bands`, ... |
@@ -391,4 +479,7 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `task_status(operation)` | State of an export | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Recipe of variables as GeoTIFF | summary |
 
-Each function has its full documentation: `help(mo.time_series)`.
+The functions that compute also take, instead of `variable` and `sensor`, `collection` or `image`, with `band`,
+`band_scale`, `band_offset`, `unit` and `terrain`
+([13. Other Earth Engine data](#13-other-earth-engine-data-by-its-id)).
+Each function has its full documentation, also of these arguments: `help(mo.time_series)`.

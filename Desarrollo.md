@@ -21,12 +21,18 @@ siguen el mismo camino:
    roxygen de R, la ayuda se regenera con roxygen2. Si cambió el catálogo, la app de Earth Engine se rehace con
    `gee/build.py`; la prueba `test_app_has_the_catalog` avisa si no.
 4. **La wiki**, en las páginas en español y en inglés, en una rama de la wiki con el mismo nombre.
-5. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
+5. **El registro de cambios** (*changelog*), al final del `README.md`: lo que notan los usuarios va, en inglés, bajo
+   `### Unreleased`, una línea por cambio con las herramientas a las que llega:
+   `- **QGIS plugin, Earth Engine app**: <lo que reciben los usuarios>.`, o
+   `- **Assistant** (fix): <el error que ya no ocurre>.` para un error corregido. La versión siguiente le pone su
+   título. `.github/changelog.py` tiene el formato y los nombres de las herramientas; `tests/test_changelog.py` lo
+   comprueba.
+6. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
    pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
-6. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
+7. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
    comprobado. Lo fusiona quien lo abrió cuando está listo (`gh pr merge <n> --merge --delete-branch`); a `main` no
    se sube nada directamente. Justo después, la rama de la wiki se fusiona en su `master` y se sube.
-7. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
+8. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
    de GitHub al fusionar su pull request. En local se borran con `git branch -d <rama>` (no borra una rama sin
    fusionar), igual que la de la wiki. Con `git config fetch.prune true`, `git fetch` olvida las ramas borradas en
    GitHub.
@@ -44,7 +50,9 @@ El comprobador mira:
 - que se trabaja en una rama y que se fusiona con `origin/main` sin conflictos;
 - las referencias, los datos y las unidades UDUNITS de cada variable;
 - que la app de Earth Engine, la wiki (con `--wiki`) y la ayuda de las herramientas conocen las variables nuevas;
-- la ayuda de R, `.zenodo.json` y las versiones.
+- la ayuda de R, `.zenodo.json` y las versiones;
+- el registro de cambios del README: su formato, su última versión frente a las de los ficheros y, si la rama cambia
+  lo que reciben los usuarios, que tenga sus líneas.
 
 Claude pide permiso antes de subir una rama, de abrir o fusionar un pull request, de actualizar la app de Earth Engine
 en el Code Editor o de desplegar el intermediario de la cuenta compartida. Tras cada fusión sube la wiki y, si
@@ -104,11 +112,64 @@ tema (`theme_has` en `qgis/monitoreo_qgis/dock.py`, `themeHas` en `gee/ui.js`). 
 `fire.map_style` (la banda y sus clases, o la rampa del RBR) y `fire.class_label` (la leyenda) en el asistente
 (`report.map_style`) y en el complemento de QGIS, que lleva `monitoreo` sin `report.py`.
 
+**Datos de Earth Engine por su ID y catálogo de la comunidad de GEE.** Fuera del catálogo, las herramientas calculan
+cualquier imagen o colección de Earth Engine por su ID ([Conceptos](Conceptos#datos-de-earth-engine-por-su-id)):
+`variable.py` tiene los tipos `collection` e `image` de una especificación (con `band`, `scale`, `offset`, `unit` y
+`terrain`), `check_asset` (también una colección de teselas sin fechas, con `assets.first_date`) y `check_dates`
+rechazan lo que no se puede calcular, `given_unit` da la unidad de los datos (`degree` con un `terrain`; vacía es no
+indicada) y `_udunits_text` rechaza las unidades que no están en UDUNITS tras traducir `DIMENSIONLESS`, `UNIT_WORDS` y
+`assets.UNITS`; `data_name` nombra los datos (ID, banda y `terrain`) en todos los títulos. `services.make_spec` rechaza
+un ID dado como `variable` antes que nada, y `_with_source_doc` añade `SOURCE_DOC` a la documentación de cada función
+con `**source`; `catalog.unit_of` convierte en totales las sumas de tasas por mes, por día o por N días
+(`RATE_UDUNITS`). `assets.py` lee qué es un ID (`describe`: `ee.data.getAsset` y `listImages`, y la ficha STAC del
+catálogo de datos de Earth Engine, cuyas unidades traduce a UDUNITS con `UNITS`; una ficha que no se puede leer ahora se
+vuelve a leer tras `RETRY` segundos, y los ID de ese catálogo sin ficha se citan con su página, `in_data_catalog`) y
+cómo citarlo (`cite`, al que llama `references.of_asset`, que añade las líneas de crédito de `references.FAMILIES`:
+Copernicus Sentinel, Copernicus DEM y Landsat). `community.py` lista el catálogo de la comunidad de GEE de
+`community.json.gz`, una copia (comprimida) de su índice (`community_datasets.json` de
+`samapriya/awesome-gee-community-datasets`, CC BY 4.0) sin sus tablas ni sus conjuntos de datos solo para *insiders*; se
+actualiza con `python -m monitoreo.community`, que falla si el catálogo tiene un tema que no conoce `community.THEMES`
+(sus nombres en español). `catalog.OTHER_THEMES` añade los temas `earth_engine` y `community` a los menús
+(`services.themes`). Los informes y los README describen estos datos en `report.item_facts` (**Data**). Pruebas:
+`tests/test_assets.py`, `tests/test_assets_tools.py` (las herramientas) y `tests/test_assets_qgis.py` (la ayuda ⓘ de
+QGIS), sin Earth Engine. En las herramientas: `monitoreo asset` y `monitoreo community` (`cli.py`); las herramientas
+`describe_asset`, `community_themes` y `community_datasets`, y `SOURCE_DOC` en la descripción de cada herramienta con
+`band` (`mcp_server.py`); `mo_asset()`, `mo_community_themes()` y `mo_community()` (R); `data_block` en
+`qgis/monitoreo_qgis/dock.py`; y, en la app de Earth Engine, `customEntry`, `assetInfo` y `fromCollection` de
+`gee/core.js`, que comparan con Python `tests/test_gee.py` (en Earth Engine) y `tests/test_themes.py` (unidades, errores
+y el panel, sin Earth Engine). La app lleva una copia reducida del índice en `gee/catalog.js` (`community_index` de
+`gee/build.py`): reconstrúyela después de actualizar el índice.
+
 **Sugerencias y errores.** `about.feedback(tool, version)` da los enlaces del botón **Suggest a change or report an
 error**: las plantillas de GitHub de `.github/ISSUE_TEMPLATE` (error y sugerencia, con los campos `tool` y `version`
 rellenos desde la URL) y el formulario anónimo de Google del equipo (cuenta everest@go.ugr.es; sin iniciar sesión, sin
 correo y sin archivos, para que siga siendo anónimo). Si cambian las preguntas del formulario, actualiza
 `about.FORM_FIELDS` (los ids `entry.`, en la vista previa del formulario, `FB_PUBLIC_LOAD_DATA_`) y `about.TOOLS`.
+
+**Color verdadero.** El color verdadero de las imágenes de una variable
+([Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)) se calcula con ellas, no aparte. `sensors.RGB` tiene las
+bandas roja, verde y azul de cada sensor con su escala y desplazamiento (Sentinel-2, Landsat, y `MOD09GA` y `MYD09GA`
+de la frecuencia de nubes), y `sensors.rgb_of(entry)` dice si una variable las tiene. Con `rgb=True`,
+`sensors.collection` (y `scf_collection`, `cf_collection`) las añade a cada imagen, enmascaradas donde la variable no
+tiene datos (`_with_rgb`), para que sean los mismos píxeles. `composite` las agrega con la métrica (sus `bands`) y, con
+`max` y `min`, las toma de la imagen del extremo de la variable (`MOSAICS`, con `qualityMosaic`);
+`composite.check_rgb_metric` y `variable.check_rgb` rechazan, sin Earth Engine, lo que no tiene colores.
+`variable.image(spec, region, res, rgb=True)` da las bandas `red`, `green` y `blue`; `maps.rgb_vis` las estira juntas
+(`RGB_STRETCH`, los percentiles 2 y 98; `RGB_RANGE`, de 0 a 0,3, sin calcularlos), y las herramientas llaman a
+`services.rgb_map`, `download_rgb` y `has_rgb` (el campo `rgb` de `list_variables` y `describe_variable`). Citan sus
+datos, no la fórmula (`references.RGB`), y el visor todavía no los publica (`publish._results`). En el complemento de
+QGIS, `maps_work` (`dock.py`) calcula el índice y su color verdadero con las mismas opciones, el color verdadero con el
+tamaño de píxel del índice; en el asistente, **Layer** pide `/api/map/step` con `rgb` (`Assistant.step_map`: `rgb_map`
+con los argumentos del mapa, con su clave más `|rgb`; el primer color verdadero de un resultado sin `quick`, que calcula
+sus percentiles 2 y 98, y los siguientes, de uno en uno, con `quick` y su `vmin` y `vmax`), y `report.map_view` dibuja **Both** como dos capas. La
+app de Earth Engine tiene lo mismo en `gee/core.js` (`RGB`, `rgbOf`, `checkRgb`, `image(..., rgb)`, `rgbVis`), con los
+mismos mensajes. Pruebas: `tests/test_rgb.py` (los servicios, sin Earth Engine) y el color verdadero de
+`tests/test_ee.py` (con él), `tests/test_rgb_tools.py` (línea de comandos y servidor MCP),
+`tests/test_assistant_rgb.py`, `tests/test_rgb_qgis.py` y `qgis/test_rgb_offline.py` (complemento de QGIS, ver
+[Plugin de QGIS](#plugin-de-qgis)),
+`tests/test_rgb_gee.py` (la app: los mismos rechazos que Python, con node, y `monitoreo_app.js` al día), los casos
+`rgb_*` de `tests/test_gee.py` (el estiramiento de la app y el de Python, con Earth Engine) y, en R,
+`r/monitoreo/tests/testthat/test-monitoreo.R`.
 
 Detalles del cálculo, en el código:
 
@@ -235,6 +296,15 @@ plugins.qgis.org y falla si el plugin o `monitoreo` tienen algún hallazgo.
 PYTHONNOUSERSITE=1 PYTHONPATH=src EE_PROJECT=mi-proyecto /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
 ```
 
+Sin Earth Engine, `qgis/test_rgb_offline.py` comprueba los controles y las capas del color verdadero (**Layer** en el
+grupo Map y en la ventana de una serie, **Both**, el Controlador temporal, las teselas cuando no se puede descargar el
+GeoTIFF) con los servicios de mapas simulados, sin pantalla, en unos segundos (`earthengine-api` del `ext/` que hace
+`build_plugin.py`, o del `PYTHONPATH`):
+
+```bash
+PYTHONNOUSERSITE=1 PYTHONPATH=src /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_rgb_offline.py
+```
+
 **Publicar una versión**, justo después de fusionar cada pull request que cambie lo que reciben los usuarios (lo que
 hay en `src/`, `qgis/`, `r/` o `gee/`, o el catálogo; decisión del equipo de 2026-11-09): el complemento de QGIS solo
 llega a sus usuarios con una versión. Los cambios de documentación, pruebas o flujos esperan a la siguiente, y una
@@ -243,9 +313,15 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
 1. Una rama `release-<versión del complemento>` desde `origin/main` al día, con un solo commit que sube un paso de
    parche las dos versiones: la del complemento, `version=` en `qgis/monitoreo_qgis/metadata.txt`, y la del paquete,
    en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION` (las tres iguales; ver
-   [Paquetes de Python y R](#paquetes-de-python-y-r)). Asunto del commit:
+   [Paquetes de Python y R](#paquetes-de-python-y-r)). El mismo commit da a la versión sus líneas en el registro de
+   cambios del `README.md`: `### Unreleased` pasa a ser el título de la versión,
+   `### [v<versión del complemento>](https://github.com/monitoreo-obsnev/monitoreo/releases/tag/v<versión del complemento>) · <fecha> · package <versión del paquete>`,
+   tras comprobar sus líneas frente a lo fusionado desde la última etiqueta (`git log --oneline <etiqueta>..origin/main`).
+   Asunto del commit:
    `monitoreo <versión del paquete> and QGIS plugin <versión del complemento>: <lo que reciben los usuarios>`.
-2. Comprueba lo que comprobarán los flujos: las pruebas sin conexión, `python qgis/build_plugin.py` (con `bandit` y
+2. Comprueba lo que comprobarán los flujos: las pruebas sin conexión (`tests/test_changelog.py` falla si el registro
+   de cambios no tiene la versión nueva), `python .github/changelog.py notes v<versión>` (las notas que tendrá la
+   release en GitHub), `python qgis/build_plugin.py` (con `bandit` y
    `detect-secrets` instalados hace el mismo análisis de seguridad que plugins.qgis.org) y que `metadata.txt` no tenga
    ningún `%`.
 3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y fusiónalo cuando esté listo.
@@ -254,8 +330,10 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` y `git push origin v0.3.16`. El flujo crea la release. Claude la
    etiqueta siempre así. También vale publicarla en GitHub (*Releases > Draft a new release*, etiqueta nueva sobre ese
    commit, *Publish release*), pero GitHub crea entonces una etiqueta ligera, sin autor ni mensaje.
-5. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub,
-   lo adjunta a la release y, si el repositorio tiene el secreto `QGIS_PLUGINS_TOKEN`, lo sube a
+5. Unos minutos después, el flujo `.github/workflows/qgis-plugin.yml` (pestaña *Actions*) genera el zip en GitHub
+   (su `metadata.txt` lleva el registro de cambios de las últimas versiones, que muestra el gestor de complementos de
+   QGIS), escribe las notas de la release con sus líneas del registro de cambios, adjunta el zip y, si el repositorio
+   tiene el secreto `QGIS_PLUGINS_TOKEN`, lo sube a
    [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), donde pasa el análisis de seguridad y la
    aprobación antes de publicarse. Falla si la etiqueta no coincide con `version=` (`0.2` y `v0.2.0` valen para
    `0.2.0`). El flujo `installers.yml` adjunta los instaladores del asistente, y Zenodo archiva la release como una

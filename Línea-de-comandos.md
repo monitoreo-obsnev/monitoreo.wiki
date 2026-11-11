@@ -18,6 +18,9 @@ monitoreo series --help                     # opciones de una orden
 Las regiones se escriben como JSON entre comillas simples (ver [Conceptos](Conceptos#regiones)):
 `'{"wdpa_id": 389012}'`, `'{"bbox": [-6.6, 36.8, -6.2, 37.2]}'`, `'{"file": "zonas.gpkg", "name_field": "nombre"}'`.
 
+Escribe las opciones enteras (`--csv`, `--temporal`): algunas abreviaturas que antes funcionaban, como `--c` o `--te`,
+ahora también podrían ser `--collection` o `--terrain`, y la orden se para con `ambiguous option`.
+
 ## Buscar variables y áreas
 
 ```bash
@@ -94,9 +97,32 @@ ndvi_verano.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 
 ```
 
 Opciones: `--metric` (`median` por defecto), `--temporal` y `--interannual` (la métrica de cada año y después entre
-años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros) y `--out`. Es
-`download_image` de [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes, mejor
-exportadas a Google Drive.
+años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros), `--out` y `--rgb`
+(abajo). Es `download_image` de [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes,
+mejor exportadas a Google Drive.
+
+**Color verdadero.** `--rgb FICHERO` escribe el color verdadero de las mismas imágenes y píxeles: un GeoTIFF con las
+bandas `red`, `green` y `blue` (reflectancia de superficie en float32, NoData −9999), con la misma métrica (ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). Con `--out` también, se escriben los dos ficheros en la
+misma rejilla (primero el mapa); con `--rgb` sin `--out`, solo el color verdadero, y sin `--out` ni `--rgb` la orden
+se detiene antes de conectar con Earth Engine:
+
+```bash
+monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "buffer": 1500}' \
+    --start 2023-06-01 --end 2023-08-31 --out ndvi_verano.tif --rgb ndvi_verano_rgb.tif
+```
+
+Tras la línea del mapa sale la del color verdadero, con el rango de su reflectancia (el menor percentil 2 y el mayor
+percentil 98 de las tres bandas):
+
+```
+<fichero>: <nombre>, true colour | <ancho> x <alto> pixels of <m> m | <n> images | bands red, green, blue | reflectance <mín> to <máx> (p2-p98)
+```
+
+Es `download_rgb` de [Python](Python#color-verdadero-de-las-imágenes). Solo lo tienen las variables de Sentinel-2 y
+Landsat y la frecuencia de nubes de MODIS (`"rgb": true` en `monitoreo info VARIABLE --sensor S`), con `--metric`
+`median`, `mean`, `min`, `max` o `pN`; las demás terminan con una línea `ERROR:` que dice por qué, antes de calcular
+nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
 
 ## Tendencias y comparación de periodos
 
@@ -168,6 +194,85 @@ Opciones: `--sensor` (`Sentinel-2`, 10 m desde 2017, por defecto, 20 m con `--in
 para incendios más antiguos), `--metric` (`median` por defecto), `--resolution` (píxel en metros), `--where` (solo los píxeles que cumplen
 unas condiciones, calculadas sobre el periodo antes del incendio; ver
 [Conceptos](Conceptos#filtrar-el-área-de-estudio)), `--csv` y `--out`.
+
+## Otros datos de Earth Engine, por su ID
+
+`series`, `image`, `trend` y `compare` calculan también cualquier imagen o colección de imágenes de Earth Engine por su
+ID, en lugar de una variable del catálogo (ver [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)): sin `VARIABLE`
+ni `--sensor`, con `--collection ID` (imágenes con fechas) o, en `image`, `--image ID` (una imagen fija, o una colección
+de teselas sin fechas), y `--band`; si hace falta, `--band-scale`, `--band-offset` y `--unit` (en UDUNITS), y en `image`
+con `--image`, `--terrain slope` o `aspect` (en grados: su unidad es `degree`, así que no indiques `--unit`, o indica
+`--unit degree`). O una variable con `--sensor`, o un ID con `--band` (`--collection` o `--image`, no los dos): si no,
+la orden se para antes de Earth Engine, con su uso y una línea `error:` que dice qué falta; también con un ID dado como
+`VARIABLE`, aunque lleve `--sensor` (`monitoreo info ID` dice que se use `monitoreo asset ID`). Los errores en los datos
+(un ID que esta cuenta no puede leer, una imagen o una colección de teselas sin fechas dada con `--collection`, una
+unidad que no está en UDUNITS) terminan con una línea `ERROR:`; cuando los datos se tienen que dar como imagen, añade
+cómo (en `image`, `--image ID` en lugar de `--collection`; en `series`, `trend` y `compare`,
+`monitoreo image --image ID --band B`, que da su GeoTIFF).
+
+Primero, qué es el ID: `monitoreo asset` imprime `describe_asset` en JSON (si es una imagen o una colección, y por tanto
+`--collection` o `--image`, sus bandas con su unidad, escala y píxel, sus fechas, su licencia y cómo citarlo). Lee los
+metadatos en Earth Engine, sin calcular, con la cuenta compartida o con tu proyecto, como las órdenes que calculan:
+
+```bash
+monitoreo asset IDAHO_EPSCOR/TERRACLIMATE
+```
+
+La precipitación anual de TerraClimate (la suma de la precipitación de los 12 meses de cada año: su unidad es `mm
+month-1`, y la de la suma, `mm`) y su tendencia, en el Parque Nacional de Sierra Nevada:
+
+```bash
+monitoreo series --collection IDAHO_EPSCOR/TERRACLIMATE --band pr --unit "mm month-1" \
+    --region '{"wdpa_id": 389011}' --start 1991-01-01 --end 2020-12-31 --step annual --metric sum \
+    --csv precipitacion.csv --png precipitacion.png
+monitoreo trend --collection IDAHO_EPSCOR/TERRACLIMATE --band pr --unit "mm month-1" \
+    --region '{"wdpa_id": 389011}' --start 1991-01-01 --end 2020-12-31 --metric sum
+```
+
+La temperatura media anual de WorldClim (1960-1990), una imagen fija guardada en décimas de grado, en GeoTIFF:
+
+```bash
+monitoreo image --image WORLDCLIM/V1/BIO --band bio01 --band-scale 0.1 --unit degC \
+    --region '{"wdpa_id": 389011}' --out bio01.tif
+```
+
+**Catálogo de la comunidad de GEE.** `monitoreo community` lista sus conjuntos de datos de la copia de su índice que
+trae el paquete, sin Earth Engine ([Conceptos](Conceptos#catálogo-de-la-comunidad-de-gee)): sin `--theme`, `--text`
+ni `--kind`, una tabla de sus temas, con cuántos conjuntos de datos tiene cada uno (`--lang es`, sus nombres en
+español); con ellos, una tabla con el ID, el tipo y el título de cada conjunto de datos de ese tema (su nombre en inglés
+o en español, o parte de él), con esas palabras en su título, ID, proveedor o etiquetas, o de ese tipo (`--kind image` o
+`image_collection`). Todos, o como mucho `--limit`:
+
+```bash
+monitoreo community --lang es
+monitoreo community --theme "Elevación y batimetría"
+monitoreo community --text fabdem
+```
+
+```
+id                                    type              title
+projects/sat-io/open-datasets/FABDEM  image_collection  FABDEM (Forest And Buildings removed Copernicus 30m DEM)
+```
+
+FABDEM es una colección de teselas sin fechas (lo dice `monitoreo asset projects/sat-io/open-datasets/FABDEM`): va en
+`--image`. La elevación del suelo (sin árboles ni edificios) y su pendiente, en un círculo de 1,5 km:
+
+```bash
+monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --unit m \
+    --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem.tif
+monitoreo image --image projects/sat-io/open-datasets/FABDEM --band b1 --terrain slope \
+    --region '{"point": [-3.42, 37.13], "buffer": 1500}' --out fabdem_pendiente.tif
+```
+
+La pendiente está en grados (unidad `degree`), sea cual sea la unidad de la banda: sin `--unit`, o con `--unit degree`;
+`--unit m` da un error.
+
+`monitoreo list --theme community` (o `earth_engine`) no tiene variables del catálogo: dice qué órdenes y opciones
+calculan esos datos (`monitoreo community`, `monitoreo asset`, `--collection`, `--image` y `--band`).
+
+`--rgb` y `burn` son solo para las variables del catálogo. Los errores (un ID que esta cuenta no puede leer, una imagen
+dada con `--collection`, sin `--band`, una unidad que no está en UDUNITS) se explican en
+[Problemas frecuentes](Problemas-frecuentes#datos).
 
 ## Descargar variables con una receta
 
