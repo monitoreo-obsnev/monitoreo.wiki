@@ -412,7 +412,7 @@ arguments instead of `variable` and `sensor`:
 | `band` | The band to compute: one, and it is required. |
 | `band_scale`, `band_offset` | Many datasets store their values as integers: the value is the stored one × `band_scale` + `band_offset` (e.g. `band_scale=0.1` for a temperature stored in tenths of a degree). Without them, the values as stored. |
 | `unit` | The unit of the values (after `band_scale` and `band_offset`), in [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/): `mm`, `mm month-1`, `degC`, `m`, `kg m-2`, `W m-2` or `1` (dimensionless). Without it, the results have no unit. |
-| `terrain` | Only with `image`: the `slope` or the `aspect` of the band, in degrees (of a DEM). Its `unit` is then that of the result, `degree`. |
+| `terrain` | Only with `image`: the `slope` or the `aspect` of the band, in degrees (of a DEM). Give then `unit='degree'`, the unit of the result: MonitorEO does not change the `unit` given. Not in QGIS or the Earth Engine app. |
 
 With `variable`, `collection` keeps its meaning: one of the collections of that variable in the catalog (see
 [Sensors](#sensors)).
@@ -467,8 +467,8 @@ What changes from the variables of the catalog:
   the variables.
 - **The results** name the ID and the band (*IDAHO_EPSCOR/TERRACLIMATE pr*), and their files the end of the ID and the
   band (`TERRACLIMATE_pr_...`). Their unit is the one given: in the charts as `[mm]`, and in UDUNITS in the CSV, the
-  README and the GeoTIFF. The README and the reports say which data, band, scale, offset and unit were computed, and
-  that no pixel filter was applied.
+  README and the GeoTIFF. The README and the reports say which data, band, scale, offset and unit were computed and, for
+  a collection, that no pixel was discarded.
 - **How they are cited.** Each result gives its references and credits (see
   [References of the results](#references-of-the-results)):
   - the datasets that the catalog of MonitorEO already uses (TerraClimate, WorldClim...), as it says (Abatzoglou et

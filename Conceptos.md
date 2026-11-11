@@ -417,7 +417,7 @@ estadístico, `where`), con estos argumentos en lugar de `variable` y `sensor`:
 | `band` | La banda que se calcula: una, y es obligatoria. |
 | `band_scale`, `band_offset` | Muchos conjuntos de datos guardan sus valores como enteros: el valor es el guardado × `band_scale` + `band_offset` (p. ej. `band_scale=0.1` para una temperatura guardada en décimas de grado). Sin ellos, los valores tal como están guardados. |
 | `unit` | La unidad de los valores (después de `band_scale` y `band_offset`), en [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/): `mm`, `mm month-1`, `degC`, `m`, `kg m-2`, `W m-2` o `1` (adimensional). Sin ella, los resultados no tienen unidad. |
-| `terrain` | Solo con `image`: la pendiente (`slope`) o la orientación (`aspect`) de la banda, en grados (de un MDE). Su `unit` es entonces la del resultado, `degree`. |
+| `terrain` | Solo con `image`: la pendiente (`slope`) o la orientación (`aspect`) de la banda, en grados (de un MDE). Indica entonces `unit='degree'`, la unidad del resultado: MonitorEO no cambia la `unit` indicada. No está en QGIS ni en la app de Earth Engine. |
 
 Con `variable`, `collection` mantiene su significado: una de las colecciones de esa variable en el catálogo (ver
 [Sensores](#sensores)).
@@ -472,8 +472,8 @@ Qué cambia respecto a las variables del catálogo:
   variables.
 - **Los resultados** nombran el ID y la banda (*IDAHO_EPSCOR/TERRACLIMATE pr*), y sus ficheros el final del ID y la banda
   (`TERRACLIMATE_pr_...`). Su unidad es la indicada: en las gráficas como `[mm]`, y en UDUNITS en el CSV, el README y el
-  GeoTIFF. El README y los informes dicen qué datos, banda, escala, desplazamiento y unidad se calcularon, y que no se
-  aplicó ningún filtro por píxel.
+  GeoTIFF. El README y los informes dicen qué datos, banda, escala, desplazamiento y unidad se calcularon y, en una
+  colección, que no se descartó ningún píxel.
 - **Cómo se citan.** Cada resultado da sus referencias y créditos (ver
   [Referencias de los resultados](#referencias-de-los-resultados)):
   - los conjuntos de datos que ya usa el catálogo de MonitorEO (TerraClimate, WorldClim...), como dice este

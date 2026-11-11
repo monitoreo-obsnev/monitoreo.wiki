@@ -117,13 +117,19 @@ cualquier imagen o colección de Earth Engine por su ID ([Conceptos](Conceptos#d
 `variable.py` tiene los tipos `collection` e `image` de una especificación (con `band`, `scale`, `offset`, `unit` y
 `terrain`), `check_asset` y `check_dates` rechazan lo que no se puede calcular, y `_udunits_text` las unidades que no
 están en UDUNITS. `assets.py` lee qué es un ID (`describe`: `ee.data.getAsset` y `listImages`, y la ficha STAC del
-catálogo de datos de Earth Engine, cuyas unidades traduce a UDUNITS con `UNITS`) y cómo citarlo (`cite`, que usa
-`references.of_asset`). `community.py` lista el catálogo de la comunidad de GEE de `community.json`, una copia de su
+catálogo de datos de Earth Engine, cuyas unidades traduce a UDUNITS con `UNITS`) y cómo citarlo (`cite`, al que llama
+`references.of_asset`). `community.py` lista el catálogo de la comunidad de GEE de `community.json.gz`, una copia (comprimida) de su
 índice (`community_datasets.json` de `samapriya/awesome-gee-community-datasets`, CC BY 4.0) sin sus tablas ni sus
 conjuntos de datos solo para *insiders*; se actualiza con `python -m monitoreo.community`, que falla si el catálogo
 tiene un tema que no conoce `community.THEMES` (sus nombres en español). `catalog.OTHER_THEMES` añade los temas
 `earth_engine` y `community` a los menús (`services.themes`). Los informes y los README describen estos datos en
-`report.item_facts` (**Data**). Pruebas: `tests/test_assets.py`, sin Earth Engine.
+`report.item_facts` (**Data**). Pruebas: `tests/test_assets.py`, sin Earth Engine. En las herramientas: `monitoreo
+asset` y `monitoreo community` (`cli.py`); las herramientas `describe_asset`, `community_themes` y `community_datasets`,
+y `SOURCE_DOC` en la descripción de cada herramienta con `band` (`mcp_server.py`); `mo_asset()`, `mo_community_themes()`
+y `mo_community()` (R); `data_block` en `qgis/monitoreo_qgis/dock.py`; y, en la app de Earth Engine, `customEntry`,
+`assetInfo` y `fromCollection` de `gee/core.js`, que `tests/test_gee.py` compara con Python. La app lleva una copia
+reducida del índice en `gee/catalog.js` (`community_index` de `gee/build.py`): reconstrúyela después de actualizar el
+índice.
 
 **Sugerencias y errores.** `about.feedback(tool, version)` da los enlaces del botón **Suggest a change or report an
 error**: las plantillas de GitHub de `.github/ISSUE_TEMPLATE` (error y sugerencia, con los campos `tool` y `version`

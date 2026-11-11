@@ -75,19 +75,27 @@ standard deviation or the count, also between years). The trend map and the burn
 
 ## Earth Engine data by its ID
 
-The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, at the end of **Theme**, compute any image
-or collection of images of Earth Engine instead of a variable of the catalog, with the same values as the other tools
-(see [Concepts](Concepts#earth-engine-data-by-its-id)). With **Earth Engine data (by its ID)**, instead of the list of
-variables:
+The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Terrain**, compute any
+image or collection of images of Earth Engine instead of a variable of the catalog, with the same values as the other
+tools (see [Concepts](Concepts#earth-engine-data-by-its-id)). With **Earth Engine data (by its ID)**, instead of the
+list of variables:
 
 - **Earth Engine ID**: the ID of the image or the collection, as in the page of the dataset
   (`IDAHO_EPSCOR/TERRACLIMATE`), and **Read**, which asks Earth Engine what it is: an image or a collection, its bands
-  and their pixel.
-- **Band**: one of its bands.
+  and their pixel. Under it, its title, its source (Earth Engine data catalog, GEE Community Catalog or Earth Engine
+  asset), whether it is an image or a collection, its licence (that of the GEE Community Catalog; for the others, in
+  its page) and the link **Page of the dataset**.
+- **Band**: one of its bands, with its pixel size.
 - **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** proposes one; a collection of tiles
-  without dates, such as a DEM, goes as a fixed image.
+  without dates, such as a DEM, goes as a fixed image, and an image can only be a fixed image (the list is greyed out).
 - **Band scale**, **Band offset** and **Unit (UDUNITS)**: as the page of the dataset says (e.g. `0.1` and `degC` for
-  `bio01` of WorldClim, stored in tenths of a degree). Empty, the values as they are stored and without unit.
+  `bio01` of WorldClim, stored in tenths of a degree). **Read** leaves them empty: unlike the
+  [QGIS plugin](QGIS-plugin#earth-engine-data-by-its-id), the app does not read the record of the Earth Engine data
+  catalog. Empty, the values as they are stored and without unit.
+
+The app has no `terrain` (the slope or the aspect of a DEM given by its ID): compute them in another tool, e.g.
+[Python](Python-package#13-other-earth-engine-data-by-its-id) or the
+[assistant](Assistant#other-earth-engine-data).
 
 Then the map, the time series, the trends and the comparison of periods work as with a variable, except:
 
@@ -115,9 +123,9 @@ of its index inside the app. Choosing a dataset fills **Earth Engine ID** and re
 look for them in the page of the dataset.
 
 For example, **Theme of the catalog** *Elevation and Bathymetry*, **Dataset** *FABDEM (Forest And Buildings removed
-Copernicus 30m DEM)*, **Band** `b1`, **Use as** **Fixed image (image)** (it is a collection of tiles without dates),
-**Unit (UDUNITS)** `m`, and **Add to the map**: the elevation of the ground, without trees or buildings, with pixels of
-30 m (licence CC BY-NC-SA 4.0, only for non-commercial use).
+Copernicus 30m DEM) · collection*, **Band** `b1`, **Use as** **Fixed image (image)** (it is a collection of tiles
+without dates), **Unit (UDUNITS)** `m`, and **Add to the map**: the elevation of the ground, without trees or buildings,
+with pixels of 30 m (licence CC BY-NC-SA 4.0, only for non-commercial use).
 
 ## Limits
 

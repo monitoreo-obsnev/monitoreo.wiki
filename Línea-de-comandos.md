@@ -198,8 +198,10 @@ unas condiciones, calculadas sobre el periodo antes del incendio; ver
 ID, en lugar de una variable del catálogo (ver [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)): sin `VARIABLE`
 ni `--sensor`, con `--collection ID` (imágenes con fechas) o, en `image`, `--image ID` (una imagen fija, o una colección
 de teselas sin fechas), y `--band`; si hace falta, `--band-scale`, `--band-offset` y `--unit` (en UDUNITS), y en `image`
-con `--image`, `--terrain slope` o `aspect`. O una variable con `--sensor`, o un ID con `--band`: si no, la orden
-termina con una línea `ERROR:` que dice qué falta.
+con `--image`, `--terrain slope` o `aspect`. O una variable con `--sensor`, o un ID con `--band` (`--collection` o
+`--image`, no los dos): si no, la orden se para antes de Earth Engine, con su uso y una línea `error:` que dice qué
+falta. Los errores en los datos (un ID que esta cuenta no puede leer, una imagen dada con `--collection`, una unidad
+que no está en UDUNITS) terminan con una línea `ERROR:`.
 
 Primero, qué es el ID: `monitoreo asset` imprime `describe_asset` en JSON (si es una imagen o una colección, y por tanto
 `--collection` o `--image`, sus bandas con su unidad, escala y píxel, sus fechas, su licencia y cómo citarlo). Lee los
@@ -228,11 +230,11 @@ monitoreo image --image WORLDCLIM/V1/BIO --band bio01 --band-scale 0.1 --unit de
 ```
 
 **Catálogo de la comunidad de GEE.** `monitoreo community` lista sus conjuntos de datos de la copia de su índice que
-trae el paquete, sin Earth Engine ([Conceptos](Conceptos#catálogo-de-la-comunidad-de-gee)): sin `--theme` ni `--text`,
-una tabla de sus temas, con cuántos conjuntos de datos tiene cada uno (`--lang es`, sus nombres en español); con ellos,
-una tabla con el ID, el tipo y el título de cada conjunto de datos de ese tema (su nombre en inglés o en español) o con
-esas palabras en su título, ID, proveedor o etiquetas. `--kind image` o `image_collection` deja un tipo, y `--limit` da
-como mucho esos:
+trae el paquete, sin Earth Engine ([Conceptos](Conceptos#catálogo-de-la-comunidad-de-gee)): sin `--theme`, `--text`
+ni `--kind`, una tabla de sus temas, con cuántos conjuntos de datos tiene cada uno (`--lang es`, sus nombres en
+español); con ellos, una tabla con el ID, el tipo y el título de cada conjunto de datos de ese tema (su nombre en inglés
+o en español, o parte de él), con esas palabras en su título, ID, proveedor o etiquetas, o de ese tipo (`--kind image` o
+`image_collection`). `--limit` da como mucho esos:
 
 ```bash
 monitoreo community --lang es

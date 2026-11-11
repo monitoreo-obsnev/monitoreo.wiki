@@ -78,20 +78,28 @@ típica o el recuento, también entre años). El mapa de tendencias y la severid
 ## Datos de Earth Engine por su ID
 
 Los temas **Earth Engine data (by its ID)** (Datos de Earth Engine por su ID) y **GEE Community Catalog** (Catálogo de
-la comunidad de GEE), al final de **Theme**, calculan cualquier imagen o colección de imágenes de Earth Engine en lugar
-de una variable del catálogo, con los mismos valores que las demás herramientas (ver
+la comunidad de GEE), en **Theme** después de **Terrain**, calculan cualquier imagen o colección de imágenes de Earth
+Engine en lugar de una variable del catálogo, con los mismos valores que las demás herramientas (ver
 [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). Con **Earth Engine data (by its ID)**, en lugar de la lista de
 variables:
 
 - **Earth Engine ID**: el ID de la imagen o de la colección, como en la página del conjunto de datos
   (`IDAHO_EPSCOR/TERRACLIMATE`), y **Read**, que pregunta a Earth Engine qué es: una imagen o una colección, sus bandas
-  y su píxel.
-- **Band**: una de sus bandas.
+  y su píxel. Debajo salen su título, su fuente (Earth Engine data catalog, GEE Community Catalog o Earth Engine asset),
+  si es una imagen o una colección, su licencia (la del catálogo de la comunidad de GEE; la de los demás, en su página)
+  y el enlace **Page of the dataset**.
+- **Band**: una de sus bandas, con su tamaño de píxel.
 - **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
-  propone uno; una colección de teselas sin fechas, como un MDE, va como imagen fija.
+  propone uno; una colección de teselas sin fechas, como un MDE, va como imagen fija, y una imagen solo puede ser una
+  imagen fija (la lista sale en gris).
 - **Band scale**, **Band offset** y **Unit (UDUNITS)**: como dice la página del conjunto de datos (p. ej. `0.1` y
-  `degC` para `bio01` de WorldClim, guardada en décimas de grado). Vacíos, los valores tal como están guardados y sin
-  unidad.
+  `degC` para `bio01` de WorldClim, guardada en décimas de grado). **Read** los deja vacíos: a diferencia del
+  [plugin de QGIS](QGIS#datos-de-earth-engine-por-su-id), la app no lee la ficha del catálogo de datos de Earth Engine.
+  Vacíos, los valores tal como están guardados y sin unidad.
+
+La app no tiene `terrain` (la pendiente o la orientación de un MDE que se da por su ID): calcúlalas en otra herramienta,
+p. ej. en [Python](Python#13-otros-datos-de-earth-engine-por-su-id) o con el
+[asistente](Asistente#otros-datos-de-earth-engine).
 
 Después, el mapa, la serie temporal, las tendencias y la comparación de periodos funcionan como con una variable, salvo:
 
@@ -119,9 +127,9 @@ una copia de su índice dentro de la app. Al elegir un conjunto de datos, rellen
 no tiene unidades ni escalas: búscalas en la página del conjunto de datos.
 
 Por ejemplo, **Theme of the catalog** *Elevation and Bathymetry*, **Dataset** *FABDEM (Forest And Buildings removed
-Copernicus 30m DEM)*, **Band** `b1`, **Use as** **Fixed image (image)** (es una colección de teselas sin fechas), **Unit
-(UDUNITS)** `m`, y **Add to the map**: la elevación del suelo, sin árboles ni edificios, con píxeles de 30 m (licencia
-CC BY-NC-SA 4.0, solo para uso no comercial).
+Copernicus 30m DEM) · collection*, **Band** `b1`, **Use as** **Fixed image (image)** (es una colección de teselas sin
+fechas), **Unit (UDUNITS)** `m`, y **Add to the map**: la elevación del suelo, sin árboles ni edificios, con píxeles de
+30 m (licencia CC BY-NC-SA 4.0, solo para uso no comercial).
 
 ## Límites
 

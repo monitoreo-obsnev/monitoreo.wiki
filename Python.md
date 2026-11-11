@@ -401,7 +401,7 @@ d['dates']                             # ['1958-01-01', '2024-12-01'], como dice
 next(b for b in d['bands'] if b['band'] == 'pr')
 # {'band': 'pr', 'description': 'Precipitation accumulation', 'units': 'mm', 'unit': 'mm', 'resolution_m': 4638.3, ...}
 d['arguments']      # los que calculan su primera banda: {'collection': 'IDAHO_EPSCOR/TERRACLIMATE', 'band': ..., ...}
-d['references']     # cómo citarlo (Abatzoglou et al., 2018, con su DOI); d['credits'], su licencia
+d['references']     # cómo citarlo (Abatzoglou et al., 2018, con su DOI); d['credits'], los que piden sus condiciones
 ```
 
 La precipitación de cada mes de TerraClimate y la temperatura media anual de WorldClim (1960-1990), una imagen fija

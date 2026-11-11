@@ -249,25 +249,31 @@ series**, para volver a abrir su ventana.
 
 ## Datos de Earth Engine por su ID
 
-Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**, al final de **Theme**, calculan cualquier
-imagen o colección de imágenes de Earth Engine en lugar de una variable del catálogo (ver
+Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**, en **Theme** después de **Terrain**, calculan
+cualquier imagen o colección de imágenes de Earth Engine en lugar de una variable del catálogo (ver
 [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). Con **Earth Engine data (by its ID)**, el grupo **Variable**
 muestra, en lugar de la lista de variables:
 
 - **Earth Engine ID**: el ID de la imagen o de la colección, como en la página del conjunto de datos
   (`IDAHO_EPSCOR/TERRACLIMATE`; también vale `ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")`, copiado de la
   página).
-- **Read**: lee en Earth Engine qué es el ID (una tarea de QGIS, con el proyecto del panel; no calcula nada) y rellena
-  los campos de abajo.
+- **Read** (o Intro en el campo): lee en Earth Engine qué es el ID (una tarea de QGIS, con el proyecto del panel; no
+  calcula nada) y rellena los campos de abajo.
 - **Band**: las bandas del ID; también puedes escribir una.
 - **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
   lo elige: una colección con fechas, como imágenes con fechas; una imagen, o una colección de teselas sin fechas (un
-  MDE), como imagen fija.
+  MDE), como imagen fija. Una imagen solo puede ser una imagen fija: entonces la lista sale en gris.
 - **Band scale**, **Band offset** y **Unit (UDUNITS)**: los de la banda elegida, cuando su ficha en el catálogo de datos
-  de Earth Engine los da; si no, léelos en la página del conjunto de datos y escríbelos. Vacíos, los valores tal como
-  están guardados y sin unidad.
-- Debajo, el título, la fuente (Earth Engine data catalog, GEE Community Catalog o Earth Engine asset), la licencia y el
-  enlace a su página.
+  de Earth Engine los da; si no, léelos en la página del conjunto de datos y escríbelos (cuando la ficha da una unidad
+  que no está en UDUNITS, el campo vacío la muestra). Vacíos, los valores tal como están guardados y sin unidad.
+- Debajo, el título, la fuente (Earth Engine data catalog, GEE Community Catalog o Earth Engine asset), el proveedor, la
+  licencia, el enlace a su página, sus fechas y cómo se usa.
+
+El complemento no tiene `terrain`: la pendiente o la orientación de un MDE que se da por su ID se calculan en
+[Python](Python#13-otros-datos-de-earth-engine-por-su-id), [R](R#9-otros-datos-de-earth-engine-por-su-id), la
+[línea de comandos](Línea-de-comandos#otros-datos-de-earth-engine-por-su-id) o con el
+[asistente](Asistente#otros-datos-de-earth-engine) (la pendiente del MDE Copernicus es la variable `SLOPE` del tema
+**Terrain**).
 
 Los grupos de abajo funcionan como con una variable, salvo:
 
@@ -306,9 +312,9 @@ Después, como arriba. El índice no tiene unidades ni escalas: búscalas en la 
 bajo los campos) y escríbelas en **Band scale**, **Band offset** y **Unit (UDUNITS)**.
 
 **Ejemplo: FABDEM.** **Theme of the catalog** *Elevation and Bathymetry*; **Dataset** *FABDEM (Forest And Buildings
-removed Copernicus 30m DEM)*. **Read** encuentra una colección de teselas sin fechas, así que **Use as** **Fixed image
-(image)**, y su banda `b1`. **Unit (UDUNITS)** `m` y **Add the layer to the map**: la elevación del suelo, sin árboles
-ni edificios, con píxeles de 30 m. Su licencia es CC BY-NC-SA 4.0: solo para uso no comercial.
+removed Copernicus 30m DEM) (collection)*. **Read** encuentra una colección de teselas sin fechas, así que **Use as**
+**Fixed image (image)**, y su banda `b1`. **Unit (UDUNITS)** `m` y **Add the layer to the map**: la elevación del suelo,
+sin árboles ni edificios, con píxeles de 30 m. Su licencia es CC BY-NC-SA 4.0: solo para uso no comercial.
 
 ## Consejos
 

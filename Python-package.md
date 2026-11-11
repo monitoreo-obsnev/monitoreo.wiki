@@ -400,7 +400,7 @@ d['dates']                             # ['1958-01-01', '2024-12-01'], as its re
 next(b for b in d['bands'] if b['band'] == 'pr')
 # {'band': 'pr', 'description': 'Precipitation accumulation', 'units': 'mm', 'unit': 'mm', 'resolution_m': 4638.3, ...}
 d['arguments']      # those that compute its first band: {'collection': 'IDAHO_EPSCOR/TERRACLIMATE', 'band': ..., ...}
-d['references']     # how to cite it (Abatzoglou et al., 2018, with its DOI); d['credits'], its licence
+d['references']     # how to cite it (Abatzoglou et al., 2018, with its DOI); d['credits'], those its terms ask for
 ```
 
 The precipitation of each month of TerraClimate and the annual mean temperature of WorldClim (1960-1990), a fixed image

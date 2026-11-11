@@ -115,12 +115,17 @@ collection of Earth Engine by its ID ([Concepts](Concepts#earth-engine-data-by-i
 `check_dates` refuse what cannot be computed, and `_udunits_text` the units that are not UDUNITS. `assets.py` reads what
 an ID is (`describe`: `ee.data.getAsset` and `listImages`, and the STAC record of the Earth Engine data catalog, whose
 units it translates to UDUNITS with `UNITS`) and how to cite it (`cite`, used by `references.of_asset`). `community.py`
-lists the GEE Community Catalog from `community.json`, a copy of its index (`community_datasets.json` of
+lists the GEE Community Catalog from `community.json.gz`, a copy (compressed) of its index (`community_datasets.json` of
 `samapriya/awesome-gee-community-datasets`, CC BY 4.0) without its tables and its insiders-only datasets; refresh it
 with `python -m monitoreo.community`, which fails if the catalog has a theme that `community.THEMES` (its names in
 Spanish) does not know. `catalog.OTHER_THEMES` adds the themes `earth_engine` and `community` to the menus
 (`services.themes`). The reports and READMEs describe these data in `report.item_facts` (**Data**). Tests:
-`tests/test_assets.py`, without Earth Engine.
+`tests/test_assets.py`, without Earth Engine. In the tools: `monitoreo asset` and `monitoreo community` (`cli.py`); the
+tools `describe_asset`, `community_themes` and `community_datasets`, and `SOURCE_DOC` in the description of every tool
+with `band` (`mcp_server.py`); `mo_asset()`, `mo_community_themes()` and `mo_community()` (R); `data_block` in
+`qgis/monitoreo_qgis/dock.py`; and, in the Earth Engine app, `customEntry`, `assetInfo` and `fromCollection` of
+`gee/core.js`, checked against Python by `tests/test_gee.py`. The app carries a slim copy of the index in
+`gee/catalog.js` (`community_index` of `gee/build.py`): rebuild it after refreshing the index.
 
 **Suggestions and errors.** `about.feedback(tool, version)` gives the links of the button **Suggest a change or report
 an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggestion, with the fields `tool` and

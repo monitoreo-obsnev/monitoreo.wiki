@@ -198,8 +198,10 @@ computed over the period before the fire; see [Concepts](Concepts#filtering-the-
 instead of a variable of the catalog (see [Concepts](Concepts#earth-engine-data-by-its-id)): without `VARIABLE` and
 `--sensor`, with `--collection ID` (images with dates) or, in `image`, `--image ID` (a fixed image, or a collection of
 tiles without dates), and `--band`; if needed, `--band-scale`, `--band-offset` and `--unit` (in UDUNITS), and in
-`image` with `--image`, `--terrain slope` or `aspect`. Either a variable with `--sensor`, or an ID with `--band`: if
-not, the command ends with an `ERROR:` line that says what is missing.
+`image` with `--image`, `--terrain slope` or `aspect`. Either a variable with `--sensor`, or an ID with `--band`
+(`--collection` or `--image`, not both): if not, the command stops before Earth Engine, with its usage and an `error:`
+line that says what is missing. The mistakes in the data (an ID that this account cannot read, an image given with
+`--collection`, a unit that is not UDUNITS) end with an `ERROR:` line.
 
 First, what the ID is: `monitoreo asset` prints `describe_asset` as JSON (whether it is an image or a collection, so
 `--collection` or `--image`, its bands with their unit, scale and pixel, its dates, its licence and how to cite it). It
@@ -229,10 +231,11 @@ monitoreo image --image WORLDCLIM/V1/BIO --band bio01 --band-scale 0.1 --unit de
 ```
 
 **GEE Community Catalog.** `monitoreo community` lists its datasets from the copy of its index that comes with the
-package, without Earth Engine ([Concepts](Concepts#gee-community-catalog)): without `--theme` or `--text`, a table of its
-themes, with how many datasets each one has (`--lang es`, their names in Spanish); with them, a table with the ID, the
-type and the title of each dataset of that theme (its name in English or in Spanish) or with those words in its title,
-ID, provider or tags. `--kind image` or `image_collection` keeps one kind, and `--limit` gives at most that many:
+package, without Earth Engine ([Concepts](Concepts#gee-community-catalog)): without `--theme`, `--text` or `--kind`, a
+table of its themes, with how many datasets each one has (`--lang es`, their names in Spanish); with them, a table with
+the ID, the type and the title of each dataset of that theme (its name in English or in Spanish, or part of it), with
+those words in its title, ID, provider or tags, or of that kind (`--kind image` or `image_collection`). `--limit` gives
+at most that many:
 
 ```bash
 monitoreo community

@@ -247,23 +247,30 @@ group **Time series**, to open its window again.
 
 ## Earth Engine data by its ID
 
-The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, at the end of **Theme**, compute any image
-or collection of images of Earth Engine instead of a variable of the catalog (see
+The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Terrain**, compute any
+image or collection of images of Earth Engine instead of a variable of the catalog (see
 [Concepts](Concepts#earth-engine-data-by-its-id)). With **Earth Engine data (by its ID)**, the group **Variable** shows,
 instead of the list of variables:
 
 - **Earth Engine ID**: the ID of the image or the collection, as in the page of the dataset (`IDAHO_EPSCOR/TERRACLIMATE`;
   `ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")`, copied from the page, is also valid).
-- **Read**: reads in Earth Engine what the ID is (a QGIS task, with the project of the panel; it computes nothing) and
-  fills the fields below.
+- **Read** (or Enter in the field): reads in Earth Engine what the ID is (a QGIS task, with the project of the panel;
+  it computes nothing) and fills the fields below.
 - **Band**: the bands of the ID; you can also type one.
 - **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** chooses it: a collection with
-  dates, as images with dates; an image, or a collection of tiles without dates (a DEM), as a fixed image.
+  dates, as images with dates; an image, or a collection of tiles without dates (a DEM), as a fixed image. An image
+  can only be a fixed image: then the list is greyed out.
 - **Band scale**, **Band offset** and **Unit (UDUNITS)**: those of the chosen band, when its record in the Earth Engine
-  data catalog gives them; if not, read them in the page of the dataset and type them. Empty, the values as they are
-  stored and without unit.
-- Below, the title, the source (Earth Engine data catalog, GEE Community Catalog or Earth Engine asset), the licence
-  and the link to its page.
+  data catalog gives them; if not, read them in the page of the dataset and type them (when the record gives a unit
+  that is not UDUNITS, the empty field shows it). Empty, the values as they are stored and without unit.
+- Below, the title, the source (Earth Engine data catalog, GEE Community Catalog or Earth Engine asset), the provider,
+  the licence, the link to its page, its dates and how it is used.
+
+The plugin has no `terrain`: the slope or the aspect of a DEM given by its ID are computed in
+[Python](Python-package#13-other-earth-engine-data-by-its-id), [R](R-package#9-other-earth-engine-data-by-its-id), the
+[command line](Command-line#other-earth-engine-data-by-its-id) or with the
+[assistant](Assistant#other-earth-engine-data) (the slope of the Copernicus DEM is the variable `SLOPE` of the theme
+**Terrain**).
 
 The groups below work as with a variable, except:
 
@@ -302,9 +309,9 @@ Then as above. The index has no units or scales: look for them in the page of th
 and type them in **Band scale**, **Band offset** and **Unit (UDUNITS)**.
 
 **Example: FABDEM.** **Theme of the catalog** *Elevation and Bathymetry*; **Dataset** *FABDEM (Forest And Buildings
-removed Copernicus 30m DEM)*. **Read** finds a collection of tiles without dates, so **Use as** **Fixed image
-(image)**, and its band `b1`. **Unit (UDUNITS)** `m` and **Add the layer to the map**: the elevation of the ground,
-without trees or buildings, with pixels of 30 m. Its licence is CC BY-NC-SA 4.0: only for non-commercial use.
+removed Copernicus 30m DEM) (collection)*. **Read** finds a collection of tiles without dates, so **Use as** **Fixed
+image (image)**, and its band `b1`. **Unit (UDUNITS)** `m` and **Add the layer to the map**: the elevation of the
+ground, without trees or buildings, with pixels of 30 m. Its licence is CC BY-NC-SA 4.0: only for non-commercial use.
 
 ## Tips
 

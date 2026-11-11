@@ -88,13 +88,14 @@ errores salen antes de calcular nada ([Conceptos](Conceptos#color-verdadero-rgb-
 
 ### Datos de Earth Engine por su ID
 
-**"Earth Engine has no image or collection ..., or this account cannot read it".** El ID está mal, o el *asset* es
-privado. El ID es el texto entre las comillas de `ee.Image('...')` o `ee.ImageCollection('...')` en la página del
-conjunto de datos (p. ej. `IDAHO_EPSCOR/TERRACLIMATE`), con sus mayúsculas y sus barras; `describe_asset` (`monitoreo
-asset`, `mo_asset()`, **Read** en QGIS y en la app) lo comprueba. Los datos del catálogo de datos de Earth Engine y del
-catálogo de la comunidad de GEE son públicos; un *asset* privado necesita la cuenta que pueda leerlo: tu propia cuenta y
-proyecto (la cuenta compartida de MonitorEO y la app de Earth Engine leen solo datos públicos), o que su dueño lo
-comparta con tu cuenta ([Conceptos](Conceptos#datos-de-earth-engine-por-su-id)).
+**"Earth Engine has no image or collection ..., or this account cannot read it"** (en la app de Earth Engine, *"or this
+app cannot read it"*). El ID está mal, o el *asset* es privado. El ID es el texto entre las comillas de
+`ee.Image('...')` o `ee.ImageCollection('...')` en la página del conjunto de datos (p. ej. `IDAHO_EPSCOR/TERRACLIMATE`),
+con sus mayúsculas y sus barras; `describe_asset` (`monitoreo asset`, `mo_asset()`, **Read** en QGIS y en la app) lo
+comprueba. Los datos del catálogo de datos de Earth Engine y del catálogo de la comunidad de GEE son públicos; un
+*asset* privado necesita la cuenta que pueda leerlo: tu propia cuenta y proyecto (la cuenta compartida de MonitorEO y la
+app de Earth Engine leen solo datos públicos), o que su dueño lo comparta con tu cuenta
+([Conceptos](Conceptos#datos-de-earth-engine-por-su-id)).
 
 **"... is a table (ee.FeatureCollection), not an image" o "... is a folder".** MonitorEO calcula imágenes y colecciones
 de imágenes. Una tabla de polígonos puede ser la región (como fichero o GeoJSON: [Regiones](Conceptos#regiones)); en
@@ -104,12 +105,12 @@ una carpeta, indica el ID de una imagen o una colección que haya dentro.
 `image` (`--image` en la línea de comandos, **Use as** > **Fixed image (image)** en QGIS y en la app).
 
 **"... is given as a fixed image, without dates (image=): it has maps, GeoTIFFs and statistics of the region ..., but
-no ...".** Con `image` no hay fechas, así que solo mapas, sus estadísticas y GeoTIFF. Si
-el ID es una colección con fechas, indícala como `collection`; una colección de teselas sin fechas (un MDE) solo tiene
-mapas.
+no ...".** Con `image` no hay fechas, así que solo mapas, sus estadísticas y GeoTIFF. Si el ID es una colección
+con fechas, indícala como `collection`; una colección de teselas sin fechas (un MDE) solo tiene mapas.
 
-**"variable ...: give the band of ... (one; describe_asset lists them)".** Con `collection` o `image`, `band` es
-obligatoria, y es una sola banda: `describe_asset` las lista.
+**"variable ...: give the band of ... (one; describe_asset lists them)"** (*"give band"* en el servidor MCP y en R,
+*"give --band"* en la línea de comandos). Con `collection` o `image`, `band` es obligatoria, y es una sola banda:
+`describe_asset` las lista.
 
 **"the unit of ... is written in UDUNITS (the units of the CF conventions), e.g. 'mm', 'degC', 'kg m-2', 'mm day-1' or
 '1' (dimensionless), not ...".** `unit` se escribe en
