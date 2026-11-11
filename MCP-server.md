@@ -139,6 +139,9 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
   (`compare_series`)
 - *"Download as GeoTIFF the median Sentinel-2 NDVI of summer 2023 in a 2 km circle around
   37.13, -3.42."* (`download_image`)
+- *"Map the Landsat NBR of 2006 in Sierra Nevada National Park and, with it, the true colour of the same images, to see
+  whether its lowest values are a burned area, bare soil or snow."* (`map_layer` and `rgb_map` with the same arguments;
+  `download_rgb` for the GeoTIFF of the true colour: [Concepts](Concepts#true-colour-rgb-of-the-images))
 - *"Statistics of the land surface temperature of July 2023 in the national parks of Sierra Nevada and
   Doñana."* (`region_stats`, region `{"wdpa_id": [389011, 389012]}`)
 - *"Annual NDVI of MODIS since 2015 in Sierra Nevada National Park, only above 1,500 m and where it rains less
@@ -177,6 +180,7 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
 | `map_layer` | Map: tile URL and preview |
 | `region_stats` | Statistics of a map in each polygon |
 | `download_image` | Map as GeoTIFF on the computer |
+| `rgb_map`, `download_rgb` | True colour of the same images and pixels as a map (the arguments of `map_layer` and `download_image`): tile URL and preview, or GeoTIFF with the bands `red`, `green` and `blue`; only the variables with `rgb` in `list_variables` (Sentinel-2, Landsat and the cloud frequency of MODIS) |
 | `download_variables` | Recipe of several variables as GeoTIFF (aligned grids) |
 | `trend_table`, `trend_map`, `download_trend` | Seasonal trends: table, tile map and GeoTIFF |
 | `compare_series`, `compare_map`, `download_comparison` | Comparison of two periods: table, map and GeoTIFF |

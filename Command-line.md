@@ -94,9 +94,33 @@ ndvi_summer.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 
 ```
 
 Options: `--metric` (`median` by default), `--temporal` and `--interannual` (the metric of each year and then across
-years, see [Concepts](Concepts#maps-aggregation-over-time)), `--resolution` (pixel in metres) and `--out`. It is
+years, see [Concepts](Concepts#maps-aggregation-over-time)), `--resolution` (pixel in metres), `--out` and `--rgb`
+(below). It is
 `download_image` of the [Python package](Python-package#7-download-a-map-as-geotiff): for small regions; large ones are
 better exported to Google Drive.
+
+**True colour.** `--rgb FILE` writes the true colour of the same images and pixels: a GeoTIFF with the bands `red`,
+`green` and `blue` (float32 surface reflectance, NoData −9999), with the same metric (see
+[Concepts](Concepts#true-colour-rgb-of-the-images)). With `--out` too, both files are written on the same grid (the map
+first); `--rgb` alone writes only the true colour, and without `--out` or `--rgb` the command stops before connecting
+to Earth Engine:
+
+```bash
+monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "buffer": 1500}' \
+    --start 2023-06-01 --end 2023-08-31 --out ndvi_summer.tif --rgb ndvi_summer_rgb.tif
+```
+
+After the line of the map comes that of the true colour, with the range of its reflectance (the lowest percentile 2
+and the highest percentile 98 of the three bands):
+
+```
+<file>: <name>, true colour | <width> x <height> pixels of <m> m | <n> images | bands red, green, blue | reflectance <min> to <max> (p2-p98)
+```
+
+It is `download_rgb` of the [Python package](Python-package#true-colour-of-the-images). Only the variables of
+Sentinel-2 and Landsat and the cloud frequency of MODIS have it (`"rgb": true` in `monitoreo info VARIABLE --sensor S`),
+with `--metric` `median`, `mean`, `min`, `max` or `pN`; the others end with an `ERROR:` line that says why, before
+anything is computed (see [Troubleshooting](Troubleshooting#data)).
 
 ## Trends and comparison of periods
 

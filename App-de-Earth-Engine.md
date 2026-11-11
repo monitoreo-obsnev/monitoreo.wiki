@@ -39,7 +39,8 @@ De arriba abajo:
   mínimo y máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada; con fechas, su media
   en el periodo. Los mapas, series, tendencias, comparaciones e incendios usan solo esos píxeles
   ([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
-- **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) y **Add to the map**.
+- **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
+  (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)) y **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** de la región y **Trend map** de una parte del
@@ -54,6 +55,24 @@ Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y 
 -9999, y con píxeles más grandes que los de los datos si la región es grande. El botón ⤢ de una gráfica la abre en
 otra pestaña, desde donde se descarga como imagen.
 
+### Color verdadero
+
+Con **Layer** en **True colour (RGB)** (en español, **Capa** en **Color verdadero (RGB)**), **Add to the map** añade el
+color verdadero de las mismas imágenes y píxeles que el mapa (sensor, periodo, temporada, filtros por píxel y **Only
+the pixels where**), con las mismas **Metric**, **Temporal aggregation** y **Metric between years** (ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)): una capa cuyo nombre termina en `· True colour (RGB)`,
+con las bandas roja, verde y azul estiradas juntas desde el menor percentil 2 hasta el mayor percentil 98 de las tres
+en la región. La leyenda dice *True colour (red, green, blue): reflectance from* mín. *to* máx. (de 0 a 0,3, con una
+nota, si Earth Engine no puede calcular los percentiles), y **Download GeoTIFF of the true colour (bands red, green,
+blue)** da su GeoTIFF: tres bandas float32 de reflectancia de superficie, NoData -9999. Con **Both** (Ambas), el color
+verdadero va debajo del índice, que lo tapa hasta que apagas el índice o lo haces transparente en el menú **Layers** del
+mapa; la leyenda tiene la barra de colores del índice y, debajo, la línea del color verdadero.
+
+**Layer** sale en gris, en **Index**, con una nota que dice por qué, en las capas fijas, en las variables sin color
+verdadero (solo lo tienen las de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS), con **Compare with another
+period** marcado (el mapa es la diferencia de los dos periodos) y con las métricas que no dan colores (la desviación
+típica o el recuento, también entre años). El mapa de tendencias y la severidad de un incendio no tienen **Layer**.
+
 ## Límites
 
 Todos los usuarios de la app comparten la cuota mensual de cálculo del proyecto de MonitorEO, así que cada petición
@@ -64,7 +83,7 @@ tiene un tamaño máximo:
 | Región | hasta 100 000 km² |
 | Sentinel-2 | regiones de hasta 5000 km² (más grandes: Landsat o MODIS) |
 | Series, tendencias y comparaciones | hasta 400 pasos (p. ej. 33 años con paso mensual) |
-| GeoTIFF | unos 32 MB: en regiones grandes, con píxeles más grandes |
+| GeoTIFF | unos 32 MB: en regiones grandes, con píxeles más grandes (más en el color verdadero, que tiene tres bandas, que en el índice) |
 
 Para lo que la app no hace, usa el [plugin de QGIS](QGIS) o el paquete de [Python](Python) con tu propia cuenta:
 regiones de tus capas o ficheros, exportaciones a Google Drive, GeoTIFF a la resolución de los datos en regiones
@@ -78,7 +97,8 @@ El código está en la carpeta [`gee`](https://github.com/monitoreo-obsnev/monit
 nueva:
 
 1. `python gee/build.py --project ee-ugr-default-project` (tras cambiar `core.js`, `ui.js`, `catalog.json` o
-   `about.py`).
+   `about.py`; necesita Earth Engine para los nombres de las bandas). Tras cambiar solo `core.js` o `ui.js`,
+   `python gee/build.py --app-only` escribe `monitoreo_app.js` con el `catalog.js` que hay, sin Earth Engine.
 2. `EE_PROJECT=ee-ugr-default-project pytest tests/test_gee.py` (con `npm install` en `gee`): compara la app con el
    paquete de Python en los mismos casos.
 3. Pega `monitoreo_app.js` en un script nuevo del Code Editor, con la cuenta del proyecto, y en **Apps**, el lápiz de

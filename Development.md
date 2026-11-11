@@ -115,6 +115,28 @@ an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggesti
 email and no files, so that it stays anonymous). If the questions of the form change, update `about.FORM_FIELDS` (the
 `entry.` ids, in the preview of the form, `FB_PUBLIC_LOAD_DATA_`) and `about.TOOLS`.
 
+**True colour.** The true colour of the images of a variable ([Concepts](Concepts#true-colour-rgb-of-the-images)) is
+computed with them, not apart. `sensors.RGB` has the red, green and blue bands of each sensor with their scale and
+offset (Sentinel-2, Landsat, and `MOD09GA` and `MYD09GA` of the cloud frequency), and `sensors.rgb_of(entry)` says
+whether a variable has them. With `rgb=True`, `sensors.collection` (and `scf_collection`, `cf_collection`) adds them to
+each image, masked where the variable has no data (`_with_rgb`), so that they are the same pixels. `composite`
+aggregates them with the metric (its `bands`) and, with `max` and `min`, takes them from the image of the extreme of
+the variable (`MOSAICS`, with `qualityMosaic`); `composite.check_rgb_metric` and `variable.check_rgb` refuse, without
+Earth Engine, what has no colours. `variable.image(spec, region, res, rgb=True)` gives the bands `red`, `green` and
+`blue`; `maps.rgb_vis` stretches them together (`RGB_STRETCH`, the percentiles 2 and 98; `RGB_RANGE`, 0 to 0.3,
+without computing them), and the tools call `services.rgb_map`, `download_rgb` and `has_rgb` (the field `rgb` of
+`list_variables` and `describe_variable`). They cite their data, not the formula (`references.RGB`), and the viewer
+does not publish them yet (`publish._results`). In the QGIS plugin, `maps_work` (`dock.py`) computes the index and its
+true colour with the same options, the true colour on the pixel size of the index; in the assistant, **Layer** asks
+`/api/map/step` with `rgb` (`Assistant.step_map`: `rgb_map` with the arguments of the map and `quick`, under its key
+plus `|rgb`), and `report.map_view` draws **Both** as two layers. The Earth Engine app has the same in `gee/core.js`
+(`RGB`, `rgbOf`, `checkRgb`, `image(..., rgb)`, `rgbVis`), with the same messages. Tests: `tests/test_rgb.py` (the
+services, without Earth Engine) and the true colour of `tests/test_ee.py` (with it), `tests/test_rgb_tools.py`
+(command line and MCP server), `tests/test_assistant_rgb.py`, `tests/test_rgb_qgis.py` and `qgis/test_rgb_offline.py`
+(QGIS plugin, see [QGIS plugin](#qgis-plugin)), `tests/test_rgb_gee.py` (the app: the same refusals as Python, with
+node, and `monitoreo_app.js` up to date), the `rgb_*` cases of `tests/test_gee.py` (the stretch of the app and of
+Python, with Earth Engine) and, in R, `r/monitoreo/tests/testthat/test-monitoreo.R`.
+
 Details of the computation, in the code:
 
 - `FIXES` in `catalog.py`: the scale of the LAI of MCD15A3H is 0.1, not 0.01.
@@ -240,6 +262,15 @@ and fails if the plugin or `monitoreo` have any finding.
 
 ```bash
 PYTHONNOUSERSITE=1 PYTHONPATH=src EE_PROJECT=my-project /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_plugin.py
+```
+
+Without Earth Engine, `qgis/test_rgb_offline.py` checks the widgets and layers of the true colour (**Layer** in the
+group Map and in the window of a series, **Both**, the Temporal Controller, the tiles when the GeoTIFF cannot be
+downloaded) with the map services faked, offscreen, in a few seconds (`earthengine-api` from the `ext/` that
+`build_plugin.py` makes, or from `PYTHONPATH`):
+
+```bash
+PYTHONNOUSERSITE=1 PYTHONPATH=src /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_rgb_offline.py
 ```
 
 **Publish a version** right after merging each pull request that changes what users get (anything in `src/`,

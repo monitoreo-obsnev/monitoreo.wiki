@@ -397,6 +397,16 @@ También se elige:
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), de uso no comercial, con su cita, que
   va en el mapa y en el informe); u **PNOA orthophoto (Spain only)**, del IGN, más detallada.
 - **Opacity** del mapa de Earth Engine sobre el fondo.
+- **Layer** (capa), junto a **Significant pixels only**, en los mapas de variables de Sentinel-2, Landsat o la
+  frecuencia de nubes de MODIS con fechas y una métrica que da colores (no en las capas fijas, el clima, los demás
+  productos de MODIS, las tendencias ni las comparaciones): **Index**, el mapa de la variable; **True colour (RGB)**, la
+  reflectancia roja, verde y azul de las mismas imágenes, fechas y píxeles, para ver qué muestra el índice (zonas
+  quemadas, suelo desnudo, nieve, agua, nubes; ver [Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)); o
+  **Both**, el índice sobre su color verdadero. **Opacity** cambia el color verdadero cuando está solo y el índice con
+  **Both**. La primera vez, el color verdadero se prepara en Earth Engine (unos segundos); al cambiar de **Date** se
+  mantiene la capa y se prepara el color verdadero de esa fecha, todos con la reflectancia de 0 a 0,3, para poder
+  compararlos. **Query pixel** da siempre el valor y la serie de la variable. Si Earth Engine no puede prepararlo, un
+  aviso dice por qué y **Layer** vuelve a **Index**.
 
 Para consultar un píxel, pulsa **Query pixel** (el cursor pasa a ser una flecha) y pincha en el mapa: sale el
 valor del píxel en ese mapa (en uno de tendencia, su pendiente de Sen y su p-valor) y la **serie temporal de ese
@@ -405,8 +415,13 @@ en Google Earth Engine con tu cuenta. Vuelve a pulsar el botón para terminar y 
 **Keep the series as a result** la añade a los resultados, para el informe.
 
 **Add this view to the report** guarda lo que se ve (el encuadre, el fondo, la opacidad y el píxel marcado) como un
-resultado más, con la leyenda y los créditos del fondo. Los mapas de Earth Engine caducan a las pocas horas; el
-asistente los pide otra vez solo.
+resultado más, con la leyenda y los créditos del fondo; con **Both**, el índice sobre su color verdadero, con las dos
+leyendas. Los mapas de Earth Engine caducan a las pocas horas; el asistente los pide otra vez solo.
+
+También puedes pedir el propio color verdadero (*"el color verdadero de las imágenes de ese mapa"*, *"y su
+GeoTIFF"*): su tarjeta tiene la vista previa con la leyenda *True colour (red, green, blue): reflectance from* mín.
+*to* máx., sin barra de colores, y **See on the map**, con su propio **Date**; el GeoTIFF (bandas `red`, `green` y
+`blue`) se descarga con **Download TIF**.
 
 ### Informe
 

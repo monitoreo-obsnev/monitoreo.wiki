@@ -36,13 +36,14 @@ mo.list_variables(sensor='Sentinel-2', text='NDVI')
 
 ```python
 [{'ref': 27, 'variable': 'NDVI', 'sensor': 'Sentinel-2', 'collection': 'COPERNICUS/S2_SR_HARMONIZED',
-  'name': 'Normalized Difference Vegetation Index', 'group': 'Carbon (Primary Production)',
-  'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]'}]
+  'name': 'Normalized Difference Vegetation Index', 'theme': 'Vegetation', 'group': 'Carbon (Primary Production)',
+  'resolution_m': 10, 'dates': '28/03/2017-now', 'unit': '[unitless]', 'rgb': True}]
 ```
 
 `mo.list_variables()` da las 34 del catálogo (con el NBR). `mo.describe_variable('NDSI', 'Sentinel-2')` da su fórmula
 (`N(B3, B11)`), escala, filtros por píxel que se le aplican y qué filtros quitarían su señal (`'measures':
-['snow']`: con el NDSI hay que dejar la nieve, `quality={'snow': False}`).
+['snow']`: con el NDSI hay que dejar la nieve, `quality={'snow': False}`). En las dos, `rgb` dice si las imágenes de
+la variable tienen [color verdadero](#color-verdadero-de-las-imágenes), como `mo.has_rgb('NDVI', 'Modis')` (`False`).
 
 ## 3. Elegir la región
 
@@ -161,6 +162,34 @@ Agregaciones entre años (ver [Conceptos](Conceptos#mapas-agregación-en-el-tiem
 mo.map_layer(sn, 'LST', 'Modis', '2014-01-01', '2023-12-31', metric='max', temporal='annual', interannual='median')
 ```
 
+### Color verdadero de las imágenes
+
+`rgb_map` toma los mismos argumentos que `map_layer` y da el color verdadero de las mismas imágenes y píxeles: su
+reflectancia de superficie roja, verde y azul, con la misma métrica, con las tres bandas estiradas juntas entre el menor
+percentil 2 y el mayor percentil 98 de las bandas en la región (o `vmin` y `vmax`). Ayuda a leer el mapa de un índice:
+zonas quemadas, suelo desnudo, nieve, agua o nubes que dejaron los filtros (ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)).
+
+```python
+rgb = mo.rgb_map(sn, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', metric='median',
+                 thumbnail='rgb_verano_2023.png')
+rgb['bands'], rgb['min'], rgb['max']   # ['red', 'green', 'blue'] y el rango de reflectancia de las tres bandas
+```
+
+Con folium, añade su `TileLayer` antes que el del NDVI para tener el color verdadero debajo. En GeoTIFF,
+`download_rgb` toma los argumentos de `download_image` y escribe tres bandas float32, `red`, `green` y `blue` (NoData
+−9999), en la misma rejilla que el GeoTIFF de la variable:
+
+```python
+r = mo.download_rgb(punto, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', path='ndvi_verano_rgb.tif')
+r['bands'], r['min'], r['max']         # su 'min' y 'max': el rango para ver las tres bandas juntas
+```
+
+Solo lo tienen las variables de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS (`mo.has_rgb(variable,
+sensor)`), con las métricas `median`, `mean`, `min`, `max` o `pN` (con `max` y `min`, los colores de la imagen en la
+que la variable es más alta o más baja en cada píxel); las demás se rechazan con un `ValueError` antes de calcular
+nada.
+
 ## 6. Estadísticas de un mapa por polígono
 
 ```python
@@ -189,7 +218,9 @@ r = mo.download_image(punto, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', m
 El GeoTIFF es float32 con NoData −9999, en UTM (`crs='auto'`) u otro sistema (`crs='EPSG:25830'`), con el píxel de
 los datos o el que se pida (`resolution=20`). Earth Engine lo calcula por teselas en paralelo: para regiones de unos
 millones de píxeles. Con `max_pixels=4_000_000`, una región mayor se descarga con píxeles 2, 3... veces más grandes;
-a resolución completa, mejor [exportarlo a Google Drive](#11-exportar-a-google-drive).
+a resolución completa, mejor [exportarlo a Google Drive](#11-exportar-a-google-drive). El color verdadero de las
+mismas imágenes, en la misma rejilla: `download_rgb`
+([Color verdadero de las imágenes](#color-verdadero-de-las-imágenes)).
 
 ## 8. Tendencias estacionales
 
@@ -377,10 +408,12 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `find_admin_units(text, level=1, country=None)` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código | lista |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Serie temporal | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Teselas del mapa | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` |
+| `rgb_map(...)`, `has_rgb(variable, sensor)` | Teselas del color verdadero de las mismas imágenes y píxeles que `map_layer`; si una variable lo tiene | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` o `False` |
 | `thumbnail(...)` | Vista previa del mapa | PNG (bytes) |
 | `composite_image(...)` | La imagen de Earth Engine del mapa | `(ee.Image, ee.FeatureCollection)` |
 | `region_stats(...)` | Estadísticas del mapa por polígono | `rows`, `scale`, `unit` |
 | `download_image(..., path)` | Mapa en GeoTIFF | `file`, `grid`, `resolution`, ... |
+| `download_rgb(..., path)` | Color verdadero en GeoTIFF (bandas `red`, `green`, `blue`), en la rejilla de `download_image` | `file`, `grid`, `bands`, `min`, `max`, ... |
 | `trend_table(..., step, alpha)` | Tendencias de la región | `rows`, `yearly`, `csv`, `chart` |
 | `trend_map(..., step, part, output, alpha)` | Teselas del mapa de tendencias | como `map_layer` |
 | `download_trend(..., step, part, path)` | Tendencias por píxel en GeoTIFF | `file`, `bands`, ... |

@@ -155,6 +155,32 @@ f <- mo_download_image(mo_point(-3.42, 37.13, 1500), "NDVI", "Sentinel-2", "2023
 terra::plot(terra::rast(f$file))
 ```
 
+**Color verdadero.** `mo_rgb_map()` toma los argumentos de `mo_map_layer()` y da el color verdadero de las mismas
+imágenes y píxeles: su reflectancia de superficie roja, verde y azul, con la misma métrica, con las tres bandas
+estiradas juntas (min y max: el menor percentil 2 y el mayor percentil 98 de las bandas, o `vmin` y `vmax`; ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). `mo_leaflet()` toma varios mapas, el último encima, con
+un control para encender y apagar cada uno; un color verdadero lleva el rótulo "True colour (red, green, blue):
+reflectance from min to max":
+
+```r
+rgb <- mo_rgb_map(sn, "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31")
+mo_leaflet(rgb, capa)         # ambos: el color verdadero y, encima, el NDVI de las mismas imágenes
+```
+
+En GeoTIFF, `mo_download_rgb()` toma los argumentos de `mo_download_image()` y escribe las bandas `red`, `green` y
+`blue` (float32, NoData −9999) en la misma rejilla; con rgee, `mo_image(..., rgb = TRUE)` da la imagen con esas bandas
+y su `vis`:
+
+```r
+x <- mo_download_rgb(mo_point(-3.42, 37.13, 1500), "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31",
+                     path = "ndvi_verano_rgb.tif")
+terra::plotRGB(terra::rast(x$file), zlim = c(x$min, x$max), zcol = TRUE, stretch = "lin")
+```
+
+Solo lo tienen las variables de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS (columna `rgb` de
+`mo_variables()`, `mo_describe(variable, sensor)$rgb`), con `metric` `"median"`, `"mean"`, `"min"`, `"max"` o `"pN"`;
+las demás dan un error antes de calcular nada.
+
 ## 5. Tendencias
 
 La tendencia del NDVI de cada mes de 2005 a 2024 (MODIS):
@@ -264,7 +290,8 @@ La receta puede ser un YAML o una lista de R (`yaml::read_yaml()`); su formato e
 | `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025 |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones |
 | `mo_time_series()`, `mo_plot()` | Serie temporal y su gráfica |
-| `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet y rgee |
+| `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet (uno o varios mapas) y rgee (con `rgb = TRUE`, el color verdadero) |
+| `mo_rgb_map()`, `mo_download_rgb()` | Color verdadero de las imágenes de un mapa: teselas y GeoTIFF ([más](Conceptos#color-verdadero-rgb-de-las-imágenes)) |
 | `mo_region_stats()` | Estadísticas de un mapa por polígono |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF en el ordenador |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |

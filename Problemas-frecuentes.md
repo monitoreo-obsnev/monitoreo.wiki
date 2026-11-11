@@ -78,6 +78,14 @@ nieve) el valor es poco representativo. Una métrica robusta (`median`) o un pas
 **La tendencia sale sin valores (`n` < 2) o con p-valores altos.** Hacen falta al menos 2 años con datos, y para que
 el test tenga sentido, 8-10 o más. Un p-valor alto no prueba que no haya cambio.
 
+**"has no true colour", "is a fixed layer, without dates: it has no images, nor true colour" o "the true colour of the
+images takes the metrics mean, median, min, max or pN, not ...".** Solo tienen color verdadero las variables de
+Sentinel-2 y Landsat y la frecuencia de nubes de MODIS (`rgb` en `list_variables` y `describe_variable`, `"rgb": true`
+en `monitoreo info`): no el NDVI, el EVI, la LST y los demás productos de MODIS, el clima, la elevación, la pendiente
+ni las variables BIO. Y la suma, la desviación típica, el recuento o la moda de las bandas roja, verde y azul no es un
+color: usa `median`, `mean`, `min`, `max` o un percentil, también como métrica entre años (`interannual`). Estos
+errores salen antes de calcular nada ([Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)).
+
 ## Python y MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** Estás en otro Python: activa el entorno
@@ -201,6 +209,11 @@ no se puede descargar, el plugin añade las teselas de Earth Engine, que solo ti
 
 **Identify Features no da valores.** Funciona con las capas GeoTIFF (el caso normal). Las capas de teselas de Earth Engine
 (el recurso cuando la descarga falla) no tienen valores: usa **Export to Google Drive**.
+
+**Layer sale en gris (sin color verdadero).** Su ayuda emergente dice por qué: la variable es una capa fija, sus
+imágenes no tienen bandas roja, verde y azul (solo las tienen las de Sentinel-2 y Landsat y la frecuencia de nubes de
+MODIS) o **Compare with** está marcado, y el mapa es entonces una diferencia. Con **Both**, si solo falla el color
+verdadero, el índice se añade con un aviso ([QGIS](QGIS#4-añadir-el-mapa)).
 
 **El mapa sale con píxeles más grandes que los de los datos.** Los mapas del plugin tienen como mucho 4 millones de
 píxeles. Para la resolución completa: **Export to Google Drive**.

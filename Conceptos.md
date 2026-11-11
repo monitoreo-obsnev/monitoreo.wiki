@@ -483,6 +483,47 @@ Los mapas se obtienen de tres formas:
 - **GeoTIFF en Google Drive** (`export_image`): sin límite de tamaño ni de tiempo, para regiones grandes a
   resolución completa.
 
+### Color verdadero (RGB) de las imágenes
+
+El mapa de un índice dice *cuánto*, no *qué*. En una serie del NBR de Landsat de 1986-2026 que cae de golpe en
+2005-2006, el mapa del NBR de 2006 muestra manchas rojas y verdes, pero no dice si son una zona quemada, suelo desnudo,
+nieve, agua o nubes que dejaron los filtros. El **color verdadero** de las imágenes lo muestra como lo vería el ojo: la
+reflectancia de superficie roja, verde y azul de las **mismas imágenes y píxeles** que el mapa de la variable (sensor,
+periodo, temporada, filtros por píxel y condiciones de `where`), resumida con los mismos `metric`, `temporal` e
+`interannual`:
+
+```python
+mo.map_layer(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')   # el NBR de 2006
+mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # su color verdadero: mismas imágenes y píxeles
+```
+
+- **Métrica**: `median`, `mean` y los percentiles `pN` se calculan banda a banda; `max` y `min` dan los colores de la
+  imagen en la que la variable es más alta o más baja en cada píxel (`qualityMosaic` de Earth Engine), para que sean los
+  colores de una fecha y no una mezcla de las bandas más brillantes de varias (nubes, nieve). `sum`, `std`, `count` y
+  `mode` no dan colores y se rechazan, también como métrica entre años (`interannual`).
+- **Estiramiento**: las tres bandas se estiran **juntas**, entre el menor de sus percentiles 2 y el mayor de sus
+  percentiles 98 en la región, para que los colores guarden su equilibrio (estirar cada banda por separado los
+  teñiría); `vmin` y `vmax` lo cambian. Cuando no se calcula (`quick`) o Earth Engine no puede calcularlo, la
+  reflectancia de 0 a 0,3.
+- **Qué variables**: las de Sentinel-2 (bandas B4, B3 y B2) y Landsat (Collection 2 Level-2: SR_B3, SR_B2 y SR_B1 de
+  Landsat 5 y 7; SR_B4, SR_B3 y SR_B2 de Landsat 8 y 9), y la frecuencia de nubes de MODIS (`MOD09GA` y `MYD09GA`:
+  `sur_refl_b01`, `b04` y `b03`). No los demás productos de MODIS (`MOD13Q1`, el del NDVI y el EVI, no tiene banda
+  verde), el clima, las capas fijas (elevación, pendiente, BIO) ni el RBR, que compara dos periodos. `list_variables` y
+  `describe_variable` lo dicen en `rgb`.
+- **Unidad**: reflectancia de superficie, sin unidades (`[unitless]` en los textos, `1` en
+  [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/) en los ficheros). Su GeoTIFF tiene tres bandas float32,
+  `red`, `green` y `blue`, NoData −9999, en la misma rejilla que el GeoTIFF de la variable con los mismos argumentos.
+- **Referencias**: las de sus datos (los conjuntos de datos de Earth Engine, los filtros por píxel, la región, Earth
+  Engine y MonitorEO), no la fórmula de la variable, cuyos valores no muestra (salvo los algoritmos de la SCF y la CF,
+  que eligen sus píxeles).
+
+Es `rgb_map` (teselas) y `download_rgb` (GeoTIFF) en [Python](Python#color-verdadero-de-las-imágenes) y en el
+[servidor MCP](MCP#herramientas), `monitoreo image --rgb` en la [línea de comandos](Línea-de-comandos#mapa-en-geotiff),
+`mo_rgb_map()` y `mo_download_rgb()` en [R](R#4-mapas), y la lista **Layer** (**Index**, **True colour (RGB)** o
+**Both**, el índice sobre su color verdadero) del [plugin de QGIS](QGIS#4-añadir-el-mapa), el
+[asistente](Asistente#mapas) y la [app de Earth Engine](App-de-Earth-Engine#color-verdadero). Todavía no se puede
+publicar en el [visor de resultados](Visor-de-resultados#1-calcular-los-resultados).
+
 ## Filtros por píxel
 
 Por defecto se quitan los píxeles con **nubes** (y sus sombras), **agua**, **nieve** y, donde hay banda de calidad
@@ -637,7 +678,8 @@ RBR = dNBR / (NBR antes + 1,001)
   verdad.
 - **PNG**: las gráficas de series, tendencias y comparaciones, y las vistas previas de los mapas.
 - **GeoTIFF**: float32, NoData −9999, con nombres de banda (`value`, o `slope`, `tau`, `z`, `p_value`,
-  `intercept`, `n`, o `difference`, `reference`, `other`) y sus unidades. Sus metadatos (se ven con `gdalinfo` o en
+  `intercept`, `n`, o `difference`, `reference`, `other`, o `red`, `green`, `blue` del
+  [color verdadero](#color-verdadero-rgb-de-las-imágenes)) y sus unidades. Sus metadatos (se ven con `gdalinfo` o en
   las propiedades de la capa en QGIS) dicen qué los hizo: `call` (la herramienta y sus argumentos),
   `monitoreo_version`, `computed` (fecha y hora, ISO 8601), `monitoreo` (variable, colección, fórmula, periodo,
   métrica, unidad y filtros por píxel) y `references`.
@@ -657,7 +699,8 @@ RBR = dNBR / (NBR antes + 1,001)
 Cada resultado dice qué citar con él, con su DOI:
 
 - el artículo de la **fórmula o el algoritmo** de la variable (p. ej. Tucker, 1979, para el NDVI; Huete et al., 2002,
-  para el EVI y el NDVI de MODIS);
+  para el EVI y el NDVI de MODIS), salvo en su [color verdadero](#color-verdadero-rgb-de-las-imágenes), que no muestra
+  sus valores;
 - sus **conjuntos de datos de Earth Engine**, citados como sugieren sus páginas del
   [catálogo de Earth Engine](https://developers.google.com/earth-engine/datasets) (p. ej. el DOI del producto MODIS
   MOD13Q1.061, o los de las colecciones de Landsat del periodo);

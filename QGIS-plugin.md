@@ -42,7 +42,7 @@ From top to bottom:
   season, per-pixel filters and **Only the pixels where**.
 - **Time series**: step, metrics and the list of computed **Series**.
 - **Trends (Mann-Kendall and Sen)**: table of the region or map per pixel.
-- **Map**: the variable summarized over time as a layer.
+- **Map**: the variable summarized over time as a layer, the true colour of its images or both.
 - **Export to Google Drive**: large maps and series.
 - **Burn severity of a fire (dNBR or RBR)**: only in the theme **Fire** (and with **All the variables**), as in the
   [Earth Engine app](Earth-Engine-app): sensor, index and the periods before and after the fire (see
@@ -126,6 +126,23 @@ the values: activate **Identify Features** and click on the map to see the NDVI 
   then between years` (the metric of each year or month and then the **Metric between years**). E.g. the median of the
   annual maxima: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
 
+**Layer** chooses what **Add the layer to the map** adds: the **Index** (the map of the variable, as above), its **True
+colour (RGB)** or **Both**. The true colour is a temporary GeoTIFF with the bands red, green and blue: the surface
+reflectance of the same images (sensor, period, season and pixel filters) and of the same pixels (also those of **Only
+the pixels where**), with the same **Metric**, **Temporal aggregation** and **Metric between years**, the three bands
+stretched together between their percentiles 2 and 98 (see [Concepts](Concepts#true-colour-rgb-of-the-images)). With
+`Minimum` or `Maximum`, they are the colours of the image where the variable is lowest or highest on each pixel. It
+helps to read the map of an index: whether a fall of the NBR is a burned area, bare soil, snow, water or clouds left by
+the filters. Its layer has the name of the map followed by `, true colour`; its abstract (the tooltip in the
+**Layers** panel) gives its range, *True colour (red, green, blue): reflectance from* min *to* max, and
+**Identify Features** gives the reflectance of each band. **Both** adds the true colour and, on top of it, the index, on
+the same grid: switch the index off, or lower its opacity, to see what is under it.
+
+**Layer** is greyed out at **Index**, with the reason in its tooltip, for the fixed layers (elevation, slope, BIO),
+the variables without true colour (the NDVI and EVI of MODIS, the climate...: only those of Sentinel-2 and Landsat and
+the cloud frequency of MODIS have it) and with **Compare with** checked (the map is then the difference of two
+periods). If only the true colour fails with **Both**, a warning says so and the index is added anyway.
+
 ### 5. Compute the time series
 
 In **Time series**: **Step** `Monthly`, **Metric of each step** `Mean` (of the images of each month, in each pixel) and
@@ -145,6 +162,12 @@ the **Metric of each step**. Choose one and click **Add to the map**. It arrives
 group with the name of the series, and all the maps of the series are painted with the colors of the first one so that
 they can be compared. Those of each date carry their days in the QGIS **Temporal Controller**: with several dates
 added, the controller shows them one after another, like an animation.
+
+If the variable has a true colour, the row reads **Map of** [date] **Layer** [**Index** | **True colour (RGB)** |
+**Both**] **Add to the map**, as in [4. Add the map](#4-add-the-map). The true colour of a date goes into the same
+group, under its index (e.g. *NDVI Sentinel-2 · Jun 2021 · true colour*), with the same days in the Temporal
+Controller, and all the true colours of the series are stretched as the first one, so that its dates can be compared.
+The windows of the trends, comparisons and burn severities have no **Layer**.
 
 ### 6. Trends
 

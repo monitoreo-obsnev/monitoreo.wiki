@@ -156,6 +156,32 @@ f <- mo_download_image(mo_point(-3.42, 37.13, 1500), "NDVI", "Sentinel-2", "2023
 terra::plot(terra::rast(f$file))
 ```
 
+**True colour.** `mo_rgb_map()` takes the arguments of `mo_map_layer()` and gives the true colour of the same images
+and pixels: their red, green and blue surface reflectance, with the same metric, the three bands stretched together
+(min and max: the lowest percentile 2 and the highest percentile 98 of the bands, or `vmin` and `vmax`; see
+[Concepts](Concepts#true-colour-rgb-of-the-images)). `mo_leaflet()` takes several maps, the last one on top, with a
+control to turn each one on and off; a true colour gets the caption "True colour (red, green, blue): reflectance from
+min to max":
+
+```r
+rgb <- mo_rgb_map(sn, "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31")
+mo_leaflet(rgb, layer)        # both: the true colour, and the NDVI of the same images on top
+```
+
+As GeoTIFF, `mo_download_rgb()` takes the arguments of `mo_download_image()` and writes the bands `red`, `green` and
+`blue` (float32, NoData −9999) on the same grid; with rgee, `mo_image(..., rgb = TRUE)` gives the image with those
+bands and its `vis`:
+
+```r
+x <- mo_download_rgb(mo_point(-3.42, 37.13, 1500), "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31",
+                     path = "ndvi_summer_rgb.tif")
+terra::plotRGB(terra::rast(x$file), zlim = c(x$min, x$max), zcol = TRUE, stretch = "lin")
+```
+
+Only the variables of Sentinel-2 and Landsat and the cloud frequency of MODIS have it (column `rgb` of
+`mo_variables()`, `mo_describe(variable, sensor)$rgb`), with `metric` `"median"`, `"mean"`, `"min"`, `"max"` or `"pN"`;
+the others give an error before computing anything.
+
 ## 5. Trends
 
 The trend of the NDVI of each month from 2005 to 2024 (MODIS):
@@ -265,7 +291,8 @@ The recipe can be a YAML or an R list (`yaml::read_yaml()`); its format is in
 | `mo_admin_units()` | Search administrative units of FAO GAUL 2025 |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions |
 | `mo_time_series()`, `mo_plot()` | Time series and its chart |
-| `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Maps: tiles, leaflet and rgee |
+| `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Maps: tiles, leaflet (one or several maps) and rgee (with `rgb = TRUE`, the true colour) |
+| `mo_rgb_map()`, `mo_download_rgb()` | True colour of the images of a map: tiles and GeoTIFF ([more](Concepts#true-colour-rgb-of-the-images)) |
 | `mo_region_stats()` | Statistics of a map by polygon |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF on the computer |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Seasonal trends |

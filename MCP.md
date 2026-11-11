@@ -140,6 +140,10 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   (`compare_series`)
 - *"Descarga en GeoTIFF la mediana del NDVI de Sentinel-2 del verano de 2023 en un círculo de 2 km alrededor de
   37.13, -3.42."* (`download_image`)
+- *"Haz el mapa del NBR de Landsat de 2006 en el Parque Nacional de Sierra Nevada y, con él, el color verdadero de las
+  mismas imágenes, para ver si sus valores más bajos son una zona quemada, suelo desnudo o nieve."* (`map_layer` y
+  `rgb_map` con los mismos argumentos; `download_rgb` para el GeoTIFF del color verdadero:
+  [Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes))
 - *"Estadísticas de la temperatura de superficie de julio de 2023 en los parques nacionales de Sierra Nevada y
   Doñana."* (`region_stats`, región `{"wdpa_id": [389011, 389012]}`)
 - *"NDVI anual de MODIS desde 2015 en el Parque Nacional de Sierra Nevada, solo por encima de 1.500 m y donde llueve
@@ -178,6 +182,7 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 | `map_layer` | Mapa: URL de teselas y vista previa |
 | `region_stats` | Estadísticas de un mapa en cada polígono |
 | `download_image` | Mapa en GeoTIFF en el ordenador |
+| `rgb_map`, `download_rgb` | Color verdadero de las mismas imágenes y píxeles que un mapa (los argumentos de `map_layer` y `download_image`): URL de teselas y vista previa, o GeoTIFF con las bandas `red`, `green` y `blue`; solo las variables con `rgb` en `list_variables` (Sentinel-2, Landsat y la frecuencia de nubes de MODIS) |
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |
 | `trend_table`, `trend_map`, `download_trend` | Tendencias estacionales: tabla, mapa de teselas y GeoTIFF |
 | `compare_series`, `compare_map`, `download_comparison` | Comparación de dos periodos: tabla, mapa y GeoTIFF |

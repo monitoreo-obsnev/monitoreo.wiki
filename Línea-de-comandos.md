@@ -94,9 +94,32 @@ ndvi_verano.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 
 ```
 
 Opciones: `--metric` (`median` por defecto), `--temporal` y `--interannual` (la métrica de cada año y después entre
-años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros) y `--out`. Es
-`download_image` de [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes, mejor
-exportadas a Google Drive.
+años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros), `--out` y `--rgb`
+(abajo). Es `download_image` de [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes,
+mejor exportadas a Google Drive.
+
+**Color verdadero.** `--rgb FICHERO` escribe el color verdadero de las mismas imágenes y píxeles: un GeoTIFF con las
+bandas `red`, `green` y `blue` (reflectancia de superficie en float32, NoData −9999), con la misma métrica (ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). Con `--out` también, se escriben los dos ficheros en la
+misma rejilla (primero el mapa); con `--rgb` sin `--out`, solo el color verdadero, y sin `--out` ni `--rgb` la orden
+se detiene antes de conectar con Earth Engine:
+
+```bash
+monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "buffer": 1500}' \
+    --start 2023-06-01 --end 2023-08-31 --out ndvi_verano.tif --rgb ndvi_verano_rgb.tif
+```
+
+Tras la línea del mapa sale la del color verdadero, con el rango de su reflectancia (el menor percentil 2 y el mayor
+percentil 98 de las tres bandas):
+
+```
+<fichero>: <nombre>, true colour | <ancho> x <alto> pixels of <m> m | <n> images | bands red, green, blue | reflectance <mín> to <máx> (p2-p98)
+```
+
+Es `download_rgb` de [Python](Python#color-verdadero-de-las-imágenes). Solo lo tienen las variables de Sentinel-2 y
+Landsat y la frecuencia de nubes de MODIS (`"rgb": true` en `monitoreo info VARIABLE --sensor S`), con `--metric`
+`median`, `mean`, `min`, `max` o `pN`; las demás terminan con una línea `ERROR:` que dice por qué, antes de calcular
+nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
 
 ## Tendencias y comparación de periodos
 

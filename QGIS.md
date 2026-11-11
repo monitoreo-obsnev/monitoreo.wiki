@@ -44,7 +44,7 @@ De arriba abajo:
   comparar, temporada, filtros por píxel y **Only the pixels where**.
 - **Time series**: paso, métricas y la lista de **Series** calculadas.
 - **Trends (Mann-Kendall and Sen)**: tabla de la región o mapa por píxel.
-- **Map**: la variable resumida en el tiempo como capa.
+- **Map**: la variable resumida en el tiempo como capa, el color verdadero de sus imágenes o ambos.
 - **Export to Google Drive**: mapas y series grandes.
 - **Burn severity of a fire (dNBR or RBR)**: solo en el tema **Fire** (y con **All the variables**), como en la
   [app de Earth Engine](App-de-Earth-Engine): sensor, índice y los periodos antes y después del incendio (ver
@@ -128,6 +128,24 @@ valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa
   then between years` (la métrica de cada año o mes y después la **Metric between years**). P. ej. la mediana de los máximos
   anuales: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
 
+**Layer** (capa) elige qué añade **Add the layer to the map**: el **Index** (el mapa de la variable, como arriba), su
+**True colour (RGB)** (color verdadero) o **Both** (ambos). El color verdadero es un GeoTIFF temporal con las bandas
+roja, verde y azul (`red`, `green`, `blue`): la reflectancia de superficie de las mismas imágenes (sensor, periodo,
+temporada y filtros por píxel) y de los mismos píxeles (también los de **Only the pixels where**), con las mismas
+**Metric**, **Temporal aggregation** y **Metric between years**, con las tres bandas estiradas juntas entre sus
+percentiles 2 y 98 (ver [Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). Con `Minimum` o `Maximum`, son
+los colores de la imagen en la que la variable es más baja o más alta en cada píxel. Ayuda a leer el mapa de un índice:
+si una caída del NBR es una zona quemada, suelo desnudo, nieve, agua o nubes que dejaron los filtros. Su capa lleva el
+nombre del mapa seguido de `, true colour`; su resumen (*abstract*, la ayuda emergente en el panel **Capas**) da su
+rango, *True colour (red, green, blue): reflectance from* mín. *to* máx., e **Identificar objetos** da la reflectancia
+de cada banda. **Both** añade el color verdadero y, encima, el índice, en la misma rejilla: apaga el índice, o baja su
+opacidad, para ver lo que hay debajo.
+
+**Layer** sale en gris, en **Index**, con el motivo en su ayuda emergente, en las capas fijas (elevación, pendiente,
+BIO), en las variables sin color verdadero (el NDVI y el EVI de MODIS, el clima...: solo lo tienen las de Sentinel-2 y
+Landsat y la frecuencia de nubes de MODIS) y con **Compare with** marcado (el mapa es entonces la diferencia de dos
+periodos). Si con **Both** solo falla el color verdadero, un aviso lo dice y el índice se añade igualmente.
+
 ### 5. Calcular la serie temporal
 
 En **Time series**: **Step** `Monthly`, **Metric of each step** `Mean` (de las imágenes de cada mes, en cada
@@ -147,6 +165,12 @@ fecha de la serie: cada mes, año o bloque de 16 días según el **Step** (con e
 con el nombre de la serie, y todos los mapas de la serie se pintan con los colores del primero para poder
 compararlos. Los de cada fecha llevan sus días en el **Controlador temporal** (*Temporal Controller*) de QGIS: con varias fechas añadidas,
 el controlador las muestra una tras otra, como una animación.
+
+Si la variable tiene color verdadero, la fila es **Map of** [fecha] **Layer** [**Index** | **True colour (RGB)** |
+**Both**] **Add to the map**, como en [4. Añadir el mapa](#4-añadir-el-mapa). El color verdadero de una fecha va al
+mismo grupo, debajo de su índice (p. ej. *NDVI Sentinel-2 · Jun 2021 · true colour*), con los mismos días en el
+Controlador temporal, y todos los colores verdaderos de la serie se estiran como el primero, para poder comparar sus
+fechas. Las ventanas de las tendencias, las comparaciones y las severidades de incendios no tienen **Layer**.
 
 ### 6. Tendencias
 

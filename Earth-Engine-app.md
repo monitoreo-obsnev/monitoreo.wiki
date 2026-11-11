@@ -37,7 +37,8 @@ From top to bottom:
 - **Only the pixels where**: with **a variable is between two values**, a variable and its min and max (empty: no
   limit), e.g. `ELEVATION · Copernicus` between `1500` and nothing; with dates, its mean over the period. Maps,
   series, trends, comparisons and fires keep only those pixels ([Concepts](Concepts#filtering-the-study-area)).
-- **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...) and **Add to the map**.
+- **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
+  (**Index**, **True colour (RGB)** or **Both**: see [True colour](#true-colour)) and **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** and **Compute the time series**. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** of the region and **Trend map** of a part of the year (**Part of the year of the map**; Sen's
@@ -52,6 +53,24 @@ The results appear in a panel to the right of the map: the chart, the table and 
 -9999, and with larger pixels than those of the data if the region is large. The ⤢ button of a chart opens it in
 another tab, from where it can be downloaded as an image.
 
+### True colour
+
+With **Layer** at **True colour (RGB)**, **Add to the map** adds the true colour of the same images and pixels as the
+map (sensor, period, season, pixel filters and **Only the pixels where**), with the same **Metric**, **Temporal
+aggregation** and **Metric between years** (see [Concepts](Concepts#true-colour-rgb-of-the-images)): a layer whose
+name ends in `· True colour (RGB)`, with the bands red, green and blue stretched together from the lowest percentile 2
+to the highest percentile 98 of the three over the region. The legend reads *True colour (red, green, blue):
+reflectance from* min *to* max (from 0 to 0.3, with a note, if Earth Engine cannot compute the percentiles), and
+**Download GeoTIFF of the true colour (bands red, green, blue)** gives its GeoTIFF: three float32 bands of surface
+reflectance, NoData -9999. With **Both**, the true colour goes under the index, which hides it until you switch the
+index off or make it transparent in the **Layers** menu of the map; the legend has the colour bar of the index and,
+below, the line of the true colour.
+
+**Layer** is greyed out at **Index**, with a note that says why, in the fixed layers, in the variables without true
+colour (only those of Sentinel-2 and Landsat and the cloud frequency of MODIS have it), with **Compare with another
+period** checked (the map is the difference of the two periods) and with the metrics that give no colours (the
+standard deviation or the count, also between years). The trend map and the burn severity have no **Layer**.
+
 ## Limits
 
 All the users of the app share the monthly computing quota of the MonitorEO project, so each request has a maximum
@@ -62,7 +81,7 @@ size:
 | Region | up to 100,000 km² |
 | Sentinel-2 | regions of up to 5,000 km² (larger: Landsat or MODIS) |
 | Series, trends and comparisons | up to 400 steps (e.g. 33 years with a monthly step) |
-| GeoTIFF | about 32 MB: in large regions, with larger pixels |
+| GeoTIFF | about 32 MB: in large regions, with larger pixels (larger in the true colour, which has three bands, than in the index) |
 
 For what the app does not do, use the [QGIS plugin](QGIS-plugin) or the [Python package](Python-package) with your own
 account: regions from your layers or files, exports to Google Drive, GeoTIFF at the resolution of the data in large
@@ -76,7 +95,8 @@ The code is in the [`gee`](https://github.com/monitoreo-obsnev/monitoreo/tree/ma
 version:
 
 1. `python gee/build.py --project ee-ugr-default-project` (after changing `core.js`, `ui.js`, `catalog.json` or
-   `about.py`).
+   `about.py`; it needs Earth Engine for the band names). After changing only `core.js` or `ui.js`,
+   `python gee/build.py --app-only` writes `monitoreo_app.js` from the `catalog.js` there is, without Earth Engine.
 2. `EE_PROJECT=ee-ugr-default-project pytest tests/test_gee.py` (with `npm install` in `gee`): compares the app with
    the Python package in the same cases.
 3. Paste `monitoreo_app.js` in a new script of the Code Editor, with the account of the project, and in **Apps**, the

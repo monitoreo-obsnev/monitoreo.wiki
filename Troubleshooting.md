@@ -78,6 +78,14 @@ snow) the value is not very representative. A robust metric (`median`) or a long
 **The trend comes out without values (`n` < 2) or with high p-values.** At least 2 years with data are needed, and for
 the test to make sense, 8-10 or more. A high p-value does not prove that there is no change.
 
+**"has no true colour", "is a fixed layer, without dates: it has no images, nor true colour" or "the true colour of the
+images takes the metrics mean, median, min, max or pN, not ...".** Only the variables of Sentinel-2 and Landsat and the
+cloud frequency of MODIS have a true colour (`rgb` in `list_variables` and `describe_variable`, `"rgb": true` in
+`monitoreo info`): not the NDVI, EVI, LST and other products of MODIS, the climate, the elevation, the slope nor the BIO
+variables. And the sum, the standard deviation, the count or the mode of the red, green and blue bands is not a colour:
+use `median`, `mean`, `min`, `max` or a percentile, also as the metric between years (`interannual`). These errors come
+before anything is computed ([Concepts](Concepts#true-colour-rgb-of-the-images)).
+
 ## Python and MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** You are in another Python: activate the environment
@@ -199,6 +207,11 @@ pixels; if it cannot be downloaded, the plugin adds the Earth Engine tiles, whic
 
 **Identify Features gives no values.** It works with GeoTIFF layers (the normal case). Earth Engine tile layers (the fallback when
 the download fails) have no values: use **Export to Google Drive**.
+
+**Layer is greyed out (no true colour).** Its tooltip says why: the variable is a fixed layer, its images have no
+red, green and blue bands (only those of Sentinel-2 and Landsat and the cloud frequency of MODIS have them) or
+**Compare with** is checked, and the map is then a difference. With **Both**, if only the true colour fails, the index
+is added with a warning ([QGIS plugin](QGIS-plugin#4-add-the-map)).
 
 **The map comes out with pixels larger than those of the data.** The maps of the plugin have at most 4 million pixels.
 For full resolution: **Export to Google Drive**.

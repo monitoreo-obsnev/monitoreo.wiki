@@ -480,6 +480,46 @@ Maps are obtained in three ways:
   Engine computes it by tiles, so it is good for small or medium regions (a few million pixels).
 - **GeoTIFF in Google Drive** (`export_image`): with no limit of size or time, for large regions at full resolution.
 
+### True colour (RGB) of the images
+
+The map of an index says *how much*, not *what*. In a Landsat NBR series of 1986-2026 that falls sharply in 2005-2006,
+the map of the NBR of 2006 shows red and green patches, but it does not tell whether they are a burned area, bare soil,
+snow, water or clouds left by the filters. The **true colour** of the images shows it as the eye would see it: the red,
+green and blue surface reflectance of the **same images and pixels** as the map of the variable (sensor, period, season,
+pixel filters and `where` conditions), summarized with the same `metric`, `temporal` and `interannual`:
+
+```python
+mo.map_layer(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')   # the NBR of 2006
+mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # the true colour of the same images and pixels
+```
+
+- **Metric**: `median`, `mean` and the percentiles `pN` are computed band by band; `max` and `min` give the colours of
+  the image where the variable is highest or lowest on each pixel (Earth Engine `qualityMosaic`), so that they are the
+  colours of one date and not a mix of the brightest bands of several (clouds, snow). `sum`, `std`, `count` and `mode`
+  give no colours and are refused, also as the metric between years (`interannual`).
+- **Stretch**: the three bands are stretched **together**, between the lowest of their percentiles 2 and the highest of
+  their percentiles 98 over the region, so that the colours keep their balance (a stretch of each band would tint
+  them); `vmin` and `vmax` change it. When it is not computed (`quick`) or Earth Engine cannot compute it, the
+  reflectance from 0 to 0.3.
+- **Which variables**: those of Sentinel-2 (bands B4, B3 and B2) and Landsat (Collection 2 Level-2: SR_B3, SR_B2 and
+  SR_B1 of Landsat 5 and 7; SR_B4, SR_B3 and SR_B2 of Landsat 8 and 9), and the cloud frequency of MODIS (`MOD09GA` and
+  `MYD09GA`: `sur_refl_b01`, `b04` and `b03`). Not the other MODIS products (`MOD13Q1`, of the NDVI and the EVI, has no
+  green band), the climate, the fixed layers (elevation, slope, BIO) nor the RBR, which compares two periods.
+  `list_variables` and `describe_variable` say it in `rgb`.
+- **Unit**: surface reflectance, without units (`[unitless]` in the texts, `1` in
+  [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/) in the files). Its GeoTIFF has three float32 bands, `red`,
+  `green` and `blue`, NoData −9999, on the same grid as the GeoTIFF of the variable with the same arguments.
+- **References**: those of its data (the Earth Engine datasets, the pixel filters, the region, Earth Engine and
+  MonitorEO), not the formula of the variable, whose values it does not show (except the algorithms of the SCF and the
+  CF, which choose its pixels).
+
+It is `rgb_map` (tiles) and `download_rgb` (GeoTIFF) in [Python](Python-package#true-colour-of-the-images) and in the
+[MCP server](MCP-server#tools), `monitoreo image --rgb` in the [command line](Command-line#map-as-geotiff),
+`mo_rgb_map()` and `mo_download_rgb()` in [R](R-package#4-maps), and the **Layer** list (**Index**, **True colour
+(RGB)** or **Both**, the index over its true colour) of the [QGIS plugin](QGIS-plugin#4-add-the-map), the
+[assistant](Assistant#maps) and the [Earth Engine app](Earth-Engine-app#true-colour). It cannot be published in the
+[results viewer](Results-viewer#1-compute-the-results) yet.
+
 ## Per-pixel filters
 
 By default the pixels with **clouds** (and their shadows), **water**, **snow** and, where there is a quality band for
@@ -632,7 +672,8 @@ RBR = dNBR / (NBR before + 1.001)
   pixel in meters). **Empty cells are missing data** (no valid pixels or no images); a 0 is a real 0.
 - **PNG**: the charts of time series, trends and comparisons, and the previews of the maps.
 - **GeoTIFF**: float32, NoData −9999, with band names (`value`, or `slope`, `tau`, `z`, `p_value`, `intercept`, `n`, or
-  `difference`, `reference`, `other`) and their units. Their metadata (seen with `gdalinfo` or in the properties of
+  `difference`, `reference`, `other`, or `red`, `green`, `blue` of the [true colour](#true-colour-rgb-of-the-images))
+  and their units. Their metadata (seen with `gdalinfo` or in the properties of
   the layer in QGIS) say what made them: `call` (the tool and its arguments), `monitoreo_version`, `computed` (date and
   time, ISO 8601), `monitoreo` (variable, collection, formula, period, metric, unit and pixel filters) and
   `references`.
@@ -652,7 +693,8 @@ RBR = dNBR / (NBR before + 1.001)
 Every result says what to cite with it, with its DOI:
 
 - the article of the **formula or algorithm** of the variable (e.g. Tucker, 1979, for the NDVI; Huete et al., 2002, for
-  the EVI and the MODIS NDVI);
+  the EVI and the MODIS NDVI), except in its [true colour](#true-colour-rgb-of-the-images), which does not show its
+  values;
 - its **Earth Engine datasets**, cited as their pages of the
   [Earth Engine catalog](https://developers.google.com/earth-engine/datasets) suggest (e.g. the DOI of the MODIS product
   MOD13Q1.061, or those of the Landsat collections of the period);

@@ -394,6 +394,16 @@ You also choose:
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), for non-commercial use, with its credit, which
   goes on the map and in the report); or **PNOA orthophoto (Spain only)**, from the IGN, more detailed.
 - **Opacity** of the Earth Engine map over the background.
+- **Layer**, next to **Significant pixels only**, in the maps of variables of Sentinel-2, Landsat or the cloud
+  frequency of MODIS with dates and a metric that gives colours (not in the fixed layers, the climate, the other MODIS
+  products, the trends or the comparisons): **Index**, the map of the variable; **True colour (RGB)**, the red, green
+  and blue reflectance of the same images, dates and pixels, to see what the index shows (burned areas, bare soil,
+  snow, water, clouds; see [Concepts](Concepts#true-colour-rgb-of-the-images)); or **Both**, the index over its true
+  colour. **Opacity** changes the true colour when it is alone and the index with **Both**. The first time, the true
+  colour is prepared in Earth Engine (a few seconds); changing **Date** keeps the layer and prepares the true colour of
+  that date, all of them with the reflectance from 0 to 0.3, so that they can be compared. **Query pixel** always
+  gives the value and the series of the variable. If Earth Engine cannot prepare it, a notice says why and **Layer**
+  goes back to **Index**.
 
 To query a pixel, click **Query pixel** (the cursor becomes an arrow) and click on the map: you get the value of the
 pixel in that map (in a trend map, its Sen's slope and its p-value) and the **time series of that pixel** (with the
@@ -402,8 +412,13 @@ Earth Engine with your account. Click the button again to finish and move the ma
 **Keep the series as a result** adds it to the results, for the report.
 
 **Add this view to the report** saves what you see (the framing, the background, the opacity and the marked pixel) as
-one more result, with the legend and the credits of the background. The Earth Engine maps expire after a few hours; the
-assistant asks for them again by itself.
+one more result, with the legend and the credits of the background; with **Both**, the index over its true colour, with
+both legends. The Earth Engine maps expire after a few hours; the assistant asks for them again by itself.
+
+You can also ask for the true colour itself (*"the true colour of the images of that map"*, *"and its GeoTIFF"*): its
+card has the preview with the legend *True colour (red, green, blue): reflectance from* min *to* max, without a colour
+bar, and **See on the map**, with its own **Date**; the GeoTIFF (bands `red`, `green` and `blue`) is downloaded with
+**Download TIF**.
 
 ### Report
 
