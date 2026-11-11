@@ -86,7 +86,7 @@ list of variables:
   asset), whether it is an image or a collection, its licence (that of the GEE Community Catalog; for the others, in
   its page) and the link **Page of the dataset**. If Earth Engine cannot read it, the error stays in red under the ID
   (and in the results, unless you have computed something since).
-- **Band**: one of its bands, with its pixel size.
+- **Band**: one of its bands, with its pixel size: those of its first image. A collection whose bands change from image to image (Sentinel-1: `VV` and `VH`, or `HH` and `HV`) may have more than the app lists; the QGIS plugin and the other tools list all of them (from the record of the Earth Engine data catalog).
 - **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** proposes one; an image, or a
   collection of tiles without dates such as a DEM, can only be a fixed image (the list is greyed out).
 - **Band scale**, **Band offset** and **Unit (UDUNITS)**: as the page of the dataset says (e.g. `0.1` and `degC` for

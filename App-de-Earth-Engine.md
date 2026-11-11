@@ -89,7 +89,7 @@ variables:
   si es una imagen o una colección, su licencia (la del catálogo de la comunidad de GEE; la de los demás, en su página)
   y el enlace **Page of the dataset**. Si Earth Engine no puede leerlo, el error se queda en rojo debajo del ID (y en
   los resultados, salvo que hayas calculado algo después).
-- **Band**: una de sus bandas, con su tamaño de píxel.
+- **Band**: una de sus bandas, con su tamaño de píxel: las de su primera imagen. Una colección cuyas bandas cambian de una imagen a otra (Sentinel-1: `VV` y `VH`, o `HH` y `HV`) puede tener más de las que lista la app; el complemento de QGIS y las demás herramientas las listan todas (de la ficha del catálogo de datos de Earth Engine).
 - **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
   propone uno; una imagen, o una colección de teselas sin fechas como un MDE, solo puede ser una imagen fija (la lista
   sale en gris).
