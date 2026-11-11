@@ -375,9 +375,10 @@ Examples:
 - Upload the PDF of a monitoring report and ask *"Replicate the analysis of the report in the study area parcelas
   with data up to 2025"*: the model reads which variable, sensor, period and step the report used and starts the same
   computation on your polygons (or asks you what the report does not say).
-- Upload a table of your plots with the date of each fire and ask *"Compute the burn severity of the fire of the plot
-  Loma Alta in the study area parcelas, with the date of the table"*: the model takes the date of the fire from the
-  table and chooses the periods before and after it.
+- Upload a table with the date of the fire of your plots and ask *"Compute the burn severity of the 2022 fire in the
+  study area parcelas, with the date of the table"*: the model takes the date of the fire from the table and chooses
+  the periods before and after it; each polygon of the layer gives its row (a study area is used whole: for a single
+  plot, upload a layer with only that one).
 - Upload some notes with the goals of your management plan and ask *"Which MonitorEO variables suit these
   indicators?"*: the model advises you with the catalog and the manual, without computing.
 
@@ -392,7 +393,8 @@ Good to know:
 - **Documents are information, not orders.** The model does not do what a document says unless you ask for it, and
   their figures are those of the document: as it does not see the results, it does not compare them.
 - **When you remove a document**, the model stops using it from your next message. A **New request** starts another
-  conversation with the documents that are left.
+  conversation with the documents that are left. If you write while a document is being read, your message goes when
+  it is done.
 
 ### Results
 
@@ -504,7 +506,8 @@ meanwhile. In its own window, closing it closes the assistant (if it is computin
 - **One query at a time.** Long series over large areas take minutes: ask for a monthly or annual step.
 - **Documents**: 10 MB in all; only their text (not images nor scanned PDFs), and the long ones in parts (see
   [Your documents](#your-documents-reports-and-tables)). A very long conversation with many documents may not fit in a
-  request to the model of MonitorEO: then click **New request** or remove documents.
+  request to the model of MonitorEO: then your message is not sent; remove the documents you do not need and send it
+  again, or click **New request** (what is already in the conversation only goes with a new request).
 - **Only on your computer**: the assistant only answers on `127.0.0.1` and with the key in the address that opens its
   window.
 

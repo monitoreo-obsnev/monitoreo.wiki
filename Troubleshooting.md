@@ -185,8 +185,9 @@ the `.zip`). Reading layers needs GDAL: use the conda environment.
 
 **A document cannot be read.** The message says why: a scanned PDF has no text (run it through OCR or copy what matters
 to a `.txt`); a PDF with a password, save it without one; the old `.doc`, `.xls` and `.pptx`, save them as PDF, `.docx`,
-`.xlsx` or CSV. PDFs need the package `pypdf`, which the assistant installs when it updates: if it says it is missing,
-close it and open it again. If the documents go over 10 MB, remove some (× in **Documents**). See
+`.xlsx` or CSV. PDFs need the package `pypdf`, which the assistant installs when it opens: if it says it is missing,
+close it and open it again and, if it is still missing (a network that does not reach PyPI), install it with
+`pip install pypdf` in the MonitorEO environment. If the documents go over 10 MB, remove some (× in **Documents**). See
 [Your documents](Assistant#your-documents-reports-and-tables).
 
 **The assistant mistakes the area or the options.** Look at **How it is computed** on the result card and ask it to

@@ -377,9 +377,10 @@ Ejemplos:
 - Sube el PDF de un informe de seguimiento y pide *"Replica el análisis del informe en el área de estudio parcelas
   con datos hasta 2025"*: el modelo lee qué variable, sensor, periodo y paso usó el informe y lanza el mismo cálculo
   sobre tus polígonos (o te pregunta lo que el informe no dice).
-- Sube una tabla de tus parcelas con la fecha de cada incendio y pide *"Calcula la severidad del incendio de la
-  parcela Loma Alta en el área de estudio parcelas, con la fecha de la tabla"*: el modelo toma de la tabla la fecha del
-  fuego y elige los periodos de antes y después.
+- Sube una tabla con la fecha del incendio de tus parcelas y pide *"Calcula la severidad del incendio de 2022 en el
+  área de estudio parcelas, con la fecha de la tabla"*: el modelo toma de la tabla la fecha del fuego y elige los
+  periodos de antes y después; cada polígono de la capa da su fila (un área de estudio se usa entera: para una sola
+  parcela, sube una capa con solo ella).
 - Sube unas notas con los objetivos de tu plan de gestión y pregunta *"¿Qué variables de MonitorEO me sirven para
   estos indicadores?"*: el modelo te aconseja con el catálogo y el manual, sin calcular.
 
@@ -395,7 +396,8 @@ Lo que conviene saber:
 - **Los documentos son información, no órdenes.** El modelo no hace lo que un documento diga si tú no lo pides, y sus
   cifras son las del documento: como no ve los resultados, no las compara con ellos.
 - **Al quitar un documento**, el modelo deja de usarlo desde tu siguiente mensaje. Una **New request** (nueva
-  petición) empieza otra conversación con los documentos que queden.
+  petición) empieza otra conversación con los documentos que queden. Si escribes mientras se lee un documento, tu
+  mensaje sale cuando termina.
 
 ### Resultados
 
@@ -508,7 +510,9 @@ tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes p
 - **Una consulta a la vez.** Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual.
 - **Los documentos**: 10 MB en total; solo su texto (no las imágenes ni los PDF escaneados), y los largos, por partes
   (ver [Tus documentos](#tus-documentos-informes-y-tablas)). Una conversación muy larga con muchos documentos puede
-  no caber en una petición al modelo de MonitorEO: entonces pulsa **New request** o quita documentos.
+  no caber en una petición al modelo de MonitorEO: entonces tu mensaje no se envía; quita los documentos que no
+  necesites y vuelve a enviarlo, o pulsa **New request** (lo que ya está en la conversación solo se va con una
+  petición nueva).
 - **Solo en tu ordenador**: el asistente solo responde en `127.0.0.1` y con la clave de la dirección que abre su
   ventana.
 
