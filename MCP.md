@@ -156,6 +156,47 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   2023 sobre el Parque Nacional de Sierra Nevada; primero dime cuánto ocuparían."* (`download_variables`, con
   `dry_run`)
 
+## Otros datos de Earth Engine
+
+Además de las variables del catálogo, las herramientas que calculan aceptan cualquier imagen o colección de imágenes de
+Earth Engine por su ID, en lugar de `variable` y `sensor`: `collection` (imágenes con fechas) o `image` (una imagen
+fija, o una colección de teselas sin fechas), con `band` y, si hace falta, `band_scale`, `band_offset`, `unit` (en
+UDUNITS) y, con `image`, `terrain` (ver [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). El asistente lee
+primero el ID con `describe_asset`: si es una imagen o una colección, sus bandas con su unidad y escala, sus fechas y
+cómo citarlo. Encuentra los conjuntos de datos del
+[catálogo de la comunidad de GEE](Conceptos#catálogo-de-la-comunidad-de-gee) con `community_themes` y
+`community_datasets`, de la copia de su índice en MonitorEO (sin Earth Engine). Dale el ID cuando lo sepas (está en la
+página del conjunto de datos): el asistente no debe inventarse uno, y `describe_asset` dice cuándo no existe o la cuenta
+no puede leerlo.
+
+> Precipitación anual de TerraClimate (IDAHO_EPSCOR/TERRACLIMATE, banda pr) en el Parque Nacional de Sierra Nevada de
+> 1991 a 2020.
+
+[`describe_asset`, `IDAHO_EPSCOR/TERRACLIMATE`: una colección con fechas, cuya banda `pr` es la precipitación de cada
+mes, en mm; después `time_series`, región `{"wdpa_id": 389011}`, `collection` `IDAHO_EPSCOR/TERRACLIMATE`, `band`
+`pr`, `unit` `mm month-1`, de 1991-01-01 a 2020-12-31, paso anual, métrica `sum`] La precipitación anual de cada año,
+en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou et al., 2018).
+
+> Temperatura media anual de WorldClim (WORLDCLIM/V1/BIO, banda bio01) en el Parque Nacional de Sierra Nevada.
+
+[`describe_asset`: una imagen, cuya banda `bio01` está guardada en décimas de °C; después `region_stats` con `image`
+`WORLDCLIM/V1/BIO`, `band` `bio01`, `band_scale` 0.1 y `unit` `degC`]
+
+> ¿Qué modelos de elevación tiene el catálogo de la comunidad de GEE? Descarga la pendiente de FABDEM en un círculo de
+> 1,5 km alrededor de 37.13, -3.42.
+
+[`community_themes`, después `community_datasets` con el tema `Elevation and Bathymetry`; `describe_asset` de
+`projects/sat-io/open-datasets/FABDEM`: una colección de teselas sin fechas, así que `image`; `download_image` con
+`image` `projects/sat-io/open-datasets/FABDEM`, `band` `b1`, `terrain` `slope` y `unit` `degree`]
+
+- Las respuestas llevan las referencias y créditos de los datos: los del catálogo de datos de Earth Engine, de su ficha;
+  los del catálogo de la comunidad de GEE, el conjunto de datos con su página y licencia y el propio catálogo (Roy et
+  al., 2026).
+- Una `image` no tiene series temporales, tendencias ni comparaciones, y ninguno de estos datos tiene filtros por píxel
+  (`quality`) ni color verdadero. Las condiciones de `where` siguen siendo variables del catálogo.
+- Con la cuenta compartida, solo datos públicos: tus propios *assets* necesitan tu proyecto (`EE_PROJECT` o la
+  herramienta `connect`).
+
 ## Consejos
 
 - Cuanto más concreta la petición, mejor: variable, sensor, región (mejor con su ID de WDPA), periodo y paso.
@@ -176,6 +217,8 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 | `connect` | Conecta con otro proyecto de Earth Engine |
 | `eecu_usage` | Tus EECU gastados este mes (con la cuenta compartida, tus research EECUs; con tu cuenta, la cuota de tu proyecto) |
 | `list_variables`, `describe_variable` | Variables del catálogo y sus detalles |
+| `describe_asset` | Qué es una imagen o colección de Earth Engine, por su ID: imagen o colección (`collection` o `image`), sus bandas con su unidad, escala y píxel, sus fechas, su licencia y cómo citarla |
+| `community_themes`, `community_datasets` | Temas y conjuntos de datos del catálogo de la comunidad de GEE, con su ID (de la copia de su índice: sin Earth Engine) |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |
 | `time_series` | Serie temporal (tabla, CSV y gráfica) |
@@ -190,4 +233,6 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exportaciones a Google Drive y su estado |
 
 Las opciones de cada herramienta son las de la función de Python del mismo nombre ([Python](Python)); las regiones
-son objetos JSON ([Conceptos](Conceptos#regiones)).
+son objetos JSON ([Conceptos](Conceptos#regiones)). Las herramientas que calculan aceptan, en lugar de `variable` y
+`sensor`, `collection` o `image` con `band`, `band_scale`, `band_offset`, `unit` y `terrain`
+([Otros datos de Earth Engine](#otros-datos-de-earth-engine)).

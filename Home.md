@@ -49,6 +49,11 @@ evapotranspiración, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
 Y además: la severidad de los incendios (dNBR con las clases del USGS), estadísticas de un mapa en cada polígono, descargas de GeoTIFF (una variable o una receta de varias en
 rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a Google Drive.
 
+No solo las variables del catálogo: los mapas, las series temporales, las tendencias y las comparaciones funcionan
+también con **cualquier imagen o colección de Earth Engine indicada por su ID** (una imagen sin fechas, solo mapas), del
+catálogo de datos de Earth Engine o del **catálogo de la comunidad de GEE**, cuyos conjuntos de datos listan por temas
+todas las herramientas ([Datos de Earth Engine por su ID](Conceptos#datos-de-earth-engine-por-su-id)).
+
 ## Por dónde empezar
 
 1. Para probar sin instalar nada: la [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).

@@ -384,15 +384,67 @@ mo.download_variables('recipe.yaml', 'study_area.gpkg', 'variables', log=print)
   desktop when they finish. If it is interrupted, when you repeat it the exports in progress are awaited instead of
   launching them again.
 
-## 13. Other Earth Engine data
+## 13. Other Earth Engine data, by its ID
 
-All the functions accept, instead of a variable of the catalog, an Earth Engine collection or image:
+Every function that computes takes, instead of `variable` and `sensor`, any image or collection of images of Earth
+Engine by its ID: `collection` (images with dates) or `image` (a fixed image, or a collection of tiles without dates),
+with `band` and, if needed, `band_scale`, `band_offset` and `unit` (in UDUNITS); with `image`, also `terrain`. What they
+are, which analyses each one has and how they are cited: [Concepts](Concepts#earth-engine-data-by-its-id).
+
+First, what the ID is (it reads its metadata in Earth Engine, without computing):
 
 ```python
-mo.time_series(sn, collection='IDAHO_EPSCOR/TERRACLIMATE', band='pr', start='2000-01-01', end='2023-12-31',
-               step='annual', metric='sum')                                   # annual precipitation
-mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='slope')   # slope of the terrain
+d = mo.describe_asset('IDAHO_EPSCOR/TERRACLIMATE')
+d['type'], d['use'], d['cadence']      # ('image_collection', 'collection', '1 month')
+d['dates']                             # ['1958-01-01', '2024-12-01'], as its record says
+next(b for b in d['bands'] if b['band'] == 'pr')
+# {'band': 'pr', 'description': 'Precipitation accumulation', 'units': 'mm', 'unit': 'mm', 'resolution_m': 4638.3, ...}
+d['arguments']      # those that compute its first band: {'collection': 'IDAHO_EPSCOR/TERRACLIMATE', 'band': ..., ...}
+d['references']     # how to cite it (Abatzoglou et al., 2018, with its DOI); d['credits'], its licence
 ```
+
+The precipitation of each month of TerraClimate and the annual mean temperature of WorldClim (1960-1990), a fixed image
+stored in tenths of a degree:
+
+```python
+pr = dict(collection='IDAHO_EPSCOR/TERRACLIMATE', band='pr', unit='mm month-1')    # mm of each month
+ts = mo.time_series(sn, **pr, start='1991-01-01', end='2020-12-31', step='annual', metric='sum',
+                    csv='precip_terraclimate.csv', chart='precip_terraclimate.png')
+ts['unit']          # 'mm': the sum of the 12 months of each year is the annual total
+mo.trend_table(sn, **pr, start='1991-01-01', end='2020-12-31', step='annual', metric='sum')   # has it changed?
+
+bio01 = dict(image='WORLDCLIM/V1/BIO', band='bio01', band_scale=0.1, unit='degC')
+mo.region_stats(sn, **bio01)                       # mean, minimum, percentiles and maximum, in degC
+mo.download_image(sn, **bio01, path='bio01.tif')   # without period or metric: a fixed image
+```
+
+The datasets of the GEE Community Catalog, by its themes ([Concepts](Concepts#gee-community-catalog)), from the copy of
+its index that comes with the package (without Earth Engine):
+
+```python
+mo.community_themes('es')[2]
+# {'theme': 'Elevation and Bathymetry', 'name': 'Elevación y batimetría', 'datasets': 15}
+[d['id'] for d in mo.community_datasets(theme='Elevation and Bathymetry')]     # or 'Elevación y batimetría'
+# ['projects/sat-io/open-datasets/ASTER/GDEM', ..., 'projects/sat-io/open-datasets/FABDEM', ...]
+mo.community_datasets(text='fabdem')
+# [{'id': 'projects/sat-io/open-datasets/FABDEM', 'title': 'FABDEM (Forest And Buildings removed Copernicus 30m DEM)',
+#   'type': 'image_collection', 'theme': 'Elevation and Bathymetry', 'provider': 'Hawker, L., Uhe, P., ...',
+#   'license': 'Creative Commons Attribution Non Commercial Share Alike 4.0 International', 'tags': '...',
+#   'docs': 'https://gee-community-catalog.org/projects/fabdem/'}]
+mo.describe_asset('projects/sat-io/open-datasets/FABDEM')['use']   # 'image': tiles without dates, in a mosaic
+
+fabdem = dict(image='projects/sat-io/open-datasets/FABDEM', band='b1')
+mo.region_stats(sn, **fabdem, unit='m')            # the elevation of the ground, without trees or buildings
+mo.download_image(sn, **fabdem, terrain='slope', unit='degree', path='fabdem_slope.tif')   # its slope
+```
+
+- The mistakes give a `ValueError` that says what to do: an ID that this account cannot read, an image given as
+  `collection`, a time series, a trend or a comparison of an `image`, no `band`, or a `unit` that is not UDUNITS
+  ([Troubleshooting](Troubleshooting#data)).
+- `rgb_map`, `download_rgb` and `burn_severity` are only for the variables of the catalog.
+- In a recipe of `download_variables` they are given with the same keys, with `scale` and `offset` instead of
+  `band_scale` and `band_offset`: `{collection: IDAHO_EPSCOR/TERRACLIMATE, band: pr, unit: mm month-1, temporal:
+  annual, metric: sum}`.
 
 ## Reference
 
@@ -403,6 +455,8 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
 | `list_variables(sensor, text)` | Variables of the catalog | list |
 | `describe_variable(variable, sensor)` | Everything about a variable | dict |
+| `describe_asset(asset)` | What an image or collection of Earth Engine is, by its ID: image or collection, bands, units, scale, dates, licence and how to cite it (it reads its metadata in Earth Engine) | `type`, `use`, `bands`, `arguments`, `references`, ... |
+| `community_themes(lang)`, `community_datasets(theme, text, kind, limit)` | Themes and datasets of the GEE Community Catalog (without Earth Engine) | lists |
 | `find_protected_areas(text, designation=None)` | Protected areas of WDPA by name (`designation='ramsar'`: only Ramsar sites) | list |
 | `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code | list |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Time series | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
@@ -423,4 +477,7 @@ mo.region_stats(sn, image='COPERNICUS/DEM/GLO30_2024_1', band='DEM', terrain='sl
 | `task_status(operation)` | State of an export | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Recipe of variables as GeoTIFF | summary |
 
+The functions that compute also take, instead of `variable` and `sensor`, `collection` or `image`, with `band`,
+`band_scale`, `band_offset`, `unit` and `terrain`
+([13. Other Earth Engine data](#13-other-earth-engine-data-by-its-id)).
 Each function has its full documentation: `help(mo.time_series)`.

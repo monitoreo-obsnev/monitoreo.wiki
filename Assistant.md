@@ -347,6 +347,27 @@ trend of the NDVI on slopes under 20°"*, *"where it rains less than 600 mm a ye
 conditions (`where`) to the tools, and the results say which pixels they kept
 ([Concepts](Concepts#filtering-the-study-area)).
 
+### Other Earth Engine data
+
+Besides the variables of MonitorEO, the assistant computes any image or collection of images of Earth Engine by its ID,
+and finds the datasets of the GEE Community Catalog by its themes
+([Concepts](Concepts#earth-engine-data-by-its-id)). Ask with the ID, which is in the page of the dataset:
+
+- *"Annual precipitation of TerraClimate (IDAHO_EPSCOR/TERRACLIMATE, band pr) in Sierra Nevada National Park from 1991
+  to 2020"*
+- *"Mean annual temperature of WorldClim (WORLDCLIM/V1/BIO, band bio01) in Sierra Nevada National Park"*
+- *"Which elevation models does the GEE Community Catalog have?"* and then *"Map FABDEM in Sierra Nevada National
+  Park"*
+
+The assistant first reads what the ID is (an image or a collection, its bands with their unit and scale, and how to cite
+it) and chooses with it the band, the unit and the scale. Check them in **How it is computed**, which says, for example,
+*Earth Engine image collection IDAHO_EPSCOR/TERRACLIMATE, band pr; unit mm month-1*, and that no pixel was discarded:
+these data have no pixel filters. The cards, the maps with their **Date**, **Query pixel** and the report work as with
+the variables; an image (WorldClim, FABDEM) has no dates, like the elevation: maps, statistics and GeoTIFFs, but no
+series, trends or comparisons. **How to cite it** gives the references of the data: from their record in the Earth
+Engine data catalog, or the dataset and the catalog itself for the GEE Community Catalog. With the shared account, only
+public data: your own assets need your project in **Settings**.
+
 ### Results
 
 Each result comes in a card, **the newest on top**: the chart or the map (with its legend), the table (its first 6

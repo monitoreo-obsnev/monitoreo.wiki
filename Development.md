@@ -109,6 +109,19 @@ in `gee/ui.js`). The maps of the burn severity are drawn by `fire.map_style` (th
 the RBR) and `fire.class_label` (the legend) in the assistant (`report.map_style`) and in the QGIS plugin, which bundles
 `monitoreo` without `report.py`.
 
+**Earth Engine data by its ID and the GEE Community Catalog.** Outside the catalog, the tools compute any image or
+collection of Earth Engine by its ID ([Concepts](Concepts#earth-engine-data-by-its-id)): `variable.py` has the kinds
+`collection` and `image` of a spec (with `band`, `scale`, `offset`, `unit` and `terrain`), `check_asset` and
+`check_dates` refuse what cannot be computed, and `_udunits_text` the units that are not UDUNITS. `assets.py` reads what
+an ID is (`describe`: `ee.data.getAsset` and `listImages`, and the STAC record of the Earth Engine data catalog, whose
+units it translates to UDUNITS with `UNITS`) and how to cite it (`cite`, used by `references.of_asset`). `community.py`
+lists the GEE Community Catalog from `community.json`, a copy of its index (`community_datasets.json` of
+`samapriya/awesome-gee-community-datasets`, CC BY 4.0) without its tables and its insiders-only datasets; refresh it
+with `python -m monitoreo.community`, which fails if the catalog has a theme that `community.THEMES` (its names in
+Spanish) does not know. `catalog.OTHER_THEMES` adds the themes `earth_engine` and `community` to the menus
+(`services.themes`). The reports and READMEs describe these data in `report.item_facts` (**Data**). Tests:
+`tests/test_assets.py`, without Earth Engine.
+
 **Suggestions and errors.** `about.feedback(tool, version)` gives the links of the button **Suggest a change or report
 an error**: the GitHub templates of `.github/ISSUE_TEMPLATE` (error and suggestion, with the fields `tool` and
 `version` filled from the URL) and the anonymous Google Form of the team (account everest@go.ugr.es; no sign-in, no

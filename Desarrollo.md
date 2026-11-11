@@ -112,6 +112,19 @@ tema (`theme_has` en `qgis/monitoreo_qgis/dock.py`, `themeHas` en `gee/ui.js`). 
 `fire.map_style` (la banda y sus clases, o la rampa del RBR) y `fire.class_label` (la leyenda) en el asistente
 (`report.map_style`) y en el complemento de QGIS, que lleva `monitoreo` sin `report.py`.
 
+**Datos de Earth Engine por su ID y catálogo de la comunidad de GEE.** Fuera del catálogo, las herramientas calculan
+cualquier imagen o colección de Earth Engine por su ID ([Conceptos](Conceptos#datos-de-earth-engine-por-su-id)):
+`variable.py` tiene los tipos `collection` e `image` de una especificación (con `band`, `scale`, `offset`, `unit` y
+`terrain`), `check_asset` y `check_dates` rechazan lo que no se puede calcular, y `_udunits_text` las unidades que no
+están en UDUNITS. `assets.py` lee qué es un ID (`describe`: `ee.data.getAsset` y `listImages`, y la ficha STAC del
+catálogo de datos de Earth Engine, cuyas unidades traduce a UDUNITS con `UNITS`) y cómo citarlo (`cite`, que usa
+`references.of_asset`). `community.py` lista el catálogo de la comunidad de GEE de `community.json`, una copia de su
+índice (`community_datasets.json` de `samapriya/awesome-gee-community-datasets`, CC BY 4.0) sin sus tablas ni sus
+conjuntos de datos solo para *insiders*; se actualiza con `python -m monitoreo.community`, que falla si el catálogo
+tiene un tema que no conoce `community.THEMES` (sus nombres en español). `catalog.OTHER_THEMES` añade los temas
+`earth_engine` y `community` a los menús (`services.themes`). Los informes y los README describen estos datos en
+`report.item_facts` (**Data**). Pruebas: `tests/test_assets.py`, sin Earth Engine.
+
 **Sugerencias y errores.** `about.feedback(tool, version)` da los enlaces del botón **Suggest a change or report an
 error**: las plantillas de GitHub de `.github/ISSUE_TEMPLATE` (error y sugerencia, con los campos `tool` y `version`
 rellenos desde la URL) y el formulario anónimo de Google del equipo (cuenta everest@go.ugr.es; sin iniciar sesión, sin

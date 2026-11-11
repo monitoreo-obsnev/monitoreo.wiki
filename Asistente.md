@@ -349,6 +349,27 @@ Nevada"*, *"la tendencia del NDVI en pendientes de menos de 20°"*, *"donde llue
 pasa esas condiciones (`where`) a las herramientas, y los resultados dicen qué píxeles usaron
 ([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
 
+### Otros datos de Earth Engine
+
+Además de las variables de MonitorEO, el asistente calcula cualquier imagen o colección de imágenes de Earth Engine por
+su ID, y encuentra los conjuntos de datos del catálogo de la comunidad de GEE por sus temas
+([Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). Pídelo con el ID, que está en la página del conjunto de datos:
+
+- *"Precipitación anual de TerraClimate (IDAHO_EPSCOR/TERRACLIMATE, banda pr) en el Parque Nacional de Sierra Nevada de
+  1991 a 2020"*
+- *"Temperatura media anual de WorldClim (WORLDCLIM/V1/BIO, banda bio01) en el Parque Nacional de Sierra Nevada"*
+- *"¿Qué modelos de elevación tiene el catálogo de la comunidad de GEE?"* y después *"Mapa de FABDEM en el Parque
+  Nacional de Sierra Nevada"*
+
+El asistente lee primero qué es el ID (una imagen o una colección, sus bandas con su unidad y escala, y cómo citarlo) y
+elige con ello la banda, la unidad y la escala. Compruébalas en **How it is computed**, que dice, por ejemplo, *Earth
+Engine image collection IDAHO_EPSCOR/TERRACLIMATE, band pr; unit mm month-1*, y que no se descartó ningún píxel: estos
+datos no tienen filtros por píxel. Las tarjetas, los mapas con su **Date**, **Query pixel** y el informe funcionan como
+con las variables; una imagen (WorldClim, FABDEM) no tiene fechas, como la elevación: mapas, estadísticas y GeoTIFF,
+pero no series, tendencias ni comparaciones. **How to cite it** da las referencias de los datos: de su ficha en el
+catálogo de datos de Earth Engine, o el conjunto de datos y el propio catálogo en el catálogo de la comunidad de GEE.
+Con la cuenta compartida, solo datos públicos: tus propios *assets* necesitan tu proyecto en **Settings**.
+
 ### Resultados
 
 Cada resultado sale en una tarjeta, **el más reciente arriba**: la gráfica o el mapa (con su leyenda), la tabla (sus 6

@@ -279,6 +279,55 @@ terra::rast(list.files("variables", "\\.tif$", full.names = TRUE))
 The recipe can be a YAML or an R list (`yaml::read_yaml()`); its format is in
 [Python package](Python-package#12-several-variables-for-a-model-recipes).
 
+## 9. Other Earth Engine data, by its ID
+
+Every `mo_*` function that computes takes, instead of `variable` and `sensor`, any image or collection of images of
+Earth Engine by its ID: `collection` (images with dates) or `image` (a fixed image, or a collection of tiles without
+dates), with `band` and, if needed, `band_scale`, `band_offset` and `unit` (in UDUNITS); with `image`, also `terrain`
+(`?mo_params`). What they are, which analyses each one has and how they are cited:
+[Concepts](Concepts#earth-engine-data-by-its-id).
+
+```r
+a <- mo_asset("IDAHO_EPSCOR/TERRACLIMATE")   # what it is: it reads its metadata in Earth Engine, without computing
+a$use                                        # "collection": images with dates
+a$arguments                                  # those that compute its first band
+
+# the precipitation of each month (mm month-1); the annual total, the sum of the 12 months of each year, in mm
+pr <- mo_time_series(sn, collection = "IDAHO_EPSCOR/TERRACLIMATE", band = "pr", unit = "mm month-1",
+                     start = "1991-01-01", end = "2020-12-31", step = "annual", metric = "sum")
+attr(pr, "unit")                             # "mm"
+mo_plot(pr)
+mo_trend_table(sn, collection = "IDAHO_EPSCOR/TERRACLIMATE", band = "pr", unit = "mm month-1",
+               start = "1991-01-01", end = "2020-12-31", step = "annual", metric = "sum")
+
+# the annual mean temperature of WorldClim (1960-1990), a fixed image stored in tenths of a degree
+mo_region_stats(sn, image = "WORLDCLIM/V1/BIO", band = "bio01", band_scale = 0.1, unit = "degC")
+f <- mo_download_image(sn, image = "WORLDCLIM/V1/BIO", band = "bio01", band_scale = 0.1, unit = "degC",
+                       path = "bio01.tif")
+terra::plot(terra::rast(f$file))
+```
+
+The datasets of the GEE Community Catalog, by its themes ([Concepts](Concepts#gee-community-catalog)), as data.frames,
+from the copy of its index that comes with the package (without Earth Engine):
+
+```r
+mo_community_themes("es")                                  # its themes, their names in Spanish and how many datasets
+dem <- mo_community(theme = "Elevation and Bathymetry")    # or "Elevación y batimetría"
+dem[, c("id", "type", "title")]
+mo_community(text = "fabdem")$docs                         # its page: its bands, units and how to cite it
+mo_asset("projects/sat-io/open-datasets/FABDEM")$use       # "image": tiles without dates, in a mosaic
+
+mo_region_stats(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", unit = "m")
+f <- mo_download_image(sn, image = "projects/sat-io/open-datasets/FABDEM", band = "b1", terrain = "slope",
+                       unit = "degree", path = "fabdem_slope.tif")       # its slope, in degrees
+```
+
+The results cite their data (`mo_references()`): their record in the Earth Engine data catalog or, in the GEE
+Community Catalog, the dataset and the catalog itself. The mistakes (an ID that this account cannot read, an image
+given as `collection`, a series of an `image`, no `band`, a `unit` that is not UDUNITS) give an error that says what to
+do ([Troubleshooting](Troubleshooting#data)). `mo_rgb_map()`, `mo_download_rgb()` and `mo_burn_severity()` are only for
+the variables of the catalog.
+
 ## Functions
 
 | Function | What it does |
@@ -287,6 +336,8 @@ The recipe can be a YAML or an R list (`yaml::read_yaml()`); its format is in
 | `mo_references()` | References (with DOI) and credits of a result, to cite them ([more](Concepts#references-of-the-results)) |
 | `mo_eecu()` | Your Earth Engine EECUs spent this month (research EECUs with the shared account) |
 | `mo_variables()`, `mo_describe()` | Variables of the catalog |
+| `mo_asset()` | What an image or collection of Earth Engine is, by its ID ([more](Concepts#earth-engine-data-by-its-id)) |
+| `mo_community_themes()`, `mo_community()` | Themes and datasets of the GEE Community Catalog ([more](Concepts#gee-community-catalog)) |
 | `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
 | `mo_admin_units()` | Search administrative units of FAO GAUL 2025 |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions |
@@ -300,4 +351,6 @@ The recipe can be a YAML or an R list (`yaml::read_yaml()`); its format is in
 | `mo_burn_severity()` | Burn severity (dNBR, USGS classes; or the RBR with `index = "RBR"`) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exports to Google Drive |
 
-The arguments are those of the functions of the same name of the [Python package](Python-package).
+The arguments are those of the functions of the same name of the [Python package](Python-package): those that compute
+also take `collection` or `image`, with `band`, `band_scale`, `band_offset`, `unit` and `terrain`
+([9. Other Earth Engine data](#9-other-earth-engine-data-by-its-id)).

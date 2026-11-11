@@ -21,7 +21,9 @@ De arriba abajo:
   nombre ni correo), los dos rellenos con la app y su versión.
 - **Theme** (Tema): Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain o **All the
   variables**. La lista **Variable** muestra las de ese tema, y la sección **Burn severity of a fire** solo aparece en
-  **Fire** (y en **All the variables**).
+  **Fire** (y en **All the variables**). Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**
+  calculan, en lugar de una variable, cualquier imagen o colección de Earth Engine (ver
+  [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)).
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
   segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit (FAO GAUL)** (de
   nivel 1 o 2, por su nombre y, si quieres, su país), la **Ecoregion** de RESOLVE 2017 o la **Island** en la que pulses
@@ -72,6 +74,54 @@ mapa; la leyenda tiene la barra de colores del índice y, debajo, la línea del 
 verdadero (solo lo tienen las de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS), con **Compare with another
 period** marcado (el mapa es la diferencia de los dos periodos) y con las métricas que no dan colores (la desviación
 típica o el recuento, también entre años). El mapa de tendencias y la severidad de un incendio no tienen **Layer**.
+
+## Datos de Earth Engine por su ID
+
+Los temas **Earth Engine data (by its ID)** (Datos de Earth Engine por su ID) y **GEE Community Catalog** (Catálogo de
+la comunidad de GEE), al final de **Theme**, calculan cualquier imagen o colección de imágenes de Earth Engine en lugar
+de una variable del catálogo, con los mismos valores que las demás herramientas (ver
+[Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). Con **Earth Engine data (by its ID)**, en lugar de la lista de
+variables:
+
+- **Earth Engine ID**: el ID de la imagen o de la colección, como en la página del conjunto de datos
+  (`IDAHO_EPSCOR/TERRACLIMATE`), y **Read**, que pregunta a Earth Engine qué es: una imagen o una colección, sus bandas
+  y su píxel.
+- **Band**: una de sus bandas.
+- **Use as**: **Images with dates (collection)** (imágenes con fechas) o **Fixed image (image)** (imagen fija). **Read**
+  propone uno; una colección de teselas sin fechas, como un MDE, va como imagen fija.
+- **Band scale**, **Band offset** y **Unit (UDUNITS)**: como dice la página del conjunto de datos (p. ej. `0.1` y
+  `degC` para `bio01` de WorldClim, guardada en décimas de grado). Vacíos, los valores tal como están guardados y sin
+  unidad.
+
+Después, el mapa, la serie temporal, las tendencias y la comparación de periodos funcionan como con una variable, salvo:
+
+- **Remove pixels with** sale en gris: estos datos conservan solo su propia máscara.
+- Con **Fixed image (image)**, como con la elevación, el periodo, las métricas, la serie temporal y las tendencias salen
+  en gris: solo el mapa y su GeoTIFF.
+- **Layer** se queda en **Index** (el color verdadero es solo para las variables del catálogo), y **Only the pixels
+  where** sigue: sus condiciones son variables del catálogo.
+
+La app calcula con el proyecto de MonitorEO, así que lee **solo datos públicos**: el catálogo de datos de Earth Engine,
+el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Para tus propios *assets*, usa
+otra herramienta con tu cuenta (p. ej. el [plugin de QGIS](QGIS#datos-de-earth-engine-por-su-id)).
+
+**Ejemplos.** La precipitación de TerraClimate: **Earth Engine ID** `IDAHO_EPSCOR/TERRACLIMATE`, **Read**, **Band**
+`pr`, **Use as** **Images with dates (collection)**, **Unit (UDUNITS)** `mm month-1`, y **Compute the time series** con
+**Step** `Monthly`: la precipitación de cada mes. La temperatura media anual de WorldClim (1960-1990):
+`WORLDCLIM/V1/BIO`, **Band** `bio01`, **Fixed image (image)**, **Band scale** `0.1`, **Unit (UDUNITS)** `degC`, y
+**Add to the map**.
+
+### Catálogo de la comunidad de GEE
+
+Con el tema **GEE Community Catalog** salen dos listas más encima de **Earth Engine ID**: **Theme of the catalog**, los
+temas del [catálogo de la comunidad de GEE](Conceptos#catálogo-de-la-comunidad-de-gee), y **Dataset**, los del tema, de
+una copia de su índice dentro de la app. Al elegir un conjunto de datos, rellena **Earth Engine ID** y lo lee. El índice
+no tiene unidades ni escalas: búscalas en la página del conjunto de datos.
+
+Por ejemplo, **Theme of the catalog** *Elevation and Bathymetry*, **Dataset** *FABDEM (Forest And Buildings removed
+Copernicus 30m DEM)*, **Band** `b1`, **Use as** **Fixed image (image)** (es una colección de teselas sin fechas), **Unit
+(UDUNITS)** `m`, y **Add to the map**: la elevación del suelo, sin árboles ni edificios, con píxeles de 30 m (licencia
+CC BY-NC-SA 4.0, solo para uso no comercial).
 
 ## Límites
 

@@ -46,6 +46,11 @@ And also: burn severity of fires (dNBR with the USGS classes), statistics of a m
 (one variable, or a recipe of several on aligned grids, for models), and exports of large maps and time series to
 Google Drive.
 
+Not only the variables of the catalog: maps, time series, trends and comparisons also work with **any image or
+collection of Earth Engine given by its ID** (an image without dates, only maps), from the Earth Engine data catalog or
+from the **GEE Community Catalog**, whose datasets every tool lists by theme
+([Earth Engine data by its ID](Concepts#earth-engine-data-by-its-id)).
+
 ## Where to start
 
 1. To try it without installing anything: the [Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).

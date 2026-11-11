@@ -86,6 +86,55 @@ variables. And the sum, the standard deviation, the count or the mode of the red
 use `median`, `mean`, `min`, `max` or a percentile, also as the metric between years (`interannual`). These errors come
 before anything is computed ([Concepts](Concepts#true-colour-rgb-of-the-images)).
 
+### Earth Engine data by its ID
+
+**"Earth Engine has no image or collection ..., or this account cannot read it".** The ID is wrong, or the asset is
+private. The ID is the text between the quotes of `ee.Image('...')` or `ee.ImageCollection('...')` in the page of the
+dataset (e.g. `IDAHO_EPSCOR/TERRACLIMATE`), with its capitals and its slashes; `describe_asset` (`monitoreo asset`,
+`mo_asset()`, **Read** in QGIS and in the app) checks it. The data of the Earth Engine data catalog and of the GEE
+Community Catalog are public; a private asset needs the account that can read it: your own account and project (the
+shared account of MonitorEO and the Earth Engine app read public data only), or its owner sharing it with your account
+([Concepts](Concepts#earth-engine-data-by-its-id)).
+
+**"... is a table (ee.FeatureCollection), not an image" or "... is a folder".** MonitorEO computes images and
+collections of images. A table of polygons can be the region (as a file or a GeoJSON: [Regions](Concepts#regions)); in
+a folder, give the ID of an image or a collection inside it.
+
+**"... is an image, not a collection of images: give it as image='...'".** An image has no dates: give it as `image`
+(`--image` in the command line, **Use as** > **Fixed image (image)** in QGIS and in the app).
+
+**"... is given as a fixed image, without dates (image=): it has maps, GeoTIFFs and statistics of the region ..., but
+no ...".** With `image` there are no dates, so only maps, their statistics and GeoTIFFs.
+If the ID is a collection with dates, give it as `collection`; a collection of tiles without dates (a DEM) has only
+maps.
+
+**"variable ...: give the band of ... (one; describe_asset lists them)".** With `collection` or `image`, `band` is
+required, and it is one band: `describe_asset` lists them.
+
+**"the unit of ... is written in UDUNITS (the units of the CF conventions), e.g. 'mm', 'degC', 'kg m-2', 'mm day-1' or
+'1' (dimensionless), not ...".** `unit` is written in
+[UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), with letters, digits, spaces and `. ^ ( ) * / % + -`: `mm`,
+`mm month-1`, `degC`, `m`, `W m-2`, `kg m-2`, `degree`, `1`. Not with accents or other symbols (`mm/día`, `µm`: `um`);
+`°C` is taken as `degC`.
+
+**"... has its unit in the catalog (...): unit is for the data of Earth Engine outside it".** The variables of the
+catalog have their unit: `unit` is only for `collection` or `image` without `variable`.
+
+**"only the variables of the catalog of MonitorEO have a true colour".** `rgb_map`, `download_rgb` (`--rgb`) and the
+burn severity are only for the variables of the catalog, not for the data given by their ID.
+
+**"unknown theme ... of the GEE Community Catalog".** Give one of the themes of `community_themes` (`monitoreo
+community`, `mo_community_themes()`), with its name in English or in Spanish
+([Concepts](Concepts#gee-community-catalog)).
+
+**The values of an ID are 10, 100 or 10,000 times too large.** The dataset stores them as integers: give `band_scale`
+(and `band_offset`) as its page says, e.g. `band_scale=0.1` for `bio01` of WorldClim (tenths of a degree). The
+datasets of the Earth Engine data catalog give them in `describe_asset`; those of the GEE Community Catalog, only in
+their page.
+
+**A map of land covers or classes with decimal values.** The bands with classes or bit flags are codes: their mean or
+median is not a class. Use the metric `mode`, `min` or `max`.
+
 ## Python and MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** You are in another Python: activate the environment
