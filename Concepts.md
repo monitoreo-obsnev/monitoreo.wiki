@@ -884,8 +884,8 @@ mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2018-01-01', '2024-12
   nothing.
 - **One mask for the whole result**: the same pixels in every step of a series or a trend, in both periods of a
   comparison and before and after a fire.
-- The README and the report say it (*Pixels of the region: only where land cover not water or built-up (CORINE Land
-  Cover 2018)*), and the references and credits include those of the map of that year and of its table.
+- The README and the report say it (*Pixels of the region: only where the land cover is not water or built-up
+  (CORINE Land Cover 2018)*), and the references and credits include those of the map of that year and of its table.
 
 ### The table of correspondences
 
