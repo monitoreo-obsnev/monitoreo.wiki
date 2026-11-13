@@ -39,6 +39,9 @@ De arriba abajo:
   **Authenticate…**, y la barra de tus EECU gastados este mes (con la cuenta compartida, tus **research EECUs**), con
   el nivel de tu proyecto y **Check** (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
 - **Region**: sobre qué se calcula.
+- **Land cover mask** (máscara de usos del suelo): plegado; márcalo para quitar algunos usos del suelo (agua, urbano,
+  cultivos...) de todos los resultados, según un mapa de usos del suelo de un año (ver
+  [Conceptos](Conceptos#máscara-de-usos-del-suelo)).
 - **Variable**: primero el tema (**Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere,
   Climate, Terrain o **All the variables**), y después la variable y el sensor de ese tema; periodo, otro periodo para
   comparar, temporada, filtros por píxel y **Only the pixels where**. Los temas **Earth Engine data (by its ID)** y
@@ -94,6 +97,13 @@ En **Region** hay cuatro opciones:
 Para el tutorial: **Protected area (WDPA)**, escribe `Sierra Nevada`, **Search**, y en **Area** elige
 *Sierra Nevada · Parque Nacional · ESP · 859 km² (WDPA 389011)*. Fíjate en la figura: el mismo nombre tiene también
 un parque natural, una ZEC y una ZEPA, con límites distintos.
+
+Si quieres, bajo la región, el grupo **Land cover mask** quita de todos los resultados (mapas, series, tendencias,
+comparaciones, exportaciones y la severidad de incendios) los píxeles de algunos usos del suelo: márcalo y se despliega
+con el mapa (**Map**: ESA WorldCover, Dynamic World, CORINE Land Cover o MODIS MCD12Q1, con su píxel y cobertura), su
+año (**Year**) y la lista **Leave out** (quitar), donde marcas los usos que quitar (agua y urbano por defecto). El ⓘ de
+**Leave out** lista las clases del mapa elegido en cada uso. Un píxel queda fuera cuando esos usos cubren la mitad o
+más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
 
 ### 3. Elegir la variable y el periodo
 

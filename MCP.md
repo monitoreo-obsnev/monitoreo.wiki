@@ -148,6 +148,9 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   Doñana."* (`region_stats`, región `{"wdpa_id": [389011, 389012]}`)
 - *"NDVI anual de MODIS desde 2015 en el Parque Nacional de Sierra Nevada, solo por encima de 1.500 m y donde llueve
   menos de 600 mm al año."* (`time_series` con `where`: [Conceptos](Conceptos#filtrar-el-área-de-estudio))
+- *"NDVI anual de Sentinel-2 desde 2018 en el Parque Nacional de Sierra Nevada, sin las masas de agua ni los pueblos
+  de CORINE 2018."* (`time_series` con una máscara de usos del suelo en `where`, después de `landcover_maps`:
+  [Conceptos](Conceptos#máscara-de-usos-del-suelo))
 - *"Calcula la severidad del incendio de agosto de 2023 en el Parque Nacional del Teide con el dNBR de
   Sentinel-2."* (`burn_severity`)
 - *"Severidad de ese incendio con el RdNBR y las clases de Miller y Thode, de mayo a agosto de 2023 y un año

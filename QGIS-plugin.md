@@ -37,6 +37,8 @@ From top to bottom:
   **Authenticate…**, and the bar of your EECUs spent this month (with the shared account, your **research EECUs**), with
   the level of your project and **Check** (see [Concepts](Concepts#eecus-spent-this-month)).
 - **Region**: what to compute on.
+- **Land cover mask**: folded; check it to leave some land covers (water, built-up, cropland...) out of every result,
+  after a land cover map of a year (see [Concepts](Concepts#land-cover-mask)).
 - **Variable**: first the **Theme** (Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate,
   Terrain, or **All the variables**), then the variable and sensor of that theme; period, another period to compare,
   season, per-pixel filters and **Only the pixels where**. The themes **Earth Engine data (by its ID)** and **GEE
@@ -92,6 +94,13 @@ In **Region** there are four options:
 For the tutorial: **Protected area (WDPA)**, type `Sierra Nevada`, **Search**, and in **Area** choose
 *Sierra Nevada · National Park · ESP · 859 km² (WDPA 389011)*. Look at the designation: the same name also has a
 natural park, a SAC and a SPA, with different boundaries.
+
+Optionally, below the region, the group **Land cover mask** leaves out of every result (maps, series, trends,
+comparisons, exports and the burn severity) the pixels of some land covers: check it, and it unfolds with the **Map**
+(ESA WorldCover, Dynamic World, CORINE Land Cover or MODIS MCD12Q1, with their pixel and coverage), its **Year** and the
+list **Leave out**, where you check the land covers to remove (water and built-up by default). The ⓘ of **Leave out**
+lists the classes of the map chosen in each land cover. A pixel is left out when those land covers cover half of it or
+more ([Concepts](Concepts#land-cover-mask)).
 
 ### 3. Choose the variable and the period
 

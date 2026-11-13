@@ -303,6 +303,12 @@ downloaded) with the map services faked, offscreen, in a few seconds (`earthengi
 PYTHONNOUSERSITE=1 PYTHONPATH=src /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_rgb_offline.py
 ```
 
+`qgis/test_landcover_offline.py`, the same way, checks the group **Land cover mask** (before **Variable**, the years of
+each map, the land covers left out and the condition of `where` that every computation sends). The table of the land
+cover masks is the section `landcover` of `catalog.json` (`src/monitoreo/landcover.py`, `landcoverKeep` and the others
+in `gee/core.js`, copied to `gee/catalog.js` by `build.py`); `tests/test_landcover.py` checks it, without Earth Engine,
+and two cases of `tests/test_gee.py`, with it.
+
 **Publish a version** right after merging each pull request that changes what users get (anything in `src/`,
 `qgis/`, `r/` or `gee/`, or the catalog; team decision of 2026-11-09): the QGIS plugin reaches its users only through
 a version. Changes of the docs, tests or workflows wait for the next one, and a stack of pull requests merged together

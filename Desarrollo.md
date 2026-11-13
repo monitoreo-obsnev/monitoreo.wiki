@@ -306,6 +306,12 @@ GeoTIFF) con los servicios de mapas simulados, sin pantalla, en unos segundos (`
 PYTHONNOUSERSITE=1 PYTHONPATH=src /Applications/QGIS-final-4_0_3.app/Contents/MacOS/python qgis/test_rgb_offline.py
 ```
 
+`qgis/test_landcover_offline.py`, igual, comprueba el grupo **Land cover mask** (antes de **Variable**, los años de cada
+mapa, los usos que se quitan y la condición de `where` que manda cada cálculo). La tabla de las máscaras de usos del
+suelo es la sección `landcover` de `catalog.json` (`src/monitoreo/landcover.py`, `landcoverKeep` y las demás en
+`gee/core.js`, copiada a `gee/catalog.js` por `build.py`); `tests/test_landcover.py` la comprueba, sin Earth Engine, y
+dos casos de `tests/test_gee.py`, con él.
+
 **Publicar una versión**, justo después de fusionar cada pull request que cambie lo que reciben los usuarios (lo que
 hay en `src/`, `qgis/`, `r/` o `gee/`, o el catálogo; decisión del equipo de 2026-11-09): el complemento de QGIS solo
 llega a sus usuarios con una versión. Los cambios de documentación, pruebas o flujos esperan a la siguiente, y una

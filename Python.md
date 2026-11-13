@@ -78,6 +78,14 @@ arriba = [{'variable': 'ELEVATION', 'sensor': 'Copernicus', 'min': 1500}]
 mo.time_series(sn, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=arriba)
 ```
 
+Una condición también puede quitar algunos usos del suelo según un mapa de usos de un año (`mo.landcover_maps()` lista
+los mapas, sus años y las clases de cada mapa en cada uso; [Conceptos](Conceptos#máscara-de-usos-del-suelo)):
+
+```python
+sin_agua = [{'landcover': 'CORINE', 'year': 2018, 'exclude': ['water', 'built']}]
+mo.time_series(sn, 'NDVI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='annual', where=sin_agua)
+```
+
 ## 4. Serie temporal
 
 La media mensual del NDVI de Sentinel-2 en el parque, de 2022 a 2023, con CSV y gráfica:

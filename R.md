@@ -91,6 +91,14 @@ arriba <- list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))
 mo_time_series(sn, "NDVI", "Modis", "2015-01-01", "2024-12-31", step = "annual", where = arriba)
 ```
 
+Sin algunos usos del suelo de un mapa de usos de un año (`mo_landcover_maps()` lista los mapas, sus años y las clases
+de cada mapa en cada uso; [Conceptos](Conceptos#máscara-de-usos-del-suelo)):
+
+```r
+sin_agua <- list(list(landcover = "CORINE", year = 2018, exclude = c("water", "built")))
+mo_time_series(sn, "NDVI", "Sentinel-2", "2018-01-01", "2024-12-31", step = "annual", where = sin_agua)
+```
+
 ## 3. Serie temporal
 
 ```r

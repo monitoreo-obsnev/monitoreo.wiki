@@ -92,6 +92,14 @@ above <- list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))
 mo_time_series(sn, "NDVI", "Modis", "2015-01-01", "2024-12-31", step = "annual", where = above)
 ```
 
+Without some land covers of a land cover map of a year (`mo_landcover_maps()` lists the maps, their years and the
+classes of each map in each land cover; [Concepts](Concepts#land-cover-mask)):
+
+```r
+no_water <- list(list(landcover = "CORINE", year = 2018, exclude = c("water", "built")))
+mo_time_series(sn, "NDVI", "Sentinel-2", "2018-01-01", "2024-12-31", step = "annual", where = no_water)
+```
+
 ## 3. Time series
 
 ```r

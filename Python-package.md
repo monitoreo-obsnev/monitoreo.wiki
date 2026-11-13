@@ -79,6 +79,14 @@ above = [{'variable': 'ELEVATION', 'sensor': 'Copernicus', 'min': 1500}]
 mo.time_series(sn, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=above)
 ```
 
+A condition can also leave out some land covers after a land cover map of a year (`mo.landcover_maps()` lists the
+maps, their years and the classes of each map in each land cover; [Concepts](Concepts#land-cover-mask)):
+
+```python
+no_water = [{'landcover': 'CORINE', 'year': 2018, 'exclude': ['water', 'built']}]
+mo.time_series(sn, 'NDVI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='annual', where=no_water)
+```
+
 ## 4. Time series
 
 The monthly mean of the Sentinel-2 NDVI in the park, from 2022 to 2023, with CSV and chart:

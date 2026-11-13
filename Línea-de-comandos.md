@@ -82,6 +82,16 @@ monitoreo series NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2015
   --step annual --where '[{"variable": "ELEVATION", "sensor": "Copernicus", "min": 1500}]'
 ```
 
+Sin las masas de agua ni las zonas urbanas de CORINE Land Cover 2018 (una máscara de usos del suelo, también una
+condición de `--where`; `monitoreo landcover` lista los mapas, sus años y los usos, y `monitoreo landcover --map CORINE`
+las clases de un mapa en cada uno; ver [Conceptos](Conceptos#máscara-de-usos-del-suelo)):
+
+```bash
+monitoreo landcover
+monitoreo series NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2018-01-01 --end 2024-12-31 \
+  --step annual --where '[{"landcover": "CORINE", "year": 2018, "exclude": ["water", "built"]}]'
+```
+
 ## Mapa en GeoTIFF
 
 La mediana del NDVI de Sentinel-2 del verano de 2023 en un círculo de 1,5 km de radio en Sierra Nevada, a la

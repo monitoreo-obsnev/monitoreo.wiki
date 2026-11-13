@@ -360,7 +360,10 @@ y siguen ahí la próxima vez.
 Para calcular solo en una parte de un área, dilo: *"NDVI por encima de 1.500 m en el Parque Nacional de Sierra
 Nevada"*, *"la tendencia del NDVI en pendientes de menos de 20°"*, *"donde llueve menos de 600 mm al año"*. El asistente
 pasa esas condiciones (`where`) a las herramientas, y los resultados dicen qué píxeles usaron
-([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
+([Conceptos](Conceptos#filtrar-el-área-de-estudio)). También puede quitar algunos usos del suelo: *"el NDVI de 2023
+sin las masas de agua ni los pueblos"*, *"solo las zonas naturales, sin cultivos ni zonas urbanas"*: elige un mapa de
+usos del suelo de un año cercano a tu periodo, dice cuál, y los resultados lo citan
+([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
 
 ### Otros datos de Earth Engine
 

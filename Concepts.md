@@ -814,7 +814,8 @@ out of the series, maps, statistics, trends, comparisons, burn severities and do
 region.
 
 Each condition is a variable of the catalog (with its sensor) between `min` and `max` (one of them, or both, in the
-unit of the variable):
+unit of the variable), or the land covers to leave out after a land cover map of a year
+([Land cover mask](#land-cover-mask)):
 
 ```python
 import monitoreo as mo
@@ -848,6 +849,95 @@ mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31',
 | Assistant | ask for it: *"NDVI above 1,500 m in Sierra Nevada National Park"* |
 | QGIS | **Only the pixels where**, in the group **Variable**: up to two conditions; those with dates are the mean over the **Period** |
 | Earth Engine app | **Only the pixels where**, below the filters: one condition; with dates, the mean over the period |
+
+## Land cover mask
+
+Leave out of a result the pixels of some land covers (water bodies, towns, crops...) after a land cover map of a year.
+Each map has its own classes, so the mask takes nine broad land covers, those of Dynamic World, and a table says which
+classes of each map are each of them. It is a condition of `where` (see
+[Filtering the study area](#filtering-the-study-area)), so every tool with a region takes it, also with conditions on
+variables:
+
+```python
+import monitoreo as mo
+no_water_nor_towns = [{'landcover': 'CORINE', 'year': 2018, 'exclude': ['water', 'built']}]
+mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='annual',
+               where=no_water_nor_towns)
+```
+
+| `landcover` | Map | Pixel | Coverage | Years | Which map of the year |
+|---|---|---|---|---|---|
+| `WorldCover` | ESA WorldCover | 10 m | the world | 2020 (v100), 2021 (v200) | the map of the year |
+| `DynamicWorld` | Dynamic World | 10 m | the world | every year since 2016 | the most frequent class of the images of the year over the region |
+| `CORINE` | CORINE Land Cover | 100 m | Europe | 1990, 2000, 2006, 2012, 2018 | the map of the year (its 44 classes) |
+| `MODIS` | MODIS MCD12Q1 | 500 m | the world | every year from 2001 to 2025 | the map of the year (IGBP classes) |
+
+- `year` is a year of the map (by default its last one; for Dynamic World, the last whole year). Choose the one
+  closest to the period of the result: a map is a picture of one year, and land covers change (a new reservoir, a new
+  neighbourhood, a fire).
+- `exclude` is a list of `water`, `trees`, `grassland`, `wetland`, `cropland`, `shrubland`, `built`, `bare` and
+  `snow`.
+- A pixel of the result is left out when the land covers excluded cover **half of it or more**: on pixels more than
+  twice as big as those of the map (MODIS at 250 m with a map of 10 m), the share of its pixels of the map; otherwise,
+  the class of the map at the pixel.
+- Where the map has **no data**, the pixels are left out, as with the other conditions: CORINE outside Europe leaves
+  nothing.
+- **One mask for the whole result**: the same pixels in every step of a series or a trend, in both periods of a
+  comparison and before and after a fire.
+- The README and the report say it (*Pixels of the region: only where land cover not water or built-up (CORINE Land
+  Cover 2018)*), and the references and credits include those of the map of that year and of its table.
+
+### The table of correspondences
+
+| Land cover | `exclude` | ESA WorldCover | Dynamic World | CORINE Land Cover | MODIS MCD12Q1 |
+|---|---|---|---|---|---|
+| Water | `water` | 80 Permanent water bodies | 0 water | 511, 512, 521, 522, 523 | 17 Water Bodies |
+| Trees | `trees` | 10 Tree cover | 1 trees | 311, 312, 313, 324 | 1 Evergreen Needleleaf Forests, 2 Evergreen Broadleaf Forests, 3 Deciduous Needleleaf Forests, 4 Deciduous Broadleaf Forests, 5 Mixed Forests, 8 Woody Savannas |
+| Grassland | `grassland` | 30 Grassland | 2 grass | 231, 321 | 9 Savannas, 10 Grasslands |
+| Wetlands | `wetland` | 90 Herbaceous wetland, 95 Mangroves | 3 flooded_vegetation | 411, 412, 421, 422, 423 | 11 Permanent Wetlands |
+| Cropland | `cropland` | 40 Cropland | 4 crops | 211, 212, 213, 221, 222, 223, 241, 242, 243, 244 | 12 Croplands, 14 Cropland/Natural Vegetation Mosaics |
+| Shrubland | `shrubland` | 20 Shrubland | 5 shrub_and_scrub | 322, 323 | 6 Closed Shrublands, 7 Open Shrublands |
+| Built-up | `built` | 50 Built-up | 6 built | 111, 112, 121, 122, 123, 124, 131, 132, 133, 141, 142 | 13 Urban and Built-up Lands |
+| Bare ground | `bare` | 60 Bare / sparse vegetation, 100 Moss and lichen | 7 bare | 331, 332, 333, 334 | 16 Barren |
+| Snow and ice | `snow` | 70 Snow and ice | 8 snow_and_ice | 335 | 15 Permanent Snow and Ice |
+
+CORINE Land Cover by its codes: `monitoreo landcover --map CORINE` (or `landcover_maps`, `mo_landcover_maps()`, the ⓘ of
+**Leave out** in QGIS) gives their names. How the classes of each map go to the broad land covers:
+
+- **ESA WorldCover**: as [Venter et al. (2022)](https://doi.org/10.3390/rs14164101), who harmonized it with Dynamic
+  World: bare / sparse vegetation and moss and lichen are bare ground; herbaceous wetland and mangroves, wetlands.
+- **Dynamic World**: its own classes are the broad land covers ([Brown et al., 2022](https://doi.org/10.1038/s41597-022-01307-4)).
+- **CORINE Land Cover**: as the
+  [correspondence of the CORINE classes and the ecosystem types of MAES](https://biodiversity.europa.eu/maes/correspondence-between-corine-land-cover-classes-and-ecosystem-types)
+  (BISE, 2023): all the artificial surfaces (1xx, also the green urban areas and the sport and leisure facilities)
+  are built-up; the agricultural areas are cropland, also the agro-forestry areas (244, the dehesas), but the pastures
+  (231) are grassland; the forests and the transitional woodland-shrub (324), trees; moors, heathland and
+  sclerophyllous vegetation, shrubland; beaches, rocks, sparsely vegetated and burnt areas, bare ground; the glaciers
+  (335), snow and ice; the inland and maritime wetlands (also the salines and the intertidal flats, as CORINE classes
+  them), wetlands; rivers, lakes, coastal lagoons, estuaries and the sea, water.
+- **MODIS MCD12Q1**: by the definitions of the IGBP classes: the forests and the woody savannas (tree cover over 30 %)
+  are trees; the savannas (10 to 30 % of trees) and the grasslands, grassland; the mosaics of cropland and natural
+  vegetation, cropland.
+
+| Tool | How |
+|---|---|
+| Python, MCP server | `where=[{'landcover': 'CORINE', 'year': 2018, 'exclude': ['water', 'built']}]`; `landcover_maps()` lists the maps, their years and the classes of each map in each land cover |
+| Command line | `--where '[{"landcover": "CORINE", "year": 2018, "exclude": ["water", "built"]}]'`; `monitoreo landcover` (and `monitoreo landcover --map CORINE`) lists them |
+| R | `where = list(list(landcover = "CORINE", year = 2018, exclude = c("water", "built")))`; `mo_landcover_maps()` lists them |
+| Assistant | ask for it: *"NDVI of 2023 in the province of Granada without the water bodies and the towns"* |
+| QGIS | the group **Land cover mask**, before **Variable**: check it and choose the **Map**, its **Year** and the land covers to **Leave out** (its ⓘ lists the classes of the map in each) |
+| Earth Engine app | **Land cover mask**, before the theme: **Leave some land covers out of the results**, then the map, its year and the land covers (with the classes of the map in each) |
+
+References of the maps: Zanaga et al. (2021), [ESA WorldCover 10 m 2020 v100](https://doi.org/10.5281/zenodo.5571936);
+Zanaga et al. (2022), [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221); Brown et al. (2022),
+[Dynamic World](https://doi.org/10.1038/s41597-022-01307-4); European Environment Agency (2019), CORINE Land Cover
+[1990](https://doi.org/10.2909/c89324ef-7729-4477-9f1b-623f5f88eaa1),
+[2000](https://doi.org/10.2909/ddacbd5e-068f-4e52-a596-d606e8de7f40),
+[2006](https://doi.org/10.2909/08560441-2fd5-4eb9-bf4c-9ef16725726a),
+[2012](https://doi.org/10.2909/a84ae124-c5c5-4577-8e10-511bfe55cc0d) and
+[2018](https://doi.org/10.2909/960998c1-1870-4e82-8051-6485205ebbac) (raster 100 m), whose results say *Generated using
+European Union's Copernicus Land Monitoring Service information*; Friedl & Sulla-Menashe (2022),
+[MCD12Q1 v061](https://doi.org/10.5067/MODIS/MCD12Q1.061).
 
 ## Seasonal trends (Mann-Kendall and Sen)
 

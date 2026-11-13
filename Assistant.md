@@ -356,7 +356,9 @@ and are still there next time.
 To compute only on part of an area, say so: *"NDVI above 1,500 m in Sierra Nevada National Park"*, *"the
 trend of the NDVI on slopes under 20°"*, *"where it rains less than 600 mm a year"*. The assistant passes those
 conditions (`where`) to the tools, and the results say which pixels they kept
-([Concepts](Concepts#filtering-the-study-area)).
+([Concepts](Concepts#filtering-the-study-area)). It can also leave out some land covers: *"the NDVI of 2023 without
+the water bodies and the towns"*, *"only the natural areas, without crops or built-up land"*: it chooses a land cover
+map of a year close to your period, says which, and the results cite it ([Concepts](Concepts#land-cover-mask)).
 
 ### Other Earth Engine data
 

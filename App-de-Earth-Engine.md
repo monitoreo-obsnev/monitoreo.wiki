@@ -29,6 +29,11 @@ De arriba abajo:
   nivel 1 o 2, por su nombre y, si quieres, su país), la **Ecoregion** de RESOLVE 2017 o la **Island** en la que pulses
   en el mapa, el **Map view** o un
   **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie.
+- **Máscara de usos del suelo** (en español en la app; *Land cover mask* en inglés), bajo la región: **Quitar algunos
+  usos del suelo de los resultados** despliega el mapa (ESA WorldCover, Dynamic World, CORINE Land Cover o MODIS
+  MCD12Q1), su año (**Año del mapa**) y una casilla por cada uso que quitar, con las clases del mapa en él (p. ej.
+  *Agua (511, 512, 521, 522, 523)* en CORINE). Cada mapa, serie, tendencia, comparación e incendio usa solo los demás
+  píxeles, y sus títulos dicen qué usos se quitaron ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
 - **Variable**: variable, sensor, píxel y colección; debajo, su nombre, unidad, fechas y fórmula. La elevación y la
   pendiente (sensor `Copernicus`) son capas fijas, sin fechas: el periodo, los filtros, las métricas, las series temporales y
   las tendencias salen en gris, y solo se calcula el mapa (y su GeoTIFF).

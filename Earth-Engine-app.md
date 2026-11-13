@@ -28,6 +28,11 @@ From top to bottom:
   name and, optionally, country), the **Ecoregion** of RESOLVE 2017 or the **Island** where you click on the map, the
   **Map view** or a **Drawn polygon** (one
   click per vertex and double-click to close it). Below, its area is shown.
+- **Land cover mask**, below the region: **Leave some land covers out of the results** unfolds the map (ESA
+  WorldCover, Dynamic World, CORINE Land Cover or MODIS MCD12Q1), its **Year of the map** and a box for each land cover
+  to leave out, with the classes of the map in it (e.g. *Water (511, 512, 521, 522, 523)* in CORINE). Every map,
+  series, trend, comparison and fire keeps only the other pixels, and their titles say which land covers were left out
+  ([Concepts](Concepts#land-cover-mask)).
 - **Variable**: variable, sensor, pixel and collection; below, its name, unit, dates and formula. The elevation and
   the slope (sensor `Copernicus`) are fixed layers, without dates: the period, the filters, the metrics, the time series and
   the trends are greyed out, and only the map (and its GeoTIFF) is computed.
