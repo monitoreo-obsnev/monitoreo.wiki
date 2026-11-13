@@ -48,8 +48,8 @@ De arriba abajo:
 - **Trends (Mann-Kendall and Sen)**: tabla de la región o mapa por píxel.
 - **Map**: la variable resumida en el tiempo como capa, el color verdadero de sus imágenes o ambos.
 - **Export to Google Drive**: mapas y series grandes.
-- **Burn severity of a fire (dNBR or RBR)**: solo en el tema **Fire** (y con **All the variables**), como en la
-  [app de Earth Engine](App-de-Earth-Engine): sensor, índice y los periodos antes y después del incendio (ver
+- **Burn severity of a fire (dNBR, RBR or RdNBR)**: solo en el tema **Fire** (y con **All the variables**), como en
+  la [app de Earth Engine](App-de-Earth-Engine): índice, sensor y los periodos antes y después del incendio (ver
   [9. Severidad de un incendio](#9-severidad-de-un-incendio)).
 - **About MonitorEO**: descripción, agradecimientos y enlaces.
 
@@ -223,10 +223,10 @@ El incendio de agosto de 2023 en el Parque Nacional del Teide, como en el [paque
 
 1. **Region**: **Protected area (WDPA)**, busca `Teide` y elige en **Area** el parque nacional *El Teide* (WDPA
    389013).
-2. **Theme**: **Fire**. El grupo **Burn severity of a fire (dNBR or RBR)** aparece al final del panel; no está en los
+2. **Theme**: **Fire**. El grupo **Burn severity of a fire (dNBR, RBR or RdNBR)** aparece al final del panel; no está en los
    demás temas.
-3. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** para incendios anteriores a 2017). **Index**: **dNBR (USGS
-   classes)**.
+3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** para incendios
+   anteriores a 2017).
 4. **Before the fire**: `2023-05-15` a `2023-08-14`; **After the fire**: `2023-09-15` a `2023-11-30` (las fechas que
    trae el panel la primera vez). Cada periodo es la mediana de sus imágenes en cada píxel, con los filtros por píxel
    que elegiste en el grupo **Variable** y su **Only the pixels where** (calculado sobre el periodo antes del
@@ -246,6 +246,19 @@ Con **Index** > **RBR (continuous, no classes)**, la ventana da la media, median
 hectáreas con datos del RBR, y la capa, su banda `rbr` del rojo (quemado) al verde (rebrote), de −0,5 a 0,5 (ver
 [Conceptos](Conceptos#rbr-relativized-burn-ratio)). El resultado queda en la lista **Series** del grupo **Time
 series**, para volver a abrir su ventana.
+
+Con **Index** > **RdNBR (Miller & Thode 2007 classes)**, el dNBR relativo de Miller y Thode (2007) (ver
+[Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)), la ventana da las hectáreas de cada clase del
+artículo sobre cada polígono de la región (*Unchanged*, *Low severity*, *Moderate severity* y *High severity*), cada
+una con su color, la superficie que cambió (*changed area*, RdNBR ≥ 0,069) y, debajo, la media, mediana, percentiles
+10 y 90, mínimo y máximo del RdNBR. La capa tiene su banda `severity` dibujada con las clases y sus colores, con sus
+nombres y su RdNBR en la leyenda (*High severity (RdNBR ≥ 0.641)*), y las bandas `rdnbr`, `dnbr`, `nbr_before` y
+`nbr_after`. Sus clases se calibraron un año después del incendio: da un periodo **After the fire** de alrededor de
+un año después, en la misma época del año que el periodo antes (para el incendio del Teide, `2024-05-15` a
+`2024-08-14`). Solo con este índice, **Sensor** ofrece también **MODIS Terra (500 m)** (desde 2000) y **MODIS Aqua
+(500 m)** (desde julio de 2002), para incendios grandes o cuando las nubes dejan pocas imágenes de los otros; con
+MODIS las clases son aproximadas, porque un píxel de 500 m mezcla tierra quemada y sin quemar. Al volver al dNBR o
+al RBR, MODIS deja de ofrecerse.
 
 ## Datos de Earth Engine por su ID
 

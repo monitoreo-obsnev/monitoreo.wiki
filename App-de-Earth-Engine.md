@@ -47,9 +47,15 @@ De arriba abajo:
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** de la región y **Trend map** de una parte del
   año (**Part of the year of the map**) (pendiente de Sen, τ, Z, p-valor, valor inicial o años con datos).
-- **Burn severity of a fire (dNBR or RBR)**: **Sensor**, **Index** y periodos **Before the fire** y **After the fire**; con **Compute the severity** da el mapa de las clases del USGS
-  y la superficie de cada una con el dNBR, o el mapa continuo del RBR y sus estadísticas (ver
-  [Conceptos](Conceptos#rbr-relativized-burn-ratio)).
+- **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** y periodos **Before the fire** y **After the fire**; con **Compute the severity** da el mapa de las clases del USGS
+  y la superficie de cada una con el dNBR, el mapa continuo del RBR y sus estadísticas (ver
+  [Conceptos](Conceptos#rbr-relativized-burn-ratio)) o, con **RdNBR (Miller & Thode 2007 classes)**, el mapa de las
+  clases de Miller y Thode (2007) (y, en la lista de capas, el RdNBR continuo debajo), las hectáreas de cada clase, la
+  superficie que cambió (RdNBR ≥ 0,069), las estadísticas del RdNBR y sus referencias (ver
+  [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)). Para las clases del RdNBR, el periodo después va
+  alrededor de un año tras el incendio, en la misma época que el periodo antes. Solo con el RdNBR, **Sensor** ofrece
+  también **MODIS Terra (500 m)** (desde 2000) y **MODIS Aqua (500 m)** (desde julio de 2002), para incendios grandes,
+  con clases aproximadas.
 - **About MonitorEO**: financiación, cómo citar (**How to cite**) y enlaces.
 
 Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y los botones **Download CSV** y

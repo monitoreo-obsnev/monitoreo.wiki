@@ -263,7 +263,20 @@ s[s$class >= 1, c("label", "ha")]                     # hectares of each severit
 terra::plot(terra::rast(attr(s, "file"))$severity)
 r <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2023-09-15", "2023-11-30",
                       index = "RBR", path = "rbr.tif")  # the RBR: mean, median, p10, p90, min, max and ha
+d <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2024-05-15", "2024-08-14",
+                      index = "RdNBR", path = "rdnbr.tif")  # one year after: classes of Miller and Thode (2007)
+d[, c("label", "rdnbr_min", "rdnbr_max", "ha")]         # hectares of each class of the RdNBR
+attr(d, "burned_ha")                                  # hectares that changed: RdNBR >= 0.069
+attr(d, "stats")                                      # mean, median, p10, p90, min and max of the RdNBR
+m <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2024-05-15", "2024-08-14",
+                      sensor = "Modis", index = "RdNBR", collection = "MODIS/061/MYD09GA")  # MODIS Aqua, 500 m
 ```
+
+With `index = "RdNBR"`, the relative dNBR of Miller and Thode (2007) with the severity classes of the article (see
+[Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)): the period after, about one year after the fire and
+in the same time of the year as the period before. Only the RdNBR is also computed with MODIS (`sensor = "Modis"`,
+500 m, approximate classes): Terra (`MODIS/061/MOD09GA`) by default, or Aqua with `collection = "MODIS/061/MYD09GA"`.
+The attribute `legend` has the classes with the colours of their maps, to draw the band `severity` of the GeoTIFF.
 
 ## 8. Exports and recipes
 
@@ -353,7 +366,7 @@ the variables of the catalog.
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF on the computer |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Seasonal trends |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparison of periods |
-| `mo_burn_severity()` | Burn severity (dNBR, USGS classes; or the RBR with `index = "RBR"`) |
+| `mo_burn_severity()` | Burn severity (dNBR, USGS classes; the RBR with `index = "RBR"`; or the RdNBR and the classes of Miller and Thode with `index = "RdNBR"`, also with MODIS) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exports to Google Drive |
 
 The arguments are those of the functions of the same name of the [Python package](Python-package): those that compute

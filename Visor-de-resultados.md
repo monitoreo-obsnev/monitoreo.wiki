@@ -36,8 +36,9 @@ enviar.
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
   una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase
-  de severidad de un incendio. Cada gráfico tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar
-  el ratón.
+  de severidad de un incendio: las del USGS con el dNBR, o las de Miller y Thode (2007) con el RdNBR (ver
+  [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)), cada una con su color, como su mapa. Cada gráfico
+  tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar el ratón.
 - El método y las secciones del informe, las descargas (GeoTIFF, CSV, gráficos, PDF) y, en cada resultado, **cómo se
   calculó** («How it was computed»): la herramienta, la llamada equivalente en Python y sus argumentos.
 - Cómo citarlo y su licencia, y la descripción, los agradecimientos y los logos de MonitorEO-OBSNEV.

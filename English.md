@@ -42,7 +42,8 @@ aerosols...) from Sentinel-2, Landsat and MODIS:
 | **Time series**: one value per day, 16 days, month or year, as a table, CSV and chart.<br><img src="images/ndvi_sierra_nevada.png" width="420" alt="Monthly time series of Sentinel-2 NDVI in the Sierra Nevada National Park, 2022-2023"> | **Maps** of the variable summarized over time, as tiles or GeoTIFF with values.<br><img src="images/ndvi_verano_2023.png" width="420" alt="Median Sentinel-2 NDVI of summer 2023 in the Sierra Nevada National Park"> |
 | **Seasonal trends** (Mann-Kendall and Sen's slope) of each month, 16 days or year.<br><img src="images/tendencias_ndvi.png" width="420" alt="Monthly trends of MODIS NDVI from 2005 to 2024 in the Sierra Nevada National Park"> | **Comparison of two periods**, as a chart and as a map of differences.<br><img src="images/comparacion_ndvi.png" width="420" alt="Monthly MODIS NDVI in 2005-2009 and in 2020-2024 in the Sierra Nevada National Park"> |
 
-And also: burn severity of fires (dNBR with the USGS classes), statistics of a map in each polygon, GeoTIFF downloads
+And also: burn severity of fires (dNBR with the USGS classes, RBR, or RdNBR with the classes of Miller and Thode,
+2007, also with MODIS), statistics of a map in each polygon, GeoTIFF downloads
 (one variable, or a recipe of several on aligned grids, for models), and exports of large maps and time series to
 Google Drive.
 

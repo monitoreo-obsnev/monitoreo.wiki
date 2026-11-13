@@ -299,6 +299,9 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
 - *"Export to my Google Drive the Sentinel-2 NDVI of 2023 of Sierra Nevada Natural Park"* and, later,
   *"Has the export finished?"* (for large regions at full resolution)
 - *"Annual trend of the MODIS land surface temperature from 2005 to 2024 in Cazorla Natural Park"*
+- *"Burn severity of the August 2023 fire in Teide National Park with the Sentinel-2 RdNBR and the classes of Miller
+  and Thode"* (one year after the fire, in the same season; see
+  [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007))
 - *"Replicate the analysis of the 2023 monitoring report in the study area parcelas"* (with the report uploaded with
   **Upload documents**; see [Your documents](#your-documents-reports-and-tables))
 
@@ -432,7 +435,9 @@ method) and **Download CSV** or **Download TIF**. The GeoTIFFs (float32,
 NoData -9999, in the UTM projection of the region) are also saved in the `MonitorEO` folder, with a preview of the map
 in the card and in the report: that of the burn severity of a fire, its USGS classes with their colours and the
 legend of each class, as in the other tools (see [Burn severity](Concepts#burn-severity-dnbr)); that of the RBR, from
-−0.5 to 0.5 with the colours of the Earth Engine app. Large regions are downloaded with larger pixels (ask for it: *"at 100
+−0.5 to 0.5 with the colours of the Earth Engine app; that of the RdNBR, its classes of Miller and Thode (2007) with
+their colours and their legend (see [RdNBR](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)). Large regions are
+downloaded with larger pixels (ask for it: *"at 100
 m"*) or exported to Google Drive. Check **How it is computed** before using
 a result: it is what has really been computed, whatever the model says.
 

@@ -190,8 +190,31 @@ monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-1
     --other-start 2023-09-15 --other-end 2023-11-30 --index RBR --out rbr.tif
 ```
 
-Options: `--sensor` (`Sentinel-2`, 10 m since 2017, by default, 20 m with `--index RBR`; `Landsat`, 30 m since 1984,
-for older fires),
+With `--index RdNBR`, the relative dNBR of Miller and Thode (2007), with the severity classes of the article (see
+[Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)): the hectares of each class (`class` 0 to 3, `label`,
+`rdnbr_min`, `rdnbr_max`, `ha`), the changed area (RdNBR ≥ 0.069) of each region, the statistics of the RdNBR (mean,
+median, percentiles 10 and 90, minimum, maximum and hectares with data), the CSV of the classes and a GeoTIFF with the
+bands `rdnbr`, `severity` (class 0 to 3), `dnbr`, `nbr_before` and `nbr_after`. Its classes were calibrated one year
+after the fire: give a period after about one year after the fire, in the same time of the year as the period before:
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2024-05-15 --other-end 2024-08-14 --index RdNBR --csv rdnbr.csv --out rdnbr.tif
+```
+
+The RdNBR is also computed with MODIS (`--sensor Modis`, 500 m, only with `--index RdNBR`): the daily surface
+reflectance of Terra (`MODIS/061/MOD09GA`, since 2000, the default) or, with `--collection MODIS/061/MYD09GA`, of Aqua
+(since July 2002). Its classes are approximate (a pixel of 500 m mixes burned and unburned land), for large fires:
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2024-05-15 --other-end 2024-08-14 --index RdNBR --sensor Modis --collection MODIS/061/MYD09GA
+```
+
+Options: `--index` (`dNBR` by default, `RBR` or `RdNBR`), `--sensor` (`Sentinel-2`, 10 m since 2017, by default, 20 m
+with `--index RBR`; `Landsat`, 30 m since 1984, for older fires; `Modis`, 500 m since 2000, only with `--index RdNBR`),
+`--collection` (only with `--index RdNBR` and `--sensor Modis`: `MODIS/061/MOD09GA`, Terra, by default, or
+`MODIS/061/MYD09GA`, Aqua),
 `--metric` (`median` by default), `--resolution` (pixel in metres), `--where` (only the pixels that pass conditions,
 computed over the period before the fire; see [Concepts](Concepts#filtering-the-study-area)), `--csv` and `--out`.
 
@@ -271,7 +294,8 @@ The slope is in degrees (unit `degree`), whatever the unit of the band: without 
 `monitoreo list --theme community` (or `earth_engine`) has no variables of the catalog: it says which commands and
 options compute those data (`monitoreo community`, `monitoreo asset`, `--collection`, `--image` and `--band`).
 
-`--rgb` and `burn` are only for the variables of the catalog. The errors (an ID that this account cannot read, an image
+`--rgb` and `burn` are only for the variables of the catalog (in `burn`, `--collection` only chooses that of MODIS of
+the RdNBR: Terra or Aqua). The errors (an ID that this account cannot read, an image
 given with `--collection`, no `--band`, a unit that is not UDUNITS) are explained in
 [Troubleshooting](Troubleshooting#data).
 

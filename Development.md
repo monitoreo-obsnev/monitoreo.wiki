@@ -89,8 +89,9 @@ the small broker of the shared account, in Cloud Run.
 ## Catalog
 
 `src/monitoreo/catalog.json` is the catalog of variables and is maintained by hand in this repository: collection,
-formula, scale and offset of the bands, unit, quality bands and colour ramp of each one. `catalog.EXTRA` adds the NBR
-of Sentinel-2 and Landsat (fires). The Earth Engine app carries a copy, written by `gee/build.py`.
+formula, scale and offset of the bands, unit, quality bands and colour ramp of each one. `catalog.EXTRA` adds the NBR,
+the RBR and the RdNBR of Sentinel-2 and Landsat (fires; the RdNBR, also of MODIS Terra and Aqua). The Earth Engine
+app carries a copy, written by `gee/build.py`.
 
 **Publications of the team.** The pages [Publications](Publications) and [Publicaciones](Publicaciones) list
 articles of the team, each a section `###` with the question it answered (the title, which the assistant searches),
@@ -105,8 +106,9 @@ under the theme of its main variable.
 new kind of functionality, such as species distribution models, gets its own theme in both menus. An analysis of a
 theme is in every tool (`tests/test_burn_tools.py` checks it): the command line (`monitoreo burn`), the R package, and
 the QGIS plugin and the Earth Engine app only in its theme (`theme_has` in `qgis/monitoreo_qgis/dock.py`, `themeHas`
-in `gee/ui.js`). The maps of the burn severity are drawn by `fire.map_style` (the band and its classes, or the ramp of
-the RBR) and `fire.class_label` (the legend) in the assistant (`report.map_style`) and in the QGIS plugin, which bundles
+in `gee/ui.js`). The maps of the burn severity are drawn by `fire.map_style` (the band `severity` and the classes of its
+index, those of the USGS for the dNBR or those of Miller and Thode for the RdNBR, `fire.CLASSES`; or the ramp of the
+RBR) and `fire.class_label` (the legend) in the assistant (`report.map_style`) and in the QGIS plugin, which bundles
 `monitoreo` without `report.py`.
 
 **Earth Engine data by its ID and the GEE Community Catalog.** Outside the catalog, the tools compute any image or

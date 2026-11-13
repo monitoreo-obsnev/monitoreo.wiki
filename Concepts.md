@@ -16,7 +16,7 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 | Vegetation | NDVI, EVI, LAI |
 | Water | NDWI, LSWI, Chl-a, NDCI |
 | Snow | NDSI, SCF |
-| Fire | NBR, RBR, and the burn severity |
+| Fire | NBR, RBR, RdNBR, and the burn severity |
 | Energy and temperature | LST, ALBEDO, ET, LE |
 | Atmosphere | ARSL, CF |
 | Climate | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, BIO01 to BIO19 |
@@ -46,6 +46,8 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Normalized burn ratio (fires) | Sentinel-2, Landsat | – |
+| `RBR` | Relativized Burn Ratio: burn severity, continuous (compares two periods) | Sentinel-2 (20 m), Landsat | – |
+| `RdNBR` | Relative dNBR: burn severity, with its classes (compares two periods) | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD09GA and Aqua MYD09GA (500 m) | – |
 | `ELEVATION` | Elevation | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Slope | Copernicus DEM GLO-30 | degrees |
 | `CF` | Cloud frequency | MODIS Terra MOD09GA and Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
@@ -309,8 +311,93 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 ### NBR and RBR: fires
 
 The NBR, (NIR − SWIR2) / (NIR + SWIR2), falls sharply after a fire: burnt vegetation reflects less near infrared and
-more shortwave infrared. Its difference between before and after the fire (dNBR) and the RBR measure the severity: see
-[Burn severity](#burn-severity-dnbr).
+more shortwave infrared. Its difference between before and after the fire (dNBR), the RBR and the RdNBR measure the
+severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next section](#rdnbr-relative-dnbr-fires).
+
+### RdNBR: relative dNBR (fires)
+
+- **What it measures**: the severity of a fire **relative to the vegetation there was before**, that is, which part
+  of it the fire killed, not how much. The dNBR measures an absolute change: a fire that kills a whole sparse shrubland
+  gives a lower dNBR than one that kills half of a dense forest, so with the same thresholds the first one comes out as
+  low or moderate severity. The RdNBR divides the dNBR by the square root of the NBR before, so that killing all the
+  vegetation gives high severity whether there was little or much of it. That is why it works better in
+  **heterogeneous landscapes** (forest, shrubland and grassland in the same fire) and lets one **compare fires** of
+  different places and years with the same thresholds
+  ([Miller and Thode, 2007](https://doi.org/10.1016/j.rse.2006.12.006)). In the article, its classes were more accurate
+  than those of the dNBR for high severity, about the same for moderate and somewhat less for unchanged and low, with a
+  similar overall accuracy (59.9 % with the RdNBR and 58.7 % with the dNBR). The dNBR says how much vegetation died;
+  the RdNBR, which proportion of what there was: the authors propose using both.
+- **Formula** (Miller and Thode, 2007):
+
+  RdNBR = dNBR / √|NBR before|, with dNBR = NBR before − NBR after
+
+  The NBR, (NIR − SWIR2) / (NIR + SWIR2), of each period is the metric (`metric`, the median by default) of its images
+  with the per-pixel filters. |NBR before| is at least 0.001, as in
+  [Howe et al. (2022)](https://doi.org/10.3390/rs14205249), so as not to divide by zero where the NBR before is 0.
+- **In MonitorEO**: the variable `RdNBR`, with the NBR of:
+  - **Sentinel-2** (since 28-3-2017): bands B8 and B12, 10 m. Howe et al. (2022) compared the RdNBR of Sentinel-2
+    with these bands and that of Landsat 8 in western North America, and the thresholds of their classes came out
+    close to those of the article.
+  - **Landsat** (since 1984; Landsat 5, 7 until May 2003, 8 and 9): NIR and SWIR2, 30 m (bands 4 and 7 of the Landsat
+    TM of the article).
+  - **MODIS** (sensor `Modis`, 500 m): bands 2 (NIR, 841-876 nm) and 7 (SWIR, 2105-2155 nm) of the daily surface
+    reflectance of Terra (`MODIS/061/MOD09GA`, since 24-2-2000, the default) or of Aqua (`MODIS/061/MYD09GA`, since
+    4-7-2002, with `collection`), the MODIS NBR of
+    [Veraverbeke et al. (2010)](https://doi.org/10.1016/j.rse.2010.05.029), with the per-pixel filters of its band
+    `state_1km` (clouds and their shadows, water, snow and aerosols).
+
+  It compares two periods, so only `burn_severity` with `index="RdNBR"` computes it (see
+  [RdNBR in the burn severity](#rdnbr-relative-dnbr-miller-and-thode-2007)): the time series, maps and trends of one
+  period refuse it, as they do the RBR.
+- **How to read it**: it has no units and no fixed limits. Positive, less vegetation than before (burned); around 0,
+  no change; negative, more vegetation than before (regrowth). The maps of the continuous RdNBR go from −1.2 to 1.2,
+  from green (regrowth) to red (burned). Its **severity classes** are those of the article (its Table 4): the RdNBR
+  that its regression on the severity measured in the field (CBI, from 0 to 3) in 741 plots of 14 fires predicts at the
+  limits of the CBI classes. The article multiplies the NBR by 1000; MonitorEO does not, so its thresholds are those
+  of the article divided by 1000:
+
+| Class | CBI measured in the field | RdNBR in MonitorEO | RdNBR in the article (× 1000) | Color |
+|---|---|---|---|---|
+| Unchanged | 0 to 0.1 | < 0.069 | < 69 | `#0ae042` |
+| Low severity | 0.1 to 1.24 | 0.069 to 0.316 | 69 to 315 | `#fff70b` |
+| Moderate severity | 1.25 to 2.24 | 0.316 to 0.641 | 316 to 640 | `#ff641b` |
+| High severity | 2.25 to 3 | ≥ 0.641 | ≥ 641 | `#a41fd6` |
+
+  The article draws its classes in grey; MonitorEO uses the UN-SPIDER colours of the dNBR classes of the same name
+  (unburned, low, moderate-high and high severity), so that the maps of both indices read alike. A pixel **has
+  changed** (low to high severity) with an RdNBR ≥ 0.069.
+- **Beware**:
+  - **"Unchanged" is not "unburned"**: one year after the fire, the area was indistinguishable from before, which
+    does not always mean that it did not burn (Table 2 of the article): a surface fire of very low severity whose
+    vegetation has already recovered can end up in this class.
+  - **The classes were calibrated** with Landsat TM (30 m) in the conifer forests and other vegetation types of the
+    Sierra Nevada of California (14 fires from 2002 to 2004), with the CBI measured in the field one year after the
+    fire (the **extended assessment**). To use them, the **period after** must be **one year after the fire, in the
+    same time of the year as the period before** (fire in August 2023: before, May to August 2023; after, May to
+    August 2024). With a period right after the fire (initial assessment), or in other ecosystems and with other
+    sensors, the thresholds can be different: check the classes against field data.
+  - **With MODIS (500 m), the classes are approximate**: a pixel of 500 m mixes burned and unburned land, so its
+    RdNBR is less extreme, the hectares of each class are approximate and small fires are missed. It is useful for
+    large fires, or where clouds leave few Landsat or Sentinel-2 images (MODIS gives one every day).
+  - Where there was **little vegetation before** (NBR before close to 0: rock, bare soil, snow), a small dNBR gives a
+    large RdNBR. The article itself warns of this effect: look at it with care in those areas.
+- **Differences with the article**, as in the dNBR and the RBR of MonitorEO:
+  - on the scale of the dNBR, **without the factor 1000** (an RdNBR of 0.641 here is 641 there);
+  - **without the offset** of the article, the mean dNBR of an unburned area outside the fire, which it subtracts to
+    correct the differences of rainfall between years;
+  - |NBR before| of at least 0.001 (Howe et al., 2022);
+  - each period is the metric (the median) of its images, not a single image of each date as in the article.
+- **References**:
+  - Miller, J. D., & Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative
+    version of the delta Normalized Burn Ratio (dNBR). *Remote Sensing of Environment*, 109(1), 66–80.
+    https://doi.org/10.1016/j.rse.2006.12.006
+  - Howe, A. A., Parks, S. A., Harvey, B. J., Saberi, S. J., Lutz, J. A., & Yocom, L. L. (2022). Comparing Sentinel-2
+    and Landsat 8 for burn severity mapping in Western North America. *Remote Sensing*, 14(20), 5249.
+    https://doi.org/10.3390/rs14205249
+  - Veraverbeke, S., Lhermitte, S., Verstraeten, W. W., & Goossens, R. (2010). The temporal dimension of differenced
+    Normalized Burn Ratio (dNBR) fire/burn severity studies: The case of the large 2007 Peloponnese wildfires in
+    Greece. *Remote Sensing of Environment*, 114(11), 2548–2563. https://doi.org/10.1016/j.rse.2010.05.029 (the NBR of
+    MODIS)
 
 ### ELEVATION and SLOPE: elevation and slope
 
@@ -677,8 +764,8 @@ mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # the true 
 - **Which variables**: those of Sentinel-2 (bands B4, B3 and B2) and Landsat (Collection 2 Level-2: SR_B3, SR_B2 and
   SR_B1 of Landsat 5 and 7; SR_B4, SR_B3 and SR_B2 of Landsat 8 and 9), and the cloud frequency of MODIS (`MOD09GA` and
   `MYD09GA`: `sur_refl_b01`, `b04` and `b03`). Not the other MODIS products (`MOD13Q1`, of the NDVI and the EVI, has no
-  green band), the climate, the fixed layers (elevation, slope, BIO) nor the RBR, which compares two periods.
-  `list_variables` and `describe_variable` say it in `rgb`.
+  green band), the climate, the fixed layers (elevation, slope, BIO) nor the RBR and the RdNBR, which compare two
+  periods. `list_variables` and `describe_variable` say it in `rgb`.
 - **Unit**: surface reflectance, without units (`[unitless]` in the texts, `1` in
   [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/) in the files). Its GeoTIFF has three float32 bands, `red`,
   `green` and `blue`, NoData −9999, on the same grid as the GeoTIFF of the variable with the same arguments.
@@ -819,6 +906,10 @@ and it is drawn with the colors of that practice in the maps, legends and charts
 −2 to 4), `nbr_before` and `nbr_after`. It is advisable that the two periods are from the same time of the year or close
 to the fire: between different seasons, the seasonal change of the vegetation is confused with that of the fire.
 
+Besides the dNBR (`index="dNBR"`, the default), `burn_severity` computes two other indices: the
+[RBR](#rbr-relativized-burn-ratio), continuous, and the [RdNBR](#rdnbr-relative-dnbr-miller-and-thode-2007), the
+relative dNBR of Miller and Thode (2007), with its own classes and also with MODIS.
+
 ### RBR (Relativized Burn Ratio)
 
 As an alternative to the dNBR, `burn_severity` with `index="RBR"` (**Index** > **RBR** in the Earth Engine app and
@@ -839,6 +930,36 @@ RBR = dNBR / (NBR before + 1.001)
   the bands `rbr`, `dnbr`, `nbr_before` and `nbr_after`.
 - The article got its best results with composites of the minimum of one month before and one after the fire
   (`metric="min"`); MonitorEO uses the median by default, as for the dNBR.
+
+### RdNBR (relative dNBR, Miller and Thode 2007)
+
+As an alternative to the dNBR, `burn_severity` with `index="RdNBR"` (**Index** > **RdNBR** in the Earth Engine app
+and in the QGIS plugin, and `--index RdNBR` in the command line) gives the **RdNBR** of
+[Miller and Thode (2007)](https://doi.org/10.1016/j.rse.2006.12.006), the dNBR relative to the vegetation there was
+before the fire, **with the severity classes of the article** (what it measures, its classes and their colours:
+[RdNBR: relative dNBR](#rdnbr-relative-dnbr-fires)):
+
+RdNBR = dNBR / √|NBR before|, with |NBR before| of at least 0.001
+
+- **Sensors**: `Sentinel-2` (B8 and B12, 10 m, since 2017), `Landsat` (NIR and SWIR2, 30 m, since 1984) and `Modis`
+  (bands 2 and 7 of the daily reflectance, 500 m): Terra (`MODIS/061/MOD09GA`, since 2000), the default, or Aqua with
+  `collection="MODIS/061/MYD09GA"` (since July 2002). MODIS is only for the RdNBR (the dNBR and the RBR refuse it),
+  and `collection` is only for the RdNBR of MODIS.
+- **What it gives**, in each polygon: the **hectares of each class** (`classes`: `region`, `class` from 0 to 3,
+  `label`, `rdnbr_min`, `rdnbr_max` and `ha`), the **changed area** (`burned_ha`: the hectares with RdNBR ≥ 0.069, of
+  the classes low to high severity; the unchanged one can have areas that burned with very low severity) and the
+  **statistics of the RdNBR** (`stats`: mean, median, percentiles 10 and 90, minimum, maximum and hectares with data).
+  The CSV is the table of the classes, and the GeoTIFF has the bands `rdnbr`, `severity` (class 0 to 3), `dnbr`,
+  `nbr_before` and `nbr_after`. The maps draw the band `severity` with the colours of the classes, with their name and
+  RdNBR in the legend (*Low severity (RdNBR 0.069 to 0.316)*).
+- **The period after, one year after the fire, in the same time of the year as the one before** (the extended
+  assessment with which the classes were calibrated): for the August 2023 fire of Teide, before from 15-5-2023 to
+  14-8-2023 and after from 15-5-2024 to 14-8-2024.
+- As the dNBR and the RBR of MonitorEO, it is **without the offset** of the article (the mean dNBR of an unburned
+  area outside the fire) and **on the scale of the dNBR**: the article multiplies the NBR by 1000 (an RdNBR of 0.641
+  here is 641 there).
+- With **MODIS** (500 m), the classes are **approximate**: the pixels mix burned and unburned land, their RdNBR is
+  less extreme and small fires are missed.
 
 ## Files that are generated
 
@@ -877,7 +998,8 @@ Every result says what to cite with it, with its DOI:
   the Copernicus DEM and Landsat ([Earth Engine data by its ID](#earth-engine-data-by-its-id));
 - the **pixel filters** (Cloud Score+ and the SCL of Sen2Cor for Sentinel-2, CFMask for Landsat);
 - the **method**: Mann (1945), Kendall (1938) and Sen (1968) for the trends; García and Caselles (1991) and Key and
-  Benson (2006) for the dNBR; Parks et al. (2014) and Silva-Cardoza et al. (2022) for the RBR;
+  Benson (2006) for the dNBR; Parks et al. (2014) and Silva-Cardoza et al. (2022) for the RBR; Miller and Thode
+  (2007) and Howe et al. (2022) for the RdNBR, and Veraverbeke et al. (2010) for the NBR of MODIS;
 - the **region**: the WDPA (with the month of the version used) or the RESOLVE ecoregions (Dinerstein et al., 2017);
 - **Google Earth Engine** (Gorelick et al., 2017), where everything is computed, and **MonitorEO**.
 

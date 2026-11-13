@@ -34,7 +34,9 @@ analysis and year of the data, and searched by text. The filters stay in the add
   original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel.
 - **One chart per table**: the time series (with the Sen lines of their trends and, if they are long, an overview to
   choose the years), the trends of each month (the significant ones in color), the trends of a single part of the year
-  (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire.
+  (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire:
+  those of the USGS with the dNBR, or those of Miller and Thode (2007) with the RdNBR (see
+  [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)), each with its colour, as on its map.
   Each chart has its table (**Show the table** / **Hide the table**), can be downloaded as PNG or SVG and shows the values when the mouse hovers over it.
 - The method and the sections of the report, the downloads (GeoTIFF, CSV, charts, PDF) and, in each result, **How it
   was computed**: the tool, the equivalent Python call and its arguments.

@@ -311,9 +311,23 @@ s['burned_ha']                                  # {'El Teide': 956.4}: hectares 
 r = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14',
                      '2023-09-15', '2023-11-30', index='RBR', path='rbr.tif')   # the RBR, continuous
 r['stats']                                      # [{'region', 'mean', 'median', 'p10', 'p90', 'min', 'max', 'ha'}]
+d = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14',
+                     '2024-05-15', '2024-08-14', index='RdNBR', path='rdnbr.tif')   # one year after
+d['classes']                                    # [{'region', 'class', 'label', 'rdnbr_min', 'rdnbr_max', 'ha'}]
+d['burned_ha']                                  # hectares that changed: RdNBR >= 0.069
+d['stats']                                      # mean, median, p10, p90, min and max of the RdNBR
+m = mo.burn_severity({'wdpa_id': 389013}, 'Modis', '2023-05-15', '2023-08-14',   # MODIS Aqua, 500 m
+                     '2024-05-15', '2024-08-14', index='RdNBR', collection='MODIS/061/MYD09GA')
 ```
 
 With `index='RBR'` it gives the RBR instead of the dNBR and its classes (see [Concepts](Concepts#rbr-relativized-burn-ratio)).
+With `index='RdNBR'`, the relative dNBR of Miller and Thode (2007) and its severity classes (`class` 0 to 3:
+*Unchanged*, *Low severity*, *Moderate severity* and *High severity*), the changed area (`burned_ha`, RdNBR ≥ 0.069),
+the statistics of the RdNBR (`stats`) and a GeoTIFF with the bands `rdnbr`, `severity`, `dnbr`, `nbr_before` and
+`nbr_after` (see [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)). Its classes were calibrated with the
+period after one year after the fire, in the same time of the year as the period before. Only the RdNBR is also
+computed with MODIS (`sensor='Modis'`, 500 m, approximate classes): Terra (`MODIS/061/MOD09GA`) by default, or Aqua
+with `collection='MODIS/061/MYD09GA'`.
 
 ## 10. Read the GeoTIFF files
 
@@ -474,7 +488,7 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # it
 | `download_trend(..., step, part, path)` | Trends by pixel as GeoTIFF | `file`, `bands`, ... |
 | `compare_series(..., other_start, other_end, step)` | Comparison of periods | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Map of the difference | like `map_layer` / `download_image` |
-| `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index)` | Burn severity (dNBR, USGS classes; or, with `index='RBR'`, the RBR) | `classes`, `burned_ha` (or `stats` of the RBR), `file` |
+| `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index, collection)` | Burn severity (dNBR, USGS classes; with `index='RBR'`, the RBR; with `index='RdNBR'`, the RdNBR and the classes of Miller and Thode, also with MODIS) | `classes`, `burned_ha` (or `stats` of the RBR; the RdNBR, all three), `file` |
 | `export_image(...)` / `time_series_to_drive(...)` | Exports to Google Drive | `operation`, `file`, `folder` |
 | `task_status(operation)` | State of an export | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Recipe of variables as GeoTIFF | summary |

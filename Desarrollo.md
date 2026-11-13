@@ -92,8 +92,8 @@ es el pequeño intermediario de la cuenta compartida, en Cloud Run.
 
 `src/monitoreo/catalog.json` es el catálogo de variables y se mantiene a mano en este repositorio: colección,
 fórmula, escala y desplazamiento de las bandas, unidad, bandas de calidad y rampa de colores de cada una.
-`catalog.EXTRA` añade el NBR de Sentinel-2 y Landsat (incendios). La app de Earth Engine lleva una copia, que escribe
-`gee/build.py`.
+`catalog.EXTRA` añade el NBR, el RBR y el RdNBR de Sentinel-2 y Landsat (incendios; el RdNBR, también de MODIS Terra
+y Aqua). La app de Earth Engine lleva una copia, que escribe `gee/build.py`.
 
 **Publicaciones del equipo.** Las páginas [Publicaciones](Publicaciones) y [Publications](Publications) listan
 artículos del equipo, cada uno un apartado `###` con la pregunta que respondió (el título, que es lo que busca el
@@ -109,7 +109,8 @@ páginas con el mismo formato, en el tema de su variable principal.
 tema en los dos menús. Un análisis de un tema está en todas las herramientas (lo comprueba `tests/test_burn_tools.py`):
 la línea de comandos (`monitoreo burn`), el paquete de R, y el complemento de QGIS y la app de Earth Engine solo en su
 tema (`theme_has` en `qgis/monitoreo_qgis/dock.py`, `themeHas` en `gee/ui.js`). Los mapas de la severidad los dibujan
-`fire.map_style` (la banda y sus clases, o la rampa del RBR) y `fire.class_label` (la leyenda) en el asistente
+`fire.map_style` (la banda `severity` y las clases de su índice, las del USGS del dNBR o las de Miller y Thode del
+RdNBR, `fire.CLASSES`; o la rampa del RBR) y `fire.class_label` (la leyenda) en el asistente
 (`report.map_style`) y en el complemento de QGIS, que lleva `monitoreo` sin `report.py`.
 
 **Datos de Earth Engine por su ID y catálogo de la comunidad de GEE.** Fuera del catálogo, las herramientas calculan

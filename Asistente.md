@@ -303,6 +303,9 @@ Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o 
 - *"Exporta a mi Google Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada"* y, más tarde,
   *"¿Ha terminado la exportación?"* (para regiones grandes a resolución completa)
 - *"Tendencia anual de la temperatura de superficie de MODIS de 2005 a 2024 en el Parque Natural de Cazorla"*
+- *"Severidad del incendio de agosto de 2023 en el Parque Nacional del Teide con el RdNBR de Sentinel-2 y las clases de
+  Miller y Thode"* (un año después del incendio, en la misma época; ver
+  [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007))
 - *"Replica el análisis del informe de seguimiento 2023 en el área de estudio parcelas"* (con el informe subido con
   **Upload documents**; ver [Tus documentos](#tus-documentos-informes-y-tablas))
 
@@ -438,7 +441,9 @@ filtros y método) y **Download CSV** o **Download TIF**. Los GeoTIFF (float32,
 NoData -9999, en la proyección UTM de la región) se guardan también en la carpeta `MonitorEO`, con una vista previa
 del mapa en la tarjeta y en el informe: la de la severidad de un incendio, sus clases del USGS con sus colores y la
 leyenda de cada clase, como en las demás herramientas (ver [Severidad de incendios](Conceptos#severidad-de-incendios-dnbr));
-la del RBR, de −0,5 a 0,5 con los colores de la app de Earth Engine. Las regiones grandes se descargan con píxeles más grandes (pídelo: *"a 100
+la del RBR, de −0,5 a 0,5 con los colores de la app de Earth Engine; la del RdNBR, sus clases de Miller y Thode (2007)
+con sus colores y su leyenda (ver [RdNBR](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)). Las regiones grandes
+se descargan con píxeles más grandes (pídelo: *"a 100
 m"*) o se exportan a Google Drive. Revisa **How it is computed** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 

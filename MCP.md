@@ -150,6 +150,9 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   menos de 600 mm al año."* (`time_series` con `where`: [Conceptos](Conceptos#filtrar-el-área-de-estudio))
 - *"Calcula la severidad del incendio de agosto de 2023 en el Parque Nacional del Teide con el dNBR de
   Sentinel-2."* (`burn_severity`)
+- *"Severidad de ese incendio con el RdNBR y las clases de Miller y Thode, de mayo a agosto de 2023 y un año
+  después; y con MODIS Aqua."* (`burn_severity` con `index: "RdNBR"`; para Aqua, `sensor: "Modis"` y
+  `collection: "MODIS/061/MYD09GA"`)
 - *"Exporta a mi Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada a 10 m"* y después *"¿Ha
   terminado?"* (`export_image_to_drive`, `task_status`)
 - *"Prepara las variables de entrada de un modelo: NDVI p5 y p95 de Sentinel-2 y LST máxima anual de MODIS de 2021 a
@@ -236,7 +239,7 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |
 | `trend_table`, `trend_map`, `download_trend` | Tendencias estacionales: tabla, mapa de teselas y GeoTIFF |
 | `compare_series`, `compare_map`, `download_comparison` | Comparación de dos periodos: tabla, mapa y GeoTIFF |
-| `burn_severity` | Severidad de un incendio: dNBR con las clases del USGS, hectáreas por clase y GeoTIFF; o el RBR (`index: "RBR"`), continuo |
+| `burn_severity` | Severidad de un incendio: dNBR con las clases del USGS, hectáreas por clase y GeoTIFF; el RBR (`index: "RBR"`), continuo; o el RdNBR (`index: "RdNBR"`) con las clases de Miller y Thode (2007), la superficie que cambió y sus estadísticas, también con MODIS (`sensor: "Modis"`, Terra, o Aqua con `collection: "MODIS/061/MYD09GA"`) |
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exportaciones a Google Drive y su estado |
 
 Las opciones de cada herramienta son las de la función de Python del mismo nombre ([Python](Python)); las regiones

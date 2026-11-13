@@ -46,8 +46,8 @@ From top to bottom:
 - **Trends (Mann-Kendall and Sen)**: table of the region or map per pixel.
 - **Map**: the variable summarized over time as a layer, the true colour of its images or both.
 - **Export to Google Drive**: large maps and series.
-- **Burn severity of a fire (dNBR or RBR)**: only in the theme **Fire** (and with **All the variables**), as in the
-  [Earth Engine app](Earth-Engine-app): sensor, index and the periods before and after the fire (see
+- **Burn severity of a fire (dNBR, RBR or RdNBR)**: only in the theme **Fire** (and with **All the variables**), as in
+  the [Earth Engine app](Earth-Engine-app): index, sensor and the periods before and after the fire (see
   [9. Burn severity of a fire](#9-burn-severity-of-a-fire)).
 - **About MonitorEO**: description, acknowledgements and links.
 
@@ -222,9 +222,9 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
 
 1. **Region**: **Protected area (WDPA)**, search `Teide` and choose in **Area** the national park *El Teide* (WDPA
    389013).
-2. **Theme**: **Fire**. The group **Burn severity of a fire (dNBR or RBR)** appears at the bottom of the panel; it is
+2. **Theme**: **Fire**. The group **Burn severity of a fire (dNBR, RBR or RdNBR)** appears at the bottom of the panel; it is
    not in the other themes.
-3. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** for fires before 2017). **Index**: **dNBR (USGS classes)**.
+3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** for fires before 2017).
 4. **Before the fire**: `2023-05-15` to `2023-08-14`; **After the fire**: `2023-09-15` to `2023-11-30` (the dates the
    panel brings the first time). Each period is the median of its images on each pixel, with the per-pixel filters you
    chose in the group **Variable** and its **Only the pixels where** (computed over the period before the fire).
@@ -244,6 +244,18 @@ With **Index** > **RBR (continuous, no classes)**, the window gives the mean, me
 maximum and hectares with data of the RBR, and the layer, its band `rbr` from red (burned) to green (regrowth), from
 −0.5 to 0.5 (see [Concepts](Concepts#rbr-relativized-burn-ratio)). The result stays in the list **Series** of the
 group **Time series**, to open its window again.
+
+With **Index** > **RdNBR (Miller & Thode 2007 classes)**, the relative dNBR of Miller and Thode (2007) (see
+[Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)), the window gives the hectares of each class of the
+article over each feature of the region (*Unchanged*, *Low severity*, *Moderate severity* and *High severity*), each
+with its colour, the changed area (RdNBR ≥ 0.069) and, under them, the mean, median, percentiles 10 and 90, minimum
+and maximum of the RdNBR. The layer has its band `severity` drawn with the classes and their colours, with their
+names and RdNBR in the legend (*High severity (RdNBR ≥ 0.641)*), and the bands `rdnbr`, `dnbr`, `nbr_before` and
+`nbr_after`. Its classes were calibrated one year after the fire: give a period **After the fire** about one year
+after it, in the same time of the year as the period before (for the Teide fire, `2024-05-15` to `2024-08-14`).
+Only with this index, **Sensor** also offers **MODIS Terra (500 m)** (since 2000) and **MODIS Aqua (500 m)** (since
+July 2002), for large fires or when clouds leave few images of the others; with MODIS the classes are approximate,
+as a pixel of 500 m mixes burned and unburned land. Back to the dNBR or the RBR, MODIS is no longer offered.
 
 ## Earth Engine data by its ID
 

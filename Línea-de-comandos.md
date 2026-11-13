@@ -190,9 +190,34 @@ monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-1
     --other-start 2023-09-15 --other-end 2023-11-30 --index RBR --out rbr.tif
 ```
 
-Opciones: `--sensor` (`Sentinel-2`, 10 m desde 2017, por defecto, 20 m con `--index RBR`; `Landsat`, 30 m desde 1984,
-para incendios más antiguos), `--metric` (`median` por defecto), `--resolution` (píxel en metros), `--where` (solo los píxeles que cumplen
-unas condiciones, calculadas sobre el periodo antes del incendio; ver
+Con `--index RdNBR`, el dNBR relativo de Miller y Thode (2007), con las clases de severidad del artículo (ver
+[Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)): las hectáreas de cada clase (`class` 0 a 3, `label`,
+`rdnbr_min`, `rdnbr_max`, `ha`), la superficie que cambió (*changed area*, RdNBR ≥ 0,069) de cada región, las
+estadísticas del RdNBR (media, mediana, percentiles 10 y 90, mínimo, máximo y hectáreas con datos), el CSV de las
+clases y un GeoTIFF con las bandas `rdnbr`, `severity` (clase 0 a 3), `dnbr`, `nbr_before` y `nbr_after`. Sus clases
+se calibraron un año después del incendio: da un periodo después de alrededor de un año tras el incendio, en la misma
+época del año que el periodo antes:
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2024-05-15 --other-end 2024-08-14 --index RdNBR --csv rdnbr.csv --out rdnbr.tif
+```
+
+El RdNBR se calcula también con MODIS (`--sensor Modis`, 500 m, solo con `--index RdNBR`): la reflectancia de
+superficie diaria de Terra (`MODIS/061/MOD09GA`, desde 2000, la de por defecto) o, con
+`--collection MODIS/061/MYD09GA`, de Aqua (desde julio de 2002). Sus clases son aproximadas (un píxel de 500 m mezcla
+tierra quemada y sin quemar), para incendios grandes:
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2024-05-15 --other-end 2024-08-14 --index RdNBR --sensor Modis --collection MODIS/061/MYD09GA
+```
+
+Opciones: `--index` (`dNBR` por defecto, `RBR` o `RdNBR`), `--sensor` (`Sentinel-2`, 10 m desde 2017, por defecto,
+20 m con `--index RBR`; `Landsat`, 30 m desde 1984, para incendios más antiguos; `Modis`, 500 m desde 2000, solo con
+`--index RdNBR`), `--collection` (solo con `--index RdNBR` y `--sensor Modis`: `MODIS/061/MOD09GA`, Terra, por
+defecto, o `MODIS/061/MYD09GA`, Aqua), `--metric` (`median` por defecto), `--resolution` (píxel en metros), `--where`
+(solo los píxeles que cumplen unas condiciones, calculadas sobre el periodo antes del incendio; ver
 [Conceptos](Conceptos#filtrar-el-área-de-estudio)), `--csv` y `--out`.
 
 ## Otros datos de Earth Engine, por su ID
@@ -270,7 +295,8 @@ La pendiente está en grados (unidad `degree`), sea cual sea la unidad de la ban
 `monitoreo list --theme community` (o `earth_engine`) no tiene variables del catálogo: dice qué órdenes y opciones
 calculan esos datos (`monitoreo community`, `monitoreo asset`, `--collection`, `--image` y `--band`).
 
-`--rgb` y `burn` son solo para las variables del catálogo. Los errores (un ID que esta cuenta no puede leer, una imagen
+`--rgb` y `burn` son solo para las variables del catálogo (en `burn`, `--collection` solo elige la de MODIS del
+RdNBR: Terra o Aqua). Los errores (un ID que esta cuenta no puede leer, una imagen
 dada con `--collection`, sin `--band`, una unidad que no está en UDUNITS) se explican en
 [Problemas frecuentes](Problemas-frecuentes#datos).
 

@@ -86,6 +86,15 @@ variables. And the sum, the standard deviation, the count or the mode of the red
 use `median`, `mean`, `min`, `max` or a percentile, also as the metric between years (`interannual`). These errors come
 before anything is computed ([Concepts](Concepts#true-colour-rgb-of-the-images)).
 
+**"... compares a period before and a period after a fire: compute it with burn_severity and index ...".** The RBR
+and the RdNBR compare two periods: time series, maps, trends and comparisons refuse them. Compute them with the burn
+severity and its index (`index="RBR"` or `index="RdNBR"`; [Concepts](Concepts#burn-severity-dnbr)).
+
+**"the burn index ... is computed with the sensors Sentinel-2, Landsat, not Modis: MODIS only with index RdNBR" or
+"collection is only for the index RdNBR with sensor Modis".** MODIS (500 m) is only for the RdNBR, and `collection`
+only chooses its MODIS: `MODIS/061/MOD09GA` (Terra, the default) or `MODIS/061/MYD09GA` (Aqua). For the dNBR and the
+RBR, use Sentinel-2 or Landsat ([Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)).
+
 ### Earth Engine data by its ID
 
 **"Earth Engine has no image or collection ..., or this account cannot read it"** (in the Earth Engine app, *"or this
