@@ -354,8 +354,8 @@ la severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr) y, para
   [RdNBR en la severidad de incendios](#rdnbr-dnbr-relativo-miller-y-thode-2007)): las series, mapas y tendencias de
   un periodo lo rechazan, como el RBR.
 - **Cómo se lee**: no tiene unidades ni límites fijos. Positivo, menos vegetación que antes (quemado); en torno a 0,
-  sin cambio; negativo, más vegetación que antes (rebrote). Los mapas del RdNBR continuo van de −1,2 a 1,2, del verde
-  (rebrote) al rojo (quemado). Sus **clases de severidad** son las del artículo (su tabla 4): el RdNBR que predice su
+  sin cambio; negativo, más vegetación que antes (rebrote). En la app de Earth Engine, la capa del RdNBR continuo va
+  de −1,2 a 1,2, del verde (rebrote) al rojo (quemado). Sus **clases de severidad** son las del artículo (su tabla 4): el RdNBR que predice su
   regresión sobre el índice de severidad medido en campo (CBI, de 0 a 3) en 741 parcelas de 14 incendios, en los
   límites de las clases del CBI. El artículo multiplica el NBR por 1000; MonitorEO no, así que sus umbrales son los del
   artículo divididos por 1000:
@@ -374,8 +374,8 @@ la severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr) y, para
   - **«Sin cambio» no es «no quemado»**: un año después del incendio, la zona no se distinguía de antes, lo que no
     siempre quiere decir que no ardiera (tabla 2 del artículo): un fuego de superficie de muy baja severidad del que la
     vegetación ya se ha recuperado puede quedar en esta clase.
-  - **Las clases se calibraron** con Landsat TM (30 m) en los bosques de coníferas y otras formaciones de la Sierra
-    Nevada de California (14 incendios de 2002 a 2004), con el CBI medido en campo un año después del incendio (la
+  - **Las clases se calibraron** con Landsat TM (30 m) y parcelas de campo de 14 incendios (2002 a 2004) de la Sierra
+    Nevada de California, sobre todo en bosques de coníferas y de encinas (también pino piñonero y artemisa), con el CBI medido en campo un año después del incendio (la
     **evaluación extendida**). Para usarlas, el **periodo después** debe ser de **un año después del incendio, en la
     misma época del año que el periodo antes** (incendio en agosto de 2023: antes, de mayo a agosto de 2023; después,
     de mayo a agosto de 2024). Con un periodo justo después del incendio (evaluación inicial), o en otros ecosistemas y
@@ -383,14 +383,17 @@ la severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr) y, para
   - **Con MODIS (500 m), las clases son aproximadas**: un píxel de 500 m mezcla tierra quemada y sin quemar, así que su
     RdNBR es menos extremo, las hectáreas de cada clase son aproximadas y los incendios pequeños se pierden. Sirve para
     incendios grandes, o donde las nubes dejan pocas imágenes de Landsat o Sentinel-2 (MODIS da una cada día).
-  - Donde había **poca vegetación antes** (NBR antes cercano a 0: roca, suelo desnudo, nieve), un dNBR pequeño da un
+  - Donde había **poca vegetación antes** (NBR antes cercano a 0: roca, suelo desnudo), un dNBR pequeño da un
     RdNBR grande. El propio artículo advierte de este efecto: míralo con cuidado en esas zonas.
 - **Diferencias con el artículo**, como en el dNBR y el RBR de MonitorEO:
   - en la escala del dNBR, **sin el factor 1000** (un RdNBR de 0,641 aquí es 641 allí);
   - **sin el offset** del artículo, la media del dNBR de una zona sin quemar de fuera del incendio, que este resta para
     corregir las diferencias de lluvia entre años;
   - |NBR antes| de al menos 0,001 (Howe et al., 2022);
-  - cada periodo es la métrica (la mediana) de sus imágenes, no una sola imagen de cada fecha como en el artículo.
+  - cada periodo es la métrica (la mediana) de sus imágenes, no una sola imagen de cada fecha como en el artículo;
+  - cada píxel se clasifica por sí solo, mientras que el artículo promedió 3×3 píxeles de Landsat (90 m, el tamaño de
+    sus parcelas de campo) antes de ajustar sus umbrales, así que los mapas de MonitorEO tienen más ruido en los bordes
+    de las clases.
 - **Referencias**:
   - Miller, J. D., y Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative
     version of the delta Normalized Burn Ratio (dNBR). *Remote Sensing of Environment*, 109(1), 66–80.

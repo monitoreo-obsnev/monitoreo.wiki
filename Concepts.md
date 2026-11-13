@@ -350,8 +350,8 @@ severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next
   [RdNBR in the burn severity](#rdnbr-relative-dnbr-miller-and-thode-2007)): the time series, maps and trends of one
   period refuse it, as they do the RBR.
 - **How to read it**: it has no units and no fixed limits. Positive, less vegetation than before (burned); around 0,
-  no change; negative, more vegetation than before (regrowth). The maps of the continuous RdNBR go from −1.2 to 1.2,
-  from green (regrowth) to red (burned). Its **severity classes** are those of the article (its Table 4): the RdNBR
+  no change; negative, more vegetation than before (regrowth). In the Earth Engine app, the layer of the continuous
+  RdNBR goes from −1.2 to 1.2, from green (regrowth) to red (burned). Its **severity classes** are those of the article (its Table 4): the RdNBR
   that its regression on the severity measured in the field (CBI, from 0 to 3) in 741 plots of 14 fires predicts at the
   limits of the CBI classes. The article multiplies the NBR by 1000; MonitorEO does not, so its thresholds are those
   of the article divided by 1000:
@@ -370,8 +370,8 @@ severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next
   - **"Unchanged" is not "unburned"**: one year after the fire, the area was indistinguishable from before, which
     does not always mean that it did not burn (Table 2 of the article): a surface fire of very low severity whose
     vegetation has already recovered can end up in this class.
-  - **The classes were calibrated** with Landsat TM (30 m) in the conifer forests and other vegetation types of the
-    Sierra Nevada of California (14 fires from 2002 to 2004), with the CBI measured in the field one year after the
+  - **The classes were calibrated** with Landsat TM (30 m) and field plots of 14 fires (2002 to 2004) of the Sierra
+    Nevada of California, mostly in conifer and live oak forests (also pinyon pine and sagebrush), with the CBI measured in the field one year after the
     fire (the **extended assessment**). To use them, the **period after** must be **one year after the fire, in the
     same time of the year as the period before** (fire in August 2023: before, May to August 2023; after, May to
     August 2024). With a period right after the fire (initial assessment), or in other ecosystems and with other
@@ -379,14 +379,16 @@ severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next
   - **With MODIS (500 m), the classes are approximate**: a pixel of 500 m mixes burned and unburned land, so its
     RdNBR is less extreme, the hectares of each class are approximate and small fires are missed. It is useful for
     large fires, or where clouds leave few Landsat or Sentinel-2 images (MODIS gives one every day).
-  - Where there was **little vegetation before** (NBR before close to 0: rock, bare soil, snow), a small dNBR gives a
+  - Where there was **little vegetation before** (NBR before close to 0: rock, bare soil), a small dNBR gives a
     large RdNBR. The article itself warns of this effect: look at it with care in those areas.
 - **Differences with the article**, as in the dNBR and the RBR of MonitorEO:
   - on the scale of the dNBR, **without the factor 1000** (an RdNBR of 0.641 here is 641 there);
   - **without the offset** of the article, the mean dNBR of an unburned area outside the fire, which it subtracts to
     correct the differences of rainfall between years;
   - |NBR before| of at least 0.001 (Howe et al., 2022);
-  - each period is the metric (the median) of its images, not a single image of each date as in the article.
+  - each period is the metric (the median) of its images, not a single image of each date as in the article;
+  - each pixel is classified on its own, while the article averaged 3×3 Landsat pixels (90 m, the size of its field
+    plots) before fitting its thresholds, so the maps of MonitorEO are noisier at the edges of the classes.
 - **References**:
   - Miller, J. D., & Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative
     version of the delta Normalized Burn Ratio (dNBR). *Remote Sensing of Environment*, 109(1), 66–80.
