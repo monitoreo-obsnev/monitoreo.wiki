@@ -1019,7 +1019,10 @@ RBR = dNBR / (NBR before + 1.001)
   dNBR and the RBR by 1000 (an RBR of 0.478 here is 478 there).
 - It is a **continuous index, without classes** (there are no palette or thresholds for it yet): it gives its mean,
   median, percentiles 10 and 90, minimum and maximum and the hectares with data over each polygon, and a GeoTIFF with
-  the bands `rbr`, `dnbr`, `nbr_before` and `nbr_after`.
+  the bands `rbr`, `dnbr`, `nbr_before` and `nbr_after`. The median and the percentiles come from a histogram of
+  65,536 buckets of Earth Engine: within about 0.001 of those of the pixels, even with a few extreme values (with the
+  default histogram of Earth Engine, the percentile 10 and the median of the unburned surroundings of a fire, with a
+  few outliers, came out as the same value).
 - The article got its best results with composites of the minimum of one month before and one after the fire
   (`metric="min"`); MonitorEO uses the median by default, as for the dNBR.
 
@@ -1040,7 +1043,8 @@ RdNBR = dNBR / √|NBR before|, with |NBR before| of at least 0.001
 - **What it gives**, in each polygon: the **hectares of each class** (`classes`: `region`, `class` from 0 to 3,
   `label`, `rdnbr_min`, `rdnbr_max` and `ha`), the **changed area** (`burned_ha`: the hectares with RdNBR ≥ 0.069, of
   the classes low to high severity; the unchanged one can have areas that burned with very low severity) and the
-  **statistics of the RdNBR** (`stats`: mean, median, percentiles 10 and 90, minimum, maximum and hectares with data).
+  **statistics of the RdNBR** (`stats`: mean, median, percentiles 10 and 90, minimum, maximum and hectares with data;
+  the median and the percentiles as those of the RBR, within about 0.001 of those of the pixels).
   The CSV is the table of the classes, and the GeoTIFF has the bands `rdnbr`, `severity` (class 0 to 3), `dnbr`,
   `nbr_before` and `nbr_after`. The maps draw the band `severity` with the colours of the classes, with their name and
   RdNBR in the legend (*Low severity (RdNBR 0.069 to 0.316)*).

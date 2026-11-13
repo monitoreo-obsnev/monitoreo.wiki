@@ -1034,7 +1034,10 @@ RBR = dNBR / (NBR antes + 1,001)
   (un RBR de 0,478 aquí es 478 allí).
 - Es un índice **continuo, sin clases** (no hay aún una paleta ni unos umbrales para él): da su media, mediana,
   percentiles 10 y 90, mínimo y máximo y las hectáreas con datos en cada polígono, y un GeoTIFF con las bandas `rbr`,
-  `dnbr`, `nbr_before` y `nbr_after`.
+  `dnbr`, `nbr_before` y `nbr_after`. La mediana y los percentiles salen de un histograma de Earth Engine de 65 536
+  intervalos: a menos de unas 0,001 de los de los píxeles, aunque haya unos pocos valores extremos (con el histograma
+  por defecto de Earth Engine, el percentil 10 y la mediana del entorno sin quemar de un incendio, con unos pocos
+  valores atípicos, salían iguales).
 - El artículo obtuvo los mejores resultados con compuestos del mínimo de un mes antes y otro después del incendio
   (`metric="min"`); MonitorEO usa la mediana por defecto, como para el dNBR.
 
@@ -1056,8 +1059,9 @@ RdNBR = dNBR / √|NBR antes|, con |NBR antes| de al menos 0,001
   `rdnbr_min`, `rdnbr_max` y `ha`), la **superficie que cambió** (*changed area*, `burned_ha`: las hectáreas con
   RdNBR ≥ 0,069, de las clases de severidad baja a alta; la de sin cambio puede tener zonas que ardieron con muy poca
   severidad) y las **estadísticas del RdNBR** (`stats`: media, mediana, percentiles 10 y 90, mínimo, máximo y
-  hectáreas con datos). El CSV es la tabla de las clases, y el GeoTIFF tiene las bandas `rdnbr`, `severity` (clase 0
-  a 3), `dnbr`, `nbr_before` y `nbr_after`. Los mapas dibujan la banda `severity` con los colores de las clases, con
+  hectáreas con datos; la mediana y los percentiles, como los del RBR, a menos de unas 0,001 de los de los píxeles).
+  El CSV es la tabla de las clases, y el GeoTIFF tiene las bandas `rdnbr`, `severity` (clase 0 a 3), `dnbr`,
+  `nbr_before` y `nbr_after`. Los mapas dibujan la banda `severity` con los colores de las clases, con
   su nombre y su RdNBR en la leyenda (*Low severity (RdNBR 0.069 to 0.316)*).
 - **El periodo después, un año después del incendio, en la misma época que el de antes** (la evaluación extendida con
   la que se calibraron las clases): para el incendio de agosto de 2023 del Teide, antes del 15-5-2023 al 14-8-2023 y
