@@ -37,8 +37,9 @@ enviar.
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
   una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase
   de severidad de un incendio: las del USGS con el dNBR, o las de Miller y Thode (2007) con el RdNBR (ver
-  [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)), cada una con su color, como su mapa. Cada gráfico
-  tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar el ratón.
+  [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)), cada una con su color, como su mapa. El RBR, que
+  no tiene clases, es una tabla de sus estadísticos en cada región (media, mediana, percentiles 10 y 90, mínimo, máximo
+  y hectáreas). Cada gráfico tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar el ratón.
 - El método y las secciones del informe, las descargas (GeoTIFF, CSV, gráficos, PDF) y, en cada resultado, **cómo se
   calculó** («How it was computed»): la herramienta, la llamada equivalente en Python y sus argumentos.
 - Cómo citarlo y su licencia, y la descripción, los agradecimientos y los logos de MonitorEO-OBSNEV.
@@ -103,7 +104,7 @@ Cada resultado puede ser:
 
 y llevar `title`, `caption`, `palette` (los colores de la capa principal de un mapa, p. ej. `[8c510a, f2efe6, 01665e]`),
 `band` (la capa que se ve primero), `significance: false` (sin gris en las tendencias), `chart_title` y
-`chart_caption` (los del gráfico de `burn_severity`). Del informe se pueden dar también `question`, `keywords`,
+`chart_caption` (los del gráfico, o de la tabla del RBR, de `burn_severity`). Del informe se pueden dar también `question`, `keywords`,
 `license` y `thumbnail` (la imagen del catálogo; por defecto, el primer mapa).
 
 **Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:

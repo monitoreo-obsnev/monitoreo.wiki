@@ -36,8 +36,9 @@ analysis and year of the data, and searched by text. The filters stay in the add
   choose the years), the trends of each month (the significant ones in color), the trends of a single part of the year
   (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire:
   those of the USGS with the dNBR, or those of Miller and Thode (2007) with the RdNBR (see
-  [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)), each with its colour, as on its map.
-  Each chart has its table (**Show the table** / **Hide the table**), can be downloaded as PNG or SVG and shows the values when the mouse hovers over it.
+  [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)), each with its colour, as on its map. The RBR,
+  which has no classes, is a table of its statistics in each region (mean, median, percentiles 10 and 90, minimum,
+  maximum and hectares). Each chart has its table (**Show the table** / **Hide the table**), can be downloaded as PNG or SVG and shows the values when the mouse hovers over it.
 - The method and the sections of the report, the downloads (GeoTIFF, CSV, charts, PDF) and, in each result, **How it
   was computed**: the tool, the equivalent Python call and its arguments.
 - How to cite it and its license, and the description, the acknowledgements and the logos of MonitorEO-OBSNEV.
@@ -102,7 +103,7 @@ The texts can be written in the language you prefer (the viewer shows them as wr
 
 and can have `title`, `caption`, `palette` (the colors of the main layer of a map, e.g. `[8c510a, f2efe6, 01665e]`),
 `band` (the layer shown first), `significance: false` (no gray in the trends), `chart_title` and
-`chart_caption` (those of the chart of `burn_severity`). Of the report one can also give `question`, `keywords`,
+`chart_caption` (those of the chart, or of the table of the RBR, of `burn_severity`). Of the report one can also give `question`, `keywords`,
 `license` and `thumbnail` (the catalog image; by default, the first map).
 
 **License.** The data and maps of a report are published under the CC BY 4.0 license unless another is given in
