@@ -773,11 +773,11 @@ Un mapa es la variable resumida en el tiempo en cada píxel, con `metric` (por d
   `median`, `min`, `max`, `std`, `cv`, `pN`...). P. ej. `metric='max', temporal='annual', interannual='median'` es la
   mediana de los máximos anuales, y `metric='mean', temporal='annual', interannual='cv'`, cuánto cambia la media anual
   de un año a otro, en %.
+- `temporal='monthly'`: lo mismo con cada mes.
 
 Los mapas de una desviación típica o de un coeficiente de variación toman los colores de su propio rango (los
 percentiles 5 y 95 del mapa), no del de la variable; si Earth Engine no puede calcularlo, de 0 a 100 % el coeficiente
 de variación y de 0 a la mitad del rango de la variable la desviación típica.
-- `temporal='monthly'`: lo mismo con cada mes.
 
 Los mapas se obtienen de tres formas:
 

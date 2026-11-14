@@ -763,11 +763,11 @@ A map is the variable summarized over time at each pixel, with `metric` (the med
   `min`, `max`, `std`, `cv`, `pN`...). E.g. `metric='max', temporal='annual', interannual='median'` is the median of
   the annual maxima, and `metric='mean', temporal='annual', interannual='cv'`, how much the annual mean changes from
   year to year, in %.
+- `temporal='monthly'`: the same with each month.
 
 The maps of a standard deviation or a coefficient of variation take their colours from their own range (the
 percentiles 5 and 95 of the map), not from that of the variable; if Earth Engine cannot compute it, from 0 to 100 % the
 coefficient of variation and from 0 to half the range of the variable the standard deviation.
-- `temporal='monthly'`: the same with each month.
 
 Maps are obtained in three ways:
 
