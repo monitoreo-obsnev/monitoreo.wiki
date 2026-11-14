@@ -486,7 +486,7 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_pendiente.tif')   
 | `find_protected_areas(text, designation=None)` | Áreas protegidas de WDPA por nombre (`designation='ramsar'`: solo sitios Ramsar) | lista |
 | `find_admin_units(text, level=1, country=None)` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código | lista |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Serie temporal | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
-| `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Teselas del mapa | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` |
+| `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Teselas del mapa | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` (`None`, y el motivo en `thumbnail_error`, si Earth Engine no consigue hacer la vista previa PNG en 5 minutos: las teselas son el mapa) |
 | `rgb_map(...)`, `has_rgb(variable, sensor)` | Teselas del color verdadero de las mismas imágenes y píxeles que `map_layer`; si una variable lo tiene | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` o `False` |
 | `thumbnail(...)` | Vista previa del mapa | PNG (bytes) |
 | `composite_image(...)` | La imagen de Earth Engine del mapa | `(ee.Image, ee.FeatureCollection)` |

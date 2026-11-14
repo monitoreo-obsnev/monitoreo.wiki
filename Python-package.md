@@ -484,7 +484,7 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # it
 | `find_protected_areas(text, designation=None)` | Protected areas of WDPA by name (`designation='ramsar'`: only Ramsar sites) | list |
 | `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code | list |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Time series | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
-| `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Map tiles | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` |
+| `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Map tiles | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` (`None`, and the reason in `thumbnail_error`, if Earth Engine cannot make the PNG preview in 5 minutes: the tiles are the map) |
 | `rgb_map(...)`, `has_rgb(variable, sensor)` | Tiles of the true colour of the same images and pixels as `map_layer`; whether a variable has it | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` or `False` |
 | `thumbnail(...)` | Preview of the map | PNG (bytes) |
 | `composite_image(...)` | The Earth Engine image of the map | `(ee.Image, ee.FeatureCollection)` |
