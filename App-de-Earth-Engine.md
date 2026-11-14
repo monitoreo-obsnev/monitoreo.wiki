@@ -53,8 +53,8 @@ De arriba abajo:
 - **Area by class**: **Classes of** (clases de) un mapa de usos del suelo (**Map and year**), de la variable cortada en
   unos valores (**Breaks**, con las opciones de **Map**) o de su tendencia (con las de **Trends**); **Compute the
   areas** da un gráfico de barras, las hectáreas y el % de cada clase, y su CSV; con un mapa de usos del suelo, **Its
-changes to** (sus cambios hasta) otro año da las hectáreas de cada par de usos generales y la superficie que cambió (cada
-par de clases en el CSV). Ver
+changes to** (sus cambios hasta) otro año (dos años distintos: al marcarlo, el primero es el año anterior al otro) da
+las hectáreas de cada par de usos generales y la superficie que cambió (cada par de clases en el CSV). Ver
   [Conceptos](Conceptos#superficie-por-clase).
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make
   the animation**: reproduce los fotogramas en el panel de resultados, con los mismos colores en todos (los del mapa del

@@ -1019,7 +1019,8 @@ the class of each pixel in the first year and in the other (the same class: unch
 and % of each pair of classes and of each pair of broad land covers, the **changed** and **unchanged** area of each
 region (by class of the map: a change between two classes of the same broad land cover is a change too) and a
 **Sankey diagram** of the broad land covers, the first year on the left and the other on the right, each band as wide as
-its hectares, as the land cover change diagrams of geemap. Compare years of the same map: each map has its own classes
+its hectares, as the land cover change diagrams of geemap (of the first feature of the region, named in its title, when
+it has several). Compare years of the same map: each map has its own classes
 and its own errors, and some changes between years are changes of how the map was made, not of the land (CORINE 2006
 and 2018 classify some shrublands differently).
 
