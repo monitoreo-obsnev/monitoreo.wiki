@@ -153,7 +153,8 @@ monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --st
 
 `monitoreo stats` da los estadísticos del mapa de una variable (con las mismas opciones que `image`) en cada polígono
 de la región: `--stats`, separados por comas, cualquiera de `mean`, `median`, `min`, `max`, `std`, `cv` (coeficiente
-de variación, en %) y `pN`; por defecto `mean,std,cv,min,p5,p50,p95,max`. También de las capas fijas, sin fechas:
+de variación, en %) y `pN`; por defecto `mean,std,cv,min,p5,p50,p95,max` (con `--zones`, también `p25` y `p75`).
+También de las capas fijas, sin fechas:
 
 ```bash
 # cuánto cambia de un año a otro la precipitación anual (CV entre años, en %), en el parque

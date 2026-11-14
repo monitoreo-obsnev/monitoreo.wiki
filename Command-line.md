@@ -154,7 +154,8 @@ monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --st
 
 `monitoreo stats` gives the statistics of the map of a variable (with the same options as `image`) over each feature of
 the region: `--stats`, separated by commas, any of `mean`, `median`, `min`, `max`, `std`, `cv` (coefficient of
-variation, in %) and `pN`; by default `mean,std,cv,min,p5,p50,p95,max`. Also of the fixed layers, without dates:
+variation, in %) and `pN`; by default `mean,std,cv,min,p5,p50,p95,max` (with `--zones`, also `p25` and `p75`). Also of
+the fixed layers, without dates:
 
 ```bash
 # how much the annual precipitation changes from year to year (CV between years, in %), over the park

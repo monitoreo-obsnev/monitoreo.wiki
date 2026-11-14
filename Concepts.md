@@ -1028,10 +1028,13 @@ and 2018 classify some shrublands differently).
 How a variable changes with the altitude (the snow, the greenness or the temperature from the valley to the summits),
 as the zonal statistics by group and the transects of geemap (Wu, 2020):
 
-- **Statistics of each band**: the statistics of the map of a variable (e.g. the percentiles 25, 50 and 75) in each
-  **band** of another variable cut at some values: the elevation (`1500, 2000, 2500`: below 1500 m, 1500 to 2000 m, ...),
-  the slope or a bioclimatic variable of WorldClim; a variable with dates is aggregated over the period of the result.
-  Each band of each feature of the region has its row, with its pixels.
+- **Statistics of each band**: the statistics of the map of a variable (by default those of the statistics of a
+  region and the percentiles 25 and 75) in each **band** of another variable cut at some values: the elevation
+  (`1500, 2000, 2500`: below 1500 m, 1500 to 2000 m, ...), the slope or a bioclimatic variable of WorldClim; a variable
+  with dates is aggregated over the period of the result, or its own (`"period": [start, end]`). Each band of each
+  feature of the region has its row, with its pixels and its limits (`zone_from`, `zone_to`, in the unit of the
+  variable of the bands); the chart shows the median of each band with its percentiles 25 and 75 (or else 5 and 95, if
+  the statistics chosen have no 25 and 75).
 - **Profile along a line**: the map of a variable along a line (from the valley to the summit, across a fire, along a
   river), cut in segments of the same length (100 by default, at least a pixel of the data long): each segment gets the
   mean of the pixels it crosses (within half a pixel of it) and the mean **elevation** of the Copernicus DEM, so that
