@@ -823,14 +823,19 @@ It is `rgb_map` (tiles) and `download_rgb` (GeoTIFF) in [Python](Python-package#
 An animation shows how a variable changes over the period: **a frame per year, month or 16 days** (in Python, the
 command line, the MCP server, QGIS and R, also per day with images), each the metric of the images of its step on each
 pixel, as the map of that step. Every frame has **the same colours**, those of the map of the whole period (from its
-percentiles 5 and 95, or the minimum and maximum you give), so that the frames can be compared; the pixels of the region
-without data in a step (no images, or all of them left out by the filters) are **light grey**, and those outside the
-region white, with its outline in black. On each frame of the GIF are written its date, the title, the colour ramp with
-its unit and the credits of the data, and its README lists the date and the images of each frame. At most 120 frames:
-for long periods, a frame per year. The fixed layers (elevation, slope, WorldClim) have no animation.
+percentiles 5 and 95, or the minimum and maximum you give), so that the frames can be compared; with the metrics sum
+and count, which grow with the images, those of the median of the frames (the sum of the whole period would be that of
+all the frames, and every frame would get the first colour). The pixels of the region without data in a step (no
+images, or all of them left out by the filters) are **light grey**, and those outside the region white, with its
+outline in black. On each frame of the GIF are written its date, the title, the colour ramp with its unit and the
+credits of the data and of the region (all of them, in as many lines as they need), and its README lists the date and
+the images of each frame. At most 120 frames: for long periods, a frame per year. The fixed layers (elevation, slope,
+WorldClim) have no animation.
 
-Earth Engine computes the colours of each frame on the same grid (web Mercator) and they are joined in a GIF (with
-ffmpeg, also an MP4 video), as the timelapses of geemap (Wu, 2020).
+Earth Engine computes the colours of each frame on the same grid (web Mercator, with as many pixels on its longest side
+as the width or height of the frames) and they are joined in a GIF (with ffmpeg, also an MP4 video), as the timelapses
+of geemap (Wu, 2020). The data finer than those pixels are computed on them, and the coarser ones on their own pixels:
+the README gives that size (*Pixel size of the computation*), about 160 m for a region 100 km wide with 600 pixels.
 
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305

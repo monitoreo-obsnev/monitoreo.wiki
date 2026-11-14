@@ -52,8 +52,9 @@ De arriba abajo:
   (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)) y **Add to the map**.
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make
   the animation**: reproduce los fotogramas en el panel de resultados, con los mismos colores en todos (los del mapa del
-  periodo, en la leyenda) y la lista de sus fechas, y **Download the GIF** prepara un enlace para descargarlo (sin las
-  fechas escritas: el GIF de las demás herramientas las lleva). Ver [Conceptos](Conceptos#animaciones-timelapses).
+  periodo o, con la métrica **Count**, los de la mediana de los fotogramas, en la leyenda) y la lista de sus fechas, y
+  **Download the GIF** prepara un enlace para descargarlo (sin las fechas escritas: el GIF de las demás herramientas las
+  lleva). Ver [Conceptos](Conceptos#animaciones-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
 - Las métricas (del mapa, de cada paso y entre años) y el estadístico de la región son, para cualquier variable, la
