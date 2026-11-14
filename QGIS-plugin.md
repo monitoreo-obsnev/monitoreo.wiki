@@ -30,6 +30,8 @@ zip of the new version over the old one.
 
 From top to bottom:
 
+- **MonitorEO 0.3.31 · released 2026-11-13** (top left): the version of the plugin and the date it was released
+  (hovering over it, also that of the package `monitoreo` it carries).
 - **Suggest a change or report an error** (top right): a new issue on GitHub (public, with a GitHub account; you can
   paste screenshots and follow the answer) or the anonymous form (no account, name or email; screenshots as a link),
   both filled with the plugin and its version. See [Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change).

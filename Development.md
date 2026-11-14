@@ -317,7 +317,10 @@ gets a single version, after the last:
 1. A branch `release-<plugin version>` from an up-to-date `origin/main`, with a single commit that raises both
    versions by one patch step: the plugin's, `version=` in `qgis/monitoreo_qgis/metadata.txt`, and the package's, in
    `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION` (the three the same; see
-   [Python and R packages](#python-and-r-packages)). The same commit gives the version its lines in the changelog of
+   [Python and R packages](#python-and-r-packages)), and sets the date of today in `__released__` of
+   `src/monitoreo/__init__.py`, the one the tools show next to their version (the tests fail if it is not that of the
+   heading of the version), and takes them to the copy of the Earth Engine app with `python gee/build.py --about-only`
+   (without Earth Engine: `gee/catalog.js` and `gee/monitoreo_app.js`). The same commit gives the version its lines in the changelog of
    `README.md`: `### Unreleased` becomes the heading of the version,
    `### [v<plugin version>](https://github.com/monitoreo-obsnev/monitoreo/releases/tag/v<plugin version>) · <date> · package <package version>`,
    after checking its lines against what was merged since the last tag (`git log --oneline <tag>..origin/main`).

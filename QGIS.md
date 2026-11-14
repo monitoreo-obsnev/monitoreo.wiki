@@ -31,6 +31,8 @@ actualizar, instala el zip de la nueva versión encima.
 
 De arriba abajo:
 
+- **MonitorEO 0.3.31 · released 2026-11-13** (arriba a la izquierda): la versión del complemento y la fecha en que se
+  publicó (al dejar el ratón encima, también la del paquete `monitoreo` que lleva).
 - **Suggest a change or report an error** (arriba a la derecha): un issue nuevo en GitHub (público, con una cuenta de
   GitHub; puedes pegar pantallazos y seguir la respuesta) o el formulario anónimo (sin cuenta, nombre ni correo; los
   pantallazos, como enlace), los dos rellenos con el complemento y su versión. Ver

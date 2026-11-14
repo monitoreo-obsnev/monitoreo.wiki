@@ -16,6 +16,8 @@ Se abre en inglés; el botón **Español** / **English** (arriba a la derecha de
 
 De arriba abajo:
 
+- Bajo el subtítulo, la versión de MonitorEO de la app y la fecha en que se publicó, p. ej. **MonitorEO 0.3.41 ·
+  publicada el 2026-11-13**.
 - **Suggest a change or report an error** (Sugerir un cambio o informar de un error): muestra dos enlaces, un issue
   nuevo en GitHub (público, con una cuenta de GitHub; puedes pegar pantallazos) y el formulario anónimo (sin cuenta,
   nombre ni correo), los dos rellenos con la app y su versión.

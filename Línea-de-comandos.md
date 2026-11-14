@@ -333,7 +333,7 @@ monitoreo --project mi-proyecto-ee eecu --limit Contributor   # los de tu proyec
 monitoreo about                 # descripción y agradecimientos
 monitoreo mcp                   # servidor MCP (ver la página MCP)
 monitoreo assistant             # asistente para gestores, en su ventana (ver la página Asistente)
-monitoreo --version
+monitoreo --version             # la versión y la fecha en que se publicó: 0.3.41 (released 2026-11-13)
 ```
 
 `monitoreo eecu` dibuja una barra con la parte de tus EECU del mes gastada (con la cuenta compartida, tus research

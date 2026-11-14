@@ -332,7 +332,7 @@ monitoreo --project my-ee-project eecu --limit Contributor   # those of your pro
 monitoreo about                 # description and acknowledgements
 monitoreo mcp                   # MCP server (see the MCP server page)
 monitoreo assistant             # assistant for managers, in its own window (see the Assistant page)
-monitoreo --version
+monitoreo --version             # the version and the date it was released: 0.3.41 (released 2026-11-13)
 ```
 
 `monitoreo eecu` draws a bar with the part of your EECUs of the month spent (with the shared account, your research
