@@ -32,14 +32,19 @@ analysis and year of the data, and searched by text. The filters stay in the add
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
   be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
   original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel.
-- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; for the
-  changes of a land cover map, its Sankey diagram and the table of the pairs of classes.
-- **One chart per gradient**: the median of each elevation band with its percentiles 25 and 75 (`region_stats` with
-  `zones`), and a profile along a line over its elevation (`transect`).
+- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; of a region
+  with several features, one at a time, chosen in **Region** (those with the same name numbered: “Sierra Nevada (2)”);
+  for the changes of a land cover map, its Sankey diagram (of the first region, shown with its table) and the table of
+  the pairs of classes.
+- **One chart per gradient** (the type of analysis Gradients): the median of each elevation band with its percentiles
+  25 and 75 (`region_stats` with `zones`; without the median among the statistics chosen, the mean or else the first
+  of them; without the percentiles 25 and 75, those of 5 and 95 if they are there, or else no band: the legend says
+  which), and a profile along a line over its elevation (`transect`).
 - **One figure per figure of a map** (`map_figure`, or `map_layer` with `figure` of the MCP server and the assistant),
   with its file (PNG, PDF or SVG) to download.
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
-  on each frame, and its MP4 video to download if it was made.
+  on each frame, and its MP4 video to download if it was made (if it was deleted or moved, the animation is published
+  without it).
 - **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the
   left of a line that you move with **Line**, e.g. the reference period on the left and the other one on the right of a
   comparison, with the same colours.
