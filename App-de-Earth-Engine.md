@@ -66,7 +66,8 @@ par de clases en el CSV). Ver
   the animation**: reproduce los fotogramas en el panel de resultados, con los mismos colores en todos (los del mapa del
   periodo, en la leyenda) y la lista de sus fechas, y **Download the GIF** prepara un enlace para descargarlo (sin las
   fechas escritas: el GIF de las demás herramientas las lleva). Ver [Conceptos](Conceptos#animaciones-timelapses).
-- **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
+- **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
+  the year** (una línea por año, para comparar los años) y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
 - Las métricas (del mapa, de cada paso y entre años) y el estadístico de la región son, para cualquier variable, la
   media, mediana, mínimo, máximo, percentiles, desviación típica y **Coeficiente de variación (%)** (100 × desviación

@@ -59,6 +59,12 @@ monitoreo series NDVI --sensor Modis --region '{"wdpa_id": 389012}' --start 2023
     --step monthly --csv ndvi_donana.csv --png ndvi_donana.png
 ```
 
+With `--doy`, the chart has a line per year over the days of the year:
+
+```bash
+monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 --step 16-day --doy --png snow.png
+```
+
 ```
 region  date        value   n_pixels  n_images
 Doñana  2023-01-01  0.508   4082      2

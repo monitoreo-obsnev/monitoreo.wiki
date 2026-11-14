@@ -106,6 +106,12 @@ ts <- mo_time_series(sn, "NDVI", "Sentinel-2", "2022-01-01", "2023-12-31", step 
 head(ts, 3)
 ```
 
+`doy = TRUE` dibuja una línea por año sobre los días del año (con `chart`), y añade las columnas year y doy:
+
+```r
+mo_time_series(mo_wdpa(389011), "NDSI", "Modis", "2019-01-01", "2024-12-31", step = "16-day", doy = TRUE, chart = "snow.png")
+```
+
 ```
         date n_images n_pixels        region     value
 1 2022-01-01       30   346520 Sierra Nevada 0.3536522

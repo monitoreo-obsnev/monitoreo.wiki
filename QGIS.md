@@ -196,6 +196,10 @@ mismo grupo, debajo de su índice (p. ej. *NDVI Sentinel-2 · Jun 2021 · true c
 Controlador temporal, y todos los colores verdaderos de la serie se estiran como el primero, para poder comparar sus
 fechas. Las ventanas de las tendencias, las comparaciones y las severidades de incendios no tienen **Layer**.
 
+Con **Chart: a line per year, over the days of the year** (una línea por año) marcada (y un paso más corto que un año),
+la ventana de la serie tiene una línea por año de enero a diciembre, para comparar los años (ver
+[Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)).
+
 ### 6. Tendencias
 
 ¿Ha cambiado la vegetación del parque en los últimos 20 años, y en qué meses? Para series largas conviene MODIS

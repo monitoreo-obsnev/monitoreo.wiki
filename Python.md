@@ -96,6 +96,13 @@ ts = mo.time_series(sn, 'NDVI', 'Sentinel-2', '2022-01-01', '2023-12-31', step='
 ts['rows'][:2]
 ```
 
+Una línea por año sobre los días del año, para comparar los años (ver [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)):
+
+```python
+mo.time_series({'wdpa_id': 389011}, 'NDSI', 'Modis', '2019-01-01', '2024-12-31', step='16-day', doy=True,
+               chart='snow.png')
+```
+
 ```python
 [{'region': 'Sierra Nevada', 'date': '2022-01-01', 'value': 0.3537, 'n_pixels': 346520, 'n_images': 30},
  {'region': 'Sierra Nevada', 'date': '2022-02-01', 'value': 0.4036, 'n_pixels': 298880, 'n_images': 29}]

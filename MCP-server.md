@@ -233,7 +233,7 @@ month, in mm; then `time_series`, region `{"wdpa_id": 389011}`, `collection` `ID
 | `community_themes`, `community_datasets` | Themes and datasets of the GEE Community Catalog, with their ID (from the copy of its index: without Earth Engine) |
 | `find_protected_areas` | WDPA protected areas by name, with their ID (`designation` `ramsar`: only Ramsar sites) |
 | `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code |
-| `time_series` | Time series (table, CSV and chart) |
+| `time_series` | Time series (table, CSV and chart; with `doy`, a line per year over the days of the year) |
 | `map_layer` | Map: tile URL and preview; with `figure: true`, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits) |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles) |
 | `download_image` | Map as GeoTIFF on the computer |

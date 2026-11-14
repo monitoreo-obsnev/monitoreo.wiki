@@ -62,7 +62,8 @@ hectares of each pair of broad land covers and the changed area (each pair of cl
   **Make the animation**: it plays the frames in the panel of results, with the same colours in every frame (those of
   the map of the period, in the legend) and the list of their dates, and **Download the GIF** prepares a link to it
   (without the dates written on it: the GIF of the other tools has them). See [Concepts](Concepts#animations-timelapses).
-- **Time series**: **Step**, **Metric of each step**, **Statistic of the region** and **Compute the time series**. With
+- **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
+  the year** (to compare the years) and **Compute the time series**. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
 - The metrics (of the map, of each step and between years) and the statistic of the region are, for any variable, the
   mean, median, minimum, maximum, percentiles, standard deviation and **Coefficient of variation (%)** (100 × standard

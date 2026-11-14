@@ -192,6 +192,10 @@ group, under its index (e.g. *NDVI Sentinel-2 · Jun 2021 · true colour*), with
 Controller, and all the true colours of the series are stretched as the first one, so that its dates can be compared.
 The windows of the trends, comparisons and burn severities have no **Layer**.
 
+With **Chart: a line per year, over the days of the year** checked (and a step shorter than a year), the window of the
+series has a line per year from January to December, to compare the years (see
+[Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)).
+
 ### 6. Trends
 
 Has the vegetation of the park changed in the last 20 years, and in which months? For long series MODIS is advisable

@@ -764,6 +764,15 @@ mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2020-01-01', '2020-12-31',
 m) para que la mayor tenga alrededor de un millón de píxeles: el Parque Nacional de Sierra Nevada con Sentinel-2 se
 calcula con píxeles de 50 m. Se puede fijar con `scale` (metros).
 
+### Una línea por año sobre los días del año
+
+Una serie temporal de varios años se puede dibujar con **una línea por año** sobre los días del año (de enero a
+diciembre), para comparar los años de un vistazo: cuándo llega y se va la nieve, qué verde está cada primavera, qué
+verano fue el más caluroso. El año más reciente es la línea más oscura y gruesa, como los gráficos por día del año de
+geemap (Wu, 2020); el CSV tiene el **año** y el **día del año** (1-366) del primer día de cada paso. Necesita un paso
+más corto que un año (16 días, un mes o un día con imágenes). Cada línea es un año natural, así que una temporada que
+cruza el año nuevo (la nieve de octubre a mayo) queda partida entre dos líneas.
+
 ## Mapas: agregación en el tiempo
 
 Un mapa es la variable resumida en el tiempo en cada píxel, con `metric` (por defecto la mediana) y:

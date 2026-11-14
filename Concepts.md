@@ -754,6 +754,15 @@ mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2020-01-01', '2020-12-31',
 so that the largest has about a million pixels: the Sierra Nevada National Park with Sentinel-2 is computed with 50 m
 pixels. It can be set with `scale` (meters).
 
+### A line per year over the days of the year
+
+A time series of several years can be drawn with **a line per year** over the days of the year (from January to
+December), to compare the years at a glance: when the snow comes and goes, how green each spring is, which summer was
+the hottest. The newest year is the darkest and thickest line, as the day-of-year charts of geemap (Wu, 2020); the CSV
+has the **year** and the **day of the year** (1-366) of the first day of each step. It needs a step shorter than a
+year (16 days, a month or a day with images). Each line is a calendar year, so a season that crosses the new year (the
+snow of October to May) is split between two lines.
+
 ## Maps: aggregation over time
 
 A map is the variable summarized over time at each pixel, with `metric` (the median by default) and:
