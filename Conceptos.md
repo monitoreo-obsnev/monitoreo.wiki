@@ -870,7 +870,8 @@ de 200 píxeles, en blanco a sus lados, para que quepan sus textos. Como mucho 1
 fotograma por año. Las capas fijas (elevación, pendiente, WorldClim) no tienen animación.
 
 Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator, con tantos píxeles en su lado más
-largo como el ancho o el alto de los fotogramas) y se unen en un GIF (con ffmpeg, también un vídeo MP4), como los
+largo como el ancho o el alto de los fotogramas) y se unen en un GIF de un fotograma por segundo (`fps`; con ffmpeg, también un vídeo MP4: sin él, el GIF y una nota
+que dice por qué), como los
 timelapses de geemap (Wu, 2020). Los datos más finos que esos píxeles se calculan en ellos, y los más gruesos en sus
 propios píxeles: el README da ese tamaño (*Pixel size of the computation*), unos 160 m para una región de 100 km de
 ancho con 600 píxeles.

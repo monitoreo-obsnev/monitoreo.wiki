@@ -144,7 +144,7 @@ nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
 
 ## Animación (timelapse)
 
-Un GIF (o, con ffmpeg, un MP4) con un fotograma por año, mes, 16 días o día con imágenes (`--step`), cada uno con su
+Un GIF (o, con ffmpeg, un MP4; sin él, el GIF) de un fotograma por segundo (`--fps`) con un fotograma por año, mes, 16 días o día con imágenes (`--step`), cada uno con su
 fecha, los mismos colores en todos (`--vmin`, `--vmax`; por defecto los del mapa del periodo o, con `--metric sum` o
 `count`, los de la mediana de los fotogramas) y su README (ver [Conceptos](Conceptos#animaciones-timelapses)):
 

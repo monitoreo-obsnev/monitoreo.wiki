@@ -857,7 +857,8 @@ around it, so that its texts fit. At most 120 frames: for long periods, a frame 
 slope, WorldClim) have no animation.
 
 Earth Engine computes the colours of each frame on the same grid (web Mercator, with as many pixels on its longest side
-as the width or height of the frames) and they are joined in a GIF (with ffmpeg, also an MP4 video), as the timelapses
+as the width or height of the frames) and they are joined in a GIF of a frame per second (`fps`; with ffmpeg, also an MP4 video: without it, the GIF and a
+note that says why), as the timelapses
 of geemap (Wu, 2020). The data finer than those pixels are computed on them, and the coarser ones on their own pixels:
 the README gives that size (*Pixel size of the computation*), about 160 m for a region 100 km wide with 600 pixels.
 

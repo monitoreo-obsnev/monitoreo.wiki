@@ -312,7 +312,7 @@ layer) and **Profile along the line** gives the map and the elevation along its 
 ### 12. Animation (timelapse)
 
 The group **Animation (timelapse)** makes a GIF of the variable over the region and the period, with **A frame per**
-year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second): **Make the
+year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second, 1 by default): **Make the
 animation** opens a window that plays it, with the date, the first day and the images of each frame, and **Save GIF…**
 saves it with its README. Every frame has the same colours (those of the map of the whole period) and its date, title,
 colour ramp and credits written on it; the pixels without data in a frame are light grey. It takes some minutes (Earth

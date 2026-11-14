@@ -318,7 +318,7 @@ primera). Ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
 
 El grupo **Animation (timelapse)** hace un GIF de la variable sobre la región y el periodo, con **A frame per** (un
 fotograma por) año, mes, 16 días o día con imágenes, la **Metric of each frame** (métrica de cada fotograma) y su
-**Speed** (fotogramas por segundo): **Make the animation** abre una ventana que lo reproduce, con la fecha, el primer
+**Speed** (fotogramas por segundo, 1 por defecto): **Make the animation** abre una ventana que lo reproduce, con la fecha, el primer
 día y las imágenes de cada fotograma, y **Save GIF…** lo guarda con su README. Todos los fotogramas tienen los mismos
 colores (los del mapa de todo el periodo) y su fecha, título, escala de colores y créditos escritos; los píxeles sin
 datos en un fotograma quedan en gris claro. Tarda unos minutos (Earth Engine calcula cada fotograma), como mucho 120
