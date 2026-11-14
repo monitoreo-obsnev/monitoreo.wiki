@@ -322,7 +322,8 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
    en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION` (las tres iguales; ver
    [Paquetes de Python y R](#paquetes-de-python-y-r)), y pone la fecha de hoy en `__released__` de
    `src/monitoreo/__init__.py`, la que las herramientas muestran junto a su versión (las pruebas fallan si no es la del
-   título de la versión). El mismo commit da a la versión sus líneas en el registro de
+   título de la versión), y las lleva a la copia de la app de Earth Engine con `python gee/build.py --about-only`
+   (sin Earth Engine: `gee/catalog.js` y `gee/monitoreo_app.js`). El mismo commit da a la versión sus líneas en el registro de
    cambios del `README.md`: `### Unreleased` pasa a ser el título de la versión,
    `### [v<versión del complemento>](https://github.com/monitoreo-obsnev/monitoreo/releases/tag/v<versión del complemento>) · <fecha> · package <versión del paquete>`,
    tras comprobar sus líneas frente a lo fusionado desde la última etiqueta (`git log --oneline <etiqueta>..origin/main`).
