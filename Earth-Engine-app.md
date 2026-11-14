@@ -61,6 +61,11 @@ From top to bottom:
   goes about one year after the fire, in the same season as the period before. Only with the RdNBR, **Sensor** also
   offers **MODIS Terra (500 m)** (since 2000) and **MODIS Aqua (500 m)** (since July 2002), for large fires, with
   approximate classes.
+  Under each result, **Perimeter of the burned area**: **Compute the perimeter** draws the outline of the burned
+  polygons (from the value of **Burned from**, empty for that of the classes of the index; the RBR needs it; without
+  the patches and islands of less than **smallest** ha), gives their hectares, links to download it as GeoJSON or KML
+  and **Use as the region**, which makes it the region of the next analyses (see
+  [Concepts](Concepts#perimeter-of-the-burned-area)).
 - **About MonitorEO**: funding, **How to cite** and links.
 
 The results appear in a panel to the right of the map: the chart, the table and the buttons **Download CSV** and

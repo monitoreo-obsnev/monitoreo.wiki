@@ -286,6 +286,17 @@ in the same time of the year as the period before. Only the RdNBR is also comput
 500 m, approximate classes): Terra (`MODIS/061/MOD09GA`) by default, or Aqua with `collection = "MODIS/061/MYD09GA"`.
 The attribute `legend` has the classes with the colours of their maps, to draw the band `severity` of the GeoTIFF.
 
+With `perimeter`, also the **perimeter of the burned area** in a file of polygons, to use it as the region of
+another analysis (see [Concepts](Concepts#perimeter-of-the-burned-area)); `burned_min` and `min_ha` as in Python:
+
+```r
+p <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2023-09-15", "2023-11-30",
+                      perimeter = "perimeter.gpkg")   # dNBR >= 0.1, without patches nor islands of less than 1 ha
+attr(p, "perimeter_ha")                               # hectares of each polygon of the region
+burned <- sf::read_sf("perimeter.gpkg")
+ndvi <- mo_time_series(mo_sf(burned, "region"), "NDVI", "Sentinel-2", "2023-09-01", "2025-08-31")
+```
+
 ## 8. Exports and recipes
 
 ```r

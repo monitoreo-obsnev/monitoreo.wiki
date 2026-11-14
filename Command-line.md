@@ -228,6 +228,19 @@ with `--index RBR`; `Landsat`, 30 m since 1984, for older fires; `Modis`, 500 m 
 `--metric` (`median` by default), `--resolution` (pixel in metres), `--where` (only the pixels that pass conditions,
 computed over the period before the fire; see [Concepts](Concepts#filtering-the-study-area)), `--csv` and `--out`.
 
+With `--perimeter`, also the **perimeter of the burned area** in a file of polygons (`.gpkg`, `.geojson` or `.shp`),
+with its hectares on the screen, to use it as the region of another analysis (see
+[Concepts](Concepts#perimeter-of-the-burned-area)). `--burned-min` is the value of the index from which a pixel is
+burned (by default, dNBR 0.1 or RdNBR 0.069; needed with `--index RBR`) and `--min-ha`, the smallest burned patch and
+unburned island (1 ha by default):
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2023-09-15 --other-end 2023-11-30 --perimeter perimeter.gpkg --min-ha 2
+monitoreo series NDVI --sensor Sentinel-2 --region '{"file": "perimeter.gpkg", "name_field": "region"}' \
+    --start 2023-09-01 --end 2025-08-31
+```
+
 ## Other Earth Engine data, by its ID
 
 `series`, `image`, `trend` and `compare` also compute any image or collection of images of Earth Engine by its ID,

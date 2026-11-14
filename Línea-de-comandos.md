@@ -230,6 +230,19 @@ defecto, o `MODIS/061/MYD09GA`, Aqua), `--metric` (`median` por defecto), `--res
 (solo los píxeles que cumplen unas condiciones, calculadas sobre el periodo antes del incendio; ver
 [Conceptos](Conceptos#filtrar-el-área-de-estudio)), `--csv` y `--out`.
 
+Con `--perimeter`, también el **perímetro de la superficie quemada** en un fichero de polígonos (`.gpkg`, `.geojson`
+o `.shp`), con sus hectáreas en pantalla, para usarlo como región de otro análisis (ver
+[Conceptos](Conceptos#perímetro-de-la-superficie-quemada)). `--burned-min` es el valor del índice desde el que un
+píxel está quemado (por defecto, dNBR 0,1 o RdNBR 0,069; obligatorio con `--index RBR`) y `--min-ha`, el parche quemado
+y la isla sin quemar más pequeños (1 ha por defecto):
+
+```bash
+monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-14 \
+    --other-start 2023-09-15 --other-end 2023-11-30 --perimeter perimetro.gpkg --min-ha 2
+monitoreo series NDVI --sensor Sentinel-2 --region '{"file": "perimetro.gpkg", "name_field": "region"}' \
+    --start 2023-09-01 --end 2025-08-31
+```
+
 ## Otros datos de Earth Engine, por su ID
 
 `series`, `image`, `trend` y `compare` calculan también cualquier imagen o colección de imágenes de Earth Engine por su

@@ -268,6 +268,15 @@ Only with this index, **Sensor** also offers **MODIS Terra (500 m)** (since 2000
 July 2002), for large fires or when clouds leave few images of the others; with MODIS the classes are approximate,
 as a pixel of 500 m mixes burned and unburned land. Back to the dNBR or the RBR, MODIS is no longer offered.
 
+With **Perimeter** > **polygons of the burned area** (checked by default), the result also adds the **perimeter
+of the burned area**: a layer of polygons with only their outline, over that of the severity, with the hectares of
+each polygon of the region in the window of the result and **Save perimeter…** to save it as a GeoPackage. Choose it
+in **Region** > **Layer** to compute other analyses inside the fire (e.g. the series of the NDVI of the years after
+it). **Burned from** is the value of the index from which a pixel is burned (empty: that of its classes, dNBR 0.1 or
+RdNBR 0.069; with the RBR it has to be written) and **smallest**, the smallest burned patch that is kept and the
+smallest unburned island that stays as a hole (1 ha by default). See
+[Concepts](Concepts#perimeter-of-the-burned-area).
+
 ## Earth Engine data by its ID
 
 The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Terrain**, compute any

@@ -1072,6 +1072,33 @@ RdNBR = dNBR / √|NBR antes|, con |NBR antes| de al menos 0,001
 - Con **MODIS** (500 m), las clases son **aproximadas**: los píxeles mezclan tierra quemada y sin quemar, su RdNBR es
   menos extremo y los incendios pequeños se pierden.
 
+### Perímetro de la superficie quemada
+
+Con la severidad de un incendio (dNBR, RBR o RdNBR), `burn_severity` puede dar también el **perímetro de la superficie
+quemada como polígonos**, para descargarlo o para usarlo como **área de estudio de otros análisis**: por ejemplo, la
+serie del NDVI de los años después del incendio solo dentro de lo que ardió. Se pide con `perimeter` (el fichero que
+escribir) en Python y R, `--perimeter` en la línea de comandos, `perimeter: true` en el servidor MCP y el asistente,
+la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la app de Earth Engine.
+
+- **Qué píxeles están quemados**: los de un índice de al menos `burned_min`. Por defecto, el valor desde el que sus
+  clases dicen quemado: **dNBR ≥ 0,1** (severidad baja y más, USGS) o **RdNBR ≥ 0,069** (con cambio, Miller y Thode
+  2007). El **RBR no tiene clases**: hay que dar el valor (p. ej. 0,1). Se puede dar otro valor con cualquier índice,
+  p. ej. dNBR 0,27 para el perímetro de la severidad moderada y alta.
+- **Parches e islas**: los píxeles quemados que se tocan, aunque sea por una esquina, forman un parche. Se quitan los
+  **parches de menos de `min_ha`** (1 ha por defecto: píxeles sueltos de cosechas o nubes que quedaron) y se rellenan
+  las **islas sin quemar de menos de `min_ha`** dentro de ellos; las islas más grandes quedan como huecos. Con
+  `min_ha=0`, todos los píxeles y todas las islas.
+- **Qué da**: un fichero de polígonos (`.gpkg`, `.geojson` o `.shp`; en la app, GeoJSON o KML) en EPSG:4326, con un
+  **MultiPolygon por cada polígono de la región** y sus campos `region`, `ha` (su superficie, calculada sobre la malla
+  de los píxeles), `patches` (sus parches), `index`, `burned_min`, `min_ha`, `sensor`, `before` y `after`; y, en la
+  respuesta, `perimeter`, `perimeter_ha` y `perimeter_patches`. Su README explica cada campo, con su unidad en UDUNITS.
+- **Como región**: `{'file': 'perimetro.gpkg', 'name_field': 'region'}` en Python, la línea de comandos y el
+  servidor MCP; `mo_sf(sf::read_sf("perimetro.gpkg"), "region")` en R; la capa del perímetro en **Region** > **Layer**
+  en QGIS; **Use as the region** en la app; y, en el asistente, el área de estudio `burned_area_<n>` que crea solo.
+- Es un perímetro **de la imagen**, no de campo: sigue los bordes de los píxeles (10 m con Sentinel-2, 30 m con
+  Landsat, 500 m con MODIS) y los filtros de píxeles y las condiciones de **Only the pixels where** dejan huecos donde
+  no hay datos (los de menos de `min_ha`, rellenos).
+
 ## Ficheros que se generan
 
 - **CSV**: una fila por región y paso (series), por región y parte del año (tendencias y comparaciones), con las

@@ -305,6 +305,9 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
 - *"Burn severity of the August 2023 fire in Teide National Park with the Sentinel-2 RdNBR and the classes of Miller
   and Thode"* (one year after the fire, in the same season; see
   [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007))
+- *"Burn severity of the August 2023 fire in Teide and its perimeter; then, the NDVI of the next two years inside
+  what burned"* (the perimeter stays as the study area `burned_area_<n>`, in **Study areas**, and its GeoPackage in
+  the card of the result; see [Concepts](Concepts#perimeter-of-the-burned-area))
 - *"Replicate the analysis of the 2023 monitoring report in the study area parcelas"* (with the report uploaded with
   **Upload documents**; see [Your documents](#your-documents-reports-and-tables))
 

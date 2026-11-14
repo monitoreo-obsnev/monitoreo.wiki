@@ -285,6 +285,18 @@ incendio y en la misma época que el periodo antes. Solo el RdNBR se calcula tam
 500 m, clases aproximadas): Terra (`MODIS/061/MOD09GA`) por defecto, o Aqua con `collection = "MODIS/061/MYD09GA"`.
 El atributo `legend` tiene las clases con los colores de sus mapas, para dibujar la banda `severity` del GeoTIFF.
 
+Con `perimeter`, también el **perímetro de la superficie quemada** en un fichero de polígonos, para usarlo como región
+de otro análisis (ver [Conceptos](Conceptos#perímetro-de-la-superficie-quemada)); `burned_min` y `min_ha` como en
+Python:
+
+```r
+p <- mo_burn_severity(mo_wdpa(389013), "2023-05-15", "2023-08-14", "2023-09-15", "2023-11-30",
+                      perimeter = "perimetro.gpkg")   # dNBR >= 0,1, sin parches ni islas de menos de 1 ha
+attr(p, "perimeter_ha")                               # hectáreas de cada polígono de la región
+quemado <- sf::read_sf("perimetro.gpkg")
+ndvi <- mo_time_series(mo_sf(quemado, "region"), "NDVI", "Sentinel-2", "2023-09-01", "2025-08-31")
+```
+
 ## 8. Exportaciones y recetas
 
 ```r

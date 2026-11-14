@@ -272,6 +272,15 @@ un año después, en la misma época del año que el periodo antes (para el ince
 MODIS las clases son aproximadas, porque un píxel de 500 m mezcla tierra quemada y sin quemar. Al volver al dNBR o
 al RBR, MODIS deja de ofrecerse.
 
+Con **Perimeter** > **polygons of the burned area** (marcada por defecto), el resultado añade también el
+**perímetro de la superficie quemada**: una capa de polígonos con solo su contorno, sobre la de la severidad, con las
+hectáreas de cada polígono de la región en la ventana del resultado y **Save perimeter…** para guardarla en
+GeoPackage. Elígela en **Region** > **Layer** para calcular otros análisis dentro del incendio (p. ej. la serie del
+NDVI de los años después). **Burned from** es el valor del índice desde el que un píxel está quemado (vacío: el de sus
+clases, dNBR 0,1 o RdNBR 0,069; con el RBR hay que escribirlo) y **smallest**, el parche quemado más pequeño que se
+guarda y la isla sin quemar más pequeña que queda como hueco (1 ha por defecto). Ver
+[Conceptos](Conceptos#perímetro-de-la-superficie-quemada).
+
 ## Datos de Earth Engine por su ID
 
 Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**, en **Theme** después de **Terrain**, calculan

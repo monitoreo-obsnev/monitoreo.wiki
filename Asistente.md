@@ -309,6 +309,9 @@ Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o 
 - *"Severidad del incendio de agosto de 2023 en el Parque Nacional del Teide con el RdNBR de Sentinel-2 y las clases de
   Miller y Thode"* (un año después del incendio, en la misma época; ver
   [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007))
+- *"Severidad del incendio de agosto de 2023 en el Teide y su perímetro; después, el NDVI de los dos años siguientes
+  dentro de lo quemado"* (el perímetro queda como área de estudio `burned_area_<n>`, en **Study areas**, y su
+  GeoPackage en la tarjeta del resultado; ver [Conceptos](Conceptos#perímetro-de-la-superficie-quemada))
 - *"Replica el análisis del informe de seguimiento 2023 en el área de estudio parcelas"* (con el informe subido con
   **Upload documents**; ver [Tus documentos](#tus-documentos-informes-y-tablas))
 

@@ -1057,6 +1057,35 @@ RdNBR = dNBR / √|NBR before|, with |NBR before| of at least 0.001
 - With **MODIS** (500 m), the classes are **approximate**: the pixels mix burned and unburned land, their RdNBR is
   less extreme and small fires are missed.
 
+### Perimeter of the burned area
+
+With the burn severity of a fire (dNBR, RBR or RdNBR), `burn_severity` can also give the **perimeter of the burned
+area as polygons**, to download it or to use it as the **study area of other analyses**: for example, the series of
+the NDVI of the years after the fire only inside what burned. It is asked for with `perimeter` (the file to write) in
+Python and R, `--perimeter` in the command line, `perimeter: true` in the MCP server and the assistant, the box
+**Perimeter** in the QGIS plugin and **Compute the perimeter** in the Earth Engine app.
+
+- **Which pixels are burned**: those of an index of at least `burned_min`. By default, the value from which its
+  classes say burned: **dNBR ≥ 0.1** (low severity and above, USGS) or **RdNBR ≥ 0.069** (changed, Miller and Thode
+  2007). The **RBR has no classes**: the value has to be given (e.g. 0.1). Another value can be given with any index,
+  e.g. dNBR 0.27 for the perimeter of the moderate and high severity.
+- **Patches and islands**: the burned pixels that touch, even by a corner, make a patch. The **patches of less than
+  `min_ha`** (1 ha by default: isolated pixels of harvests or clouds left) are left out, and the **unburned islands of
+  less than `min_ha`** inside them filled; the bigger islands stay as holes. With `min_ha=0`, every pixel and every
+  island.
+- **What it gives**: a file of polygons (`.gpkg`, `.geojson` or `.shp`; in the app, GeoJSON or KML) in EPSG:4326,
+  with a **MultiPolygon for each polygon of the region** and its fields `region`, `ha` (its area, computed on the grid
+  of the pixels), `patches` (its patches), `index`, `burned_min`, `min_ha`, `sensor`, `before` and `after`; and, in
+  the answer, `perimeter`, `perimeter_ha` and `perimeter_patches`. Its README explains each field, with its unit in
+  UDUNITS.
+- **As a region**: `{'file': 'perimeter.gpkg', 'name_field': 'region'}` in Python, the command line and the MCP
+  server; `mo_sf(sf::read_sf("perimeter.gpkg"), "region")` in R; the layer of the perimeter in **Region** > **Layer**
+  in QGIS; **Use as the region** in the app; and, in the assistant, the study area `burned_area_<n>` that it makes by
+  itself.
+- It is a perimeter **of the image**, not of the field: it follows the edges of the pixels (10 m with Sentinel-2, 30 m
+  with Landsat, 500 m with MODIS), and the pixel filters and the conditions of **Only the pixels where** leave holes
+  where there are no data (those of less than `min_ha`, filled).
+
 ## Files that are generated
 
 - **CSV**: one row per region and step (time series), per region and part of the year (trends and comparisons), with the

@@ -338,6 +338,20 @@ un año tras el incendio, en la misma época que el periodo antes. Solo el RdNBR
 (`sensor='Modis'`, 500 m, clases aproximadas): Terra (`MODIS/061/MOD09GA`) por defecto, o Aqua con
 `collection='MODIS/061/MYD09GA'`.
 
+Con `perimeter`, también el **perímetro de la superficie quemada** en un fichero de polígonos (`.gpkg`, `.geojson` o
+`.shp`), para usarlo como región de otro análisis (ver [Conceptos](Conceptos#perímetro-de-la-superficie-quemada)):
+
+```python
+s = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14', '2023-09-15', '2023-11-30',
+                     perimeter='perimetro.gpkg')  # dNBR >= 0,1, sin parches ni islas de menos de 1 ha
+s['perimeter_ha']                                 # hectáreas de cada polígono de la región
+quemado = {'file': 'perimetro.gpkg', 'name_field': 'region'}
+ndvi = mo.time_series(quemado, 'NDVI', 'Sentinel-2', '2023-09-01', '2025-08-31')  # la recuperación, dentro
+```
+
+`burned_min` cambia el valor desde el que un píxel está quemado (obligatorio con `index='RBR'`, que no tiene clases) y
+`min_ha`, el parche y la isla más pequeños (`min_ha=0`: todos los píxeles).
+
 ## 10. Leer los GeoTIFF
 
 Con GDAL (viene en el entorno de conda) o rasterio:

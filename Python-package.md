@@ -337,6 +337,20 @@ period after one year after the fire, in the same time of the year as the period
 computed with MODIS (`sensor='Modis'`, 500 m, approximate classes): Terra (`MODIS/061/MOD09GA`) by default, or Aqua
 with `collection='MODIS/061/MYD09GA'`.
 
+With `perimeter`, also the **perimeter of the burned area** in a file of polygons (`.gpkg`, `.geojson` or `.shp`),
+to use it as the region of another analysis (see [Concepts](Concepts#perimeter-of-the-burned-area)):
+
+```python
+s = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14', '2023-09-15', '2023-11-30',
+                     perimeter='perimeter.gpkg')  # dNBR >= 0.1, without patches nor islands of less than 1 ha
+s['perimeter_ha']                                 # hectares of each polygon of the region
+burned = {'file': 'perimeter.gpkg', 'name_field': 'region'}
+ndvi = mo.time_series(burned, 'NDVI', 'Sentinel-2', '2023-09-01', '2025-08-31')  # the recovery, inside it
+```
+
+`burned_min` changes the value from which a pixel is burned (needed with `index='RBR'`, which has no classes) and
+`min_ha`, the smallest patch and island (`min_ha=0`: every pixel).
+
 ## 10. Read the GeoTIFF files
 
 With GDAL (it comes in the conda environment) or rasterio:
