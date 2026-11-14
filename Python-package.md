@@ -258,8 +258,9 @@ variable cut at some values, or of its trend on each pixel:
 
 ```python
 a = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2018, csv='corine.csv', chart='corine.png')
-a['rows'][0]        # {'region': ..., 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
-a['by_landcover']   # the hectares of each broad land cover
+next(r for r in a['rows'] if r['class'] == 311)  # its row (rows: every class of the map, by code, also with 0 ha):
+# {'region': ..., 'map': 'CORINE Land Cover', 'year': 2018, 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
+a['by_landcover']   # the hectares of each broad land cover in each feature
 # its changes from 2006 to 2018: each pair of classes, the changed area and a Sankey diagram
 c = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2006, other_year=2018, chart='sankey.png')
 c['changed_ha'], c['unchanged_ha'], c['by_landcover'][:3]
@@ -566,10 +567,11 @@ mo.find_datasets('soil moisture', start='2020-01-01', end='2020-12-31', bbox=[-3
 
 In Jupyter or Google Colab, `monitoreo.notebook` puts the maps of MonitorEO on the interactive maps of
 [geemap](https://geemap.org) (Wu, 2020), with the colour ramp of the variable and its unit, the outline of the region
-and the credits of the data. Install the extra `notebook` (geemap):
+and the credits of the data. Install MonitorEO with the extra `notebook` (geemap) or, with MonitorEO already installed,
+just geemap (`pip install geemap`):
 
 ```bash
-pip install "monitoreo[notebook]"
+pip install "monitoreo[notebook] @ https://github.com/monitoreo-obsnev/monitoreo/archive/refs/heads/main.zip"
 ```
 
 ```python

@@ -330,7 +330,8 @@ answered, and proposes the request that does it with MonitorEO, fitted to your a
 
 If you ask for something the assistant does not do, it tells you which MonitorEO tool does it, with its manual:
 computations that repeat by themselves or of many regions at once, the [Python package](Python-package) or the
-[command line](Command-line); editing layers or making maps to print, the [QGIS plugin](QGIS-plugin); working in R, the
+[command line](Command-line); editing layers or composing print layouts, the [QGIS plugin](QGIS-plugin) (a map to print
+or for a report, the assistant makes it itself: see [Figures for a report](#figures-for-a-report)); working in R, the
 [R package](R-package); using it without installing anything, the [Earth Engine app](Earth-Engine-app); publishing
 reports, the [results viewer](Results-viewer).
 
@@ -537,13 +538,17 @@ Ask for an animation of a variable («an animation of the NDVI of the park, a fr
 assistant makes a GIF with a frame per year (or month) with its date, the same colours in every frame and the credits
 of the data (`timelapse`; see [Concepts](Concepts#animations-timelapses)). The result plays it, with its README and
 its last frame in the report.
+
 ### Comparing maps and going through the dates
 
 Under the selector **Date** of a map with dates, a **slider** goes through them, and **▶ Play** shows them one after
 another (each map is prepared in Google Earth Engine the first time, so the first pass is slower). Under the map,
 **Compare with** puts another map (another result, or another date of the map shown) on the **left of a line** that you
 move with the slider next to it: e.g. the summer of 2019 against that of 2023, or the map of a variable against that of
-another one.
+another one. **Opacity** changes both maps. With **Query pixel**, a click on the left of the line gives the value of the
+map compared («on the map on the left»), and on the right that of the map shown. If the date compared becomes the one
+shown (with the slider or **▶ Play**), the comparison is removed. If the map of a date cannot be prepared, **▶ Play**
+stops there and says so.
 
 ### Figures for a report
 

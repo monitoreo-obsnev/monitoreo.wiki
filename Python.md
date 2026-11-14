@@ -258,8 +258,9 @@ año, del mapa de una variable cortado en unos valores, o de su tendencia en cad
 
 ```python
 a = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2018, csv='corine.csv', chart='corine.png')
-a['rows'][0]        # {'region': ..., 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
-a['by_landcover']   # las hectáreas de cada uso del suelo general
+next(r for r in a['rows'] if r['class'] == 311)  # su fila (rows: cada clase del mapa, por código, también con 0 ha):
+# {'region': ..., 'map': 'CORINE Land Cover', 'year': 2018, 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
+a['by_landcover']   # las hectáreas de cada uso del suelo general en cada polígono
 # sus cambios de 2006 a 2018: cada par de clases, la superficie que cambió y un diagrama de Sankey
 c = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2006, other_year=2018, chart='sankey.png')
 c['changed_ha'], c['unchanged_ha'], c['by_landcover'][:3]
@@ -568,10 +569,11 @@ mo.find_datasets('soil moisture', start='2020-01-01', end='2020-12-31', bbox=[-3
 
 En Jupyter o Google Colab, `monitoreo.notebook` pone los mapas de MonitorEO sobre los mapas interactivos de
 [geemap](https://geemap.org) (Wu, 2020), con la escala de colores de la variable y su unidad, el contorno de la región y
-los créditos de los datos. Instala el extra `notebook` (geemap):
+los créditos de los datos. Instala MonitorEO con el extra `notebook` (geemap) o, si ya tienes MonitorEO, solo geemap
+(`pip install geemap`):
 
 ```bash
-pip install "monitoreo[notebook]"
+pip install "monitoreo[notebook] @ https://github.com/monitoreo-obsnev/monitoreo/archive/refs/heads/main.zip"
 ```
 
 ```python

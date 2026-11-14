@@ -106,12 +106,6 @@ ts <- mo_time_series(sn, "NDVI", "Sentinel-2", "2022-01-01", "2023-12-31", step 
 head(ts, 3)
 ```
 
-`doy = TRUE` dibuja una línea por año sobre los días del año (con `chart`), y añade las columnas year y doy:
-
-```r
-mo_time_series(mo_wdpa(389011), "NDSI", "Modis", "2019-01-01", "2024-12-31", step = "16-day", doy = TRUE, chart = "snow.png")
-```
-
 ```
         date n_images n_pixels        region     value
 1 2022-01-01       30   346520 Sierra Nevada 0.3536522
@@ -127,6 +121,15 @@ write.csv(ts, "ndvi.csv", row.names = FALSE)   # o mo_time_series(..., csv = "nd
 ```
 
 ![Gráfica de mo_plot(): NDVI mensual de Sentinel-2 en el Parque Nacional de Sierra Nevada, 2022-2023](images/r_mo_plot.png)
+
+`doy = TRUE` dibuja una línea por año sobre los días del año (con `chart`, y con `mo_plot()`), y añade las columnas
+year y doy:
+
+```r
+nieve <- mo_time_series(mo_wdpa(389011), "NDSI", "Modis", "2019-01-01", "2024-12-31", step = "16-day", doy = TRUE,
+                        chart = "snow.png")
+mo_plot(nieve)
+```
 
 Más ejemplos:
 

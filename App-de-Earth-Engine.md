@@ -53,8 +53,8 @@ De arriba abajo:
 - **Area by class**: **Classes of** (clases de) un mapa de usos del suelo (**Map and year**), de la variable cortada en
   unos valores (**Breaks**, con las opciones de **Map**) o de su tendencia (con las de **Trends**); **Compute the
   areas** da un gráfico de barras, las hectáreas y el % de cada clase, y su CSV; con un mapa de usos del suelo, **Its
-changes to** (sus cambios hasta) otro año da las hectáreas de cada par de usos generales y la superficie que cambió (cada
-par de clases en el CSV). Ver
+changes to** (sus cambios hasta) otro año (dos años distintos: al marcarlo, el primero es el año anterior al otro) da
+las hectáreas de cada par de usos generales y la superficie que cambió (cada par de clases en el CSV). Ver
   [Conceptos](Conceptos#superficie-por-clase).
 - **Gradients**: **Bands of** (franjas de) una capa fija (ELEVATION por defecto) cortada en los valores escritos:
   **Statistics of each band** da un gráfico de la mediana de cada franja, los percentiles 25, 50 y 75 y la media del mapa
@@ -64,10 +64,12 @@ par de clases en el CSV). Ver
 
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make
   the animation**: reproduce los fotogramas en el panel de resultados, con los mismos colores en todos (los del mapa del
-  periodo, en la leyenda) y la lista de sus fechas, y **Download the GIF** prepara un enlace para descargarlo (sin las
-  fechas escritas: el GIF de las demás herramientas las lleva). Ver [Conceptos](Conceptos#animaciones-timelapses).
+  periodo o, con la métrica **Count**, los de la mediana de los fotogramas, en la leyenda) y la lista de sus fechas, y
+  **Download the GIF** prepara un enlace para descargarlo (sin las fechas escritas: el GIF de las demás herramientas las
+  lleva). Ver [Conceptos](Conceptos#animaciones-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
-  the year** (una línea por año, para comparar los años) y **Compute the time series**. Con
+  the year** (una línea por año, para comparar los años: un gráfico por cada polígono, y el año y el día del año en el
+  CSV) y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
 - Las métricas (del mapa, de cada paso y entre años) y el estadístico de la región son, para cualquier variable, la
   media, mediana, mínimo, máximo, percentiles, desviación típica y **Coeficiente de variación (%)** (100 × desviación
@@ -100,8 +102,11 @@ otra pestaña, desde donde se descarga como imagen.
 
 Con **Compare with another period**, el resultado de **Add to the map** tiene **Swipe: the two periods side by side**: el
 periodo de referencia a la izquierda y el otro a la derecha, en dos mapas que se mueven juntos, con los mismos colores
-(**Back to one map** vuelve). El resultado de **Make the animation** tiene un deslizador, **Frame on the map**, que muestra
-cada fotograma en el mapa.
+(de los percentiles 5 y 95 de los dos periodos; de uno solo si el otro no tiene píxeles, y los del catálogo si ninguno
+los tiene) y su barra de colores en el mapa de la izquierda. **Back to one map**, **Close** o cualquier otro resultado
+vuelven al mapa de la app, con su leyenda (la de la diferencia). El resultado de **Make the animation** tiene un
+deslizador, **Frame on the map**, que muestra cada fotograma en el mapa, recortado a la región (alrededor se sigue viendo
+el mapa de fondo).
 
 ### Color verdadero
 
