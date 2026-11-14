@@ -252,6 +252,19 @@ mo.area_by_class({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus', breaks=[1500, 2
 mo.area_by_class({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', trend=True)
 ```
 
+### Gradients: elevation bands and profiles
+
+```python
+# the NDVI of each elevation band of 500 m (see Concepts, Gradients)
+z = mo.region_stats({'wdpa_id': 389011}, 'NDVI', 'Modis', '2023-06-01', '2023-08-31', stats=['p25', 'p50', 'p75'],
+                    zones={'variable': 'ELEVATION', 'sensor': 'Copernicus', 'breaks': [1500, 2000, 2500, 3000]},
+                    csv='bands.csv', chart='bands.png')
+# the LST along a line up the Sierra Nevada, with the elevation
+p = mo.transect([[-3.60, 37.15], [-3.45, 37.10], [-3.39, 37.06]], 'LST', 'Modis', '2023-07-01', '2023-08-31',
+                chart='profile.png')
+p['rows'][0]   # {'distance_m': 500.0, 'lon': ..., 'lat': ..., 'value': 43.5, 'elevation': 684.0}
+```
+
 ## 7. Download a map as GeoTIFF
 
 The 95th percentile of the 2023 NDVI in a circle of 1.5 km, at 10 m:

@@ -175,6 +175,18 @@ monitoreo areas ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}' --b
 monitoreo areas NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 --trend
 ```
 
+## Gradientes: franjas de altitud y perfiles
+
+Ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
+
+```bash
+monitoreo stats NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 \
+  --stats p25,p50,p75 --zones '{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000, 2500, 3000]}' \
+  --csv bands.csv --png bands.png
+monitoreo transect LST --sensor Modis --line '[[-3.60, 37.15], [-3.45, 37.10], [-3.39, 37.06]]' \
+  --start 2023-07-01 --end 2023-08-31 --png profile.png
+```
+
 ## Tendencias y comparación de periodos
 
 La tendencia de la temperatura de superficie media anual de Doñana de 2005 a 2024:

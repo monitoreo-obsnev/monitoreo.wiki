@@ -252,6 +252,19 @@ mo.area_by_class({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus', breaks=[1500, 2
 mo.area_by_class({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', trend=True)
 ```
 
+### Gradientes: franjas de altitud y perfiles
+
+```python
+# el NDVI de cada franja de altitud de 500 m (ver Conceptos, Gradientes)
+z = mo.region_stats({'wdpa_id': 389011}, 'NDVI', 'Modis', '2023-06-01', '2023-08-31', stats=['p25', 'p50', 'p75'],
+                    zones={'variable': 'ELEVATION', 'sensor': 'Copernicus', 'breaks': [1500, 2000, 2500, 3000]},
+                    csv='bands.csv', chart='bands.png')
+# la LST a lo largo de una línea que sube a Sierra Nevada, con la elevación
+p = mo.transect([[-3.60, 37.15], [-3.45, 37.10], [-3.39, 37.06]], 'LST', 'Modis', '2023-07-01', '2023-08-31',
+                chart='profile.png')
+p['rows'][0]   # {'distance_m': 500.0, 'lon': ..., 'lat': ..., 'value': 43.5, 'elevation': 684.0}
+```
+
 ## 7. Descargar un mapa en GeoTIFF
 
 El percentil 95 del NDVI de 2023 en un círculo de 1,5 km, a 10 m:

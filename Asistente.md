@@ -529,6 +529,12 @@ asistente da un gráfico de barras y la tabla con el % de cada clase (`area_by_c
 [Conceptos](Conceptos#superficie-por-clase)). Pide también los cambios entre dos años: «¿cómo han cambiado los usos del
 suelo del parque de 2006 a 2018 según CORINE?» da un diagrama de Sankey y las hectáreas de cada cambio.
 
+### Gradientes
+
+«El NDVI de cada franja de altitud de 500 m del parque» da los estadísticos de cada franja con un gráfico, y «la
+temperatura a lo largo de una línea de Granada al Veleta» (con sus coordenadas) su perfil con la elevación
+(`region_stats` con `zones`, `transect`; ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles)).
+
 ### Animaciones
 
 Pide una animación de una variable («una animación del NDVI del parque, un fotograma por año desde 2001») y el

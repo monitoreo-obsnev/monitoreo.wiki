@@ -56,6 +56,12 @@ De arriba abajo:
 changes to** (sus cambios hasta) otro año da las hectáreas de cada par de usos generales y la superficie que cambió (cada
 par de clases en el CSV). Ver
   [Conceptos](Conceptos#superficie-por-clase).
+- **Gradients**: **Bands of** (franjas de) una capa fija (ELEVATION por defecto) cortada en los valores escritos:
+  **Statistics of each band** da un gráfico de la mediana de cada franja, los percentiles 25, 50 y 75 y la media del mapa
+  (con las opciones de **Map**), y su CSV. **Draw a line and its profile**: dibuja una línea en el mapa (un clic por
+  vértice, doble clic para terminarla) y obtén el mapa y la elevación a lo largo de ella. Ver
+  [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
+
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make
   the animation**: reproduce los fotogramas en el panel de resultados, con los mismos colores en todos (los del mapa del
   periodo, en la leyenda) y la lista de sus fechas, y **Download the GIF** prepara un enlace para descargarlo (sin las

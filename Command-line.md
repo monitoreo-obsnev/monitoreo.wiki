@@ -176,6 +176,18 @@ monitoreo areas ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}' --b
 monitoreo areas NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 --trend
 ```
 
+## Gradients: elevation bands and profiles
+
+See [Concepts](Concepts#gradients-elevation-bands-and-profiles).
+
+```bash
+monitoreo stats NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 \
+  --stats p25,p50,p75 --zones '{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000, 2500, 3000]}' \
+  --csv bands.csv --png bands.png
+monitoreo transect LST --sensor Modis --line '[[-3.60, 37.15], [-3.45, 37.10], [-3.39, 37.06]]' \
+  --start 2023-07-01 --end 2023-08-31 --png profile.png
+```
+
 ## Trends and comparison of periods
 
 The trend of the annual mean land surface temperature of Doñana from 2005 to 2024:

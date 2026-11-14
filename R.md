@@ -216,6 +216,17 @@ mo_area_by_class(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", t
 Un data.frame con las hectáreas y el % de cada clase (ver [Conceptos](Conceptos#superficie-por-clase)); con un mapa de
 usos del suelo, el atributo `by_landcover` tiene las de cada uso del suelo general.
 
+### Gradientes: franjas de altitud y perfiles
+
+```r
+mo_region_stats(mo_wdpa(389011), "NDVI", "Modis", "2023-06-01", "2023-08-31", stats = c("p25", "p50", "p75"),
+                zones = list(variable = "ELEVATION", sensor = "Copernicus", breaks = c(1500, 2000, 2500, 3000)))
+p <- mo_transect(list(c(-3.60, 37.15), c(-3.45, 37.10), c(-3.39, 37.06)), "LST", "Modis", "2023-07-01", "2023-08-31")
+plot(p$distance_m, p$value, type = "l")
+```
+
+Ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
+
 ## 5. Tendencias
 
 La tendencia del NDVI de cada mes de 2005 a 2024 (MODIS):
@@ -411,6 +422,7 @@ que no está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que
 | `mo_rgb_map()`, `mo_download_rgb()` | Color verdadero de las imágenes de un mapa: teselas y GeoTIFF ([más](Conceptos#color-verdadero-rgb-de-las-imágenes)) |
 | `mo_region_stats()` | Estadísticas de un mapa por polígono |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF en el ordenador |
+| `mo_transect()` | Perfil de un mapa a lo largo de una línea, con la elevación (y `zones` de `mo_region_stats()`: los estadísticos de cada franja de altitud) |
 | `mo_area_by_class()` | Hectáreas y % de cada clase: de un mapa de usos del suelo, de una variable cortada en `breaks` o de su tendencia |
 | `mo_timelapse()` | Animación (timelapse): un GIF o un MP4 con un fotograma por año, mes, 16 días o día con imágenes |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |

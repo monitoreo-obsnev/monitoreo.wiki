@@ -1040,6 +1040,20 @@ banda tan ancha como sus hectáreas, como los diagramas de cambios de usos del s
 mapa: cada mapa tiene sus clases y sus errores, y algunos cambios entre años son cambios en cómo se hizo el mapa, no del
 terreno (CORINE 2006 y 2018 clasifican de forma distinta algunos matorrales).
 
+## Gradientes: franjas de altitud y perfiles
+
+Cómo cambia una variable con la altitud (la nieve, el verdor o la temperatura del valle a las cumbres), como las
+estadísticas zonales por grupo y los transectos de geemap (Wu, 2020):
+
+- **Estadísticas de cada franja**: los estadísticos del mapa de una variable (p. ej. los percentiles 25, 50 y 75) en cada
+  **franja** de otra variable cortada en unos valores: la elevación (`1500, 2000, 2500`: menos de 1500 m, de 1500 a
+  2000 m, ...), la pendiente o una variable bioclimática de WorldClim; una variable con fechas se agrega en el periodo
+  del resultado. Cada franja de cada polígono de la región tiene su fila, con sus píxeles.
+- **Perfil a lo largo de una línea**: el mapa de una variable a lo largo de una línea (del valle a la cumbre, a través
+  de un incendio, a lo largo de un río), cortada en tramos de la misma longitud (100 por defecto, de al menos un píxel
+  de los datos): cada tramo recibe la media de los píxeles que cruza (a menos de medio píxel de él) y la **elevación**
+  media del DEM de Copernicus, para que el gráfico muestre juntas la variable y el relieve.
+
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
 ¿Ha cambiado la variable a lo largo de los años, y en qué época del año?

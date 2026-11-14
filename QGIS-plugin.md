@@ -292,7 +292,15 @@ significant trend, significant increase). With a land cover map, **changes to** 
 hectares of each pair of classes, the changed and unchanged area and a Sankey diagram (see
 [Concepts](Concepts#changes-of-a-land-cover-map)). See [Concepts](Concepts#area-by-class).
 
-### 11. Animation (timelapse)
+### 11. Gradients: elevation bands and profiles
+
+The group **Gradients**: **Bands of** a fixed layer (ELEVATION by default) cut at the values written, and **Statistics
+of each band** gives the percentiles 25, 50 and 75 and the mean of the map of the variable (with the options of the group
+**Map**) in each band, in a window with its table and chart; **Line** is a layer of lines (draw one in a new temporary
+layer) and **Profile along the line** gives the map and the elevation along its selected line (or its first one). See
+[Concepts](Concepts#gradients-elevation-bands-and-profiles).
+
+### 12. Animation (timelapse)
 
 The group **Animation (timelapse)** makes a GIF of the variable over the region and the period, with **A frame per**
 year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second): **Make the

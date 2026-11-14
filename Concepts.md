@@ -1023,6 +1023,20 @@ its hectares, as the land cover change diagrams of geemap. Compare years of the 
 and its own errors, and some changes between years are changes of how the map was made, not of the land (CORINE 2006
 and 2018 classify some shrublands differently).
 
+## Gradients: elevation bands and profiles
+
+How a variable changes with the altitude (the snow, the greenness or the temperature from the valley to the summits),
+as the zonal statistics by group and the transects of geemap (Wu, 2020):
+
+- **Statistics of each band**: the statistics of the map of a variable (e.g. the percentiles 25, 50 and 75) in each
+  **band** of another variable cut at some values: the elevation (`1500, 2000, 2500`: below 1500 m, 1500 to 2000 m, ...),
+  the slope or a bioclimatic variable of WorldClim; a variable with dates is aggregated over the period of the result.
+  Each band of each feature of the region has its row, with its pixels.
+- **Profile along a line**: the map of a variable along a line (from the valley to the summit, across a fire, along a
+  river), cut in segments of the same length (100 by default, at least a pixel of the data long): each segment gets the
+  mean of the pixels it crosses (within half a pixel of it) and the mean **elevation** of the Copernicus DEM, so that
+  the chart shows the variable and the relief together.
+
 ## Seasonal trends (Mann-Kendall and Sen)
 
 Has the variable changed over the years, and in which part of the year?

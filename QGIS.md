@@ -297,7 +297,15 @@ disminución significativa, sin tendencia significativa, aumento significativo).
 que no y un diagrama de Sankey (ver [Conceptos](Conceptos#cambios-de-un-mapa-de-usos-del-suelo)). Ver
 [Conceptos](Conceptos#superficie-por-clase).
 
-### 11. Animación (timelapse)
+### 11. Gradientes: franjas de altitud y perfiles
+
+El grupo **Gradients**: **Bands of** (franjas de) una capa fija (ELEVATION por defecto) cortada en los valores escritos, y
+**Statistics of each band** da los percentiles 25, 50 y 75 y la media del mapa de la variable (con las opciones del grupo
+**Map**) en cada franja, en una ventana con su tabla y su gráfico; **Line** es una capa de líneas (dibuja una en una capa
+temporal nueva) y **Profile along the line** da el mapa y la elevación a lo largo de su línea seleccionada (o de la
+primera). Ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
+
+### 12. Animación (timelapse)
 
 El grupo **Animation (timelapse)** hace un GIF de la variable sobre la región y el periodo, con **A frame per** (un
 fotograma por) año, mes, 16 días o día con imágenes, la **Metric of each frame** (métrica de cada fotograma) y su

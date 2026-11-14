@@ -35,6 +35,8 @@ enviar.
   GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón.
 - **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
   su %; para los cambios de un mapa de usos del suelo, su diagrama de Sankey y la tabla de los pares de clases.
+- **Un gráfico por cada gradiente**: la mediana de cada franja de altitud con sus percentiles 25 y 75 (`region_stats`
+  con `zones`), y un perfil a lo largo de una línea sobre su elevación (`transect`).
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
   créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una

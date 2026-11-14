@@ -53,6 +53,11 @@ From top to bottom:
   chart, the hectares and % of each class, and its CSV; with a land cover map, **Its changes to** another year gives the
 hectares of each pair of broad land covers and the changed area (each pair of classes in the CSV). See
 [Concepts](Concepts#area-by-class).
+- **Gradients**: **Bands of** a fixed layer (ELEVATION by default) cut at the values written: **Statistics of each band**
+  gives a chart of the median of each band, the percentiles 25, 50 and 75 and the mean of the map (with the options of
+  **Map**), and its CSV. **Draw a line and its profile**: draw a line on the map (a click per vertex, a double click to
+  end it) and get the map and the elevation along it. See [Concepts](Concepts#gradients-elevation-bands-and-profiles).
+
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and
   **Make the animation**: it plays the frames in the panel of results, with the same colours in every frame (those of
   the map of the period, in the legend) and the list of their dates, and **Download the GIF** prepares a link to it

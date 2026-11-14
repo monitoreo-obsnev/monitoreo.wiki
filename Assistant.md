@@ -521,6 +521,12 @@ gives a bar chart and the table with the % of each class (`area_by_class`; see [
 Ask also for the changes between two years: «how has the land cover of the park changed from 2006 to 2018 according to
 CORINE?» gives a Sankey diagram and the hectares of each change.
 
+### Gradients
+
+«The NDVI of each elevation band of 500 m in the park» gives the statistics of each band with a chart, and «the
+temperature along a line from Granada to the Veleta» (with the coordinates) its profile with
+the elevation (`region_stats` with `zones`, `transect`; see [Concepts](Concepts#gradients-elevation-bands-and-profiles)).
+
 ### Animations
 
 Ask for an animation of a variable («an animation of the NDVI of the park, a frame per year since 2001») and the
