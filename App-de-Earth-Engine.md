@@ -50,6 +50,10 @@ De arriba abajo:
   ([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
   (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)) y **Add to the map**.
+- **Area by class**: **Classes of** (clases de) un mapa de usos del suelo (**Map and year**), de la variable cortada en
+  unos valores (**Breaks**, con las opciones de **Map**) o de su tendencia (con las de **Trends**); **Compute the
+  areas** da un gráfico de barras, las hectáreas y el % de cada clase, y su CSV. Ver
+  [Conceptos](Conceptos#superficie-por-clase).
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make
   the animation**: reproduce los fotogramas en el panel de resultados, con los mismos colores en todos (los del mapa del
   periodo, en la leyenda) y la lista de sus fechas, y **Download the GIF** prepara un enlace para descargarlo (sin las

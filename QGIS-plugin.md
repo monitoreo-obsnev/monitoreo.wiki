@@ -282,7 +282,15 @@ RdNBR 0.069; with the RBR it has to be written) and **smallest**, the smallest b
 smallest unburned island that stays as a hole (1 ha by default). See
 [Concepts](Concepts#perimeter-of-the-burned-area).
 
-### 10. Animation (timelapse)
+### 10. Area by class
+
+The group **Area by class** gives the hectares and % of each class over each feature of the region, in a window with
+its chart and table (**Save CSV…** with its README). **Classes of**: a **Land cover map** (its **Map and year**), the
+**Classes of the variable** cut at the **Breaks** (e.g. `1500, 2000, 2500` with ELEVATION, with the options of the group
+**Map**) or the **Trend of the variable** (with the options of the group **Trends**: significant decrease, no
+significant trend, significant increase). See [Concepts](Concepts#area-by-class).
+
+### 11. Animation (timelapse)
 
 The group **Animation (timelapse)** makes a GIF of the variable over the region and the period, with **A frame per**
 year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second): **Make the

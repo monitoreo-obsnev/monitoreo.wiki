@@ -236,6 +236,19 @@ mo.region_stats(sn, 'PRECIP', 'TerraClimate', '2001-01-01', '2020-12-31', metric
                 interannual='cv', stats=['mean', 'median', 'p90'])   # in %
 ```
 
+### Area by class
+
+The hectares and % of each class (see [Concepts](Concepts#area-by-class)): of a land cover map of a year, of the map of a
+variable cut at some values, or of its trend on each pixel:
+
+```python
+a = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2018, csv='corine.csv', chart='corine.png')
+a['rows'][0]        # {'region': ..., 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
+a['by_landcover']   # the hectares of each broad land cover
+mo.area_by_class({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus', breaks=[1500, 2000, 2500, 3000])
+mo.area_by_class({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', trend=True)
+```
+
 ## 7. Download a map as GeoTIFF
 
 The 95th percentile of the 2023 NDVI in a circle of 1.5 km, at 10 m:

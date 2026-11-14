@@ -165,6 +165,16 @@ monitoreo stats ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}'
 
 It is `region_stats` of the [Python package](Python-package#6-statistics-of-a-map-by-polygon).
 
+## Area by class
+
+The hectares and % of each class over each feature (see [Concepts](Concepts#area-by-class)):
+
+```bash
+monitoreo areas --region '{"wdpa_id": 389011}' --landcover CORINE --year 2018 --csv corine.csv --png corine.png
+monitoreo areas ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}' --breaks 1500,2000,2500,3000
+monitoreo areas NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 --trend
+```
+
 ## Trends and comparison of periods
 
 The trend of the annual mean land surface temperature of Doñana from 2005 to 2024:

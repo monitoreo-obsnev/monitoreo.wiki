@@ -33,6 +33,8 @@ enviar.
   pendiente, el p-valor o los años con datos de una tendencia), y en las tendencias, los píxeles sin tendencia
   significativa se pueden ver en gris («Gray where the trend is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
   GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón.
+- **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
+  su %.
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
   créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una

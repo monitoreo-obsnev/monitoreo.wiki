@@ -513,6 +513,12 @@ card has the preview with the legend *True colour (red, green, blue): reflectanc
 bar, and **See on the map**, with its own **Date**; the GeoTIFF (bands `red`, `green` and `blue`) is downloaded with
 **Download TIF**.
 
+### Area by class
+
+Ask for the hectares of each class: «what area of the park is forest according to CORINE 2018?», «hectares of each
+elevation band of 500 m» or «where has the NDVI gone up or down significantly since 2001, in hectares?». The assistant
+gives a bar chart and the table with the % of each class (`area_by_class`; see [Concepts](Concepts#area-by-class)).
+
 ### Animations
 
 Ask for an animation of a variable («an animation of the NDVI of the park, a frame per year since 2001») and the

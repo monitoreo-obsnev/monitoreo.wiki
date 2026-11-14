@@ -992,6 +992,26 @@ Zanaga et al. (2022), [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/ze
 European Union's Copernicus Land Monitoring Service information*; Friedl & Sulla-Menashe (2022),
 [MCD12Q1 v061](https://doi.org/10.5067/MODIS/MCD12Q1.061).
 
+## Area by class
+
+The **hectares** and the **%** of each class over each feature of a region, as the zonal statistics by group of geemap
+(Wu, 2020), of one of:
+
+- **A land cover map** of a year (those of the [land cover mask](#land-cover-mask): ESA WorldCover, Dynamic World,
+  CORINE Land Cover, MODIS MCD12Q1): each class of the map, with its broad land cover, and the hectares of each broad
+  land cover.
+- **The map of a variable cut at some values** (*breaks*), also of a fixed layer: e.g. `1500, 2000, 2500` for the
+  elevation gives the bands below 1500 m, 1500 to 2000 m, 2000 to 2500 m and 2500 m or more; a value equal to a break
+  goes to the class above it.
+- **The trend of a variable on each pixel** ([Mann-Kendall and Sen](#seasonal-trends-mann-kendall-and-sen)):
+  significant decrease (p-value below 0.05 and slope below 0), no significant trend, and significant increase.
+
+The area of each pixel is its true area on the ground, summed on the pixels of the data (bigger over big regions, so
+that the biggest region has about 10 million pixels). The pixels without data (no class, or left out by the filters,
+the land cover mask or *Only the pixels where*) are not counted: **the % is of the area with a class**. The result has
+a bar chart (each class with its colour: those of Dynamic World for the land covers, of the colour ramp for the classes
+of a variable, red and green for the trend), the table and its CSV with the README.
+
 ## Seasonal trends (Mann-Kendall and Sen)
 
 Has the variable changed over the years, and in which part of the year?

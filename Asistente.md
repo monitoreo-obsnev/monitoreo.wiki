@@ -521,6 +521,13 @@ GeoTIFF"*): su tarjeta tiene la vista previa con la leyenda *True colour (red, g
 *to* máx., sin barra de colores, y **See on the map**, con su propio **Date**; el GeoTIFF (bandas `red`, `green` y
 `blue`) se descarga con **Download TIF**.
 
+### Superficie por clase
+
+Pide las hectáreas de cada clase: «¿qué superficie del parque es bosque según CORINE 2018?», «hectáreas de cada franja
+de altitud de 500 m» o «¿dónde ha subido o bajado el NDVI de forma significativa desde 2001, en hectáreas?». El
+asistente da un gráfico de barras y la tabla con el % de cada clase (`area_by_class`; ver
+[Conceptos](Conceptos#superficie-por-clase)).
+
 ### Animaciones
 
 Pide una animación de una variable («una animación del NDVI del parque, un fotograma por año desde 2001») y el

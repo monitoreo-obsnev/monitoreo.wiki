@@ -236,6 +236,19 @@ mo.region_stats(sn, 'PRECIP', 'TerraClimate', '2001-01-01', '2020-12-31', metric
                 interannual='cv', stats=['mean', 'median', 'p90'])   # en %
 ```
 
+### Superficie por clase
+
+Las hectáreas y el % de cada clase (ver [Conceptos](Conceptos#superficie-por-clase)): de un mapa de usos del suelo de un
+año, del mapa de una variable cortado en unos valores, o de su tendencia en cada píxel:
+
+```python
+a = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2018, csv='corine.csv', chart='corine.png')
+a['rows'][0]        # {'region': ..., 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
+a['by_landcover']   # las hectáreas de cada uso del suelo general
+mo.area_by_class({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus', breaks=[1500, 2000, 2500, 3000])
+mo.area_by_class({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', trend=True)
+```
+
 ## 7. Descargar un mapa en GeoTIFF
 
 El percentil 95 del NDVI de 2023 en un círculo de 1,5 km, a 10 m:

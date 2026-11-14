@@ -242,6 +242,7 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `map_layer` | Mapa: URL de teselas y vista previa |
 | `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles) |
 | `download_image` | Mapa en GeoTIFF en el ordenador |
+| `area_by_class` | Hectáreas y % de cada clase sobre cada polígono: de un mapa de usos del suelo de un año (`landcover`, `year`), del mapa de una variable cortado en unos valores (`breaks`) o de su tendencia en cada píxel (`trend: true`), con un gráfico de barras |
 | `timelapse` | Animación (timelapse): un GIF (`video: true`, también un MP4) con un fotograma por año, mes, 16 días o día con imágenes, con su fecha, y su último fotograma como imagen |
 | `rgb_map`, `download_rgb` | Color verdadero de las mismas imágenes y píxeles que un mapa (los argumentos de `map_layer` y `download_image`): URL de teselas y vista previa, o GeoTIFF con las bandas `red`, `green` y `blue`; solo las variables con `rgb` en `list_variables` (Sentinel-2, Landsat y la frecuencia de nubes de MODIS) |
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |

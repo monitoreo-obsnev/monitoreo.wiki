@@ -203,6 +203,17 @@ a$frames[[1]]  # date, end, label and images of the first frame
 A frame per year (`step = "monthly"`, `"16-day"` or `"daily"` for the others), with its date and the same colours in
 every frame (see [Concepts](Concepts#animations-timelapses)); a path ending in `.mp4` also writes a video (with ffmpeg).
 
+### Area by class
+
+```r
+mo_area_by_class(mo_wdpa(389011), landcover = "CORINE", year = 2018)
+mo_area_by_class(mo_wdpa(389011), "ELEVATION", "Copernicus", breaks = c(1500, 2000, 2500, 3000))
+mo_area_by_class(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", trend = TRUE)
+```
+
+A data.frame with the hectares and % of each class (see [Concepts](Concepts#area-by-class)); for a land cover map, the
+attribute `by_landcover` has those of each broad land cover.
+
 ## 5. Trends
 
 The trend of the NDVI of each month from 2005 to 2024 (MODIS):
@@ -396,6 +407,7 @@ the variables of the catalog.
 | `mo_rgb_map()`, `mo_download_rgb()` | True colour of the images of a map: tiles and GeoTIFF ([more](Concepts#true-colour-rgb-of-the-images)) |
 | `mo_region_stats()` | Statistics of a map by polygon |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF on the computer |
+| `mo_area_by_class()` | Hectares and % of each class: of a land cover map, of a variable cut at `breaks` or of its trend |
 | `mo_timelapse()` | Animation (timelapse): a GIF or MP4 with a frame per year, month, 16 days or day with images |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Seasonal trends |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparison of periods |

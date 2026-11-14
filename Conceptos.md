@@ -1007,6 +1007,28 @@ Zanaga et al. (2022), [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/ze
 *Generated using European Union's Copernicus Land Monitoring Service information*; Friedl y Sulla-Menashe (2022),
 [MCD12Q1 v061](https://doi.org/10.5067/MODIS/MCD12Q1.061).
 
+## Superficie por clase
+
+Las **hectáreas** y el **%** de cada clase sobre cada polígono de una región, como las estadísticas zonales por grupo de
+geemap (Wu, 2020), de uno de:
+
+- **Un mapa de usos del suelo** de un año (los de la [máscara de usos del suelo](#máscara-de-usos-del-suelo): ESA
+  WorldCover, Dynamic World, CORINE Land Cover, MODIS MCD12Q1): cada clase del mapa, con su uso del suelo general, y
+  las hectáreas de cada uso del suelo general.
+- **El mapa de una variable cortado en unos valores** (*cortes*), también de una capa fija: p. ej. `1500, 2000, 2500`
+  para la elevación da las franjas de menos de 1500 m, de 1500 a 2000 m, de 2000 a 2500 m y de 2500 m o más; un valor
+  igual a un corte va a la clase de arriba.
+- **La tendencia de una variable en cada píxel** ([Mann-Kendall y Sen](#tendencias-estacionales-mann-kendall-y-sen)):
+  disminución significativa (p-valor por debajo de 0,05 y pendiente negativa), sin tendencia significativa, y aumento
+  significativo.
+
+La superficie de cada píxel es su superficie real sobre el terreno, sumada en los píxeles de los datos (mayores en
+regiones grandes, para que la mayor tenga unos 10 millones de píxeles). Los píxeles sin datos (sin clase, o quitados
+por los filtros, la máscara de usos del suelo o *Solo los píxeles donde*) no cuentan: **el % es de la superficie con
+una clase**. El resultado tiene un gráfico de barras (cada clase con su color: los de Dynamic World para los usos del
+suelo, los de la escala de colores para las clases de una variable, rojo y verde para la tendencia), la tabla y su CSV
+con el README.
+
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
 ¿Ha cambiado la variable a lo largo de los años, y en qué época del año?

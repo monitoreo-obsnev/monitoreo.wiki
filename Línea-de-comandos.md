@@ -164,6 +164,16 @@ monitoreo stats ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}'
 
 Es `region_stats` de [Python](Python#6-estadísticas-de-un-mapa-por-polígono).
 
+## Superficie por clase
+
+Las hectáreas y el % de cada clase sobre cada polígono (ver [Conceptos](Conceptos#superficie-por-clase)):
+
+```bash
+monitoreo areas --region '{"wdpa_id": 389011}' --landcover CORINE --year 2018 --csv corine.csv --png corine.png
+monitoreo areas ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}' --breaks 1500,2000,2500,3000
+monitoreo areas NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 --trend
+```
+
 ## Tendencias y comparación de periodos
 
 La tendencia de la temperatura de superficie media anual de Doñana de 2005 a 2024:

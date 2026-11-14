@@ -286,7 +286,16 @@ clases, dNBR 0,1 o RdNBR 0,069; con el RBR hay que escribirlo) y **smallest**, e
 guarda y la isla sin quemar más pequeña que queda como hueco (1 ha por defecto). Ver
 [Conceptos](Conceptos#perímetro-de-la-superficie-quemada).
 
-### 10. Animación (timelapse)
+### 10. Superficie por clase
+
+El grupo **Area by class** da las hectáreas y el % de cada clase sobre cada polígono de la región, en una ventana con su
+gráfico y su tabla (**Save CSV…** con su README). **Classes of** (clases de): un **Land cover map** (mapa de usos del
+suelo, con su **Map and year**), las **Classes of the variable** cortada en los **Breaks** (p. ej. `1500, 2000, 2500` con
+ELEVATION, con las opciones del grupo **Map**) o la **Trend of the variable** (con las opciones del grupo **Trends**:
+disminución significativa, sin tendencia significativa, aumento significativo). Ver
+[Conceptos](Conceptos#superficie-por-clase).
+
+### 11. Animación (timelapse)
 
 El grupo **Animation (timelapse)** hace un GIF de la variable sobre la región y el periodo, con **A frame per** (un
 fotograma por) año, mes, 16 días o día con imágenes, la **Metric of each frame** (métrica de cada fotograma) y su
