@@ -558,10 +558,11 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # it
 
 In Jupyter or Google Colab, `monitoreo.notebook` puts the maps of MonitorEO on the interactive maps of
 [geemap](https://geemap.org) (Wu, 2020), with the colour ramp of the variable and its unit, the outline of the region
-and the credits of the data. Install the extra `notebook` (geemap):
+and the credits of the data. Install MonitorEO with the extra `notebook` (geemap) or, with MonitorEO already installed,
+just geemap (`pip install geemap`):
 
 ```bash
-pip install "monitoreo[notebook]"
+pip install "monitoreo[notebook] @ https://github.com/monitoreo-obsnev/monitoreo/archive/refs/heads/main.zip"
 ```
 
 ```python
