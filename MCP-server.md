@@ -234,7 +234,7 @@ month, in mm; then `time_series`, region `{"wdpa_id": 389011}`, `collection` `ID
 | `find_protected_areas` | WDPA protected areas by name, with their ID (`designation` `ramsar`: only Ramsar sites) |
 | `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code |
 | `time_series` | Time series (table, CSV and chart; with `doy`, a line per year over the days of the year) |
-| `map_layer` | Map: tile URL and preview; with `figure: true`, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits) |
+| `map_layer` | Map: tile URL and preview; with `figure: true`, instead of them, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits; its path in `file`) |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles) |
 | `download_image` | Map as GeoTIFF on the computer |
 | `region_stats` with `zones`, `transect` | Gradients: the statistics of a map in each elevation band (`zones`: `{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000]}`), and its profile along a line (`line`: `[[lon, lat], ...]`) with the elevation; each with its chart |

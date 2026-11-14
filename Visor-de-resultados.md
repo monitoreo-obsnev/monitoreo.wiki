@@ -34,12 +34,18 @@ enviar.
   significativa se pueden ver en gris («Gray where the trend is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
   GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón.
 - **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
-  su %; para los cambios de un mapa de usos del suelo, su diagrama de Sankey y la tabla de los pares de clases.
-- **Un gráfico por cada gradiente**: la mediana de cada franja de altitud con sus percentiles 25 y 75 (`region_stats`
-  con `zones`), y un perfil a lo largo de una línea sobre su elevación (`transect`).
-- **Una figura por cada figura de un mapa** (`map_figure`), con su fichero (PNG, PDF o SVG) para descargar.
+  su %; de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
+  «Sierra Nevada (2)»); para los cambios de un mapa de usos del suelo, su diagrama de Sankey (el de la primera región,
+  con su tabla) y la tabla de los pares de clases.
+- **Un gráfico por cada gradiente** (el tipo de análisis Gradients): la mediana de cada franja de altitud con sus
+  percentiles 25 y 75 (`region_stats` con `zones`; sin la mediana entre los estadísticos elegidos, la media o si no
+  el primero de ellos; sin los percentiles 25 y 75, los 5 y 95 si están, o si no ninguna banda: la leyenda dice
+  cuáles), y un perfil a lo largo de una línea sobre su elevación (`transect`).
+- **Una figura por cada figura de un mapa** (`map_figure`, o `map_layer` con `figure` del servidor MCP y del
+  asistente), con su fichero (PNG, PDF o SVG) para descargar.
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
-  créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
+  créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo (si se borró o se movió, la animación
+  se publica sin él).
 - **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la izquierda
   de una línea que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha de una
   comparación, con los mismos colores.
@@ -73,7 +79,8 @@ se convierten a **Cloud Optimized GeoTIFF** (COG), que el navegador lee por part
 
 Con el [servidor MCP](MCP), [Python](Python), la [línea de comandos](Línea-de-comandos) o [R](R). Se publican los
 GeoTIFF y los CSV de `download_trend`, `download_comparison`, `download_image`, `burn_severity`, `time_series`,
-`trend_table` y `compare_series`, con los PNG de sus gráficos y cualquier otro fichero (un PDF, una figura).
+`trend_table` y `compare_series` y las figuras de los mapas (de `map_figure`, o de `map_layer` con `figure`; un PNG, PDF o
+SVG sin su llamada se publica también como figura), con los PNG de sus gráficos y cualquier otro fichero (un PDF).
 El [color verdadero](Conceptos#color-verdadero-rgb-de-las-imágenes) de `download_rgb` todavía no se puede publicar (el
 visor colorea una banda de un GeoTIFF con una rampa, no tres bandas como colores): `monitoreo publish` lo rechaza, así
 que déjalo fuera del informe; su GeoTIFF y su README se quedan en el ordenador.

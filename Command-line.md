@@ -146,8 +146,8 @@ anything is computed (see [Troubleshooting](Troubleshooting#data)).
 ## Animation (timelapse)
 
 A GIF (or, with ffmpeg, an MP4) with a frame per year, month, 16 days or day with images (`--step`), each with its
-date, the same colours in every frame (`--vmin`, `--vmax`; by default those of the map of the period) and its README
-(see [Concepts](Concepts#animations-timelapses)):
+date, the same colours in every frame (`--vmin`, `--vmax`; by default those of the map of the period or, with
+`--metric sum` or `count`, of the median of the frames) and its README (see [Concepts](Concepts#animations-timelapses)):
 
 ```bash
 monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
@@ -168,7 +168,8 @@ monitoreo figure NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023
 
 `monitoreo stats` gives the statistics of the map of a variable (with the same options as `image`) over each feature of
 the region: `--stats`, separated by commas, any of `mean`, `median`, `min`, `max`, `std`, `cv` (coefficient of
-variation, in %) and `pN`; by default `mean,std,cv,min,p5,p50,p95,max`. Also of the fixed layers, without dates:
+variation, in %) and `pN`; by default `mean,std,cv,min,p5,p50,p95,max` (with `--zones`, also `p25` and `p75`). Also of
+the fixed layers, without dates:
 
 ```bash
 # how much the annual precipitation changes from year to year (CV between years, in %), over the park

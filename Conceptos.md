@@ -845,15 +845,21 @@ publicar en el [visor de resultados](Visor-de-resultados#1-calcular-los-resultad
 Una animación muestra cómo cambia una variable a lo largo del periodo: **un fotograma por año, mes o 16 días** (en
 Python, la línea de órdenes, el servidor MCP, QGIS y R, también por día con imágenes), cada uno la métrica de las
 imágenes de su paso en cada píxel, como el mapa de ese paso. Todos los fotogramas tienen **los mismos colores**, los del
-mapa de todo el periodo (de sus percentiles 5 y 95, o el mínimo y el máximo que indiques), para poder compararlos; los
-píxeles de la región sin datos en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y
-los de fuera de la región en blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el
-título, la escala de colores con su unidad y los créditos de los datos, y su README da la fecha y las imágenes de cada
-fotograma. Como mucho 120 fotogramas: para periodos largos, un fotograma por año. Las capas fijas (elevación,
-pendiente, WorldClim) no tienen animación.
+mapa de todo el periodo (de sus percentiles 5 y 95, o el mínimo y el máximo que indiques), para poder compararlos; con
+las métricas suma (sum) y recuento (count), que crecen con las imágenes, los de la mediana de los fotogramas (la suma de
+todo el periodo sería la de todos los fotogramas, y todos tendrían el primer color). Los píxeles de la región sin datos
+en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y los de fuera de la región en
+blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el título, la escala de colores con
+su unidad y los créditos de los datos y de la región (todos, en las líneas que necesiten), y su README da la fecha y las
+imágenes de cada fotograma. Un mapa de menos de 200 píxeles de ancho (una franja de terreno) va centrado en un fotograma
+de 200 píxeles, en blanco a sus lados, para que quepan sus textos. Como mucho 120 fotogramas: para periodos largos, un
+fotograma por año. Las capas fijas (elevación, pendiente, WorldClim) no tienen animación.
 
-Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator) y se unen en un GIF (con ffmpeg,
-también un vídeo MP4), como los timelapses de geemap (Wu, 2020).
+Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator, con tantos píxeles en su lado más
+largo como el ancho o el alto de los fotogramas) y se unen en un GIF (con ffmpeg, también un vídeo MP4), como los
+timelapses de geemap (Wu, 2020). Los datos más finos que esos píxeles se calculan en ellos, y los más gruesos en sus
+propios píxeles: el README da ese tamaño (*Pixel size of the computation*), unos 160 m para una región de 100 km de
+ancho con 600 píxeles.
 
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
@@ -1043,11 +1049,14 @@ geemap (Wu, 2020), de uno de:
   significativo.
 
 La superficie de cada píxel es su superficie real sobre el terreno, sumada en los píxeles de los datos (mayores en
-regiones grandes, para que la mayor tenga unos 10 millones de píxeles). Los píxeles sin datos (sin clase, o quitados
-por los filtros, la máscara de usos del suelo o *Solo los píxeles donde*) no cuentan: **el % es de la superficie con
-una clase**. El resultado tiene un gráfico de barras (cada clase con su color: los de Dynamic World para los usos del
-suelo, los de la escala de colores para las clases de una variable, rojo y verde para la tendencia), la tabla y su CSV
-con el README.
+regiones grandes, para que la mayor tenga unos 10 millones de píxeles). Los píxeles sin datos (sin clase o, para las
+clases de una variable, quitados por los filtros de píxeles, la máscara de usos del suelo o *Solo los píxeles donde*)
+no cuentan: **el % es de la superficie con una clase**. Un mapa de usos del suelo tiene sus propias clases: las
+herramientas rechazan con él la máscara de usos del suelo y *Solo los píxeles donde* (son para las clases de una
+variable, cortes y tendencia). Cada polígono de la región tiene sus filas, también los polígonos con el mismo nombre
+(p. ej. las áreas de la WDPA de un nombre), como en las estadísticas de una región. El resultado tiene un gráfico de
+barras (cada clase con su color: los de Dynamic World para los usos del suelo, los de la escala de colores para las
+clases de una variable, rojo y verde para la tendencia), la tabla y su CSV con el README.
 
 ### Cambios de un mapa de usos del suelo
 
@@ -1056,7 +1065,8 @@ clases**: la clase de cada píxel en el primer año y en el otro (la misma clase
 hectáreas y el % de cada par de clases y de cada par de usos del suelo generales, la superficie que **cambió** y la que
 **no cambió** en cada región (por clase del mapa: un cambio entre dos clases del mismo uso general también es un cambio)
 y un **diagrama de Sankey** de los usos del suelo generales, el primer año a la izquierda y el otro a la derecha, cada
-banda tan ancha como sus hectáreas, como los diagramas de cambios de usos del suelo de geemap. Compara años del mismo
+banda tan ancha como sus hectáreas, como los diagramas de cambios de usos del suelo de geemap (el del primer polígono
+de la región, con su nombre en el título, si tiene varios). Compara años del mismo
 mapa: cada mapa tiene sus clases y sus errores, y algunos cambios entre años son cambios en cómo se hizo el mapa, no del
 terreno (CORINE 2006 y 2018 clasifican de forma distinta algunos matorrales).
 
@@ -1065,10 +1075,14 @@ terreno (CORINE 2006 y 2018 clasifican de forma distinta algunos matorrales).
 Cómo cambia una variable con la altitud (la nieve, el verdor o la temperatura del valle a las cumbres), como las
 estadísticas zonales por grupo y los transectos de geemap (Wu, 2020):
 
-- **Estadísticas de cada franja**: los estadísticos del mapa de una variable (p. ej. los percentiles 25, 50 y 75) en cada
-  **franja** de otra variable cortada en unos valores: la elevación (`1500, 2000, 2500`: menos de 1500 m, de 1500 a
-  2000 m, ...), la pendiente o una variable bioclimática de WorldClim; una variable con fechas se agrega en el periodo
-  del resultado. Cada franja de cada polígono de la región tiene su fila, con sus píxeles.
+- **Estadísticas de cada franja**: los estadísticos del mapa de una variable (por defecto, los de las estadísticas de
+  una región y los percentiles 25 y 75) en cada **franja** de otra variable cortada en unos valores: la elevación
+  (`1500, 2000, 2500`: menos de 1500 m, de 1500 a 2000 m, ...), la pendiente o una variable bioclimática de WorldClim;
+  una variable con fechas se agrega en el periodo del resultado, o en el suyo (`"period": [inicio, fin]`). Cada franja
+  de cada polígono de la región tiene su fila, con sus píxeles y sus límites (`zone_from`, `zone_to`, en la unidad de
+  la variable de las franjas); el gráfico muestra la mediana de cada franja (o la media, o el primer estadístico
+  elegido) con sus percentiles 25 y 75 (o los 5 y 95, si los estadísticos elegidos los tienen y no los 25 y 75; si no
+  tienen ni unos ni otros, ninguna banda).
 - **Perfil a lo largo de una línea**: el mapa de una variable a lo largo de una línea (del valle a la cumbre, a través
   de un incendio, a lo largo de un río), cortada en tramos de la misma longitud (100 por defecto, de al menos un píxel
   de los datos): cada tramo recibe la media de los píxeles que cruza (a menos de medio píxel de él) y la **elevación**
