@@ -549,6 +549,11 @@ otra (cada mapa se prepara en Google Earth Engine la primera vez, así que la pr
 línea** que mueves con el deslizador de al lado: p. ej. el verano de 2019 frente al de 2023, o el mapa de una variable
 frente al de otra.
 
+### Figuras para un informe
+
+«Una figura de este mapa para un artículo» da un PNG de 300 ppp con el mapa, su retícula, barra de escala, flecha del
+norte, escala de colores y los créditos (`map_layer` con `figure`; ver [Conceptos](Conceptos#figuras-de-los-mapas)).
+
 ### Informe
 
 **Create report** reúne los resultados marcados con **In the report** (también las vistas del mapa y las series de

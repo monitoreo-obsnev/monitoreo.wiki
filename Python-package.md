@@ -212,6 +212,14 @@ mo.timelapse({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2019-01-01', '2024-12-3
              season=['06-01', '09-30'], fps=2, path='ndsi.mp4')
 ```
 
+### Figure for a report or a paper
+
+```python
+mo.map_figure({'wdpa_id': 389011}, 'NDVI', 'Modis', '2023-06-01', '2023-08-31', path='ndvi.pdf')  # or .png, .svg
+```
+
+The map with its grid, scale bar, north arrow, colour ramp and credits (see [Concepts](Concepts#figures-of-the-maps)).
+
 ## 6. Statistics of a map by polygon
 
 ```python

@@ -161,6 +161,11 @@ the variables without true colour (the NDVI and EVI of MODIS, the climate...: on
 the cloud frequency of MODIS have it) and with **Compare with** checked (the map is then the difference of two
 periods). If only the true colour fails with **Both**, a warning says so and the index is added anyway.
 
+**Figure (print layout)…**, beside **Add the layer to the map**, makes a print layout of the map of the canvas for a
+report or a paper: the map with a grid of coordinates, the legend, a scale bar, a north arrow, the title and the credits
+of the data with the citation of MonitorEO; edit it and export it as PDF, PNG or SVG from its window (see
+[Concepts](Concepts#figures-of-the-maps)).
+
 ### 5. Compute the time series
 
 In **Time series**: **Step** `Monthly`, **Metric of each step** `Mean` (of the images of each month, in each pixel) and

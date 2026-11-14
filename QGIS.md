@@ -165,6 +165,11 @@ BIO), en las variables sin color verdadero (el NDVI y el EVI de MODIS, el clima.
 Landsat y la frecuencia de nubes de MODIS) y con **Compare with** marcado (el mapa es entonces la diferencia de dos
 periodos). Si con **Both** solo falla el color verdadero, un aviso lo dice y el índice se añade igualmente.
 
+**Figure (print layout)…** (figura), junto a **Add the layer to the map**, hace una composición de impresión del mapa
+del lienzo para un informe o un artículo: el mapa con una retícula de coordenadas, la leyenda, una barra de escala, una
+flecha del norte, el título y los créditos de los datos con la cita de MonitorEO; edítala y expórtala en PDF, PNG o SVG
+desde su ventana (ver [Conceptos](Conceptos#figuras-de-los-mapas)).
+
 ### 5. Calcular la serie temporal
 
 En **Time series**: **Step** `Monthly`, **Metric of each step** `Mean` (de las imágenes de cada mes, en cada

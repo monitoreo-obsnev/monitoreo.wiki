@@ -424,6 +424,7 @@ que no está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF en el ordenador |
 | `mo_transect()` | Perfil de un mapa a lo largo de una línea, con la elevación (y `zones` de `mo_region_stats()`: los estadísticos de cada franja de altitud) |
 | `mo_area_by_class()` | Hectáreas y % de cada clase: de un mapa de usos del suelo, de una variable cortada en `breaks` o de su tendencia |
+| `mo_map_figure()` | Figura de un mapa para un informe o un artículo (PNG, PDF o SVG) |
 | `mo_timelapse()` | Animación (timelapse): un GIF o un MP4 con un fotograma por año, mes, 16 días o día con imágenes |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparación de periodos |

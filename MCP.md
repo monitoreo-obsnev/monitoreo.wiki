@@ -239,7 +239,7 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |
 | `time_series` | Serie temporal (tabla, CSV y gráfica) |
-| `map_layer` | Mapa: URL de teselas y vista previa |
+| `map_layer` | Mapa: URL de teselas y vista previa; con `figure: true`, una figura para un informe o un artículo (PNG con retícula, barra de escala, flecha del norte, escala de colores y créditos) |
 | `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles) |
 | `download_image` | Mapa en GeoTIFF en el ordenador |
 | `region_stats` con `zones`, `transect` | Gradientes: los estadísticos de un mapa en cada franja de altitud (`zones`: `{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000]}`), y su perfil a lo largo de una línea (`line`: `[[lon, lat], ...]`) con la elevación; cada uno con su gráfico |

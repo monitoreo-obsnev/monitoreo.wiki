@@ -150,6 +150,14 @@ monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --st
   --step monthly --fps 2 --out ndsi.mp4
 ```
 
+## Figure of a map
+
+For a report or a paper (PNG, PDF or SVG; see [Concepts](Concepts#figures-of-the-maps)):
+
+```bash
+monitoreo figure NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 --out ndvi.pdf
+```
+
 ## Statistics of a map by polygon
 
 `monitoreo stats` gives the statistics of the map of a variable (with the same options as `image`) over each feature of

@@ -422,6 +422,7 @@ the variables of the catalog.
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF on the computer |
 | `mo_transect()` | Profile of a map along a line, with the elevation (and `zones` of `mo_region_stats()`: the statistics of each elevation band) |
 | `mo_area_by_class()` | Hectares and % of each class: of a land cover map, of a variable cut at `breaks` or of its trend |
+| `mo_map_figure()` | Figure of a map for a report or a paper (PNG, PDF or SVG) |
 | `mo_timelapse()` | Animation (timelapse): a GIF or MP4 with a frame per year, month, 16 days or day with images |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Seasonal trends |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparison of periods |

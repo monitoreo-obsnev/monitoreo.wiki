@@ -848,6 +848,16 @@ también un vídeo MP4), como los timelapses de geemap (Wu, 2020).
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
 
+### Figuras de los mapas
+
+Para un informe o un artículo, un mapa se convierte en una **figura** (PNG, PDF o SVG) como los mapas de cartoee de
+geemap (Wu, 2020): el mapa que hace Earth Engine de la variable, con el contorno de la región, sobre sus **longitudes y
+latitudes** (una retícula en grados), una **barra de escala** y una **flecha del norte**, su **escala de colores** con su
+unidad, un título y, al pie, los **créditos** de los datos y la **cita de MonitorEO**. Se dibuja en coordenadas
+geográficas con el aspecto de su latitud media, para que las formas y la barra de escala sean correctas en el centro del
+mapa. En QGIS, lo mismo es una **composición de impresión** del mapa de su lienzo, que se puede editar antes de
+exportarla.
+
 ## Filtros por píxel
 
 Por defecto se quitan los píxeles con **nubes** (y sus sombras), **agua**, **nieve** y, donde hay banda de calidad

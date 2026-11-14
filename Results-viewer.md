@@ -36,6 +36,7 @@ analysis and year of the data, and searched by text. The filters stay in the add
   changes of a land cover map, its Sankey diagram and the table of the pairs of classes.
 - **One chart per gradient**: the median of each elevation band with its percentiles 25 and 75 (`region_stats` with
   `zones`), and a profile along a line over its elevation (`transect`).
+- **One figure per figure of a map** (`map_figure`), with its file (PNG, PDF or SVG) to download.
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
   on each frame, and its MP4 video to download if it was made.
 - **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the

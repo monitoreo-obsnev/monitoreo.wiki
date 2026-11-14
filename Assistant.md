@@ -541,6 +541,11 @@ another (each map is prepared in Google Earth Engine the first time, so the firs
 move with the slider next to it: e.g. the summer of 2019 against that of 2023, or the map of a variable against that of
 another one.
 
+### Figures for a report
+
+«A figure of this map for a paper» gives a PNG of 300 dpi with the map, its grid, scale bar, north arrow, colour ramp and
+the credits (`map_layer` with `figure`; see [Concepts](Concepts#figures-of-the-maps)).
+
 ### Report
 
 **Create report (N)** gathers the results marked **In the report** (also the map views and the series of a pixel that you

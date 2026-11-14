@@ -835,6 +835,15 @@ ffmpeg, also an MP4 video), as the timelapses of geemap (Wu, 2020).
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
 
+### Figures of the maps
+
+For a report or a paper, a map becomes a **figure** (PNG, PDF or SVG) as the maps of cartoee of geemap (Wu, 2020): the
+map that Earth Engine makes of the variable, with the outline of the region, on its **longitudes and latitudes** (a
+grid in degrees), a **scale bar** and a **north arrow**, its **colour ramp** with its unit, a title and, at the foot,
+the **credits** of the data and the **citation of MonitorEO**. It is drawn in geographic coordinates with the aspect of
+its mean latitude, so that the shapes and the scale bar are right in the middle of the map. In QGIS, the same is a
+**print layout** of the map of its canvas, which can be edited before exporting it.
+
 ## Per-pixel filters
 
 By default the pixels with **clouds** (and their shadows), **water**, **snow** and, where there is a quality band for

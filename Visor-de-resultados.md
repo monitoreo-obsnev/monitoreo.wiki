@@ -37,6 +37,7 @@ enviar.
   su %; para los cambios de un mapa de usos del suelo, su diagrama de Sankey y la tabla de los pares de clases.
 - **Un gráfico por cada gradiente**: la mediana de cada franja de altitud con sus percentiles 25 y 75 (`region_stats`
   con `zones`), y un perfil a lo largo de una línea sobre su elevación (`transect`).
+- **Una figura por cada figura de un mapa** (`map_figure`), con su fichero (PNG, PDF o SVG) para descargar.
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
   créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
 - **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la izquierda
