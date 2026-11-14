@@ -95,8 +95,10 @@ another tab, from where it can be downloaded as an image.
 
 With **Compare with another period**, the result of **Add to the map** has **Swipe: the two periods side by side**: the
 reference period on the left and the other one on the right, in two maps that move together, with the same colours
-(**Back to one map** returns). The result of **Make the animation** has a slider, **Frame on the map**, that shows each
-frame on the map.
+(from the percentiles 5 and 95 of both periods; of only one if the other has no pixels, and those of the catalog if
+neither has them) and their colour bar on the left map. **Back to one map**, **Close** or any other result return to
+the map of the app, with its legend (that of the difference). The result of **Make the animation** has a slider,
+**Frame on the map**, that shows each frame on the map, cut to the region (the base map around it stays visible).
 
 ### True colour
 

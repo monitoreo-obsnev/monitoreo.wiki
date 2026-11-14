@@ -99,8 +99,11 @@ otra pestaña, desde donde se descarga como imagen.
 
 Con **Compare with another period**, el resultado de **Add to the map** tiene **Swipe: the two periods side by side**: el
 periodo de referencia a la izquierda y el otro a la derecha, en dos mapas que se mueven juntos, con los mismos colores
-(**Back to one map** vuelve). El resultado de **Make the animation** tiene un deslizador, **Frame on the map**, que muestra
-cada fotograma en el mapa.
+(de los percentiles 5 y 95 de los dos periodos; de uno solo si el otro no tiene píxeles, y los del catálogo si ninguno
+los tiene) y su barra de colores en el mapa de la izquierda. **Back to one map**, **Close** o cualquier otro resultado
+vuelven al mapa de la app, con su leyenda (la de la diferencia). El resultado de **Make the animation** tiene un
+deslizador, **Frame on the map**, que muestra cada fotograma en el mapa, recortado a la región (alrededor se sigue viendo
+el mapa de fondo).
 
 ### Color verdadero
 
