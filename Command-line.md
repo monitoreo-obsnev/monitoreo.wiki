@@ -140,8 +140,8 @@ anything is computed (see [Troubleshooting](Troubleshooting#data)).
 ## Animation (timelapse)
 
 A GIF (or, with ffmpeg, an MP4) with a frame per year, month, 16 days or day with images (`--step`), each with its
-date, the same colours in every frame (`--vmin`, `--vmax`; by default those of the map of the period) and its README
-(see [Concepts](Concepts#animations-timelapses)):
+date, the same colours in every frame (`--vmin`, `--vmax`; by default those of the map of the period or, with
+`--metric sum` or `count`, of the median of the frames) and its README (see [Concepts](Concepts#animations-timelapses)):
 
 ```bash
 monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
