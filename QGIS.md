@@ -141,6 +141,11 @@ valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa
 - **Temporal aggregation**: `Whole period` (la métrica de todas las imágenes), `Each year, then between years` o `Each month,
   then between years` (la métrica de cada año o mes y después la **Metric between years**). P. ej. la mediana de los máximos
   anuales: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
+- **Metric**, **Metric of each step**, **Metric between years** y **Statistic of the region** ofrecen, para cualquier
+  variable, `Mean`, `Median`, `Minimum`, `Maximum`, los percentiles 5, 10, 25, 75, 90 y 95, `Standard deviation` y
+  `Coefficient of variation (%)` (100 × desviación típica / media; ver
+  [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)). P. ej. cuánto cambia el NDVI medio de un año a
+  otro: Metric `Mean`, `Each year, then between years`, Metric between years `Coefficient of variation (%)`.
 
 **Layer** (capa) elige qué añade **Add the layer to the map**: el **Index** (el mapa de la variable, como arriba), su
 **True colour (RGB)** (color verdadero) o **Both** (ambos). El color verdadero es un GeoTIFF temporal con las bandas
@@ -254,16 +259,16 @@ la capa del GeoTIFF con la banda `severity` dibujada con las clases y colores de
 de MonitorEO, y sus nombres y su dNBR en la leyenda de la capa; tiene también las bandas `dnbr`, `nbr_before` y
 `nbr_after`, que muestra **Identificar objetos**.
 
-Con **Index** > **RBR (continuous, no classes)**, la ventana da la media, mediana, percentiles 10 y 90, mínimo, máximo y
-hectáreas con datos del RBR, y la capa, su banda `rbr` del rojo (quemado) al verde (rebrote), de −0,5 a 0,5 (ver
+Con **Index** > **RBR (continuous, no classes)**, la ventana da la media, mediana, desviación típica, coeficiente de
+variación (%), percentiles 10 y 90, mínimo, máximo y hectáreas con datos del RBR, y la capa, su banda `rbr` del rojo (quemado) al verde (rebrote), de −0,5 a 0,5 (ver
 [Conceptos](Conceptos#rbr-relativized-burn-ratio)). El resultado queda en la lista **Series** del grupo **Time
 series**, para volver a abrir su ventana.
 
 Con **Index** > **RdNBR (Miller & Thode 2007 classes)**, el dNBR relativo de Miller y Thode (2007) (ver
 [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)), la ventana da las hectáreas de cada clase del
 artículo sobre cada polígono de la región (*Unchanged*, *Low severity*, *Moderate severity* y *High severity*), cada
-una con su color, la superficie que cambió (*changed area*, RdNBR ≥ 0,069) y, debajo, la media, mediana, percentiles
-10 y 90, mínimo y máximo del RdNBR. La capa tiene su banda `severity` dibujada con las clases y sus colores, con sus
+una con su color, la superficie que cambió (*changed area*, RdNBR ≥ 0,069) y, debajo, la media, mediana, desviación
+típica, coeficiente de variación (%), percentiles 10 y 90, mínimo y máximo del RdNBR. La capa tiene su banda `severity` dibujada con las clases y sus colores, con sus
 nombres y su RdNBR en la leyenda (*High severity (RdNBR ≥ 0.641)*), y las bandas `rdnbr`, `dnbr`, `nbr_before` y
 `nbr_after`. Sus clases se calibraron un año después del incendio: da un periodo **After the fire** de alrededor de
 un año después, en la misma época del año que el periodo antes (para el incendio del Teide, `2024-05-15` a

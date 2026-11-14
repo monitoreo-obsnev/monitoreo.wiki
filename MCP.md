@@ -240,7 +240,7 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |
 | `time_series` | Serie temporal (tabla, CSV y gráfica) |
 | `map_layer` | Mapa: URL de teselas y vista previa |
-| `region_stats` | Estadísticas de un mapa en cada polígono |
+| `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles) |
 | `download_image` | Mapa en GeoTIFF en el ordenador |
 | `rgb_map`, `download_rgb` | Color verdadero de las mismas imágenes y píxeles que un mapa (los argumentos de `map_layer` y `download_image`): URL de teselas y vista previa, o GeoTIFF con las bandas `red`, `green` y `blue`; solo las variables con `rgb` en `list_variables` (Sentinel-2, Landsat y la frecuencia de nubes de MODIS) |
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |

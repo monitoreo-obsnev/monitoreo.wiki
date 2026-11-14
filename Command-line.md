@@ -71,8 +71,10 @@ Doñana  2023-12-01  0.4757  4171      2
 NDVI Modis | 2023-01-01 / 2023-12-31 | monthly mean, spatial mean | scale 250 m | unit [unitless] | CSV ndvi_donana.csv | chart ndvi_donana.png
 ```
 
-Options: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (in time: `mean`, `median`, `max`,
-`p95`...), `--stat` (over the region), `--scale` (pixel in metres), `--csv` and `--png`.
+Options: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (in time: `mean`, `median`, `max`, `std`,
+`cv`, `p95`...), `--stat` (over the region: `mean`, `median`, `min`, `max`, `std`, `cv` or `pN`; `cv`, the coefficient
+of variation in %, see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)), `--scale` (pixel in
+metres), `--csv` and `--png`.
 
 Only the pixels above 1,500 m (`--where`, also in `image`, `trend` and `compare`; see
 [Concepts](Concepts#filtering-the-study-area)):
@@ -134,6 +136,21 @@ It is `download_rgb` of the [Python package](Python-package#true-colour-of-the-i
 Sentinel-2 and Landsat and the cloud frequency of MODIS have it (`"rgb": true` in `monitoreo info VARIABLE --sensor S`),
 with `--metric` `median`, `mean`, `min`, `max` or `pN`; the others end with an `ERROR:` line that says why, before
 anything is computed (see [Troubleshooting](Troubleshooting#data)).
+
+## Statistics of a map by polygon
+
+`monitoreo stats` gives the statistics of the map of a variable (with the same options as `image`) over each feature of
+the region: `--stats`, separated by commas, any of `mean`, `median`, `min`, `max`, `std`, `cv` (coefficient of
+variation, in %) and `pN`; by default `mean,std,cv,min,p5,p50,p95,max`. Also of the fixed layers, without dates:
+
+```bash
+# how much the annual precipitation changes from year to year (CV between years, in %), over the park
+monitoreo stats PRECIP --sensor TerraClimate --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2020-12-31 \
+    --metric sum --temporal annual --interannual cv --stats mean,median,p90
+monitoreo stats ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}'
+```
+
+It is `region_stats` of the [Python package](Python-package#6-statistics-of-a-map-by-polygon).
 
 ## Trends and comparison of periods
 

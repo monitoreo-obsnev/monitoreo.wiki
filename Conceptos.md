@@ -421,7 +421,7 @@ media de las pendientes de sus píxeles de 30 m.
 
 ```python
 # Elevación y pendiente del Parque Nacional de Sierra Nevada
-mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # media, mínimo, percentiles y máximo
+mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # media, desviación, CV, mínimo, percentiles y máximo
 mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='pendiente.tif')
 ```
 
@@ -726,9 +726,39 @@ Una serie temporal resume los datos dos veces:
    `'daily'` (cada día con imágenes), `'16-day'` (bloques de 16 días desde el 1 de enero), `'monthly'` y `'annual'`.
 2. **En el espacio, sobre la región** (`stat`): los píxeles de esa imagen se reducen a un valor por polígono.
 
-Métricas y estadísticos: `mean` (media), `median` (mediana), `min`, `max`, `std` (desviación típica) y percentiles
-`pN` (`p5`, `p95`...). Cada fila de la serie lleva además `n_images`, las imágenes de ese paso, y `n_pixels`, los
-píxeles válidos que entraron en el valor: un valor con pocos píxeles (casi todo nublado) es poco fiable.
+Métricas y estadísticos, para **cualquier variable** del catálogo (todas son continuas): `mean` (media), `median`
+(mediana), `min`, `max`, `std` (desviación típica), `cv` (coeficiente de variación, en %) y percentiles `pN` (`p5`,
+`p25`, `p75`, `p95`, `p2.5`...); como métrica, también `sum`, `count` y `mode`. Cada fila de la serie lleva además
+`n_images`, las imágenes de ese paso, y `n_pixels`, los píxeles válidos que entraron en el valor: un valor con pocos
+píxeles (casi todo nublado) es poco fiable. La frecuencia de nieve (SCF) y la de nubes (CF) solo tienen la media de sus
+imágenes como métrica, pero cualquier estadístico sobre la región y entre años; las capas fijas (elevación, pendiente,
+WorldClim) no tienen imágenes ni métrica, solo los estadísticos de su mapa en la región (`region_stats`).
+
+### Desviación típica y coeficiente de variación
+
+Miden cuánto varían los valores: los de las imágenes de cada píxel (como `metric`), los de los años (como
+`interannual`, ver [Mapas](#mapas-agregación-en-el-tiempo)) o los de los píxeles de la región (como `stat` de las
+series, tendencias y comparaciones, o en `stats` de `region_stats`).
+
+- **Desviación típica** (`std`): la de la población (Earth Engine `stdDev`), en la unidad de la variable.
+- **Coeficiente de variación** (`cv`): 100 × desviación típica / media, **en %** (Pearson, 1896,
+  [doi:10.1098/rsta.1896.0007](https://doi.org/10.1098/rsta.1896.0007)). Sirve para comparar la variabilidad de lugares
+  o variables con medias distintas. Tiene sentido en variables con un cero verdadero y valores positivos
+  (precipitación, NDVI de la vegetación, albedo, evapotranspiración), no con una media cercana a 0 (un índice en torno a
+  0, una temperatura en °C): ahí se dispara y no significa nada. Donde la media es 0 no tiene valor. Con una media
+  negativa sale negativo (σ / μ, como lo definió Pearson).
+
+Las unidades de los resultados lo dicen: un coeficiente de variación está en `%` (`[%]` en las tablas y los ejes) y
+los resultados con él citan a Pearson (1896).
+
+```python
+# Cuánto cambia de un año a otro la precipitación anual en cada píxel (coeficiente de variación entre años, en %),
+# y su media, mediana y percentil 90 en el Parque Nacional de Sierra Nevada
+mo.region_stats({'wdpa_id': 389011}, 'PRECIP', 'TerraClimate', '2001-01-01', '2020-12-31', metric='sum',
+                temporal='annual', interannual='cv', stats=['mean', 'median', 'p90'])
+# El coeficiente de variación del NDVI de los píxeles del parque en cada mes (su heterogeneidad espacial)
+mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2020-01-01', '2020-12-31', stat='cv')
+```
 
 **Tamaño del píxel de las series.** Por defecto, el de los datos; en regiones grandes, uno mayor (10, 20, 50, 100...
 m) para que la mayor tenga alrededor de un millón de píxeles: el Parque Nacional de Sierra Nevada con Sentinel-2 se
@@ -739,8 +769,14 @@ calcula con píxeles de 50 m. Se puede fijar con `scale` (metros).
 Un mapa es la variable resumida en el tiempo en cada píxel, con `metric` (por defecto la mediana) y:
 
 - `temporal='period'`: la métrica de todas las imágenes del periodo.
-- `temporal='annual'`: la métrica de cada año y después, entre años, `interannual` (`mean`, `median`, `min` o `max`).
-  P. ej. `metric='max', temporal='annual', interannual='median'` es la mediana de los máximos anuales.
+- `temporal='annual'`: la métrica de cada año y después, entre años, `interannual` (cualquier métrica: `mean`,
+  `median`, `min`, `max`, `std`, `cv`, `pN`...). P. ej. `metric='max', temporal='annual', interannual='median'` es la
+  mediana de los máximos anuales, y `metric='mean', temporal='annual', interannual='cv'`, cuánto cambia la media anual
+  de un año a otro, en %.
+
+Los mapas de una desviación típica o de un coeficiente de variación toman los colores de su propio rango (los
+percentiles 5 y 95 del mapa), no del de la variable; si Earth Engine no puede calcularlo, de 0 a 100 % el coeficiente
+de variación y de 0 a la mitad del rango de la variable la desviación típica.
 - `temporal='monthly'`: lo mismo con cada mes.
 
 Los mapas se obtienen de tres formas:
@@ -1033,7 +1069,8 @@ RBR = dNBR / (NBR antes + 1,001)
 - Va **sin corrección fenológica** y **en la escala del dNBR de MonitorEO**: el artículo multiplica dNBR y RBR por 1000
   (un RBR de 0,478 aquí es 478 allí).
 - Es un índice **continuo, sin clases** (no hay aún una paleta ni unos umbrales para él): da su media, mediana,
-  percentiles 10 y 90, mínimo y máximo y las hectáreas con datos en cada polígono, y un GeoTIFF con las bandas `rbr`,
+  desviación típica (`std`), coeficiente de variación (`cv`, en %), percentiles 10 y 90, mínimo y máximo y las
+  hectáreas con datos en cada polígono, y un GeoTIFF con las bandas `rbr`,
   `dnbr`, `nbr_before` y `nbr_after`. La mediana y los percentiles salen de un histograma de Earth Engine de 65 536
   intervalos: a menos de unas 0,001 de los de los píxeles, aunque haya unos pocos valores extremos (con el histograma
   por defecto de Earth Engine, el percentil 10 y la mediana del entorno sin quemar de un incendio, con unos pocos
@@ -1058,8 +1095,8 @@ RdNBR = dNBR / √|NBR antes|, con |NBR antes| de al menos 0,001
 - **Qué da**, en cada polígono: las **hectáreas de cada clase** (`classes`: `region`, `class` de 0 a 3, `label`,
   `rdnbr_min`, `rdnbr_max` y `ha`), la **superficie que cambió** (*changed area*, `burned_ha`: las hectáreas con
   RdNBR ≥ 0,069, de las clases de severidad baja a alta; la de sin cambio puede tener zonas que ardieron con muy poca
-  severidad) y las **estadísticas del RdNBR** (`stats`: media, mediana, percentiles 10 y 90, mínimo, máximo y
-  hectáreas con datos; la mediana y los percentiles, como los del RBR, a menos de unas 0,001 de los de los píxeles).
+  severidad) y las **estadísticas del RdNBR** (`stats`: media, mediana, desviación típica, coeficiente de variación
+  en %, percentiles 10 y 90, mínimo, máximo y hectáreas con datos; la mediana y los percentiles, como los del RBR, a menos de unas 0,001 de los de los píxeles).
   El CSV es la tabla de las clases, y el GeoTIFF tiene las bandas `rdnbr`, `severity` (clase 0 a 3), `dnbr`,
   `nbr_before` y `nbr_after`. Los mapas dibujan la banda `severity` con los colores de las clases, con
   su nombre y su RdNBR en la leyenda (*Low severity (RdNBR 0.069 to 0.316)*).
@@ -1139,7 +1176,8 @@ Cada resultado dice qué citar con él, con su DOI:
 - los **filtros por píxel** (Cloud Score+ y la SCL de Sen2Cor en Sentinel-2, CFMask en Landsat);
 - el **método**: Mann (1945), Kendall (1938) y Sen (1968) en las tendencias; García y Caselles (1991) y Key y Benson
   (2006) en el dNBR; Parks et al. (2014) y Silva-Cardoza et al. (2022) en el RBR; Miller y Thode (2007) y Howe et
-  al. (2022) en el RdNBR, y Veraverbeke et al. (2010) en el NBR de MODIS;
+  al. (2022) en el RdNBR, Veraverbeke et al. (2010) en el NBR de MODIS, y Pearson (1896) en el coeficiente de
+  variación;
 - la **región**: la WDPA (con el mes de la versión usada) o las ecorregiones de RESOLVE (Dinerstein et al., 2017);
 - **Google Earth Engine** (Gorelick et al., 2017), donde se calcula todo, y **MonitorEO**.
 

@@ -52,6 +52,10 @@ De arriba abajo:
   (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)) y **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
+- Las métricas (del mapa, de cada paso y entre años) y el estadístico de la región son, para cualquier variable, la
+  media, mediana, mínimo, máximo, percentiles, desviación típica y **Coeficiente de variación (%)** (100 × desviación
+  típica / media; ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)); la severidad del RBR y el
+  RdNBR da también su desviación típica y su coeficiente de variación.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** de la región y **Trend map** de una parte del
   año (**Part of the year of the map**) (pendiente de Sen, τ, Z, p-valor, valor inicial o años con datos).
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** y periodos **Before the fire** y **After the fire**; con **Compute the severity** da el mapa de las clases del USGS

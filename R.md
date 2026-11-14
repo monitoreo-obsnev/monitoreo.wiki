@@ -151,8 +151,11 @@ Estadísticas de un mapa en cada polígono:
 
 ```r
 mo_region_stats(sn, "LST", "Modis", "2023-06-01", "2023-08-31", metric = "mean")
-#          region     mean      std      min       p5      p50      p95      max n_pixels
-# 1 Sierra Nevada 32.20741 1.976974 27.26778 29.40603 32.08767 34.90077 40.85588     1051
+#          region     mean      std       cv      min       p5      p50      p95      max n_pixels
+# 1 Sierra Nevada 32.20741 1.976974 6.138281 27.26778 29.40603 32.08767 34.90077 40.85588     1051
+# los estadísticos que se quieran (cv: coeficiente de variación, en %), también entre años
+mo_region_stats(sn, "PRECIP", "TerraClimate", "2001-01-01", "2020-12-31", metric = "sum", temporal = "annual",
+                interannual = "cv", stats = c("mean", "median", "p90"))
 ```
 
 En GeoTIFF, para `terra` (regiones pequeñas o medianas; las grandes, con `mo_export_image()` a Google Drive):

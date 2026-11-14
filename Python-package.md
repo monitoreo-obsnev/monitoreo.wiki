@@ -205,9 +205,21 @@ mo.region_stats(sn, 'LST', 'Modis', '2023-06-01', '2023-08-31', metric='mean')
 ```
 
 ```python
-{'rows': [{'region': 'Sierra Nevada', 'mean': 32.21, 'std': 1.98, 'min': 27.27, 'p5': 29.41, 'p50': 32.09,
-           'p95': 34.90, 'max': 40.86, 'n_pixels': 1051}],
+{'rows': [{'region': 'Sierra Nevada', 'mean': 32.21, 'std': 1.98, 'cv': 6.14, 'min': 27.27, 'p5': 29.41,
+           'p50': 32.09, 'p95': 34.90, 'max': 40.86, 'n_pixels': 1051}],
+ 'stats': ['mean', 'std', 'cv', 'min', 'p5', 'p50', 'p95', 'max'],
  'scale': 1000.0, 'unit': '[ºC]', 'title': 'LST Modis | 2023-06-01 / 2023-08-31 (mean)'}
+```
+
+`stats` chooses the statistics: any of `mean`, `median`, `min`, `max`, `std` (standard deviation), `cv` (coefficient
+of variation, 100 × standard deviation / mean, in %) and percentiles `pN`, for any variable, also the fixed layers; by
+default, `mean`, `std`, `cv`, `min`, `p5`, `p50`, `p95` and `max`. With `temporal` and `interannual`, the map is that
+of a value between years, e.g. how much the annual precipitation changes from year to year (see
+[Concepts](Concepts#standard-deviation-and-coefficient-of-variation)):
+
+```python
+mo.region_stats(sn, 'PRECIP', 'TerraClimate', '2001-01-01', '2020-12-31', metric='sum', temporal='annual',
+                interannual='cv', stats=['mean', 'median', 'p90'])   # in %
 ```
 
 ## 7. Download a map as GeoTIFF
@@ -502,7 +514,7 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # it
 | `rgb_map(...)`, `has_rgb(variable, sensor)` | Tiles of the true colour of the same images and pixels as `map_layer`; whether a variable has it | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` or `False` |
 | `thumbnail(...)` | Preview of the map | PNG (bytes) |
 | `composite_image(...)` | The Earth Engine image of the map | `(ee.Image, ee.FeatureCollection)` |
-| `region_stats(...)` | Statistics of the map by polygon | `rows`, `scale`, `unit` |
+| `region_stats(..., stats)` | Statistics of the map by polygon (`stats`: any of `mean`, `median`, `min`, `max`, `std`, `cv`, `pN`) | `rows`, `stats`, `scale`, `unit` |
 | `download_image(..., path)` | Map as GeoTIFF | `file`, `grid`, `resolution`, ... |
 | `download_rgb(..., path)` | True colour as GeoTIFF (bands `red`, `green`, `blue`), on the grid of `download_image` | `file`, `grid`, `bands`, `min`, `max`, ... |
 | `trend_table(..., step, alpha)` | Trends of the region | `rows`, `yearly`, `csv`, `chart` |

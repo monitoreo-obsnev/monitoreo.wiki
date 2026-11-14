@@ -50,6 +50,10 @@ From top to bottom:
   (**Index**, **True colour (RGB)** or **Both**: see [True colour](#true-colour)) and **Add to the map**.
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** and **Compute the time series**. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
+- The metrics (of the map, of each step and between years) and the statistic of the region are, for any variable, the
+  mean, median, minimum, maximum, percentiles, standard deviation and **Coefficient of variation (%)** (100 × standard
+  deviation / mean; see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)); the burn severity of
+  the RBR and the RdNBR also gives their standard deviation and coefficient of variation.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** of the region and **Trend map** of a part of the year (**Part of the year of the map**; Sen's
   slope, τ, Z, p-value, initial value or years with data).
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** and periods **Before the fire** and **After the fire**; **Compute the severity** gives the map of the USGS classes

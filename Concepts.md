@@ -416,7 +416,7 @@ mean of the slopes of their 30 m pixels.
 
 ```python
 # Elevation and slope of the Sierra Nevada National Park
-mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # mean, minimum, percentiles and maximum
+mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # mean, std, CV, minimum, percentiles and maximum
 mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='slope.tif')
 ```
 
@@ -716,9 +716,39 @@ A time series summarizes the data twice:
    `'daily'` (each day with images), `'16-day'` (blocks of 16 days from 1 January), `'monthly'` and `'annual'`.
 2. **In space, over the region** (`stat`): the pixels of that image are reduced to one value per polygon.
 
-Metrics and statistics: `mean`, `median`, `min`, `max`, `std` (standard deviation) and percentiles `pN` (`p5`,
-`p95`...). Each row of the time series also carries `n_images`, the images of that step, and `n_pixels`, the valid
-pixels that went into the value: a value with few pixels (almost all cloudy) is unreliable.
+Metrics and statistics, for **any variable** of the catalog (all of them are continuous): `mean`, `median`, `min`,
+`max`, `std` (standard deviation), `cv` (coefficient of variation, in %) and percentiles `pN` (`p5`, `p25`, `p75`,
+`p95`, `p2.5`...); as a metric, also `sum`, `count` and `mode`. Each row of the time series also carries `n_images`, the
+images of that step, and `n_pixels`, the valid pixels that went into the value: a value with few pixels (almost all
+cloudy) is unreliable. The snow cover frequency (SCF) and the cloud frequency (CF) only have the mean of their images
+as the metric, but any statistic over the region and between years; the fixed layers (elevation, slope, WorldClim)
+have no images nor metric, only the statistics of their map over the region (`region_stats`).
+
+### Standard deviation and coefficient of variation
+
+They measure how much the values vary: those of the images of each pixel (as `metric`), those of the years (as
+`interannual`, see [Maps](#maps-aggregation-over-time)) or those of the pixels of the region (as `stat` of the time
+series, trends and comparisons, or in `stats` of `region_stats`).
+
+- **Standard deviation** (`std`): that of the population (Earth Engine `stdDev`), in the unit of the variable.
+- **Coefficient of variation** (`cv`): 100 × standard deviation / mean, **in %** (Pearson, 1896,
+  [doi:10.1098/rsta.1896.0007](https://doi.org/10.1098/rsta.1896.0007)). It compares the variability of places or
+  variables with different means. It has a meaning for variables with a true zero and positive values (precipitation,
+  NDVI of vegetation, albedo, evapotranspiration), not with a mean near 0 (an index around 0, a temperature in °C):
+  there it soars and means nothing. Where the mean is 0 it has no value. With a negative mean it is negative (σ / μ,
+  as Pearson defined it).
+
+The units of the results say so: a coefficient of variation is in `%` (`[%]` in the tables and axes), and the results
+with it cite Pearson (1896).
+
+```python
+# How much the annual precipitation changes from year to year on each pixel (coefficient of variation between the
+# years, in %), and its mean, median and percentile 90 over the Sierra Nevada National Park
+mo.region_stats({'wdpa_id': 389011}, 'PRECIP', 'TerraClimate', '2001-01-01', '2020-12-31', metric='sum',
+                temporal='annual', interannual='cv', stats=['mean', 'median', 'p90'])
+# The coefficient of variation of the NDVI of the pixels of the park each month (its spatial heterogeneity)
+mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2020-01-01', '2020-12-31', stat='cv')
+```
 
 **Pixel size of the time series.** By default, that of the data; in large regions, a larger one (10, 20, 50, 100... m)
 so that the largest has about a million pixels: the Sierra Nevada National Park with Sentinel-2 is computed with 50 m
@@ -729,8 +759,14 @@ pixels. It can be set with `scale` (meters).
 A map is the variable summarized over time at each pixel, with `metric` (the median by default) and:
 
 - `temporal='period'`: the metric of all the images of the period.
-- `temporal='annual'`: the metric of each year and then, across years, `interannual` (`mean`, `median`, `min` or
-  `max`). E.g. `metric='max', temporal='annual', interannual='median'` is the median of the annual maxima.
+- `temporal='annual'`: the metric of each year and then, across years, `interannual` (any metric: `mean`, `median`,
+  `min`, `max`, `std`, `cv`, `pN`...). E.g. `metric='max', temporal='annual', interannual='median'` is the median of
+  the annual maxima, and `metric='mean', temporal='annual', interannual='cv'`, how much the annual mean changes from
+  year to year, in %.
+
+The maps of a standard deviation or a coefficient of variation take their colours from their own range (the
+percentiles 5 and 95 of the map), not from that of the variable; if Earth Engine cannot compute it, from 0 to 100 % the
+coefficient of variation and from 0 to half the range of the variable the standard deviation.
 - `temporal='monthly'`: the same with each month.
 
 Maps are obtained in three ways:
@@ -1018,7 +1054,8 @@ RBR = dNBR / (NBR before + 1.001)
 - It has **no phenological correction** and is **on the scale of the dNBR of MonitorEO**: the article multiplies the
   dNBR and the RBR by 1000 (an RBR of 0.478 here is 478 there).
 - It is a **continuous index, without classes** (there are no palette or thresholds for it yet): it gives its mean,
-  median, percentiles 10 and 90, minimum and maximum and the hectares with data over each polygon, and a GeoTIFF with
+  median, standard deviation (`std`), coefficient of variation (`cv`, in %), percentiles 10 and 90, minimum and
+  maximum and the hectares with data over each polygon, and a GeoTIFF with
   the bands `rbr`, `dnbr`, `nbr_before` and `nbr_after`. The median and the percentiles come from a histogram of
   65,536 buckets of Earth Engine: within about 0.001 of those of the pixels, even with a few extreme values (with the
   default histogram of Earth Engine, the percentile 10 and the median of the unburned surroundings of a fire, with a
@@ -1043,7 +1080,8 @@ RdNBR = dNBR / √|NBR before|, with |NBR before| of at least 0.001
 - **What it gives**, in each polygon: the **hectares of each class** (`classes`: `region`, `class` from 0 to 3,
   `label`, `rdnbr_min`, `rdnbr_max` and `ha`), the **changed area** (`burned_ha`: the hectares with RdNBR ≥ 0.069, of
   the classes low to high severity; the unchanged one can have areas that burned with very low severity) and the
-  **statistics of the RdNBR** (`stats`: mean, median, percentiles 10 and 90, minimum, maximum and hectares with data;
+  **statistics of the RdNBR** (`stats`: mean, median, standard deviation, coefficient of variation in %, percentiles
+  10 and 90, minimum, maximum and hectares with data;
   the median and the percentiles as those of the RBR, within about 0.001 of those of the pixels).
   The CSV is the table of the classes, and the GeoTIFF has the bands `rdnbr`, `severity` (class 0 to 3), `dnbr`,
   `nbr_before` and `nbr_after`. The maps draw the band `severity` with the colours of the classes, with their name and
@@ -1124,7 +1162,8 @@ Every result says what to cite with it, with its DOI:
 - the **pixel filters** (Cloud Score+ and the SCL of Sen2Cor for Sentinel-2, CFMask for Landsat);
 - the **method**: Mann (1945), Kendall (1938) and Sen (1968) for the trends; García and Caselles (1991) and Key and
   Benson (2006) for the dNBR; Parks et al. (2014) and Silva-Cardoza et al. (2022) for the RBR; Miller and Thode
-  (2007) and Howe et al. (2022) for the RdNBR, and Veraverbeke et al. (2010) for the NBR of MODIS;
+  (2007) and Howe et al. (2022) for the RdNBR, Veraverbeke et al. (2010) for the NBR of MODIS, and Pearson (1896)
+  for the coefficient of variation;
 - the **region**: the WDPA (with the month of the version used) or the RESOLVE ecoregions (Dinerstein et al., 2017);
 - **Google Earth Engine** (Gorelick et al., 2017), where everything is computed, and **MonitorEO**.
 

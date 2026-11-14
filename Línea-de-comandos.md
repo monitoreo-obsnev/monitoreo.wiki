@@ -72,7 +72,9 @@ NDVI Modis | 2023-01-01 / 2023-12-31 | monthly mean, spatial mean | scale 250 m 
 ```
 
 Opciones: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (en el tiempo: `mean`, `median`, `max`,
-`p95`...), `--stat` (sobre la región), `--scale` (píxel en metros), `--csv` y `--png`.
+`std`, `cv`, `p95`...), `--stat` (sobre la región: `mean`, `median`, `min`, `max`, `std`, `cv` o `pN`; `cv`, el
+coeficiente de variación en %, ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)), `--scale`
+(píxel en metros), `--csv` y `--png`.
 
 Solo los píxeles por encima de 1.500 m (`--where`, también en `image`, `trend` y `compare`; ver
 [Conceptos](Conceptos#filtrar-el-área-de-estudio)):
@@ -133,6 +135,21 @@ Es `download_rgb` de [Python](Python#color-verdadero-de-las-imágenes). Solo lo 
 Landsat y la frecuencia de nubes de MODIS (`"rgb": true` en `monitoreo info VARIABLE --sensor S`), con `--metric`
 `median`, `mean`, `min`, `max` o `pN`; las demás terminan con una línea `ERROR:` que dice por qué, antes de calcular
 nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
+
+## Estadísticas de un mapa por polígono
+
+`monitoreo stats` da los estadísticos del mapa de una variable (con las mismas opciones que `image`) en cada polígono
+de la región: `--stats`, separados por comas, cualquiera de `mean`, `median`, `min`, `max`, `std`, `cv` (coeficiente
+de variación, en %) y `pN`; por defecto `mean,std,cv,min,p5,p50,p95,max`. También de las capas fijas, sin fechas:
+
+```bash
+# cuánto cambia de un año a otro la precipitación anual (CV entre años, en %), en el parque
+monitoreo stats PRECIP --sensor TerraClimate --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2020-12-31 \
+    --metric sum --temporal annual --interannual cv --stats mean,median,p90
+monitoreo stats ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}'
+```
+
+Es `region_stats` de [Python](Python#6-estadísticas-de-un-mapa-por-polígono).
 
 ## Tendencias y comparación de periodos
 

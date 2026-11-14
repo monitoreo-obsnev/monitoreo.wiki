@@ -302,6 +302,9 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
 - *"Export to my Google Drive the Sentinel-2 NDVI of 2023 of Sierra Nevada Natural Park"* and, later,
   *"Has the export finished?"* (for large regions at full resolution)
 - *"Annual trend of the MODIS land surface temperature from 2005 to 2024 in Cazorla Natural Park"*
+- *"How much does the annual TerraClimate precipitation change from year to year in Sierra Nevada from 2001 to 2020?
+  Give me the mean and the percentile 90 of the coefficient of variation"* (the coefficient of variation between the
+  years, in %; see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation))
 - *"Burn severity of the August 2023 fire in Teide National Park with the Sentinel-2 RdNBR and the classes of Miller
   and Thode"* (one year after the fire, in the same season; see
   [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007))
