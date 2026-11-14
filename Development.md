@@ -309,6 +309,12 @@ cover masks is the section `landcover` of `catalog.json` (`src/monitoreo/landcov
 in `gee/core.js`, copied to `gee/catalog.js` by `build.py`); `tests/test_landcover.py` checks it, without Earth Engine,
 and two cases of `tests/test_gee.py`, with it.
 
+`qgis/test_perimeter_offline.py`, the same way, checks the perimeter of the burned area in the group of the burn
+severity (**Perimeter**, **Burned from** and **smallest**, the RBR without a value refused, the layer of polygons,
+**Save perimeter…** and the layer chosen as the region). The computation is `fire.perimeter` (`burnPerimeter` in
+`gee/core.js`): `tests/test_burn_perimeter.py` checks it without Earth Engine, and the cases `burn_perimeter` of
+`tests/test_gee.py`, with it, in Python and in the app.
+
 **Publish a version** right after merging each pull request that changes what users get (anything in `src/`,
 `qgis/`, `r/` or `gee/`, or the catalog; team decision of 2026-11-09): the QGIS plugin reaches its users only through
 a version. Changes of the docs, tests or workflows wait for the next one, and a stack of pull requests merged together

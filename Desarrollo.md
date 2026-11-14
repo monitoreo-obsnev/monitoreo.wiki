@@ -312,6 +312,12 @@ suelo es la sección `landcover` de `catalog.json` (`src/monitoreo/landcover.py`
 `gee/core.js`, copiada a `gee/catalog.js` por `build.py`); `tests/test_landcover.py` la comprueba, sin Earth Engine, y
 dos casos de `tests/test_gee.py`, con él.
 
+`qgis/test_perimeter_offline.py`, igual, comprueba el perímetro de la superficie quemada en el grupo de la severidad
+(**Perimeter**, **Burned from** y **smallest**, el RBR sin valor rechazado, la capa de polígonos, **Save perimeter…** y
+la capa elegida como región). El cálculo es `fire.perimeter` (`burnPerimeter` en `gee/core.js`):
+`tests/test_burn_perimeter.py` lo comprueba sin Earth Engine, y los casos `burn_perimeter` de `tests/test_gee.py`, con
+él, en Python y en la app.
+
 **Publicar una versión**, justo después de fusionar cada pull request que cambie lo que reciben los usuarios (lo que
 hay en `src/`, `qgis/`, `r/` o `gee/`, o el catálogo; decisión del equipo de 2026-11-09): el complemento de QGIS solo
 llega a sus usuarios con una versión. Los cambios de documentación, pruebas o flujos esperan a la siguiente, y una
