@@ -292,7 +292,9 @@ El grupo **Area by class** da las hectáreas y el % de cada clase sobre cada pol
 gráfico y su tabla (**Save CSV…** con su README). **Classes of** (clases de): un **Land cover map** (mapa de usos del
 suelo, con su **Map and year**), las **Classes of the variable** cortada en los **Breaks** (p. ej. `1500, 2000, 2500` con
 ELEVATION, con las opciones del grupo **Map**) o la **Trend of the variable** (con las opciones del grupo **Trends**:
-disminución significativa, sin tendencia significativa, aumento significativo). Ver
+disminución significativa, sin tendencia significativa, aumento significativo). Con un mapa de usos del suelo,
+**changes to** (cambios hasta) otro año da sus cambios: las hectáreas de cada par de clases, la superficie que cambió y la
+que no y un diagrama de Sankey (ver [Conceptos](Conceptos#cambios-de-un-mapa-de-usos-del-suelo)). Ver
 [Conceptos](Conceptos#superficie-por-clase).
 
 ### 11. Animación (timelapse)

@@ -170,6 +170,7 @@ Las hectáreas y el % de cada clase sobre cada polígono (ver [Conceptos](Concep
 
 ```bash
 monitoreo areas --region '{"wdpa_id": 389011}' --landcover CORINE --year 2018 --csv corine.csv --png corine.png
+monitoreo areas --region '{"wdpa_id": 389011}' --landcover CORINE --year 2006 --other-year 2018 --png sankey.png
 monitoreo areas ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}' --breaks 1500,2000,2500,3000
 monitoreo areas NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 --trend
 ```

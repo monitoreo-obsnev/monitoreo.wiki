@@ -245,6 +245,9 @@ variable cut at some values, or of its trend on each pixel:
 a = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2018, csv='corine.csv', chart='corine.png')
 a['rows'][0]        # {'region': ..., 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
 a['by_landcover']   # the hectares of each broad land cover
+# its changes from 2006 to 2018: each pair of classes, the changed area and a Sankey diagram
+c = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2006, other_year=2018, chart='sankey.png')
+c['changed_ha'], c['unchanged_ha'], c['by_landcover'][:3]
 mo.area_by_class({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus', breaks=[1500, 2000, 2500, 3000])
 mo.area_by_class({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', trend=True)
 ```

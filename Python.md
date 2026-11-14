@@ -245,6 +245,9 @@ año, del mapa de una variable cortado en unos valores, o de su tendencia en cad
 a = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2018, csv='corine.csv', chart='corine.png')
 a['rows'][0]        # {'region': ..., 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
 a['by_landcover']   # las hectáreas de cada uso del suelo general
+# sus cambios de 2006 a 2018: cada par de clases, la superficie que cambió y un diagrama de Sankey
+c = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2006, other_year=2018, chart='sankey.png')
+c['changed_ha'], c['unchanged_ha'], c['by_landcover'][:3]
 mo.area_by_class({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus', breaks=[1500, 2000, 2500, 3000])
 mo.area_by_class({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', trend=True)
 ```

@@ -518,6 +518,8 @@ bar, and **See on the map**, with its own **Date**; the GeoTIFF (bands `red`, `g
 Ask for the hectares of each class: «what area of the park is forest according to CORINE 2018?», «hectares of each
 elevation band of 500 m» or «where has the NDVI gone up or down significantly since 2001, in hectares?». The assistant
 gives a bar chart and the table with the % of each class (`area_by_class`; see [Concepts](Concepts#area-by-class)).
+Ask also for the changes between two years: «how has the land cover of the park changed from 2006 to 2018 according to
+CORINE?» gives a Sankey diagram and the hectares of each change.
 
 ### Animations
 

@@ -207,6 +207,8 @@ ffmpeg).
 
 ```r
 mo_area_by_class(mo_wdpa(389011), landcover = "CORINE", year = 2018)
+x <- mo_area_by_class(mo_wdpa(389011), landcover = "CORINE", year = 2006, other_year = 2018, chart = "sankey.png")
+attr(x, "changed_ha")
 mo_area_by_class(mo_wdpa(389011), "ELEVATION", "Copernicus", breaks = c(1500, 2000, 2500, 3000))
 mo_area_by_class(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", trend = TRUE)
 ```

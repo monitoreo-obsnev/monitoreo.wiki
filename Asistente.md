@@ -526,7 +526,8 @@ GeoTIFF"*): su tarjeta tiene la vista previa con la leyenda *True colour (red, g
 Pide las hectáreas de cada clase: «¿qué superficie del parque es bosque según CORINE 2018?», «hectáreas de cada franja
 de altitud de 500 m» o «¿dónde ha subido o bajado el NDVI de forma significativa desde 2001, en hectáreas?». El
 asistente da un gráfico de barras y la tabla con el % de cada clase (`area_by_class`; ver
-[Conceptos](Conceptos#superficie-por-clase)).
+[Conceptos](Conceptos#superficie-por-clase)). Pide también los cambios entre dos años: «¿cómo han cambiado los usos del
+suelo del parque de 2006 a 2018 según CORINE?» da un diagrama de Sankey y las hectáreas de cada cambio.
 
 ### Animaciones
 

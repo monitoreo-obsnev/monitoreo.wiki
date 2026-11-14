@@ -50,7 +50,9 @@ From top to bottom:
   (**Index**, **True colour (RGB)** or **Both**: see [True colour](#true-colour)) and **Add to the map**.
 - **Area by class**: **Classes of** a land cover map (**Map and year**), of the variable cut at some values (**Breaks**,
   with the options of **Map**) or of its trend (with the options of **Trends**); **Compute the areas** gives a bar
-  chart, the hectares and % of each class, and its CSV. See [Concepts](Concepts#area-by-class).
+  chart, the hectares and % of each class, and its CSV; with a land cover map, **Its changes to** another year gives the
+hectares of each pair of broad land covers and the changed area (each pair of classes in the CSV). See
+[Concepts](Concepts#area-by-class).
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and
   **Make the animation**: it plays the frames in the panel of results, with the same colours in every frame (those of
   the map of the period, in the legend) and the list of their dates, and **Download the GIF** prepares a link to it

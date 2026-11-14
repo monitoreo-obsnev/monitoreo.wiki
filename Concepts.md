@@ -1012,6 +1012,17 @@ the land cover mask or *Only the pixels where*) are not counted: **the % is of t
 a bar chart (each class with its colour: those of Dynamic World for the land covers, of the colour ramp for the classes
 of a variable, red and green for the trend), the table and its CSV with the README.
 
+### Changes of a land cover map
+
+With **two years** of a land cover map (e.g. CORINE Land Cover 2006 and 2018), the area of **each pair of classes**:
+the class of each pixel in the first year and in the other (the same class: unchanged). The result has the hectares
+and % of each pair of classes and of each pair of broad land covers, the **changed** and **unchanged** area of each
+region (by class of the map: a change between two classes of the same broad land cover is a change too) and a
+**Sankey diagram** of the broad land covers, the first year on the left and the other on the right, each band as wide as
+its hectares, as the land cover change diagrams of geemap. Compare years of the same map: each map has its own classes
+and its own errors, and some changes between years are changes of how the map was made, not of the land (CORINE 2006
+and 2018 classify some shrublands differently).
+
 ## Seasonal trends (Mann-Kendall and Sen)
 
 Has the variable changed over the years, and in which part of the year?

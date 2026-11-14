@@ -1029,6 +1029,17 @@ una clase**. El resultado tiene un gráfico de barras (cada clase con su color: 
 suelo, los de la escala de colores para las clases de una variable, rojo y verde para la tendencia), la tabla y su CSV
 con el README.
 
+### Cambios de un mapa de usos del suelo
+
+Con **dos años** de un mapa de usos del suelo (p. ej. CORINE Land Cover 2006 y 2018), la superficie de **cada par de
+clases**: la clase de cada píxel en el primer año y en el otro (la misma clase: sin cambio). El resultado tiene las
+hectáreas y el % de cada par de clases y de cada par de usos del suelo generales, la superficie que **cambió** y la que
+**no cambió** en cada región (por clase del mapa: un cambio entre dos clases del mismo uso general también es un cambio)
+y un **diagrama de Sankey** de los usos del suelo generales, el primer año a la izquierda y el otro a la derecha, cada
+banda tan ancha como sus hectáreas, como los diagramas de cambios de usos del suelo de geemap. Compara años del mismo
+mapa: cada mapa tiene sus clases y sus errores, y algunos cambios entre años son cambios en cómo se hizo el mapa, no del
+terreno (CORINE 2006 y 2018 clasifican de forma distinta algunos matorrales).
+
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
 ¿Ha cambiado la variable a lo largo de los años, y en qué época del año?

@@ -288,7 +288,9 @@ The group **Area by class** gives the hectares and % of each class over each fea
 its chart and table (**Save CSV…** with its README). **Classes of**: a **Land cover map** (its **Map and year**), the
 **Classes of the variable** cut at the **Breaks** (e.g. `1500, 2000, 2500` with ELEVATION, with the options of the group
 **Map**) or the **Trend of the variable** (with the options of the group **Trends**: significant decrease, no
-significant trend, significant increase). See [Concepts](Concepts#area-by-class).
+significant trend, significant increase). With a land cover map, **changes to** another year gives its changes: the
+hectares of each pair of classes, the changed and unchanged area and a Sankey diagram (see
+[Concepts](Concepts#changes-of-a-land-cover-map)). See [Concepts](Concepts#area-by-class).
 
 ### 11. Animation (timelapse)
 
