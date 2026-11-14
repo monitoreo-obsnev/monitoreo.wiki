@@ -168,7 +168,8 @@ with **Step** `Monthly`: the precipitation of each month. The annual mean temper
 ### Searching the Earth Engine data catalog
 
 In the theme **Earth Engine data (by its ID)**, **Search the Earth Engine data catalog** finds datasets by words in
-English (in their title, ID and keywords) with data in the years of the period; choose one and its ID is read. See
+English (in their title, ID and keywords): the collections with data in the years of the period and the images (fixed
+layers, like `WORLDCLIM/V1/BIO`) of any date; choose one and its ID is read. See
 [Concepts](Concepts#searching-the-earth-engine-data-catalog).
 
 ### GEE Community Catalog

@@ -385,8 +385,9 @@ grado: **Read** los rellena de su ficha); **Add the layer to the map**: el clima
 ### Buscar en el catálogo de datos de Earth Engine
 
 En el tema **Earth Engine data (by its ID)**, **Search the catalog** (buscar en el catálogo) encuentra conjuntos del
-catálogo de datos de Earth Engine por palabras en inglés, con datos en el **Period** (y sobre la vista del mapa, cuando es
-la región); elige uno en **Dataset** y se lee su ID. Ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine).
+catálogo de datos de Earth Engine por palabras en inglés: las colecciones con datos en el **Period** y las imágenes (capas
+fijas, como `WORLDCLIM/V1/BIO`) de cualquier fecha, sobre la vista del mapa cuando es la región; elige uno en **Dataset**
+y se lee su ID. Ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine).
 
 ### Catálogo de la comunidad de GEE
 

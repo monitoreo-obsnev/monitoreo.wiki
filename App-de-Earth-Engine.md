@@ -175,8 +175,9 @@ otra herramienta con tu cuenta (p. ej. el [plugin de QGIS](QGIS#datos-de-earth-e
 ### Buscar en el catálogo de datos de Earth Engine
 
 En el tema **Earth Engine data (by its ID)**, **Search the Earth Engine data catalog** (buscar en el catálogo) encuentra
-conjuntos por palabras en inglés (en su título, ID y palabras clave) con datos en los años del periodo; elige uno y se lee
-su ID. Ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine).
+conjuntos por palabras en inglés (en su título, ID y palabras clave): las colecciones con datos en los años del periodo y
+las imágenes (capas fijas, como `WORLDCLIM/V1/BIO`) de cualquier fecha; elige uno y se lee su ID. Ver
+[Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine).
 
 ### Catálogo de la comunidad de GEE
 

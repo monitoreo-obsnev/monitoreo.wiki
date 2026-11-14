@@ -378,8 +378,9 @@ degree: **Read** fills them from its record); **Add the layer to the map**: the 
 ### Searching the Earth Engine data catalog
 
 In the theme **Earth Engine data (by its ID)**, **Search the catalog** finds datasets of the Earth Engine data catalog by
-words in English, with data in the **Period** (and over the map view, when it is the region); choose one in **Dataset** and
-its ID is read. See [Concepts](Concepts#searching-the-earth-engine-data-catalog).
+words in English: the collections with data in the **Period** and the images (fixed layers, like `WORLDCLIM/V1/BIO`) of
+any date, over the map view when it is the region; choose one in **Dataset** and its ID is read. See
+[Concepts](Concepts#searching-the-earth-engine-data-catalog).
 
 ### GEE Community Catalog
 

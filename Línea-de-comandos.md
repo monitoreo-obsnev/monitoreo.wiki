@@ -391,10 +391,11 @@ dada con `--collection`, sin `--band`, una unidad que no está en UDUNITS) se ex
 [Problemas frecuentes](Problemas-frecuentes#datos).
 
 
-Busca en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona, sin Earth Engine (ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)):
+Busca en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona, sin Earth Engine (ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)).
+`--bbox` es oeste, sur, este y norte en grados: cuatro números, o `--bbox=W,S,E,N` con comas:
 
 ```bash
-monitoreo datasets soil moisture --start 2020-01-01 --bbox=-3.6,36.9,-2.6,37.3 --limit 5
+monitoreo datasets soil moisture --start 2020-01-01 --bbox -3.6 36.9 -2.6 37.3 --limit 5
 ```
 
 ## Descargar variables con una receta

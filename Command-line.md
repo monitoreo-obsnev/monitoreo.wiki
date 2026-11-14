@@ -390,10 +390,11 @@ given with `--collection`, no `--band`, a unit that is not UDUNITS) are explaine
 [Troubleshooting](Troubleshooting#data).
 
 
-Search the Earth Engine data catalog by words in English, dates and area, without Earth Engine (see [Concepts](Concepts#searching-the-earth-engine-data-catalog)):
+Search the Earth Engine data catalog by words in English, dates and area, without Earth Engine (see [Concepts](Concepts#searching-the-earth-engine-data-catalog)).
+`--bbox` is west, south, east and north in degrees: four numbers, or `--bbox=W,S,E,N` with commas:
 
 ```bash
-monitoreo datasets soil moisture --start 2020-01-01 --bbox=-3.6,36.9,-2.6,37.3 --limit 5
+monitoreo datasets soil moisture --start 2020-01-01 --bbox -3.6 36.9 -2.6 37.3 --limit 5
 ```
 
 ## Download variables with a recipe

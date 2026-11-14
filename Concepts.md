@@ -592,10 +592,13 @@ What changes from the variables of the catalog:
 To find data that the catalog of MonitorEO does not have, MonitorEO searches the **Earth Engine data catalog** (its 794
 images and collections of images, without its tables and deprecated datasets) by **words in English**, **dates** and
 **area**, as the dataset search of geemap (Wu, 2020): those with most of the words in their title, ID, keywords,
-provider or description first (at least half of the words), with data in the period and over the area. It searches a
-**copy of its index** in MonitorEO, so it needs neither Earth Engine nor the internet (the Earth Engine app searches the
-title, ID and keywords). Each result has its ID, title, type (image or collection of images), dates, pixel and page in the
-catalog; then describe it by its ID (its bands, units and how to cite it) and compute it as above.
+provider or description first (at least half of the words), over the area; of the collections of images, those with
+data in the period, and the **images**, fixed layers without dates (a DEM, the climate of WorldClim), whatever their dates.
+It searches a **copy of its index** in MonitorEO, so it needs neither Earth Engine nor the internet (the Earth Engine app
+searches the title, ID and keywords). Each result has its ID, title, type (image or collection of images), dates, pixel
+and page in the catalog; a collection **without an end date** goes on (its last image is at most 120 days older than the
+copy of the index: there are data up to now, with the delay of each dataset). Then describe it by its ID (its bands, units
+and how to cite it) and compute it as above.
 
 ## GEE Community Catalog
 

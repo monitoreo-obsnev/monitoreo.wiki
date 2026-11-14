@@ -600,11 +600,13 @@ Qué cambia respecto a las variables del catálogo:
 Para encontrar datos que no tiene el catálogo de MonitorEO, MonitorEO busca en el **catálogo de datos de Earth Engine**
 (sus 794 imágenes y colecciones de imágenes, sin sus tablas ni los conjuntos obsoletos) por **palabras en inglés**,
 **fechas** y **zona**, como la búsqueda de conjuntos de datos de geemap (Wu, 2020): primero los que tienen más palabras
-en su título, ID, palabras clave, proveedor o descripción (al menos la mitad de las palabras), con datos en el periodo y
-sobre la zona. Busca en una **copia de su índice** en MonitorEO, así que no necesita Earth Engine ni internet (la app de
-Earth Engine busca en el título, el ID y las palabras clave). Cada resultado tiene su ID, título, tipo (imagen o colección
-de imágenes), fechas, píxel y página en el catálogo; después descríbelo por su ID (sus bandas, unidades y cómo citarlo) y
-calcúlalo como arriba.
+en su título, ID, palabras clave, proveedor o descripción (al menos la mitad de las palabras), sobre la zona; de las
+colecciones de imágenes, las que tienen datos en el periodo, y las **imágenes**, capas fijas sin fechas (un MDE, el clima
+de WorldClim), sean cuales sean sus fechas. Busca en una **copia de su índice** en MonitorEO, así que no necesita Earth
+Engine ni internet (la app de Earth Engine busca en el título, el ID y las palabras clave). Cada resultado tiene su ID,
+título, tipo (imagen o colección de imágenes), fechas, píxel y página en el catálogo; una colección **sin fecha final**
+sigue (su última imagen es como mucho 120 días anterior a la copia del índice: hay datos hasta hoy, con el retraso de cada
+conjunto). Después descríbelo por su ID (sus bandas, unidades y cómo citarlo) y calcúlalo como arriba.
 
 ## Catálogo de la comunidad de GEE
 

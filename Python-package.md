@@ -559,7 +559,7 @@ Search the Earth Engine data catalog by words in English, dates and area (see [C
 
 ```python
 mo.find_datasets('soil moisture', start='2020-01-01', end='2020-12-31', bbox=[-3.6, 36.9, -2.6, 37.3], limit=5)
-# [{'id': 'NASA/SMAP/SPL3SMP_E/006', 'title': ..., 'type': 'image_collection', 'start': ..., 'gsd': ..., 'page': ...}, ...]
+# [{'id': 'NASA/SMAP/SPL3SMP_E/005', 'title': ..., 'type': 'image_collection', 'start': ..., 'gsd': ..., 'page': ...}, ...]
 ```
 
 ## 14. In a notebook, on the maps of geemap
