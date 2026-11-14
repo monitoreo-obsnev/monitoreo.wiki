@@ -761,7 +761,8 @@ December), to compare the years at a glance: when the snow comes and goes, how g
 the hottest. The newest year is the darkest and thickest line, as the day-of-year charts of geemap (Wu, 2020); the CSV
 has the **year** and the **day of the year** (1-366) of the first day of each step. It needs a step shorter than a
 year (16 days, a month or a day with images). Each line is a calendar year, so a season that crosses the new year (the
-snow of October to May) is split between two lines.
+snow of October to May) is split between two lines. With several polygons, the PNG draws the first four, a panel each,
+and the Earth Engine app a chart for each; the CSV has them all.
 
 ## Maps: aggregation over time
 
@@ -832,14 +833,20 @@ It is `rgb_map` (tiles) and `download_rgb` (GeoTIFF) in [Python](Python-package#
 An animation shows how a variable changes over the period: **a frame per year, month or 16 days** (in Python, the
 command line, the MCP server, QGIS and R, also per day with images), each the metric of the images of its step on each
 pixel, as the map of that step. Every frame has **the same colours**, those of the map of the whole period (from its
-percentiles 5 and 95, or the minimum and maximum you give), so that the frames can be compared; the pixels of the region
-without data in a step (no images, or all of them left out by the filters) are **light grey**, and those outside the
-region white, with its outline in black. On each frame of the GIF are written its date, the title, the colour ramp with
-its unit and the credits of the data, and its README lists the date and the images of each frame. At most 120 frames:
-for long periods, a frame per year. The fixed layers (elevation, slope, WorldClim) have no animation.
+percentiles 5 and 95, or the minimum and maximum you give), so that the frames can be compared; with the metrics sum
+and count, which grow with the images, those of the median of the frames (the sum of the whole period would be that of
+all the frames, and every frame would get the first colour). The pixels of the region without data in a step (no
+images, or all of them left out by the filters) are **light grey**, and those outside the region white, with its
+outline in black. On each frame of the GIF are written its date, the title, the colour ramp with its unit and the
+credits of the data and of the region (all of them, in as many lines as they need), and its README lists the date and
+the images of each frame. A map narrower than 200 pixels (a strip of land) is centred on a frame 200 pixels wide, white
+around it, so that its texts fit. At most 120 frames: for long periods, a frame per year. The fixed layers (elevation,
+slope, WorldClim) have no animation.
 
-Earth Engine computes the colours of each frame on the same grid (web Mercator) and they are joined in a GIF (with
-ffmpeg, also an MP4 video), as the timelapses of geemap (Wu, 2020).
+Earth Engine computes the colours of each frame on the same grid (web Mercator, with as many pixels on its longest side
+as the width or height of the frames) and they are joined in a GIF (with ffmpeg, also an MP4 video), as the timelapses
+of geemap (Wu, 2020). The data finer than those pixels are computed on them, and the coarser ones on their own pixels:
+the README gives that size (*Pixel size of the computation*), about 160 m for a region 100 km wide with 600 pixels.
 
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
@@ -1025,10 +1032,13 @@ The **hectares** and the **%** of each class over each feature of a region, as t
   significant decrease (p-value below 0.05 and slope below 0), no significant trend, and significant increase.
 
 The area of each pixel is its true area on the ground, summed on the pixels of the data (bigger over big regions, so
-that the biggest region has about 10 million pixels). The pixels without data (no class, or left out by the filters,
-the land cover mask or *Only the pixels where*) are not counted: **the % is of the area with a class**. The result has
-a bar chart (each class with its colour: those of Dynamic World for the land covers, of the colour ramp for the classes
-of a variable, red and green for the trend), the table and its CSV with the README.
+that the biggest region has about 10 million pixels). The pixels without data (no class or, for the classes of a
+variable, left out by the pixel filters, the land cover mask or *Only the pixels where*) are not counted: **the % is of
+the area with a class**. A land cover map has its own classes: the tools refuse the land cover mask and *Only the
+pixels where* with it (they are for the classes of a variable, breaks and trend). Each feature of the region has its
+rows, also features with the same name (e.g. the areas of WDPA of one name), as in the statistics of a region. The
+result has a bar chart (each class with its colour: those of Dynamic World for the land covers, of the colour ramp for
+the classes of a variable, red and green for the trend), the table and its CSV with the README.
 
 ### Changes of a land cover map
 
@@ -1037,7 +1047,8 @@ the class of each pixel in the first year and in the other (the same class: unch
 and % of each pair of classes and of each pair of broad land covers, the **changed** and **unchanged** area of each
 region (by class of the map: a change between two classes of the same broad land cover is a change too) and a
 **Sankey diagram** of the broad land covers, the first year on the left and the other on the right, each band as wide as
-its hectares, as the land cover change diagrams of geemap. Compare years of the same map: each map has its own classes
+its hectares, as the land cover change diagrams of geemap (of the first feature of the region, named in its title, when
+it has several). Compare years of the same map: each map has its own classes
 and its own errors, and some changes between years are changes of how the map was made, not of the land (CORINE 2006
 and 2018 classify some shrublands differently).
 
@@ -1046,10 +1057,14 @@ and 2018 classify some shrublands differently).
 How a variable changes with the altitude (the snow, the greenness or the temperature from the valley to the summits),
 as the zonal statistics by group and the transects of geemap (Wu, 2020):
 
-- **Statistics of each band**: the statistics of the map of a variable (e.g. the percentiles 25, 50 and 75) in each
-  **band** of another variable cut at some values: the elevation (`1500, 2000, 2500`: below 1500 m, 1500 to 2000 m, ...),
-  the slope or a bioclimatic variable of WorldClim; a variable with dates is aggregated over the period of the result.
-  Each band of each feature of the region has its row, with its pixels.
+- **Statistics of each band**: the statistics of the map of a variable (by default those of the statistics of a
+  region and the percentiles 25 and 75) in each **band** of another variable cut at some values: the elevation
+  (`1500, 2000, 2500`: below 1500 m, 1500 to 2000 m, ...), the slope or a bioclimatic variable of WorldClim; a variable
+  with dates is aggregated over the period of the result, or its own (`"period": [start, end]`). Each band of each
+  feature of the region has its row, with its pixels and its limits (`zone_from`, `zone_to`, in the unit of the
+  variable of the bands); the chart shows the median of each band (or else the mean, or the first statistic chosen)
+  with its percentiles 25 and 75 (or else 5 and 95, if the statistics chosen have them and not 25 and 75; with neither,
+  no band).
 - **Profile along a line**: the map of a variable along a line (from the valley to the summit, across a fire, along a
   river), cut in segments of the same length (100 by default, at least a pixel of the data long): each segment gets the
   mean of the pixels it crosses (within half a pixel of it) and the mean **elevation** of the Copernicus DEM, so that
