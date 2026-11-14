@@ -597,8 +597,8 @@ data in the period, and the **images**, fixed layers without dates (a DEM, the c
 It searches a **copy of its index** in MonitorEO, so it needs neither Earth Engine nor the internet (the Earth Engine app
 searches the title, ID and keywords). Each result has its ID, title, type (image or collection of images), dates, pixel
 and page in the catalog; a collection **without an end date** goes on (its last image is at most 120 days older than the
-copy of the index: there are data up to now, with the delay of each dataset). Then describe it by its ID (its bands, units
-and how to cite it) and compute it as above.
+copy of the index, or at most 30 days after it, that of a forecast: there are data up to now, with the delay of each
+dataset). Then describe it by its ID (its bands, units and how to cite it) and compute it as above.
 
 ## GEE Community Catalog
 

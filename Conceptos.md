@@ -605,8 +605,9 @@ colecciones de imágenes, las que tienen datos en el periodo, y las **imágenes*
 de WorldClim), sean cuales sean sus fechas. Busca en una **copia de su índice** en MonitorEO, así que no necesita Earth
 Engine ni internet (la app de Earth Engine busca en el título, el ID y las palabras clave). Cada resultado tiene su ID,
 título, tipo (imagen o colección de imágenes), fechas, píxel y página en el catálogo; una colección **sin fecha final**
-sigue (su última imagen es como mucho 120 días anterior a la copia del índice: hay datos hasta hoy, con el retraso de cada
-conjunto). Después descríbelo por su ID (sus bandas, unidades y cómo citarlo) y calcúlalo como arriba.
+sigue (su última imagen es como mucho 120 días anterior a la copia del índice, o como mucho 30 días posterior, la de una
+predicción: hay datos hasta hoy, con el retraso de cada conjunto). Después descríbelo por su ID (sus bandas, unidades y
+cómo citarlo) y calcúlalo como arriba.
 
 ## Catálogo de la comunidad de GEE
 
