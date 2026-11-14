@@ -841,8 +841,9 @@ todo el periodo sería la de todos los fotogramas, y todos tendrían el primer c
 en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y los de fuera de la región en
 blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el título, la escala de colores con
 su unidad y los créditos de los datos y de la región (todos, en las líneas que necesiten), y su README da la fecha y las
-imágenes de cada fotograma. Como mucho 120 fotogramas: para periodos largos, un fotograma por año. Las capas fijas
-(elevación, pendiente, WorldClim) no tienen animación.
+imágenes de cada fotograma. Un mapa de menos de 200 píxeles de ancho (una franja de terreno) va centrado en un fotograma
+de 200 píxeles, en blanco a sus lados, para que quepan sus textos. Como mucho 120 fotogramas: para periodos largos, un
+fotograma por año. Las capas fijas (elevación, pendiente, WorldClim) no tienen animación.
 
 Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator, con tantos píxeles en su lado más
 largo como el ancho o el alto de los fotogramas) y se unen en un GIF (con ffmpeg, también un vídeo MP4), como los

@@ -829,8 +829,9 @@ all the frames, and every frame would get the first colour). The pixels of the r
 images, or all of them left out by the filters) are **light grey**, and those outside the region white, with its
 outline in black. On each frame of the GIF are written its date, the title, the colour ramp with its unit and the
 credits of the data and of the region (all of them, in as many lines as they need), and its README lists the date and
-the images of each frame. At most 120 frames: for long periods, a frame per year. The fixed layers (elevation, slope,
-WorldClim) have no animation.
+the images of each frame. A map narrower than 200 pixels (a strip of land) is centred on a frame 200 pixels wide, white
+around it, so that its texts fit. At most 120 frames: for long periods, a frame per year. The fixed layers (elevation,
+slope, WorldClim) have no animation.
 
 Earth Engine computes the colours of each frame on the same grid (web Mercator, with as many pixels on its longest side
 as the width or height of the frames) and they are joined in a GIF (with ffmpeg, also an MP4 video), as the timelapses

@@ -34,7 +34,8 @@ enviar.
   significativa se pueden ver en gris («Gray where the trend is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
   GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón.
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
-  créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
+  créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo (si se borró o se movió, la animación
+  se publica sin él).
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
   una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase
