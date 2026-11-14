@@ -42,6 +42,10 @@ analysis and year of the data, and searched by text. The filters stay in the add
 - **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the
   left of a line that you move with **Line**, e.g. the reference period on the left and the other one on the right of a
   comparison, with the same colours.
+- **One chart with a line per year** for a time series published with `doy: true` (`time_series` with `doy`): the
+  value over the days of the year, from January to December, one line per calendar year from the oldest (light) to the
+  newest (dark, thicker), with a selector of the region when there are several (see
+  [Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)).
 - **One chart per table**: the time series (with the Sen lines of their trends and, if they are long, an overview to
   choose the years), the trends of each month (the significant ones in color), the trends of a single part of the year
   (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire:

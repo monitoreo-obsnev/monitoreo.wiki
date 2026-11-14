@@ -43,6 +43,10 @@ enviar.
 - **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la izquierda
   de una línea que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha de una
   comparación, con los mismos colores.
+- **Un gráfico con una línea por año** para una serie temporal publicada con `doy: true` (`time_series` con `doy`): el
+  valor a lo largo de los días del año, de enero a diciembre, una línea por año natural desde el más antiguo (claro)
+  hasta el más reciente (oscuro, más gruesa), con un selector de la región cuando hay varias (ver
+  [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)).
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
   una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase

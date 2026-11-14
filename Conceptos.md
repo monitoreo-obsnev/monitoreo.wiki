@@ -771,7 +771,8 @@ diciembre), para comparar los años de un vistazo: cuándo llega y se va la niev
 verano fue el más caluroso. El año más reciente es la línea más oscura y gruesa, como los gráficos por día del año de
 geemap (Wu, 2020); el CSV tiene el **año** y el **día del año** (1-366) del primer día de cada paso. Necesita un paso
 más corto que un año (16 días, un mes o un día con imágenes). Cada línea es un año natural, así que una temporada que
-cruza el año nuevo (la nieve de octubre a mayo) queda partida entre dos líneas.
+cruza el año nuevo (la nieve de octubre a mayo) queda partida entre dos líneas. Con varios polígonos, el PNG dibuja los
+cuatro primeros, un panel cada uno, y la app de Earth Engine un gráfico por cada uno; el CSV los tiene todos.
 
 ## Mapas: agregación en el tiempo
 

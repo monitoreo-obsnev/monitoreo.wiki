@@ -761,7 +761,8 @@ December), to compare the years at a glance: when the snow comes and goes, how g
 the hottest. The newest year is the darkest and thickest line, as the day-of-year charts of geemap (Wu, 2020); the CSV
 has the **year** and the **day of the year** (1-366) of the first day of each step. It needs a step shorter than a
 year (16 days, a month or a day with images). Each line is a calendar year, so a season that crosses the new year (the
-snow of October to May) is split between two lines.
+snow of October to May) is split between two lines. With several polygons, the PNG draws the first four, a panel each,
+and the Earth Engine app a chart for each; the CSV has them all.
 
 ## Maps: aggregation over time
 
