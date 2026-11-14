@@ -520,8 +520,8 @@ report has no text from the model and no interpretation of the results.
 
 **New request** starts another conversation. The files of the results stay in `~/MonitorEO`.
 
-**Stop.** While the assistant answers, the button **Send** becomes **Stop**: it ends the answer at once and, if it was
-computing, the computation in Earth Engine too, so that you can ask for something else in its place (for example,
+**Stop.** While the assistant answers, the button **Send** becomes **Stop**: it ends the answer at once (with a model of your
+computer, Ollama stops generating it) and, if it was computing, the computation in Earth Engine too, so that you can ask for something else in its place (for example,
 another variable or a shorter period) without waiting. The model knows that you stopped it and does not do it again
 unless you ask for it again. **New request** stops it too, if you confirm. The results that had arrived stay.
 

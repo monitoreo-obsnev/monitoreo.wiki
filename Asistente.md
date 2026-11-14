@@ -530,7 +530,8 @@ tiene ningún texto del modelo ni interpretación de los resultados.
 **New request** empieza otra conversación. Los archivos de los resultados se quedan en `~/MonitorEO`.
 
 **Parar.** Mientras el asistente responde, el botón **Send** se convierte en **Stop**: termina la respuesta en el
-momento y, si estaba calculando, también el cálculo en Earth Engine, para que pidas otra cosa en su lugar (por
+momento (con un modelo de tu ordenador, Ollama deja de generarla) y, si estaba calculando, también el cálculo en
+Earth Engine, para que pidas otra cosa en su lugar (por
 ejemplo, otra variable o un periodo más corto) sin esperar. El modelo sabe que lo paraste y no lo repite si no se lo
 vuelves a pedir. **New request** también lo para, si lo confirmas. Los resultados que ya habían llegado se quedan.
 
