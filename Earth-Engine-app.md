@@ -16,6 +16,8 @@ It opens in English; the button **Español** / **English** (top right of the pan
 
 From top to bottom:
 
+- Under the subtitle, the version of MonitorEO of the app and the date it was released, e.g. **MonitorEO 0.3.41 ·
+  released 2026-11-13**.
 - **Suggest a change or report an error**: shows two links, a new issue on GitHub (public, with a GitHub account; you
   can paste screenshots) and the anonymous form (no account, name or email), both filled with the app and its version.
 - **Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain or **All the

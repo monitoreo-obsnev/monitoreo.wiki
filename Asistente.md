@@ -263,6 +263,9 @@ haciéndose en Earth Engine, con la cuenta compartida o con la tuya.
 
 ### Siempre la última versión
 
+La cabecera de la ventana dice la versión que tienes y la fecha en que se publicó, p. ej. **MonitorEO 0.3.41 ·
+released 2026-11-13**.
+
 Como `monitoreo mcp`, al arrancar `monitoreo assistant` comprueba si hay una versión más reciente en GitHub y, si la
 hay, la instala y arranca con ella; mientras tanto (un minuto) se ve una ventanita **Updating MonitorEO…**. Sin
 conexión, arranca con la instalada.
