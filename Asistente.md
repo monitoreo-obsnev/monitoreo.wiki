@@ -529,6 +529,17 @@ tiene ningún texto del modelo ni interpretación de los resultados.
 
 **New request** empieza otra conversación. Los archivos de los resultados se quedan en `~/MonitorEO`.
 
+**Parar.** Mientras el asistente responde, el botón **Send** se convierte en **Stop**: termina la respuesta en el
+momento y, si estaba calculando, también el cálculo en Earth Engine, para que pidas otra cosa en su lugar (por
+ejemplo, otra variable o un periodo más corto) sin esperar. El modelo sabe que lo paraste y no lo repite si no se lo
+vuelves a pedir. **New request** también lo para, si lo confirmas. Los resultados que ya habían llegado se quedan.
+
+Un mapa cuya vista previa (la imagen PNG de su tarjeta) Earth Engine no consigue hacer en 5 minutos llega sin ella,
+con un aviso que dice por qué: el mapa está igualmente en el panel de los mapas, y **Add this view to the report** lo
+lleva al informe. Las vistas previas de los datos de píxel grueso sobre regiones pequeñas (MODIS, ERA5-Land,
+TerraClimate) se calculan sobre los píxeles de los datos: la media de la frecuencia de nubes de MODIS de 2001-2025
+sobre La Palma tarda un minuto.
+
 Con `--browser`, si cierras la pestaña o el navegador mientras calcula, el cálculo sigue: al abrir el asistente otra
 vez, la página muestra toda la conversación, con lo que esté en marcha y los resultados que hayan llegado mientras
 tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes pregunta).

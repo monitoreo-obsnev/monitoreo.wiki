@@ -273,6 +273,14 @@ compartida de MonitorEO.
 **"This page is of an earlier session of the assistant".** El asistente se ha cerrado o reiniciado: cierra la
 pestaña y abre el asistente otra vez (doble clic en **MonitorEO Assistant** del Escritorio o `monitoreo assistant`).
 
+**Un cálculo tarda mucho y quiero pedir otra cosa.** Pulsa **Stop** (el botón **Send** mientras el asistente
+responde): para la respuesta y el cálculo en Earth Engine, y puedes escribir otra petición en el momento, por ejemplo
+con un periodo más corto o un sensor de píxel más grueso.
+
+**Un mapa llega sin su imagen, con «has no preview image».** Earth Engine no ha conseguido hacer la vista previa PNG en
+5 minutos (antes, el mapa fallaba con «HTTPError: HTTP Error 400: Bad Request»). El mapa está en el panel de los
+mapas; para el informe, pulsa **Add this view to the report**.
+
 **El mapa sale en gris o sin la capa de Earth Engine.** Los mapas de Earth Engine caducan a las pocas horas: el
 asistente los pide otra vez al moverte por el mapa. Si sigue sin verse, pide de nuevo el mapa. El fondo **PNOA orthophoto
 (Spain only)** solo cubre España: fuera, elige **Sentinel-2 cloudless (EOX, whole world)**.

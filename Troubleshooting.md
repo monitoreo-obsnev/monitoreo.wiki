@@ -271,6 +271,14 @@ MonitorEO.
 **"This page is of an earlier session of the assistant".** The assistant was closed or restarted: close the tab and
 open the assistant again (double click on **MonitorEO Assistant** on the Desktop or `monitoreo assistant`).
 
+**A computation takes long and I want to ask for something else.** Click **Stop** (the button **Send** while the
+assistant answers): it stops the answer and the computation in Earth Engine, and you can write another request at
+once, for example with a shorter period or a sensor of coarser pixels.
+
+**A map comes without its image, with «has no preview image».** Earth Engine could not make the PNG preview in 5
+minutes (before, the map failed with «HTTPError: HTTP Error 400: Bad Request»). The map is in the panel of the maps;
+for the report, click **Add this view to the report**.
+
 **The map comes out gray or without the Earth Engine layer.** Earth Engine maps expire after a few hours: the assistant
 asks for them again when you move around the map. If it is still not visible, ask for the map again. The **PNOA orthophoto (Spain only)** background only covers Spain: outside it, choose **Sentinel-2 cloudless (EOX, whole world)**.
 

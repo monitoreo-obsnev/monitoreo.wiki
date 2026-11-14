@@ -520,6 +520,16 @@ report has no text from the model and no interpretation of the results.
 
 **New request** starts another conversation. The files of the results stay in `~/MonitorEO`.
 
+**Stop.** While the assistant answers, the button **Send** becomes **Stop**: it ends the answer at once and, if it was
+computing, the computation in Earth Engine too, so that you can ask for something else in its place (for example,
+another variable or a shorter period) without waiting. The model knows that you stopped it and does not do it again
+unless you ask for it again. **New request** stops it too, if you confirm. The results that had arrived stay.
+
+A map whose preview (the PNG image of its card) Earth Engine cannot make in 5 minutes comes without it, with a notice
+that says why: the map is in the panel of the maps anyway, and **Add this view to the report** takes it to the report.
+The previews of coarse data over small regions (MODIS, ERA5-Land, TerraClimate) are computed on the pixels of the data:
+the mean of the cloud frequency of MODIS of 2001-2025 over La Palma takes a minute.
+
 With `--browser`, if you close the tab or the browser while it computes, the computation goes on: when you open the
 assistant again, the page shows the whole conversation, with what is running and the results that have arrived
 meanwhile. In its own window, closing it closes the assistant (if it is computing, it asks first).
