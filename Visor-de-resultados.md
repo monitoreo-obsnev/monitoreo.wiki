@@ -37,7 +37,8 @@ enviar.
   su %; de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
   «Sierra Nevada (2)»).
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
-  créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
+  créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo (si se borró o se movió, la animación
+  se publica sin él).
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
   una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase

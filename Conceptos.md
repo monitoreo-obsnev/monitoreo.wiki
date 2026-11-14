@@ -835,15 +835,21 @@ publicar en el [visor de resultados](Visor-de-resultados#1-calcular-los-resultad
 Una animación muestra cómo cambia una variable a lo largo del periodo: **un fotograma por año, mes o 16 días** (en
 Python, la línea de órdenes, el servidor MCP, QGIS y R, también por día con imágenes), cada uno la métrica de las
 imágenes de su paso en cada píxel, como el mapa de ese paso. Todos los fotogramas tienen **los mismos colores**, los del
-mapa de todo el periodo (de sus percentiles 5 y 95, o el mínimo y el máximo que indiques), para poder compararlos; los
-píxeles de la región sin datos en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y
-los de fuera de la región en blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el
-título, la escala de colores con su unidad y los créditos de los datos, y su README da la fecha y las imágenes de cada
-fotograma. Como mucho 120 fotogramas: para periodos largos, un fotograma por año. Las capas fijas (elevación,
-pendiente, WorldClim) no tienen animación.
+mapa de todo el periodo (de sus percentiles 5 y 95, o el mínimo y el máximo que indiques), para poder compararlos; con
+las métricas suma (sum) y recuento (count), que crecen con las imágenes, los de la mediana de los fotogramas (la suma de
+todo el periodo sería la de todos los fotogramas, y todos tendrían el primer color). Los píxeles de la región sin datos
+en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y los de fuera de la región en
+blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el título, la escala de colores con
+su unidad y los créditos de los datos y de la región (todos, en las líneas que necesiten), y su README da la fecha y las
+imágenes de cada fotograma. Un mapa de menos de 200 píxeles de ancho (una franja de terreno) va centrado en un fotograma
+de 200 píxeles, en blanco a sus lados, para que quepan sus textos. Como mucho 120 fotogramas: para periodos largos, un
+fotograma por año. Las capas fijas (elevación, pendiente, WorldClim) no tienen animación.
 
-Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator) y se unen en un GIF (con ffmpeg,
-también un vídeo MP4), como los timelapses de geemap (Wu, 2020).
+Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator, con tantos píxeles en su lado más
+largo como el ancho o el alto de los fotogramas) y se unen en un GIF (con ffmpeg, también un vídeo MP4), como los
+timelapses de geemap (Wu, 2020). Los datos más finos que esos píxeles se calculan en ellos, y los más gruesos en sus
+propios píxeles: el README da ese tamaño (*Pixel size of the computation*), unos 160 m para una región de 100 km de
+ancho con 600 píxeles.
 
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305

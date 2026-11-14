@@ -35,7 +35,8 @@ analysis and year of the data, and searched by text. The filters stay in the add
 - **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; of a region
   with several features, one at a time, chosen in **Region** (those with the same name numbered: “Sierra Nevada (2)”).
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
-  on each frame, and its MP4 video to download if it was made.
+  on each frame, and its MP4 video to download if it was made (if it was deleted or moved, the animation is published
+  without it).
 - **One chart per table**: the time series (with the Sen lines of their trends and, if they are long, an overview to
   choose the years), the trends of each month (the significant ones in color), the trends of a single part of the year
   (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire:

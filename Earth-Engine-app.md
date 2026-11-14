@@ -53,8 +53,9 @@ From top to bottom:
   chart, the hectares and % of each class, and its CSV. See [Concepts](Concepts#area-by-class).
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and
   **Make the animation**: it plays the frames in the panel of results, with the same colours in every frame (those of
-  the map of the period, in the legend) and the list of their dates, and **Download the GIF** prepares a link to it
-  (without the dates written on it: the GIF of the other tools has them). See [Concepts](Concepts#animations-timelapses).
+  the map of the period or, with the metric **Count**, of the median of the frames, in the legend) and the list of
+  their dates, and **Download the GIF** prepares a link to it (without the dates written on it: the GIF of the other
+  tools has them). See [Concepts](Concepts#animations-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region** and **Compute the time series**. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
 - The metrics (of the map, of each step and between years) and the statistic of the region are, for any variable, the
