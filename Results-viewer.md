@@ -35,8 +35,9 @@ analysis and year of the data, and searched by text. The filters stay in the add
 - **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; for the
   changes of a land cover map, its Sankey diagram and the table of the pairs of classes.
 - **One chart per gradient** (the type of analysis Gradients): the median of each elevation band with its percentiles
-  25 and 75 (`region_stats` with `zones`; or else 5 and 95, if the statistics chosen have no 25 and 75: the legend
-  says which), and a profile along a line over its elevation (`transect`).
+  25 and 75 (`region_stats` with `zones`; without the median among the statistics chosen, the mean or else the first
+  of them; without the percentiles 25 and 75, those of 5 and 95 if they are there, or else no band: the legend says
+  which), and a profile along a line over its elevation (`transect`).
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
   on each frame, and its MP4 video to download if it was made.
 - **One chart per table**: the time series (with the Sen lines of their trends and, if they are long, an overview to

@@ -1050,8 +1050,9 @@ estadísticas zonales por grupo y los transectos de geemap (Wu, 2020):
   (`1500, 2000, 2500`: menos de 1500 m, de 1500 a 2000 m, ...), la pendiente o una variable bioclimática de WorldClim;
   una variable con fechas se agrega en el periodo del resultado, o en el suyo (`"period": [inicio, fin]`). Cada franja
   de cada polígono de la región tiene su fila, con sus píxeles y sus límites (`zone_from`, `zone_to`, en la unidad de
-  la variable de las franjas); el gráfico muestra la mediana de cada franja con sus percentiles 25 y 75 (o los 5 y 95,
-  si los estadísticos elegidos no tienen los 25 y 75).
+  la variable de las franjas); el gráfico muestra la mediana de cada franja (o la media, o el primer estadístico
+  elegido) con sus percentiles 25 y 75 (o los 5 y 95, si los estadísticos elegidos los tienen y no los 25 y 75; si no
+  tienen ni unos ni otros, ninguna banda).
 - **Perfil a lo largo de una línea**: el mapa de una variable a lo largo de una línea (del valle a la cumbre, a través
   de un incendio, a lo largo de un río), cortada en tramos de la misma longitud (100 por defecto, de al menos un píxel
   de los datos): cada tramo recibe la media de los píxeles que cruza (a menos de medio píxel de él) y la **elevación**
