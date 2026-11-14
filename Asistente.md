@@ -541,6 +541,14 @@ Pide una animación de una variable («una animación del NDVI del parque, un fo
 asistente hace un GIF con un fotograma por año (o mes) con su fecha, los mismos colores en todos y los créditos de los
 datos (`timelapse`; ver [Conceptos](Conceptos#animaciones-timelapses)). El resultado lo reproduce, con su README, y su
 último fotograma va al informe.
+### Comparar mapas y recorrer sus fechas
+
+Bajo el selector **Date** (fecha) de un mapa con fechas, un **deslizador** las recorre, y **▶ Play** las muestra una tras
+otra (cada mapa se prepara en Google Earth Engine la primera vez, así que la primera pasada es más lenta). Bajo el mapa,
+**Compare with** (comparar con) pone otro mapa (otro resultado, u otra fecha del mapa mostrado) **a la izquierda de una
+línea** que mueves con el deslizador de al lado: p. ej. el verano de 2019 frente al de 2023, o el mapa de una variable
+frente al de otra.
+
 ### Informe
 
 **Create report** reúne los resultados marcados con **In the report** (también las vistas del mapa y las series de

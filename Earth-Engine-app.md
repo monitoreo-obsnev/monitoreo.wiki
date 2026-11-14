@@ -91,6 +91,13 @@ The results appear in a panel to the right of the map: the chart, the table and 
 -9999, and with larger pixels than those of the data if the region is large. The ⤢ button of a chart opens it in
 another tab, from where it can be downloaded as an image.
 
+### Swipe and frames
+
+With **Compare with another period**, the result of **Add to the map** has **Swipe: the two periods side by side**: the
+reference period on the left and the other one on the right, in two maps that move together, with the same colours
+(**Back to one map** returns). The result of **Make the animation** has a slider, **Frame on the map**, that shows each
+frame on the map.
+
 ### True colour
 
 With **Layer** at **True colour (RGB)**, **Add to the map** adds the true colour of the same images and pixels as the

@@ -39,6 +39,9 @@ enviar.
   con `zones`), y un perfil a lo largo de una línea sobre su elevación (`transect`).
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
   créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
+- **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la izquierda
+  de una línea que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha de una
+  comparación, con los mismos colores.
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
   una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase

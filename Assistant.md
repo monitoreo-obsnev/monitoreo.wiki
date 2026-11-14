@@ -533,6 +533,14 @@ Ask for an animation of a variable («an animation of the NDVI of the park, a fr
 assistant makes a GIF with a frame per year (or month) with its date, the same colours in every frame and the credits
 of the data (`timelapse`; see [Concepts](Concepts#animations-timelapses)). The result plays it, with its README and
 its last frame in the report.
+### Comparing maps and going through the dates
+
+Under the selector **Date** of a map with dates, a **slider** goes through them, and **▶ Play** shows them one after
+another (each map is prepared in Google Earth Engine the first time, so the first pass is slower). Under the map,
+**Compare with** puts another map (another result, or another date of the map shown) on the **left of a line** that you
+move with the slider next to it: e.g. the summer of 2019 against that of 2023, or the map of a variable against that of
+another one.
+
 ### Report
 
 **Create report (N)** gathers the results marked **In the report** (also the map views and the series of a pixel that you

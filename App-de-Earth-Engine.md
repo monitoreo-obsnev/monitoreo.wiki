@@ -95,6 +95,13 @@ Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y 
 -9999, y con píxeles más grandes que los de los datos si la región es grande. El botón ⤢ de una gráfica la abre en
 otra pestaña, desde donde se descarga como imagen.
 
+### Cortina y fotogramas
+
+Con **Compare with another period**, el resultado de **Add to the map** tiene **Swipe: the two periods side by side**: el
+periodo de referencia a la izquierda y el otro a la derecha, en dos mapas que se mueven juntos, con los mismos colores
+(**Back to one map** vuelve). El resultado de **Make the animation** tiene un deslizador, **Frame on the map**, que muestra
+cada fotograma en el mapa.
+
 ### Color verdadero
 
 Con **Layer** en **True colour (RGB)** (en español, **Capa** en **Color verdadero (RGB)**), **Add to the map** añade el
