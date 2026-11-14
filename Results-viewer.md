@@ -32,14 +32,17 @@ analysis and year of the data, and searched by text. The filters stay in the add
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
   be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
   original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel.
-- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; for the
-  changes of a land cover map, its Sankey diagram and the table of the pairs of classes.
+- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; of a region
+  with several features, one at a time, chosen in **Region** (those with the same name numbered: “Sierra Nevada (2)”);
+  for the changes of a land cover map, its Sankey diagram (of the first region, shown with its table) and the table of
+  the pairs of classes.
 - **One chart per gradient** (the type of analysis Gradients): the median of each elevation band with its percentiles
   25 and 75 (`region_stats` with `zones`; without the median among the statistics chosen, the mean or else the first
   of them; without the percentiles 25 and 75, those of 5 and 95 if they are there, or else no band: the legend says
   which), and a profile along a line over its elevation (`transect`).
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
-  on each frame, and its MP4 video to download if it was made.
+  on each frame, and its MP4 video to download if it was made (if it was deleted or moved, the animation is published
+  without it).
 - **One chart per table**: the time series (with the Sen lines of their trends and, if they are long, an overview to
   choose the years), the trends of each month (the significant ones in color), the trends of a single part of the year
   (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire:

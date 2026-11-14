@@ -139,8 +139,8 @@ nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
 ## Animación (timelapse)
 
 Un GIF (o, con ffmpeg, un MP4) con un fotograma por año, mes, 16 días o día con imágenes (`--step`), cada uno con su
-fecha, los mismos colores en todos (`--vmin`, `--vmax`; por defecto los del mapa del periodo) y su README (ver
-[Conceptos](Conceptos#animaciones-timelapses)):
+fecha, los mismos colores en todos (`--vmin`, `--vmax`; por defecto los del mapa del periodo o, con `--metric sum` o
+`count`, los de la mediana de los fotogramas) y su README (ver [Conceptos](Conceptos#animaciones-timelapses)):
 
 ```bash
 monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
