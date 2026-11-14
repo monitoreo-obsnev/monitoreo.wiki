@@ -198,6 +198,20 @@ sensor)`), con las métricas `median`, `mean`, `min`, `max` o `pN` (con `max` y 
 que la variable es más alta o más baja en cada píxel); las demás se rechazan con un `ValueError` antes de calcular
 nada.
 
+### Animación (timelapse)
+
+Un fotograma por año (o mes, 16 días o día con imágenes) con su fecha, los mismos colores en todos y los píxeles sin
+datos en gris claro (ver [Conceptos](Conceptos#animaciones-timelapses)):
+
+```python
+a = mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', step='annual', path='ndvi.gif')
+a['frames'][:2]   # [{'date': '2001-01-01', 'end': '2002-01-01', 'label': '2001', 'images': 23}, ...]
+a['min'], a['max'], a['readme']
+# un vídeo MP4 (con ffmpeg), dos fotogramas por segundo, un fotograma por mes de los veranos
+mo.timelapse({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2019-01-01', '2024-12-31', step='monthly',
+             season=['06-01', '09-30'], fps=2, path='ndsi.mp4')
+```
+
 ## 6. Estadísticas de un mapa por polígono
 
 ```python

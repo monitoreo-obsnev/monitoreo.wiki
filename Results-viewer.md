@@ -32,6 +32,8 @@ analysis and year of the data, and searched by text. The filters stay in the add
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
   be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
   original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel.
+- **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
+  on each frame, and its MP4 video to download if it was made.
 - **One chart per table**: the time series (with the Sen lines of their trends and, if they are long, an overview to
   choose the years), the trends of each month (the significant ones in color), the trends of a single part of the year
   (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire:

@@ -286,6 +286,16 @@ clases, dNBR 0,1 o RdNBR 0,069; con el RBR hay que escribirlo) y **smallest**, e
 guarda y la isla sin quemar más pequeña que queda como hueco (1 ha por defecto). Ver
 [Conceptos](Conceptos#perímetro-de-la-superficie-quemada).
 
+### 10. Animación (timelapse)
+
+El grupo **Animation (timelapse)** hace un GIF de la variable sobre la región y el periodo, con **A frame per** (un
+fotograma por) año, mes, 16 días o día con imágenes, la **Metric of each frame** (métrica de cada fotograma) y su
+**Speed** (fotogramas por segundo): **Make the animation** abre una ventana que lo reproduce, con la fecha, el primer
+día y las imágenes de cada fotograma, y **Save GIF…** lo guarda con su README. Todos los fotogramas tienen los mismos
+colores (los del mapa de todo el periodo) y su fecha, título, escala de colores y créditos escritos; los píxeles sin
+datos en un fotograma quedan en gris claro. Tarda unos minutos (Earth Engine calcula cada fotograma), como mucho 120
+fotogramas. Las capas fijas (elevación, pendiente) no tienen animación. Ver
+[Conceptos](Conceptos#animaciones-timelapses).
 ## Datos de Earth Engine por su ID
 
 Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**, en **Theme** después de **Terrain**, calculan

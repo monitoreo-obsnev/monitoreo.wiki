@@ -192,6 +192,17 @@ Solo lo tienen las variables de Sentinel-2 y Landsat y la frecuencia de nubes de
 `mo_variables()`, `mo_describe(variable, sensor)$rgb`), con `metric` `"median"`, `"mean"`, `"min"`, `"max"` o `"pN"`;
 las demás dan un error antes de calcular nada.
 
+### Animación (timelapse)
+
+```r
+a <- mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi.gif")
+a$frames[[1]]  # date, end, label e images del primer fotograma
+```
+
+Un fotograma por año (`step = "monthly"`, `"16-day"` o `"daily"` para los demás), con su fecha y los mismos colores en
+todos (ver [Conceptos](Conceptos#animaciones-timelapses)); una ruta que acaba en `.mp4` escribe también un vídeo (con
+ffmpeg).
+
 ## 5. Tendencias
 
 La tendencia del NDVI de cada mes de 2005 a 2024 (MODIS):
@@ -387,6 +398,7 @@ que no está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que
 | `mo_rgb_map()`, `mo_download_rgb()` | Color verdadero de las imágenes de un mapa: teselas y GeoTIFF ([más](Conceptos#color-verdadero-rgb-de-las-imágenes)) |
 | `mo_region_stats()` | Estadísticas de un mapa por polígono |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF en el ordenador |
+| `mo_timelapse()` | Animación (timelapse): un GIF o un MP4 con un fotograma por año, mes, 16 días o día con imágenes |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparación de periodos |
 | `mo_burn_severity()` | Severidad de un incendio (dNBR, clases del USGS; el RBR con `index = "RBR"`; o el RdNBR y las clases de Miller y Thode con `index = "RdNBR"`, también con MODIS) |

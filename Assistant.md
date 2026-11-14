@@ -513,6 +513,12 @@ card has the preview with the legend *True colour (red, green, blue): reflectanc
 bar, and **See on the map**, with its own **Date**; the GeoTIFF (bands `red`, `green` and `blue`) is downloaded with
 **Download TIF**.
 
+### Animations
+
+Ask for an animation of a variable («an animation of the NDVI of the park, a frame per year since 2001») and the
+assistant makes a GIF with a frame per year (or month) with its date, the same colours in every frame and the credits
+of the data (`timelapse`; see [Concepts](Concepts#animations-timelapses)). The result plays it, with its README and
+its last frame in the report.
 ### Report
 
 **Create report (N)** gathers the results marked **In the report** (also the map views and the series of a pixel that you

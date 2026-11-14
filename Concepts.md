@@ -818,6 +818,23 @@ It is `rgb_map` (tiles) and `download_rgb` (GeoTIFF) in [Python](Python-package#
 [assistant](Assistant#maps) and the [Earth Engine app](Earth-Engine-app#true-colour). It cannot be published in the
 [results viewer](Results-viewer#1-compute-the-results) yet.
 
+### Animations (timelapses)
+
+An animation shows how a variable changes over the period: **a frame per year, month or 16 days** (in Python, the
+command line, the MCP server, QGIS and R, also per day with images), each the metric of the images of its step on each
+pixel, as the map of that step. Every frame has **the same colours**, those of the map of the whole period (from its
+percentiles 5 and 95, or the minimum and maximum you give), so that the frames can be compared; the pixels of the region
+without data in a step (no images, or all of them left out by the filters) are **light grey**, and those outside the
+region white, with its outline in black. On each frame of the GIF are written its date, the title, the colour ramp with
+its unit and the credits of the data, and its README lists the date and the images of each frame. At most 120 frames:
+for long periods, a frame per year. The fixed layers (elevation, slope, WorldClim) have no animation.
+
+Earth Engine computes the colours of each frame on the same grid (web Mercator) and they are joined in a GIF (with
+ffmpeg, also an MP4 video), as the timelapses of geemap (Wu, 2020).
+
+> Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
+> Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
+
 ## Per-pixel filters
 
 By default the pixels with **clouds** (and their shadows), **water**, **snow** and, where there is a quality band for

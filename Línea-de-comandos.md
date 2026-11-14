@@ -136,6 +136,19 @@ Landsat y la frecuencia de nubes de MODIS (`"rgb": true` en `monitoreo info VARI
 `median`, `mean`, `min`, `max` o `pN`; las demás terminan con una línea `ERROR:` que dice por qué, antes de calcular
 nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
 
+## Animación (timelapse)
+
+Un GIF (o, con ffmpeg, un MP4) con un fotograma por año, mes, 16 días o día con imágenes (`--step`), cada uno con su
+fecha, los mismos colores en todos (`--vmin`, `--vmax`; por defecto los del mapa del periodo) y su README (ver
+[Conceptos](Conceptos#animaciones-timelapses)):
+
+```bash
+monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
+  --out ndvi.gif
+monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 \
+  --step monthly --fps 2 --out ndsi.mp4
+```
+
 ## Estadísticas de un mapa por polígono
 
 `monitoreo stats` da los estadísticos del mapa de una variable (con las mismas opciones que `image`) en cada polígono

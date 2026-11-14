@@ -282,6 +282,15 @@ RdNBR 0.069; with the RBR it has to be written) and **smallest**, the smallest b
 smallest unburned island that stays as a hole (1 ha by default). See
 [Concepts](Concepts#perimeter-of-the-burned-area).
 
+### 10. Animation (timelapse)
+
+The group **Animation (timelapse)** makes a GIF of the variable over the region and the period, with **A frame per**
+year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second): **Make the
+animation** opens a window that plays it, with the date, the first day and the images of each frame, and **Save GIF…**
+saves it with its README. Every frame has the same colours (those of the map of the whole period) and its date, title,
+colour ramp and credits written on it; the pixels without data in a frame are light grey. It takes some minutes (Earth
+Engine computes each frame), at most 120 frames. The fixed layers (elevation, slope) have no animation. See
+[Concepts](Concepts#animations-timelapses).
 ## Earth Engine data by its ID
 
 The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Terrain**, compute any

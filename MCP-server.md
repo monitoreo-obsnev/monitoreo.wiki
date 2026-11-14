@@ -237,6 +237,7 @@ month, in mm; then `time_series`, region `{"wdpa_id": 389011}`, `collection` `ID
 | `map_layer` | Map: tile URL and preview |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles) |
 | `download_image` | Map as GeoTIFF on the computer |
+| `timelapse` | Animation (timelapse): a GIF (`video: true`, also an MP4) with a frame per year, month, 16 days or day with images, with its date, and its last frame as a picture |
 | `rgb_map`, `download_rgb` | True colour of the same images and pixels as a map (the arguments of `map_layer` and `download_image`): tile URL and preview, or GeoTIFF with the bands `red`, `green` and `blue`; only the variables with `rgb` in `list_variables` (Sentinel-2, Landsat and the cloud frequency of MODIS) |
 | `download_variables` | Recipe of several variables as GeoTIFF (aligned grids) |
 | `trend_table`, `trend_map`, `download_trend` | Seasonal trends: table, tile map and GeoTIFF |

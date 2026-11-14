@@ -830,6 +830,24 @@ Es `rgb_map` (teselas) y `download_rgb` (GeoTIFF) en [Python](Python#color-verda
 [asistente](Asistente#mapas) y la [app de Earth Engine](App-de-Earth-Engine#color-verdadero). Todavía no se puede
 publicar en el [visor de resultados](Visor-de-resultados#1-calcular-los-resultados).
 
+### Animaciones (timelapses)
+
+Una animación muestra cómo cambia una variable a lo largo del periodo: **un fotograma por año, mes o 16 días** (en
+Python, la línea de órdenes, el servidor MCP, QGIS y R, también por día con imágenes), cada uno la métrica de las
+imágenes de su paso en cada píxel, como el mapa de ese paso. Todos los fotogramas tienen **los mismos colores**, los del
+mapa de todo el periodo (de sus percentiles 5 y 95, o el mínimo y el máximo que indiques), para poder compararlos; los
+píxeles de la región sin datos en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y
+los de fuera de la región en blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el
+título, la escala de colores con su unidad y los créditos de los datos, y su README da la fecha y las imágenes de cada
+fotograma. Como mucho 120 fotogramas: para periodos largos, un fotograma por año. Las capas fijas (elevación,
+pendiente, WorldClim) no tienen animación.
+
+Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator) y se unen en un GIF (con ffmpeg,
+también un vídeo MP4), como los timelapses de geemap (Wu, 2020).
+
+> Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
+> Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
+
 ## Filtros por píxel
 
 Por defecto se quitan los píxeles con **nubes** (y sus sombras), **agua**, **nieve** y, donde hay banda de calidad

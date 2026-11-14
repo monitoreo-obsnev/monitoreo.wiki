@@ -198,6 +198,20 @@ Only the variables of Sentinel-2 and Landsat and the cloud frequency of MODIS ha
 with the metrics `median`, `mean`, `min`, `max` or `pN` (with `max` and `min`, the colours of the image where the
 variable is highest or lowest on each pixel); the others are refused with a `ValueError` before computing anything.
 
+### Animation (timelapse)
+
+A frame per year (or month, 16 days or day with images) with its date, the same colours in every frame and the pixels
+without data in light grey (see [Concepts](Concepts#animations-timelapses)):
+
+```python
+a = mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', step='annual', path='ndvi.gif')
+a['frames'][:2]   # [{'date': '2001-01-01', 'end': '2002-01-01', 'label': '2001', 'images': 23}, ...]
+a['min'], a['max'], a['readme']
+# an MP4 video (with ffmpeg), two frames per second, a frame per month of the summers
+mo.timelapse({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2019-01-01', '2024-12-31', step='monthly',
+             season=['06-01', '09-30'], fps=2, path='ndsi.mp4')
+```
+
 ## 6. Statistics of a map by polygon
 
 ```python

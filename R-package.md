@@ -193,6 +193,16 @@ Only the variables of Sentinel-2 and Landsat and the cloud frequency of MODIS ha
 `mo_variables()`, `mo_describe(variable, sensor)$rgb`), with `metric` `"median"`, `"mean"`, `"min"`, `"max"` or `"pN"`;
 the others give an error before computing anything.
 
+### Animation (timelapse)
+
+```r
+a <- mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi.gif")
+a$frames[[1]]  # date, end, label and images of the first frame
+```
+
+A frame per year (`step = "monthly"`, `"16-day"` or `"daily"` for the others), with its date and the same colours in
+every frame (see [Concepts](Concepts#animations-timelapses)); a path ending in `.mp4` also writes a video (with ffmpeg).
+
 ## 5. Trends
 
 The trend of the NDVI of each month from 2005 to 2024 (MODIS):
@@ -386,6 +396,7 @@ the variables of the catalog.
 | `mo_rgb_map()`, `mo_download_rgb()` | True colour of the images of a map: tiles and GeoTIFF ([more](Concepts#true-colour-rgb-of-the-images)) |
 | `mo_region_stats()` | Statistics of a map by polygon |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF on the computer |
+| `mo_timelapse()` | Animation (timelapse): a GIF or MP4 with a frame per year, month, 16 days or day with images |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Seasonal trends |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparison of periods |
 | `mo_burn_severity()` | Burn severity (dNBR, USGS classes; the RBR with `index = "RBR"`; or the RdNBR and the classes of Miller and Thode with `index = "RdNBR"`, also with MODIS) |

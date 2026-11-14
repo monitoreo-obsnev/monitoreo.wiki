@@ -137,6 +137,19 @@ Sentinel-2 and Landsat and the cloud frequency of MODIS have it (`"rgb": true` i
 with `--metric` `median`, `mean`, `min`, `max` or `pN`; the others end with an `ERROR:` line that says why, before
 anything is computed (see [Troubleshooting](Troubleshooting#data)).
 
+## Animation (timelapse)
+
+A GIF (or, with ffmpeg, an MP4) with a frame per year, month, 16 days or day with images (`--step`), each with its
+date, the same colours in every frame (`--vmin`, `--vmax`; by default those of the map of the period) and its README
+(see [Concepts](Concepts#animations-timelapses)):
+
+```bash
+monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
+  --out ndvi.gif
+monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 \
+  --step monthly --fps 2 --out ndsi.mp4
+```
+
 ## Statistics of a map by polygon
 
 `monitoreo stats` gives the statistics of the map of a variable (with the same options as `image`) over each feature of
