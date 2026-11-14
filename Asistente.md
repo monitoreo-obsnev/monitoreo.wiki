@@ -334,8 +334,9 @@ respondió, y te propone la petición que lo hace con MonitorEO, ajustada a tu �
 
 Si pides algo que el asistente no hace, te dice qué herramienta de MonitorEO lo hace, con su manual: cálculos que se
 repiten solos o de muchas regiones a la vez, el [paquete de Python](Python) o la [línea de comandos](Línea-de-comandos);
-editar capas o hacer mapas para imprimir, el [plugin de QGIS](QGIS); trabajar en R, el [paquete de R](R); usarlo sin
-instalar nada, la [app de Earth Engine](App-de-Earth-Engine); publicar informes, el
+editar capas o hacer composiciones de impresión, el [plugin de QGIS](QGIS) (un mapa para imprimir o para un informe lo
+hace el propio asistente: ver [Figuras para un informe](#figuras-para-un-informe)); trabajar en R, el
+[paquete de R](R); usarlo sin instalar nada, la [app de Earth Engine](App-de-Earth-Engine); publicar informes, el
 [visor de resultados](Visor-de-resultados).
 
 ### Espacios protegidos

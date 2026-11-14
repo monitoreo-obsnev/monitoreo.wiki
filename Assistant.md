@@ -330,7 +330,8 @@ answered, and proposes the request that does it with MonitorEO, fitted to your a
 
 If you ask for something the assistant does not do, it tells you which MonitorEO tool does it, with its manual:
 computations that repeat by themselves or of many regions at once, the [Python package](Python-package) or the
-[command line](Command-line); editing layers or making maps to print, the [QGIS plugin](QGIS-plugin); working in R, the
+[command line](Command-line); editing layers or composing print layouts, the [QGIS plugin](QGIS-plugin) (a map to print
+or for a report, the assistant makes it itself: see [Figures for a report](#figures-for-a-report)); working in R, the
 [R package](R-package); using it without installing anything, the [Earth Engine app](Earth-Engine-app); publishing
 reports, the [results viewer](Results-viewer).
 

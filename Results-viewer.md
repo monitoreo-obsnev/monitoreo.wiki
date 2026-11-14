@@ -36,7 +36,8 @@ analysis and year of the data, and searched by text. The filters stay in the add
   changes of a land cover map, its Sankey diagram and the table of the pairs of classes.
 - **One chart per gradient**: the median of each elevation band with its percentiles 25 and 75 (`region_stats` with
   `zones`), and a profile along a line over its elevation (`transect`).
-- **One figure per figure of a map** (`map_figure`), with its file (PNG, PDF or SVG) to download.
+- **One figure per figure of a map** (`map_figure`, or `map_layer` with `figure` of the MCP server and the assistant),
+  with its file (PNG, PDF or SVG) to download.
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
   on each frame, and its MP4 video to download if it was made.
 - **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the
@@ -68,7 +69,9 @@ are converted to **Cloud Optimized GeoTIFF** (COG), which the browser reads in p
 
 With the [MCP server](MCP-server), [Python](Python-package), the [command line](Command-line) or [R](R-package). The
 GeoTIFF and CSV files of `download_trend`, `download_comparison`, `download_image`, `burn_severity`, `time_series`,
-`trend_table` and `compare_series` are published, with the PNGs of their charts and any other file (a PDF, a figure).
+`trend_table` and `compare_series` are published, and the figures of the maps (of `map_figure`, or of `map_layer` with
+`figure`; a PNG, PDF or SVG without its call is published as a figure too), with the PNGs of their charts and any other
+file (a PDF).
 The [true colour](Concepts#true-colour-rgb-of-the-images) of `download_rgb` cannot be published yet (the viewer colours
 one band of a GeoTIFF with a ramp, not three bands as colours): `monitoreo publish` refuses it, so leave it out of the
 report; its GeoTIFF and README stay on the computer.

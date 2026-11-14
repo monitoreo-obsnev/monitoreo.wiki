@@ -37,7 +37,8 @@ enviar.
   su %; para los cambios de un mapa de usos del suelo, su diagrama de Sankey y la tabla de los pares de clases.
 - **Un gráfico por cada gradiente**: la mediana de cada franja de altitud con sus percentiles 25 y 75 (`region_stats`
   con `zones`), y un perfil a lo largo de una línea sobre su elevación (`transect`).
-- **Una figura por cada figura de un mapa** (`map_figure`), con su fichero (PNG, PDF o SVG) para descargar.
+- **Una figura por cada figura de un mapa** (`map_figure`, o `map_layer` con `figure` del servidor MCP y del
+  asistente), con su fichero (PNG, PDF o SVG) para descargar.
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
   créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo.
 - **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la izquierda
@@ -69,7 +70,8 @@ se convierten a **Cloud Optimized GeoTIFF** (COG), que el navegador lee por part
 
 Con el [servidor MCP](MCP), [Python](Python), la [línea de comandos](Línea-de-comandos) o [R](R). Se publican los
 GeoTIFF y los CSV de `download_trend`, `download_comparison`, `download_image`, `burn_severity`, `time_series`,
-`trend_table` y `compare_series`, con los PNG de sus gráficos y cualquier otro fichero (un PDF, una figura).
+`trend_table` y `compare_series` y las figuras de los mapas (de `map_figure`, o de `map_layer` con `figure`; un PNG, PDF o
+SVG sin su llamada se publica también como figura), con los PNG de sus gráficos y cualquier otro fichero (un PDF).
 El [color verdadero](Conceptos#color-verdadero-rgb-de-las-imágenes) de `download_rgb` todavía no se puede publicar (el
 visor colorea una banda de un GeoTIFF con una rampa, no tres bandas como colores): `monitoreo publish` lo rechaza, así
 que déjalo fuera del informe; su GeoTIFF y su README se quedan en el ordenador.
