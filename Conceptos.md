@@ -1023,11 +1023,14 @@ geemap (Wu, 2020), de uno de:
   significativo.
 
 La superficie de cada píxel es su superficie real sobre el terreno, sumada en los píxeles de los datos (mayores en
-regiones grandes, para que la mayor tenga unos 10 millones de píxeles). Los píxeles sin datos (sin clase, o quitados
-por los filtros, la máscara de usos del suelo o *Solo los píxeles donde*) no cuentan: **el % es de la superficie con
-una clase**. El resultado tiene un gráfico de barras (cada clase con su color: los de Dynamic World para los usos del
-suelo, los de la escala de colores para las clases de una variable, rojo y verde para la tendencia), la tabla y su CSV
-con el README.
+regiones grandes, para que la mayor tenga unos 10 millones de píxeles). Los píxeles sin datos (sin clase o, para las
+clases de una variable, quitados por los filtros de píxeles, la máscara de usos del suelo o *Solo los píxeles donde*)
+no cuentan: **el % es de la superficie con una clase**. Un mapa de usos del suelo tiene sus propias clases: las
+herramientas rechazan con él la máscara de usos del suelo y *Solo los píxeles donde* (son para las clases de una
+variable, cortes y tendencia). Cada polígono de la región tiene sus filas, también los polígonos con el mismo nombre
+(p. ej. las áreas de la WDPA de un nombre), como en las estadísticas de una región. El resultado tiene un gráfico de
+barras (cada clase con su color: los de Dynamic World para los usos del suelo, los de la escala de colores para las
+clases de una variable, rojo y verde para la tendencia), la tabla y su CSV con el README.
 
 ## Tendencias estacionales (Mann-Kendall y Sen)
 

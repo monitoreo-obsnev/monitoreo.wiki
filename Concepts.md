@@ -1007,10 +1007,13 @@ The **hectares** and the **%** of each class over each feature of a region, as t
   significant decrease (p-value below 0.05 and slope below 0), no significant trend, and significant increase.
 
 The area of each pixel is its true area on the ground, summed on the pixels of the data (bigger over big regions, so
-that the biggest region has about 10 million pixels). The pixels without data (no class, or left out by the filters,
-the land cover mask or *Only the pixels where*) are not counted: **the % is of the area with a class**. The result has
-a bar chart (each class with its colour: those of Dynamic World for the land covers, of the colour ramp for the classes
-of a variable, red and green for the trend), the table and its CSV with the README.
+that the biggest region has about 10 million pixels). The pixels without data (no class or, for the classes of a
+variable, left out by the pixel filters, the land cover mask or *Only the pixels where*) are not counted: **the % is of
+the area with a class**. A land cover map has its own classes: the tools refuse the land cover mask and *Only the
+pixels where* with it (they are for the classes of a variable, breaks and trend). Each feature of the region has its
+rows, also features with the same name (e.g. the areas of WDPA of one name), as in the statistics of a region. The
+result has a bar chart (each class with its colour: those of Dynamic World for the land covers, of the colour ramp for
+the classes of a variable, red and green for the trend), the table and its CSV with the README.
 
 ## Seasonal trends (Mann-Kendall and Sen)
 

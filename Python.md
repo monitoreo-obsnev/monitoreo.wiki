@@ -243,8 +243,9 @@ año, del mapa de una variable cortado en unos valores, o de su tendencia en cad
 
 ```python
 a = mo.area_by_class({'wdpa_id': 389011}, landcover='CORINE', year=2018, csv='corine.csv', chart='corine.png')
-a['rows'][0]        # {'region': ..., 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
-a['by_landcover']   # las hectáreas de cada uso del suelo general
+next(r for r in a['rows'] if r['class'] == 311)  # su fila (rows: cada clase del mapa, por código, también con 0 ha):
+# {'region': ..., 'map': 'CORINE Land Cover', 'year': 2018, 'class': 311, 'label': '311 Broad-leaved forest', 'landcover': 'trees', 'ha': ..., 'percent': ...}
+a['by_landcover']   # las hectáreas de cada uso del suelo general en cada polígono
 mo.area_by_class({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus', breaks=[1500, 2000, 2500, 3000])
 mo.area_by_class({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', trend=True)
 ```
