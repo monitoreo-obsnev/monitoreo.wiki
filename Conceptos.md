@@ -595,6 +595,17 @@ Qué cambia respecto a las variables del catálogo:
   el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Los tuyos, calcúlalos con tu
   cuenta de Earth Engine y tu proyecto ([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
 
+### Buscar en el catálogo de datos de Earth Engine
+
+Para encontrar datos que no tiene el catálogo de MonitorEO, MonitorEO busca en el **catálogo de datos de Earth Engine**
+(sus 794 imágenes y colecciones de imágenes, sin sus tablas ni los conjuntos obsoletos) por **palabras en inglés**,
+**fechas** y **zona**, como la búsqueda de conjuntos de datos de geemap (Wu, 2020): primero los que tienen más palabras
+en su título, ID, palabras clave, proveedor o descripción (al menos la mitad de las palabras), con datos en el periodo y
+sobre la zona. Busca en una **copia de su índice** en MonitorEO, así que no necesita Earth Engine ni internet (la app de
+Earth Engine busca en el título, el ID y las palabras clave). Cada resultado tiene su ID, título, tipo (imagen o colección
+de imágenes), fechas, píxel y página en el catálogo; después descríbelo por su ID (sus bandas, unidades y cómo citarlo) y
+calcúlalo como arriba.
+
 ## Catálogo de la comunidad de GEE
 
 El [catálogo de la comunidad de GEE](https://gee-community-catalog.org) (*GEE Community Catalog*) reúne conjuntos de

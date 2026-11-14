@@ -419,6 +419,7 @@ que no está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que
 | `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
 | `mo_asset()` | Qué es una imagen o colección de Earth Engine, por su ID ([más](Conceptos#datos-de-earth-engine-por-su-id)) |
+| `mo_find_datasets()` | Búsqueda en el catálogo de datos de Earth Engine por palabras, fechas y zona ([más](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)) |
 | `mo_community_themes()`, `mo_community()` | Temas y conjuntos de datos del catálogo de la comunidad de GEE ([más](Conceptos#catálogo-de-la-comunidad-de-gee)) |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA (`designation = "ramsar"`: solo sitios Ramsar) |
 | `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025 |

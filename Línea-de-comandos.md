@@ -390,6 +390,13 @@ RdNBR: Terra o Aqua). Los errores (un ID que esta cuenta no puede leer, una imag
 dada con `--collection`, sin `--band`, una unidad que no está en UDUNITS) se explican en
 [Problemas frecuentes](Problemas-frecuentes#datos).
 
+
+Busca en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona, sin Earth Engine (ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)):
+
+```bash
+monitoreo datasets soil moisture --start 2020-01-01 --bbox=-3.6,36.9,-2.6,37.3 --limit 5
+```
+
 ## Descargar variables con una receta
 
 Con una receta YAML (ver [Python](Python#12-varias-variables-para-un-modelo-recetas)) y el área de estudio, como

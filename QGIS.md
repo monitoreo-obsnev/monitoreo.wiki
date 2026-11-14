@@ -382,6 +382,12 @@ suma de los 12 meses de cada año) necesita la métrica `sum`, que el complement
 `bio01`; **Use as** **Fixed image (image)**; **Band scale** `0.1` y **Unit (UDUNITS)** `degC` (guardada en décimas de
 grado: **Read** los rellena de su ficha); **Add the layer to the map**: el clima de 1960-1990, en °C.
 
+### Buscar en el catálogo de datos de Earth Engine
+
+En el tema **Earth Engine data (by its ID)**, **Search the catalog** (buscar en el catálogo) encuentra conjuntos del
+catálogo de datos de Earth Engine por palabras en inglés, con datos en el **Period** (y sobre la vista del mapa, cuando es
+la región); elige uno en **Dataset** y se lee su ID. Ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine).
+
 ### Catálogo de la comunidad de GEE
 
 Con el tema **GEE Community Catalog** salen dos listas más encima de **Earth Engine ID**:

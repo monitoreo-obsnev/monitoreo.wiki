@@ -587,6 +587,16 @@ What changes from the variables of the catalog:
   Community Catalog and the assets that their owner shares with anyone. Compute yours with your Earth Engine account and
   your project ([Getting started](Getting-started#1-earth-engine-account-and-project)).
 
+### Searching the Earth Engine data catalog
+
+To find data that the catalog of MonitorEO does not have, MonitorEO searches the **Earth Engine data catalog** (its 794
+images and collections of images, without its tables and deprecated datasets) by **words in English**, **dates** and
+**area**, as the dataset search of geemap (Wu, 2020): those with most of the words in their title, ID, keywords,
+provider or description first (at least half of the words), with data in the period and over the area. It searches a
+**copy of its index** in MonitorEO, so it needs neither Earth Engine nor the internet (the Earth Engine app searches the
+title, ID and keywords). Each result has its ID, title, type (image or collection of images), dates, pixel and page in the
+catalog; then describe it by its ID (its bands, units and how to cite it) and compute it as above.
+
 ## GEE Community Catalog
 
 The [GEE Community Catalog](https://gee-community-catalog.org) gathers datasets that the users of Earth Engine share as

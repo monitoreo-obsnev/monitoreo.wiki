@@ -417,6 +417,7 @@ the variables of the catalog.
 | `mo_eecu()` | Your Earth Engine EECUs spent this month (research EECUs with the shared account) |
 | `mo_variables()`, `mo_describe()` | Variables of the catalog |
 | `mo_asset()` | What an image or collection of Earth Engine is, by its ID ([more](Concepts#earth-engine-data-by-its-id)) |
+| `mo_find_datasets()` | Search of the Earth Engine data catalog by words, dates and area ([more](Concepts#searching-the-earth-engine-data-catalog)) |
 | `mo_community_themes()`, `mo_community()` | Themes and datasets of the GEE Community Catalog ([more](Concepts#gee-community-catalog)) |
 | `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
 | `mo_admin_units()` | Search administrative units of FAO GAUL 2025 |

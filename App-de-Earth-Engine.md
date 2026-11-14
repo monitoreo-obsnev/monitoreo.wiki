@@ -172,6 +172,12 @@ otra herramienta con tu cuenta (p. ej. el [plugin de QGIS](QGIS#datos-de-earth-e
 `WORLDCLIM/V1/BIO`, **Band** `bio01`, **Fixed image (image)**, **Band scale** `0.1`, **Unit (UDUNITS)** `degC`, y
 **Add to the map**.
 
+### Buscar en el catálogo de datos de Earth Engine
+
+En el tema **Earth Engine data (by its ID)**, **Search the Earth Engine data catalog** (buscar en el catálogo) encuentra
+conjuntos por palabras en inglés (en su título, ID y palabras clave) con datos en los años del periodo; elige uno y se lee
+su ID. Ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine).
+
 ### Catálogo de la comunidad de GEE
 
 Con el tema **GEE Community Catalog** salen dos listas más encima de **Earth Engine ID**: **Theme of the catalog**, los

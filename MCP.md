@@ -235,6 +235,7 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `eecu_usage` | Tus EECU gastados este mes (con la cuenta compartida, tus research EECUs; con tu cuenta, la cuota de tu proyecto) |
 | `list_variables`, `describe_variable` | Variables del catálogo y sus detalles |
 | `describe_asset` | Qué es una imagen o colección de Earth Engine, por su ID: imagen o colección (`collection` o `image`), sus bandas con su unidad, escala y píxel, sus fechas, su licencia y cómo citarla |
+| `find_datasets` | Búsqueda en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona (de la copia de su índice: sin Earth Engine) |
 | `community_themes`, `community_datasets` | Temas y conjuntos de datos del catálogo de la comunidad de GEE, con su ID (de la copia de su índice: sin Earth Engine) |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |

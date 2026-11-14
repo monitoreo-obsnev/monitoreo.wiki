@@ -394,6 +394,10 @@ Landsat. If a theme of the GEE Community Catalog has more datasets than fit in w
 ask it for those with some words (*"those of FABDEM"*) or of one kind (images or collections). With the shared
 account, only public data: your own assets need your project in **Settings**.
 
+
+Ask also for data the catalog of MonitorEO does not have («is there a soil moisture dataset for 2020?»): the
+assistant searches the Earth Engine data catalog (`find_datasets`; see
+[Concepts](Concepts#searching-the-earth-engine-data-catalog)) and describes the one you choose.
 ### Your documents: reports and tables
 
 To explain your question better, upload documents with **Upload documents** or drag them onto the page: a report whose

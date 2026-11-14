@@ -165,6 +165,12 @@ with **Step** `Monthly`: the precipitation of each month. The annual mean temper
 `WORLDCLIM/V1/BIO`, **Band** `bio01`, **Fixed image (image)**, **Band scale** `0.1`, **Unit (UDUNITS)** `degC`, and
 **Add to the map**.
 
+### Searching the Earth Engine data catalog
+
+In the theme **Earth Engine data (by its ID)**, **Search the Earth Engine data catalog** finds datasets by words in
+English (in their title, ID and keywords) with data in the years of the period; choose one and its ID is read. See
+[Concepts](Concepts#searching-the-earth-engine-data-catalog).
+
 ### GEE Community Catalog
 
 With the theme **GEE Community Catalog**, two more lists come above **Earth Engine ID**: **Theme of the catalog**, the

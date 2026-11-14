@@ -375,6 +375,12 @@ or with the [assistant](Assistant#other-earth-engine-data).
 `bio01`; **Use as** **Fixed image (image)**; **Band scale** `0.1` and **Unit (UDUNITS)** `degC` (stored in tenths of a
 degree: **Read** fills them from its record); **Add the layer to the map**: the climate of 1960-1990, in °C.
 
+### Searching the Earth Engine data catalog
+
+In the theme **Earth Engine data (by its ID)**, **Search the catalog** finds datasets of the Earth Engine data catalog by
+words in English, with data in the **Period** (and over the map view, when it is the region); choose one in **Dataset** and
+its ID is read. See [Concepts](Concepts#searching-the-earth-engine-data-catalog).
+
 ### GEE Community Catalog
 
 With the theme **GEE Community Catalog**, two more lists come above **Earth Engine ID**:

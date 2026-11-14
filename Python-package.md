@@ -554,6 +554,14 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # it
   annual, metric: sum}`. An empty `unit` (`unit: ''`) is a unit not given, as in the functions, not a dimensionless one
   (`unit: '1'`).
 
+
+Search the Earth Engine data catalog by words in English, dates and area (see [Concepts](Concepts#searching-the-earth-engine-data-catalog)):
+
+```python
+mo.find_datasets('soil moisture', start='2020-01-01', end='2020-12-31', bbox=[-3.6, 36.9, -2.6, 37.3], limit=5)
+# [{'id': 'NASA/SMAP/SPL3SMP_E/006', 'title': ..., 'type': 'image_collection', 'start': ..., 'gsd': ..., 'page': ...}, ...]
+```
+
 ## 14. In a notebook, on the maps of geemap
 
 In Jupyter or Google Colab, `monitoreo.notebook` puts the maps of MonitorEO on the interactive maps of

@@ -400,6 +400,10 @@ los que caben en lo que lee el asistente, este lo dice: pídele los que tienen u
 un tipo (imágenes o colecciones). Con la cuenta compartida, solo datos públicos: tus propios *assets* necesitan tu
 proyecto en **Settings**.
 
+
+Pide también datos que no tiene el catálogo de MonitorEO («¿hay algún conjunto de humedad del suelo de 2020?»):
+el asistente busca en el catálogo de datos de Earth Engine (`find_datasets`; ver
+[Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)) y describe el que elijas.
 ### Tus documentos: informes y tablas
 
 Para explicar mejor tu pregunta, sube documentos con **Upload documents** (Subir documentos) o arrástralos a la

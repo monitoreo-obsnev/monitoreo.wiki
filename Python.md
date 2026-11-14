@@ -556,6 +556,14 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_pendiente.tif')   
   annual, metric: sum}`. Una `unit` vacía (`unit: ''`) es una unidad no indicada, como en las funciones, no una
   adimensional (`unit: '1'`).
 
+
+Busca en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona (ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)):
+
+```python
+mo.find_datasets('soil moisture', start='2020-01-01', end='2020-12-31', bbox=[-3.6, 36.9, -2.6, 37.3], limit=5)
+# [{'id': 'NASA/SMAP/SPL3SMP_E/006', 'title': ..., 'type': 'image_collection', 'start': ..., 'gsd': ..., 'page': ...}, ...]
+```
+
 ## 14. En un cuaderno, sobre los mapas de geemap
 
 En Jupyter o Google Colab, `monitoreo.notebook` pone los mapas de MonitorEO sobre los mapas interactivos de
