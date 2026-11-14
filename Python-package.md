@@ -554,6 +554,42 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # it
   annual, metric: sum}`. An empty `unit` (`unit: ''`) is a unit not given, as in the functions, not a dimensionless one
   (`unit: '1'`).
 
+## 14. In a notebook, on the maps of geemap
+
+In Jupyter or Google Colab, `monitoreo.notebook` puts the maps of MonitorEO on the interactive maps of
+[geemap](https://geemap.org) (Wu, 2020), with the colour ramp of the variable and its unit, the outline of the region
+and the credits of the data. Install the extra `notebook` (geemap):
+
+```bash
+pip install "monitoreo[notebook]"
+```
+
+```python
+import monitoreo.services as mo
+from monitoreo import notebook
+mo.init()
+
+m = notebook.Map()
+cite = notebook.add_map(m, {'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31')
+m  # the map, with its colour bar, the outline of the park and the credits
+
+# the two periods side by side (a split map), with the same colours
+m2, cite2 = notebook.compare({'wdpa_id': 389011}, 'NDVI', 'Modis', '2005-06-01', '2005-08-31', '2023-06-01', '2023-08-31')
+m2
+
+# the map of each year with a time slider
+m3 = notebook.Map()
+notebook.time_slider(m3, {'wdpa_id': 389011}, 'NDVI', 'Modis', '2019-01-01', '2023-12-31', step='annual')
+m3
+```
+
+Each function takes the arguments of `map_layer` (pixel filters, `where`, data of Earth Engine by its ID...) and returns
+what to cite with the map (`references`, `credits`). `mo.composite_image()` gives the image of Earth Engine of a map, for
+other uses with geemap or the Code Editor.
+
+> Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
+> Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
+
 ## Reference
 
 | Function | What it does | Returns |
