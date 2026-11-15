@@ -130,8 +130,9 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
 - **Period**: del `2023-06-01` al `2023-08-31` (el verano de 2023).
 - **Season**: con la casilla **only** y dos fechas `MM-DD`, solo esos días de cada año (útil en periodos de
   varios años).
-- **Remove pixels with**: **clouds**, **water**, **snow** y **aerosols**, marcados por defecto. Con el NDSI desmarca **snow** y con
-  el NDWI, **water**: son lo que miden. Con la frecuencia de nieve (SCF) son fijos: salen en gris, con **clouds** y
+- **Remove pixels with**: **clouds**, **water**, **snow** y **aerosols**, marcados por defecto. Al elegir una variable se desmarca y sale
+  en gris el filtro de lo que mide: **snow** con el NDSI, **water** con el NDWI, la Chl-a y el NDCI, y **aerosols**
+  con el ARSL; al elegir otra variable vuelven los que tenías. Con la frecuencia de nieve (SCF) son fijos: salen en gris, con **clouds** y
   **water** marcados, y al elegir otra variable vuelven los que tenías. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
   con la clasificación de escena (SCL) de Sentinel-2.
 
@@ -246,7 +247,7 @@ otra roja en el eje derecho, cada eje del color de su línea y del mínimo al m�
 panel para cada uno de los cuatro primeros polígonos (sin matplotlib en QGIS, un trazo para
 cada polígono). Su tabla (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**, **Unit** y
 **Years**, los que tienen valor) y su CSV (**Save CSV…**) son el perfil, lo que muestra el gráfico. Los filtros por
-píxel son los de las dos variables: con el NDSI de Sentinel-2 y el NDVI, desmarcar **snow** deja la nieve en los dos
+píxel son los de las dos variables: con el NDSI de Sentinel-2 y el NDVI, el filtro **snow** desmarcado del NDSI deja la nieve en los dos
 (con Python, R o el asistente, `quality={'snow': 'auto'}` la deja solo en el NDSI).
 
 ### 6. Tendencias

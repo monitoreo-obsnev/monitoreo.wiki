@@ -127,8 +127,9 @@ more ([Concepts](Concepts#land-cover-mask)).
 - **Period**: from `2023-06-01` to `2023-08-31` (summer 2023).
 - **Season**: with the **only** box and two `MM-DD` dates, only those days of each year (useful in periods of
   several years).
-- **Remove pixels with**: clouds, water, snow and aerosols, checked by default. With the NDSI uncheck **snow** and with
-  the NDWI, **water**: they are what they measure. With the snow cover frequency (SCF) they are fixed: greyed out,
+- **Remove pixels with**: clouds, water, snow and aerosols, checked by default. Choosing a variable unchecks and greys out
+  the filter of what it measures: **snow** with the NDSI, **water** with the NDWI, the Chl-a and the NDCI, and
+  **aerosols** with the ARSL; choosing another variable brings back the ones you had. With the snow cover frequency (SCF) they are fixed: greyed out,
   with **clouds** and **water** checked, and choosing another variable brings back the ones you had. The last box removes the Sentinel-2 clouds with Cloud Score+;
   unchecked, with the Sentinel-2 scene classification (SCL).
 
@@ -241,7 +242,7 @@ other red on the right axis, each axis in the colour of its line and from the mi
 of its variable, a panel for each of the first four polygons (without matplotlib in QGIS, a
 dash for each polygon). Its table (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**,
 **Unit** and **Years**, those with a value) and its CSV (**Save CSV…**) are the profile, what the chart shows. The
-pixel filters are those of both variables: with the NDSI of Sentinel-2 and the NDVI, unchecking **snow** keeps the snow
+pixel filters are those of both variables: with the NDSI of Sentinel-2 and the NDVI, the **snow** filter unchecked by the NDSI keeps the snow
 in both (with Python, R or the assistant, `quality={'snow': 'auto'}` keeps it only in the NDSI).
 
 ### 6. Trends
