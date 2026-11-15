@@ -148,6 +148,10 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   Doñana."* (`region_stats`, región `{"wdpa_id": [389011, 389012]}`)
 - *"NDVI anual de MODIS desde 2015 en el Parque Nacional de Sierra Nevada, solo por encima de 1.500 m y donde llueve
   menos de 600 mm al año."* (`time_series` con `where`: [Conceptos](Conceptos#filtrar-el-área-de-estudio))
+- *"La mediana de los años del NDSI y el NDVI mensuales de Sentinel-2 de 2018 a 2024 en el Parque Nacional de Sierra
+  Nevada, en dos ejes."* (`time_series` con `doy: true`, `interannual: "median"`, `other_variable: "NDVI"` y
+  `quality: {"snow": "auto"}`; cada eje del mínimo al máximo de su variable:
+  [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables))
 - *"NDVI anual de Sentinel-2 desde 2018 en el Parque Nacional de Sierra Nevada, sin las masas de agua ni los pueblos
   de CORINE 2018."* (`time_series` con una máscara de usos del suelo en `where`, después de `landcover_maps`:
   [Conceptos](Conceptos#máscara-de-usos-del-suelo))
@@ -239,7 +243,7 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `community_themes`, `community_datasets` | Temas y conjuntos de datos del catálogo de la comunidad de GEE, con su ID (de la copia de su índice: sin Earth Engine) |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |
-| `time_series` | Serie temporal (tabla, CSV y gráfica); con `doy`, una línea por año sobre los días del año |
+| `time_series` | Serie temporal (tabla, CSV y gráfica); con `doy`, una línea por año sobre los días del año o, con `interannual` (la métrica entre años) u `other_variable` (una segunda variable del catálogo en el eje derecho, con `other_sensor`), el perfil estacional de una o dos variables; `ylim` y `other_ylim`, los ejes y, p. ej. `[-1, 1]` |
 | `map_layer` | Mapa: URL de teselas y vista previa; con `figure: true`, en su lugar, una figura para un informe o un artículo (PNG con retícula, barra de escala, flecha del norte, escala de colores y créditos; su ruta en `file`) |
 | `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles) |
 | `download_image` | Mapa en GeoTIFF en el ordenador |

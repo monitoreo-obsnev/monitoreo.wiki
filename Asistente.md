@@ -309,6 +309,8 @@ Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o 
 - *"¿Cuánto cambia de un año a otro la precipitación anual de TerraClimate en Sierra Nevada entre 2001 y 2020? Dame la
   media y el percentil 90 del coeficiente de variación"* (el coeficiente de variación entre años, en %; ver
   [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación))
+- *"El NDSI y el NDVI de Sentinel-2 por día del año en el Parque Nacional de Sierra Nevada, 2018-2024: la mediana de los
+  años de cada mes, en dos ejes"* (el perfil estacional; ver [Días del año](#días-del-año))
 - *"Severidad del incendio de agosto de 2023 en el Parque Nacional del Teide con el RdNBR de Sentinel-2 y las clases de
   Miller y Thode"* (un año después del incendio, en la misma época; ver
   [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007))
@@ -539,6 +541,17 @@ suelo del parque de 2006 a 2018 según CORINE?» da un diagrama de Sankey y las 
 «El NDVI de cada franja de altitud de 500 m del parque» da los estadísticos de cada franja con un gráfico, y «la
 temperatura a lo largo de una línea de Granada al Veleta» (con sus coordenadas) su perfil con la elevación
 (`region_stats` con `zones`, `transect`; ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles)).
+
+### Días del año
+
+«El NDVI del parque por día del año desde 2018» da una línea por año sobre los días del año, para comparar los años.
+«La mediana del NDSI y el NDVI de cada mes de 2018-2024 en el parque, en dos ejes» da el **perfil estacional**: una
+línea por variable, para cada mes (o periodo de 16 días, o día) la métrica entre años que pidas (por defecto la
+mediana; también la media, el mínimo, el máximo, un percentil, la desviación típica o el coeficiente de variación), el
+primer índice en el eje izquierdo y el otro en el derecho, cada eje del mínimo al máximo de su variable salvo que
+pidas otros ejes (`time_series` con `doy`, `interannual` y `other_variable`; ver
+[Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). Su tarjeta tiene el gráfico, la tabla del perfil
+(con los años con valor de cada paso del año) y su CSV.
 
 ### Animaciones
 

@@ -52,7 +52,13 @@ enviar.
 - **Un gráfico con una línea por año** para una serie temporal publicada con `doy: true` (`time_series` con `doy`): el
   valor a lo largo de los días del año, de enero a diciembre, una línea por año natural desde el más antiguo (claro)
   hasta el más reciente (oscuro, más gruesa), con un selector de la región cuando hay varias (ver
-  [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)).
+  [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)), y el eje y de su `ylim` si se dio.
+- **Un gráfico del perfil estacional** para una serie temporal publicada con `doy: true` e `interannual` u
+  `other_variable` (el tipo de análisis Seasonal profile): una línea por variable sobre los días del año, la primera en
+  el eje izquierdo y la otra en el eje derecho, cada eje con su propia escala y su título con su unidad (el `ylim` y el
+  `other_ylim` de la llamada; si no, del mínimo al máximo de su variable), con un selector de la
+  región cuando hay varias (ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). Su tabla y su CSV son
+  el perfil: una fila por región, variable y paso del año, con los años con valor (`n_years`).
 - **Un gráfico por cada tabla**: las series temporales (con las rectas de Sen de sus tendencias y, si son largas, una
   vista general para elegir los años), las tendencias de cada mes (en color las significativas), las tendencias de
   una sola parte del año (en cifras), la comparación de dos periodos con su diferencia, y la superficie de cada clase

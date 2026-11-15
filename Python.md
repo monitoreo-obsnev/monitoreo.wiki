@@ -96,13 +96,6 @@ ts = mo.time_series(sn, 'NDVI', 'Sentinel-2', '2022-01-01', '2023-12-31', step='
 ts['rows'][:2]
 ```
 
-Una línea por año sobre los días del año, para comparar los años (ver [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)):
-
-```python
-mo.time_series({'wdpa_id': 389011}, 'NDSI', 'Modis', '2019-01-01', '2024-12-31', step='16-day', doy=True,
-               chart='snow.png')
-```
-
 ```python
 [{'region': 'Sierra Nevada', 'date': '2022-01-01', 'value': 0.3537, 'n_pixels': 346520, 'n_images': 30},
  {'region': 'Sierra Nevada', 'date': '2022-02-01', 'value': 0.4036, 'n_pixels': 298880, 'n_images': 29}]
@@ -134,6 +127,40 @@ mo.time_series(sn, 'SCF', 'Landsat', '1990-10-01', '2023-05-31', step='annual',
                season=['10-01', '05-31'])                      # frecuencia de nieve de cada temporada (con la media)
 mo.time_series(punto, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', step='daily')  # cada imagen
 ```
+
+### Por los días del año
+
+Una línea por año sobre los días del año, para comparar los años (ver
+[Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)):
+
+```python
+mo.time_series({'wdpa_id': 389011}, 'NDSI', 'Modis', '2019-01-01', '2024-12-31', step='16-day', doy=True,
+               chart='snow.png')
+```
+
+O el **perfil estacional**, una línea por variable: con `interannual`, la métrica entre años de cada paso del año
+(`mean`, `median`, `min`, `max`, `std`, `cv` o `pN`), y con `other_variable` (y `other_sensor`, por defecto `sensor`),
+una segunda variable del catálogo en el eje derecho (ver
+[Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). La mediana de los años del NDSI y el NDVI mensuales
+de Sentinel-2 de 2018 a 2024, cada eje del mínimo al máximo de su variable (lo que se usa por defecto):
+
+```python
+pr = mo.time_series(sn, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
+                    interannual='median', other_variable='NDVI',
+                    quality={'snow': 'auto'},          # la nieve se queda en el NDSI, que la mide, no en el NDVI
+                    csv='ndsi_ndvi.csv', chart='ndsi_ndvi.png')
+pr['variables']                 # ['NDSI Sentinel-2', 'NDVI Sentinel-2']: el eje izquierdo y el derecho
+pr['ylim'], pr['other_ylim']    # (None, None): cada eje según los valores de su variable
+pd.DataFrame(pr['profile']).pivot(index=['doy', 'label'], columns='variable', values='value')  # una columna cada una
+```
+
+`pr['profile']` es lo que muestran el gráfico y el CSV: una fila por región, variable y paso del año, con `region`,
+`variable`, `part` (el mes `1`-`12`, el periodo de 16 días `0`, `1`..., o el día `MM-DD`), `doy` (dónde se dibuja),
+`label` (`Jan`...), `value` y `n_years` (los años con valor). `pr` trae también `units` y `scales` (de cada variable,
+por su nombre), `ylabel` y `other_ylabel`, `ylim` y `other_ylim` (los ejes dados; `None`: según los datos),
+`interannual`, y `rows`, los valores de cada año de las dos variables, cada uno con su `variable`. Los ejes se fijan
+con `ylim=(0, 0.8)` y `other_ylim=(-0.2, 1)`; con una sola variable (`interannual` sin `other_variable`), hay un solo
+eje.
 
 ## 5. Mapa
 
@@ -615,7 +642,7 @@ de un mapa, para otros usos con geemap o el Code Editor.
 | `community_themes(lang)`, `community_datasets(theme, text, kind, limit)` | Temas y conjuntos de datos del catálogo de la comunidad de GEE (sin Earth Engine) | listas |
 | `find_protected_areas(text, designation=None)` | Áreas protegidas de WDPA por nombre (`designation='ramsar'`: solo sitios Ramsar) | lista |
 | `find_admin_units(text, level=1, country=None)` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código | lista |
-| `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Serie temporal | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
+| `time_series(region, variable, sensor, start, end, step, metric, stat, ..., doy, interannual, other_variable, other_sensor, ylim, other_ylim)` | Serie temporal; con `doy`, por los días del año: una línea por año o, con `interannual` u `other_variable`, el perfil estacional de una o dos variables, en dos ejes y | `rows`, `csv`, `chart`, `scale`, `unit`, `title`; con el perfil, también `profile`, `variables`, `units`, `ylim`, `other_ylim` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Teselas del mapa | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` (`None`, y el motivo en `thumbnail_error`, si Earth Engine no consigue hacer la vista previa PNG en 5 minutos: las teselas son el mapa) |
 | `rgb_map(...)`, `has_rgb(variable, sensor)` | Teselas del color verdadero de las mismas imágenes y píxeles que `map_layer`; si una variable lo tiene | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` o `False` |
 | `thumbnail(...)` | Vista previa del mapa | PNG (bytes) |

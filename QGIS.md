@@ -200,6 +200,28 @@ Con **Chart: a line per year, over the days of the year** (una línea por año) 
 la ventana de la serie tiene una línea por año de enero a diciembre, para comparar los años (ver
 [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)).
 
+Debajo, **Between years** (entre años) y **Right axis** (eje derecho) hacen en cambio el **perfil estacional**, una
+línea por variable (ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)):
+
+- **Between years**: **A line per year** (como antes) o la métrica entre años de los valores de cada paso del año (cada
+  mes, periodo de 16 días o día): **Mean**, **Median**, **Minimum**, **Maximum**, **Percentile 25**, **Percentile 75**,
+  **Standard deviation** (muestral, n − 1) o **Coefficient of variation (%)**. P. ej. **Median** con el paso mensual da
+  la mediana de los valores de cada mes en los años del periodo.
+- **Right axis**: **None**, o una segunda variable del catálogo con fechas, p. ej. `NDVI (Sentinel-2)`, calculada como
+  la del grupo **Variable** (la misma región, periodo, temporada, paso, métrica de cada paso, estadístico de la región,
+  **Remove pixels with**, **Only the pixels where** y **Land cover mask**) y dibujada en un eje y a la derecha. Con la
+  SCF o la CF en **Variable**, cuyos filtros son fijos (en gris), toma los filtros marcados antes de elegirlas. Con una
+  variable aquí, **Between years** es una métrica (**Median**, si era **A line per year**), y volver a **A line per
+  year** deja **Right axis** en **None**.
+
+La ventana de la serie dibuja una línea por variable sobre los días del año: la primera azul en el eje izquierdo, la
+otra roja en el eje derecho, cada eje del color de su línea y del mínimo al máximo de los valores de su variable, un
+panel para cada uno de los cuatro primeros polígonos (sin matplotlib en QGIS, un trazo para
+cada polígono). Su tabla (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**, **Unit** y
+**Years**, los que tienen valor) y su CSV (**Save CSV…**) son el perfil, lo que muestra el gráfico. Los filtros por
+píxel son los de las dos variables: con el NDSI de Sentinel-2 y el NDVI, desmarcar **snow** deja la nieve en los dos
+(con Python, R o el asistente, `quality={'snow': 'auto'}` la deja solo en el NDSI).
+
 ### 6. Tendencias
 
 ¿Ha cambiado la vegetación del parque en los últimos 20 años, y en qué meses? Para series largas conviene MODIS

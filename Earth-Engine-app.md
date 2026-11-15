@@ -68,6 +68,17 @@ broad land covers and the changed area (each pair of classes in the CSV). See
   the year** (to compare the years: a chart for each polygon, and the year and the day of the year in the CSV) and
   **Compute the time series**. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
+  - With **A line per year, over the days of the year** checked, **Metric between years** (**A line per year**, or a
+    metric: mean, median, minimum, maximum, percentiles, standard deviation or coefficient of variation) and **Other
+    index (right axis)** (**None**, or another variable of the catalog with dates, e.g. the NDVI with the NDSI) make the
+    **seasonal profile** instead: a line per variable over the days of the year, for each step of the year the metric
+    between the years of its values (the median, if only the other index is chosen), the other index computed as the
+    first one (region, period, season, step, metrics, pixel filters; with the SCF, the CF or data by ID in the panel,
+    whose filters are greyed out, those checked before choosing them, or else its default ones) on a right axis, each
+    axis in the colour of its line and from the minimum to the maximum of the values of its variable; a
+    chart for each polygon, and the CSV of the profile (a row per polygon, variable and step of the year, with
+    `n_years`, the years with a value).
+    See [Concepts](Concepts#seasonal-profile-of-one-or-two-variables).
 - The metrics (of the map, of each step and between years) and the statistic of the region are, for any variable, the
   mean, median, minimum, maximum, percentiles, standard deviation and **Coefficient of variation (%)** (100 × standard
   deviation / mean; see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)); the burn severity of
