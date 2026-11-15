@@ -227,16 +227,48 @@ grandes, recetas de variables para modelos y series más largas.
 ## Para los administradores
 
 El código está en la carpeta [`gee`](https://github.com/monitoreo-obsnev/monitoreo/tree/main/gee) del repositorio:
-`core.js` (el núcleo del paquete de Python en JavaScript), `ui.js` (el panel) y `build.py`, que escribe
-`monitoreo_app.js`, el script único de la app, con el catálogo y los textos del paquete. Para publicar una versión
-nueva:
+`core.js` (el núcleo del paquete de Python en JavaScript), `ui.js` (el panel), `catalog.js` (el catálogo y los textos
+del paquete) y `build.py`, que los escribe en la app. La app se publica desde el repositorio git de sus scripts en
+Earth Engine, `users/monitoreo-obsnev/monitoreo` (cuenta everest@go.ugr.es, usuario de Earth Engine
+`monitoreo-obsnev`). Cada push a él va también a su copia de seguridad, `users/javiermartinez/monitoreo`, cuyo
+`master` se fuerza al mismo commit: un espejo, que guarda todas las versiones si se perdiera el repositorio de la app.
 
-1. `python gee/build.py --project ee-ugr-default-project` (tras cambiar `core.js`, `ui.js`, `catalog.json` o
-   `about.py`; necesita Earth Engine para los nombres de las bandas). Tras cambiar solo `core.js` o `ui.js`,
-   `python gee/build.py --app-only` escribe `monitoreo_app.js` con el `catalog.js` que hay, sin Earth Engine.
-2. `EE_PROJECT=ee-ugr-default-project pytest tests/test_gee.py` (con `npm install` en `gee`): compara la app con el
-   paquete de Python en los mismos casos.
-3. Pega `monitoreo_app.js` en un script nuevo del Code Editor, con la cuenta del proyecto, y en **Apps**, el lápiz de
-   **MonitorEO** > código fuente: **Current contents of editor** > **Update**.
+**Por qué la app va dividida.** Earth Engine rechaza cualquier archivo de un repositorio de más de 512 KiB (524.288
+bytes; el tamaño del push no importa), y la app en un solo script (`monitoreo_app.js`) ocupa unos 740 KB. Por eso en
+el repositorio la app es el script `app` (`core.js` y `ui.js`, unos 280 KB) y los módulos `catalog_1`,
+`catalog_2`... con el catálogo (sus claves repartidas en módulos de 500.000 bytes como mucho), que `app` carga con
+`require('users/monitoreo-obsnev/monitoreo:catalog_1')`; Earth Engine los empaqueta al publicar la app. Están en
+ASCII, con los acentos como escapes `\u`, igual que `monitoreo_app.js`. `python gee/build.py --modules CARPETA` los
+escribe en una carpeta, sin Earth Engine.
+
+**Una vez**, en el ordenador que publica: abre https://earthengine.googlesource.com/new-password con la sesión de
+everest@go.ugr.es y ejecuta el script que da con `~/.gitcookies-everest` en lugar de `~/.gitcookies`, y sin su línea
+`git config --global http.cookiefile ...`: `~/.gitcookies` guarda la credencial de tu propia cuenta (la de la copia de
+seguridad, `users/javiermartinez/monitoreo`) y sigue siendo la que git usa por defecto. `push_app.py` solo da a git la
+ruta de cada archivo de cookies, y nunca lee ni muestra una cookie.
+
+**Para publicar una versión nueva:**
+
+1. En la pull request: `python gee/build.py --project ee-ugr-default-project` (tras cambiar `core.js`, `ui.js`,
+   `catalog.json` o `about.py`; necesita Earth Engine para los nombres de las bandas). Tras cambiar solo `core.js` o
+   `ui.js`, `python gee/build.py --app-only` escribe `monitoreo_app.js` con el `catalog.js` que hay, sin Earth Engine.
+2. En la pull request: `EE_PROJECT=ee-ugr-default-project pytest tests/test_gee.py` (con `npm install` en `gee`):
+   compara la app con el paquete de Python en los mismos casos. `tests/test_gee_modules.py`, sin Earth Engine,
+   comprueba que los archivos del repositorio no pasan del límite y que, con sus módulos, dan el mismo catálogo y el
+   mismo panel que `catalog.js`, `core.js` y `ui.js`.
+3. Tras el merge (y la versión), en `main` tal como lo tiene `origin/main` (`git switch main && git pull`):
+   `python gee/push_app.py`. Escribe los archivos en su clon del repositorio (`~/.cache/monitoreo/gee-app`), borra los
+   que ya no hacen falta (un `catalog_N` antiguo), hace un commit si algo cambió
+   (`MonitorEO app v<versión del complemento> (gee of monitoreo-obsnev/monitoreo <commit>)`), sube el commit al
+   repositorio con `~/.gitcookies-everest` y después a la copia de seguridad con `~/.gitcookies`, y muestra la ruta de
+   la app y el SHA-256 de cada archivo. Se niega si el checkout no es `origin/main` o si `gee/` tiene cambios sin commit
+   (`--allow-any` para publicar igualmente); `--dry-run` escribe y hace el commit en el clon y no sube nada. `--help`
+   tiene las demás opciones (`--repo`, `--backup`, `--cookies`, `--backup-cookies`, `--cache`).
+4. En el Code Editor, con la cuenta del proyecto: **Apps** > el lápiz de **MonitorEO** > código fuente:
+   **Overwrite from repository script path** `users/monitoreo-obsnev/monitoreo:app` > **UPDATE**.
+
+**La alternativa**, si no se puede usar la vía de git (sin cookie, un push rechazado): pega `monitoreo_app.js`, la app
+entera en un solo script que `build.py` sigue escribiendo, en un script nuevo del Code Editor, con la cuenta del
+proyecto, y en **Apps**, el lápiz de **MonitorEO** > código fuente: **Current contents of editor** > **Update**.
 
 Los límites de la tabla están al principio de `ui.js` (`LIMITS`).
