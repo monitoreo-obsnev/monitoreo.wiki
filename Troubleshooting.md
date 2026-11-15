@@ -67,7 +67,8 @@ MODIS is usually enough.
 
 **The NDSI comes out empty or very low; the NDWI does not see water.** The snow filter removes the snow that the NDSI
 measures and the water filter removes the water of the NDWI, Chl-a and NDCI. Switch it off: `quality={'snow': False}`
-or `{'water': False}`, or the check boxes of QGIS ([Concepts](Concepts#per-pixel-filters)).
+or `{'water': False}` (`'auto'` switches it off only for the variables that measure it). The QGIS plugin and the Earth
+Engine app switch it off by themselves when you choose the variable ([Concepts](Concepts#per-pixel-filters)).
 
 **A month has a strange value.** Look at `n_images` and `n_pixels`: with a single image or few valid pixels (clouds,
 snow) the value is not very representative. A robust metric (`median`) or a longer step helps.

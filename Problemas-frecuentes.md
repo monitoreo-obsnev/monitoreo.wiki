@@ -66,8 +66,9 @@ MODIS suele bastar.
 ## Datos
 
 **El NDSI sale vacío o muy bajo; el NDWI no ve el agua.** El filtro de nieve quita la nieve que mide el NDSI y el de
-agua, el agua del NDWI, la Chl-a y el NDCI. Desactívalo: `quality={'snow': False}` o `{'water': False}`, o las
-casillas de QGIS ([Conceptos](Conceptos#filtros-por-píxel)).
+agua, el agua del NDWI, la Chl-a y el NDCI. Desactívalo: `quality={'snow': False}` o `{'water': False}` (con
+`'auto'`, solo en las variables que lo miden). El complemento de QGIS y la app de Earth Engine lo desactivan solos al
+elegir la variable ([Conceptos](Conceptos#filtros-por-píxel)).
 
 **Un mes tiene un valor raro.** Mira `n_images` y `n_pixels`: con una sola imagen o pocos píxeles válidos (nubes,
 nieve) el valor es poco representativo. Una métrica robusta (`median`) o un paso más largo ayudan.

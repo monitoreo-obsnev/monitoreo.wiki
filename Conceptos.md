@@ -1278,7 +1278,8 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
   filtros por píxel: conservan solo su propia máscara.
 
-En QGIS son las casillas **Remove pixels with** del grupo **Variable**.
+En QGIS son las casillas **Remove pixels with** del grupo **Variable**; el filtro de lo que mide la variable se
+desmarca y sale en gris al elegirla.
 
 ## Filtrar el área de estudio
 

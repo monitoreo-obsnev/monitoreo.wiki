@@ -1258,7 +1258,8 @@ quality={'scene_clouds': 20}                  # only scenes with less than 20 % 
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
   keep only their own mask.
 
-In QGIS they are the **Remove pixels with** check boxes of the **Variable** group.
+In QGIS they are the **Remove pixels with** check boxes of the **Variable** group; the filter of what the variable
+measures is unchecked and greyed out when you choose it.
 
 ## Filtering the study area
 
