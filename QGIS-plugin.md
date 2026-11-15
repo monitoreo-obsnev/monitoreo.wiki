@@ -241,9 +241,10 @@ The window of the series draws a line per variable over the days of the year: th
 other red on the right axis, each axis in the colour of its line and from the minimum to the maximum of the values
 of its variable, a panel for each of the first four polygons (without matplotlib in QGIS, a
 dash for each polygon). Its table (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**,
-**Unit** and **Years**, those with a value) and its CSV (**Save CSV…**) are the profile, what the chart shows. The
-pixel filters are those of both variables: with the NDSI of Sentinel-2 and the NDVI, the **snow** filter unchecked by the NDSI keeps the snow
-in both (with Python, R or the assistant, `quality={'snow': 'auto'}` keeps it only in the NDSI).
+**Unit** and **Years**, those with a value) and its CSV (**Save CSV…**) are the profile, what the chart shows. Each
+variable takes the pixel filters you chose, without that of what it measures: with the NDSI of Sentinel-2 and the NDVI,
+the NDSI keeps its snow and the NDVI is computed without it, on either axis (as `quality={'snow': 'auto'}` in Python, R
+or the assistant).
 
 ### 6. Trends
 

@@ -1106,7 +1106,9 @@ The pixel filters chosen are the same for both variables, each one as they apply
 [Per-pixel filters](#per-pixel-filters)); the README and the report give the discarded pixels of each one. With the
 SCF or the CF on the left axis, whose filters are fixed, the variable of the right axis takes the filters chosen:
 `quality`, or the default ones, in Python, R, the command line and the MCP server; in the QGIS plugin and the Earth
-Engine app, those checked before choosing the SCF or the CF (their own filters are greyed out).
+Engine app, those checked before choosing the SCF or the CF (their own filters are greyed out). The QGIS plugin and the
+Earth Engine app always give each axis the filters chosen without that of what its variable measures, as `'auto'`: the
+snow filter that the NDSI unchecks still removes the snow of the NDVI on the other axis.
 
 **The y axes**: by default, **each axis fits its own variable**: it goes from the minimum to the maximum of the values
 of that variable in the chart (with the small margin of the chart), not forced to include 0, so that the seasonal

@@ -246,9 +246,10 @@ La ventana de la serie dibuja una línea por variable sobre los días del año: 
 otra roja en el eje derecho, cada eje del color de su línea y del mínimo al máximo de los valores de su variable, un
 panel para cada uno de los cuatro primeros polígonos (sin matplotlib en QGIS, un trazo para
 cada polígono). Su tabla (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**, **Unit** y
-**Years**, los que tienen valor) y su CSV (**Save CSV…**) son el perfil, lo que muestra el gráfico. Los filtros por
-píxel son los de las dos variables: con el NDSI de Sentinel-2 y el NDVI, el filtro **snow** desmarcado del NDSI deja la nieve en los dos
-(con Python, R o el asistente, `quality={'snow': 'auto'}` la deja solo en el NDSI).
+**Years**, los que tienen valor) y su CSV (**Save CSV…**) son el perfil, lo que muestra el gráfico. Cada variable
+toma los filtros por píxel que elegiste, sin el de lo que mide: con el NDSI de Sentinel-2 y el NDVI, el NDSI conserva su
+nieve y el NDVI se calcula sin ella, en cualquiera de los dos ejes (como `quality={'snow': 'auto'}` en Python, R o el
+asistente).
 
 ### 6. Tendencias
 

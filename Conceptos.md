@@ -1121,7 +1121,9 @@ NDVI, `quality={'snow': 'auto'}` deja la nieve en el NDSI, que la mide, y la qui
 [Filtros por píxel](#filtros-por-píxel)); el README y el informe dan los píxeles descartados de cada una. Con la SCF o
 la CF en el eje izquierdo, cuyos filtros son fijos, la variable del eje derecho toma los filtros elegidos: `quality`, o
 los de por defecto, en Python, R, la línea de comandos y el servidor MCP; en el complemento de QGIS y la app de Earth
-Engine, los marcados antes de elegir la SCF o la CF (sus propios filtros quedan en gris).
+Engine, los marcados antes de elegir la SCF o la CF (sus propios filtros quedan en gris). El complemento de QGIS y la
+app de Earth Engine aplican siempre a cada eje los filtros elegidos sin el de lo que mide su variable, como `'auto'`:
+el filtro de nieve que el NDSI desmarca sigue quitando la nieve del NDVI del otro eje.
 
 **Los ejes y**: por defecto, **cada eje se ajusta a su variable**: va del mínimo al máximo de los valores de esa
 variable en el gráfico (con el pequeño margen del gráfico), sin forzar el 0, para que se vean los cambios
