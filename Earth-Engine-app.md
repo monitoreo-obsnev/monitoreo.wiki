@@ -223,8 +223,9 @@ The code is in the [`gee`](https://github.com/monitoreo-obsnev/monitoreo/tree/ma
 `core.js` (the core of the Python package in JavaScript), `ui.js` (the panel), `catalog.js` (the catalog and the texts
 of the package) and `build.py`, which writes them into the app. The app is published from the git repository of its
 scripts in Earth Engine, `users/monitoreo-obsnev/monitoreo` (account everest@go.ugr.es, Earth Engine user
-`monitoreo-obsnev`). Every push to it also goes to its backup, `users/javiermartinez/monitoreo`, whose `master` is
-forced to the same commit: a mirror, which keeps every version if the repository of the app were lost.
+`monitoreo-obsnev`). Every push to it also goes to its backup, `users/javiermartinez/monitoreo`, whose `master` goes
+to the same commit: a mirror, which keeps every version if the repository of the app were lost (its `master` only moves
+forward, so no push drops a version of it).
 
 **Why the app is split.** Earth Engine refuses any file of a repository bigger than 512 KiB (524,288 bytes; the size
 of the push does not matter), and the app in a single script (`monitoreo_app.js`) is about 740 KB. So in the
@@ -249,16 +250,28 @@ git only the path of each cookie file, and never reads nor prints a cookie.
    compares the app with the Python package in the same cases. `tests/test_gee_modules.py`, without Earth Engine,
    checks that the files of the repository are under the limit and that, with their modules, they give the same
    catalog and the same panel as `catalog.js`, `core.js` and `ui.js`.
-3. After the merge (and the release), on `main` as `origin/main` has it (`git switch main && git pull`):
-   `python gee/push_app.py`. It writes the files into its clone of the repository (`~/.cache/monitoreo/gee-app`),
+3. After the merge (and the release), on `main` (`git switch main && git pull`): `python gee/push_app.py`. It writes the files into its clone of the repository (`~/.cache/monitoreo/gee-app`),
    removes those no longer needed (an old `catalog_N`), commits them if something changed
    (`MonitorEO app v<plugin version> (gee of monitoreo-obsnev/monitoreo <commit>)`), pushes the commit to the
    repository with `~/.gitcookies-everest` and then to the backup with `~/.gitcookies`, and prints the path of the app
-   and the SHA-256 of each file. It refuses if the checkout is not `origin/main` or `gee/` has uncommitted changes
+   and the SHA-256 of each file. It refuses if the checkout is not the `main` that GitHub has now (it asks GitHub with
+   `git ls-remote`: a local `origin/main` may be from before the merge) or `gee/` has uncommitted changes
    (`--allow-any` to publish anyway); `--dry-run` writes and commits in the clone and pushes nothing. `--help` has the
-   other options (`--repo`, `--backup`, `--cookies`, `--backup-cookies`, `--cache`).
+   other options (`--repo`, `--backup`, `--cookies`, `--backup-cookies`, `--cache`, `--replace-backup`).
 4. In the Code Editor, with the account of the project: **Apps** > the pencil of **MonitorEO** > source code:
    **Overwrite from repository script path** `users/monitoreo-obsnev/monitoreo:app` > **UPDATE**.
+
+**The backup never loses a version.** Before pushing anything, `push_app.py` reads the backup with its own cookie, so
+a cookie that does not work stops it before the repository of the app moves. The `master` of the backup only moves
+forward, to a commit that has it in its history; the only thing it replaces is the test README the backup was created
+with. If the repository of the app was lost and created again, empty, its next commit would have no parent: then
+nothing is pushed, and the message gives the `git push` (in the clone) that restores the repository from its backup;
+then run `push_app.py` again. `--replace-backup` replaces the history of the backup with that of the repository (the
+versions of the backup that the repository does not have are lost), only when that is wanted. If the push to the
+backup fails after the one to the repository of the app (a cookie without write access), the message says that the
+repository already has the commit and the backup does not: renew the cookie of the backup and run `push_app.py` again,
+which commits nothing new and mirrors it. Another repository (`--repo`, a test) needs its own `--backup`: the default
+backup only mirrors `users/monitoreo-obsnev/monitoreo`.
 
 **The fallback**, if the git route cannot be used (no cookie, a push refused): paste `monitoreo_app.js`, the whole app
 in a single script that `build.py` still writes, in a new script of the Code Editor, with the account of the project,

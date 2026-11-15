@@ -231,7 +231,8 @@ El código está en la carpeta [`gee`](https://github.com/monitoreo-obsnev/monit
 del paquete) y `build.py`, que los escribe en la app. La app se publica desde el repositorio git de sus scripts en
 Earth Engine, `users/monitoreo-obsnev/monitoreo` (cuenta everest@go.ugr.es, usuario de Earth Engine
 `monitoreo-obsnev`). Cada push a él va también a su copia de seguridad, `users/javiermartinez/monitoreo`, cuyo
-`master` se fuerza al mismo commit: un espejo, que guarda todas las versiones si se perdiera el repositorio de la app.
+`master` pasa al mismo commit: un espejo, que guarda todas las versiones si se perdiera el repositorio de la app (su
+`master` solo avanza, así que ningún push le quita una versión).
 
 **Por qué la app va dividida.** Earth Engine rechaza cualquier archivo de un repositorio de más de 512 KiB (524.288
 bytes; el tamaño del push no importa), y la app en un solo script (`monitoreo_app.js`) ocupa unos 740 KB. Por eso en
@@ -256,16 +257,30 @@ ruta de cada archivo de cookies, y nunca lee ni muestra una cookie.
    compara la app con el paquete de Python en los mismos casos. `tests/test_gee_modules.py`, sin Earth Engine,
    comprueba que los archivos del repositorio no pasan del límite y que, con sus módulos, dan el mismo catálogo y el
    mismo panel que `catalog.js`, `core.js` y `ui.js`.
-3. Tras el merge (y la versión), en `main` tal como lo tiene `origin/main` (`git switch main && git pull`):
-   `python gee/push_app.py`. Escribe los archivos en su clon del repositorio (`~/.cache/monitoreo/gee-app`), borra los
+3. Tras el merge (y la versión), en `main` (`git switch main && git pull`): `python gee/push_app.py`. Escribe los archivos en su clon del repositorio (`~/.cache/monitoreo/gee-app`), borra los
    que ya no hacen falta (un `catalog_N` antiguo), hace un commit si algo cambió
    (`MonitorEO app v<versión del complemento> (gee of monitoreo-obsnev/monitoreo <commit>)`), sube el commit al
    repositorio con `~/.gitcookies-everest` y después a la copia de seguridad con `~/.gitcookies`, y muestra la ruta de
-   la app y el SHA-256 de cada archivo. Se niega si el checkout no es `origin/main` o si `gee/` tiene cambios sin commit
-   (`--allow-any` para publicar igualmente); `--dry-run` escribe y hace el commit en el clon y no sube nada. `--help`
-   tiene las demás opciones (`--repo`, `--backup`, `--cookies`, `--backup-cookies`, `--cache`).
+   la app y el SHA-256 de cada archivo. Se niega si el checkout no es el `main` que tiene GitHub ahora (se lo pregunta
+   a GitHub con `git ls-remote`: un `origin/main` local puede ser de antes del merge) o si `gee/` tiene cambios sin
+   commit (`--allow-any` para publicar igualmente); `--dry-run` escribe y hace el commit en el clon y no sube nada.
+   `--help` tiene las demás opciones (`--repo`, `--backup`, `--cookies`, `--backup-cookies`, `--cache`,
+   `--replace-backup`).
 4. En el Code Editor, con la cuenta del proyecto: **Apps** > el lápiz de **MonitorEO** > código fuente:
    **Overwrite from repository script path** `users/monitoreo-obsnev/monitoreo:app` > **UPDATE**.
+
+**La copia de seguridad nunca pierde una versión.** Antes de subir nada, `push_app.py` lee la copia de seguridad con
+su propia cookie, así que una cookie que no funciona lo para antes de que cambie el repositorio de la app. El `master`
+de la copia de seguridad solo avanza, a un commit que la tiene en su historia; lo único que sustituye es el README de
+prueba con el que se creó. Si el repositorio de la app se perdió y se volvió a crear, vacío, su siguiente commit no
+tendría padre: entonces no se sube nada, y el mensaje da el `git push` (en el clon) que restaura el repositorio desde
+su copia de seguridad; después, vuelve a ejecutar `push_app.py`. `--replace-backup` sustituye la historia de la copia
+de seguridad por la del repositorio (se pierden las versiones de la copia que el repositorio no tiene), solo cuando se
+quiera. Si el push a la copia de seguridad falla después del push al repositorio de la app (una cookie sin permiso de
+escritura), el mensaje dice que el repositorio ya tiene el commit y la copia no: renueva la cookie de la copia de
+seguridad y vuelve a ejecutar `push_app.py`, que no hace ningún commit nuevo y la refleja. Otro repositorio (`--repo`,
+una prueba) necesita su propio `--backup`: la copia de seguridad por defecto solo refleja
+`users/monitoreo-obsnev/monitoreo`.
 
 **La alternativa**, si no se puede usar la vía de git (sin cookie, un push rechazado): pega `monitoreo_app.js`, la app
 entera en un solo script que `build.py` sigue escribiendo, en un script nuevo del Code Editor, con la cuenta del
