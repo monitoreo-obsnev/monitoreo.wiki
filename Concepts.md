@@ -107,9 +107,15 @@ The basics to understand the variables and use them with care (true of any satel
   and summarizes the images that are left. In winter, in high mountains, few may be left: look at `n_images` and
   `n_pixels`.
 - **Each sensor gives somewhat different values.** Their bands are not identical, so the Sentinel-2 NDVI is not exactly
-  that of Landsat or of MODIS: do not mix sensors in a series or a trend. `Landsat` merges Landsat 5, 7, 8 and 9 without
-  adjusting them to one another; the differences between them are small but systematic
-  ([Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024)), something to bear in mind in trends of decades.
+  that of Landsat or of MODIS: do not mix sensors in a series or a trend. `Landsat` merges the surface reflectance of
+  Collection 2 Level 2 of Landsat 5, 7 (until May 2003), 8 and 9, processed by the USGS, without adjusting them to one
+  another with coefficients between sensors: the published ones
+  ([Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024)) were fitted on data processed before Collection 2.
+  Small, systematic differences remain: with Collection 2, over Europe, about 0.02 of NDVI between Landsat 5 and 7 and
+  about 0.03 between Landsat 7 and 8
+  ([Trevisiol et al., 2024](https://doi.org/10.1109/TGRS.2023.3343071)). In trends of decades, a step in 2013 (from
+  Landsat 5 and 7 to Landsat 8, after the gap of May 2012 to March 2013) may be the change of sensor: compare it with
+  MODIS (since 2000) or Sentinel-2 (since 2017). Data of Landsat given by their ID are taken as they are.
 - **It is an estimate.** For management decisions, check the values against field data or knowledge of the place.
 
 On the sensors: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.rse.2011.11.026)), Landsat

@@ -110,9 +110,15 @@ Lo básico para entender y usar con cuidado las variables (vale para cualquier s
 - **Nubes, sombras y nieve** tapan la superficie: MonitorEO quita esos píxeles (ver [Filtros por píxel](#filtros-por-píxel))
   y resume las imágenes que quedan. En invierno, en alta montaña, pueden quedar pocas: mira `n_images` y `n_pixels`.
 - **Cada sensor da valores algo distintos.** Sus bandas no son idénticas, así que el NDVI de Sentinel-2 no es
-  exactamente el de Landsat ni el de MODIS: no mezcles sensores en una serie ni en una tendencia. `Landsat` junta
-  Landsat 5, 7, 8 y 9 sin ajustarlos entre sí; las diferencias entre ellos son pequeñas pero sistemáticas
-  ([Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024)), algo a tener en cuenta en tendencias de décadas.
+  exactamente el de Landsat ni el de MODIS: no mezcles sensores en una serie ni en una tendencia. `Landsat` junta la
+  reflectancia de superficie de la Collection 2 Level 2 de Landsat 5, 7 (hasta mayo de 2003), 8 y 9, procesada por el
+  USGS, sin ajustarlos entre sí con coeficientes entre sensores: los publicados
+  ([Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024)) se ajustaron con datos procesados antes de la
+  Collection 2. Quedan diferencias pequeñas pero sistemáticas: con la Collection 2, en Europa, unas 0,02 de NDVI entre
+  Landsat 5 y 7 y unas 0,03 entre Landsat 7 y 8
+  ([Trevisiol et al., 2024](https://doi.org/10.1109/TGRS.2023.3343071)). En tendencias de décadas, un salto en 2013 (de
+  Landsat 5 y 7 a Landsat 8, tras el hueco de mayo de 2012 a marzo de 2013) puede ser el cambio de sensor: compáralo
+  con MODIS (desde 2000) o Sentinel-2 (desde 2017). Los datos de Landsat dados por su ID se toman tal cual.
 - **Es una estimación.** Para decisiones de gestión, contrasta los valores con datos de campo o con el conocimiento del
   lugar.
 
