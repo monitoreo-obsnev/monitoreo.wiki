@@ -978,6 +978,9 @@ in metres, and the GeoTIFFs are in it with `crs='auto'`, the default:
   longitude**, where a UTM zone would distort it: a whole biome, Russia. Spain with the
   Canary Islands spans some 22°: UTM.
 
+A region across the meridian of 180° (an island or a unit of Fiji) is measured by its real width, not by its bounds in
+longitude and latitude (which then go from -180° to 180°): a small one keeps the UTM zone of its centre.
+
 With another `crs` (e.g. `crs='EPSG:25830'`), the GeoTIFFs are in that one. The Earth Engine app uses the same rule.
 
 ## Period and season

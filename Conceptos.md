@@ -990,6 +990,9 @@ cuadrados de una proyección en metros, y los GeoTIFF van en ella con `crs='auto
   longitud**, donde una zona UTM la deformaría: un bioma entero, Rusia. España con las Canarias
   abarca unos 22°: UTM.
 
+Una región que cruza el meridiano de 180° (una isla o una unidad de Fiyi) se mide por su anchura real, no por sus
+límites en longitud y latitud (que entonces van de -180° a 180°): una pequeña conserva la zona UTM de su centro.
+
 Con otro `crs` (p. ej. `crs='EPSG:25830'`), los GeoTIFF van en ese. La app de Earth Engine usa la misma regla.
 
 ## Periodo y temporada
