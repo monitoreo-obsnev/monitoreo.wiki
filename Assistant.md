@@ -602,8 +602,8 @@ the years with a value of each step of the year) and its CSV.
 
 Ask for an animation of a variable («an animation of the NDVI of the park, a frame per year since 2001») and the
 assistant makes a GIF with a frame per year (or month) with its date, the same colours in every frame and the credits
-of the data (`timelapse`; see [Concepts](Concepts#animations-timelapses)). The result plays it, with its README and
-its last frame in the report.
+of the data (`timelapse`; see [Concepts](Concepts#animations-timelapses)). The result plays it, with its README, and so
+does the HTML report (a GIF of more than 10 MB goes into the report as its last frame).
 
 ### Comparing maps and going through the dates
 

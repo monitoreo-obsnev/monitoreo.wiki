@@ -609,8 +609,8 @@ pidas otros ejes (`time_series` con `doy`, `interannual` y `other_variable`; ver
 
 Pide una animación de una variable («una animación del NDVI del parque, un fotograma por año desde 2001») y el
 asistente hace un GIF con un fotograma por año (o mes) con su fecha, los mismos colores en todos y los créditos de los
-datos (`timelapse`; ver [Conceptos](Conceptos#animaciones-timelapses)). El resultado lo reproduce, con su README, y su
-último fotograma va al informe.
+datos (`timelapse`; ver [Conceptos](Conceptos#animaciones-timelapses)). El resultado lo reproduce, con su README, y
+también el informe HTML (un GIF de más de 10 MB va al informe como su último fotograma).
 
 ### Comparar mapas y recorrer sus fechas
 
