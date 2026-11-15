@@ -55,7 +55,7 @@ analysis and year of the data, and searched by text. The filters stay in the add
 - **One chart of the seasonal profile** for a time series published with `doy: true` and `interannual` or
   `other_variable` (the type of analysis Seasonal profile): a line per variable over the days of the year, the first
   one on the left axis and the other one on the right axis, each axis with its own scale and its title with its unit
-  (from −1 to 1 for the spectral indices, or the `ylim` and `other_ylim` of the call, else from the data), with a
+  (the `ylim` and `other_ylim` of the call, else from the minimum to the maximum of its variable), with a
   selector of the region when there are several (see
   [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). Its table and its CSV are the profile: a row per
   region, variable and step of the year, with the years with a value (`n_years`).

@@ -148,7 +148,7 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
   than 600 mm a year."* (`time_series` with `where`: [Concepts](Concepts#filtering-the-study-area))
 - *"The median of the years of the monthly NDSI and NDVI of Sentinel-2 from 2018 to 2024 in Sierra Nevada National
   Park, on two axes."* (`time_series` with `doy: true`, `interannual: "median"`, `other_variable: "NDVI"` and
-  `quality: {"snow": "auto"}`; both axes from −1 to 1:
+  `quality: {"snow": "auto"}`; each axis from the minimum to the maximum of its variable:
   [Concepts](Concepts#seasonal-profile-of-one-or-two-variables))
 - *"Annual NDVI of Sentinel-2 since 2018 in Sierra Nevada National Park, without the water bodies and the towns of
   CORINE 2018."* (`time_series` with a land cover mask in `where`, after `landcover_maps`:

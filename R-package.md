@@ -136,15 +136,15 @@ With `doy = TRUE` and `interannual` (the metric between the years of each step o
 `"min"`, `"max"`, `"std"`, `"cv"` or `"pN"`) or `other_variable` (a second variable of the catalog, on the right axis,
 with `other_sensor`, by default `sensor`), the result is the **seasonal profile** instead, a line per variable (see
 [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)): a `data.frame` with a row per region, variable and
-step of the year (region, variable, part, doy, label, value and n_years). `ylim` and `other_ylim` (`c(min, max)`) are
-the left and right axes, by default from -1 to 1 for the spectral indices:
+step of the year (region, variable, part, doy, label, value and n_years). `ylim` and `other_ylim` (`c(min, max)`) set
+the left and right axes when you want them; by default, each axis goes from the minimum to the maximum of its variable:
 
 ```r
 p <- mo_time_series(sn, "NDSI", "Sentinel-2", "2018-01-01", "2024-12-31", step = "monthly", doy = TRUE,
                     interannual = "median", other_variable = "NDVI", quality = list(snow = "auto"))
 mo_plot(p)                   # the NDSI on the left axis (blue), the NDVI on the right one (red)
 attr(p, "variables")         # "NDSI Sentinel-2" "NDVI Sentinel-2"
-attr(p, "ylim")              # -1 1
+attr(p, "ylim")              # NULL: from the values of the NDSI
 head(attr(p, "rows"))        # the values of each year, of both variables
 ```
 

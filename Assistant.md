@@ -540,8 +540,8 @@ the elevation (`region_stats` with `zones`, `transect`; see [Concepts](Concepts#
 years. «The median NDSI and NDVI of each month of 2018-2024 in the park, on two axes» gives the **seasonal profile**: a
 line per variable, for each month (or 16-day period, or day) the metric between the years that you ask for (the median
 by default; also the mean, the minimum, the maximum, a percentile, the standard deviation or the coefficient of
-variation), the first index on the left axis and the other one on the right axis, from −1 to 1 for the spectral indices
-unless you ask for other axes (`time_series` with `doy`, `interannual` and `other_variable`; see
+variation), the first index on the left axis and the other one on the right axis, each axis from the minimum to the
+maximum of its variable unless you ask for other axes (`time_series` with `doy`, `interannual` and `other_variable`; see
 [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). Its card has the chart, the table of the profile (with
 the years with a value of each step of the year) and its CSV.
 

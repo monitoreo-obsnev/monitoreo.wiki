@@ -135,15 +135,15 @@ Con `doy = TRUE` e `interannual` (la métrica entre años de cada paso del año:
 `"std"`, `"cv"` o `"pN"`) u `other_variable` (una segunda variable del catálogo, en el eje derecho, con
 `other_sensor`, por defecto `sensor`), el resultado es en cambio el **perfil estacional**, una línea por variable (ver
 [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)): un `data.frame` con una fila por región, variable y
-paso del año (region, variable, part, doy, label, value y n_years). `ylim` y `other_ylim` (`c(min, max)`) son el eje
-izquierdo y el derecho, por defecto de -1 a 1 para los índices espectrales:
+paso del año (region, variable, part, doy, label, value y n_years). `ylim` y `other_ylim` (`c(min, max)`) fijan el eje
+izquierdo y el derecho cuando los quieras; por defecto, cada eje va del mínimo al máximo de su variable:
 
 ```r
 p <- mo_time_series(sn, "NDSI", "Sentinel-2", "2018-01-01", "2024-12-31", step = "monthly", doy = TRUE,
                     interannual = "median", other_variable = "NDVI", quality = list(snow = "auto"))
 mo_plot(p)                   # el NDSI en el eje izquierdo (azul), el NDVI en el derecho (rojo)
 attr(p, "variables")         # "NDSI Sentinel-2" "NDVI Sentinel-2"
-attr(p, "ylim")              # -1 1
+attr(p, "ylim")              # NULL: según los valores del NDSI
 head(attr(p, "rows"))        # los valores de cada año, de las dos variables
 ```
 

@@ -836,13 +836,11 @@ SCF or the CF on the left axis, whose filters are fixed, the variable of the rig
 `quality`, or the default ones, in Python, R, the command line and the MCP server; in the QGIS plugin and the Earth
 Engine app, those checked before choosing the SCF or the CF (their own filters are greyed out).
 
-**The y axes**: `ylim` and `other_ylim`, the minimum and maximum of the left and right axes. By default, in the
-profile, **from −1 to 1** for the spectral indices of the catalog whose values go from −1 to 1 (NDVI, EVI, NDSI, NDWI,
-LSWI, NBR and NDCI): their whole range, the same in every chart; and from the data for the other variables, and for
-the indices with a metric that changes their scale (`std`, `cv`, `count` or `sum`, as the metric of each step, the
-statistic of the region or the metric between the years). The NDSI of MODIS is not from −1 to 1: MOD10A1 and MYD10A1
-give the NDSI snow cover, **from 0 to 100** (see [NDSI](#ndsi-normalized-difference-snow-index)), so its axis goes
-from the data.
+**The y axes**: by default, **each axis fits its own variable**: it goes from the minimum to the maximum of the values
+of that variable in the chart (with the small margin of the chart), not forced to include 0, so that the seasonal
+changes of each one can be seen, whatever its scale (e.g. the NDSI of MODIS, the NDSI snow cover of MOD10A1 and
+MYD10A1, from 0 to 100, next to the NDVI). `ylim` and `other_ylim` set the minimum and maximum of the left and right
+axes when you want them, e.g. `ylim=(-1, 1)` to compare the same index in several charts.
 
 **What it gives**: the chart (the PNG, a panel for each of the first four polygons; the Earth Engine app, a chart for
 each) and the CSV of the profile (what the chart shows), a row per polygon, variable and step of the year: `region`,

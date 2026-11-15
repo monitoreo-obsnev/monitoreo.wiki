@@ -86,9 +86,8 @@ Con `--doy` y `--interannual` (la métrica entre años de cada paso del año: `m
 o `pN`) u `--other-variable` (una segunda variable del catálogo, en el eje derecho; su sensor, `--other-sensor`, por
 defecto el de `--sensor`), en cambio, el **perfil estacional**, una línea por variable (ver
 [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). `--ylim` y `--other-ylim` dan el mínimo y el máximo
-del eje izquierdo y del derecho (por defecto, de −1 a 1 para los índices espectrales; si no, según los datos). La
-mediana de los años del NDSI mensual de MODIS (de 0 a 100, así que su eje va según los datos) y de su NDVI, de 2018 a
-2024:
+del eje izquierdo y del derecho cuando los quieras; por defecto, cada eje va del mínimo al máximo de los valores de su
+variable. La mediana de los años del NDSI mensual de MODIS (de 0 a 100) y de su NDVI, de 2018 a 2024:
 
 ```bash
 monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2018-01-01 --end 2024-12-31 \

@@ -150,7 +150,7 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   menos de 600 mm al año."* (`time_series` con `where`: [Conceptos](Conceptos#filtrar-el-área-de-estudio))
 - *"La mediana de los años del NDSI y el NDVI mensuales de Sentinel-2 de 2018 a 2024 en el Parque Nacional de Sierra
   Nevada, en dos ejes."* (`time_series` con `doy: true`, `interannual: "median"`, `other_variable: "NDVI"` y
-  `quality: {"snow": "auto"}`; los dos ejes de −1 a 1:
+  `quality: {"snow": "auto"}`; cada eje del mínimo al máximo de su variable:
   [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables))
 - *"NDVI anual de Sentinel-2 desde 2018 en el Parque Nacional de Sierra Nevada, sin las masas de agua ni los pueblos
   de CORINE 2018."* (`time_series` con una máscara de usos del suelo en `where`, después de `landcover_maps`:

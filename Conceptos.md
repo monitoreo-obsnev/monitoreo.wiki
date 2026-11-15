@@ -850,13 +850,11 @@ la CF en el eje izquierdo, cuyos filtros son fijos, la variable del eje derecho 
 los de por defecto, en Python, R, la línea de comandos y el servidor MCP; en el complemento de QGIS y la app de Earth
 Engine, los marcados antes de elegir la SCF o la CF (sus propios filtros quedan en gris).
 
-**Los ejes y**: `ylim` y `other_ylim`, el mínimo y el máximo del eje izquierdo y del derecho. Por defecto, en el
-perfil, **de −1 a 1** para los índices espectrales del catálogo cuyos valores van de −1 a 1 (NDVI, EVI, NDSI, NDWI,
-LSWI, NBR y NDCI): todo su rango, el mismo en todos los gráficos; y según los datos para las demás variables, y para
-los índices con una métrica que cambia su escala (`std`, `cv`, `count` o `sum`, como métrica de cada paso, estadístico
-de la región o métrica entre años). El NDSI de MODIS no va de −1 a 1: MOD10A1 y MYD10A1 dan la cobertura de nieve del
-NDSI (*NDSI snow cover*), **de 0 a 100** (ver [NDSI](#ndsi-índice-de-nieve-de-diferencia-normalizada)), así que su
-eje va según los datos.
+**Los ejes y**: por defecto, **cada eje se ajusta a su variable**: va del mínimo al máximo de los valores de esa
+variable en el gráfico (con el pequeño margen del gráfico), sin forzar el 0, para que se vean los cambios
+estacionales de cada una, sea cual sea su escala (p. ej. el NDSI de MODIS, la cobertura de nieve del NDSI de MOD10A1 y
+MYD10A1, de 0 a 100, junto al NDVI). `ylim` y `other_ylim` fijan el mínimo y el máximo del eje izquierdo y del derecho
+cuando los quieras, p. ej. `ylim=(-1, 1)` para comparar el mismo índice en varios gráficos.
 
 **Qué da**: el gráfico (el PNG, un panel para cada uno de los cuatro primeros polígonos; la app de Earth Engine, un
 gráfico por cada uno) y el CSV del perfil (lo que muestra el gráfico), una fila por polígono, variable y paso del año:

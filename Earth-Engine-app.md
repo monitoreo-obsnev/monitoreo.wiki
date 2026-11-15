@@ -75,7 +75,7 @@ broad land covers and the changed area (each pair of classes in the CSV). See
     between the years of its values (the median, if only the other index is chosen), the other index computed as the
     first one (region, period, season, step, metrics, pixel filters; with the SCF, the CF or data by ID in the panel,
     whose filters are greyed out, those checked before choosing them, or else its default ones) on a right axis, each
-    axis in the colour of its line and from −1 to 1 for the spectral indices (not the NDSI of MODIS, from 0 to 100); a
+    axis in the colour of its line and from the minimum to the maximum of the values of its variable; a
     chart for each polygon, and the CSV of the profile (a row per polygon, variable and step of the year, with
     `n_years`, the years with a value).
     See [Concepts](Concepts#seasonal-profile-of-one-or-two-variables).

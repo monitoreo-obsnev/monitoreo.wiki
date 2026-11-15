@@ -215,9 +215,8 @@ línea por variable (ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-va
   year** deja **Right axis** en **None**.
 
 La ventana de la serie dibuja una línea por variable sobre los días del año: la primera azul en el eje izquierdo, la
-otra roja en el eje derecho, cada eje del color de su línea, de −1 a 1 para los índices espectrales (NDVI, EVI, NDSI,
-NDWI, LSWI, NBR, NDCI; no el NDSI de MODIS, de 0 a 100, ni con la desviación típica o el coeficiente de variación), si
-no según los valores, un panel para cada uno de los cuatro primeros polígonos (sin matplotlib en QGIS, un trazo para
+otra roja en el eje derecho, cada eje del color de su línea y del mínimo al máximo de los valores de su variable, un
+panel para cada uno de los cuatro primeros polígonos (sin matplotlib en QGIS, un trazo para
 cada polígono). Su tabla (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**, **Unit** y
 **Years**, los que tienen valor) y su CSV (**Save CSV…**) son el perfil, lo que muestra el gráfico. Los filtros por
 píxel son los de las dos variables: con el NDSI de Sentinel-2 y el NDVI, desmarcar **snow** deja la nieve en los dos

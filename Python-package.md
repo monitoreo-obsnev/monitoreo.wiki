@@ -143,7 +143,7 @@ Or the **seasonal profile**, a line per variable: with `interannual`, the metric
 year (`mean`, `median`, `min`, `max`, `std`, `cv` or `pN`), and with `other_variable` (and `other_sensor`, by default
 `sensor`), a second variable of the catalog on the right axis (see
 [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). The median of the years of the monthly NDSI and NDVI of
-Sentinel-2 from 2018 to 2024, both axes from −1 to 1, the default of the spectral indices:
+Sentinel-2 from 2018 to 2024, each axis from the minimum to the maximum of its variable (the default):
 
 ```python
 pr = mo.time_series(sn, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
@@ -151,14 +151,14 @@ pr = mo.time_series(sn, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='
                     quality={'snow': 'auto'},          # the snow kept in the NDSI, which measures it, not in the NDVI
                     csv='ndsi_ndvi.csv', chart='ndsi_ndvi.png')
 pr['variables']                 # ['NDSI Sentinel-2', 'NDVI Sentinel-2']: the left axis and the right one
-pr['ylim'], pr['other_ylim']    # ((-1, 1), (-1, 1))
+pr['ylim'], pr['other_ylim']    # (None, None): each axis from the values of its variable
 pd.DataFrame(pr['profile']).pivot(index=['doy', 'label'], columns='variable', values='value')  # a column each
 ```
 
 `pr['profile']` is what the chart and the CSV show: a row per region, variable and step of the year, with `region`,
 `variable`, `part` (the month `1`-`12`, the 16-day period `0`, `1`..., or the day `MM-DD`), `doy` (where it is drawn),
 `label` (`Jan`...), `value` and `n_years` (the years with a value). `pr` also has `units` and `scales` (of each
-variable, by its name), `ylabel` and `other_ylabel`, `ylim` and `other_ylim` (the axes used; `None`: from the data),
+variable, by its name), `ylabel` and `other_ylabel`, `ylim` and `other_ylim` (the axes given; `None`: from the data),
 `interannual`, and `rows`, the values of each year of both variables, each with its `variable`. The axes are set with
 `ylim=(0, 0.8)` and `other_ylim=(-0.2, 1)`; with a single variable (`interannual` without `other_variable`), there is
 one axis.

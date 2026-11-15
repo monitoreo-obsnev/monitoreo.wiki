@@ -86,9 +86,9 @@ With `--doy` and `--interannual` (the metric between the years of each step of t
 `max`, `std`, `cv` or `pN`) or `--other-variable` (a second variable of the catalog, on the right axis; its sensor,
 `--other-sensor`, by default that of `--sensor`), the **seasonal profile** instead, a line per variable (see
 [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). `--ylim` and `--other-ylim` give the minimum and the
-maximum of the left and right axes (by default, from −1 to 1 for the spectral indices, else from the data). The median
-of the years of the monthly NDSI of MODIS (from 0 to 100, so its axis goes from the data) and of its NDVI, from 2018 to
-2024:
+maximum of the left and right axes when you want them; by default, each axis goes from the minimum to the maximum of
+the values of its variable. The median of the years of the monthly NDSI of MODIS (from 0 to 100) and of its NDVI, from
+2018 to 2024:
 
 ```bash
 monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2018-01-01 --end 2024-12-31 \

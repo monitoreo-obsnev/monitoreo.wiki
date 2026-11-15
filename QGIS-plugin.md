@@ -211,9 +211,8 @@ Below it, **Between years** and **Right axis** make the **seasonal profile** ins
   **A line per year** leaves **Right axis** at **None**.
 
 The window of the series draws a line per variable over the days of the year: the first one blue on the left axis, the
-other red on the right axis, each axis in the colour of its line, from −1 to 1 for the spectral indices (NDVI, EVI,
-NDSI, NDWI, LSWI, NBR, NDCI; not the NDSI of MODIS, from 0 to 100, nor with the standard deviation or the coefficient
-of variation), else from the values, a panel for each of the first four polygons (without matplotlib in QGIS, a
+other red on the right axis, each axis in the colour of its line and from the minimum to the maximum of the values
+of its variable, a panel for each of the first four polygons (without matplotlib in QGIS, a
 dash for each polygon). Its table (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**,
 **Unit** and **Years**, those with a value) and its CSV (**Save CSV…**) are the profile, what the chart shows. The
 pixel filters are those of both variables: with the NDSI of Sentinel-2 and the NDVI, unchecking **snow** keeps the snow

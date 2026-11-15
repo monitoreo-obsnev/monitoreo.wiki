@@ -142,7 +142,7 @@ O el **perfil estacional**, una línea por variable: con `interannual`, la métr
 (`mean`, `median`, `min`, `max`, `std`, `cv` o `pN`), y con `other_variable` (y `other_sensor`, por defecto `sensor`),
 una segunda variable del catálogo en el eje derecho (ver
 [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). La mediana de los años del NDSI y el NDVI mensuales
-de Sentinel-2 de 2018 a 2024, los dos ejes de −1 a 1, lo que se usa por defecto con los índices espectrales:
+de Sentinel-2 de 2018 a 2024, cada eje del mínimo al máximo de su variable (lo que se usa por defecto):
 
 ```python
 pr = mo.time_series(sn, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
@@ -150,14 +150,14 @@ pr = mo.time_series(sn, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='
                     quality={'snow': 'auto'},          # la nieve se queda en el NDSI, que la mide, no en el NDVI
                     csv='ndsi_ndvi.csv', chart='ndsi_ndvi.png')
 pr['variables']                 # ['NDSI Sentinel-2', 'NDVI Sentinel-2']: el eje izquierdo y el derecho
-pr['ylim'], pr['other_ylim']    # ((-1, 1), (-1, 1))
+pr['ylim'], pr['other_ylim']    # (None, None): cada eje según los valores de su variable
 pd.DataFrame(pr['profile']).pivot(index=['doy', 'label'], columns='variable', values='value')  # una columna cada una
 ```
 
 `pr['profile']` es lo que muestran el gráfico y el CSV: una fila por región, variable y paso del año, con `region`,
 `variable`, `part` (el mes `1`-`12`, el periodo de 16 días `0`, `1`..., o el día `MM-DD`), `doy` (dónde se dibuja),
 `label` (`Jan`...), `value` y `n_years` (los años con valor). `pr` trae también `units` y `scales` (de cada variable,
-por su nombre), `ylabel` y `other_ylabel`, `ylim` y `other_ylim` (los ejes usados; `None`: según los datos),
+por su nombre), `ylabel` y `other_ylabel`, `ylim` y `other_ylim` (los ejes dados; `None`: según los datos),
 `interannual`, y `rows`, los valores de cada año de las dos variables, cada uno con su `variable`. Los ejes se fijan
 con `ylim=(0, 0.8)` y `other_ylim=(-0.2, 1)`; con una sola variable (`interannual` sin `other_variable`), hay un solo
 eje.

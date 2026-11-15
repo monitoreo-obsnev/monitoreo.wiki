@@ -548,8 +548,8 @@ temperatura a lo largo de una línea de Granada al Veleta» (con sus coordenadas
 «La mediana del NDSI y el NDVI de cada mes de 2018-2024 en el parque, en dos ejes» da el **perfil estacional**: una
 línea por variable, para cada mes (o periodo de 16 días, o día) la métrica entre años que pidas (por defecto la
 mediana; también la media, el mínimo, el máximo, un percentil, la desviación típica o el coeficiente de variación), el
-primer índice en el eje izquierdo y el otro en el derecho, de −1 a 1 para los índices espectrales salvo que pidas otros
-ejes (`time_series` con `doy`, `interannual` y `other_variable`; ver
+primer índice en el eje izquierdo y el otro en el derecho, cada eje del mínimo al máximo de su variable salvo que
+pidas otros ejes (`time_series` con `doy`, `interannual` y `other_variable`; ver
 [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). Su tarjeta tiene el gráfico, la tabla del perfil
 (con los años con valor de cada paso del año) y su CSV.
 
