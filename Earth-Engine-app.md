@@ -73,9 +73,11 @@ broad land covers and the changed area (each pair of classes in the CSV). See
     index (right axis)** (**None**, or another variable of the catalog with dates, e.g. the NDVI with the NDSI) make the
     **seasonal profile** instead: a line per variable over the days of the year, for each step of the year the metric
     between the years of its values (the median, if only the other index is chosen), the other index computed as the
-    first one (region, period, season, step, metrics, pixel filters) on a right axis, each axis in the colour of its
-    line and from −1 to 1 for the spectral indices (not the NDSI of MODIS, from 0 to 100); a chart for each polygon, and
-    the CSV of the profile (a row per polygon, variable and step of the year, with `n_years`, the years with a value).
+    first one (region, period, season, step, metrics, pixel filters; with the SCF, the CF or data by ID in the panel,
+    whose filters are greyed out, those checked before choosing them, or else its default ones) on a right axis, each
+    axis in the colour of its line and from −1 to 1 for the spectral indices (not the NDSI of MODIS, from 0 to 100); a
+    chart for each polygon, and the CSV of the profile (a row per polygon, variable and step of the year, with
+    `n_years`, the years with a value).
     See [Concepts](Concepts#seasonal-profile-of-one-or-two-variables).
 - The metrics (of the map, of each step and between years) and the statistic of the region are, for any variable, the
   mean, median, minimum, maximum, percentiles, standard deviation and **Coefficient of variation (%)** (100 × standard

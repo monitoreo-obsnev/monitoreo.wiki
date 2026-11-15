@@ -811,17 +811,27 @@ años de la media espacial de la media mensual.
 
 **El paso del año** es lo que comparten los años:
 
-- mensual (`step='monthly'`): el mes, de 1 a 12;
+- mensual (`step='monthly'`): el mes, de 1 a 12. Una temporada que empieza y termina en el mismo mes y cruza el año
+  nuevo (un año hidrológico del 15 de octubre al 14 de octubre) tiene dos partes de ese mes en cada año, que se
+  mantienen aparte: `10` (`Oct 1-14`) y `10-15` (`Oct 15-31`);
 - 16 días (`step='16-day'`): el número del periodo de 16 días desde el 1 de enero (0 es del 1 al 16 de enero, 1 del 17
-  de enero al 1 de febrero...), o desde el primer día de la temporada si la hay;
+  de enero al 1 de febrero...), o desde el primer día de la temporada si la hay. Cuando el periodo empieza después de
+  ese día (desde el 1 de enero con una temporada desde el 1 de noviembre), los pasos de su primer año empiezan en su
+  primer día: cada uno va con el periodo más cercano de los demás años (el 1 de enero con el periodo del 4 de enero, 1
+  de noviembre + 64 días);
 - diario (`step='daily'`, los días con imágenes): el día del calendario (`MM-DD`), con los años que tienen imágenes ese
   día.
 
-Cada paso se dibuja en el día del año (1-366) de su primer día (`doy`: la mediana de esos días en los años, porque un
-año bisiesto los mueve un día), con su nombre (`label`, en inglés: `Jan` a `Dec`, o un día como `Jan 17`). `n_years`
-dice cuántos años tuvieron valor en ese paso: el valor de pocos años dice menos de un año típico. Un paso sin valor en
-ningún año se queda, vacío, con `n_years` 0. El eje x va de enero a diciembre, así que una temporada que cruza el año
-nuevo (la nieve de octubre a mayo) empieza a la derecha del gráfico y termina a su izquierda.
+Cada paso se dibuja en un día del año (1-366, `doy`): un mes en el día de su primer día (la mediana de esos días en los
+años, porque un año bisiesto los mueve un día); un periodo de 16 días en el de su primer día en un año de 365 días
+(después del 31 de diciembre sigue desde el 1 de enero: un invierno desde el 1 de noviembre se dibuja de noviembre a
+marzo, no en verano); un día del calendario en su día en un año bisiesto, para que el 29 de febrero (60) y el 1 de
+marzo (61) queden aparte. Cada uno tiene su nombre (`label`, en inglés: `Jan` a `Dec`, o un día como `Jan 17`).
+`n_years` dice cuántos años tuvieron valor en ese paso: el valor de pocos años dice menos de un año típico. Un paso sin
+valor en ningún año se queda, vacío, con `n_years` 0. El eje x va de enero a diciembre, así que una temporada que cruza
+el año nuevo (la nieve de octubre a mayo) empieza a la derecha del gráfico y termina a su izquierda. Los polígonos del
+mismo nombre (un espacio protegido con varias figuras) quedan aparte: el segundo es `Sierra Nevada (2)`, como en el
+visor de resultados.
 
 **Dos variables, dos ejes y.** `other_variable` (y `other_sensor`, por defecto el sensor de la primera) añade una
 segunda variable del catálogo en el **eje derecho**: p. ej. el NDSI y el NDVI, para ver cuándo se va la nieve y
@@ -833,8 +843,12 @@ ID (la primera variable sí puede serlo). Con `other_variable` y sin `interannua
 En el gráfico la primera variable es la línea azul, en el eje izquierdo, y la otra la línea roja, en el eje derecho,
 cada título de eje del color de su línea, con los dos nombres en la leyenda.
 
-Los filtros por píxel son los mismos para las dos variables: con el NDSI y el NDVI, `quality={'snow': 'auto'}` deja la
-nieve en el NDSI, que la mide, y la quita del NDVI (ver [Filtros por píxel](#filtros-por-píxel)).
+Los filtros por píxel elegidos son los mismos para las dos variables, cada una como le corresponden: con el NDSI y el
+NDVI, `quality={'snow': 'auto'}` deja la nieve en el NDSI, que la mide, y la quita del NDVI (ver
+[Filtros por píxel](#filtros-por-píxel)); el README y el informe dan los píxeles descartados de cada una. Con la SCF o
+la CF en el eje izquierdo, cuyos filtros son fijos, la variable del eje derecho toma los filtros elegidos: `quality`, o
+los de por defecto, en Python, R, la línea de comandos y el servidor MCP; en el complemento de QGIS y la app de Earth
+Engine, los marcados antes de elegir la SCF o la CF (sus propios filtros quedan en gris).
 
 **Los ejes y**: `ylim` y `other_ylim`, el mínimo y el máximo del eje izquierdo y del derecho. Por defecto, en el
 perfil, **de −1 a 1** para los índices espectrales del catálogo cuyos valores van de −1 a 1 (NDVI, EVI, NDSI, NDWI,

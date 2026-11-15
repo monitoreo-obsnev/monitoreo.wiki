@@ -209,7 +209,8 @@ línea por variable (ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-va
   la mediana de los valores de cada mes en los años del periodo.
 - **Right axis**: **None**, o una segunda variable del catálogo con fechas, p. ej. `NDVI (Sentinel-2)`, calculada como
   la del grupo **Variable** (la misma región, periodo, temporada, paso, métrica de cada paso, estadístico de la región,
-  **Remove pixels with**, **Only the pixels where** y **Land cover mask**) y dibujada en un eje y a la derecha. Con una
+  **Remove pixels with**, **Only the pixels where** y **Land cover mask**) y dibujada en un eje y a la derecha. Con la
+  SCF o la CF en **Variable**, cuyos filtros son fijos (en gris), toma los filtros marcados antes de elegirlas. Con una
   variable aquí, **Between years** es una métrica (**Median**, si era **A line per year**), y volver a **A line per
   year** deja **Right axis** en **None**.
 

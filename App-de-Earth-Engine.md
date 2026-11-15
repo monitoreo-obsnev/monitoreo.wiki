@@ -76,10 +76,12 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
     variación) y **Other index (right axis)** (otro índice en el eje derecho: **None**, u otra variable del catálogo con
     fechas, p. ej. el NDVI con el NDSI) hacen en cambio el **perfil estacional**: una línea por variable sobre los días
     del año, para cada paso del año la métrica entre años de sus valores (la mediana, si solo se elige el otro índice),
-    el otro índice calculado como el primero (región, periodo, temporada, paso, métricas, filtros por píxel) en un eje
-    a la derecha, cada eje del color de su línea y de −1 a 1 para los índices espectrales (no el NDSI de MODIS, de 0 a
-    100); un gráfico por cada polígono, y el CSV del perfil (una fila por polígono, variable y paso del año, con
-    `n_years`, los años con valor). Ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables).
+    el otro índice calculado como el primero (región, periodo, temporada, paso, métricas, filtros por píxel; con la SCF,
+    la CF o datos por ID en el panel, cuyos filtros quedan en gris, los marcados antes de elegirlos, o si no los suyos
+    por defecto) en un eje a la derecha, cada eje del color de su línea y de −1 a 1 para los índices espectrales (no el
+    NDSI de MODIS, de 0 a 100); un gráfico por cada polígono, y el CSV del perfil (una fila por polígono, variable y
+    paso del año, con `n_years`, los años con valor). Ver
+    [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables).
 - Las métricas (del mapa, de cada paso y entre años) y el estadístico de la región son, para cualquier variable, la
   media, mediana, mínimo, máximo, percentiles, desviación típica y **Coeficiente de variación (%)** (100 × desviación
   típica / media; ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)); la severidad del RBR y el

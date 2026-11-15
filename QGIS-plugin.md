@@ -205,9 +205,10 @@ Below it, **Between years** and **Right axis** make the **seasonal profile** ins
   with the monthly step gives the median of the values of each month in the years of the period.
 - **Right axis**: **None**, or a second variable of the catalog with dates, e.g. `NDVI (Sentinel-2)`, computed as the
   one of the **Variable** group (the same region, period, season, step, metric of each step, statistic of the region,
-  **Remove pixels with**, **Only the pixels where** and **Land cover mask**) and drawn on a right y axis. With a
-  variable here, **Between years** is a metric (**Median**, if it was **A line per year**), and going back to **A line
-  per year** leaves **Right axis** at **None**.
+  **Remove pixels with**, **Only the pixels where** and **Land cover mask**) and drawn on a right y axis. With the SCF
+  or the CF in **Variable**, whose filters are fixed (greyed out), it takes the filters checked before choosing them.
+  With a variable here, **Between years** is a metric (**Median**, if it was **A line per year**), and going back to
+  **A line per year** leaves **Right axis** at **None**.
 
 The window of the series draws a line per variable over the days of the year: the first one blue on the left axis, the
 other red on the right axis, each axis in the colour of its line, from −1 to 1 for the spectral indices (NDVI, EVI,

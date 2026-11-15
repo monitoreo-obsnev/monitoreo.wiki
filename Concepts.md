@@ -800,16 +800,24 @@ the years of the spatial mean of the monthly mean.
 
 **The step of the year** is what the years share:
 
-- monthly (`step='monthly'`): the month, 1 to 12;
+- monthly (`step='monthly'`): the month, 1 to 12. A season that starts and ends in the same month and crosses the
+  new year (a hydrological year from 15 October to 14 October) has two parts of that month in each year, kept apart:
+  `10` (`Oct 1-14`) and `10-15` (`Oct 15-31`);
 - 16 days (`step='16-day'`): the number of the 16-day period from 1 January (0 is 1-16 January, 1 is 17 January to
-  1 February...), or from the first day of the season if there is one;
+  1 February...), or from the first day of the season if there is one. When the period starts after that day (from
+  1 January with a season from 1 November), the steps of its first year start on its first day: each one goes with the
+  closest period of the other years (1 January with the period of 4 January, 1 November + 64 days);
 - daily (`step='daily'`, the days with images): the calendar day (`MM-DD`), with the years that have images that day.
 
-Each step is drawn on the day of the year (1-366) of its first day (`doy`: the median of those days in the years, as
-a leap year moves them by one day), with its name (`label`: `Jan` to `Dec`, or a day such as `Jan 17`). `n_years` says
-how many years had a value in that step: the value of a few years says less of a typical year. A step without a value
-in any year stays, empty, with `n_years` 0. The x axis goes from January to December, so a season that crosses the new
-year (the snow of October to May) starts on the right of the chart and ends on its left.
+Each step is drawn on a day of the year (1-366, `doy`): a month on the day of its first day (the median of those days
+in the years, as a leap year moves them by one day); a 16-day period on that of its first day in a year of 365 days
+(after 31 December it goes on from 1 January: a winter from 1 November is drawn from November to March, not in
+summer); a calendar day on its day in a leap year, so that 29 February (60) and 1 March (61) stay apart. Each one has
+its name (`label`: `Jan` to `Dec`, or a day such as `Jan 17`). `n_years` says how many years had a value in that step:
+the value of a few years says less of a typical year. A step without a value in any year stays, empty, with `n_years`
+0. The x axis goes from January to December, so a season that crosses the new year (the snow of October to May) starts
+on the right of the chart and ends on its left. Polygons of the same name (a protected area with several
+designations) stay apart: the second one is `Sierra Nevada (2)`, as in the results viewer.
 
 **Two variables, two y axes.** `other_variable` (and `other_sensor`, by default the sensor of the first one) adds a
 second variable of the catalog on the **right axis**: e.g. the NDSI and the NDVI, to see when the snow goes and the
@@ -821,8 +829,12 @@ can be one). With `other_variable` and no `interannual`, the metric between the 
 first variable is the blue line, on the left axis, and the other one the red line, on the right axis, each axis label
 in the colour of its line, with both names in the legend.
 
-The pixel filters are the same for both variables: with the NDSI and the NDVI, `quality={'snow': 'auto'}` keeps the
-snow in the NDSI, which measures it, and removes it from the NDVI (see [Per-pixel filters](#per-pixel-filters)).
+The pixel filters chosen are the same for both variables, each one as they apply to it: with the NDSI and the NDVI,
+`quality={'snow': 'auto'}` keeps the snow in the NDSI, which measures it, and removes it from the NDVI (see
+[Per-pixel filters](#per-pixel-filters)); the README and the report give the discarded pixels of each one. With the
+SCF or the CF on the left axis, whose filters are fixed, the variable of the right axis takes the filters chosen:
+`quality`, or the default ones, in Python, R, the command line and the MCP server; in the QGIS plugin and the Earth
+Engine app, those checked before choosing the SCF or the CF (their own filters are greyed out).
 
 **The y axes**: `ylim` and `other_ylim`, the minimum and maximum of the left and right axes. By default, in the
 profile, **from −1 to 1** for the spectral indices of the catalog whose values go from −1 to 1 (NDVI, EVI, NDSI, NDWI,
