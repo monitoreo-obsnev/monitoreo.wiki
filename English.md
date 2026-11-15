@@ -33,7 +33,8 @@ with no server of our own and at no cost for non-commercial use.
 
 ## What you can do
 
-On a protected area, an ecoregion, a rectangle, a point or your own layers, with the satellite variables of the
+On a protected area, an ecoregion, a biome (whole, or its part in another region, e.g. a country), a rectangle, a point
+or your own layers, with the satellite variables of the
 MonitorEO catalog (NDVI, EVI, LAI, NDWI, LSWI, NDSI, chlorophyll, surface temperature, evapotranspiration, albedo,
 aerosols...) from Sentinel-2, Landsat and MODIS:
 
@@ -45,10 +46,14 @@ aerosols...) from Sentinel-2, Landsat and MODIS:
 And also: burn severity of fires (dNBR with the USGS classes, RBR, or RdNBR with the classes of Miller and Thode,
 2007, also with MODIS), statistics of a map in each polygon, GeoTIFF downloads
 (one variable, or a recipe of several on aligned grids, for models), and exports of large maps and time series to
-Google Drive.
+Google Drive. With the terrain (elevation, slope and topographic wetness index), the climate and the **ecoregions and
+biomes of RESOLVE 2017**: their maps with the legend of their classes, the area of each class, a variable in each
+ecoregion or biome and only the pixels of some of them
+([Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
 
 Not only the variables of the catalog: maps, time series, trends and comparisons also work with **any image or
-collection of Earth Engine given by its ID** (an image without dates, only maps), from the Earth Engine data catalog or
+collection of Earth Engine given by its ID** (an image without dates, only maps; one band, or several summed or
+averaged on each pixel), from the Earth Engine data catalog or
 from the **GEE Community Catalog**, whose datasets every tool lists by theme
 ([Earth Engine data by its ID](Concepts#earth-engine-data-by-its-id)).
 

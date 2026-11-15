@@ -81,8 +81,8 @@ el test tenga sentido, 8-10 o más. Un p-valor alto no prueba que no haya cambio
 **"has no true colour", "is a fixed layer, without dates: it has no images, nor true colour" o "the true colour of the
 images takes the metrics mean, median, min, max or pN, not ...".** Solo tienen color verdadero las variables de
 Sentinel-2 y Landsat y la frecuencia de nubes de MODIS (`rgb` en `list_variables` y `describe_variable`, `"rgb": true`
-en `monitoreo info`): no el NDVI, el EVI, la LST y los demás productos de MODIS, el clima, la elevación, la pendiente
-ni las variables BIO. Y la suma, la desviación típica, el recuento o la moda de las bandas roja, verde y azul no es un
+en `monitoreo info`): no el NDVI, el EVI, la LST y los demás productos de MODIS, el clima, la elevación, la pendiente,
+el TWI, las variables BIO, las ecorregiones ni los biomas. Y la suma, la desviación típica, el recuento o la moda de las bandas roja, verde y azul no es un
 color: usa `median`, `mean`, `min`, `max` o un percentil, también como métrica entre años (`interannual`). Estos
 errores salen antes de calcular nada ([Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)).
 
@@ -95,6 +95,68 @@ Calcúlalos con la severidad de un incendio y su índice (`index="RBR"` o `index
 "collection is only for the index RdNBR with sensor Modis".** MODIS (500 m) es solo para el RdNBR, y `collection`
 solo elige su MODIS: `MODIS/061/MOD09GA` (Terra, la de por defecto) o `MODIS/061/MYD09GA` (Aqua). Para el dNBR y el
 RBR, usa Sentinel-2 o Landsat ([Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)).
+
+**"... needs a period: this result has none (a fixed layer without dates), so give the condition its own, "period":
+[start, end], or filter by other fixed layers (ELEVATION, SLOPE, TWI, the BIO variables of WorldClim)".** Un resultado
+sin fechas (una capa fija o una imagen) filtrado por una variable con fechas: da a la condición su propio periodo, o
+filtra por otra capa fija ([Conceptos](Conceptos#filtrar-el-área-de-estudio)).
+
+### Ecorregiones y biomas (capas categóricas)
+
+Sus valores son códigos de clases, no cantidades, y estos errores salen antes de calcular nada
+([Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)):
+
+**"... is a categorical layer: its statistic over a region is the majority class (mode), not ...; for the area of each
+class, area_by_class".** La media, la mediana o los percentiles de unos códigos no significan nada: el estadístico de
+`ECOREGION` y `BIOME` sobre una región es la clase mayoritaria (`mode`, el de por defecto) o el número de píxeles
+(`count`). Para la superficie de cada clase, `area_by_class` (`monitoreo areas`, `mo_area_by_class()`).
+
+**"... is a categorical layer, whose values are class codes: no profile along a line (the mean of each segment);
+area_by_class gives the area of each class".** Un perfil promedia los píxeles de cada tramo, y la media de dos clases no
+es una clase.
+
+**"the classes of ... are its own (a categorical layer, of class codes): give no breaks"** (o *trend*). Una capa
+categórica ya tiene sus clases: llama a `area_by_class` con la variable y el sensor, sin `breaks` ni `trend`. Y **"the
+zones of ... are its classes (a categorical layer, of class codes): give no breaks (classes, optionally, the codes of
+those to keep)"**: como zonas, cada clase es una zona; `classes` deja solo algunas. Al revés, **"classes are for the
+zones of a categorical layer (ECOREGION, BIOME): ... takes breaks"**: las zonas de una variable continua van con
+`breaks`.
+
+**"... is a categorical layer, whose values are class codes: a condition on it takes classes (the classes to keep) or
+exclude (those to leave out), not min or max"**, **"the condition on ... of where takes classes or exclude, not
+both"** o **"the condition on ... of where needs classes (the classes to keep) or exclude (those to leave out), e.g.
+{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}"**. Una condición de `where` sobre `ECOREGION` o `BIOME`
+lleva `classes` o `exclude`, uno de los dos, con los códigos de las clases. Al revés, **"classes and exclude are for a
+categorical layer (ECOREGION, BIOME): ... takes min and max"**: una variable continua va con `min` y `max`. En QGIS,
+**"Only the pixels where: give the codes of the classes of ... (Classes…)"**, y en la app de Earth Engine, *"Da los
+códigos de las clases (búscalos por su nombre)."*: escribe los códigos, o búscalos por su nombre.
+
+**"... has no classes ...: list_classes gives the codes of its classes"** o **"the codes of the classes are whole
+numbers, e.g. [12]; not ..."**. Los códigos son los de la tabla de la capa: los de los biomas, de 1 a 14 y 99 (Roca y
+hielo); los de las ecorregiones, sus `ECO_ID`. `list_classes` (`monitoreo classes`, `mo_classes()`, **Classes…** en
+QGIS) los da y los busca por su nombre. Y **"... is not a categorical layer: list_classes is for the layers of class
+codes, ECOREGION and BIOME (sensor RESOLVE)"**: `list_classes` es solo para ellas.
+
+**"... resample takes auto or nearest, not ... (a value between two classes is no class)"** o **"... aggregate takes
+auto, mode or none, not ... (the mean of class codes is no class)"**. Los códigos nunca se interpolan ni se promedian:
+en píxeles mayores, la clase mayoritaria.
+
+### Biomas como región
+
+**"biome_id takes the codes of the biomes of RESOLVE Ecoregions 2017, 1 to 14 or 99 (Rock and Ice), not ...:
+list_classes of BIOME gives them"** o **"biome_at is a point, [lon, lat] in degrees, e.g. [-3.3, 37.1]; not ...".** Un
+bioma es su código (`list_classes('BIOME')`) o un punto, longitud y latitud en grados
+([Conceptos](Conceptos#biomas)).
+
+**"within is another region, a dictionary with one of: ...; e.g. {"country": "ESP"}"** o **"within takes a region with
+an area: give the point a buffer (metres)"**. `within` es otra región con superficie, como las de `region`: un punto
+necesita un radio ([Conceptos](Conceptos#una-región-dentro-de-otra-within)).
+
+**Un bioma tarda mucho, da "Computation timed out" o gasta muchos EECU.** Un bioma entero abarca continentes: dalo
+dentro de otra región (`within`, p. ej. un país), o calcula con MODIS o el clima, píxeles gruesos y un paso anual o
+mensual. Para los píxeles de un bioma en un país, mejor el país con `where` sobre las clases de `BIOME`. En la app de
+Earth Engine, el bioma es su parte en la vista del mapa: si sale *"La región es demasiado grande para esta app"*, acerca
+el mapa; y *"Ningún bioma en ese punto (¿el mar?)."* es que el punto no está en ninguna ecorregión.
 
 ### Datos de Earth Engine por su ID
 
@@ -129,9 +191,30 @@ MCP y en R, *"... as collection or image ..., with band, instead of variable"*).
 como variable, con sensor o sin él: indícalo como `collection` o `image`, con `band`, y sin `variable` ni `sensor`.
 `monitoreo info` y `describe_variable` de un ID remiten a `monitoreo asset` y `describe_asset`.
 
-**"variable ...: give the band of ... (one; describe_asset lists them)"** (*"give band"* en el servidor MCP y en R,
-*"give --band"* en la línea de comandos). Con `collection` o `image`, `band` es obligatoria, y es una sola banda:
+**"variable ...: give the band of ... (one, or several with band_reducer; describe_asset lists them)"** (*"give band"*
+en el servidor MCP y en R, *"give --band: ... (one, or several separated by commas with --band-reducer; ...)"* en la
+línea de comandos). Con `collection` o `image`, `band` es obligatoria: una banda, o varias con `band_reducer`.
 `describe_asset` las lista.
+
+**"...: give band_reducer, 'sum' or 'mean', to combine its ... bands (...) into one value on each pixel".** Con varias
+bandas, di cómo se combinan en cada píxel: `band_reducer='sum'` (`--band-reducer sum`) o `'mean'`
+([Conceptos](Conceptos#varias-bandas-su-suma-o-su-media)). Y al revés, **"band_reducer combines several bands: give two
+or more in band (a list, or a text with commas)"**: con una banda, quita `band_reducer`. **"unknown band_reducer ...: use
+sum, mean"**: solo hay suma y media (la línea de comandos solo admite `sum` o `mean`).
+
+**"band ... is given twice: give each band once"** o **"terrain is the slope or the aspect of one band (an elevation):
+give one band, without band_reducer"**. Cada banda va una vez, y la pendiente o la orientación son de una sola banda:
+la pendiente de una suma de bandas no es la de una elevación.
+
+**"Earth Engine data: check two or more bands of ... to combine them (or choose One band in Combine bands)"** o **"Earth
+Engine data: to combine the bands ... of ..., choose Sum or Mean of the bands in Combine bands; or write one band"**
+(QGIS), *"Marca dos o más bandas para combinarlas (o elige Una banda)."* (app de Earth Engine). Con **Combine bands**
+en **Sum of the bands** o **Mean of the bands**, marca dos bandas o más en **Bands**; con varias escritas en **Band**,
+elige la suma o la media, o deja una.
+
+**La suma de unas bandas mensuales sale en `mm month-1`.** La unidad de varias bandas combinadas es la de cada banda: su
+suma no pasa de una tasa a un total, como la métrica `sum` de las imágenes de una colección. Doce bandas mensuales en mm
+suman mm: indica `unit='mm'`.
 
 **"the unit of ... is written in UDUNITS (the units of the CF conventions), e.g. 'mm', 'degC', 'kg m-2', 'mm day-1' or
 '1' (dimensionless), not ...".** `unit` se escribe en
@@ -149,7 +232,9 @@ banda (los `m` de un MDE): quítala al añadir `terrain`. Y **"terrain is for an
 collection"**: indica el MDE como `image`.
 
 **"... has its unit in the catalog (...): unit is for the data of Earth Engine outside it".** Las variables del catálogo
-tienen su unidad: `unit` es solo para `collection` o `image` sin `variable`.
+tienen su unidad: `unit` es solo para `collection` o `image` sin `variable`. Lo mismo con **"band_reducer: only for the
+data of Earth Engine given by their ID (collection or image, instead of variable and sensor); ... is a variable of the
+catalog"**: las variables del catálogo tienen sus bandas.
 
 **"only the variables of the catalog of MonitorEO have a true colour".** `rgb_map`, `download_rgb` (`--rgb`) y la
 severidad de un incendio son solo para las variables del catálogo, no para los datos que se dan por su ID.

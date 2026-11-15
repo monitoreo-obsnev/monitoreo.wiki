@@ -74,15 +74,30 @@ mo_protected_areas("Doñana")[, c("SITE_ID", "NAME", "DESIG", "IUCN_CAT")]
 ...
 ```
 
+`mo_variables(theme = "ecosystems")` gives those of a theme; the categorical layers (`"ECOREGION"` and `"BIOME"` of
+`"RESOLVE"`) have the columns categorical and n_classes, and `mo_classes()` gives their classes, without Earth Engine
+([Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)):
+
+```r
+mo_classes("BIOME", lang = "es")               # code, name (in Spanish) and colour of the 15 biomes
+mo_classes("ECOREGION", text = "Iberian")      # the ecoregions with that word in their name, with their biome
+```
+
 Regions are built with functions:
 
 ```r
 sn <- mo_wdpa(389011)                          # one or several protected areas: mo_wdpa(c(389011, 389012))
 mo_ecoregion(793)                              # ecoregion by ID, or mo_ecoregion(lon = -3.3, lat = 37.1)
+mo_biome(12)                                   # RESOLVE biome by its code, or mo_biome(lon = -3.3, lat = 37.1)
+mo_biome(12, within = mo_country("ESP"))       # only its part within another region
 mo_bbox(-3.6, 36.9, -2.6, 37.3)                # west, south, east, north
 mo_point(-3.42, 37.13, buffer = 1500)          # circle of 1.5 km
 zones <- mo_sf(sf::st_read("zonas.gpkg"), "nombre")   # any sf object of polygons; one series per polygon
 ```
+
+A whole biome spans continents: give it within another region (`within`) or compute with MODIS or the climate and an
+annual step. For the pixels of a biome in a country, better the country with a condition of `where` on the classes of
+`"BIOME"` (below) or the zones of `"BIOME"` ([Concepts](Concepts#biomes)).
 
 Only part of the region: `where`, in every function with a region
 ([Concepts](Concepts#filtering-the-study-area)):
@@ -90,6 +105,10 @@ Only part of the region: `where`, in every function with a region
 ```r
 above <- list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))
 mo_time_series(sn, "NDVI", "Modis", "2015-01-01", "2024-12-31", step = "annual", where = above)
+wet <- list(list(variable = "TWI", sensor = "MERIT Hydro", min = 10))            # the wet valley bottoms
+# a categorical layer: the classes kept (classes) or left out (exclude), by their codes
+mediterranean <- list(list(variable = "BIOME", sensor = "RESOLVE", classes = list(12)))
+mo_map_layer(mo_country("ESP"), "NDVI", "Modis", "2023-06-01", "2023-08-31", where = mediterranean)
 ```
 
 Without some land covers of a land cover map of a year (`mo_landcover_maps()` lists the maps, their years and the
@@ -169,6 +188,17 @@ layer <- mo_map_layer(sn, "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31")
 mo_leaflet(layer)
 ```
 
+The fixed layers (`"ELEVATION"` and `"SLOPE"` of `"Copernicus"`, `"TWI"` of `"MERIT Hydro"`, the `"BIO"` of
+`"WorldClim"`) go without `start` or `end`: `mo_map_layer(sn, "TWI", "MERIT Hydro")`
+([TWI](Concepts#twi-topographic-wetness-index)). The ecoregions and the biomes (`"ECOREGION"`, `"BIOME"`, sensor
+`"RESOLVE"`) are categorical layers: their map has the colour of each class and, instead of the ramp (`min`, `max` and
+`palette`), `classes`, the legend of the classes in the region:
+
+```r
+b <- mo_map_layer(mo_country("ESP"), "BIOME", "RESOLVE")
+b$classes                                      # value, label (code and name) and color of each class
+```
+
 With rgee, the Earth Engine image and its colour ramp:
 
 ```r
@@ -186,7 +216,12 @@ mo_region_stats(sn, "LST", "Modis", "2023-06-01", "2023-08-31", metric = "mean")
 # the statistics you want (cv: coefficient of variation, in %), also between years
 mo_region_stats(sn, "PRECIP", "TerraClimate", "2001-01-01", "2020-12-31", metric = "sum", temporal = "annual",
                 interannual = "cv", stats = c("mean", "median", "p90"))
+mo_region_stats(sn, "TWI", "MERIT Hydro")      # a fixed layer: without period
+mo_region_stats(sn, "BIOME", "RESOLVE")        # a categorical layer: the majority class (mode and mode_label)
 ```
+
+A categorical layer only takes `stats = "mode"` (the majority class, the default) and `"count"`; the area of each
+class is `mo_area_by_class()`.
 
 As GeoTIFF, for `terra` (small or medium regions; for large ones, use `mo_export_image()` to Google Drive):
 
@@ -195,6 +230,11 @@ f <- mo_download_image(mo_point(-3.42, 37.13, 1500), "NDVI", "Sentinel-2", "2023
                        path = "ndvi_p95.tif", metric = "p95")
 terra::plot(terra::rast(f$file))
 ```
+
+The GeoTIFF is in the UTM zone of the centre of the region (`crs = "auto"`; EPSG:6933, equal area, in a region wider
+than 40° of longitude, such as a whole biome: see [Concepts](Concepts#projection-of-the-computations)) or another system
+(`crs = "EPSG:25830"`). That of a categorical layer holds the codes of the classes, and its element `classes` and its
+README give the name of each code: `mo_download_image(sn, "ECOREGION", "RESOLVE", path = "ecoregions.tif")`.
 
 **True colour.** `mo_rgb_map()` takes the arguments of `mo_map_layer()` and gives the true colour of the same images
 and pixels: their red, green and blue surface reflectance, with the same metric, the three bands stretched together
@@ -240,21 +280,31 @@ x <- mo_area_by_class(mo_wdpa(389011), landcover = "CORINE", year = 2006, other_
 attr(x, "changed_ha")
 mo_area_by_class(mo_wdpa(389011), "ELEVATION", "Copernicus", breaks = c(1500, 2000, 2500, 3000))
 mo_area_by_class(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", trend = TRUE)
+e <- mo_area_by_class(mo_wdpa(389011), "ECOREGION", "RESOLVE")   # the ecoregions of the park, with their biome
+attr(e, "by_group")                                               # the hectares of each biome
 ```
 
 A data.frame with the hectares and % of each class (see [Concepts](Concepts#area-by-class)); for a land cover map, the
-attribute `by_landcover` has those of each broad land cover.
+attribute `by_landcover` has those of each broad land cover. With a categorical layer (`"ECOREGION"`, `"BIOME"`)
+without `breaks` or `trend`, its own classes with area in the region, with their colours; the ecoregions with their
+biome (columns group and group_label) and the attribute `by_group`.
 
 ### Gradients: elevation bands and profiles
 
 ```r
 mo_region_stats(mo_wdpa(389011), "NDVI", "Modis", "2023-06-01", "2023-08-31", stats = c("p25", "p50", "p75"),
                 zones = list(variable = "ELEVATION", sensor = "Copernicus", breaks = c(1500, 2000, 2500, 3000)))
+# the NDVI of each biome of Spain: the classes of a categorical layer are the zones, without breaks
+mo_region_stats(mo_country("ESP"), "NDVI", "Modis", "2023-06-01", "2023-08-31", stats = c("p50"),
+                zones = list(variable = "BIOME", sensor = "RESOLVE"))
 p <- mo_transect(list(c(-3.60, 37.15), c(-3.45, 37.10), c(-3.39, 37.06)), "LST", "Modis", "2023-07-01", "2023-08-31")
 plot(p$distance_m, p$value, type = "l")
 ```
 
-See [Concepts](Concepts#gradients-elevation-bands-and-profiles).
+The bands can also be those of the topographic wetness index (`list(variable = "TWI", sensor = "MERIT Hydro",
+breaks = c(8, 12))`). With the zones of a categorical layer, each class with pixels in each feature is a row (zone, its
+code, and zone_label, its code and name); `classes` keeps only some. A categorical layer has no profile
+(`mo_transect()` gives an error). See [Concepts](Concepts#gradients-elevation-bands-and-profiles).
 
 ## 5. Trends
 
@@ -381,8 +431,9 @@ The recipe can be a YAML or an R list (`yaml::read_yaml()`); its format is in
 
 Every `mo_*` function that computes takes, instead of `variable` and `sensor`, any image or collection of images of
 Earth Engine by its ID: `collection` (images with dates) or `image` (a fixed image, or a collection of tiles without
-dates), with `band` and, if needed, `band_scale`, `band_offset` and `unit` (in UDUNITS); with `image`, also `terrain`
-(`?mo_params`). What they are, which analyses each one has and how they are cited:
+dates), with `band` (one, or several combined on each pixel with `band_reducer`) and, if needed, `band_scale`,
+`band_offset` and `unit` (in UDUNITS); with `image` and one band, also `terrain` (`?mo_params`). What they are, which
+analyses each one has and how they are cited:
 [Concepts](Concepts#earth-engine-data-by-its-id).
 
 ```r
@@ -403,6 +454,24 @@ mo_region_stats(sn, image = "WORLDCLIM/V1/BIO", band = "bio01", band_scale = 0.1
 f <- mo_download_image(sn, image = "WORLDCLIM/V1/BIO", band = "bio01", band_scale = 0.1, unit = "degC",
                        path = "bio01.tif")
 terra::plot(terra::rast(f$file))
+```
+
+**Several bands in one value.** `band` is also a vector of bands (`c("aet", "def")`) or a text with commas
+(`"aet, def"`), with `band_reducer`: `"sum"` (their sum) or `"mean"` (their mean) on each pixel. Each band is
+multiplied by `band_scale` and `band_offset` is added to it, and then they are combined, only where all of them have
+data, on the pixels of the first band; the unit is that of each band (a sum of bands is not turned from a rate into a
+total; the temporal metric `"sum"` is). `band_reducer` is needed with two bands or more and refused with one, and
+`terrain` only goes with one band ([Concepts](Concepts#several-bands-their-sum-or-their-mean)):
+
+```r
+# the actual evapotranspiration plus the climatic water deficit of TerraClimate (the potential one): its annual total, in mm
+pet <- mo_time_series(sn, collection = "IDAHO_EPSCOR/TERRACLIMATE", band = c("aet", "def"), band_reducer = "sum",
+                      band_scale = 0.1, unit = "mm month-1", start = "1991-01-01", end = "2020-12-31",
+                      step = "annual", metric = "sum")
+attr(pet, "title")                           # "IDAHO_EPSCOR/TERRACLIMATE sum of aet, def ..."
+# the mean of the maximum temperature of the warmest month and the minimum of the coldest month of WorldClim
+mo_region_stats(sn, image = "WORLDCLIM/V1/BIO", band = c("bio05", "bio06"), band_reducer = "mean",
+                band_scale = 0.1, unit = "degC")
 ```
 
 The datasets of the GEE Community Catalog, by its themes ([Concepts](Concepts#gee-community-catalog)), as data.frames,
@@ -426,7 +495,8 @@ With `terrain`, the slope or the aspect is in degrees, whatever the unit of the 
 The results cite their data (`mo_references()`): their record in the Earth Engine data catalog or, in the GEE
 Community Catalog, the dataset and the catalog itself, with the credit lines of the Copernicus Sentinel data, the
 Copernicus DEM and Landsat. The mistakes (an ID that this account cannot read, an ID given as `variable`, an image or a
-collection of tiles without dates given as `collection`, a series of an `image`, no `band`, a `unit` that is not
+collection of tiles without dates given as `collection`, a series of an `image`, no `band`, several bands without
+`band_reducer` or `band_reducer` with only one, a band given twice, `terrain` with several bands, a `unit` that is not
 UDUNITS or other than `"degree"` with `terrain`) give an error that says what to do
 ([Troubleshooting](Troubleshooting#data)). `mo_rgb_map()`, `mo_download_rgb()` and `mo_burn_severity()` are only for
 the variables of the catalog.
@@ -439,19 +509,20 @@ the variables of the catalog.
 | `mo_references()` | References (with DOI) and credits of a result, to cite them ([more](Concepts#references-of-the-results)) |
 | `mo_eecu()` | Your Earth Engine EECUs spent this month (research EECUs with the shared account) |
 | `mo_variables()`, `mo_describe()` | Variables of the catalog |
+| `mo_classes()` | The classes of a categorical layer (`"ECOREGION"`, `"BIOME"` of `"RESOLVE"`): code, name, colour and biome, without Earth Engine ([more](Concepts#ecoregion-and-biome-ecoregions-and-biomes)) |
 | `mo_asset()` | What an image or collection of Earth Engine is, by its ID ([more](Concepts#earth-engine-data-by-its-id)) |
 | `mo_find_datasets()` | Search of the Earth Engine data catalog by words, dates and area ([more](Concepts#searching-the-earth-engine-data-catalog)) |
 | `mo_community_themes()`, `mo_community()` | Themes and datasets of the GEE Community Catalog ([more](Concepts#gee-community-catalog)) |
 | `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
 | `mo_admin_units()` | Search administrative units of FAO GAUL 2025 |
-| `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions |
+| `mo_wdpa()`, `mo_ecoregion()`, `mo_biome()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions (a biome, also only within another region: `mo_biome(12, within = mo_country("ESP"))`) |
 | `mo_time_series()`, `mo_plot()` | Time series and its chart (with `doy`, a line per year, or the seasonal profile of one or two variables on two y axes) |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Maps: tiles, leaflet (one or several maps) and rgee (with `rgb = TRUE`, the true colour) |
 | `mo_rgb_map()`, `mo_download_rgb()` | True colour of the images of a map: tiles and GeoTIFF ([more](Concepts#true-colour-rgb-of-the-images)) |
-| `mo_region_stats()` | Statistics of a map by polygon |
+| `mo_region_stats()` | Statistics of a map by polygon (of a categorical layer, the majority class) |
 | `mo_download_image()`, `mo_download_variables()` | GeoTIFF on the computer |
-| `mo_transect()` | Profile of a map along a line, with the elevation (and `zones` of `mo_region_stats()`: the statistics of each elevation band) |
-| `mo_area_by_class()` | Hectares and % of each class: of a land cover map, of a variable cut at `breaks` or of its trend |
+| `mo_transect()` | Profile of a map along a line, with the elevation (and `zones` of `mo_region_stats()`: the statistics of each elevation band or of each class of a categorical layer) |
+| `mo_area_by_class()` | Hectares and % of each class: of a land cover map, of a variable cut at `breaks`, of its trend or of a categorical layer |
 | `mo_map_figure()` | Figure of a map for a report or a paper (PNG, PDF or SVG) |
 | `mo_timelapse()` | Animation (timelapse): a GIF or MP4 with a frame per year, month, 16 days or day with images |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Seasonal trends |
@@ -460,5 +531,5 @@ the variables of the catalog.
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exports to Google Drive |
 
 The arguments are those of the functions of the same name of the [Python package](Python-package): those that compute
-also take `collection` or `image`, with `band`, `band_scale`, `band_offset`, `unit` and `terrain`
+also take `collection` or `image`, with `band`, `band_reducer`, `band_scale`, `band_offset`, `unit` and `terrain`
 ([9. Other Earth Engine data](#9-other-earth-engine-data-by-its-id)).

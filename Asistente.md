@@ -319,6 +319,10 @@ Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o 
   GeoPackage en la tarjeta del resultado; ver [Conceptos](Conceptos#perímetro-de-la-superficie-quemada))
 - *"Replica el análisis del informe de seguimiento 2023 en el área de estudio parcelas"* (con el informe subido con
   **Upload documents**; ver [Tus documentos](#tus-documentos-informes-y-tablas))
+- *"Índice topográfico de humedad del Parque Nacional de Sierra Nevada"* (una capa fija, sin fechas, como la elevación;
+  ver [Conceptos](Conceptos#twi-índice-topográfico-de-humedad))
+- *"Mapa de los biomas de Andalucía"* y *"hectáreas de cada ecorregión del Parque Nacional de Sierra Nevada"* (ver
+  [Ecorregiones y biomas](#ecorregiones-y-biomas))
 
 Cuanto más concreta la petición (variable, sensor, lugar y fechas), mejor. Si falta algo, el asistente propone una
 opción y pregunta.
@@ -375,7 +379,38 @@ pasa esas condiciones (`where`) a las herramientas, y los resultados dicen qué 
 ([Conceptos](Conceptos#filtrar-el-área-de-estudio)). También puede quitar algunos usos del suelo: *"el NDVI de 2023
 sin las masas de agua ni los pueblos"*, *"solo las zonas naturales, sin cultivos ni zonas urbanas"*: elige un mapa de
 usos del suelo de un año cercano a tu periodo, dice cuál, y los resultados lo citan
-([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
+([Conceptos](Conceptos#máscara-de-usos-del-suelo)). Y quedarse con los fondos de valle húmedos (*"el NDVI solo en los
+fondos de valle húmedos"*: el índice topográfico de humedad de 10 o más, `{"variable": "TWI", "sensor": "MERIT Hydro",
+"min": 10}`) o con un bioma o unas ecorregiones (*"el NDVI solo en el bioma mediterráneo"*: `{"variable": "BIOME",
+"sensor": "RESOLVE", "classes": [12]}`, o `exclude` para quitarlos; ver [Ecorregiones y biomas](#ecorregiones-y-biomas)).
+
+### Ecorregiones y biomas
+
+Las ecorregiones y los biomas de RESOLVE Ecoregions 2017 (Dinerstein et al., 2017) son las capas `ECOREGION` y `BIOME`
+del tema Ecosistemas, sensor `RESOLVE`: capas fijas, sin fechas, cuyos valores son **códigos de clases**, no cantidades
+([Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)). Pídelas así:
+
+- *"Mapa de los biomas de Andalucía"*: el mapa con el color de cada clase y, en su vista previa y en el mapa grande, la
+  leyenda de las clases de la región (código y nombre), en lugar de una barra de colores (`map_layer`).
+- *"Hectáreas de cada ecorregión del Parque Nacional de Sierra Nevada"*: cada ecorregión con su bioma, con sus colores,
+  y las hectáreas de cada bioma (`area_by_class` con la capa, sin cortes).
+- *"¿Qué bioma ocupa la mayor parte del parque?"*: la clase mayoritaria (`region_stats`, cuyo estadístico es la moda).
+- *"NDVI de cada bioma de España con MODIS"*: los estadísticos del NDVI en cada bioma (`region_stats` con `zones`
+  `{"variable": "BIOME", "sensor": "RESOLVE"}`).
+- *"NDVI solo en el bioma mediterráneo"*: una condición de `where` con las clases que se guardan.
+
+El asistente busca los códigos con `list_classes` (*Looking at the classes of ECOREGION*), también una ecorregión por su
+nombre: no se los inventa. Estas capas no tienen series, tendencias, comparaciones, animaciones, color verdadero ni
+perfiles a lo largo de una línea.
+
+Un **bioma** también puede ser el área de estudio: *"el bioma del punto 37.1, -3.3"* (`{"biome_at": [-3.3, 37.1]}`) o
+*"el bioma mediterráneo"* (`{"biome_id": 12}`), la unión de todas sus ecorregiones ([Conceptos](Conceptos#biomas)). Un
+bioma entero abarca continentes, así que el asistente lo pide **dentro de otra región** (*"el bioma mediterráneo en
+España"*: `{"biome_id": 12, "within": {"country": "ESP"}}`; ver
+[Conceptos](Conceptos#una-región-dentro-de-otra-within)), o con MODIS o el clima con un paso anual; el título del
+resultado añade *within* y esa región. Para los píxeles de un bioma en un país, mejor el país con la condición de
+`where` sobre `BIOME`, o `zones` de `BIOME`. Los títulos de una lista de ecorregiones dan sus nombres (*Iberian
+sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions 2017); ...*).
 
 ### Otros datos de Earth Engine
 
@@ -388,6 +423,9 @@ su ID, y encuentra los conjuntos de datos del catálogo de la comunidad de GEE p
 - *"Temperatura media anual de WorldClim (WORLDCLIM/V1/BIO, banda bio01) en el Parque Nacional de Sierra Nevada"*
 - *"¿Qué modelos de elevación tiene el catálogo de la comunidad de GEE?"* y después *"Mapa de FABDEM en el Parque
   Nacional de Sierra Nevada"*
+- *"La suma de las bandas aet y def de IDAHO_EPSCOR/TERRACLIMATE en Sierra Nevada, anual"* (varias bandas combinadas
+  en un valor en cada píxel, su suma o su media: `band` con las bandas y `band_reducer`; ver
+  [Conceptos](Conceptos#varias-bandas-su-suma-o-su-media))
 
 El asistente lee primero qué es el ID (una imagen o una colección, sus bandas con su unidad y escala, y cómo citarlo) y
 elige con ello la banda, la unidad y la escala. Compruébalas en **How it is computed**, que dice, por ejemplo, *Earth
@@ -396,6 +434,11 @@ datos no tienen filtros por píxel. Las tarjetas, los mapas con su **Date**, **Q
 con las variables; una imagen (WorldClim, FABDEM) no tiene fechas, como la elevación: mapas, estadísticas y GeoTIFF,
 pero no series, tendencias ni comparaciones. La pendiente de un MDE (*"Pendiente de FABDEM en..."*) está en grados:
 **How it is computed** dice *Earth Engine image projects/sat-io/open-datasets/FABDEM, band b1, its slope; unit degree*.
+Con varias bandas, cada una se multiplica por su escala y se le suma su desplazamiento antes de combinarlas, solo en
+los píxeles con datos en todas, y la unidad es la de cada banda (una suma de bandas no pasa de una tasa a un total):
+**How it is computed** dice *Earth Engine image collection IDAHO_EPSCOR/TERRACLIMATE, the sum of the bands aet and def
+on each pixel; values × 0.1 + 0 (each band, before the sum); unit ...*, y el título, *IDAHO_EPSCOR/TERRACLIMATE sum of
+aet, def*.
 **How to cite it** da las referencias de los datos: de su ficha en el catálogo de datos de Earth Engine, o el conjunto
 de datos y el propio catálogo en el catálogo de la comunidad de GEE, con las líneas de crédito de los datos Copernicus
 Sentinel, el Copernicus DEM y Landsat. Si un tema del catálogo de la comunidad de GEE tiene más conjuntos de datos de
@@ -457,11 +500,14 @@ Cada resultado sale en una tarjeta, **el más reciente arriba**: la gráfica o e
 primeras filas; **See the
 N rows** las muestra todas), **See on the map**, **How it is computed** (región, variable, sensor, periodo, métricas,
 filtros y método) y **Download CSV** o **Download TIF**. Los GeoTIFF (float32,
-NoData -9999, en la proyección UTM de la región) se guardan también en la carpeta `MonitorEO`, con una vista previa
+NoData -9999, en la proyección UTM de la región o, si abarca más de 40° de longitud, en EPSG:6933, de igual área; ver
+[Conceptos](Conceptos#proyección-de-los-cálculos)) se guardan también en la carpeta `MonitorEO`, con una vista previa
 del mapa en la tarjeta y en el informe: la de la severidad de un incendio, sus clases del USGS con sus colores y la
 leyenda de cada clase, como en las demás herramientas (ver [Severidad de incendios](Conceptos#severidad-de-incendios-dnbr));
 la del RBR, de −0,5 a 0,5 con los colores de la app de Earth Engine; la del RdNBR, sus clases de Miller y Thode (2007)
-con sus colores y su leyenda (ver [RdNBR](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)). Las regiones grandes
+con sus colores y su leyenda (ver [RdNBR](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)); la de una capa
+categórica (ecorregiones, biomas), el color de cada clase y la leyenda de las del mapa, con su código y nombre (su
+GeoTIFF tiene los códigos, y su README, el nombre de cada uno). Las regiones grandes
 se descargan con píxeles más grandes (pídelo: *"a 100
 m"*) o se exportan a Google Drive. Revisa **How it is computed** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
@@ -517,7 +563,9 @@ Para consultar un píxel, pulsa **Query pixel** (el cursor pasa a ser una flecha
 valor del píxel en ese mapa (en uno de tendencia, su pendiente de Sen y su p-valor) y la **serie temporal de ese
 píxel** (con el paso de la serie del resultado; en un mapa, de 16 días, mensual o anual según el periodo), calculados
 en Google Earth Engine con tu cuenta. Vuelve a pulsar el botón para terminar y mover el mapa sin consultar.
-**Keep the series as a result** la añade a los resultados, para el informe.
+**Keep the series as a result** la añade a los resultados, para el informe. En una capa fija no hay serie; en una capa
+categórica (ecorregiones, biomas), el píxel da su **clase**, con su código y su nombre (*class on the map: 12
+Mediterranean Forests, Woodlands & Scrub*), no un número.
 
 **Add this view to the report** guarda lo que se ve (el encuadre, el fondo, la opacidad y el píxel marcado) como un
 resultado más, con la leyenda y los créditos del fondo; con **Both**, el índice sobre su color verdadero, con las dos
@@ -534,13 +582,17 @@ Pide las hectáreas de cada clase: «¿qué superficie del parque es bosque seg�
 de altitud de 500 m» o «¿dónde ha subido o bajado el NDVI de forma significativa desde 2001, en hectáreas?». El
 asistente da un gráfico de barras y la tabla con el % de cada clase (`area_by_class`; ver
 [Conceptos](Conceptos#superficie-por-clase)). Pide también los cambios entre dos años: «¿cómo han cambiado los usos del
-suelo del parque de 2006 a 2018 según CORINE?» da un diagrama de Sankey y las hectáreas de cada cambio.
+suelo del parque de 2006 a 2018 según CORINE?» da un diagrama de Sankey y las hectáreas de cada cambio. «Hectáreas de
+cada ecorregión del parque» da las de cada ecorregión con su bioma y sus colores, y las de cada bioma (ver
+[Ecorregiones y biomas](#ecorregiones-y-biomas)).
 
 ### Gradientes
 
 «El NDVI de cada franja de altitud de 500 m del parque» da los estadísticos de cada franja con un gráfico, y «la
 temperatura a lo largo de una línea de Granada al Veleta» (con sus coordenadas) su perfil con la elevación
-(`region_stats` con `zones`, `transect`; ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles)).
+(`region_stats` con `zones`, `transect`; ver [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles)). Las
+franjas pueden ser también las del índice topográfico de humedad o, sin cortes, las clases de una capa categórica:
+«el NDVI de cada bioma de España con MODIS» da una fila por bioma.
 
 ### Días del año
 

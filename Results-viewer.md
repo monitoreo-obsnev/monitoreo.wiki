@@ -31,15 +31,20 @@ analysis and year of the data, and searched by text. The filters stay in the add
 - **One map per GeoTIFF**, over “Map (OpenStreetMap)” or “PNOA orthophoto (Spain)” (or “No base map”), with its **Opacity**: you choose the layer of the GeoTIFF in **Layer** (e.g. the
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
   be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
-  original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel.
+  original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel. The GeoTIFF of a
+  categorical layer (the ecoregions or the biomes, `ECOREGION` and `BIOME` of `download_image`) is drawn with the
+  colour of each class and its legend has the classes of the map, with their code and name, as the burn severity; a
+  click on a pixel gives its class (see [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
 - **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; of a region
   with several features, one at a time, chosen in **Region** (those with the same name numbered: “Sierra Nevada (2)”);
   for the changes of a land cover map, its Sankey diagram (of the first region, shown with its table) and the table of
-  the pairs of classes.
+  the pairs of classes. The classes of a categorical layer have their own colours, and the table of the ecoregions, the
+  column **Biome** (the biome of each one).
 - **One chart per gradient** (the type of analysis Gradients): the median of each elevation band with its percentiles
   25 and 75 (`region_stats` with `zones`; without the median among the statistics chosen, the mean or else the first
   of them; without the percentiles 25 and 75, those of 5 and 95 if they are there, or else no band: the legend says
-  which), and a profile along a line over its elevation (`transect`).
+  which), and a profile along a line over its elevation (`transect`). The statistics of a categorical layer
+  (`region_stats` of `ECOREGION` or `BIOME`) give its majority class (**Majority class**), with its code and name.
 - **One figure per figure of a map** (`map_figure`, or `map_layer` with `figure` of the MCP server and the assistant),
   with its file (PNG, PDF or SVG) to download.
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
@@ -67,7 +72,9 @@ analysis and year of the data, and searched by text. The filters stay in the add
   which has no classes, is a table of its statistics in each region (mean, median, percentiles 10 and 90, minimum,
   maximum and hectares). Each chart has its table (**Show the table** / **Hide the table**), can be downloaded as PNG or SVG and shows the values when the mouse hovers over it.
 - The method and the sections of the report, the downloads (GeoTIFF, CSV, charts, PDF) and, in each result, **How it
-  was computed**: the tool, the equivalent Python call and its arguments.
+  was computed**: the tool, the equivalent Python call and its arguments. The Earth Engine data by their ID are named
+  by their ID and band or, with several bands combined, by their sum or mean (*IDAHO_EPSCOR/TERRACLIMATE sum of aet,
+  def*; see [Concepts](Concepts#several-bands-their-sum-or-their-mean)).
 - How to cite it and its license, and the description, the acknowledgements and the logos of MonitorEO-OBSNEV.
 
 <p align="center"><img src="images/visor_mapa.jpg" width="760" alt="Map of the summer NDVI trend from 1985 to 2024 in Ordesa y Monte Perdido National Park, with the values of the six layers of a pixel"></p>
