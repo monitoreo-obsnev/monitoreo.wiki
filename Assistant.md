@@ -305,6 +305,8 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
 - *"How much does the annual TerraClimate precipitation change from year to year in Sierra Nevada from 2001 to 2020?
   Give me the mean and the percentile 90 of the coefficient of variation"* (the coefficient of variation between the
   years, in %; see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation))
+- *"The NDSI and the NDVI of Sentinel-2 by day of the year in Sierra Nevada National Park, 2018-2024: the median of
+  the years of each month, on two axes"* (the seasonal profile; see [Days of the year](#days-of-the-year))
 - *"Burn severity of the August 2023 fire in Teide National Park with the Sentinel-2 RdNBR and the classes of Miller
   and Thode"* (one year after the fire, in the same season; see
   [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007))
@@ -531,6 +533,17 @@ CORINE?» gives a Sankey diagram and the hectares of each change.
 «The NDVI of each elevation band of 500 m in the park» gives the statistics of each band with a chart, and «the
 temperature along a line from Granada to the Veleta» (with the coordinates) its profile with
 the elevation (`region_stats` with `zones`, `transect`; see [Concepts](Concepts#gradients-elevation-bands-and-profiles)).
+
+### Days of the year
+
+«The NDVI of the park by day of the year since 2018» gives a line per year over the days of the year, to compare the
+years. «The median NDSI and NDVI of each month of 2018-2024 in the park, on two axes» gives the **seasonal profile**: a
+line per variable, for each month (or 16-day period, or day) the metric between the years that you ask for (the median
+by default; also the mean, the minimum, the maximum, a percentile, the standard deviation or the coefficient of
+variation), the first index on the left axis and the other one on the right axis, from −1 to 1 for the spectral indices
+unless you ask for other axes (`time_series` with `doy`, `interannual` and `other_variable`; see
+[Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). Its card has the chart, the table of the profile (with
+the years with a value of each step of the year) and its CSV.
 
 ### Animations
 

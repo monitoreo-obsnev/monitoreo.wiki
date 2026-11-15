@@ -786,7 +786,81 @@ verano fue el más caluroso. El año más reciente es la línea más oscura y gr
 geemap (Wu, 2020); el CSV tiene el **año** y el **día del año** (1-366) del primer día de cada paso. Necesita un paso
 más corto que un año (16 días, un mes o un día con imágenes). Cada línea es un año natural, así que una temporada que
 cruza el año nuevo (la nieve de octubre a mayo) queda partida entre dos líneas. Con varios polígonos, el PNG dibuja los
-cuatro primeros, un panel cada uno, y la app de Earth Engine un gráfico por cada uno; el CSV los tiene todos.
+cuatro primeros, un panel cada uno, y la app de Earth Engine un gráfico por cada uno; el CSV los tiene todos. El eje y
+va según los datos, o según `ylim` (su mínimo y su máximo, p. ej. `ylim=(-1, 1)`). Para resumir los años en una sola
+línea, ver el [perfil estacional](#perfil-estacional-de-una-o-dos-variables).
+
+### Perfil estacional de una o dos variables
+
+Las líneas de los años los comparan; el **perfil estacional** los resume: **una línea por variable**, el curso de un año
+típico. Para cada paso del año (cada mes, cada periodo de 16 días o cada día del calendario), los valores de ese paso en
+los años del periodo se reducen con una **métrica entre años** (`interannual`, con `doy`): p. ej. la mediana del NDVI
+de cada mes de 2018-2024 es, para enero, la mediana de los 7 valores de enero, uno por año, y así cada mes. La métrica
+la eliges tú:
+
+- `mean`, `median`, `min`, `max` y los percentiles `pN` (`p25`, `p75`...; con interpolación lineal entre los dos años
+  más cercanos, como `numpy.percentile`): el año típico, o su rango (mínimo y máximo, p25 y p75).
+- `std`, la desviación típica **muestral** de los años (dividida por n − 1, mientras que las demás `std` de MonitorEO,
+  las de Earth Engine, son de la población, divididas por n; necesita 2 años), y `cv`, el coeficiente de variación,
+  100 × std / |media|, en % (necesita 2 años y una media distinta de 0): cuánto cambia cada paso del año de un año a
+  otro (ver [Desviación típica y coeficiente de variación](#desviación-típica-y-coeficiente-de-variación)).
+
+Así, un perfil reduce tres veces: `metric`, las imágenes de cada paso en cada píxel; `stat`, los píxeles de la región;
+e `interannual`, los años. `metric='mean', stat='mean', interannual='median'` es, para cada mes, la mediana entre los
+años de la media espacial de la media mensual.
+
+**El paso del año** es lo que comparten los años:
+
+- mensual (`step='monthly'`): el mes, de 1 a 12;
+- 16 días (`step='16-day'`): el número del periodo de 16 días desde el 1 de enero (0 es del 1 al 16 de enero, 1 del 17
+  de enero al 1 de febrero...), o desde el primer día de la temporada si la hay;
+- diario (`step='daily'`, los días con imágenes): el día del calendario (`MM-DD`), con los años que tienen imágenes ese
+  día.
+
+Cada paso se dibuja en el día del año (1-366) de su primer día (`doy`: la mediana de esos días en los años, porque un
+año bisiesto los mueve un día), con su nombre (`label`, en inglés: `Jan` a `Dec`, o un día como `Jan 17`). `n_years`
+dice cuántos años tuvieron valor en ese paso: el valor de pocos años dice menos de un año típico. Un paso sin valor en
+ningún año se queda, vacío, con `n_years` 0. El eje x va de enero a diciembre, así que una temporada que cruza el año
+nuevo (la nieve de octubre a mayo) empieza a la derecha del gráfico y termina a su izquierda.
+
+**Dos variables, dos ejes y.** `other_variable` (y `other_sensor`, por defecto el sensor de la primera) añade una
+segunda variable del catálogo en el **eje derecho**: p. ej. el NDSI y el NDVI, para ver cuándo se va la nieve y
+reverdece la vegetación. Se calcula exactamente como la primera: la misma región, periodo, temporada, paso, métrica,
+estadístico, filtros por píxel (`quality`), condiciones del área de estudio (`where`) y regla del tamaño del píxel (cada
+variable con su propio píxel: `scale_m` en el CSV), con las reglas de su entrada del catálogo (la SCF y la CF solo
+admiten la métrica `mean`). Es una variable del catálogo con fechas: ni una capa fija, ni datos de Earth Engine por su
+ID (la primera variable sí puede serlo). Con `other_variable` y sin `interannual`, la métrica entre años es la mediana.
+En el gráfico la primera variable es la línea azul, en el eje izquierdo, y la otra la línea roja, en el eje derecho,
+cada título de eje del color de su línea, con los dos nombres en la leyenda.
+
+Los filtros por píxel son los mismos para las dos variables: con el NDSI y el NDVI, `quality={'snow': 'auto'}` deja la
+nieve en el NDSI, que la mide, y la quita del NDVI (ver [Filtros por píxel](#filtros-por-píxel)).
+
+**Los ejes y**: `ylim` y `other_ylim`, el mínimo y el máximo del eje izquierdo y del derecho. Por defecto, en el
+perfil, **de −1 a 1** para los índices espectrales del catálogo cuyos valores van de −1 a 1 (NDVI, EVI, NDSI, NDWI,
+LSWI, NBR y NDCI): todo su rango, el mismo en todos los gráficos; y según los datos para las demás variables, y para
+los índices con una métrica que cambia su escala (`std`, `cv`, `count` o `sum`, como métrica de cada paso, estadístico
+de la región o métrica entre años). El NDSI de MODIS no va de −1 a 1: MOD10A1 y MYD10A1 dan la cobertura de nieve del
+NDSI (*NDSI snow cover*), **de 0 a 100** (ver [NDSI](#ndsi-índice-de-nieve-de-diferencia-normalizada)), así que su
+eje va según los datos.
+
+**Qué da**: el gráfico (el PNG, un panel para cada uno de los cuatro primeros polígonos; la app de Earth Engine, un
+gráfico por cada uno) y el CSV del perfil (lo que muestra el gráfico), una fila por polígono, variable y paso del año:
+`region`, `variable` (su nombre y sensor, p. ej. `NDVI Sentinel-2`), `part` (el paso del año: `1`-`12`, `0`, `1`... o
+`MM-DD`), `doy`, `label`, `value`, `n_years`, y cómo se calculó: `sensor`, `step`, `metric`, `stat`, `interannual`,
+`unit` (la de la variable de la fila, en UDUNITS) y `scale_m`. Los valores de cada año siguen en el resultado (`rows`
+en Python, cada uno con su `variable` cuando hay dos). Necesita un paso más corto que un año, y cita las referencias de
+las dos variables.
+
+```python
+# La mediana de los años del NDSI (eje izquierdo) y el NDVI (eje derecho) mensuales de Sentinel-2 en el Parque
+# Nacional de Sierra Nevada, 2018-2024: cuándo se va la nieve y reverdece la vegetación
+mo.time_series({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
+               interannual='median', other_variable='NDVI', quality={'snow': 'auto'}, chart='ndsi_ndvi.png')
+# Cuánto cambia el NDVI de cada mes de un año a otro (coeficiente de variación entre años, en %)
+mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
+               interannual='cv')
+```
 
 ## Mapas: agregación en el tiempo
 

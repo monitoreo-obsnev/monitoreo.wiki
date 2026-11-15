@@ -196,6 +196,28 @@ With **Chart: a line per year, over the days of the year** checked (and a step s
 series has a line per year from January to December, to compare the years (see
 [Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)).
 
+Below it, **Between years** and **Right axis** make the **seasonal profile** instead, a line per variable (see
+[Concepts](Concepts#seasonal-profile-of-one-or-two-variables)):
+
+- **Between years**: **A line per year** (as before) or the metric between the years of the values of each step of the
+  year (each month, 16-day period or day): **Mean**, **Median**, **Minimum**, **Maximum**, **Percentile 25**,
+  **Percentile 75**, **Standard deviation** (of a sample, n − 1) or **Coefficient of variation (%)**. E.g. **Median**
+  with the monthly step gives the median of the values of each month in the years of the period.
+- **Right axis**: **None**, or a second variable of the catalog with dates, e.g. `NDVI (Sentinel-2)`, computed as the
+  one of the **Variable** group (the same region, period, season, step, metric of each step, statistic of the region,
+  **Remove pixels with**, **Only the pixels where** and **Land cover mask**) and drawn on a right y axis. With a
+  variable here, **Between years** is a metric (**Median**, if it was **A line per year**), and going back to **A line
+  per year** leaves **Right axis** at **None**.
+
+The window of the series draws a line per variable over the days of the year: the first one blue on the left axis, the
+other red on the right axis, each axis in the colour of its line, from −1 to 1 for the spectral indices (NDVI, EVI,
+NDSI, NDWI, LSWI, NBR, NDCI; not the NDSI of MODIS, from 0 to 100, nor with the standard deviation or the coefficient
+of variation), else from the values, a panel for each of the first four polygons (without matplotlib in QGIS, a
+dash for each polygon). Its table (**Region**, **Variable**, **Step of the year**, **Day of the year**, **Value**,
+**Unit** and **Years**, those with a value) and its CSV (**Save CSV…**) are the profile, what the chart shows. The
+pixel filters are those of both variables: with the NDSI of Sentinel-2 and the NDVI, unchecking **snow** keeps the snow
+in both (with Python, R or the assistant, `quality={'snow': 'auto'}` keeps it only in the NDSI).
+
 ### 6. Trends
 
 Has the vegetation of the park changed in the last 20 years, and in which months? For long series MODIS is advisable

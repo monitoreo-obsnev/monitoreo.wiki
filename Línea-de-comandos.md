@@ -59,12 +59,6 @@ monitoreo series NDVI --sensor Modis --region '{"wdpa_id": 389012}' --start 2023
     --step monthly --csv ndvi_donana.csv --png ndvi_donana.png
 ```
 
-Con `--doy`, el gráfico tiene una línea por año sobre los días del año:
-
-```bash
-monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 --step 16-day --doy --png snow.png
-```
-
 ```
 region  date        value   n_pixels  n_images
 Doñana  2023-01-01  0.508   4082      2
@@ -81,6 +75,31 @@ Opciones: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (en el t
 `std`, `cv`, `p95`...), `--stat` (sobre la región: `mean`, `median`, `min`, `max`, `std`, `cv` o `pN`; `cv`, el
 coeficiente de variación en %, ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)), `--scale`
 (píxel en metros), `--csv` y `--png`.
+
+Con `--doy`, el gráfico tiene una línea por año sobre los días del año:
+
+```bash
+monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 --step 16-day --doy --png snow.png
+```
+
+Con `--doy` y `--interannual` (la métrica entre años de cada paso del año: `mean`, `median`, `min`, `max`, `std`, `cv`
+o `pN`) u `--other-variable` (una segunda variable del catálogo, en el eje derecho; su sensor, `--other-sensor`, por
+defecto el de `--sensor`), en cambio, el **perfil estacional**, una línea por variable (ver
+[Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). `--ylim` y `--other-ylim` dan el mínimo y el máximo
+del eje izquierdo y del derecho (por defecto, de −1 a 1 para los índices espectrales; si no, según los datos). La
+mediana de los años del NDSI mensual de MODIS (de 0 a 100, así que su eje va según los datos) y de su NDVI, de 2018 a
+2024:
+
+```bash
+monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2018-01-01 --end 2024-12-31 \
+    --step monthly --doy --interannual median --other-variable NDVI --csv ndsi_ndvi.csv --png ndsi_ndvi.png
+monitoreo series NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2018-01-01 --end 2024-12-31 \
+    --step monthly --doy --interannual p25 --ylim -0.2 0.8          # el percentil 25 de los años, un solo eje
+```
+
+Imprime el perfil, lo que tienen el gráfico y el CSV (una fila por región, variable y paso del año: `part`, `doy`,
+`label`, `value` y `n_years`, los años con valor), y después su título con el tamaño del píxel, la unidad y el eje y de
+cada variable. Los ejes también se escriben con comas: `--ylim=-1,1`.
 
 Solo los píxeles por encima de 1.500 m (`--where`, también en `image`, `trend` y `compare`; ver
 [Conceptos](Conceptos#filtrar-el-área-de-estudio)):

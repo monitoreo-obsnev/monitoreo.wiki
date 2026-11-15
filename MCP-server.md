@@ -146,6 +146,10 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
   Doñana."* (`region_stats`, region `{"wdpa_id": [389011, 389012]}`)
 - *"Annual NDVI of MODIS since 2015 in Sierra Nevada National Park, only above 1,500 m and where it rains less
   than 600 mm a year."* (`time_series` with `where`: [Concepts](Concepts#filtering-the-study-area))
+- *"The median of the years of the monthly NDSI and NDVI of Sentinel-2 from 2018 to 2024 in Sierra Nevada National
+  Park, on two axes."* (`time_series` with `doy: true`, `interannual: "median"`, `other_variable: "NDVI"` and
+  `quality: {"snow": "auto"}`; both axes from −1 to 1:
+  [Concepts](Concepts#seasonal-profile-of-one-or-two-variables))
 - *"Annual NDVI of Sentinel-2 since 2018 in Sierra Nevada National Park, without the water bodies and the towns of
   CORINE 2018."* (`time_series` with a land cover mask in `where`, after `landcover_maps`:
   [Concepts](Concepts#land-cover-mask))
@@ -234,7 +238,7 @@ month, in mm; then `time_series`, region `{"wdpa_id": 389011}`, `collection` `ID
 | `community_themes`, `community_datasets` | Themes and datasets of the GEE Community Catalog, with their ID (from the copy of its index: without Earth Engine) |
 | `find_protected_areas` | WDPA protected areas by name, with their ID (`designation` `ramsar`: only Ramsar sites) |
 | `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code |
-| `time_series` | Time series (table, CSV and chart; with `doy`, a line per year over the days of the year) |
+| `time_series` | Time series (table, CSV and chart); with `doy`, a line per year over the days of the year or, with `interannual` (the metric between the years) or `other_variable` (a second variable of the catalog on the right axis, with `other_sensor`), the seasonal profile of one or two variables; `ylim` and `other_ylim`, the y axes, e.g. `[-1, 1]` |
 | `map_layer` | Map: tile URL and preview; with `figure: true`, instead of them, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits; its path in `file`) |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles) |
 | `download_image` | Map as GeoTIFF on the computer |

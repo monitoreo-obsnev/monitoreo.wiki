@@ -51,7 +51,14 @@ analysis and year of the data, and searched by text. The filters stay in the add
 - **One chart with a line per year** for a time series published with `doy: true` (`time_series` with `doy`): the
   value over the days of the year, from January to December, one line per calendar year from the oldest (light) to the
   newest (dark, thicker), with a selector of the region when there are several (see
-  [Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)).
+  [Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)), and the y axis of its `ylim` if it was given.
+- **One chart of the seasonal profile** for a time series published with `doy: true` and `interannual` or
+  `other_variable` (the type of analysis Seasonal profile): a line per variable over the days of the year, the first
+  one on the left axis and the other one on the right axis, each axis with its own scale and its title with its unit
+  (from −1 to 1 for the spectral indices, or the `ylim` and `other_ylim` of the call, else from the data), with a
+  selector of the region when there are several (see
+  [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). Its table and its CSV are the profile: a row per
+  region, variable and step of the year, with the years with a value (`n_years`).
 - **One chart per table**: the time series (with the Sen lines of their trends and, if they are long, an overview to
   choose the years), the trends of each month (the significant ones in color), the trends of a single part of the year
   (in figures), the comparison of two periods with its difference, and the area of each burn severity class of a fire:

@@ -97,13 +97,6 @@ ts = mo.time_series(sn, 'NDVI', 'Sentinel-2', '2022-01-01', '2023-12-31', step='
 ts['rows'][:2]
 ```
 
-A line per year over the days of the year, to compare the years (see [Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)):
-
-```python
-mo.time_series({'wdpa_id': 389011}, 'NDSI', 'Modis', '2019-01-01', '2024-12-31', step='16-day', doy=True,
-               chart='snow.png')
-```
-
 ```python
 [{'region': 'Sierra Nevada', 'date': '2022-01-01', 'value': 0.3537, 'n_pixels': 346520, 'n_images': 30},
  {'region': 'Sierra Nevada', 'date': '2022-02-01', 'value': 0.4036, 'n_pixels': 298880, 'n_images': 29}]
@@ -135,6 +128,40 @@ mo.time_series(sn, 'SCF', 'Landsat', '1990-10-01', '2023-05-31', step='annual',
                season=['10-01', '05-31'])                      # snow cover frequency of each season (with the mean)
 mo.time_series(point, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', step='daily')  # every image
 ```
+
+### By the days of the year
+
+A line per year over the days of the year, to compare the years (see
+[Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)):
+
+```python
+mo.time_series({'wdpa_id': 389011}, 'NDSI', 'Modis', '2019-01-01', '2024-12-31', step='16-day', doy=True,
+               chart='snow.png')
+```
+
+Or the **seasonal profile**, a line per variable: with `interannual`, the metric between the years of each step of the
+year (`mean`, `median`, `min`, `max`, `std`, `cv` or `pN`), and with `other_variable` (and `other_sensor`, by default
+`sensor`), a second variable of the catalog on the right axis (see
+[Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). The median of the years of the monthly NDSI and NDVI of
+Sentinel-2 from 2018 to 2024, both axes from −1 to 1, the default of the spectral indices:
+
+```python
+pr = mo.time_series(sn, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
+                    interannual='median', other_variable='NDVI',
+                    quality={'snow': 'auto'},          # the snow kept in the NDSI, which measures it, not in the NDVI
+                    csv='ndsi_ndvi.csv', chart='ndsi_ndvi.png')
+pr['variables']                 # ['NDSI Sentinel-2', 'NDVI Sentinel-2']: the left axis and the right one
+pr['ylim'], pr['other_ylim']    # ((-1, 1), (-1, 1))
+pd.DataFrame(pr['profile']).pivot(index=['doy', 'label'], columns='variable', values='value')  # a column each
+```
+
+`pr['profile']` is what the chart and the CSV show: a row per region, variable and step of the year, with `region`,
+`variable`, `part` (the month `1`-`12`, the 16-day period `0`, `1`..., or the day `MM-DD`), `doy` (where it is drawn),
+`label` (`Jan`...), `value` and `n_years` (the years with a value). `pr` also has `units` and `scales` (of each
+variable, by its name), `ylabel` and `other_ylabel`, `ylim` and `other_ylim` (the axes used; `None`: from the data),
+`interannual`, and `rows`, the values of each year of both variables, each with its `variable`. The axes are set with
+`ylim=(0, 0.8)` and `other_ylim=(-0.2, 1)`; with a single variable (`interannual` without `other_variable`), there is
+one axis.
 
 ## 5. Map
 
@@ -613,7 +640,7 @@ other uses with geemap or the Code Editor.
 | `community_themes(lang)`, `community_datasets(theme, text, kind, limit)` | Themes and datasets of the GEE Community Catalog (without Earth Engine) | lists |
 | `find_protected_areas(text, designation=None)` | Protected areas of WDPA by name (`designation='ramsar'`: only Ramsar sites) | list |
 | `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code | list |
-| `time_series(region, variable, sensor, start, end, step, metric, stat, ...)` | Time series | `rows`, `csv`, `chart`, `scale`, `unit`, `title` |
+| `time_series(region, variable, sensor, start, end, step, metric, stat, ..., doy, interannual, other_variable, other_sensor, ylim, other_ylim)` | Time series; with `doy`, by the days of the year: a line per year or, with `interannual` or `other_variable`, the seasonal profile of one or two variables, on two y axes | `rows`, `csv`, `chart`, `scale`, `unit`, `title`; with the profile, also `profile`, `variables`, `units`, `ylim`, `other_ylim` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Map tiles | `url`, `min`, `max`, `palette`, `bounds`, `thumbnail` (`None`, and the reason in `thumbnail_error`, if Earth Engine cannot make the PNG preview in 5 minutes: the tiles are the map) |
 | `rgb_map(...)`, `has_rgb(variable, sensor)` | Tiles of the true colour of the same images and pixels as `map_layer`; whether a variable has it | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` or `False` |
 | `thumbnail(...)` | Preview of the map | PNG (bytes) |

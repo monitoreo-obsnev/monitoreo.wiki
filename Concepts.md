@@ -775,7 +775,80 @@ the hottest. The newest year is the darkest and thickest line, as the day-of-yea
 has the **year** and the **day of the year** (1-366) of the first day of each step. It needs a step shorter than a
 year (16 days, a month or a day with images). Each line is a calendar year, so a season that crosses the new year (the
 snow of October to May) is split between two lines. With several polygons, the PNG draws the first four, a panel each,
-and the Earth Engine app a chart for each; the CSV has them all.
+and the Earth Engine app a chart for each; the CSV has them all. The y axis goes from the data, or from `ylim` (its
+minimum and maximum, e.g. `ylim=(-1, 1)`). To sum up the years in a single line, see the
+[seasonal profile](#seasonal-profile-of-one-or-two-variables).
+
+### Seasonal profile of one or two variables
+
+The lines of the years compare them; the **seasonal profile** sums them up: **a line per variable**, the course of a
+typical year. For each step of the year (each month, each 16-day period or each calendar day), the values of that step
+in the years of the period are reduced with a **metric between the years** (`interannual`, with `doy`): e.g. the
+median NDVI of each month of 2018-2024 is, for January, the median of the 7 values of January, one per year, and so on
+for each month. You choose the metric:
+
+- `mean`, `median`, `min`, `max` and the percentiles `pN` (`p25`, `p75`...; with linear interpolation between the two
+  closest years, as `numpy.percentile`): the typical year, or its range (minimum and maximum, p25 and p75).
+- `std`, the **sample** standard deviation of the years (divided by n − 1, whereas the other `std` of MonitorEO, those
+  of Earth Engine, are of the population, divided by n; it needs 2 years), and `cv`, the coefficient of variation,
+  100 × std / |mean|, in % (it needs 2 years and a mean other than 0): how much each step of the year changes from year
+  to year (see [Standard deviation and coefficient of variation](#standard-deviation-and-coefficient-of-variation)).
+
+So a profile reduces three times: `metric`, the images of each step on each pixel; `stat`, the pixels of the region;
+and `interannual`, the years. `metric='mean', stat='mean', interannual='median'` is, for each month, the median over
+the years of the spatial mean of the monthly mean.
+
+**The step of the year** is what the years share:
+
+- monthly (`step='monthly'`): the month, 1 to 12;
+- 16 days (`step='16-day'`): the number of the 16-day period from 1 January (0 is 1-16 January, 1 is 17 January to
+  1 February...), or from the first day of the season if there is one;
+- daily (`step='daily'`, the days with images): the calendar day (`MM-DD`), with the years that have images that day.
+
+Each step is drawn on the day of the year (1-366) of its first day (`doy`: the median of those days in the years, as
+a leap year moves them by one day), with its name (`label`: `Jan` to `Dec`, or a day such as `Jan 17`). `n_years` says
+how many years had a value in that step: the value of a few years says less of a typical year. A step without a value
+in any year stays, empty, with `n_years` 0. The x axis goes from January to December, so a season that crosses the new
+year (the snow of October to May) starts on the right of the chart and ends on its left.
+
+**Two variables, two y axes.** `other_variable` (and `other_sensor`, by default the sensor of the first one) adds a
+second variable of the catalog on the **right axis**: e.g. the NDSI and the NDVI, to see when the snow goes and the
+vegetation greens. It is computed exactly as the first one: the same region, period, season, step, metric, statistic,
+pixel filters (`quality`), conditions of the study area (`where`) and rule for the pixel size (each variable with its
+own pixel: `scale_m` in the CSV), with the rules of its catalog entry (the SCF and the CF only take the metric `mean`).
+It is a variable of the catalog with dates: not a fixed layer, nor data of Earth Engine by its ID (the first variable
+can be one). With `other_variable` and no `interannual`, the metric between the years is the median. In the chart the
+first variable is the blue line, on the left axis, and the other one the red line, on the right axis, each axis label
+in the colour of its line, with both names in the legend.
+
+The pixel filters are the same for both variables: with the NDSI and the NDVI, `quality={'snow': 'auto'}` keeps the
+snow in the NDSI, which measures it, and removes it from the NDVI (see [Per-pixel filters](#per-pixel-filters)).
+
+**The y axes**: `ylim` and `other_ylim`, the minimum and maximum of the left and right axes. By default, in the
+profile, **from −1 to 1** for the spectral indices of the catalog whose values go from −1 to 1 (NDVI, EVI, NDSI, NDWI,
+LSWI, NBR and NDCI): their whole range, the same in every chart; and from the data for the other variables, and for
+the indices with a metric that changes their scale (`std`, `cv`, `count` or `sum`, as the metric of each step, the
+statistic of the region or the metric between the years). The NDSI of MODIS is not from −1 to 1: MOD10A1 and MYD10A1
+give the NDSI snow cover, **from 0 to 100** (see [NDSI](#ndsi-normalized-difference-snow-index)), so its axis goes
+from the data.
+
+**What it gives**: the chart (the PNG, a panel for each of the first four polygons; the Earth Engine app, a chart for
+each) and the CSV of the profile (what the chart shows), a row per polygon, variable and step of the year: `region`,
+`variable` (its name and sensor, e.g. `NDVI Sentinel-2`), `part` (the step of the year: `1`-`12`, `0`, `1`... or
+`MM-DD`), `doy`, `label`, `value`, `n_years`, and how it was computed: `sensor`, `step`, `metric`, `stat`,
+`interannual`, `unit` (that of the variable of the row, in UDUNITS) and `scale_m`. The values of each year stay in the
+result (`rows` in Python, each with its `variable` when there are two). It needs a step shorter than a year, and it
+cites the references of both variables.
+
+```python
+# The median of the years of the monthly NDSI (left axis) and NDVI (right axis) of Sentinel-2 in the Sierra Nevada
+# National Park, 2018-2024: when the snow goes and the vegetation greens
+mo.time_series({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
+               interannual='median', other_variable='NDVI', quality={'snow': 'auto'}, chart='ndsi_ndvi.png')
+# How much the NDVI of each month changes from year to year (coefficient of variation between the years, in %)
+mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2018-01-01', '2024-12-31', step='monthly', doy=True,
+               interannual='cv')
+```
 
 ## Maps: aggregation over time
 

@@ -59,12 +59,6 @@ monitoreo series NDVI --sensor Modis --region '{"wdpa_id": 389012}' --start 2023
     --step monthly --csv ndvi_donana.csv --png ndvi_donana.png
 ```
 
-With `--doy`, the chart has a line per year over the days of the year:
-
-```bash
-monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 --step 16-day --doy --png snow.png
-```
-
 ```
 region  date        value   n_pixels  n_images
 Doñana  2023-01-01  0.508   4082      2
@@ -81,6 +75,31 @@ Options: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (in time:
 `cv`, `p95`...), `--stat` (over the region: `mean`, `median`, `min`, `max`, `std`, `cv` or `pN`; `cv`, the coefficient
 of variation in %, see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)), `--scale` (pixel in
 metres), `--csv` and `--png`.
+
+With `--doy`, the chart has a line per year over the days of the year:
+
+```bash
+monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 --step 16-day --doy --png snow.png
+```
+
+With `--doy` and `--interannual` (the metric between the years of each step of the year: `mean`, `median`, `min`,
+`max`, `std`, `cv` or `pN`) or `--other-variable` (a second variable of the catalog, on the right axis; its sensor,
+`--other-sensor`, by default that of `--sensor`), the **seasonal profile** instead, a line per variable (see
+[Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). `--ylim` and `--other-ylim` give the minimum and the
+maximum of the left and right axes (by default, from −1 to 1 for the spectral indices, else from the data). The median
+of the years of the monthly NDSI of MODIS (from 0 to 100, so its axis goes from the data) and of its NDVI, from 2018 to
+2024:
+
+```bash
+monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2018-01-01 --end 2024-12-31 \
+    --step monthly --doy --interannual median --other-variable NDVI --csv ndsi_ndvi.csv --png ndsi_ndvi.png
+monitoreo series NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2018-01-01 --end 2024-12-31 \
+    --step monthly --doy --interannual p25 --ylim -0.2 0.8          # the percentile 25 of the years, one axis
+```
+
+It prints the profile, what the chart and the CSV have (a row per region, variable and step of the year: `part`, `doy`,
+`label`, `value` and `n_years`, the years with a value), and then its title with the pixel size, the unit and the y
+axis of each variable. The axes are also written with commas: `--ylim=-1,1`.
 
 Only the pixels above 1,500 m (`--where`, also in `image`, `trend` and `compare`; see
 [Concepts](Concepts#filtering-the-study-area)):

@@ -132,6 +132,26 @@ snow <- mo_time_series(mo_wdpa(389011), "NDSI", "Modis", "2019-01-01", "2024-12-
 mo_plot(snow)
 ```
 
+With `doy = TRUE` and `interannual` (the metric between the years of each step of the year: `"mean"`, `"median"`,
+`"min"`, `"max"`, `"std"`, `"cv"` or `"pN"`) or `other_variable` (a second variable of the catalog, on the right axis,
+with `other_sensor`, by default `sensor`), the result is the **seasonal profile** instead, a line per variable (see
+[Concepts](Concepts#seasonal-profile-of-one-or-two-variables)): a `data.frame` with a row per region, variable and
+step of the year (region, variable, part, doy, label, value and n_years). `ylim` and `other_ylim` (`c(min, max)`) are
+the left and right axes, by default from -1 to 1 for the spectral indices:
+
+```r
+p <- mo_time_series(sn, "NDSI", "Sentinel-2", "2018-01-01", "2024-12-31", step = "monthly", doy = TRUE,
+                    interannual = "median", other_variable = "NDVI", quality = list(snow = "auto"))
+mo_plot(p)                   # the NDSI on the left axis (blue), the NDVI on the right one (red)
+attr(p, "variables")         # "NDSI Sentinel-2" "NDVI Sentinel-2"
+attr(p, "ylim")              # -1 1
+head(attr(p, "rows"))        # the values of each year, of both variables
+```
+
+Its attributes are also `units`, `scales`, `interannual`, `ylabel`, `other_ylabel`, `other_ylim`, `title`, `csv`,
+`references` and `credits` (those of both variables). `mo_plot()` draws the right axis with `ggplot2::sec_axis()` (or,
+without ggplot2, with base graphics: `par(new = TRUE)` and `axis(4)`).
+
 More examples:
 
 ```r
@@ -425,7 +445,7 @@ the variables of the catalog.
 | `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
 | `mo_admin_units()` | Search administrative units of FAO GAUL 2025 |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions |
-| `mo_time_series()`, `mo_plot()` | Time series and its chart |
+| `mo_time_series()`, `mo_plot()` | Time series and its chart (with `doy`, a line per year, or the seasonal profile of one or two variables on two y axes) |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Maps: tiles, leaflet (one or several maps) and rgee (with `rgb = TRUE`, the true colour) |
 | `mo_rgb_map()`, `mo_download_rgb()` | True colour of the images of a map: tiles and GeoTIFF ([more](Concepts#true-colour-rgb-of-the-images)) |
 | `mo_region_stats()` | Statistics of a map by polygon |

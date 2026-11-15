@@ -71,6 +71,15 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
   the year** (una línea por año, para comparar los años: un gráfico por cada polígono, y el año y el día del año en el
   CSV) y **Compute the time series**. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
+  - Con **A line per year, over the days of the year** marcado, **Metric between years** (métrica entre años: **A line
+    per year**, o una métrica: media, mediana, mínimo, máximo, percentiles, desviación típica o coeficiente de
+    variación) y **Other index (right axis)** (otro índice en el eje derecho: **None**, u otra variable del catálogo con
+    fechas, p. ej. el NDVI con el NDSI) hacen en cambio el **perfil estacional**: una línea por variable sobre los días
+    del año, para cada paso del año la métrica entre años de sus valores (la mediana, si solo se elige el otro índice),
+    el otro índice calculado como el primero (región, periodo, temporada, paso, métricas, filtros por píxel) en un eje
+    a la derecha, cada eje del color de su línea y de −1 a 1 para los índices espectrales (no el NDSI de MODIS, de 0 a
+    100); un gráfico por cada polígono, y el CSV del perfil (una fila por polígono, variable y paso del año, con
+    `n_years`, los años con valor). Ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables).
 - Las métricas (del mapa, de cada paso y entre años) y el estadístico de la región son, para cualquier variable, la
   media, mediana, mínimo, máximo, percentiles, desviación típica y **Coeficiente de variación (%)** (100 × desviación
   típica / media; ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)); la severidad del RBR y el

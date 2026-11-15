@@ -131,6 +131,26 @@ nieve <- mo_time_series(mo_wdpa(389011), "NDSI", "Modis", "2019-01-01", "2024-12
 mo_plot(nieve)
 ```
 
+Con `doy = TRUE` e `interannual` (la métrica entre años de cada paso del año: `"mean"`, `"median"`, `"min"`, `"max"`,
+`"std"`, `"cv"` o `"pN"`) u `other_variable` (una segunda variable del catálogo, en el eje derecho, con
+`other_sensor`, por defecto `sensor`), el resultado es en cambio el **perfil estacional**, una línea por variable (ver
+[Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)): un `data.frame` con una fila por región, variable y
+paso del año (region, variable, part, doy, label, value y n_years). `ylim` y `other_ylim` (`c(min, max)`) son el eje
+izquierdo y el derecho, por defecto de -1 a 1 para los índices espectrales:
+
+```r
+p <- mo_time_series(sn, "NDSI", "Sentinel-2", "2018-01-01", "2024-12-31", step = "monthly", doy = TRUE,
+                    interannual = "median", other_variable = "NDVI", quality = list(snow = "auto"))
+mo_plot(p)                   # el NDSI en el eje izquierdo (azul), el NDVI en el derecho (rojo)
+attr(p, "variables")         # "NDSI Sentinel-2" "NDVI Sentinel-2"
+attr(p, "ylim")              # -1 1
+head(attr(p, "rows"))        # los valores de cada año, de las dos variables
+```
+
+Sus atributos son también `units`, `scales`, `interannual`, `ylabel`, `other_ylabel`, `other_ylim`, `title`, `csv`,
+`references` y `credits` (los de las dos variables). `mo_plot()` dibuja el eje derecho con `ggplot2::sec_axis()` (o,
+sin ggplot2, con los gráficos base: `par(new = TRUE)` y `axis(4)`).
+
 Más ejemplos:
 
 ```r
@@ -427,7 +447,7 @@ que no está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA (`designation = "ramsar"`: solo sitios Ramsar) |
 | `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025 |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones |
-| `mo_time_series()`, `mo_plot()` | Serie temporal y su gráfica |
+| `mo_time_series()`, `mo_plot()` | Serie temporal y su gráfica (con `doy`, una línea por año, o el perfil estacional de una o dos variables en dos ejes y) |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet (uno o varios mapas) y rgee (con `rgb = TRUE`, el color verdadero) |
 | `mo_rgb_map()`, `mo_download_rgb()` | Color verdadero de las imágenes de un mapa: teselas y GeoTIFF ([más](Conceptos#color-verdadero-rgb-de-las-imágenes)) |
 | `mo_region_stats()` | Estadísticas de un mapa por polígono |
