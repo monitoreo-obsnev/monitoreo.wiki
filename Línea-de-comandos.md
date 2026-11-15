@@ -17,6 +17,14 @@ monitoreo series --help                     # opciones de una orden
 
 Las regiones se escriben como JSON entre comillas simples (ver [Conceptos](Conceptos#regiones)):
 `'{"wdpa_id": 389012}'`, `'{"bbox": [-6.6, 36.8, -6.2, 37.2]}'`, `'{"file": "zonas.gpkg", "name_field": "nombre"}'`.
+Un bioma de RESOLVE 2017 es `'{"biome_id": 12}'` (de 1 a 14, o 99, Roca y hielo; `monitoreo classes BIOME` los lista)
+o `'{"biome_at": [-3.3, 37.1]}'`, el de un punto ([Conceptos](Conceptos#biomas)), y cualquier región admite `"within"`,
+otra región, para quedarse solo con su parte dentro de ella
+([Conceptos](Conceptos#una-región-dentro-de-otra-within)): el bioma mediterráneo en España es
+`'{"biome_id": 12, "within": {"country": "ESP"}}'`. Un bioma entero abarca continentes (sus estadísticas y rejillas van
+en EPSG:6933, ver [Conceptos](Conceptos#proyección-de-los-cálculos)): dalo dentro de una región, o calcula con MODIS o
+el clima con un paso anual; para los píxeles de un bioma en un país, mejor el país con `--where` sobre las clases de
+`BIOME` (abajo) o `--zones` de `BIOME`.
 
 Escribe las opciones enteras (`--csv`, `--temporal`): algunas abreviaturas que antes funcionaban, como `--c` o `--te`,
 ahora también podrían ser `--collection` o `--terrain`, y la orden se para con `ambiguous option`.
@@ -33,6 +41,51 @@ ref  variable  sensor   collection  resolution_m  unit        name
 5    NDSI      Landsat  LANDSAT     30            [unitless]  Normalized Difference Snow Index
 9    NDWI      Landsat  LANDSAT     30            [unitless]  Normalized Difference Water Index
 ...
+```
+
+`--theme` deja las de un tema (`vegetation`, `water`, `snow`, `fire`, `energy`, `atmosphere`, `climate`, `terrain` o
+`ecosystems`). Las capas fijas del relieve son la elevación y la pendiente del DEM de Copernicus y el índice topográfico
+de humedad de MERIT Hydro (`TWI`, sensor `MERIT Hydro`, 90 m; ver
+[Conceptos](Conceptos#twi-índice-topográfico-de-humedad)); las de los ecosistemas, las ecorregiones y los biomas de
+RESOLVE 2017, capas categóricas cuyos valores son códigos de clases (ver
+[Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)):
+
+```bash
+monitoreo list --theme terrain
+monitoreo list --theme ecosystems
+```
+
+```
+ref  variable   sensor       collection                   resolution_m  unit        name
+106  ELEVATION  Copernicus   COPERNICUS/DEM/GLO30_2024_1  30            [m]         Elevation
+107  SLOPE      Copernicus   COPERNICUS/DEM/GLO30_2024_1  30            [°]         Slope
+148  TWI        MERIT Hydro  MERIT/Hydro/v1_0_1           90            [unitless]  Topographic wetness index
+
+ref  variable   sensor   collection               resolution_m  unit     name
+149  ECOREGION  RESOLVE  RESOLVE/ECOREGIONS/2017  1000          [class]  Ecoregion
+150  BIOME      RESOLVE  RESOLVE/ECOREGIONS/2017  1000          [class]  Biome
+```
+
+`monitoreo classes` da las clases de una capa categórica (`ECOREGION` o `BIOME`; `--sensor` es `RESOLVE` por defecto),
+sin Earth Engine: su código (el que va en `classes` o `exclude` de `--where` y en `classes` de `--zones`), su nombre, su
+color y, en las ecorregiones, su bioma (`group`, `group_name`). `--text` deja las que tienen esas palabras al principio
+de una palabra de su código, nombre o bioma (con o sin tildes: `Iberian` no da las de Siberia), `--limit` da como mucho
+ese número y `--lang es`, los nombres de los biomas en español:
+
+```bash
+monitoreo classes BIOME --lang es
+monitoreo classes ECOREGION --text Iberian
+```
+
+```
+code  name                                                              colour  group  group_name
+792   Iberian conifer forests                                           cd8966  12     Mediterranean Forests, Woodlands & Scrub
+793   Iberian sclerophyllous and semi-deciduous forests                 e54c00  12     Mediterranean Forests, Woodlands & Scrub
+800   Northwest Iberian montane forests                                 d49e54  12     Mediterranean Forests, Woodlands & Scrub
+803   Southeast Iberian shrubs and woodlands                            c63901  12     Mediterranean Forests, Woodlands & Scrub
+805   Southwest Iberian Mediterranean sclerophyllous and mixed forests  a80000  12     Mediterranean Forests, Woodlands & Scrub
+
+5 classes | e.g. --where '[{"variable": "ECOREGION", "sensor": "RESOLVE", "classes": [792]}]' or --zones '{"variable": "ECOREGION", "sensor": "RESOLVE"}'
 ```
 
 ```bash
@@ -118,6 +171,18 @@ monitoreo series NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start
   --step annual --where '[{"landcover": "CORINE", "year": 2018, "exclude": ["water", "built"]}]'
 ```
 
+Solo en los fondos de valle húmedos (el índice topográfico de humedad, una capa fija como la elevación, de 10 o más), y
+solo en el bioma mediterráneo de España: una condición sobre una capa categórica (`ECOREGION`, `BIOME`) no lleva `min`
+ni `max`, sino `classes`, los códigos de las clases que se guardan, o `exclude`, los de las que se quitan
+(`monitoreo classes` los da); un píxel se guarda si las clases guardadas cubren la mitad de él o más:
+
+```bash
+monitoreo series NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2015-01-01 --end 2024-12-31 \
+  --step annual --where '[{"variable": "TWI", "sensor": "MERIT Hydro", "min": 10}]'
+monitoreo series NDVI --sensor Modis --region '{"country": "ESP"}' --start 2015-01-01 --end 2024-12-31 \
+  --step annual --where '[{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}]'
+```
+
 ## Mapa en GeoTIFF
 
 La mediana del NDVI de Sentinel-2 del verano de 2023 en un círculo de 1,5 km de radio en Sierra Nevada, a la
@@ -135,7 +200,23 @@ ndvi_verano.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 
 Opciones: `--metric` (`median` por defecto), `--temporal` y `--interannual` (la métrica de cada año y después entre
 años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros), `--out` y `--rgb`
 (abajo). Es `download_image` de [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes,
-mejor exportadas a Google Drive.
+mejor exportadas a Google Drive. La rejilla va en la zona UTM del centro de la región o, si la región abarca más de 40°
+de longitud, en EPSG:6933, de igual área (ver
+[Conceptos](Conceptos#proyección-de-los-cálculos)).
+
+Las capas fijas no llevan `--start` ni `--end`: el índice topográfico de humedad en el parque, y los biomas de una
+provincia. El GeoTIFF de una capa categórica (`ECOREGION`, `BIOME`) tiene en su banda los **códigos de las clases** (en
+píxeles más del doble de grandes que su píxel de 1 km, la clase mayoritaria), y la línea que se imprime dice cuántas
+clases hay en el fichero y las diez primeras; su README y sus metadatos (`classes`) dan el nombre de cada código:
+
+```bash
+monitoreo image TWI --sensor "MERIT Hydro" --region '{"wdpa_id": 389011}' --out twi.tif
+monitoreo image BIOME --sensor RESOLVE --region '{"admin2": 141938}' --out biomas.tif
+```
+
+```
+biomas.tif: <nombre> | <ancho> x <alto> pixels of 1000 m | <n> classes: 12 Mediterranean Forests, Woodlands & Scrub; ...
+```
 
 **Color verdadero.** `--rgb FICHERO` escribe el color verdadero de las mismas imágenes y píxeles: un GeoTIFF con las
 bandas `red`, `green` y `blue` (reflectancia de superficie en float32, NoData −9999), con la misma métrica (ver
@@ -193,6 +274,15 @@ También de las capas fijas, sin fechas:
 monitoreo stats PRECIP --sensor TerraClimate --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2020-12-31 \
     --metric sum --temporal annual --interannual cv --stats mean,median,p90
 monitoreo stats ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}'
+monitoreo stats TWI --sensor "MERIT Hydro" --region '{"wdpa_id": 389011}'
+```
+
+Una capa categórica (`ECOREGION`, `BIOME`) tiene códigos de clases, no cantidades: su estadístico es la **clase
+mayoritaria** (`--stats mode`, por defecto, y `count`, los píxeles), con su código y su nombre (`mode_label`); cualquier
+otro da un error que dice que se use `monitoreo areas` para la superficie de cada clase:
+
+```bash
+monitoreo stats BIOME --sensor RESOLVE --region '{"wdpa_id": 389011}'
 ```
 
 Es `region_stats` de [Python](Python#6-estadísticas-de-un-mapa-por-polígono).
@@ -206,7 +296,12 @@ monitoreo areas --region '{"wdpa_id": 389011}' --landcover CORINE --year 2018 --
 monitoreo areas --region '{"wdpa_id": 389011}' --landcover CORINE --year 2006 --other-year 2018 --png sankey.png
 monitoreo areas ELEVATION --sensor Copernicus --region '{"wdpa_id": 389011}' --breaks 1500,2000,2500,3000
 monitoreo areas NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 --trend
+monitoreo areas ECOREGION --sensor RESOLVE --region '{"wdpa_id": 389011}' --csv ecorregiones.csv --png ecorregiones.png
 ```
+
+Con una capa categórica (`ECOREGION` o `BIOME`, sensor `RESOLVE`) y sin `--breaks` ni `--trend`, sus propias clases con
+superficie en la región, cada una con su color en el gráfico: las ecorregiones con su bioma (`group_label` en la tabla;
+`group` y `group_label` en el CSV). `--breaks` o `--trend` con ella dan un error: sus clases son las suyas.
 
 ## Gradientes: franjas de altitud y perfiles
 
@@ -218,6 +313,17 @@ monitoreo stats NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023-
   --csv bands.csv --png bands.png
 monitoreo transect LST --sensor Modis --line '[[-3.60, 37.15], [-3.45, 37.10], [-3.39, 37.06]]' \
   --start 2023-07-01 --end 2023-08-31 --png profile.png
+```
+
+Las franjas también pueden ser las del índice topográfico de humedad
+(`--zones '{"variable": "TWI", "sensor": "MERIT Hydro", "breaks": [8, 12]}'`) o, sin `breaks`, las **clases de una capa
+categórica**: el NDVI de cada bioma de España, una fila por bioma con píxeles en cada polígono (`zone`, su código, y
+`zone_label`, su código y nombre; con `"classes"`, solo esas). Una capa categórica como variable da la clase mayoritaria
+de cada zona, sin gráfico. `transect` no admite una capa categórica (la media de códigos de clases no es una clase):
+
+```bash
+monitoreo stats NDVI --sensor Modis --region '{"country": "ESP"}' --start 2023-06-01 --end 2023-08-31 \
+  --stats p25,p50,p75 --zones '{"variable": "BIOME", "sensor": "RESOLVE"}' --csv biomas.csv --png biomas.png
 ```
 
 ## Tendencias y comparación de periodos
@@ -334,11 +440,14 @@ monitoreo series NDVI --sensor Sentinel-2 --region '{"file": "perimetro.gpkg", "
 `series`, `image`, `trend` y `compare` calculan también cualquier imagen o colección de imágenes de Earth Engine por su
 ID, en lugar de una variable del catálogo (ver [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)): sin `VARIABLE`
 ni `--sensor`, con `--collection ID` (imágenes con fechas) o, en `image`, `--image ID` (una imagen fija, o una colección
-de teselas sin fechas), y `--band`; si hace falta, `--band-scale`, `--band-offset` y `--unit` (en UDUNITS), y en `image`
-con `--image`, `--terrain slope` o `aspect` (en grados: su unidad es `degree`, así que no indiques `--unit`, o indica
-`--unit degree`). O una variable con `--sensor`, o un ID con `--band` (`--collection` o `--image`, no los dos): si no,
-la orden se para antes de Earth Engine, con su uso y una línea `error:` que dice qué falta; también con un ID dado como
-`VARIABLE`, aunque lleve `--sensor` (`monitoreo info ID` dice que se use `monitoreo asset ID`). Los errores en los datos
+de teselas sin fechas), y `--band` (una banda, o varias separadas por comas con `--band-reducer`, abajo); si hace falta,
+`--band-scale`, `--band-offset` y `--unit` (en UDUNITS), y en `image` con `--image` y una banda, `--terrain slope` o
+`aspect` (en grados: su unidad es `degree`, así que no indiques `--unit`, o indica `--unit degree`). `stats`, `areas`,
+`figure` y `transect` también los admiten. O una variable con `--sensor`, o un ID con `--band` (`--collection` o
+`--image`, no los dos): si no, la orden se para antes de Earth Engine, con su uso y una línea `error:` que dice qué
+falta; también con un ID dado como `VARIABLE`, aunque lleve `--sensor` (`monitoreo info ID` dice que se use
+`monitoreo asset ID`), y con unas bandas que no se pueden combinar (varias sin `--band-reducer`, `--band-reducer` con
+una sola, una banda repetida o `--terrain` con varias), con las mismas palabras que en Python. Los errores en los datos
 (un ID que esta cuenta no puede leer, una imagen o una colección de teselas sin fechas dada con `--collection`, una
 unidad que no está en UDUNITS) terminan con una línea `ERROR:`; cuando los datos se tienen que dar como imagen, añade
 cómo (en `image`, `--image ID` en lugar de `--collection`; en `series`, `trend` y `compare`,
@@ -368,6 +477,31 @@ La temperatura media anual de WorldClim (1960-1990), una imagen fija guardada en
 ```bash
 monitoreo image --image WORLDCLIM/V1/BIO --band bio01 --band-scale 0.1 --unit degC \
     --region '{"wdpa_id": 389011}' --out bio01.tif
+```
+
+**Varias bandas en un valor.** Con varias bandas en `--band`, separadas por comas, `--band-reducer sum` o `mean` las
+combina en un valor en cada píxel: su suma o su media (ver [Conceptos](Conceptos#varias-bandas-su-suma-o-su-media)).
+Cada banda se multiplica por `--band-scale` y se le suma `--band-offset`, y después se combinan, solo en los píxeles con
+datos en todas ellas y sobre los píxeles de la primera; con una colección, solo cuentan sus imágenes con todas las
+bandas. `--unit` es la de cada banda, y por tanto la de su suma o su media: una suma de bandas no pasa de una tasa a un
+total (la métrica `sum` en el tiempo sí). La evapotranspiración potencial de TerraClimate, la real (`aet`) más el déficit
+hídrico climático (`def`), guardadas en décimas de mm, y su total de cada año (la métrica `sum`, en mm); y la media de la
+temperatura máxima del mes más cálido y la mínima del más frío de WorldClim:
+
+```bash
+monitoreo series --collection IDAHO_EPSCOR/TERRACLIMATE --band aet,def --band-reducer sum --band-scale 0.1 \
+    --unit "mm month-1" --region '{"wdpa_id": 389011}' --start 1991-01-01 --end 2020-12-31 --step annual --metric sum
+monitoreo stats --image WORLDCLIM/V1/BIO --band bio05,bio06 --band-reducer mean --band-scale 0.1 --unit degC \
+    --region '{"wdpa_id": 389011}'
+```
+
+Los resultados nombran el reductor y las bandas (*IDAHO_EPSCOR/TERRACLIMATE sum of aet, def*), sus ficheros también
+(`TERRACLIMATE_sum_aet_def`; con más de tres bandas, el reductor, cuántas y la primera y la última, como `sum12_jan-dec`),
+y su README dice *the sum of the bands aet and def on each pixel; values × 0.1 + 0 (each band, before the sum)*.
+`--band aet,def` sin `--band-reducer` se para antes de Earth Engine:
+
+```
+monitoreo series: error: IDAHO_EPSCOR/TERRACLIMATE: give band_reducer, 'sum' or 'mean', to combine its 2 bands (aet, def) into one value on each pixel
 ```
 
 **Catálogo de la comunidad de GEE.** `monitoreo community` lista sus conjuntos de datos de la copia de su índice que
@@ -402,11 +536,12 @@ La pendiente está en grados (unidad `degree`), sea cual sea la unidad de la ban
 `--unit m` da un error.
 
 `monitoreo list --theme community` (o `earth_engine`) no tiene variables del catálogo: dice qué órdenes y opciones
-calculan esos datos (`monitoreo community`, `monitoreo asset`, `--collection`, `--image` y `--band`).
+calculan esos datos (`monitoreo community`, `monitoreo asset`, `--collection`, `--image`, `--band` y
+`--band-reducer`).
 
 `--rgb` y `burn` son solo para las variables del catálogo (en `burn`, `--collection` solo elige la de MODIS del
 RdNBR: Terra o Aqua). Los errores (un ID que esta cuenta no puede leer, una imagen
-dada con `--collection`, sin `--band`, una unidad que no está en UDUNITS) se explican en
+dada con `--collection`, sin `--band`, varias bandas sin `--band-reducer`, una unidad que no está en UDUNITS) se explican en
 [Problemas frecuentes](Problemas-frecuentes#datos).
 
 

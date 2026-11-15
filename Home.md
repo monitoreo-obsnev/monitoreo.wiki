@@ -37,7 +37,8 @@ servidor propio ni coste para el uso no comercial.
 
 ## Qué se puede hacer
 
-Sobre un área protegida, una ecorregión, un rectángulo, un punto o tus propias capas, con las variables de satélite
+Sobre un área protegida, una ecorregión, un bioma (entero o su parte en otra región, p. ej. un país), un rectángulo, un
+punto o tus propias capas, con las variables de satélite
 del catálogo de MonitorEO (NDVI, EVI, LAI, NDWI, LSWI, NDSI, clorofila, temperatura de superficie,
 evapotranspiración, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
 
@@ -48,10 +49,14 @@ evapotranspiración, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
 
 Y además: la severidad de los incendios (dNBR con las clases del USGS, RBR, o RdNBR con las clases de Miller y Thode,
 2007, también con MODIS), estadísticas de un mapa en cada polígono, descargas de GeoTIFF (una variable o una receta de varias en
-rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a Google Drive.
+rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a Google Drive. Con el relieve (elevación,
+pendiente e índice topográfico de humedad), el clima y las **ecorregiones y los biomas de RESOLVE 2017**: sus mapas con
+la leyenda de sus clases, la superficie de cada clase, una variable en cada ecorregión o bioma y solo los píxeles de
+algunos ([Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)).
 
 No solo las variables del catálogo: los mapas, las series temporales, las tendencias y las comparaciones funcionan
-también con **cualquier imagen o colección de Earth Engine indicada por su ID** (una imagen sin fechas, solo mapas), del
+también con **cualquier imagen o colección de Earth Engine indicada por su ID** (una imagen sin fechas, solo mapas; una
+banda, o varias sumadas o promediadas en cada píxel), del
 catálogo de datos de Earth Engine o del **catálogo de la comunidad de GEE**, cuyos conjuntos de datos listan por temas
 todas las herramientas ([Datos de Earth Engine por su ID](Conceptos#datos-de-earth-engine-por-su-id)).
 

@@ -164,6 +164,22 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   siguientes dentro de él."* (`burn_severity` con `perimeter: true`, que escribe un GeoPackage; después `time_series`
   con la región `{"file": <perimeter>, "name_field": "region"}`:
   [Conceptos](Conceptos#perímetro-de-la-superficie-quemada))
+- *"Índice topográfico de humedad del Parque Nacional de Sierra Nevada, y el NDVI de MODIS solo en sus fondos de valle
+  húmedos."* (`region_stats` con `variable: "TWI"`, `sensor: "MERIT Hydro"`, sin fechas; después `time_series` con
+  `where` `[{"variable": "TWI", "sensor": "MERIT Hydro", "min": 10}]`:
+  [Conceptos](Conceptos#twi-índice-topográfico-de-humedad))
+- *"Mapa de los biomas de Andalucía."* (`map_layer` con `variable: "BIOME"`, `sensor: "RESOLVE"`, región
+  `{"admin1": 3880}`: la leyenda de las clases de la región en `classes`, en lugar de una escala de colores:
+  [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas))
+- *"Hectáreas de cada ecorregión del Parque Nacional de Sierra Nevada."* (`area_by_class` con `variable: "ECOREGION"`,
+  `sensor: "RESOLVE"`, sin `breaks` ni `trend`: cada ecorregión con su bioma, y en `by_group` las hectáreas de cada
+  bioma)
+- *"NDVI de cada bioma de España con MODIS en el verano de 2023."* (`region_stats` con `zones`
+  `{"variable": "BIOME", "sensor": "RESOLVE"}`, sin `breaks`)
+- *"NDVI anual de MODIS desde 2015 solo en el bioma mediterráneo de España."* (`time_series` con la región
+  `{"country": "ESP"}` y `where` `[{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}]`; o, con la región
+  `{"biome_id": 12, "within": {"country": "ESP"}}`, el contorno del bioma dentro de España:
+  [Conceptos](Conceptos#biomas))
 - *"Exporta a mi Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada a 10 m"* y después *"¿Ha
   terminado?"* (`export_image_to_drive`, `task_status`)
 - *"Prepara las variables de entrada de un modelo: NDVI p5 y p95 de Sentinel-2 y LST máxima anual de MODIS de 2021 a
@@ -174,8 +190,9 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 
 Además de las variables del catálogo, las herramientas que calculan aceptan cualquier imagen o colección de imágenes de
 Earth Engine por su ID, en lugar de `variable` y `sensor`: `collection` (imágenes con fechas) o `image` (una imagen
-fija, o una colección de teselas sin fechas), con `band` y, si hace falta, `band_scale`, `band_offset`, `unit` (en
-UDUNITS) y, con `image`, `terrain` (ver [Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). El asistente lee
+fija, o una colección de teselas sin fechas), con `band` (una banda, o varias con `band_reducer`) y, si hace falta,
+`band_scale`, `band_offset`, `unit` (en UDUNITS) y, con `image` y una banda, `terrain` (ver
+[Conceptos](Conceptos#datos-de-earth-engine-por-su-id)). El asistente lee
 primero el ID con `describe_asset`: si es una imagen o una colección, sus bandas con su unidad y escala, sus fechas y
 cómo citarlo. Encuentra los conjuntos de datos del
 [catálogo de la comunidad de GEE](Conceptos#catálogo-de-la-comunidad-de-gee) con `community_themes` y
@@ -196,6 +213,30 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 [`describe_asset`: una imagen, cuya banda `bio01` está guardada en décimas de °C; después `region_stats` con `image`
 `WORLDCLIM/V1/BIO`, `band` `bio01`, `band_scale` 0.1 y `unit` `degC`]
 
+**Varias bandas en un valor.** `band` también es una lista de bandas (o un texto con comas, `"aet,def"`), con
+`band_reducer` `"sum"` o `"mean"`, que las combina en un valor en cada píxel: su suma o su media (ver
+[Conceptos](Conceptos#varias-bandas-su-suma-o-su-media)). Cada banda se multiplica por `band_scale` y se le suma
+`band_offset`, y después se combinan, solo en los píxeles con datos en todas ellas y sobre los píxeles de la primera.
+`unit` es la de cada banda, y por tanto la de su suma o su media: una suma de bandas no pasa de una tasa a un total (la
+métrica `sum` en el tiempo sí). Con dos bandas o más, `band_reducer` es obligatorio; con una, no se admite, y tampoco
+`terrain` con varias:
+
+> La suma de las bandas aet y def de IDAHO_EPSCOR/TERRACLIMATE en el Parque Nacional de Sierra Nevada, anual, de 1991
+> a 2020.
+
+[`describe_asset`: `aet` (evapotranspiración real) y `def` (déficit hídrico climático) en mm, guardadas en décimas;
+después `time_series` con `collection` `IDAHO_EPSCOR/TERRACLIMATE`, `band` `["aet", "def"]`, `band_reducer` `sum`,
+`band_scale` 0.1, `unit` `mm month-1`, paso anual y métrica `sum`] La evapotranspiración potencial de cada año, en `mm`.
+El título nombra el reductor y las bandas (*IDAHO_EPSCOR/TERRACLIMATE sum of aet, def*), los ficheros también
+(`TERRACLIMATE_sum_aet_def_...`; con más de tres bandas, el reductor, cuántas y la primera y la última, como
+`sum12_jan-dec`), y el README dice *the sum of the bands aet and def on each pixel; values × 0.1 + 0 (each band, before
+the sum)*.
+
+> La media de bio05 y bio06 de WORLDCLIM/V1/BIO en el Parque Nacional de Sierra Nevada.
+
+[`region_stats` con `image` `WORLDCLIM/V1/BIO`, `band` `["bio05", "bio06"]`, `band_reducer` `mean`, `band_scale` 0.1
+y `unit` `degC`: la media de la temperatura máxima del mes más cálido y la mínima del más frío]
+
 > ¿Qué modelos de elevación tiene el catálogo de la comunidad de GEE? Descarga la pendiente de FABDEM en un círculo de
 > 1,5 km alrededor de 37.13, -3.42.
 
@@ -211,6 +252,9 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
   No indiques `unit`, o indica `degree`: los `m` de un MDE, que da `describe_asset` en sus `arguments`, dan un error.
 - Un ID dado como `variable`, aunque lleve `sensor`, da un error que dice que se indique como `collection` o `image`,
   con `band`; `describe_variable` de un ID dice que se use `describe_asset`.
+- Varias bandas sin `band_reducer`, `band_reducer` con una sola banda, una banda repetida o `terrain` con varias dan un
+  error antes de Earth Engine, que dice qué hacer
+  ([Problemas frecuentes](Problemas-frecuentes#datos-de-earth-engine-por-su-id)).
 - `community_datasets` da todos los conjuntos de datos de un tema (algunos tienen más de 100), o como mucho `limit`:
   pide los que tienen unas palabras (`text`) o los de un tipo (`kind`) para acotarlos.
 - Una `image` no tiene series temporales, tendencias ni comparaciones, y ninguno de estos datos tiene filtros por píxel
@@ -237,18 +281,19 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `about` | Qué es MonitorEO-OBSNEV y quién lo financia |
 | `connect` | Conecta con otro proyecto de Earth Engine |
 | `eecu_usage` | Tus EECU gastados este mes (con la cuenta compartida, tus research EECUs; con tu cuenta, la cuota de tu proyecto) |
-| `list_variables`, `describe_variable` | Variables del catálogo y sus detalles |
+| `list_variables`, `describe_variable` | Variables del catálogo y sus detalles (`theme` también `terrain`, con el `TWI` de `MERIT Hydro`, y `ecosystems`) |
+| `list_classes` | Las clases de una capa categórica (`variable` `ECOREGION` o `BIOME`, `sensor` `RESOLVE` por defecto): su código (para `classes` o `exclude` de `where` y `classes` de `zones`), nombre, color y, en las ecorregiones, su bioma; `text` las busca por su nombre, `limit` y `lang` (`es`: los biomas en español). Sin Earth Engine |
 | `describe_asset` | Qué es una imagen o colección de Earth Engine, por su ID: imagen o colección (`collection` o `image`), sus bandas con su unidad, escala y píxel, sus fechas, su licencia y cómo citarla |
 | `find_datasets` | Búsqueda en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona (de la copia de su índice: sin Earth Engine) |
 | `community_themes`, `community_datasets` | Temas y conjuntos de datos del catálogo de la comunidad de GEE, con su ID (de la copia de su índice: sin Earth Engine) |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |
 | `time_series` | Serie temporal (tabla, CSV y gráfica); con `doy`, una línea por año sobre los días del año o, con `interannual` (la métrica entre años) u `other_variable` (una segunda variable del catálogo en el eje derecho, con `other_sensor`), el perfil estacional de una o dos variables; `ylim` y `other_ylim`, los ejes y, p. ej. `[-1, 1]` |
-| `map_layer` | Mapa: URL de teselas y vista previa; con `figure: true`, en su lugar, una figura para un informe o un artículo (PNG con retícula, barra de escala, flecha del norte, escala de colores y créditos; su ruta en `file`) |
-| `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles) |
-| `download_image` | Mapa en GeoTIFF en el ordenador |
-| `region_stats` con `zones`, `transect` | Gradientes: los estadísticos de un mapa en cada franja de altitud (`zones`: `{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000]}`), y su perfil a lo largo de una línea (`line`: `[[lon, lat], ...]`) con la elevación; cada uno con su gráfico |
-| `area_by_class` | Hectáreas y % de cada clase sobre cada polígono: de un mapa de usos del suelo de un año (`landcover`, `year`), del mapa de una variable cortado en unos valores (`breaks`) o de su tendencia en cada píxel (`trend: true`), con un gráfico de barras; con `other_year`, los cambios del mapa de usos del suelo entre los dos años y un diagrama de Sankey |
+| `map_layer` | Mapa: URL de teselas y vista previa; con `figure: true`, en su lugar, una figura para un informe o un artículo (PNG con retícula, barra de escala, flecha del norte, escala de colores y créditos; su ruta en `file`). Una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y, en lugar de la escala de colores, la leyenda de las clases de la región (`classes`), también en la figura |
+| `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles); de una capa categórica, la clase mayoritaria (`mode`, por defecto, con `mode_label`, su código y nombre) y `count` |
+| `download_image` | Mapa en GeoTIFF en el ordenador; `crs` `auto`: la zona UTM de la región, o EPSG:6933 si abarca más de 40° de longitud ([Conceptos](Conceptos#proyección-de-los-cálculos)). Una capa categórica da los códigos de sus clases, con la leyenda de las del fichero (`classes`) y su README |
+| `region_stats` con `zones`, `transect` | Gradientes: los estadísticos de un mapa en cada franja de altitud (`zones`: `{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000]}`; también del `TWI`) o, sin `breaks`, en cada clase de una capa categórica (`{"variable": "BIOME", "sensor": "RESOLVE"}`, y `classes` para quedarse con algunas), y su perfil a lo largo de una línea (`line`: `[[lon, lat], ...]`) con la elevación (no de una capa categórica); cada uno con su gráfico |
+| `area_by_class` | Hectáreas y % de cada clase sobre cada polígono: de un mapa de usos del suelo de un año (`landcover`, `year`), del mapa de una variable cortado en unos valores (`breaks`), de su tendencia en cada píxel (`trend: true`) o de las clases de una capa categórica (`variable` `ECOREGION` o `BIOME` y `sensor` `RESOLVE`, sin `breaks` ni `trend`: las ecorregiones con su bioma, y `by_group`, las hectáreas de cada bioma), con un gráfico de barras; con `other_year`, los cambios del mapa de usos del suelo entre los dos años y un diagrama de Sankey |
 | `timelapse` | Animación (timelapse): un GIF (`video: true`, también un MP4) con un fotograma por año, mes, 16 días o día con imágenes, con su fecha, y su último fotograma como imagen |
 | `rgb_map`, `download_rgb` | Color verdadero de las mismas imágenes y píxeles que un mapa (los argumentos de `map_layer` y `download_image`): URL de teselas y vista previa, o GeoTIFF con las bandas `red`, `green` y `blue`; solo las variables con `rgb` en `list_variables` (Sentinel-2, Landsat y la frecuencia de nubes de MODIS) |
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |
@@ -258,8 +303,13 @@ en `mm`, con el CSV y la gráfica, y las referencias de TerraClimate (Abatzoglou
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exportaciones a Google Drive y su estado |
 
 Las opciones de cada herramienta son las de la función de Python del mismo nombre ([Python](Python)); las regiones
-son objetos JSON ([Conceptos](Conceptos#regiones)). Las herramientas que calculan aceptan, en lugar de `variable` y
-`sensor`, `collection` o `image` con `band`, `band_scale`, `band_offset`, `unit` y `terrain`
-([Otros datos de Earth Engine](#otros-datos-de-earth-engine)). Así que `variable` y `sensor` son opcionales, pero las
+son objetos JSON ([Conceptos](Conceptos#regiones)), también un bioma de RESOLVE (`{"biome_id": 12}`, o
+`{"biome_at": [lon, lat]}`) y cualquier región solo dentro de otra (`{"biome_id": 12, "within": {"country": "ESP"}}`;
+ver [Conceptos](Conceptos#biomas) y [Conceptos](Conceptos#una-región-dentro-de-otra-within)). Un bioma entero abarca
+continentes: dalo dentro de una región, o calcula con MODIS o el clima con un paso anual. Los títulos de una lista de
+ecorregiones dan sus nombres (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions
+2017); ...*), no *Ecoregion [793, 794]*. Las herramientas que calculan aceptan, en lugar de `variable` y
+`sensor`, `collection` o `image` con `band` (una o varias), `band_reducer`, `band_scale`, `band_offset`, `unit` y
+`terrain` ([Otros datos de Earth Engine](#otros-datos-de-earth-engine)). Así que `variable` y `sensor` son opcionales, pero las
 fechas no: `time_series`, `export_time_series_to_drive`, `trend_table`, `trend_map` y `download_trend` piden `start` y
 `end`, y `compare_series`, `compare_map` y `download_comparison`, también `other_start` y `other_end`.

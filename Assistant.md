@@ -315,6 +315,10 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
   the card of the result; see [Concepts](Concepts#perimeter-of-the-burned-area))
 - *"Replicate the analysis of the 2023 monitoring report in the study area parcelas"* (with the report uploaded with
   **Upload documents**; see [Your documents](#your-documents-reports-and-tables))
+- *"Topographic wetness index of Sierra Nevada National Park"* (a fixed layer, without dates, like the elevation; see
+  [Concepts](Concepts#twi-topographic-wetness-index))
+- *"Map of the biomes of Andalusia"* and *"hectares of each ecoregion of Sierra Nevada National Park"* (see
+  [Ecoregions and biomes](#ecoregions-and-biomes))
 
 The more specific the request (variable, sensor, place and dates), the better. If something is missing, the assistant
 suggests an option and asks.
@@ -370,7 +374,39 @@ trend of the NDVI on slopes under 20°"*, *"where it rains less than 600 mm a ye
 conditions (`where`) to the tools, and the results say which pixels they kept
 ([Concepts](Concepts#filtering-the-study-area)). It can also leave out some land covers: *"the NDVI of 2023 without
 the water bodies and the towns"*, *"only the natural areas, without crops or built-up land"*: it chooses a land cover
-map of a year close to your period, says which, and the results cite it ([Concepts](Concepts#land-cover-mask)).
+map of a year close to your period, says which, and the results cite it ([Concepts](Concepts#land-cover-mask)). And it
+can keep the wet valley bottoms (*"the NDVI only in the wet valley bottoms"*: the topographic wetness index of 10 or
+more, `{"variable": "TWI", "sensor": "MERIT Hydro", "min": 10}`) or a biome or some ecoregions (*"the NDVI only in the
+Mediterranean biome"*: `{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}`, or `exclude` to leave them out;
+see [Ecoregions and biomes](#ecoregions-and-biomes)).
+
+### Ecoregions and biomes
+
+The ecoregions and biomes of RESOLVE Ecoregions 2017 (Dinerstein et al., 2017) are the layers `ECOREGION` and `BIOME`
+of the theme Ecosystems, sensor `RESOLVE`: fixed layers, without dates, whose values are **class codes**, not
+quantities ([Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)). Ask for them like this:
+
+- *"Map of the biomes of Andalusia"*: the map with the colour of each class and, in its preview and in the large map,
+  the legend of the classes of the region (code and name), instead of a colour bar (`map_layer`).
+- *"Hectares of each ecoregion of Sierra Nevada National Park"*: each ecoregion with its biome, with their colours, and
+  the hectares of each biome (`area_by_class` with the layer, without breaks).
+- *"Which biome covers most of the park?"*: the majority class (`region_stats`, whose statistic is the mode).
+- *"NDVI of each biome of Spain with MODIS"*: the statistics of the NDVI in each biome (`region_stats` with `zones`
+  `{"variable": "BIOME", "sensor": "RESOLVE"}`).
+- *"NDVI only in the Mediterranean biome"*: a condition of `where` with the classes kept.
+
+The assistant looks up the codes with `list_classes` (*Looking at the classes of ECOREGION*), also an ecoregion by its
+name: it does not make them up. These layers have no series, trends, comparisons, animations, true colour or profiles
+along a line.
+
+A **biome** can also be the study area: *"the biome of the point 37.1, -3.3"* (`{"biome_at": [-3.3, 37.1]}`) or *"the
+Mediterranean biome"* (`{"biome_id": 12}`), the union of all its ecoregions ([Concepts](Concepts#biomes)). A whole
+biome spans continents, so the assistant asks for it **within another region** (*"the Mediterranean biome in Spain"*:
+`{"biome_id": 12, "within": {"country": "ESP"}}`; see [Concepts](Concepts#a-region-within-another-within)), or with
+MODIS or the climate at an annual step; the title of the result adds *within* and that region. For the pixels of a
+biome in a country, better the country with the condition of `where` on `BIOME`, or `zones` of `BIOME`. The titles of a
+list of ecoregions give their names (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE
+Ecoregions 2017); ...*).
 
 ### Other Earth Engine data
 
@@ -383,6 +419,9 @@ and finds the datasets of the GEE Community Catalog by its themes
 - *"Mean annual temperature of WorldClim (WORLDCLIM/V1/BIO, band bio01) in Sierra Nevada National Park"*
 - *"Which elevation models does the GEE Community Catalog have?"* and then *"Map FABDEM in Sierra Nevada National
   Park"*
+- *"The sum of the bands aet and def of IDAHO_EPSCOR/TERRACLIMATE in Sierra Nevada, annual"* (several bands combined
+  into one value on each pixel, their sum or their mean: `band` with the bands and `band_reducer`; see
+  [Concepts](Concepts#several-bands-their-sum-or-their-mean))
 
 The assistant first reads what the ID is (an image or a collection, its bands with their unit and scale, and how to cite
 it) and chooses with it the band, the unit and the scale. Check them in **How it is computed**, which says, for example,
@@ -390,7 +429,12 @@ it) and chooses with it the band, the unit and the scale. Check them in **How it
 these data have no pixel filters. The cards, the maps with their **Date**, **Query pixel** and the report work as with
 the variables; an image (WorldClim, FABDEM) has no dates, like the elevation: maps, statistics and GeoTIFFs, but no
 series, trends or comparisons. The slope of a DEM (*"Slope of FABDEM in..."*) is in degrees: **How it is computed**
-says *Earth Engine image projects/sat-io/open-datasets/FABDEM, band b1, its slope; unit degree*. **How to cite it**
+says *Earth Engine image projects/sat-io/open-datasets/FABDEM, band b1, its slope; unit degree*. With several bands,
+each one is multiplied by its scale and its offset is added before they are combined, only on the pixels with data in
+all of them, and the unit is that of each band (a sum of bands is not turned from a rate into a total): **How it is
+computed** says *Earth Engine image collection IDAHO_EPSCOR/TERRACLIMATE, the sum of the bands aet and def on each
+pixel; values × 0.1 + 0 (each band, before the sum); unit ...*, and the title, *IDAHO_EPSCOR/TERRACLIMATE sum of aet,
+def*. **How to cite it**
 gives the references of the data: from their record in the Earth Engine data catalog, or the dataset and the catalog
 itself for the GEE Community Catalog, with the credit lines of the Copernicus Sentinel data, the Copernicus DEM and
 Landsat. If a theme of the GEE Community Catalog has more datasets than fit in what the assistant reads, it says so:
@@ -450,11 +494,14 @@ Each result comes in a card, **the newest on top**: the chart or the map (with i
 rows; **See the N rows**
 shows them all), **See on the map**, **How it is computed** (region, variable, sensor, period, metrics, filters and
 method) and **Download CSV** or **Download TIF**. The GeoTIFFs (float32,
-NoData -9999, in the UTM projection of the region) are also saved in the `MonitorEO` folder, with a preview of the map
-in the card and in the report: that of the burn severity of a fire, its USGS classes with their colours and the
-legend of each class, as in the other tools (see [Burn severity](Concepts#burn-severity-dnbr)); that of the RBR, from
-−0.5 to 0.5 with the colours of the Earth Engine app; that of the RdNBR, its classes of Miller and Thode (2007) with
-their colours and their legend (see [RdNBR](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)). Large regions are
+NoData -9999, in the UTM projection of the region or, if it spans more than 40° of longitude, in EPSG:6933, of equal
+area; see [Concepts](Concepts#projection-of-the-computations)) are also saved in the `MonitorEO` folder, with a preview
+of the map in the card and in the report: that of the burn severity of a fire, its USGS classes with their colours and
+the legend of each class, as in the other tools (see [Burn severity](Concepts#burn-severity-dnbr)); that of the RBR,
+from −0.5 to 0.5 with the colours of the Earth Engine app; that of the RdNBR, its classes of Miller and Thode (2007)
+with their colours and their legend (see [RdNBR](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)); that of a
+categorical layer (ecoregions, biomes), the colour of each class and the legend of those in the map, with their code
+and name (its GeoTIFF has the codes, and its README, the name of each one). Large regions are
 downloaded with larger pixels (ask for it: *"at 100
 m"*) or exported to Google Drive. Check **How it is computed** before using
 a result: it is what has really been computed, whatever the model says.
@@ -509,7 +556,9 @@ To query a pixel, click **Query pixel** (the cursor becomes an arrow) and click 
 pixel in that map (in a trend map, its Sen's slope and its p-value) and the **time series of that pixel** (with the
 step of the series of the result; in a map, 16-day, monthly or annual according to the period), computed in Google
 Earth Engine with your account. Click the button again to finish and move the map without querying.
-**Keep the series as a result** adds it to the results, for the report.
+**Keep the series as a result** adds it to the results, for the report. A fixed layer has no series; in a categorical
+layer (ecoregions, biomes), the pixel gives its **class**, with its code and name (*class on the map: 12 Mediterranean
+Forests, Woodlands & Scrub*), not a number.
 
 **Add this view to the report** saves what you see (the framing, the background, the opacity and the marked pixel) as
 one more result, with the legend and the credits of the background; with **Both**, the index over its true colour, with
@@ -526,13 +575,17 @@ Ask for the hectares of each class: «what area of the park is forest according 
 elevation band of 500 m» or «where has the NDVI gone up or down significantly since 2001, in hectares?». The assistant
 gives a bar chart and the table with the % of each class (`area_by_class`; see [Concepts](Concepts#area-by-class)).
 Ask also for the changes between two years: «how has the land cover of the park changed from 2006 to 2018 according to
-CORINE?» gives a Sankey diagram and the hectares of each change.
+CORINE?» gives a Sankey diagram and the hectares of each change. «Hectares of each ecoregion of the park» gives those
+of each ecoregion with its biome and their colours, and those of each biome (see
+[Ecoregions and biomes](#ecoregions-and-biomes)).
 
 ### Gradients
 
 «The NDVI of each elevation band of 500 m in the park» gives the statistics of each band with a chart, and «the
 temperature along a line from Granada to the Veleta» (with the coordinates) its profile with
 the elevation (`region_stats` with `zones`, `transect`; see [Concepts](Concepts#gradients-elevation-bands-and-profiles)).
+The bands can also be those of the topographic wetness index or, without breaks, the classes of a categorical layer:
+«the NDVI of each biome of Spain with MODIS» gives a row per biome.
 
 ### Days of the year
 

@@ -20,44 +20,65 @@ From top to bottom:
   released 2026-11-13**.
 - **Suggest a change or report an error**: shows two links, a new issue on GitHub (public, with a GitHub account; you
   can paste screenshots) and the anonymous form (no account, name or email), both filled with the app and its version.
-- **Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain or **All the
-  variables**. The **Variable** list shows those of the theme, and the section **Burn severity of a fire** appears only
+- **Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain, Ecosystems or **All
+  the variables**. The **Variable** list shows those of the theme, and the section **Burn severity of a fire** appears only
   in **Fire** (and in **All the variables**). The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**
   compute, instead of a variable, any image or collection of Earth Engine (see
   [Earth Engine data by its ID](#earth-engine-data-by-its-id)).
 - **Region**: a **Protected area (WDPA)** (type part of the name, **Search** and choose it; large ones take a few seconds
   to load; **Ramsar sites only** keeps only the Ramsar sites), an **Administrative unit (FAO GAUL)** (level 1 or 2, by
-  name and, optionally, country), the **Ecoregion** of RESOLVE 2017 or the **Island** where you click on the map, the
-  **Map view** or a **Drawn polygon** (one
-  click per vertex and double-click to close it). Below, its area is shown.
+  name and, optionally, country), the **Ecoregion** of RESOLVE 2017, the **Biome** or the **Island** where you click on
+  the map, the **Map view** or a **Drawn polygon** (one
+  click per vertex and double-click to close it). Below, its area is shown. A whole biome spans continents, so
+  **Biome** keeps its part in the map view (*Click on the map over the biome: its part in the map view (a whole biome
+  spans continents).*): the region is named by the name of the biome followed by `· Map view`, and the limit of the app
+  (100,000 km², see [Limits](#limits)) applies to that part, so zoom in if it is too big. There is no biome in the sea
+  (*No biome at that point (the sea?).*). See [Concepts](Concepts#biomes).
 - **Land cover mask**, below the region: **Leave some land covers out of the results** unfolds the map (ESA
   WorldCover, Dynamic World, CORINE Land Cover or MODIS MCD12Q1), its **Year of the map** and a box for each land cover
   to leave out, with the classes of the map in it (e.g. *Water (511, 512, 521, 522, 523)* in CORINE). Every map,
   series, trend, comparison and fire keeps only the other pixels, and their titles say which land covers were left out
   ([Concepts](Concepts#land-cover-mask)).
 - **Variable**: variable, sensor, pixel and collection; below, its name, unit, dates and formula. The elevation and
-  the slope (sensor `Copernicus`) are fixed layers, without dates: the period, the filters, the metrics, the time series and
-  the trends are greyed out, and only the map (and its GeoTIFF) is computed.
+  the slope (sensor `Copernicus`) and the topographic wetness index (`TWI · MERIT Hydro`, 90 m, unitless: see
+  [Concepts](Concepts#twi-topographic-wetness-index)) are fixed layers, without dates: the period, the filters, the
+  metrics, the time series and the trends are greyed out, and only the map (and its GeoTIFF) is computed. The theme
+  **Ecosystems** has the ecoregions and biomes of RESOLVE Ecoregions 2017 (`ECOREGION · RESOLVE` and
+  `BIOME · RESOLVE`, 1 km), **categorical** fixed layers: a note says that their values are class codes, not quantities
+  (*Categorical layer: its values are class codes, not quantities. ...*). Their map has the colour of each class and the
+  legend of those in the region, **Area by class** gives the area of each one, in **Gradients** their classes are zones
+  and **Only the pixels where** keeps or leaves out some; they have no profiles (see
+  [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
 - **Period (YYYY-MM-DD)**, with two boxes: **Only this season of each year (MM-DD)** and **Compare with another
   period**.
 - **Remove pixels with**: the filters for **clouds and shadows**, **water**, **snow** and **aerosols**. When you choose a variable, the ones that
   remove what it measures are unchecked (water with the NDWI, snow with the NDSI). With the snow cover frequency (SCF)
   they are fixed: all of them greyed out, with clouds and water checked.
 - **Only the pixels where**: with **a variable is between two values**, a variable and its min and max (empty: no
-  limit), e.g. `ELEVATION · Copernicus` between `1500` and nothing; with dates, its mean over the period. Maps,
-  series, trends, comparisons and fires keep only those pixels ([Concepts](Concepts#filtering-the-study-area)).
+  limit), e.g. `ELEVATION · Copernicus` between `1500` and nothing, or `TWI · MERIT Hydro` from `10` (the wet valley
+  bottoms); with dates, its mean over the period. Maps, series, trends, comparisons and fires keep only those pixels
+  ([Concepts](Concepts#filtering-the-study-area)). With a categorical layer (`ECOREGION` or `BIOME`), instead of the
+  min and max, **is one of the classes** or **is none of the classes** and their codes (**codes, e.g. 12, 4**); **find a
+  class by its name** gives the codes of those with those words, and with BIOME all the biomes are listed below with
+  their codes (e.g. `12` for the Mediterranean one). A pixel is kept when the classes kept cover half of it or more.
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
   (**Index**, **True colour (RGB)** or **Both**: see [True colour](#true-colour)) and **Add to the map**.
 - **Area by class**: **Classes of** a land cover map (**Map and year**), of the variable cut at some values (**Breaks**,
   with the options of **Map**) or of its trend (with the options of **Trends**); **Compute the areas** gives a bar
   chart, the hectares and % of each class, and its CSV; with a land cover map, **Its changes to** another year (two
 different years: when it is ticked, the first one is the year before the other) gives the hectares of each pair of
-broad land covers and the changed area (each pair of classes in the CSV). See
-[Concepts](Concepts#area-by-class).
+broad land covers and the changed area (each pair of classes in the CSV). With `ECOREGION` or `BIOME` as the
+variable, **The classes of a categorical layer** gives its own classes with area in the region, each with its colour,
+and with the ecoregions also a table of the hectares of each biome. See [Concepts](Concepts#area-by-class).
 - **Gradients**: **Bands of** a fixed layer (ELEVATION by default) cut at the values written: **Statistics of each band**
   gives a chart of the median of each band, the percentiles 25, 50 and 75 and the mean of the map (with the options of
   **Map**), and its CSV. **Draw a line and its profile**: draw a line on the map (a click per vertex, a double click to
-  end it) and get the map and the elevation along it. See [Concepts](Concepts#gradients-elevation-bands-and-profiles).
+  end it) and get the map and the elevation along it. **Bands of** offers the fixed layers: the elevation, the slope,
+  the TWI, those of WorldClim and also `ECOREGION` and `BIOME`, whose classes are the zones, without breaks (*%s by
+  classes of %s*: the percentiles 25, 50 and 75 and the mean of the map in each class with pixels in the region, in a
+  table, and its CSV). A categorical layer as the variable has no percentiles by zones (its statistic is the majority
+  class, in the Python package `region_stats`) nor a profile. See
+  [Concepts](Concepts#gradients-elevation-bands-and-profiles).
 
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and
   **Make the animation**: it plays the frames in the panel of results, with the same colours in every frame (those of
@@ -102,9 +123,15 @@ broad land covers and the changed area (each pair of classes in the CSV). See
 - **About MonitorEO**: funding, **How to cite** and links.
 
 The results appear in a panel to the right of the map: the chart, the table and the buttons **Download CSV** and
-**Download GeoTIFF**, which prepare a download link. The GeoTIFF is in the UTM projection of the region, with NoData
--9999, and with larger pixels than those of the data if the region is large. The ⤢ button of a chart opens it in
-another tab, from where it can be downloaded as an image.
+**Download GeoTIFF**, which prepare a download link. The GeoTIFF is in the UTM projection of the center of the region
+(or in EPSG:6933, an equal-area projection, if the region spans more than 40° of longitude, as in the other tools: see
+[Concepts](Concepts#projection-of-the-computations)), with NoData -9999, and with larger pixels than those of the data
+if the region is large. The ⤢ button of a chart opens it in another tab, from where it can be downloaded as an image.
+
+The map of a categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and, in the legend, its classes in
+the region with their code and name (at most 25, and then *and N more classes*); the result says how many there are
+(*N classes in the region.*) and its GeoTIFF holds the codes (the majority class on pixels larger than those of the
+layer).
 
 ### Swipe and frames
 
@@ -135,7 +162,7 @@ standard deviation or the count, also between years). The trend map and the burn
 
 ## Earth Engine data by its ID
 
-The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Terrain**, compute any
+The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Ecosystems**, compute any
 image or collection of images of Earth Engine instead of a variable of the catalog, with the same values as the other
 tools (see [Concepts](Concepts#earth-engine-data-by-its-id)). With **Earth Engine data (by its ID)**, instead of the
 list of variables:
@@ -147,6 +174,12 @@ list of variables:
   its page) and the link **Page of the dataset**. If Earth Engine cannot read it, the error stays in red under the ID
   (and in the results, unless you have computed something since).
 - **Band**: one of its bands, with its pixel size: those of its first image. A collection whose bands change from image to image (Sentinel-1: `VV` and `VH`, or `HH` and `HV`) may have more than the app lists; the QGIS plugin and the other tools list all of them (from the record of the Earth Engine data catalog).
+- **Combine bands**, when the ID has more than one band: **One band**, **Sum of the bands** or **Mean of the bands** on
+  each pixel. With the sum or the mean, **Band** becomes **Bands**, a box per band with its pixel size: check two or
+  more (else *Check two or more bands to combine them (or choose One band).*). Each band × scale + offset and then, on
+  each pixel with data in all of them, their sum or their mean, in the unit of the bands (12 monthly bands in mm sum to
+  mm), on the pixels of the first; a note warns if the bands checked have pixels of different sizes. See
+  [Concepts](Concepts#several-bands-their-sum-or-their-mean).
 - **Use as**: **Images with dates (collection)** or **Fixed image (image)**. **Read** proposes one; an image, or a
   collection of tiles without dates such as a DEM, can only be a fixed image (the list is greyed out).
 - **Band scale**, **Band offset** and **Unit (UDUNITS)**: as the page of the dataset says (e.g. `0.1` and `degC` for
@@ -179,7 +212,11 @@ account (e.g. the [QGIS plugin](QGIS-plugin#earth-engine-data-by-its-id)).
 `pr`, **Use as** **Images with dates (collection)**, **Unit (UDUNITS)** `mm month-1`, and **Compute the time series**
 with **Step** `Monthly`: the precipitation of each month. The annual mean temperature of WorldClim (1960-1990):
 `WORLDCLIM/V1/BIO`, **Band** `bio01`, **Fixed image (image)**, **Band scale** `0.1`, **Unit (UDUNITS)** `degC`, and
-**Add to the map**.
+**Add to the map**. The potential evapotranspiration of TerraClimate, the sum of two bands:
+`IDAHO_EPSCOR/TERRACLIMATE`, **Combine bands** **Sum of the bands**, **Bands** `aet` (actual evapotranspiration) and
+`def` (climatic water deficit), **Images with dates (collection)**, **Band scale** `0.1`, **Unit (UDUNITS)**
+`mm month-1`: the result is named *IDAHO_EPSCOR/TERRACLIMATE sum of aet, def*. And the mean of `bio05` and `bio06` of
+`WORLDCLIM/V1/BIO` (**Mean of the bands**, **Fixed image (image)**, `0.1`, `degC`).
 
 ### Searching the Earth Engine data catalog
 
@@ -207,7 +244,7 @@ size:
 
 | | |
 |---|---|
-| Region | up to 100,000 km² |
+| Region | up to 100,000 km² (a biome: its part in the map view) |
 | Sentinel-2 | regions of up to 5,000 km² (larger: Landsat or MODIS) |
 | Collections given by their ID with pixels of 20 m or less | regions of up to 5,000 km², like Sentinel-2 (fixed images: any region) |
 | Series, trends and comparisons | up to 400 steps (e.g. 33 years with a monthly step) |

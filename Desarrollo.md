@@ -93,7 +93,16 @@ es el pequeño intermediario de la cuenta compartida, en Cloud Run.
 `src/monitoreo/catalog.json` es el catálogo de variables y se mantiene a mano en este repositorio: colección,
 fórmula, escala y desplazamiento de las bandas, unidad, bandas de calidad y rampa de colores de cada una.
 `catalog.EXTRA` añade el NBR, el RBR y el RdNBR de Sentinel-2 y Landsat (incendios; el RdNBR, también de MODIS Terra
-y Aqua). La app de Earth Engine lleva una copia, que escribe `gee/build.py`.
+y Aqua), las capas fijas (la elevación y la pendiente, con la plantilla `DEM`; las variables de WorldClim; el índice
+topográfico de humedad, `TWI`, ref 148, con la plantilla `MERIT_HYDRO`) y las capas categóricas `ECOREGION` (149) y
+`BIOME` (150), con la plantilla `RESOLVE`: 82 entradas en total (`tests/test_offline.py`). La app de Earth Engine lleva
+una copia, que escribe `gee/build.py`.
+
+**El índice topográfico de humedad.** Su fórmula en el catálogo es `TWI(elv,upa)`, las dos bandas de MERIT Hydro
+(`sensors.parse_formula` la reconoce, `sensors.is_twi`), y sus constantes están en `sensors.TWI` (`area_scale`, los m²
+de un km² de `upa`, y `min_tan_slope`, 0,001). `variable._twi` la calcula en la rejilla de la elevación, para que la
+interpolación y la media de los píxeles mayores sean las del TWI; `twiImage` de `gee/core.js` hace las mismas llamadas
+de Earth Engine en el mismo orden, y `tests/test_themes.py` las compara (`test_the_app_builds_the_twi_as_the_package`).
 
 **Publicaciones del equipo.** Las páginas [Publicaciones](Publicaciones) y [Publications](Publications) listan
 artículos del equipo, cada uno un apartado `###` con la pregunta que respondió (el título, que es lo que busca el
@@ -119,7 +128,13 @@ cualquier imagen o colección de Earth Engine por su ID ([Conceptos](Conceptos#d
 `terrain`), `check_asset` (también una colección de teselas sin fechas, con `assets.first_date`) y `check_dates`
 rechazan lo que no se puede calcular, `given_unit` da la unidad de los datos (`degree` con un `terrain`; vacía es no
 indicada) y `_udunits_text` rechaza las unidades que no están en UDUNITS tras traducir `DIMENSIONLESS`, `UNIT_WORDS` y
-`assets.UNITS`; `data_name` nombra los datos (ID, banda y `terrain`) en todos los títulos. `services.make_spec` rechaza
+`assets.UNITS`; `data_name` nombra los datos (ID, banda y `terrain`) en todos los títulos. Varias bandas combinadas en
+cada píxel (`band_reducer`, `BAND_REDUCERS`: `sum` y `mean`): `check_bands` las comprueba antes de Earth Engine, con
+las mismas palabras en todas las herramientas (también `customEntry` de `gee/core.js` y `check_data` del paquete de R),
+`_combine` las suma o promedia solo donde todas tienen datos, en la proyección de la primera, y `band_text`,
+`band_words` y `band_stem` las nombran en títulos, frases y ficheros; `tests/test_themes.py`
+(`test_the_app_combines_bands_as_the_package`) compara la app con el paquete, y `qgis/test_bands_offline.py` prueba
+**Combine bands** del complemento de QGIS. `services.make_spec` rechaza
 un ID dado como `variable` antes que nada, y `_with_source_doc` añade `SOURCE_DOC` a la documentación de cada función
 con `**source`; `catalog.unit_of` convierte en totales las sumas de tasas por mes, por día o por N días
 (`RATE_UDUNITS`). `assets.py` lee qué es un ID (`describe`: `ee.data.getAsset` y `listImages`, y la ficha STAC del
@@ -140,6 +155,34 @@ QGIS), sin Earth Engine. En las herramientas: `monitoreo asset` y `monitoreo com
 `gee/core.js`, que comparan con Python `tests/test_gee.py` (en Earth Engine) y `tests/test_themes.py` (unidades, errores
 y el panel, sin Earth Engine). La app lleva una copia reducida del índice en `gee/catalog.js` (`community_index` de
 `gee/build.py`): reconstrúyela después de actualizar el índice.
+
+**Capas categóricas.** Las ecorregiones y los biomas de RESOLVE Ecoregions 2017 (`ECOREGION` y `BIOME`, sensor
+`RESOLVE`, tema `ecosystems` de `catalog.THEMES`; [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)) son
+entradas con `classes`, la clave de su tabla de clases en la sección `classes` de `catalog.json`: `ecoregions` (847
+filas: el ECO_ID de cada ecorregión y Roca y hielo, 0, con su nombre, su color y su bioma, `group`) y `biomes` (15
+filas: los 14 biomas y Roca y hielo, 99, un código de MonitorEO, con su nombre, su color y su nombre en español,
+`name_es`). `monitoreo/categorical.py` lo hace todo: `image` rasteriza los polígonos (el ECO_ID de cada píxel) y saca el
+bioma del ECO_ID con la tabla (`remap`), con la clase mayoritaria en píxeles más del doble de grandes que 1 km;
+`legend` y `vis` dan la leyenda y los colores de los mapas (`services._class_map`, con las clases de la región de
+`present`); `condition`, `keep` y `text`, las condiciones de `where` con `classes` o `exclude`; `check_stats` y
+`check_options` rechazan los estadísticos y los remuestreos que mezclarían las clases; `find`, la búsqueda de
+`list_classes`. `classes.mode_of` da el modo `classes` de `area_by_class` (y `classes.by_group`, las hectáreas de cada
+bioma), `services.zones_of` las zonas por clase y `readme.py`, `report.py` y `publish.py` describen los códigos (sin
+unidad: `catalog.CLASS_UNIT`, `[class]`, no tiene nombre en UDUNITS, `NO_UDUNITS`). La app de Earth Engine tiene lo
+mismo en `gee/core.js` (`isCategorical`, `categoricalImage`, `classVis`, `categoryLegend`, `classCondition`, `classKeep`,
+`classZone`, `classAreaLegend`...). Pruebas: `tests/test_categorical.py` (sin Earth Engine: la tabla, el módulo, las
+herramientas y la app con node) y los casos de `tests/test_gee.py` con `ref` 149 y 150 (con Earth Engine).
+
+**Biomas, `within` y el sistema de coordenadas.** `areas.check` comprueba una región antes de preguntar nada a Earth
+Engine (también su `within`, y los códigos de `biome_id` con `biome_codes`). Un bioma es la unión de sus ecorregiones,
+las de `catalog.ecoregions_of_biome` (las de la tabla de clases, para que Roca y hielo sea el 99 y no el 11 de los
+datos), disuelta con una tolerancia de 100 m (`BIOME_MAX_ERROR`); con `within`, solo se unen las que tocan esa región,
+y `_within` deja la parte de cada polígono dentro de ella. `areas.auto_crs` (y `crs_for`, sin Earth Engine) elige el
+sistema de las estadísticas y las rejillas: la zona UTM del centro o, si la región abarca más de `WIDE_DEGREES` (40)
+grados de longitud, `GLOBAL_CRS` (EPSG:6933); lo usan `timeseries.region_crs` y
+`services._grid`, y la app, `regionCrs` de `gee/core.js`. `references._region` cita RESOLVE con un bioma, y los datos
+de la región de `within`; `report.region_text` nombra las ecorregiones de una lista por su nombre. Pruebas:
+`tests/test_regions.py` (sin Earth Engine) y los casos de `tests/test_gee.py` con biomas.
 
 **Sugerencias y errores.** `about.feedback(tool, version)` da los enlaces del botón **Suggest a change or report an
 error**: las plantillas de GitHub de `.github/ISSUE_TEMPLATE` (error y sugerencia, con los campos `tool` y `version`
@@ -180,6 +223,10 @@ Detalles del cálculo, en el código:
 - Los nombres de banda de las fórmulas se comparan sin mayúsculas (`LST_day_1km` de las entradas 15 y 16).
 - Los valores de bandera de MODIS (p. ej. 250 = nube en `NDSI_Snow_Cover`) se descartan siempre.
 - Landsat 7 solo se usa hasta el 31-5-2003, como dice el catálogo.
+- Las tablas de clases de RESOLVE salen de la tabla de atributos de su shapefile, con el bioma de cada ecorregión tal
+  como lo dan los datos (p. ej. el ECO_ID 316, manglares de Godavari-Krishna, en el bioma 13); los colores de 8
+  ecorregiones (ECO_ID 204, 245, 259, 286, 316, 317, 453 y 763) son los que fija el ejemplo del catálogo de Earth Engine,
+  porque los del *asset* pueden ser más antiguos.
 - WDPA cambió su esquema en Earth Engine: el ID es ahora `SITE_ID` (antes `WDPAID`).
 
 ## Pruebas

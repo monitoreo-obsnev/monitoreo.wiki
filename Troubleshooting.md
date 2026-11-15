@@ -81,8 +81,8 @@ the test to make sense, 8-10 or more. A high p-value does not prove that there i
 **"has no true colour", "is a fixed layer, without dates: it has no images, nor true colour" or "the true colour of the
 images takes the metrics mean, median, min, max or pN, not ...".** Only the variables of Sentinel-2 and Landsat and the
 cloud frequency of MODIS have a true colour (`rgb` in `list_variables` and `describe_variable`, `"rgb": true` in
-`monitoreo info`): not the NDVI, EVI, LST and other products of MODIS, the climate, the elevation, the slope nor the BIO
-variables. And the sum, the standard deviation, the count or the mode of the red, green and blue bands is not a colour:
+`monitoreo info`): not the NDVI, EVI, LST and other products of MODIS, the climate, the elevation, the slope, the TWI,
+the BIO variables, the ecoregions nor the biomes. And the sum, the standard deviation, the count or the mode of the red, green and blue bands is not a colour:
 use `median`, `mean`, `min`, `max` or a percentile, also as the metric between years (`interannual`). These errors come
 before anything is computed ([Concepts](Concepts#true-colour-rgb-of-the-images)).
 
@@ -94,6 +94,68 @@ severity and its index (`index="RBR"` or `index="RdNBR"`; [Concepts](Concepts#bu
 "collection is only for the index RdNBR with sensor Modis".** MODIS (500 m) is only for the RdNBR, and `collection`
 only chooses its MODIS: `MODIS/061/MOD09GA` (Terra, the default) or `MODIS/061/MYD09GA` (Aqua). For the dNBR and the
 RBR, use Sentinel-2 or Landsat ([Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)).
+
+**"... needs a period: this result has none (a fixed layer without dates), so give the condition its own, "period":
+[start, end], or filter by other fixed layers (ELEVATION, SLOPE, TWI, the BIO variables of WorldClim)".** A result
+without dates (a fixed layer or an image) filtered by a variable with dates: give the condition its own period, or
+filter by another fixed layer ([Concepts](Concepts#filtering-the-study-area)).
+
+### Ecoregions and biomes (categorical layers)
+
+Their values are class codes, not quantities, and these errors come before anything is computed
+([Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)):
+
+**"... is a categorical layer: its statistic over a region is the majority class (mode), not ...; for the area of each
+class, area_by_class".** The mean, the median or the percentiles of codes mean nothing: the statistic of `ECOREGION`
+and `BIOME` over a region is the majority class (`mode`, the default) or the number of pixels (`count`). For the area
+of each class, `area_by_class` (`monitoreo areas`, `mo_area_by_class()`).
+
+**"... is a categorical layer, whose values are class codes: no profile along a line (the mean of each segment);
+area_by_class gives the area of each class".** A profile averages the pixels of each segment, and the mean of two
+classes is no class.
+
+**"the classes of ... are its own (a categorical layer, of class codes): give no breaks"** (or *trend*). A categorical
+layer already has its classes: call `area_by_class` with the variable and sensor, without `breaks` or `trend`. And
+**"the zones of ... are its classes (a categorical layer, of class codes): give no breaks (classes, optionally, the
+codes of those to keep)"**: as zones, each class is a zone; `classes` keeps only some. The other way round, **"classes
+are for the zones of a categorical layer (ECOREGION, BIOME): ... takes breaks"**: the zones of a continuous variable
+take `breaks`.
+
+**"... is a categorical layer, whose values are class codes: a condition on it takes classes (the classes to keep) or
+exclude (those to leave out), not min or max"**, **"the condition on ... of where takes classes or exclude, not
+both"** or **"the condition on ... of where needs classes (the classes to keep) or exclude (those to leave out), e.g.
+{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}"**. A condition of `where` on `ECOREGION` or `BIOME` takes
+`classes` or `exclude`, one of the two, with the codes of the classes. The other way round, **"classes and exclude are
+for a categorical layer (ECOREGION, BIOME): ... takes min and max"**: a continuous variable takes `min` and `max`. In
+QGIS, **"Only the pixels where: give the codes of the classes of ... (Classes…)"**, and in the Earth Engine app, *"Give
+the codes of the classes (find them by their name)."*: write the codes, or find them by their name.
+
+**"... has no classes ...: list_classes gives the codes of its classes"** or **"the codes of the classes are whole
+numbers, e.g. [12]; not ..."**. The codes are those of the table of the layer: those of the biomes, from 1 to 14 and 99
+(Rock and Ice); those of the ecoregions, their `ECO_ID`. `list_classes` (`monitoreo classes`, `mo_classes()`,
+**Classes…** in QGIS) gives them and finds them by their name. And **"... is not a categorical layer: list_classes is
+for the layers of class codes, ECOREGION and BIOME (sensor RESOLVE)"**: `list_classes` is only for them.
+
+**"... resample takes auto or nearest, not ... (a value between two classes is no class)"** or **"... aggregate takes
+auto, mode or none, not ... (the mean of class codes is no class)"**. The codes are never interpolated nor averaged:
+on bigger pixels, the majority class.
+
+### Biomes as the region
+
+**"biome_id takes the codes of the biomes of RESOLVE Ecoregions 2017, 1 to 14 or 99 (Rock and Ice), not ...:
+list_classes of BIOME gives them"** or **"biome_at is a point, [lon, lat] in degrees, e.g. [-3.3, 37.1]; not ...".** A
+biome is its code (`list_classes('BIOME')`) or a point, longitude and latitude in degrees
+([Concepts](Concepts#biomes)).
+
+**"within is another region, a dictionary with one of: ...; e.g. {"country": "ESP"}"** or **"within takes a region with
+an area: give the point a buffer (metres)"**. `within` is another region with an area, like those of `region`: a point
+needs a radius ([Concepts](Concepts#a-region-within-another-within)).
+
+**A biome takes long, gives "Computation timed out" or spends many EECUs.** A whole biome spans continents: give it
+within another region (`within`, e.g. a country), or compute with MODIS or the climate, coarse pixels and an annual or
+monthly step. For the pixels of a biome in a country, better the country with `where` on the classes of `BIOME`. In the
+Earth Engine app, the biome is its part in the map view: if it says *"The region is too big for this app"*, zoom in;
+and *"No biome at that point (the sea?)."* means that the point is in no ecoregion.
 
 ### Earth Engine data by its ID
 
@@ -127,9 +189,30 @@ and R, *"... as collection or image ..., with band, instead of variable"*). An I
 variable, with or without a sensor: give it as `collection` or `image`, with `band`, and without `variable` and
 `sensor`. `monitoreo info` and `describe_variable` of an ID point to `monitoreo asset` and `describe_asset`.
 
-**"variable ...: give the band of ... (one; describe_asset lists them)"** (*"give band"* in the MCP server and R,
-*"give --band"* in the command line). With `collection` or `image`, `band` is required, and it is one band:
+**"variable ...: give the band of ... (one, or several with band_reducer; describe_asset lists them)"** (*"give band"*
+in the MCP server and R, *"give --band: ... (one, or several separated by commas with --band-reducer; ...)"* in the
+command line). With `collection` or `image`, `band` is required: one band, or several with `band_reducer`.
 `describe_asset` lists them.
+
+**"...: give band_reducer, 'sum' or 'mean', to combine its ... bands (...) into one value on each pixel".** With several
+bands, say how they are combined on each pixel: `band_reducer='sum'` (`--band-reducer sum`) or `'mean'`
+([Concepts](Concepts#several-bands-their-sum-or-their-mean)). The other way round, **"band_reducer combines several
+bands: give two or more in band (a list, or a text with commas)"**: with one band, leave `band_reducer` out. **"unknown
+band_reducer ...: use sum, mean"**: there are only the sum and the mean (the command line only takes `sum` or `mean`).
+
+**"band ... is given twice: give each band once"** or **"terrain is the slope or the aspect of one band (an elevation):
+give one band, without band_reducer"**. Each band goes once, and the slope or the aspect are of a single band: the slope
+of a sum of bands is not that of an elevation.
+
+**"Earth Engine data: check two or more bands of ... to combine them (or choose One band in Combine bands)"** or **"Earth
+Engine data: to combine the bands ... of ..., choose Sum or Mean of the bands in Combine bands; or write one band"**
+(QGIS), *"Check two or more bands to combine them (or choose One band)."* (Earth Engine app). With **Combine bands** on
+**Sum of the bands** or **Mean of the bands**, check two bands or more in **Bands**; with several written in **Band**,
+choose the sum or the mean, or leave one.
+
+**The sum of some monthly bands comes out in `mm month-1`.** The unit of several bands combined is that of every band:
+their sum is not turned from a rate into a total, as the metric `sum` of the images of a collection is. Twelve monthly
+bands in mm sum to mm: give `unit='mm'`.
 
 **"the unit of ... is written in UDUNITS (the units of the CF conventions), e.g. 'mm', 'degC', 'kg m-2', 'mm day-1' or
 '1' (dimensionless), not ...".** `unit` is written in
@@ -147,7 +230,9 @@ DEM): leave it out when you add `terrain`. And **"terrain is for an image (image
 collection"**: give the DEM as `image`.
 
 **"... has its unit in the catalog (...): unit is for the data of Earth Engine outside it".** The variables of the
-catalog have their unit: `unit` is only for `collection` or `image` without `variable`.
+catalog have their unit: `unit` is only for `collection` or `image` without `variable`. The same with **"band_reducer:
+only for the data of Earth Engine given by their ID (collection or image, instead of variable and sensor); ... is a
+variable of the catalog"**: the variables of the catalog have their bands.
 
 **"only the variables of the catalog of MonitorEO have a true colour".** `rgb_map`, `download_rgb` (`--rgb`) and the
 burn severity are only for the variables of the catalog, not for the data given by their ID.

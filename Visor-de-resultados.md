@@ -32,15 +32,22 @@ enviar.
 - **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»), con su **Opacity**: se elige la capa del GeoTIFF en **Layer** (p. ej. la
   pendiente, el p-valor o los años con datos de una tendencia), y en las tendencias, los píxeles sin tendencia
   significativa se pueden ver en gris («Gray where the trend is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
-  GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón.
+  GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón. El
+  GeoTIFF de una capa categórica (las ecorregiones o los biomas, `ECOREGION` y `BIOME` de `download_image`) se pinta
+  con el color de cada clase y su leyenda tiene las clases del mapa, con su código y su nombre, como la severidad de un
+  incendio; al pulsar un píxel sale su clase (ver
+  [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)).
 - **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
   su %; de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
   «Sierra Nevada (2)»); para los cambios de un mapa de usos del suelo, su diagrama de Sankey (el de la primera región,
-  con su tabla) y la tabla de los pares de clases.
+  con su tabla) y la tabla de los pares de clases. Las clases de una capa categórica llevan sus propios colores, y la
+  tabla de las ecorregiones, la columna **Biome** (el bioma de cada una).
 - **Un gráfico por cada gradiente** (el tipo de análisis Gradients): la mediana de cada franja de altitud con sus
   percentiles 25 y 75 (`region_stats` con `zones`; sin la mediana entre los estadísticos elegidos, la media o si no
   el primero de ellos; sin los percentiles 25 y 75, los 5 y 95 si están, o si no ninguna banda: la leyenda dice
-  cuáles), y un perfil a lo largo de una línea sobre su elevación (`transect`).
+  cuáles), y un perfil a lo largo de una línea sobre su elevación (`transect`). Las estadísticas de una capa
+  categórica (`region_stats` de `ECOREGION` o `BIOME`) dan su clase mayoritaria (**Majority class**), con su código y
+  su nombre.
 - **Una figura por cada figura de un mapa** (`map_figure`, o `map_layer` con `figure` del servidor MCP y del
   asistente), con su fichero (PNG, PDF o SVG) para descargar.
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
@@ -67,7 +74,9 @@ enviar.
   no tiene clases, es una tabla de sus estadísticos en cada región (media, mediana, percentiles 10 y 90, mínimo, máximo
   y hectáreas). Cada gráfico tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar el ratón.
 - El método y las secciones del informe, las descargas (GeoTIFF, CSV, gráficos, PDF) y, en cada resultado, **cómo se
-  calculó** («How it was computed»): la herramienta, la llamada equivalente en Python y sus argumentos.
+  calculó** («How it was computed»): la herramienta, la llamada equivalente en Python y sus argumentos. Los datos de
+  Earth Engine por su ID se nombran por su ID y su banda o, con varias bandas combinadas, por su suma o su media
+  (*IDAHO_EPSCOR/TERRACLIMATE sum of aet, def*; ver [Conceptos](Conceptos#varias-bandas-su-suma-o-su-media)).
 - Cómo citarlo y su licencia, y la descripción, los agradecimientos y los logos de MonitorEO-OBSNEV.
 
 <p align="center"><img src="images/visor_mapa.jpg" width="760" alt="Mapa de la tendencia del NDVI de verano de 1985 a 2024 en el Parque Nacional de Ordesa y Monte Perdido, con los valores de las seis capas de un píxel"></p>

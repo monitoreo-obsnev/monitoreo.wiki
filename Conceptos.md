@@ -21,7 +21,8 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 | Energía y temperatura (Energy and temperature) | LST, ALBEDO, ET, LE |
 | Atmósfera (Atmosphere) | ARSL, CF |
 | Clima (Climate) | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, BIO01 a BIO19 |
-| Relieve (Terrain) | ELEVATION, SLOPE |
+| Relieve (Terrain) | ELEVATION, SLOPE, TWI |
+| Ecosistemas (Ecosystems) | ECOREGION, BIOME (capas categóricas, de clases) |
 
 En Python, la línea de órdenes, R y el servidor MCP, `list_variables` da el tema de cada variable y filtra por él
 (`theme='climate'`, `--theme climate`, `mo_variables(theme = "climate")`).
@@ -53,6 +54,7 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `RdNBR` | dNBR relativo: severidad de un incendio, con sus clases (compara dos periodos) | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD09GA y Aqua MYD09GA (500 m) | – |
 | `ELEVATION` | Elevación | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Pendiente | Copernicus DEM GLO-30 | grados |
+| `TWI` | Índice topográfico de humedad | MERIT Hydro (90 m) | – |
 | `CF` | Frecuencia de nubes | MODIS Terra MOD09GA y Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
 | `PRECIP` | Precipitación | ERA5-Land (11 km) y TerraClimate (4,6 km), mensual; CHIRPS (5,5 km), diaria | mm/mes, mm/día |
 | `TMEAN`, `TMIN`, `TMAX` | Temperatura del aire media, mínima y máxima | ERA5-Land; `TMIN` y `TMAX`, también TerraClimate | °C |
@@ -60,9 +62,13 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `SOILM` | Humedad del suelo | TerraClimate | mm |
 | `VPD` | Déficit de presión de vapor | TerraClimate | kPa |
 | `BIO01` a `BIO19` | Variables bioclimáticas (clima de 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
+| `ECOREGION` | Ecorregión de cada píxel (su código, `ECO_ID`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
+| `BIOME` | Bioma de cada píxel (su código, `BIOME_NUM`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
 
 Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`; la elevación y la
-pendiente, `Copernicus` (capas fijas, sin fechas); el clima, `ERA5-Land`, `TerraClimate`, `CHIRPS` y `WorldClim`. Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
+pendiente, `Copernicus`, y el índice topográfico de humedad, `MERIT Hydro` (capas fijas, sin fechas); el clima,
+`ERA5-Land`, `TerraClimate`, `CHIRPS` y `WorldClim`; las ecorregiones y los biomas, `RESOLVE` (capas categóricas, sin
+fechas). Las mayúsculas y los espacios no importan (`merit hydro` es `MERIT Hydro`). Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
 2002).
 
 ### Sensores
@@ -87,7 +93,8 @@ del plugin de QGIS.
 
 **Otros datos de Earth Engine.** Cualquier otra imagen o colección de imágenes de Earth Engine se calcula por su ID, en
 todas las herramientas: `collection` (imágenes con fechas) o `image` (una imagen fija), con `band`, p. ej.
-`IDAHO_EPSCOR/TERRACLIMATE` y `pr`. Ver [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id).
+`IDAHO_EPSCOR/TERRACLIMATE` y `pr`, o varias bandas sumadas o promediadas en cada píxel (`band_reducer`). Ver
+[Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id).
 
 ## Teledetección en pocas palabras
 
@@ -431,6 +438,54 @@ mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # media, des
 mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='pendiente.tif')
 ```
 
+### TWI: índice topográfico de humedad
+
+- **Qué mide**: lo húmedo que tiende a estar el suelo solo por el relieve
+  ([Beven y Kirkby, 1979](https://doi.org/10.1080/02626667909491834)): alto en los fondos de valle y los llanos, donde se
+  junta el agua de las laderas de arriba, y bajo en las crestas y las pendientes fuertes. Es la posición de cada píxel en
+  el relieve, no la humedad de una fecha (para esa, la humedad del suelo, `SOILM`, de TerraClimate, o el LSWI).
+- **En MonitorEO**: `TWI = ln(a / tan β)` de **MERIT Hydro** v1.0.1 (`MERIT/Hydro/v1_0_1`,
+  [Yamazaki et al., 2019](https://doi.org/10.1029/2019WR024873)), la hidrografía del MDE MERIT a 3 segundos de arco (unos
+  90 m):
+  - `a` es el área drenada aguas arriba de cada píxel (la banda `upa`, de las direcciones de flujo únicas, D8, de MERIT
+    Hydro) por metro de curva de nivel: al menos el área del propio píxel, dividida por la raíz cuadrada de su área
+    ([Marthews et al., 2015](https://doi.org/10.5194/hess-19-91-2015));
+  - `β` es la pendiente de la elevación corregida hidrológicamente (la banda `elv`), con `ee.Terrain.slope`, como la
+    [pendiente](#elevation-y-slope-elevación-y-pendiente)
+    ([Zevenbergen y Thorne, 1987](https://doi.org/10.1002/esp.3290120107)), y `tan β` es al menos 0,001 en los llanos,
+    para no dividir por cero (Marthews et al., 2015);
+  - se calcula en la malla de MERIT Hydro; en píxeles más del doble de grandes, es la media del TWI de sus píxeles de
+    90 m (la media de los logaritmos, no el logaritmo de la media).
+- **Cómo leerlo**: no tiene unidades; va de unos 3,5 a 30, y la mayor parte de la tierra está entre 5 y 15. Los ríos y
+  los lagos se conservan y dan los valores más altos. D8 lleva toda el agua de un píxel a un solo vecino, así que da
+  valores más bajos en las laderas que los índices de direcciones de flujo múltiples: compara el TWI con el de este mismo
+  método. Con píxeles de 90 m, describe laderas y valles, no una parcela.
+- Sensor `MERIT Hydro`. Es una **capa fija, sin fechas**, como la elevación: mapa, GeoTIFF y estadísticas de la región,
+  y también condiciones de `where` (solo los fondos de valle húmedos: `{'variable': 'TWI', 'sensor': 'MERIT Hydro',
+  'min': 10}`) y franjas de los [gradientes](#gradientes-franjas-de-altitud-y-perfiles), pero no series temporales,
+  tendencias ni comparación de periodos. No hacen falta `start` ni `end`, y el periodo, la métrica y los filtros por
+  píxel no se aplican.
+- **Licencia**: MERIT Hydro tiene licencia CC BY-NC 4.0 u ODbL 1.0; los créditos de los resultados lo dicen.
+
+```python
+# El índice topográfico de humedad del Parque Nacional de Sierra Nevada, y el NDVI solo en sus fondos de valle húmedos
+mo.region_stats({'wdpa_id': 389011}, 'TWI', 'MERIT Hydro')
+mo.map_layer({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31',
+             where=[{'variable': 'TWI', 'sensor': 'MERIT Hydro', 'min': 10}])
+```
+
+- **Referencias**:
+  - Beven, K. J., y Kirkby, M. J. (1979). A physically based, variable contributing area model of basin hydrology.
+    *Hydrological Sciences Bulletin*, 24(1), 43–69. https://doi.org/10.1080/02626667909491834
+  - Marthews, T. R., Dadson, S. J., Lehner, B., Abele, S., y Gedney, N. (2015). High-resolution global topographic
+    index values for use in large-scale hydrological modelling. *Hydrology and Earth System Sciences*, 19(1), 91–104.
+    https://doi.org/10.5194/hess-19-91-2015
+  - Yamazaki, D., Ikeshima, D., Sosa, J., Bates, P. D., Allen, G. H., y Pavelsky, T. M. (2019). MERIT Hydro: A
+    high-resolution global hydrography map based on latest topography dataset. *Water Resources Research*, 55(6),
+    5053–5073. https://doi.org/10.1029/2019WR024873
+  - Zevenbergen, L. W., y Thorne, C. R. (1987). Quantitative analysis of land surface topography. *Earth Surface
+    Processes and Landforms*, 12(1), 47–56. https://doi.org/10.1002/esp.3290120107
+
 ### CF: frecuencia de nubes
 
 - **Qué mide**: con qué frecuencia hay nubes sobre cada píxel: de todas las veces que el satélite lo vio en el periodo,
@@ -495,6 +550,95 @@ BY-SA 4.0): el clima de 1960-1990, interpolado de estaciones meteorológicas a u
 | `BIO18` | Precipitación del trimestre más cálido | mm |
 | `BIO19` | Precipitación del trimestre más frío | mm |
 
+### ECOREGION y BIOME: ecorregiones y biomas
+
+Las ecorregiones y los biomas de **RESOLVE Ecoregions 2017**
+([Dinerstein et al., 2017](https://doi.org/10.1093/biosci/bix014), licencia CC BY 4.0): 846 ecorregiones terrestres y
+la Roca y hielo, en 14 biomas. Son las variables del tema **Ecosistemas** (*Ecosystems*), sensor `RESOLVE`, y son
+**capas categóricas**: sus valores son **códigos de clases**, no cantidades, el `ECO_ID` de la ecorregión de cada píxel
+(`ECOREGION`) y el `BIOME_NUM` de su bioma (`BIOME`). Son capas fijas, sin fechas, como la elevación.
+
+- **Cómo se hacen**: MonitorEO rasteriza los polígonos de `RESOLVE/ECOREGIONS/2017`, el `ECO_ID` del polígono de cada
+  píxel (los píxeles fuera de todos, como el mar y los grandes lagos, no tienen datos), y el bioma de cada píxel sale de
+  su `ECO_ID` con la tabla de clases de MonitorEO, así que las dos capas tienen los mismos límites. Su píxel nominal es
+  de **1 km**, el de las descargas y las estadísticas por defecto; los mapas se rasterizan a su propio píxel, lo que no
+  hace los límites más precisos. En píxeles más del doble de grandes, cada píxel es la **clase mayoritaria** (la moda)
+  de sus píxeles de 1 km.
+- **Los códigos nunca se interpolan ni se promedian**: un valor entre dos clases no es una clase. `resample` solo
+  admite `auto` o `nearest`, y `aggregate`, `auto`, `mode` o `none`.
+- **Roca y hielo** (`ECO_ID` 0) es el **bioma 99**, un código de MonitorEO, como en las ecorregiones terrestres de WWF de
+  2001: en los datos tiene el `BIOME_NUM` 11, el de la tundra, con `BIOME_NAME` N/A, y se juntaría con ella.
+- **El bioma de cada ecorregión es el de los datos**, tal cual: p. ej. la `ECO_ID` 316, *Godavari-Krishna mangroves*,
+  está en el bioma 13, desiertos y matorrales xerófilos. Los datos tienen 58 ecorregiones en el bioma 7 y 102 en el 13
+  (la tabla 1 del artículo dice 57 y 103).
+- **Nombres y colores**: los nombres de las ecorregiones son los de RESOLVE, en inglés; los de los biomas, también en
+  español. Los colores son los de RESOLVE (los de 8 ecorregiones, como los corrige el ejemplo del conjunto de datos en
+  el catálogo de Earth Engine).
+- **No confundir con las regiones**: `{'ecoregion_id': 793}` y `{'biome_id': 12}` son el polígono sobre el que se calcula
+  ([Regiones](#regiones), [Biomas](#biomas)); `ECOREGION` y `BIOME`, la clase de cada píxel.
+
+| Código | Bioma (`BIOME_NAME`) | En español |
+|---|---|---|
+| 1 | Tropical & Subtropical Moist Broadleaf Forests | Bosques húmedos tropicales y subtropicales de hoja ancha |
+| 2 | Tropical & Subtropical Dry Broadleaf Forests | Bosques secos tropicales y subtropicales de hoja ancha |
+| 3 | Tropical & Subtropical Coniferous Forests | Bosques de coníferas tropicales y subtropicales |
+| 4 | Temperate Broadleaf & Mixed Forests | Bosques templados de hoja ancha y mixtos |
+| 5 | Temperate Conifer Forests | Bosques templados de coníferas |
+| 6 | Boreal Forests/Taiga | Bosques boreales y taiga |
+| 7 | Tropical & Subtropical Grasslands, Savannas & Shrublands | Pastizales, sabanas y matorrales tropicales y subtropicales |
+| 8 | Temperate Grasslands, Savannas & Shrublands | Pastizales, sabanas y matorrales templados |
+| 9 | Flooded Grasslands & Savannas | Pastizales y sabanas inundables |
+| 10 | Montane Grasslands & Shrublands | Pastizales y matorrales de montaña |
+| 11 | Tundra | Tundra |
+| 12 | Mediterranean Forests, Woodlands & Scrub | Bosques, bosques abiertos y matorrales mediterráneos |
+| 13 | Deserts & Xeric Shrublands | Desiertos y matorrales xerófilos |
+| 14 | Mangroves | Manglares |
+| 99 | Rock and Ice | Roca y hielo |
+
+Qué se hace con ellas:
+
+- **Mapas** con el color de cada clase y la **leyenda** de las clases de la región, no una escala de colores: `map_layer`
+  da `classes` (`[{value, label, color}]`, p. ej. *12 Mediterranean Forests, Woodlands & Scrub*) y `min`, `max` y
+  `palette` vacíos; las figuras y los mapas de geemap dibujan esa leyenda.
+- **GeoTIFF de códigos**: su banda tiene el código de la clase de cada píxel (float32, NoData −9999), y su README da el
+  código, el nombre y el color de cada clase del fichero (también sus metadatos, en `classes`). No tienen unidad, ni
+  siquiera `1`: como los valores de bandera de las convenciones CF, lo que es cada código lo dicen sus clases.
+- **La clase mayoritaria de una región**: el estadístico de `region_stats` es la moda (`mode`, por defecto, con
+  `mode_label`, su código y su nombre) y el número de píxeles (`count`); la media o los percentiles de unos códigos no
+  significan nada, y dan un error.
+- **La superficie de cada clase**: `area_by_class` con la variable y el sensor, sin cortes ni tendencia
+  ([Superficie por clase](#superficie-por-clase)): las ecorregiones con su bioma, y las hectáreas de cada bioma.
+- **Zonas por clase**: los estadísticos de otra variable en cada ecorregión o bioma, con `zones={'variable': 'BIOME',
+  'sensor': 'RESOLVE'}`, sin cortes ([Gradientes](#gradientes-franjas-de-altitud-y-perfiles)).
+- **Solo algunas clases**: una condición de `where` con `classes` (las clases que se quedan) o `exclude` (las que se
+  quitan), p. ej. `{'variable': 'BIOME', 'sensor': 'RESOLVE', 'classes': [12]}`
+  ([Filtrar el área de estudio](#filtrar-el-área-de-estudio)).
+- **Sus clases**, sin Earth Engine: `list_classes` da el código, el nombre y el color de cada una (de las ecorregiones,
+  también su bioma, `group` y `group_name`), y las busca por las palabras de su código, su nombre o su bioma, en inglés
+  o en español, con o sin tildes (`text='Iberian'` encuentra las ecorregiones ibéricas, no las siberianas).
+  `describe_variable` da las clases de `BIOME` y dice cómo listar las 847 de `ECOREGION`.
+- **No tienen** series temporales, tendencias, comparaciones de periodos, animaciones, color verdadero ni perfiles a lo
+  largo de una línea (la media de unos códigos en un tramo no es una clase).
+
+```python
+# Los biomas del Parque Nacional de Sierra Nevada, las hectáreas de cada ecorregión y la mediana del NDVI de cada bioma
+# de España
+mo.map_layer({'wdpa_id': 389011}, 'BIOME', 'RESOLVE')
+mo.area_by_class({'wdpa_id': 389011}, 'ECOREGION', 'RESOLVE')
+mo.region_stats({'country': 'ESP'}, 'NDVI', 'Modis', '2023-06-01', '2023-08-31', stats=['p50'],
+                zones={'variable': 'BIOME', 'sensor': 'RESOLVE'})
+mo.list_classes('ECOREGION', 'RESOLVE', text='Iberian')
+```
+
+| Herramienta | Sus clases |
+|---|---|
+| Python, servidor MCP | `list_classes('BIOME', lang='es')`, `list_classes('ECOREGION', text='Iberian')` |
+| Línea de órdenes | `monitoreo classes BIOME --lang es`, `monitoreo classes ECOREGION --text Iberian` |
+| R | `mo_classes("BIOME", lang = "es")`, `mo_classes("ECOREGION", text = "Iberian")` |
+| Asistente | pídelo: *"¿Qué ecorregiones ibéricas hay?"* |
+| QGIS | el botón **Classes…** de **Only the pixels where**; tema **Ecosystems** |
+| App de Earth Engine | **buscar una clase por su nombre**, en **Solo los píxeles donde**; tema **Ecosistemas** |
+
 ## Datos de Earth Engine por su ID
 
 Además de las variables de su catálogo, MonitorEO calcula **cualquier imagen o colección de imágenes de Earth Engine**
@@ -510,10 +654,11 @@ estadístico, `where`), con estos argumentos en lugar de `variable` y `sensor`:
 |---|---|
 | `collection` | El ID de una colección de imágenes **con fechas**. Sus imágenes se agregan en el tiempo como las de una variable (paso, métrica, agregación temporal, temporada): series temporales, mapas, estadísticas, GeoTIFF, tendencias y comparaciones de periodos. Una imagen, o una colección de teselas sin fechas, indicada como `collection` da un error que dice que se indique como `image`. |
 | `image` | El ID de una **imagen fija**, sin fechas, o de una colección de teselas sin fechas (un MDE en trozos), que se unen en un mosaico. Como la [elevación](#elevation-y-slope-elevación-y-pendiente), tiene mapas, sus estadísticas y GeoTIFF, pero no series temporales, tendencias ni comparaciones, ni periodo ni métrica. |
-| `band` | La banda que se calcula: una, y es obligatoria. Solo se usan las imágenes que la tienen: algunas colecciones cambian de bandas de una imagen a otra (Sentinel-1, `COPERNICUS/S1_GRD`, tiene `VV` y `VH` o `HH` y `HV`), y `describe_asset` añade las de su ficha que no tiene su primera imagen. |
-| `band_scale`, `band_offset` | Muchos conjuntos de datos guardan sus valores como enteros: el valor es el guardado × `band_scale` + `band_offset` (p. ej. `band_scale=0.1` para una temperatura guardada en décimas de grado). Sin ellos, los valores tal como están guardados. |
-| `unit` | La unidad de los valores (después de `band_scale` y `band_offset`), en [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/): `mm`, `mm month-1`, `degC`, `m`, `kg m-2`, `W m-2` o `1` (adimensional). Sin ella (o vacía), los resultados no tienen unidad. `unitless`, `dimensionless`, `fraction` e `index` (en mayúsculas o no) son `1`, y las grafías de las fichas del catálogo de datos de Earth Engine se traducen a UDUNITS: `C` y `°C` son `degC`, `deg` y `°` son `degree`, `W/m^2` es `W m-2`, `mm/d` es `mm day-1`. El código de una variable del catálogo (`NDVI`) no es una unidad: da un error. |
-| `terrain` | Solo con `image`: la pendiente (`slope`) o la orientación (`aspect`) de la banda (de un MDE), en grados sea cual sea la unidad de la banda: la unidad del resultado es `degree`. No indiques `unit`, o indica `degree`: cualquier otra, como los `m` de la elevación que da `describe_asset` en sus `arguments`, da un error. No está en QGIS ni en la app de Earth Engine. |
+| `band` | La banda que se calcula, y es obligatoria: una (`'pr'`), o varias combinadas en cada píxel con `band_reducer` (una lista, `['aet', 'def']`, o un texto con comas, `'aet, def'`). Solo se usan las imágenes que la tienen (con varias bandas, las que las tienen todas): algunas colecciones cambian de bandas de una imagen a otra (Sentinel-1, `COPERNICUS/S1_GRD`, tiene `VV` y `VH` o `HH` y `HV`), y `describe_asset` añade las de su ficha que no tiene su primera imagen. |
+| `band_reducer` | Con varias bandas, cómo se combinan en un valor en cada píxel: `sum` (su suma) o `mean` (su media). Es obligatorio con dos bandas o más, y un error con una. Ver [Varias bandas: su suma o su media](#varias-bandas-su-suma-o-su-media). |
+| `band_scale`, `band_offset` | Muchos conjuntos de datos guardan sus valores como enteros: el valor es el guardado × `band_scale` + `band_offset` (p. ej. `band_scale=0.1` para una temperatura guardada en décimas de grado). Sin ellos, los valores tal como están guardados. Con varias bandas, se aplican a cada banda antes de combinarlas. |
+| `unit` | La unidad de los valores (después de `band_scale` y `band_offset`), en [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/): `mm`, `mm month-1`, `degC`, `m`, `kg m-2`, `W m-2` o `1` (adimensional). Sin ella (o vacía), los resultados no tienen unidad. `unitless`, `dimensionless`, `fraction` e `index` (en mayúsculas o no) son `1`, y las grafías de las fichas del catálogo de datos de Earth Engine se traducen a UDUNITS: `C` y `°C` son `degC`, `deg` y `°` son `degree`, `W/m^2` es `W m-2`, `mm/d` es `mm day-1`. El código de una variable del catálogo (`NDVI`) no es una unidad: da un error. Con varias bandas, la de cada banda, que es la de su suma o su media. |
+| `terrain` | Solo con `image` y una banda: la pendiente (`slope`) o la orientación (`aspect`) de la banda (de un MDE), en grados sea cual sea la unidad de la banda: la unidad del resultado es `degree`. No indiques `unit`, o indica `degree`: cualquier otra, como los `m` de la elevación que da `describe_asset` en sus `arguments`, da un error. No está en QGIS ni en la app de Earth Engine. |
 
 Con `variable`, `collection` mantiene su significado: una de las colecciones de esa variable en el catálogo (ver
 [Sensores](#sensores)). Un ID indicado como `variable` (con `sensor` o sin él) da un error que dice que se indique como
@@ -528,13 +673,14 @@ herramienta:
 
 | Herramienta | Qué es el ID | Calcularlo |
 |---|---|---|
-| [Python](Python#13-otros-datos-de-earth-engine-por-su-id) | `describe_asset('IDAHO_EPSCOR/TERRACLIMATE')` | `collection=` o `image=`, con `band=`, `band_scale=`, `band_offset=`, `unit=` y `terrain=`, en todas las funciones que calculan |
-| [Línea de comandos](Línea-de-comandos#otros-datos-de-earth-engine-por-su-id) | `monitoreo asset IDAHO_EPSCOR/TERRACLIMATE` | `--collection` (en `series`, `image`, `trend` y `compare`) o `--image` (en `image`), con `--band`, `--band-scale`, `--band-offset`, `--unit` y `--terrain` |
-| [R](R#9-otros-datos-de-earth-engine-por-su-id) | `mo_asset("IDAHO_EPSCOR/TERRACLIMATE")` | `collection =` o `image =`, con `band =`, `band_scale =`, `band_offset =`, `unit =` y `terrain =`, en todas las funciones `mo_*` que calculan |
+| [Python](Python#13-otros-datos-de-earth-engine-por-su-id) | `describe_asset('IDAHO_EPSCOR/TERRACLIMATE')` | `collection=` o `image=`, con `band=`, `band_reducer=`, `band_scale=`, `band_offset=`, `unit=` y `terrain=`, en todas las funciones que calculan |
+| [Línea de comandos](Línea-de-comandos#otros-datos-de-earth-engine-por-su-id) | `monitoreo asset IDAHO_EPSCOR/TERRACLIMATE` | `--collection` (en `series`, `image`, `trend` y `compare`) o `--image` (en `image`), con `--band` (varias, separadas por comas), `--band-reducer`, `--band-scale`, `--band-offset`, `--unit` y `--terrain` |
+| [R](R#9-otros-datos-de-earth-engine-por-su-id) | `mo_asset("IDAHO_EPSCOR/TERRACLIMATE")` | `collection =` o `image =`, con `band =`, `band_reducer =`, `band_scale =`, `band_offset =`, `unit =` y `terrain =`, en todas las funciones `mo_*` que calculan |
 | [Servidor MCP](MCP#otros-datos-de-earth-engine) y [asistente](Asistente#otros-datos-de-earth-engine) | herramienta `describe_asset` | los mismos argumentos en todas las herramientas que calculan: pídelo con el ID |
-| [QGIS](QGIS#datos-de-earth-engine-por-su-id) y [app de Earth Engine](App-de-Earth-Engine#datos-de-earth-engine-por-su-id) | tema **Earth Engine data (by its ID)**: **Earth Engine ID** y **Read** | **Band**, **Use as**, **Band scale**, **Band offset** y **Unit (UDUNITS)** |
+| [QGIS](QGIS#datos-de-earth-engine-por-su-id) y [app de Earth Engine](App-de-Earth-Engine#datos-de-earth-engine-por-su-id) | tema **Earth Engine data (by its ID)**: **Earth Engine ID** y **Read** | **Band** (o **Combine bands** y **Bands**), **Use as**, **Band scale**, **Band offset** y **Unit (UDUNITS)** |
 
-El manual de cada herramienta usa los mismos tres ejemplos:
+El manual de cada herramienta usa los mismos tres ejemplos (y, para varias bandas, los dos de
+[Varias bandas: su suma o su media](#varias-bandas-su-suma-o-su-media)):
 
 - **`IDAHO_EPSCOR/TERRACLIMATE`, banda `pr`**: la precipitación de cada mes de TerraClimate (unos 4,6 km, desde 1958),
   una colección con fechas. Su ficha dice `mm`, los de cada mes, así que `unit='mm month-1'`. La precipitación anual es
@@ -568,11 +714,12 @@ Qué cambia respecto a las variables del catálogo:
   línea de comandos, R, el servidor MCP y el asistente; QGIS y la app de Earth Engine no tienen la moda: **Minimum** o
   **Maximum**. `describe_asset` avisa de ellas (en QGIS, la ayuda ⓘ de **Earth Engine ID** dice que se use el mínimo o
   el máximo).
-- **El píxel** es el de la banda (`resolution_m` en `describe_asset`) y, en regiones grandes, uno mayor, como con las
-  variables.
-- **Los resultados** nombran el ID, la banda y, con `terrain`, `slope` o `aspect` (*IDAHO_EPSCOR/TERRACLIMATE pr*,
-  *COPERNICUS/DEM/GLO30 DEM slope*), también cuando el ID se indica como la llamada entera
-  (`ee.ImageCollection("...")`), y sus ficheros, el final del ID, la banda y `slope` o `aspect` (`TERRACLIMATE_pr_...`,
+- **El píxel** es el de la banda (`resolution_m` en `describe_asset`; con varias bandas, el de la primera) y, en
+  regiones grandes, uno mayor, como con las variables.
+- **Los resultados** nombran el ID, la banda (o cómo se combinan sus bandas) y, con `terrain`, `slope` o `aspect`
+  (*IDAHO_EPSCOR/TERRACLIMATE pr*, *IDAHO_EPSCOR/TERRACLIMATE sum of aet, def*, *COPERNICUS/DEM/GLO30 DEM slope*),
+  también cuando el ID se indica como la llamada entera (`ee.ImageCollection("...")`), y sus ficheros, el final del ID,
+  la banda (o la combinación y las bandas) y `slope` o `aspect` (`TERRACLIMATE_pr_...`, `TERRACLIMATE_sum_aet_def_...`,
   `GLO30_DEM_slope`). Su unidad es la indicada (con `terrain`, `degree`): en las gráficas como `[mm]`, y en UDUNITS en
   el CSV, el README y el GeoTIFF. El README y los informes dicen qué datos, banda, escala, desplazamiento y unidad se
   calcularon y, en una colección, que no se descartó ningún píxel.
@@ -600,6 +747,60 @@ Qué cambia respecto a las variables del catálogo:
   compartida de MonitorEO y la app de Earth Engine leen **solo datos públicos**: el catálogo de datos de Earth Engine,
   el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Los tuyos, calcúlalos con tu
   cuenta de Earth Engine y tu proyecto ([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
+
+### Varias bandas: su suma o su media
+
+Algunos datos guardan una magnitud en varias bandas: los 12 meses de un año en una imagen, las profundidades de una
+propiedad del suelo, los términos de un balance. Con varias bandas en `band` y `band_reducer`, MonitorEO las combina en
+**un valor en cada píxel**, su **suma** (`sum`) o su **media** (`mean`), que se calcula como una banda (mapas, series,
+estadísticas, GeoTIFF, tendencias, comparaciones, recetas):
+
+1. cada banda se multiplica por `band_scale` y se le suma `band_offset`, los mismos para todas;
+2. en cada píxel **con datos en todas las bandas**, su suma o su media (un píxel al que le falta una banda queda sin
+   datos: sin ella, una suma sería menor);
+3. en los **píxeles de la primera banda**, que son los del resultado.
+
+- **La unidad** es la de cada banda, y por tanto la de su suma o su media: indica la de las bandas. La suma de bandas
+  **no convierte una tasa en un total**: 12 bandas mensuales en `mm` suman `mm`, así que su unidad es `mm`, no
+  `mm month-1`. La métrica `sum` de las imágenes de una colección sí lo hace (la unidad de una suma, arriba).
+- **Combina bandas de la misma magnitud**, con la misma escala y la misma unidad: `band_scale`, `band_offset` y `unit`
+  valen para todas. En QGIS, una nota avisa cuando las bandas marcadas tienen píxeles de distinto tamaño o sus fichas dan
+  otra unidad, otra escala u otro desplazamiento; en la app de Earth Engine, cuando sus píxeles son de distinto tamaño.
+- En una colección, **solo se usan las imágenes que tienen todas las bandas**.
+- `band_reducer` es **obligatorio** con dos bandas o más y un error con una, cada banda se da una vez, y `terrain` es
+  solo para una banda: la pendiente de una suma de bandas no es la de una elevación. Todos esos errores salen antes de
+  calcular ([Problemas frecuentes](Problemas-frecuentes#datos-de-earth-engine-por-su-id)).
+- **Los resultados** dicen cómo se combinaron: el título, *IDAHO_EPSCOR/TERRACLIMATE sum of aet, def*; los ficheros,
+  `TERRACLIMATE_sum_aet_def` (con más de tres bandas, la combinación, cuántas son y la primera y la última, como
+  `sum12_jan-dec`); y el README y los informes, *Earth Engine image collection IDAHO_EPSCOR/TERRACLIMATE, the sum of
+  the bands aet and def on each pixel; values × 0.1 + 0 (each band, before the sum)*.
+
+Los dos ejemplos del manual de cada herramienta:
+
+- **`IDAHO_EPSCOR/TERRACLIMATE`, bandas `aet` y `def`, `sum`**: la evapotranspiración real más el déficit hídrico
+  climático de cada mes de TerraClimate, que es la evapotranspiración de referencia (potencial: el déficit es `pet` −
+  `aet`). Las dos están guardadas en décimas de mm (`band_scale=0.1`), los de cada mes: `unit='mm month-1'`. El total
+  de cada año es la métrica `sum` de sus imágenes (`step='annual'`), en `mm`.
+- **`WORLDCLIM/V1/BIO`, bandas `bio05` y `bio06`, `mean`**: la media de la temperatura máxima del mes más cálido y la
+  mínima del mes más frío de WorldClim 1.4, una imagen guardada en décimas de grado: `image`, `band_scale=0.1` y
+  `unit='degC'`.
+
+```python
+pet = dict(collection='IDAHO_EPSCOR/TERRACLIMATE', band=['aet', 'def'], band_reducer='sum', band_scale=0.1,
+           unit='mm month-1')
+mo.time_series({'wdpa_id': 389011}, **pet, start='1991-01-01', end='2020-12-31', step='annual', metric='sum')
+mo.region_stats({'wdpa_id': 389011}, image='WORLDCLIM/V1/BIO', band=['bio05', 'bio06'], band_reducer='mean',
+                band_scale=0.1, unit='degC')
+```
+
+| Herramienta | Cómo |
+|---|---|
+| Python, servidor MCP | `band=['aet', 'def'], band_reducer='sum'` (o `band='aet, def'`) |
+| Línea de órdenes | `--band aet,def --band-reducer sum` |
+| R | `band = c("aet", "def"), band_reducer = "sum"` |
+| Asistente | pídelo: *"la suma de las bandas aet y def de IDAHO_EPSCOR/TERRACLIMATE"* |
+| QGIS | **Combine bands**: **Sum of the bands** o **Mean of the bands**, y las bandas marcadas en **Bands** |
+| App de Earth Engine | **Combinar bandas**: **Suma de las bandas** o **Media de las bandas**, y las bandas marcadas |
 
 ### Buscar en el catálogo de datos de Earth Engine
 
@@ -694,6 +895,8 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | Área protegida por su nombre exacto | `{'wdpa_name': 'Sierra Nevada'}` | – | – |
 | Ecorregión de [RESOLVE 2017](https://ecoregions.appspot.com) por su ID | `{'ecoregion_id': 793}` | `mo_ecoregion(793)` | – |
 | La ecorregión de un punto | `{'ecoregion_at': [-3.3, 37.1]}` | `mo_ecoregion(lon = -3.3, lat = 37.1)` | Ecoregion at the center of the map |
+| [Bioma](#biomas) de RESOLVE 2017 por su código (1 a 14, o 99 Roca y hielo) | `{'biome_id': 12}` o una lista | `mo_biome(12)` | – |
+| El bioma de un punto | `{'biome_at': [-3.3, 37.1]}` | `mo_biome(lon = -3.3, lat = 37.1)` | Biome at the center of the map (su parte en el lienzo) |
 | País entero (código ISO3), de [FAO GAUL 2025](https://data.apps.fao.org) | `{'country': 'ESP'}` | `mo_country("ESP")` | Country |
 | Unidad administrativa de nivel 1 (región, comunidad, estado...) por su código GAUL | `{'admin1': 3880}` (Andalucía) | `mo_admin(3880, level = 1)` | Administrative unit (FAO GAUL) |
 | Unidad administrativa de nivel 2 (provincia, distrito, municipio...) por su código GAUL | `{'admin2': 141938}` (provincia de Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
@@ -703,7 +906,10 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | GeoJSON (geometría, Feature o FeatureCollection) | `{'geojson': ..., 'name_field': 'nombre'}` | `mo_geojson(...)` | – |
 | Fichero vectorial (GeoPackage, shapefile...) | `{'file': 'zonas.gpkg', 'name_field': 'nombre'}` (y `layer`) | `mo_sf(sf::st_read("zonas.gpkg"), "nombre")` | Layer (selected features or all) |
 
-- **Varios polígonos dan varias series**: una por área protegida, ecorregión o entidad, con su nombre (de
+Con cualquiera de ellas, `within` deja solo su parte dentro de otra región
+([Una región dentro de otra](#una-región-dentro-de-otra-within)).
+
+- **Varios polígonos dan varias series**: una por área protegida, ecorregión, bioma o entidad, con su nombre (de
   `name_field`, o del campo `name` o `NAME`).
 - **El ID de WDPA** (`SITE_ID`) se busca por nombre: `find_protected_areas('Doñana')` en Python y MCP,
   `mo_protected_areas("Doñana")` en R, `monitoreo parks Doñana` o el botón **Search** de QGIS. Un mismo nombre suele
@@ -732,6 +938,60 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
   tiene (en inglés: *Majorca*).
 - Los ficheros vectoriales necesitan GDAL (lo trae el entorno de conda y QGIS).
 
+### Biomas
+
+Un bioma de RESOLVE Ecoregions 2017 ([Dinerstein et al., 2017](https://doi.org/10.1093/biosci/bix014)) es una región
+como las demás: `{'biome_id': 12}`, por su código (de 1 a 14, o 99, Roca y hielo: la tabla de
+[ECOREGION y BIOME](#ecoregion-y-biome-ecorregiones-y-biomas), o `list_classes('BIOME')`), o una lista de ellos (un
+polígono por bioma); o `{'biome_at': [lon, lat]}`, el bioma de la ecorregión de un punto (ninguno en el mar).
+
+- Cada bioma es **la unión de sus ecorregiones**, las de la tabla de clases de MonitorEO (así Roca y hielo, el 99,
+  también lo es), con una tolerancia de 100 m, y se llama por su nombre en inglés (*Mediterranean Forests, Woodlands &
+  Scrub*).
+- **Un bioma entero abarca continentes**: el mediterráneo está en cinco regiones del mundo, y la tundra y los bosques boreales dan la
+  vuelta al mundo. Calcúlalo **dentro de otra región** (`within`, abajo), o con MODIS o el clima, píxeles gruesos y un
+  paso anual o mensual. Sus estadísticas y sus mallas van en una proyección de áreas iguales
+  ([Proyección de los cálculos](#proyección-de-los-cálculos)).
+- **`within` recorta su contorno.** Para los píxeles de un bioma en un país, al píxel de la capa `BIOME`, usa mejor el
+  país con una condición de `where` sobre las clases de `BIOME` (`{'variable': 'BIOME', 'sensor': 'RESOLVE',
+  'classes': [12]}`), o las zonas de las clases de `BIOME` ([ECOREGION y BIOME](#ecoregion-y-biome-ecorregiones-y-biomas)).
+- Los resultados citan las ecorregiones de RESOLVE (Dinerstein et al., 2017) como la región.
+
+| Herramienta | Cómo |
+|---|---|
+| Python, servidor MCP, línea de órdenes | `{'biome_id': 12}`, `{'biome_at': [-3.3, 37.1]}`, `{'biome_id': 12, 'within': {'country': 'ESP'}}` |
+| R | `mo_biome(12)`, `mo_biome(lon = -3.3, lat = 37.1)`, `mo_biome(12, within = mo_country("ESP"))` |
+| Asistente | pídelo: *"NDVI anual de MODIS del bioma mediterráneo en España"* |
+| QGIS | **Region**: **Biome at the center of the map**, el bioma que contiene el centro del lienzo, solo su parte en la extensión del mapa |
+| App de Earth Engine | **Región**: **Bioma**, pulsando en el mapa: su parte en la vista del mapa, con el límite de 100 000 km² de la app |
+
+### Una región dentro de otra (within)
+
+Cualquier región admite `within`, otra región con superficie: de cada polígono queda solo su parte dentro de ella, y los
+que quedan fuera se dejan fuera. El bioma mediterráneo en España es `{'biome_id': 12, 'within': {'country': 'ESP'}}`, y
+el Parque Nacional de Sierra Nevada en la provincia de Granada, `{'wdpa_id': 389011, 'within': {'admin2': 141938}}`.
+
+- La región de `within` es cualquiera de las de arriba (también con su propio `within`); un punto necesita un radio
+  (`buffer`).
+- La intersección se calcula con una tolerancia de 100 m. Con un bioma, solo se unen sus ecorregiones que tocan la
+  región de `within`, lo que lo abarata mucho.
+- El título de los resultados añade *within* y la otra región, y sus referencias incluyen las de ella (p. ej. FAO GAUL
+  para un país).
+- En R, `mo_biome(12, within = mo_country("ESP"))` o, con cualquier región, `r <- mo_wdpa(389011); r$within <-
+  mo_admin(141938, level = 2)`; en QGIS y la app de Earth Engine, el bioma se recorta así a la vista del mapa.
+
+### Proyección de los cálculos
+
+Las estadísticas de una región (series, estadísticas de un mapa, superficies por clase) se calculan en píxeles
+cuadrados de una proyección en metros, y los GeoTIFF van en ella con `crs='auto'`, el valor por defecto:
+
+- la **zona UTM** (WGS 84) del centro de la región;
+- o **EPSG:6933** (WGS 84 / NSIDC EASE-Grid 2.0 Global, de áreas iguales), si la región abarca **más de 40° de
+  longitud**, donde una zona UTM la deformaría: un bioma entero, Rusia. España con las Canarias
+  abarca unos 22°: UTM.
+
+Con otro `crs` (p. ej. `crs='EPSG:25830'`), los GeoTIFF van en ese. La app de Earth Engine usa la misma regla.
+
 ## Periodo y temporada
 
 - **Periodo**: primer y último día, ambos incluidos, como `AAAA-MM-DD` (`'2022-01-01'`, `'2023-12-31'`).
@@ -746,13 +1006,17 @@ Una serie temporal resume los datos dos veces:
    `'daily'` (cada día con imágenes), `'16-day'` (bloques de 16 días desde el 1 de enero), `'monthly'` y `'annual'`.
 2. **En el espacio, sobre la región** (`stat`): los píxeles de esa imagen se reducen a un valor por polígono.
 
-Métricas y estadísticos, para **cualquier variable** del catálogo (todas son continuas): `mean` (media), `median`
+Métricas y estadísticos, para **cualquier variable continua** del catálogo (todas salvo las capas categóricas,
+`ECOREGION` y `BIOME`): `mean` (media), `median`
 (mediana), `min`, `max`, `std` (desviación típica), `cv` (coeficiente de variación, en %) y percentiles `pN` (`p5`,
 `p25`, `p75`, `p95`, `p2.5`...); como métrica, también `sum`, `count` y `mode`. Cada fila de la serie lleva además
 `n_images`, las imágenes de ese paso, y `n_pixels`, los píxeles válidos que entraron en el valor: un valor con pocos
 píxeles (casi todo nublado) es poco fiable. La frecuencia de nieve (SCF) y la de nubes (CF) solo tienen la media de sus
 imágenes como métrica, pero cualquier estadístico sobre la región y entre años; las capas fijas (elevación, pendiente,
-WorldClim) no tienen imágenes ni métrica, solo los estadísticos de su mapa en la región (`region_stats`).
+TWI, WorldClim) no tienen imágenes ni métrica, solo los estadísticos de su mapa en la región (`region_stats`). Las capas
+categóricas (`ECOREGION`, `BIOME`) tienen códigos de clases: su estadístico sobre la región es la clase mayoritaria
+(`mode`) o el número de píxeles (`count`), y la superficie de cada clase la da `area_by_class`
+([ECOREGION y BIOME](#ecoregion-y-biome-ecorregiones-y-biomas)).
 
 ### Desviación típica y coeficiente de variación
 
@@ -900,10 +1164,16 @@ Los mapas se obtienen de tres formas:
 - **Teselas de Earth Engine** (`map_layer`): una URL XYZ para QGIS, Leaflet o cualquier visor. Valen unas horas y
   solo tienen colores, no valores.
 - **GeoTIFF en el ordenador** (`download_image`): float32, NoData −9999, en el sistema de coordenadas UTM del centro
-  de la región (`crs='auto'`) u otro (`crs='EPSG:25830'`), con el píxel de los datos o el de `resolution`. Earth
-  Engine lo calcula por teselas, así que vale para regiones pequeñas o medianas (unos millones de píxeles).
+  de la región o, si abarca más de 40° de longitud, en EPSG:6933 (`crs='auto'`: ver
+  [Proyección de los cálculos](#proyección-de-los-cálculos)), u otro (`crs='EPSG:25830'`), con el píxel de los datos o
+  el de `resolution`. Earth Engine lo calcula por teselas, así que vale para regiones pequeñas o medianas (unos millones
+  de píxeles).
 - **GeoTIFF en Google Drive** (`export_image`): sin límite de tamaño ni de tiempo, para regiones grandes a
   resolución completa.
+
+El mapa de una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y la **leyenda** de las clases de la
+región en lugar de una escala de colores, y su GeoTIFF, los códigos de las clases, con su nombre en el README
+([ECOREGION y BIOME](#ecoregion-y-biome-ecorregiones-y-biomas)).
 
 ### Color verdadero (RGB) de las imágenes
 
@@ -930,7 +1200,8 @@ mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # su color 
 - **Qué variables**: las de Sentinel-2 (bandas B4, B3 y B2) y Landsat (Collection 2 Level-2: SR_B3, SR_B2 y SR_B1 de
   Landsat 5 y 7; SR_B4, SR_B3 y SR_B2 de Landsat 8 y 9), y la frecuencia de nubes de MODIS (`MOD09GA` y `MYD09GA`:
   `sur_refl_b01`, `b04` y `b03`). No los demás productos de MODIS (`MOD13Q1`, el del NDVI y el EVI, no tiene banda
-  verde), el clima, las capas fijas (elevación, pendiente, BIO) ni el RBR y el RdNBR, que comparan dos periodos.
+  verde), el clima, las capas fijas (elevación, pendiente, TWI, BIO, ecorregiones y biomas) ni el RBR y el RdNBR, que
+  comparan dos periodos.
   `list_variables` y `describe_variable` lo dicen en `rgb`.
 - **Unidad**: reflectancia de superficie, sin unidades (`[unitless]` en los textos, `1` en
   [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/) en los ficheros). Su GeoTIFF tiene tres bandas float32,
@@ -959,7 +1230,7 @@ blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fech
 su unidad y los créditos de los datos y de la región (todos, en las líneas que necesiten), y su README da la fecha y las
 imágenes de cada fotograma. Un mapa de menos de 200 píxeles de ancho (una franja de terreno) va centrado en un fotograma
 de 200 píxeles, en blanco a sus lados, para que quepan sus textos. Como mucho 120 fotogramas: para periodos largos, un
-fotograma por año. Las capas fijas (elevación, pendiente, WorldClim) no tienen animación.
+fotograma por año. Las capas fijas (elevación, pendiente, TWI, WorldClim, ecorregiones y biomas) no tienen animación.
 
 Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator, con tantos píxeles en su lado más
 largo como el ancho o el alto de los fotogramas) y se unen en un GIF de un fotograma por segundo (`fps`; con ffmpeg, también un vídeo MP4: sin él, el GIF y una nota
@@ -976,7 +1247,8 @@ ancho con 600 píxeles.
 Para un informe o un artículo, un mapa se convierte en una **figura** (PNG, PDF o SVG) como los mapas de cartoee de
 geemap (Wu, 2020): el mapa que hace Earth Engine de la variable, con el contorno de la región, sobre sus **longitudes y
 latitudes** (una retícula en grados), una **barra de escala** y una **flecha del norte**, su **escala de colores** con su
-unidad, un título y, al pie, los **créditos** de los datos y la **cita de MonitorEO**. Se dibuja en coordenadas
+unidad (en una capa categórica, la **leyenda** de sus clases en la región: las 11 primeras y cuántas más), un título y,
+al pie, los **créditos** de los datos y la **cita de MonitorEO**. Se dibuja en coordenadas
 geográficas con el aspecto de su latitud media, para que las formas y la barra de escala sean correctas en el centro del
 mapa. En QGIS, lo mismo es una **composición de impresión** del mapa de su lienzo, que se puede editar antes de
 exportarla.
@@ -1013,8 +1285,8 @@ deben cumplir todas; los demás quedan fuera de las series, mapas, estadísticas
 de incendios y descargas, como si estuvieran fuera de la región.
 
 Cada condición es una variable del catálogo (con su sensor) entre `min` y `max` (uno de ellos, o los dos, en la unidad
-de la variable), o los usos del suelo que quitar según un mapa de usos de un año
-([Máscara de usos del suelo](#máscara-de-usos-del-suelo)):
+de la variable), las clases de una capa categórica que dejar o quitar, o los usos del suelo que quitar según un mapa de
+usos de un año ([Máscara de usos del suelo](#máscara-de-usos-del-suelo)):
 
 ```python
 import monitoreo as mo
@@ -1025,7 +1297,14 @@ alto_y_seco = [
 mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=alto_y_seco)
 ```
 
-- Una **capa fija** (ELEVATION, SLOPE, BIO01 a BIO19) no tiene fechas: la condición es su valor.
+- Una **capa fija** (ELEVATION, SLOPE, TWI, BIO01 a BIO19) no tiene fechas: la condición es su valor.
+- Una **capa categórica** (`ECOREGION`, `BIOME`) se filtra por sus clases, por sus códigos (`list_classes` los da), no
+  por `min` ni `max`: `classes` deja solo los píxeles de esas clases y `exclude` los quita, p. ej. solo el bioma
+  mediterráneo, `{'variable': 'BIOME', 'sensor': 'RESOLVE', 'classes': [12]}`; una condición lleva una de las dos, no
+  las dos. Un píxel se queda cuando las clases que se quedan cubren **la mitad o más de él** (o las que se quitan, menos
+  de la mitad): en píxeles más del doble de grandes que los de la capa (1 km), la fracción de sus píxeles de 1 km, como
+  en la [máscara de usos del suelo](#máscara-de-usos-del-suelo); si no, la clase del píxel. Donde la capa no tiene
+  datos (el mar), el píxel queda fuera.
 - Una **variable con fechas** se agrega en el periodo del resultado (su `start`, `end` y `season`) con la `metric` de
   la condición (por defecto `mean`; la CF y la SCF solo admiten la media) y, si se quiere, `temporal` e `interannual`
   (la media de los totales anuales: `'metric': 'sum', 'temporal': 'annual'`) y `quality`. Con
@@ -1035,19 +1314,22 @@ mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31',
   dos periodos de una comparación (las condiciones del otro periodo se calculan en el periodo de referencia); en un
   incendio, en el periodo anterior.
 - Un píxel donde una condición **no tiene datos** queda fuera (por ejemplo, un píxel siempre con nubes en el NDVI).
-- Las condiciones se calculan al tamaño de píxel del resultado: una condición de 1 km (WorldClim) sobre píxeles de
-  Sentinel-2 da bloques de 1 km.
+- Las condiciones se calculan en los píxeles del resultado: una de píxeles mayores (WorldClim, de 1 km, o la
+  elevación, de 30 m, bajo los 10 m de Sentinel-2) se interpola en ellos (bilineal), como sus mapas, en todas las
+  herramientas, también en la app de Earth Engine. Las de una capa categórica no se interpolan (la mitad del píxel,
+  arriba).
 - El README y el informe dicen qué píxeles se usaron (*Pixels of the region: only where ELEVATION (Copernicus) ≥
-  1,500 m; ...*), y las referencias incluyen las de las variables de las condiciones.
+  1,500 m; ...*, *... BIOME (RESOLVE) is 12 Mediterranean Forests, Woodlands & Scrub*), y las referencias incluyen las
+  de las variables de las condiciones.
 
 | Herramienta | Cómo |
 |---|---|
-| Python, servidor MCP | `where=[...]` en todas las funciones con región; en una receta de `download_variables`, para todas sus variables o para una |
-| Línea de órdenes | `--where '[{"variable": "ELEVATION", "sensor": "Copernicus", "min": 1500}]'` en `series`, `image`, `trend` y `compare` |
-| R | `where = list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))` |
-| Asistente | pídelo: *"NDVI por encima de 1.500 m en el Parque Nacional de Sierra Nevada"* |
-| QGIS | **Only the pixels where**, en el grupo **Variable**: hasta dos condiciones; las que tienen fechas son la media en el **Period** |
-| App de Earth Engine | **Solo los píxeles donde**, bajo los filtros: una condición; con fechas, la media en el periodo |
+| Python, servidor MCP | `where=[...]` en todas las funciones con región, p. ej. `[{'variable': 'BIOME', 'sensor': 'RESOLVE', 'classes': [12]}]`; en una receta de `download_variables`, para todas sus variables o para una |
+| Línea de órdenes | `--where '[{"variable": "ELEVATION", "sensor": "Copernicus", "min": 1500}]'` en `series`, `image`, `trend` y `compare`; las clases, `'[{"variable": "BIOME", "sensor": "RESOLVE", "exclude": [13]}]'` |
+| R | `where = list(list(variable = "ELEVATION", sensor = "Copernicus", min = 1500))`; las clases, `list(list(variable = "BIOME", sensor = "RESOLVE", classes = list(12)))` |
+| Asistente | pídelo: *"NDVI por encima de 1.500 m en el Parque Nacional de Sierra Nevada"*, *"NDVI de Andalucía solo en el bioma mediterráneo"* |
+| QGIS | **Only the pixels where**, en el grupo **Variable**: hasta dos condiciones; las que tienen fechas son la media en el **Period**; en una capa categórica, **is one of the classes** o **is none of the classes** y sus códigos (**Classes…** los busca) |
+| App de Earth Engine | **Solo los píxeles donde**, bajo los filtros: una condición; con fechas, la media en el periodo; en una capa categórica, **es una de las clases** o **no es ninguna de las clases** y sus códigos (se buscan por su nombre) |
 
 ## Máscara de usos del suelo
 
@@ -1154,16 +1436,22 @@ geemap (Wu, 2020), de uno de:
 - **La tendencia de una variable en cada píxel** ([Mann-Kendall y Sen](#tendencias-estacionales-mann-kendall-y-sen)):
   disminución significativa (p-valor por debajo de 0,05 y pendiente negativa), sin tendencia significativa, y aumento
   significativo.
+- **Las clases de una capa categórica** ([ECOREGION y BIOME](#ecoregion-y-biome-ecorregiones-y-biomas)), con la
+  variable y el sensor, sin cortes ni tendencia: sus propias clases con superficie en algún polígono de la región, cada
+  una con su color; las ecorregiones, con su bioma (`group` y `group_label`), y las hectáreas de cada bioma
+  (`by_group`). Se suman en los píxeles de la capa (1 km, rasterizada a su píxel nominal), sin la clase mayoritaria de
+  píxeles mayores, que favorecería a las clases grandes.
 
 La superficie de cada píxel es su superficie real sobre el terreno, sumada en los píxeles de los datos (mayores en
 regiones grandes, para que la mayor tenga unos 10 millones de píxeles). Los píxeles sin datos (sin clase o, para las
 clases de una variable, quitados por los filtros de píxeles, la máscara de usos del suelo o *Solo los píxeles donde*)
 no cuentan: **el % es de la superficie con una clase**. Un mapa de usos del suelo tiene sus propias clases: las
 herramientas rechazan con él la máscara de usos del suelo y *Solo los píxeles donde* (son para las clases de una
-variable, cortes y tendencia). Cada polígono de la región tiene sus filas, también los polígonos con el mismo nombre
+variable, cortes y tendencia, y para las de una capa categórica). Cada polígono de la región tiene sus filas, también los polígonos con el mismo nombre
 (p. ej. las áreas de la WDPA de un nombre), como en las estadísticas de una región. El resultado tiene un gráfico de
 barras (cada clase con su color: los de Dynamic World para los usos del suelo, los de la escala de colores para las
-clases de una variable, rojo y verde para la tendencia), la tabla y su CSV con el README.
+clases de una variable, rojo y verde para la tendencia, los de RESOLVE para las ecorregiones y los biomas), la tabla y
+su CSV con el README.
 
 ### Cambios de un mapa de usos del suelo
 
@@ -1184,16 +1472,24 @@ estadísticas zonales por grupo y los transectos de geemap (Wu, 2020):
 
 - **Estadísticas de cada franja**: los estadísticos del mapa de una variable (por defecto, los de las estadísticas de
   una región y los percentiles 25 y 75) en cada **franja** de otra variable cortada en unos valores: la elevación
-  (`1500, 2000, 2500`: menos de 1500 m, de 1500 a 2000 m, ...), la pendiente o una variable bioclimática de WorldClim;
+  (`1500, 2000, 2500`: menos de 1500 m, de 1500 a 2000 m, ...), la pendiente, el TWI o una variable bioclimática de
+  WorldClim;
   una variable con fechas se agrega en el periodo del resultado, o en el suyo (`"period": [inicio, fin]`). Cada franja
   de cada polígono de la región tiene su fila, con sus píxeles y sus límites (`zone_from`, `zone_to`, en la unidad de
   la variable de las franjas); el gráfico muestra la mediana de cada franja (o la media, o el primer estadístico
   elegido) con sus percentiles 25 y 75 (o los 5 y 95, si los estadísticos elegidos los tienen y no los 25 y 75; si no
   tienen ni unos ni otros, ninguna banda).
+- **Estadísticas de cada clase**: con una capa categórica como zonas (`zones={'variable': 'BIOME', 'sensor':
+  'RESOLVE'}`, sin cortes), cada clase con píxeles en cada polígono es una zona: la variable en cada ecorregión o
+  bioma (p. ej. el NDVI de cada bioma de España). `classes` deja solo algunas (`'classes': [12, 13]`). Sus filas tienen
+  el código de la clase (`zone`) y su código y nombre (`zone_label`), sin límites (`zone_from` y `zone_to` vacíos), y
+  el gráfico, la mediana de cada clase con sus percentiles. Una capa categórica como la variable da la clase mayoritaria de cada zona, sin
+  gráfico.
 - **Perfil a lo largo de una línea**: el mapa de una variable a lo largo de una línea (del valle a la cumbre, a través
   de un incendio, a lo largo de un río), cortada en tramos de la misma longitud (100 por defecto, de al menos un píxel
   de los datos): cada tramo recibe la media de los píxeles que cruza (a menos de medio píxel de él) y la **elevación**
-  media del DEM de Copernicus, para que el gráfico muestre juntas la variable y el relieve.
+  media del DEM de Copernicus, para que el gráfico muestre juntas la variable y el relieve. No es para una capa
+  categórica: la media de unos códigos en un tramo no es una clase.
 
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
@@ -1351,7 +1647,9 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
 - **PNG**: las gráficas de series, tendencias y comparaciones, y las vistas previas de los mapas.
 - **GeoTIFF**: float32, NoData −9999, con nombres de banda (`value`, o `slope`, `tau`, `z`, `p_value`,
   `intercept`, `n`, o `difference`, `reference`, `other`, o `red`, `green`, `blue` del
-  [color verdadero](#color-verdadero-rgb-de-las-imágenes)) y sus unidades. Sus metadatos (se ven con `gdalinfo` o en
+  [color verdadero](#color-verdadero-rgb-de-las-imágenes)) y sus unidades; el de una capa categórica (`ECOREGION`,
+  `BIOME`) tiene los códigos de las clases, sin unidad, y el nombre de cada código en su README y en el metadato
+  `classes`. Sus metadatos (se ven con `gdalinfo` o en
   las propiedades de la capa en QGIS) dicen qué los hizo: `call` (la herramienta y sus argumentos),
   `monitoreo_version`, `computed` (fecha y hora, ISO 8601), `monitoreo` (variable, colección, fórmula, periodo,
   métrica, unidad y filtros por píxel) y `references`.
@@ -1364,14 +1662,17 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
   [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), las unidades de las convenciones CF que leen R, Python
   (xarray, cf-units) y GDAL: `1` (adimensional, como los índices), `degC`, `kg m-2 (8 day)-1`, `J m-2 day-1`,
   `mg m-3`, y las tendencias por año (`year-1`, `degC year-1`). Están en las columnas `unit` y `slope_unit` de los
-  CSV, en las unidades de las bandas y en `udunits` de los metadatos.
+  CSV, en las unidades de las bandas y en `udunits` de los metadatos. Los códigos de las clases de una capa categórica
+  no tienen unidad, ni siquiera `1`: como los valores de bandera de las convenciones CF, lo que es cada código lo dicen
+  sus clases.
 
 ## Referencias de los resultados
 
 Cada resultado dice qué citar con él, con su DOI:
 
 - el artículo de la **fórmula o el algoritmo** de la variable (p. ej. Tucker, 1979, para el NDVI; Huete et al., 2002,
-  para el EVI y el NDVI de MODIS), salvo en su [color verdadero](#color-verdadero-rgb-de-las-imágenes), que no muestra
+  para el EVI y el NDVI de MODIS; Beven y Kirkby, 1979, Marthews et al., 2015, y Zevenbergen y Thorne, 1987, para el
+  TWI; Dinerstein et al., 2017, para las ecorregiones y los biomas), salvo en su [color verdadero](#color-verdadero-rgb-de-las-imágenes), que no muestra
   sus valores (excepto con la métrica max o min, con la que la variable elige la imagen de cada píxel);
 - sus **conjuntos de datos de Earth Engine**, citados como sugieren sus páginas del
   [catálogo de Earth Engine](https://developers.google.com/earth-engine/datasets) (p. ej. el DOI del producto MODIS
@@ -1384,11 +1685,15 @@ Cada resultado dice qué citar con él, con su DOI:
   (2006) en el dNBR; Parks et al. (2014) y Silva-Cardoza et al. (2022) en el RBR; Miller y Thode (2007) y Howe et
   al. (2022) en el RdNBR, Veraverbeke et al. (2010) en el NBR de MODIS, y Pearson (1896) en el coeficiente de
   variación;
-- la **región**: la WDPA (con el mes de la versión usada) o las ecorregiones de RESOLVE (Dinerstein et al., 2017);
+- la **región**: la WDPA (con el mes de la versión usada), las ecorregiones de RESOLVE (Dinerstein et al., 2017),
+  también para un bioma, FAO GAUL o Global Islands, y también la de su `within` (un bioma en un país cita RESOLVE y FAO
+  GAUL);
 - **Google Earth Engine** (Gorelick et al., 2017), donde se calcula todo, y **MonitorEO**.
 
 Con ellas van los **créditos** que piden las condiciones de uso de los datos, como *Contains modified Copernicus
-Sentinel data 2018-2021* o *Landsat Collection 2 Level-2 data courtesy of the U.S. Geological Survey*. Dónde están:
+Sentinel data 2018-2021*, *Landsat Collection 2 Level-2 data courtesy of the U.S. Geological Survey*, *MERIT Hydro
+v1.0.1 © its developers (Yamazaki et al. 2019), licence CC BY-NC 4.0 or ODbL 1.0* o *Ecoregions2017 © Resolve, CC BY
+4.0, rasterized by MonitorEO*. Dónde están:
 
 - **Python**: `references` y `credits` en la respuesta de cada función de `monitoreo.services`; `describe_variable()`
   da las de una variable, y `monitoreo.references.cite(herramienta, argumentos)` las de cualquier llamada.
@@ -1401,7 +1706,8 @@ Sentinel data 2018-2021* o *Landsat Collection 2 Level-2 data courtesy of the U.
 - **Visor de resultados**: al final de cada informe, cada resultado con los números de las suyas.
 
 El catálogo (`catalog.json`) guarda la bibliografía (`references`), cómo citar cada conjunto de datos de Earth Engine
-(`datasets`) y las referencias de cada variable y método. El albedo de Sentinel-2 (ALBEDO) aún no tiene referencia de
+(`datasets`), las referencias de cada variable y método y las tablas de clases de las capas categóricas (`classes`:
+el código, el nombre y el color de cada ecorregión y de cada bioma). El albedo de Sentinel-2 (ALBEDO) aún no tiene referencia de
 su fórmula; sí se citan sus datos (Sentinel-2).
 
 ## Cuota y tiempos
