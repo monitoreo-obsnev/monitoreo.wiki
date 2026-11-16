@@ -132,7 +132,7 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
   varios años).
 - **Remove pixels with**: **clouds**, **water**, **snow** y **aerosols**, marcados por defecto. Al elegir una variable se desmarca y sale
   en gris el filtro de lo que mide: **snow** con el NDSI, **water** con el NDWI, la Chl-a y el NDCI, y **aerosols**
-  con el ARSL; al elegir otra variable vuelven los que tenías. Con la frecuencia de nieve (SCF) son fijos: salen en gris, con **clouds** y
+  con el ARSL; al elegir otra variable vuelven los que tenías. Con la frecuencia de nieve (SCF) y los días de nieve (SCD) son fijos: salen en gris, con **clouds** y
   **water** marcados, y al elegir otra variable vuelven los que tenías. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
   con la clasificación de escena (SCL) de Sentinel-2.
 
