@@ -27,8 +27,9 @@ De arriba abajo:
   calculan, en lugar de una variable, cualquier imagen o colección de Earth Engine (ver
   [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)).
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
-  segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit (FAO GAUL)** (de
-  nivel 1 o 2, por su nombre y, si quieres, su país), la **Ecoregion** de RESOLVE 2017, el **Biome** (bioma) o la
+  segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit** (de nivel 1 o 2 de
+  FAO GAUL 2025, por su nombre y, si quieres, su país, o de nivel 3, un [municipio de España](Conceptos#municipios-de-españa)
+  del IGN, por su nombre o su código del INE, con el crédito de sus datos bajo la región), la **Ecoregion** de RESOLVE 2017, el **Biome** (bioma) o la
   **Island** en la que pulses en el mapa, el **Map view** o un
   **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie. Un bioma entero
   abarca continentes, así que **Biome** se queda con su parte en la vista del mapa (*Click on the map over the biome:

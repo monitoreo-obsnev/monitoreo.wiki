@@ -26,8 +26,9 @@ From top to bottom:
   compute, instead of a variable, any image or collection of Earth Engine (see
   [Earth Engine data by its ID](#earth-engine-data-by-its-id)).
 - **Region**: a **Protected area (WDPA)** (type part of the name, **Search** and choose it; large ones take a few seconds
-  to load; **Ramsar sites only** keeps only the Ramsar sites), an **Administrative unit (FAO GAUL)** (level 1 or 2, by
-  name and, optionally, country), the **Ecoregion** of RESOLVE 2017, the **Biome** or the **Island** where you click on
+  to load; **Ramsar sites only** keeps only the Ramsar sites), an **Administrative unit** (level 1 or 2 of FAO GAUL
+  2025, by name and, optionally, country, or level 3, a [municipality of Spain](Concepts#municipalities-of-spain) of
+  the IGN, by name or code of the INE, with the credit of its data under the region), the **Ecoregion** of RESOLVE 2017, the **Biome** or the **Island** where you click on
   the map, the **Map view** or a **Drawn polygon** (one
   click per vertex and double-click to close it). Below, its area is shown. A whole biome spans continents, so
   **Biome** keeps its part in the map view (*Click on the map over the biome: its part in the map view (a whole biome
