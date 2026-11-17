@@ -272,6 +272,8 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 |---|---|
 | `about` | What MonitorEO-OBSNEV is and who funds it |
 | `connect` | Connects to another Earth Engine project |
+| `save_parameters` | Saves the parameters of an analysis as JSON, the same in every tool ([Concepts](Concepts#parameters-of-an-analysis)); the tools that write files already write them next to them (`parameters` in their answer) |
+| `apply_parameters` | Reads such a JSON (text or file) and says which tool computes it, with which arguments and what cannot be applied, and why, without computing |
 | `eecu_usage` | Your EECUs spent this month (with the shared account, your research EECUs; with your account, the quota of your project) |
 | `list_variables`, `describe_variable` | Variables of the catalog and their details (`theme` also `terrain`, with the `TWI` of `MERIT Hydro`, and `ecosystems`) |
 | `list_classes` | The classes of a categorical layer (`variable` `ECOREGION` or `BIOME`, `sensor` `RESOLVE` by default): their code (for `classes` or `exclude` of `where` and `classes` of `zones`), name, colour and, for the ecoregions, their biome; `text` finds them by their name, `limit` and `lang` (`es`: the biomes in Spanish). Without Earth Engine |

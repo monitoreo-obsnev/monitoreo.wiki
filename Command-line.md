@@ -567,6 +567,17 @@ Options: `--layer` (layer of the file), `--only study|ecoregion`, `--overwrite`,
 Drive), `--drive-dir` (local folder of Google Drive), `--no-wait` (do not wait for the exports: they are imported when
 the command is repeated), `--tile` and `--workers`.
 
+## Parameters of an analysis
+
+Each command that writes files writes the parameters of its analysis next to them, `<file>.parameters.json`, the JSON
+that every tool reads ([Concepts](Concepts#parameters-of-an-analysis)). `monitoreo parameters` says what of them can
+be applied, without computing; `monitoreo run` computes them again (edit the file to change one):
+
+```bash
+monitoreo parameters ndvi.parameters.json            # the analysis and its parameters; what cannot be applied, as warnings
+monitoreo run ndvi.parameters.json --out ndvi_again  # ndvi_again.csv, ndvi_again.png...
+```
+
 ## Other commands
 
 ```bash

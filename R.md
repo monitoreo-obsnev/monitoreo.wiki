@@ -503,6 +503,19 @@ está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que dice q
 ([Problemas frecuentes](Problemas-frecuentes#datos)). `mo_rgb_map()`, `mo_download_rgb()` y
 `mo_burn_severity()` son solo para las variables del catálogo.
 
+## 10. Parámetros de un análisis
+
+Cada resultado que escribe ficheros escribe sus parámetros junto a ellos (el atributo o elemento `parameters`), en el
+JSON que leen todas las herramientas ([Conceptos](Conceptos#parámetros-de-un-análisis)):
+
+```r
+mo_save_parameters("time_series", region = mo_wdpa(389011), variable = "NDVI", sensor = "Sentinel-2",
+                   start = "2021-01-01", end = "2023-12-31", step = "monthly", path = "ndvi.json")
+p <- mo_read_parameters("ndvi.json")   # analysis, parameters, not_applied (un aviso de R los dice)
+p$parameters$sensor <- "Landsat"       # cambiar uno
+x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
+```
+
 ## Funciones
 
 | Función | Qué hace |
@@ -510,6 +523,7 @@ está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que dice q
 | `mo_init()`, `mo_install()`, `mo_about()` | Conectar, instalar el paquete de Python, descripción, agradecimientos y cómo citar |
 | `mo_references()` | Referencias (con DOI) y créditos de un resultado, para citarlos ([más](Conceptos#referencias-de-los-resultados)) |
 | `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
+| `mo_save_parameters()`, `mo_read_parameters()`, `mo_run_parameters()` | Guardar los parámetros de un análisis en JSON, decir qué se puede aplicar y volver a calcularlos ([más](Conceptos#parámetros-de-un-análisis)) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
 | `mo_classes()` | Las clases de una capa categórica (`"ECOREGION"`, `"BIOME"` de `"RESOLVE"`): código, nombre, color y bioma, sin Earth Engine ([más](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)) |
 | `mo_asset()` | Qué es una imagen o colección de Earth Engine, por su ID ([más](Conceptos#datos-de-earth-engine-por-su-id)) |

@@ -651,6 +651,12 @@ With `--browser`, if you close the tab or the browser while it computes, the com
 assistant again, the page shows the whole conversation, with what is running and the results that have arrived
 meanwhile. In its own window, closing it closes the assistant (if it is computing, it asks first).
 
+### Repeat an analysis
+
+Each result that has files also has the file of its parameters (`….parameters.json`), the JSON that every tool reads
+([Concepts](Concepts#parameters-of-an-analysis)). Paste it in the chat (or its path) and ask to repeat it, or to repeat
+it changing something («the same with Landsat»): the assistant says first what cannot be applied, and why.
+
 ## Limits
 
 - **The model can make mistakes**, above all those on your computer, which are small: it misreads a list, asks

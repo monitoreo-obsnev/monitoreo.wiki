@@ -382,6 +382,25 @@ colores (los del mapa de todo el periodo) y su fecha, título, escala de colores
 datos en un fotograma quedan en gris claro. Tarda unos minutos (Earth Engine calcula cada fotograma), como mucho 120
 fotogramas. Las capas fijas (elevación, pendiente, TWI, WorldClim, ecorregiones y biomas) no tienen animación. Ver
 [Conceptos](Conceptos#animaciones-timelapses).
+## Parámetros de un análisis
+
+Los parámetros de cada análisis se pueden guardar y volver a aplicar, en el JSON que leen todas las herramientas de
+MonitorEO ([Conceptos](Conceptos#parámetros-de-un-análisis)), para repetir un análisis exactamente, repetirlo cambiando
+un campo, o llevarlo a Python, R, la línea de órdenes, el asistente o la app de Earth Engine:
+
+- **Parameters ▾**, junto al botón de cada análisis: **Copy parameters** (al portapapeles) y **Save parameters…** (un
+  fichero `.json`), con los campos del panel tal como los calcularía ese botón.
+- **Apply parameters ▾**, bajo la versión del plugin: **Paste parameters** (del portapapeles) y **Open parameters…**
+  (un fichero `.json`, guardado por cualquier herramienta, p. ej. el `….parameters.json` junto a los ficheros de un
+  resultado). Rellenan el panel (región, variable, fechas, Compare with, estación, filtros por píxel, condiciones y las
+  opciones del análisis) y muestran el grupo del análisis; nunca calculan: pulsa su botón.
+- Lo que no se puede aplicar aparece en un aviso que queda hasta que lo cierras, cada cosa con su razón: un parámetro
+  que esta versión no tiene, una variable que no está en el catálogo, un valor que una lista no tiene, una opción en
+  gris para la variable o una región que el panel no tiene (varios espacios protegidos, una ecorregión por su código).
+  Una capa que no está en el proyecto se añade como capa temporal, *Region of the parameters*.
+- La ventana de cada resultado lista sus parámetros junto a las referencias, y tiene **Copy parameters** y **Save
+  parameters…**; al guardar su CSV, GeoTIFF o animación se escribe también `<nombre>.parameters.json` a su lado.
+
 ## Datos de Earth Engine por su ID
 
 Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**, en **Theme** después de **Ecosystems**, calculan

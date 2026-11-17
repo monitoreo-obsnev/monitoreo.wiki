@@ -567,6 +567,17 @@ Opciones: `--layer` (capa del fichero), `--only study|ecoregion`, `--overwrite`,
 `--drive-dir` (carpeta local de Google Drive), `--no-wait` (no esperar a las exportaciones: se importan al repetir la
 orden), `--tile` y `--workers`.
 
+## Parámetros de un análisis
+
+Cada orden que escribe ficheros escribe junto a ellos los parámetros de su análisis, `<fichero>.parameters.json`, el
+JSON que leen todas las herramientas ([Conceptos](Conceptos#parámetros-de-un-análisis)). `monitoreo parameters` dice
+qué se puede aplicar, sin calcular; `monitoreo run` lo vuelve a calcular (edita el fichero para cambiar uno):
+
+```bash
+monitoreo parameters ndvi.parameters.json            # el análisis y sus parámetros; lo que no se puede aplicar, como avisos
+monitoreo run ndvi.parameters.json --out ndvi_otra   # ndvi_otra.csv, ndvi_otra.png...
+```
+
 ## Otras órdenes
 
 ```bash
