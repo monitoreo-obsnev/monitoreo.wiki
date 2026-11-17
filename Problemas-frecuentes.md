@@ -412,8 +412,10 @@ imágenes no tienen bandas roja, verde y azul (solo las tienen las de Sentinel-2
 MODIS) o **Compare with** está marcado, y el mapa es entonces una diferencia. Con **Both**, si solo falla el color
 verdadero, el índice se añade con un aviso ([QGIS](QGIS#4-añadir-el-mapa)).
 
-**El mapa sale con píxeles más grandes que los de los datos.** Los mapas del plugin tienen como mucho 4 millones de
-píxeles. Para la resolución completa: **Export to Google Drive**.
+**«Not computed. At 10 m, the pixels of the data, the map would have...».** Los mapas del plugin van siempre a la
+resolución de los datos y tienen como mucho 4 millones de píxeles. El aviso dice en qué porcentaje pasa la región del
+límite y qué cambiar: otro sensor de la variable cuyo mapa cabe, una región más pequeña (como mucho el porcentaje de su
+extensión que dice) o **Export to Google Drive**, sin límite ([QGIS](QGIS#4-añadir-el-mapa)).
 
 **QGIS se cierra o se congela al calcular.** Actualiza el plugin a la última versión: las primeras versiones dibujaban
 las gráficas fuera del hilo principal, lo que en QGIS 4 para macOS podía cerrar QGIS.

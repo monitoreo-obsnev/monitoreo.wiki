@@ -153,9 +153,12 @@ the values: activate **Identify Features** and click on the map to see the NDVI 
 
 ![QGIS with the median Sentinel-2 NDVI of summer 2023 in Sierra Nevada National Park and the value of a pixel in the Identify Results panel](images/qgis_mapa.png)
 
-- The map is at the resolution of the data while the region has fewer than 4 million pixels; if not, with pixels 2, 3...
-  times larger (the park, at 10 m, would have 24 million: it is downloaded at 30 m). For the full resolution,
-  **Export to Google Drive**.
+- The map is always at the resolution of the data, up to 4 million pixels. If the region needs more, the plugin
+  computes nothing: before starting, a yellow warning, which stays until you close it, says how many pixels the map
+  would have, by what percentage it exceeds the limit and what to change: another sensor of the same variable whose map
+  fits (with its pixel size), a region with at most that percentage of its extent, or **Export to Google Drive**, with
+  no limit. For example, the NDVI of Sentinel-2 of the park, at 10 m, would have 24 million pixels (500% more): with
+  Landsat (30 m) it has about 2.7 million and fits. The period does not change the number of pixels.
 - The GeoTIFF is in the UTM projection of the center of the region or, if the region spans more than 40° of longitude
   (a whole biome), in EPSG:6933, an equal-area projection (see [Concepts](Concepts#projection-of-the-computations)).
 - A categorical layer (`ECOREGION` or `BIOME`) arrives with the colour of each class of those in the region, with its
@@ -306,10 +309,9 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
 5. **Compute the severity**.
 
 A window opens with the hectares of each class of the USGS over each feature of the region, each class with its colour,
-and the burned area (dNBR ≥ 0.1), and the size of the pixels it used. In big regions (more than 4 million pixels) it
-uses bigger pixels, as the maps do, and the message bar says so: then the hectares can differ a little from those of the
-other tools
-(956.4 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 10 m). It has the
+and the burned area (dNBR ≥ 0.1), and the size of the pixels it used. It always uses the pixels of the data: as the maps,
+in regions of more than 4 million pixels it computes nothing and says what to change. So it gives the same hectares as the
+other tools (956.4 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 10 m). It has the
 references to cite and the buttons **Save CSV…** and **Save GeoTIFF…**. The map gets the
 layer of the GeoTIFF with the band `severity` drawn with the classes and colours of the USGS, as in the other tools of
 MonitorEO, and their names and dNBR in the legend of the layer; it also has the bands `dnbr`, `nbr_before` and

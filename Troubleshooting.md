@@ -408,8 +408,10 @@ red, green and blue bands (only those of Sentinel-2 and Landsat and the cloud fr
 **Compare with** is checked, and the map is then a difference. With **Both**, if only the true colour fails, the index
 is added with a warning ([QGIS plugin](QGIS-plugin#4-add-the-map)).
 
-**The map comes out with pixels larger than those of the data.** The maps of the plugin have at most 4 million pixels.
-For full resolution: **Export to Google Drive**.
+**«Not computed. At 10 m, the pixels of the data, the map would have...».** The maps of the plugin are always at the
+resolution of the data and have at most 4 million pixels. The warning says by what percentage the region exceeds the
+limit and what to change: another sensor of the variable whose map fits, a smaller region (at most the percentage of its
+extent it says) or **Export to Google Drive**, with no limit ([QGIS plugin](QGIS-plugin#4-add-the-map)).
 
 **QGIS closes or freezes when computing.** Update the plugin to the latest version: the first versions drew the charts
 outside the main thread, which in QGIS 4 for macOS could close QGIS.
