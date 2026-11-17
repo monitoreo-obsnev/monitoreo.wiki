@@ -268,6 +268,11 @@ y `unit` `degC`: la media de la temperatura máxima del mes más cálido y la m�
 - Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual, o la exportación a Google Drive.
 - Pide el CSV para comprobar los datos y para usarlos en otros programas.
 - Si un valor llama la atención, pregunta cuántas imágenes y píxeles válidos tiene (`n_images`, `n_pixels`).
+- Los resultados dicen de qué datos salen sus valores (`data_source`, p. ej. *COPERNICUS/S2_SR_HARMONIZED (Harmonized
+  Sentinel-2 MSI, Level-2A (SR))*, también bajo las gráficas) y, si el periodo empieza antes de la primera imagen de
+  los datos o termina después de la última de datos que terminaron, `warnings`, que el modelo te cuenta; un periodo
+  sin imágenes es un error con las fechas de los datos. `describe_variable` las da (`data_dates`; ver
+  [Conceptos](Conceptos#las-fechas-de-los-datos)).
 - Los filtros por píxel están activados por defecto. Para el NDSI pide que no quite la nieve y para el NDWI, que no
   quite el agua (ver [Conceptos](Conceptos#filtros-por-píxel)).
 - Pregunta «¿cuántos EECU me quedan este mes?» para ver qué parte de tus EECU de cálculo has gastado. Con la cuenta

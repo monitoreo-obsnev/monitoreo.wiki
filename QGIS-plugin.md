@@ -124,7 +124,12 @@ more ([Concepts](Concepts#land-cover-mask)).
   of those in the region, **Area by class** gives the area of each class, **Gradients** uses their classes as zones and
   **Only the pixels where** keeps or leaves out some classes; they have no profile along a line (see
   [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
-- **Period**: from `2023-06-01` to `2023-08-31` (summer 2023).
+- **Period**: from `2023-06-01` to `2023-08-31` (summer 2023). A period without images of the data is refused, with
+  their dates. One that begins before the first image (the Sentinel-2 surface reflectance, Level-2A, starts on
+  2017-03-28) or ends after the last one of data that ended is computed with a warning in the message bar and, in
+  orange, in the window of the result, which also says, under its first line and under its chart, which data the values
+  come from (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*; see
+  [Concepts](Concepts#the-dates-of-the-data)).
 - **Season**: with the **only** box and two `MM-DD` dates, only those days of each year (useful in periods of
   several years).
 - **Remove pixels with**: clouds, water, snow and aerosols, checked by default. Choosing a variable unchecks and greys out

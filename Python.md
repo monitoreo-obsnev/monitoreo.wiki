@@ -138,6 +138,20 @@ ts['rows'][:2]
 
 ![Serie mensual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada, 2022-2023](images/ndvi_sierra_nevada.png)
 
+`ts` dice también de qué datos salen sus valores, `data_source` (la línea *Data: ...* bajo la gráfica), y, si el
+periodo empieza antes de la primera imagen de los datos o termina después de la última de datos que terminaron,
+`warnings`, que llegan también como avisos de Python (`monitoreo.coverage.DataDatesWarning`); un periodo sin imágenes
+es un error, antes de Earth Engine (ver [Conceptos](Conceptos#las-fechas-de-los-datos)):
+
+```python
+ts = mo.time_series(sn, 'NDVI', 'Sentinel-2', '2016-01-01', '2026-12-31', step='annual')
+# DataDatesWarning: The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on
+# 2017-03-28: the period asked for begins on 2016-01-01, so its first 15 months have no data.
+ts['data_source']   # 'COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))'
+ts['warnings']      # el mismo texto, en una lista
+mo.describe_variable('NDVI', 'Sentinel-2')['data_dates']   # {'start': '2017-03-28', 'end': None}: sigue
+```
+
 Con pandas:
 
 ```python

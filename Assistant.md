@@ -506,6 +506,13 @@ downloaded with larger pixels (ask for it: *"at 100
 m"*) or exported to Google Drive. Check **How it is computed** before using
 a result: it is what has really been computed, whatever the model says.
 
+**How it is computed** also says which data the values come from (**Data source**: the Earth Engine collections and
+their product level, e.g. *COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*, also under the
+charts). If the period begins before the first image of the data, or ends after the last one of data that ended, a
+warning (⚠) under the result says which days have no data, and the model tells you (**Warnings** in **How it is
+computed**); a period without images is an error with the dates of the data (see
+[Concepts](Concepts#the-dates-of-the-data)).
+
 ### Maps
 
 The maps served by Earth Engine are shown large at the top of the results, with zoom and pan: that of a map you asked

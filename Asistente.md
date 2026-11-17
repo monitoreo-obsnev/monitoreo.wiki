@@ -512,6 +512,13 @@ se descargan con píxeles más grandes (pídelo: *"a 100
 m"*) o se exportan a Google Drive. Revisa **How it is computed** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 
+**How it is computed** dice también de qué datos salen los valores (**Data source**: las colecciones de Earth Engine y
+su nivel de producto, p. ej. *COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*, también bajo
+las gráficas). Si el periodo empieza antes de la primera imagen de los datos, o termina después de la última de datos
+que terminaron, un aviso (⚠) bajo el resultado dice qué días no tienen datos, y el modelo te lo cuenta (**Warnings** en
+**How it is computed**); un periodo sin imágenes es un error con las fechas de los datos (ver
+[Conceptos](Conceptos#las-fechas-de-los-datos)).
+
 ### Mapas
 
 Los mapas que sirve Earth Engine se ven en grande arriba de los resultados, con zoom y desplazamiento: el de un mapa

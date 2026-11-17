@@ -156,6 +156,20 @@ QGIS), sin Earth Engine. En las herramientas: `monitoreo asset` y `monitoreo com
 y el panel, sin Earth Engine). La app lleva una copia reducida del índice en `gee/catalog.js` (`community_index` de
 `gee/build.py`): reconstrúyela después de actualizar el índice.
 
+**Las fechas de los datos.** `coverage.py` da las colecciones de Earth Engine de cada variable con las fechas de sus
+imágenes y sus títulos cortos (con el nivel de producto), de la copia del índice del catálogo de datos de Earth Engine
+(`eecatalog.json.gz`, que se actualiza con `python -m monitoreo.eecatalog`; el Landsat del catálogo son sus cuatro
+colecciones, Landsat 7 hasta el 2003-05-31): `coverage.check`, al que llama `variable.specs` para cada spec (también
+las de las condiciones de `where` y las de las recetas), rechaza un periodo sin imágenes y avisa de los días sin ellas;
+`services._cited` recoge esos avisos (`coverage.collect`) en `warnings` de las respuestas y los datos de sus valores
+(`coverage.used`, desde `make_spec`) en `data_source`, que `charts` escribe bajo las gráficas y `report.item_facts` en
+**Data source** y **Warnings** ([Conceptos](Conceptos#las-fechas-de-los-datos)). Las demás herramientas los pasan:
+`_notes` de `mcp_server.py`, `data_warnings` de `assistant.py`, `_data_warnings` de `cli.py`, `notes_label` y
+`result_warnings` del complemento de QGIS, `cited` y `answer` de R, y en la app `checkPeriod`, `notes` y `sourceText` de
+`gee/core.js`, desde la clave `coverage` de `gee/catalog.js` (`coverage.app_index`: reconstrúyela con
+`python gee/build.py --indexes-only` después de actualizar el índice). Pruebas: `tests/test_coverage.py` (también la
+app, en Node) y `qgis/test_dates_offline.py`.
+
 **Capas categóricas.** Las ecorregiones y los biomas de RESOLVE Ecoregions 2017 (`ECOREGION` y `BIOME`, sensor
 `RESOLVE`, tema `ecosystems` de `catalog.THEMES`; [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)) son
 entradas con `classes`, la clave de su tabla de clases en la sección `classes` de `catalog.json`: `ecoregions` (847

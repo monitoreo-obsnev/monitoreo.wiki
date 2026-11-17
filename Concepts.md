@@ -66,7 +66,8 @@ The sensors are written `Sentinel-2`, `Landsat` (Landsat 5, 7 until May 2003, 8 
 slope, `Copernicus`, and the topographic wetness index, `MERIT Hydro` (fixed layers, without dates); the climate,
 `ERA5-Land`, `TerraClimate`, `CHIRPS` and `WorldClim`; the ecoregions and biomes, `RESOLVE` (categorical layers, without
 dates). Case and spaces do not matter (`merit hydro` is `MERIT Hydro`).
-Available dates: Sentinel-2 from 28-3-2017, Landsat from 1984 and MODIS from 2000 (Aqua from July 2002).
+Available dates: Sentinel-2 from 28-3-2017, Landsat from 1984 and MODIS from 2000 (Aqua from July 2002); every tool
+checks the period against them (see [The dates of the data](#the-dates-of-the-data)).
 
 ### Sensors
 
@@ -74,7 +75,7 @@ Each sensor has its pixel size (the spatial resolution), its frequency and its d
 
 | Sensor | Pixel | One image every | From | For |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m the shortwave infrared bands, which LSWI and NBR use) | about 5 days | 28-3-2017 | Small or detailed areas (plots, edges, lagoons) and recent periods |
+| Sentinel-2 | 10 m (20 m the shortwave infrared bands, which LSWI and NBR use) | about 5 days | 28-3-2017 (surface reflectance, Level-2A) | Small or detailed areas (plots, edges, lagoons) and recent periods |
 | Landsat | 30 m | 16 days (8 when two satellites are in orbit at once) | 1984 | Long time series and trends of decades. Between May 2012 and March 2013 there are no images |
 | MODIS | 250 m to 1 km (4.6 km chlorophyll) | 1 day, or composites of 4, 8 or 16 days depending on the variable | 2000 | Large regions, seasonality and the variables that only MODIS gives (evapotranspiration, LAI, aerosols) |
 
@@ -988,6 +989,35 @@ With another `crs` (e.g. `crs='EPSG:25830'`), the GeoTIFFs are in that one. The 
 - **Period**: first and last day, both included, as `YYYY-MM-DD` (`'2022-01-01'`, `'2023-12-31'`).
 - **Season** (optional, `season`): only those days of each year, as `['MM-DD', 'MM-DD']`. `['06-01', '09-30']` is the
   summer of each year; `['11-01', '02-28']` crosses the year and counts in the year in which it starts.
+
+### The dates of the data
+
+Each collection of images has its dates. The Sentinel-2 of MonitorEO is its surface reflectance
+(`COPERNICUS/S2_SR_HARMONIZED`, Level-2A, SR), which starts on 28-3-2017, although the reflectance at the top of the
+atmosphere of Sentinel-2 in Earth Engine (`COPERNICUS/S2_HARMONIZED`, Level-1C, TOA, without atmospheric correction)
+starts in June 2015; and some collections ended (`MODIS/MOD09GA_006_NDWI`, the NDWI of MODIS, in February 2023). Every
+tool checks the period against them before computing, with the dates of the copy of the index of the
+[Earth Engine data catalog](https://developers.google.com/earth-engine/datasets) that MonitorEO keeps (refreshed at
+each release):
+
+- a period **without any image** of the data (before the first, after the last of data that ended, between Landsat 5
+  and Landsat 8, from May 2012 to March 2013, or after today) is an error that says the dates of the data;
+- a period that **begins before the first image**, or ends after the last image of data that ended, is computed with a
+  warning that those days have no data, e.g. for a series of the NDVI of Sentinel-2 from 2016 to 2026:
+  *The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the
+  period asked for begins on 2016-01-01, so its first 15 months have no data.*
+  Each tool shows it: in the answer (`warnings`) and as a Python warning, as an R warning, in a `WARNING:` line of the
+  command line, in the message bar and the window of the result in QGIS, in a notice of the assistant and over the
+  result of the Earth Engine app.
+
+The results also say which data their values come from (`data_source`): the Earth Engine collections and their title,
+with their product level; their charts say it in a line under them, and **How it is computed** of the reports and of
+the assistant in **Data source**, e.g. *Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*.
+That of Landsat names the collections of the period: *LANDSAT/LC08/C02/T1_L2 and LANDSAT/LC09/C02/T1_L2 (USGS Landsat 8
+and 9 Level 2, Collection 2, Tier 1)* from 2016. `describe_variable` (`mo_describe()` in R, `monitoreo info` in the
+command line) gives the first and last day of the images of a variable, `data_dates` (`end` empty: they go on), and its
+`data_source`. The data of Earth Engine given by their ID are checked with the dates of their record of the Earth
+Engine data catalog, if they have one (not in the Earth Engine app, whose copy of the index only has their years).
 
 ## From the pile of images to a number: metric and statistic
 

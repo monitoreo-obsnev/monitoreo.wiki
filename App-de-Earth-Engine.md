@@ -134,6 +134,14 @@ Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y 
 [Conceptos](Conceptos#proyección-de-los-cálculos)), con NoData -9999, y con píxeles más grandes que los de los datos si
 la región es grande. El botón ⤢ de una gráfica la abre en otra pestaña, desde donde se descarga como imagen.
 
+Bajo el resultado, una línea dice de qué datos salen sus valores (*Datos: COPERNICUS/S2_SR_HARMONIZED (Harmonized
+Sentinel-2 MSI, Level-2A (SR))*: las colecciones y su nivel de producto). Un periodo sin imágenes de los datos se
+rechaza, con sus fechas; uno que empieza antes de la primera imagen (la reflectancia de superficie de Sentinel-2, nivel
+2A, empieza el 2017-03-28) o termina después de la última de datos que terminaron se calcula, con un aviso en naranja
+(⚠) encima del resultado que dice qué días no tienen datos (ver [Conceptos](Conceptos#las-fechas-de-los-datos)). Las
+fechas de los datos de Earth Engine indicados por su ID no se comprueban en la app (las demás herramientas las
+comprueban con el catálogo de datos de Earth Engine).
+
 El mapa de una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y, en la leyenda, sus clases en la
 región con su código y su nombre (como mucho 25, y después *and N more classes*); el resultado dice cuántas hay
 (*N classes in the region.*) y su GeoTIFF guarda los códigos (la clase mayoritaria en píxeles más grandes que los de

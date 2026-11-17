@@ -127,7 +127,12 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
   leyenda de las de la región, **Area by class** da la superficie de cada clase, **Gradients** usa sus clases como zonas
   y **Only the pixels where** guarda o quita algunas clases; no tienen perfil a lo largo de una línea (ver
   [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)).
-- **Period**: del `2023-06-01` al `2023-08-31` (el verano de 2023).
+- **Period**: del `2023-06-01` al `2023-08-31` (el verano de 2023). Un periodo sin imágenes de los datos se rechaza,
+  con sus fechas. Uno que empieza antes de la primera imagen (la reflectancia de superficie de Sentinel-2, nivel 2A,
+  empieza el 2017-03-28) o termina después de la última de datos que terminaron se calcula con un aviso en la barra de
+  mensajes y, en naranja, en la ventana del resultado, que dice también, bajo su primera línea y bajo su gráfica, de qué
+  datos salen los valores (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*; ver
+  [Conceptos](Conceptos#las-fechas-de-los-datos)).
 - **Season**: con la casilla **only** y dos fechas `MM-DD`, solo esos días de cada año (útil en periodos de
   varios años).
 - **Remove pixels with**: **clouds**, **water**, **snow** y **aerosols**, marcados por defecto. Al elegir una variable se desmarca y sale

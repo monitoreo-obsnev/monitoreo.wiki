@@ -129,6 +129,14 @@ The results appear in a panel to the right of the map: the chart, the table and 
 [Concepts](Concepts#projection-of-the-computations)), with NoData -9999, and with larger pixels than those of the data
 if the region is large. The ⤢ button of a chart opens it in another tab, from where it can be downloaded as an image.
 
+Under the result, a line says which data its values come from (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized
+Sentinel-2 MSI, Level-2A (SR))*: the collections and their product level). A period without images of the data is
+refused, with their dates; one that begins before the first image (the Sentinel-2 surface reflectance, Level-2A,
+starts on 2017-03-28) or ends after the last one of data that ended is computed, with a warning in orange (⚠) over the
+result that says which days have no data (see [Concepts](Concepts#the-dates-of-the-data)). The dates of the data of
+Earth Engine given by their ID are not checked in the app (the other tools check them with the Earth Engine data
+catalog).
+
 The map of a categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and, in the legend, its classes in
 the region with their code and name (at most 25, and then *and N more classes*); the result says how many there are
 (*N classes in the region.*) and its GeoTIFF holds the codes (the majority class on pixels larger than those of the

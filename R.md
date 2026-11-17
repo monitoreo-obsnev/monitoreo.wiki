@@ -141,6 +141,21 @@ write.csv(ts, "ndvi.csv", row.names = FALSE)   # o mo_time_series(..., csv = "nd
 
 ![Gráfica de mo_plot(): NDVI mensual de Sentinel-2 en el Parque Nacional de Sierra Nevada, 2022-2023](images/r_mo_plot.png)
 
+El atributo `data_source` (o el elemento, en los resultados que son listas) dice de qué datos salen los valores, y
+`mo_plot()` lo escribe bajo la gráfica (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A
+(SR))*). Si el periodo empieza antes de la primera imagen de los datos, o termina después de la última de datos que
+terminaron, sale un aviso de R (también en el atributo `warnings`); un periodo sin imágenes es un error (ver
+[Conceptos](Conceptos#las-fechas-de-los-datos)). `mo_describe("NDVI", "Sentinel-2")$data_dates` da las fechas de sus
+imágenes:
+
+```r
+ts <- mo_time_series(sn, "NDVI", "Sentinel-2", "2016-01-01", "2026-12-31", step = "annual")
+# Warning message:
+# The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the period
+# asked for begins on 2016-01-01, so its first 15 months have no data.
+attr(ts, "data_source")
+```
+
 `doy = TRUE` dibuja una línea por año sobre los días del año (con `chart`, y con `mo_plot()`), y añade las columnas
 year y doy:
 
