@@ -124,12 +124,12 @@ more ([Concepts](Concepts#land-cover-mask)).
   of those in the region, **Area by class** gives the area of each class, **Gradients** uses their classes as zones and
   **Only the pixels where** keeps or leaves out some classes; they have no profile along a line (see
   [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
-- **Period**: from `2023-06-01` to `2023-08-31` (summer 2023). A period without images of the data is refused, with
-  their dates. One that begins before the first image (the Sentinel-2 surface reflectance, Level-2A, starts on
-  2017-03-28) or ends after the last one of data that ended is computed with a warning in the message bar and, in
-  orange, in the window of the result, which also says, under its first line and under its chart, which data the values
-  come from (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*; see
-  [Concepts](Concepts#the-dates-of-the-data)).
+- **Period**: from `2023-06-01` to `2023-08-31` (summer 2023). A period that ends before the first image of the data,
+  falls between Landsat 5 and Landsat 8 or begins after today is refused, with their dates. One that begins before the
+  first image (the Sentinel-2 surface reflectance, Level-2A, starts on 2017-03-28) or ends after the last one of data
+  that ended is computed with a warning in the message bar and, in orange, in the window of the result, which also says,
+  under its first line and under its chart, which data the values come from (*Data: COPERNICUS/S2_SR_HARMONIZED
+  (Harmonized Sentinel-2 MSI, Level-2A (SR))*; see [Concepts](Concepts#the-dates-of-the-data)).
 - **Season**: with the **only** box and two `MM-DD` dates, only those days of each year (useful in periods of
   several years).
 - **Remove pixels with**: clouds, water, snow and aerosols, checked by default. Choosing a variable unchecks and greys out
@@ -195,8 +195,8 @@ periods). If only the true colour fails with **Both**, a warning says so and the
 
 **Figure (print layout)…**, beside **Add the layer to the map**, makes a print layout of the map of the canvas for a
 report or a paper: the map with a grid of coordinates, the legend, a scale bar, a north arrow, the title and the credits
-of the data with the citation of MonitorEO; edit it and export it as PDF, PNG or SVG from its window (see
-[Concepts](Concepts#figures-of-the-maps)).
+of the data (first, which data the values come from: *Data: ...*) with the citation of MonitorEO; edit it and export it
+as PDF, PNG or SVG from its window (see [Concepts](Concepts#figures-of-the-maps)).
 
 ### 5. Compute the time series
 
@@ -212,11 +212,12 @@ Steps: `Monthly`, `Annual`, `16 days` or `Daily (days with images)`. With a laye
 per polygon.
 
 **The map of each date**: in the window of the series, **Map of** offers the map of the whole period and that of each
-date of the series: each month, year or 16-day block according to the **Step** (with the daily step, each month), with
-the **Metric of each step**. Choose one and click **Add to the map**. It arrives as a GeoTIFF with values, in a layer
-group with the name of the series, and all the maps of the series are painted with the colors of the first one so that
-they can be compared. Those of each date carry their days in the QGIS **Temporal Controller**: with several dates
-added, the controller shows them one after another, like an animation.
+date of the series: each month, year or 16-day block according to the **Step** (with the daily step, each month; only
+those with images of the data: none before the first image or after today), with the **Metric of each step**. Choose one
+and click **Add to the map**. It arrives as a GeoTIFF with values, in a layer group with the name of the series, and all
+the maps of the series are painted with the colors of the first one so that they can be compared. Those of each date
+carry their days in the QGIS **Temporal Controller**: with several dates added, the controller shows them one after
+another, like an animation.
 
 If the variable has a true colour, the row reads **Map of** [date] **Layer** [**Index** | **True colour (RGB)** |
 **Both**] **Add to the map**, as in [4. Add the map](#4-add-the-map). The true colour of a date goes into the same

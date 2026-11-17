@@ -70,10 +70,12 @@ agua, el agua del NDWI, la Chl-a y el NDCI. Desactívalo: `quality={'snow': Fals
 `'auto'`, solo en las variables que lo miden). El complemento de QGIS y la app de Earth Engine lo desactivan solos al
 elegir la variable ([Conceptos](Conceptos#filtros-por-píxel)).
 
-**"The images of ... start on 2017-03-28: the period asked for ... has no data" (o "... so its first 15 months have
-no data").** El periodo empieza antes de la primera imagen de los datos (o termina después de la última de datos que
-terminaron): sin ninguna imagen, no se calcula nada; con alguna, esos días no tienen datos y la serie empieza más tarde
-que el periodo. El Sentinel-2 de MonitorEO es su reflectancia de superficie (nivel 2A), desde el 28-3-2017: para años
+**"The images of ... start on 2017-03-28: the period asked for ... has no data" (o "... so its first 15 months have no
+data").** El periodo empieza antes de la primera imagen de los datos (o termina después de la última de datos que
+terminaron): si termina antes de la primera imagen (o cae entre Landsat 5 y Landsat 8, o empieza después de hoy), no se
+calcula nada; si empieza después de la última imagen de datos que terminaron, se calcula con un aviso, porque Earth
+Engine puede haber añadido imágenes después; con alguna, esos días no tienen datos y la serie empieza más tarde que el
+periodo. El Sentinel-2 de MonitorEO es su reflectancia de superficie (nivel 2A), desde el 28-3-2017: para años
 anteriores, Landsat (desde 1984) o MODIS (desde 2000). El mensaje da las fechas de los datos, y también
 `describe_variable` (`data_dates`; ver [Conceptos](Conceptos#las-fechas-de-los-datos)).
 

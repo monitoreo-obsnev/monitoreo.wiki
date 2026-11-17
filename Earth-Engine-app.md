@@ -129,11 +129,14 @@ The results appear in a panel to the right of the map: the chart, the table and 
 [Concepts](Concepts#projection-of-the-computations)), with NoData -9999, and with larger pixels than those of the data
 if the region is large. The ⤢ button of a chart opens it in another tab, from where it can be downloaded as an image.
 
-Under the result, a line says which data its values come from (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized
-Sentinel-2 MSI, Level-2A (SR))*: the collections and their product level). A period without images of the data is
-refused, with their dates; one that begins before the first image (the Sentinel-2 surface reflectance, Level-2A,
-starts on 2017-03-28) or ends after the last one of data that ended is computed, with a warning in orange (⚠) over the
-result that says which days have no data (see [Concepts](Concepts#the-dates-of-the-data)). The dates of the data of
+Under the result, a line says which data its values come from (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2
+MSI, Level-2A (SR))*: the collections and their product level; also those of the elevation of a profile and of the layer
+of the zones of the statistics of each band). A period that ends before the first image of the data, falls between
+Landsat 5 and Landsat 8 or begins after today is refused, with their dates; one that begins before the first image (the
+Sentinel-2 surface reflectance, Level-2A, starts on 2017-03-28) or ends after the last one of data that ended is
+computed, with a warning in orange (⚠) over the result that says which days have no data, also over «No data in that
+period.» (see [Concepts](Concepts#the-dates-of-the-data)). Those of a condition of «Only the pixels where» begin with
+«where, the condition on ...»: they are about the variable of that condition, not the result. The dates of the data of
 Earth Engine given by their ID are not checked in the app (the other tools check them with the Earth Engine data
 catalog).
 

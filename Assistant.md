@@ -509,8 +509,9 @@ a result: it is what has really been computed, whatever the model says.
 **How it is computed** also says which data the values come from (**Data source**: the Earth Engine collections and
 their product level, e.g. *COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*, also under the
 charts). If the period begins before the first image of the data, or ends after the last one of data that ended, a
-warning (⚠) under the result says which days have no data, and the model tells you (**Warnings** in **How it is
-computed**); a period without images is an error with the dates of the data (see
+warning (⚠) under the result (or under the notice of an export to Google Drive) says which days have no data, and the
+model tells you (**Warnings** in **How it is computed**); a period that ends before the first image, falls between
+Landsat 5 and Landsat 8 or begins after today is an error with the dates of the data (see
 [Concepts](Concepts#the-dates-of-the-data)).
 
 ### Maps
@@ -530,15 +531,16 @@ the full name of the variable, the sensor, the period of the map itself and the 
 Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 · Doñana (Parque Nacional)*).
 
 In **Date** you choose the map of **each year, month or 16-day period** of the result: the steps of a series (monthly:
-each month; annual: each year, or each summer if a season was asked for) or, in a map of several years, each year. The
-first in the list is that of the result: the **interannual value** if asked for (for example, the mean of the annual
-medians), the whole period or its last year. Each date is prepared in Earth Engine when you choose it (a few seconds)
-and uses the same color scale as the map of the result, so that they can be compared. The value of a pixel is that of
-the date you see, and **Add this view to the report** saves that date. In a trend of each month (or each 16 days), in
-**Part of the year** you choose the **annual trend** (that of the values of each year, the first) or that of **each
-month**. In the trend maps, the **Significant pixels only (p < 0.05)** box leaves only the pixels whose trend is
-significant according to the Mann-Kendall test; it is kept when you change month and can be unchecked at any time. The
-view added to the report is the one you see, with the box checked or not.
+each month; annual: each year, or each summer if a season was asked for) or, in a map of several years, each year, only
+those with images of the data (for the Sentinel-2 surface reflectance, from March 2017; none after today). The first in
+the list is that of the result: the **interannual value** if asked for (for example, the mean of the annual medians),
+the whole period or its last year. Each date is prepared in Earth Engine when you choose it (a few seconds) and uses the
+same color scale as the map of the result, so that they can be compared. The value of a pixel is that of the date you
+see, and **Add this view to the report** saves that date. In a trend of each month (or each 16 days), in **Part of the
+year** you choose the **annual trend** (that of the values of each year, the first) or that of **each month**. In the
+trend maps, the **Significant pixels only (p < 0.05)** box leaves only the pixels whose trend is significant according
+to the Mann-Kendall test; it is kept when you change month and can be unchecked at any time. The view added to the
+report is the one you see, with the box checked or not.
 
 You also choose:
 

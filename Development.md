@@ -157,16 +157,19 @@ and the panel, without Earth Engine). The app carries a slim copy of the index i
 **The dates of the data.** `coverage.py` gives the Earth Engine collections of each variable with the dates of their
 images and their short titles (with the product level), from the copy of the index of the Earth Engine data catalog
 (`eecatalog.json.gz`, refreshed with `python -m monitoreo.eecatalog`; the Landsat of the catalog is its four
-collections, Landsat 7 until 2003-05-31): `coverage.check`, called by `variable.specs` for every spec (also those of
-the conditions of `where` and of the recipes), refuses a period without images and warns of the days without them;
-`services._cited` collects those warnings (`coverage.collect`) into `warnings` of the answers and the data of their
-values (`coverage.used`, from `make_spec`) into `data_source`, which `charts` writes under the charts and
-`report.item_facts` in **Data source** and **Warnings** ([Concepts](Concepts#the-dates-of-the-data)). The other tools
-pass them on: `_notes` of `mcp_server.py`, `data_warnings` of `assistant.py`, `_data_warnings` of `cli.py`,
-`notes_label` and `result_warnings` of the QGIS plugin, `cited` and `answer` of R, and in the app `checkPeriod`,
-`notes` and `sourceText` of `gee/core.js`, from the key `coverage` of `gee/catalog.js` (`coverage.app_index`: rebuild it
-with `python gee/build.py --indexes-only` after refreshing the index). Tests: `tests/test_coverage.py` (also the app,
-in Node) and `qgis/test_dates_offline.py`.
+collections, Landsat 7 until 2003-05-31): `coverage.check`, called by `variable.specs` for every spec (also those of the
+conditions of `where` and of the recipes), refuses a period before the first image, in a gap between the collections or
+after today (`coverage.refused`, which `steps.map_steps` also uses to offer only the maps of the steps with images) and
+warns of the days without them (those of a condition of `where` begin with *where, the condition on ...*:
+`coverage.labelled`); `services._cited` collects those warnings (`coverage.collect`) into `warnings` of the answers and
+the data of their values (`coverage.used`, from `make_spec`) into `data_source`, which `charts` writes under the charts
+and `report.item_facts` in **Data source** and **Warnings** ([Concepts](Concepts#the-dates-of-the-data)). The other
+tools pass them on: `_notes` of `mcp_server.py`, `data_warnings` of `assistant.py`, `_data_warnings` of `cli.py`,
+`notes_label` and `result_warnings` of the QGIS plugin, `cited`, `answer` and `coverage.noted` (`mo_image()`) of R, and
+in the app `checkPeriod`, `notes`, `withNotes` and `sourceText` of `gee/core.js` (the panel of `gee/ui.js` keeps those
+of each computation, `runNotes`), from the key `coverage` of `gee/catalog.js` (`coverage.app_index`: rebuild it with
+`python gee/build.py --indexes-only` after refreshing the index). Tests: `tests/test_coverage.py` (also the app, in
+Node) and `qgis/test_dates_offline.py`.
 
 **Categorical layers.** The ecoregions and biomes of RESOLVE Ecoregions 2017 (`ECOREGION` and `BIOME`, sensor
 `RESOLVE`, theme `ecosystems` of `catalog.THEMES`; [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)) are

@@ -138,10 +138,11 @@ ts['rows'][:2]
 
 ![Monthly series of the Sentinel-2 NDVI in the Sierra Nevada National Park, 2022-2023](images/ndvi_sierra_nevada.png)
 
-`ts` also says which data its values come from, `data_source` (the line *Data: ...* under the chart), and, if the
-period begins before the first image of the data or ends after the last one of data that ended, `warnings`, which
-also come as Python warnings (`monitoreo.coverage.DataDatesWarning`); a period without images is an error, before
-Earth Engine (see [Concepts](Concepts#the-dates-of-the-data)):
+`ts` also says which data its values come from, `data_source` (the line *Data: ...* under the chart), and, if the period
+begins before the first image of the data or ends after the last one of data that ended, `warnings`, which also come as
+Python warnings (`monitoreo.coverage.DataDatesWarning`); those of a condition of `where` begin with «where, the
+condition on ...», and a period that ends before the first image, falls between Landsat 5 and Landsat 8 or begins after
+today is an error, before Earth Engine (see [Concepts](Concepts#the-dates-of-the-data)):
 
 ```python
 ts = mo.time_series(sn, 'NDVI', 'Sentinel-2', '2016-01-01', '2026-12-31', step='annual')

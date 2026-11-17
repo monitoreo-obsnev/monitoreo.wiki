@@ -1011,27 +1011,30 @@ empieza en junio de 2015; y algunas colecciones terminaron (`MODIS/MOD09GA_006_N
 del [catálogo de datos de Earth Engine](https://developers.google.com/earth-engine/datasets) que guarda MonitorEO (se
 actualiza en cada versión):
 
-- un periodo **sin ninguna imagen** de los datos (antes de la primera, entre Landsat 5 y Landsat 8, de mayo de 2012 a
-  marzo de 2013, o después de hoy) es un error que dice las fechas de los datos;
-- un periodo que **empieza antes de la primera imagen**, o termina (o incluso empieza) después de la última de datos
-  que terminaron en esa copia, se calcula con un aviso de que esos días no tienen datos (Earth Engine puede haber
-  añadido imágenes después de la copia, como hace cada año con TerraClimate); p. ej., para una serie del NDVI de Sentinel-2 de 2016 a 2026
-  (los textos de las herramientas están en inglés):
-  *The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the
-  period asked for begins on 2016-01-01, so its first 15 months have no data.*
-  Cada herramienta lo muestra: en la respuesta (`warnings`) y como aviso de Python, como aviso de R, en una línea
-  `WARNING:` de la línea de comandos, en la barra de mensajes y la ventana del resultado en QGIS, en un aviso del
-  asistente y encima del resultado de la app de Earth Engine.
+- un periodo que **termina antes de la primera imagen** de los datos, cae entre Landsat 5 y Landsat 8 (de mayo de 2012 a
+  marzo de 2013) o **empieza después de hoy** (sean cuales sean los datos) es un error que dice las fechas de los datos;
+- un periodo que **empieza antes de la primera imagen**, o termina (o incluso empieza) después de la última de datos que
+  terminaron en esa copia, se calcula con un aviso de que esos días no tienen datos (Earth Engine puede haber añadido
+  imágenes después de la copia, como hace cada año con TerraClimate); p. ej., para una serie del NDVI de Sentinel-2 de
+  2016 a 2026 (los textos de las herramientas están en inglés): *The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized
+  Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the period asked for begins on 2016-01-01, so its first 15 months
+  have no data.* Cada herramienta lo muestra: en la respuesta (`warnings`) y como aviso de Python, como aviso de R, en
+  una línea `WARNING:` de la línea de comandos, en la barra de mensajes y la ventana del resultado en QGIS, en un aviso
+  del asistente y encima del resultado de la app de Earth Engine. Los de una condición de `where` (**Only the pixels
+  where**) empiezan por *where, the condition on NDVI (Sentinel-2): ...*: son de la variable de esa condición, no del
+  resultado.
 
 Los resultados dicen también de qué datos salen sus valores (`data_source`): las colecciones de Earth Engine y su
 título, con su nivel de producto; sus gráficas lo dicen en una línea debajo, y **How it is computed** de los informes y
-del asistente en **Data source**, p. ej. *Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A
-(SR))*. La de Landsat nombra las colecciones del periodo: *LANDSAT/LC08/C02/T1_L2 and LANDSAT/LC09/C02/T1_L2 (USGS
-Landsat 8 and 9 Level 2, Collection 2, Tier 1)* desde 2016. `describe_variable` (`mo_describe()` en R, `monitoreo info`
-en la línea de comandos) da el primer y el último día de las imágenes de una variable, `data_dates` (`end` vacío:
-siguen), y su `data_source`. Los datos de Earth Engine indicados por su ID se comprueban con las fechas de su ficha del
-catálogo de datos de Earth Engine, si la tienen (no en la app de Earth Engine, cuya copia del índice solo tiene sus
-años).
+del asistente en **Data source**, p. ej. *Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*.
+La de Landsat nombra las colecciones del periodo: *LANDSAT/LC08/C02/T1_L2 and LANDSAT/LC09/C02/T1_L2 (USGS Landsat 8 and
+9 Level 2, Collection 2, Tier 1)* desde 2016. `describe_variable` (`mo_describe()` en R, `monitoreo info` en la línea de
+comandos) da el primer y el último día de las imágenes de una variable, `data_dates` (`end` vacío: siguen), y su
+`data_source`. Los datos de Earth Engine indicados por su ID se comprueban con las fechas de su ficha del catálogo de
+datos de Earth Engine, si la tienen (no en la app de Earth Engine, cuya copia del índice solo tiene sus años); su última
+imagen es la del día anterior al final de la extensión de la ficha, que en una colección anual es el final de su último
+año (`ESA/WorldCover/v200`, de 2021, termina el 2022-01-01). Los mapas de cada paso de un resultado que ofrecen el
+asistente (**Date**, **▶ Play**) y el complemento de QGIS (**Map of**) son solo los que tienen imágenes de los datos.
 
 ## Del montón de imágenes a un número: métrica y estadístico
 

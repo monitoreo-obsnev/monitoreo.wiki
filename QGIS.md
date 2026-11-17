@@ -127,11 +127,12 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
   leyenda de las de la región, **Area by class** da la superficie de cada clase, **Gradients** usa sus clases como zonas
   y **Only the pixels where** guarda o quita algunas clases; no tienen perfil a lo largo de una línea (ver
   [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)).
-- **Period**: del `2023-06-01` al `2023-08-31` (el verano de 2023). Un periodo sin imágenes de los datos se rechaza,
-  con sus fechas. Uno que empieza antes de la primera imagen (la reflectancia de superficie de Sentinel-2, nivel 2A,
-  empieza el 2017-03-28) o termina después de la última de datos que terminaron se calcula con un aviso en la barra de
-  mensajes y, en naranja, en la ventana del resultado, que dice también, bajo su primera línea y bajo su gráfica, de qué
-  datos salen los valores (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*; ver
+- **Period**: del `2023-06-01` al `2023-08-31` (el verano de 2023). Un periodo que termina antes de la primera imagen de
+  los datos, cae entre Landsat 5 y Landsat 8 o empieza después de hoy se rechaza, con sus fechas. Uno que empieza antes
+  de la primera imagen (la reflectancia de superficie de Sentinel-2, nivel 2A, empieza el 2017-03-28) o termina después
+  de la última de datos que terminaron se calcula con un aviso en la barra de mensajes y, en naranja, en la ventana del
+  resultado, que dice también, bajo su primera línea y bajo su gráfica, de qué datos salen los valores (*Data:
+  COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*; ver
   [Conceptos](Conceptos#las-fechas-de-los-datos)).
 - **Season**: con la casilla **only** y dos fechas `MM-DD`, solo esos días de cada año (útil en periodos de
   varios años).
@@ -200,8 +201,9 @@ entonces la diferencia de dos periodos). Si con **Both** solo falla el color ver
 
 **Figure (print layout)…** (figura), junto a **Add the layer to the map**, hace una composición de impresión del mapa
 del lienzo para un informe o un artículo: el mapa con una retícula de coordenadas, la leyenda, una barra de escala, una
-flecha del norte, el título y los créditos de los datos con la cita de MonitorEO; edítala y expórtala en PDF, PNG o SVG
-desde su ventana (ver [Conceptos](Conceptos#figuras-de-los-mapas)).
+flecha del norte, el título y los créditos de los datos (primero, de qué datos salen los valores: *Data: ...*) con la
+cita de MonitorEO; edítala y expórtala en PDF, PNG o SVG desde su ventana (ver
+[Conceptos](Conceptos#figuras-de-los-mapas)).
 
 ### 5. Calcular la serie temporal
 
@@ -216,12 +218,13 @@ Se abre una ventana con la gráfica, la tabla (con las imágenes y los píxeles 
 Pasos: `Monthly`, `Annual`, `16 days` o `Daily (days with images)`. Con una capa de varios polígonos, hay una línea
 por polígono.
 
-**El mapa de cada fecha**: en la ventana de la serie, **Map of** ofrece el mapa de todo el periodo y el de cada
-fecha de la serie: cada mes, año o bloque de 16 días según el **Step** (con el paso diario, cada mes), con la
-**Metric of each step**. Elige uno y pulsa **Add to the map**. Llega como GeoTIFF con valores, en un grupo de capas
-con el nombre de la serie, y todos los mapas de la serie se pintan con los colores del primero para poder
-compararlos. Los de cada fecha llevan sus días en el **Controlador temporal** (*Temporal Controller*) de QGIS: con varias fechas añadidas,
-el controlador las muestra una tras otra, como una animación.
+**El mapa de cada fecha**: en la ventana de la serie, **Map of** ofrece el mapa de todo el periodo y el de cada fecha de
+la serie: cada mes, año o bloque de 16 días según el **Step** (con el paso diario, cada mes; solo los que tienen
+imágenes de los datos: ninguno antes de la primera imagen ni después de hoy), con la **Metric of each step**. Elige uno
+y pulsa **Add to the map**. Llega como GeoTIFF con valores, en un grupo de capas con el nombre de la serie, y todos los
+mapas de la serie se pintan con los colores del primero para poder compararlos. Los de cada fecha llevan sus días en el
+**Controlador temporal** (*Temporal Controller*) de QGIS: con varias fechas añadidas, el controlador las muestra una
+tras otra, como una animación.
 
 Si la variable tiene color verdadero, la fila es **Map of** [fecha] **Layer** [**Index** | **True colour (RGB)** |
 **Both**] **Add to the map**, como en [4. Añadir el mapa](#4-añadir-el-mapa). El color verdadero de una fecha va al

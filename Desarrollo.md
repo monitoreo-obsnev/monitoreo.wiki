@@ -159,14 +159,17 @@ y el panel, sin Earth Engine). La app lleva una copia reducida del índice en `g
 **Las fechas de los datos.** `coverage.py` da las colecciones de Earth Engine de cada variable con las fechas de sus
 imágenes y sus títulos cortos (con el nivel de producto), de la copia del índice del catálogo de datos de Earth Engine
 (`eecatalog.json.gz`, que se actualiza con `python -m monitoreo.eecatalog`; el Landsat del catálogo son sus cuatro
-colecciones, Landsat 7 hasta el 2003-05-31): `coverage.check`, al que llama `variable.specs` para cada spec (también
-las de las condiciones de `where` y las de las recetas), rechaza un periodo sin imágenes y avisa de los días sin ellas;
-`services._cited` recoge esos avisos (`coverage.collect`) en `warnings` de las respuestas y los datos de sus valores
-(`coverage.used`, desde `make_spec`) en `data_source`, que `charts` escribe bajo las gráficas y `report.item_facts` en
-**Data source** y **Warnings** ([Conceptos](Conceptos#las-fechas-de-los-datos)). Las demás herramientas los pasan:
-`_notes` de `mcp_server.py`, `data_warnings` de `assistant.py`, `_data_warnings` de `cli.py`, `notes_label` y
-`result_warnings` del complemento de QGIS, `cited` y `answer` de R, y en la app `checkPeriod`, `notes` y `sourceText` de
-`gee/core.js`, desde la clave `coverage` de `gee/catalog.js` (`coverage.app_index`: reconstrúyela con
+colecciones, Landsat 7 hasta el 2003-05-31): `coverage.check`, al que llama `variable.specs` para cada spec (también las
+de las condiciones de `where` y las de las recetas), rechaza un periodo antes de la primera imagen, en un hueco entre
+las colecciones o después de hoy (`coverage.refused`, que usa también `steps.map_steps` para ofrecer solo los mapas de
+los pasos con imágenes) y avisa de los días sin ellas (los de una condición de `where` empiezan por *where, the
+condition on ...*: `coverage.labelled`); `services._cited` recoge esos avisos (`coverage.collect`) en `warnings` de las
+respuestas y los datos de sus valores (`coverage.used`, desde `make_spec`) en `data_source`, que `charts` escribe bajo
+las gráficas y `report.item_facts` en **Data source** y **Warnings** ([Conceptos](Conceptos#las-fechas-de-los-datos)).
+Las demás herramientas los pasan: `_notes` de `mcp_server.py`, `data_warnings` de `assistant.py`, `_data_warnings` de
+`cli.py`, `notes_label` y `result_warnings` del complemento de QGIS, `cited`, `answer` y `coverage.noted` (`mo_image()`)
+de R, y en la app `checkPeriod`, `notes`, `withNotes` y `sourceText` de `gee/core.js` (el panel de `gee/ui.js` guarda
+las de cada cálculo, `runNotes`), desde la clave `coverage` de `gee/catalog.js` (`coverage.app_index`: reconstrúyela con
 `python gee/build.py --indexes-only` después de actualizar el índice). Pruebas: `tests/test_coverage.py` (también la
 app, en Node) y `qgis/test_dates_offline.py`.
 
