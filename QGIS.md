@@ -167,8 +167,8 @@ valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa
   entero), en EPSG:6933, de igual área (ver [Conceptos](Conceptos#proyección-de-los-cálculos)).
 - Una capa categórica (`ECOREGION` o `BIOME`) llega con el color de cada clase de las que hay en la región, con su
   código y su nombre en la leyenda de la capa (*12 Mediterranean Forests, Woodlands & Scrub*); **Identificar objetos**
-  da el código de la clase de cada píxel. Su GeoTIFF guarda los códigos, y en píxeles más del doble de grandes que los
-  de 1 km de la capa, la clase mayoritaria.
+  da el código de la clase de cada píxel. Su GeoTIFF guarda los códigos (en una exportación a Google Drive con
+  una **Resolution** de más del doble de su píxel de 1 km, la clase mayoritaria).
 - **Temporal aggregation**: `Whole period` (la métrica de todas las imágenes), `Each year, then between years` o `Each month,
   then between years` (la métrica de cada año o mes y después la **Metric between years**). P. ej. la mediana de los máximos
   anuales: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.

@@ -397,8 +397,8 @@ of the confusion.
 Installed**. If it gives an error when loading, uninstall it, restart QGIS and install the zip again.
 
 **The layer is added but cannot be seen.** Check that the map is centered on the region (the plugin does it when adding
-it) and that the layer is switched on in the layers panel. If the region is very large, it is downloaded with larger
-pixels; if it cannot be downloaded, the plugin adds the Earth Engine tiles, which only have colors.
+it) and that the layer is switched on in the layers panel. A region of more than 4 million pixels is not computed: a
+warning says what to change ([QGIS plugin](QGIS-plugin#4-add-the-map)); if the map cannot be downloaded, the plugin adds the Earth Engine tiles, which only have colors.
 
 **Identify Features gives no values.** It works with GeoTIFF layers (the normal case). Earth Engine tile layers (the fallback when
 the download fails) have no values: use **Export to Google Drive**.

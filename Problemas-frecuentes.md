@@ -401,8 +401,8 @@ UTF-8 (`Sys.getlocale()`). R 4.2 o posterior en Windows y RStudio usan UTF-8; en
 Instalados**. Si da un error al cargar, desinstálalo, reinicia QGIS e instala el zip de nuevo.
 
 **La capa se añade pero no se ve.** Comprueba que el mapa está centrado en la región (el plugin lo hace al añadirla)
-y que la capa está encendida en el panel de capas. Si la región es muy grande, se descarga con píxeles mayores; si
-no se puede descargar, el plugin añade las teselas de Earth Engine, que solo tienen colores.
+y que la capa está encendida en el panel de capas. Una región de más de 4 millones de píxeles no se calcula: un
+aviso dice qué cambiar ([QGIS](QGIS#4-añadir-el-mapa)); si el mapa no se puede descargar, el plugin añade las teselas de Earth Engine, que solo tienen colores.
 
 **Identify Features no da valores.** Funciona con las capas GeoTIFF (el caso normal). Las capas de teselas de Earth Engine
 (el recurso cuando la descarga falla) no tienen valores: usa **Export to Google Drive**.

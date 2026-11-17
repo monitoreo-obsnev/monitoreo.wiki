@@ -163,8 +163,8 @@ the values: activate **Identify Features** and click on the map to see the NDVI 
   (a whole biome), in EPSG:6933, an equal-area projection (see [Concepts](Concepts#projection-of-the-computations)).
 - A categorical layer (`ECOREGION` or `BIOME`) arrives with the colour of each class of those in the region, with its
   code and name in the legend of the layer (*12 Mediterranean Forests, Woodlands & Scrub*); **Identify Features** gives
-  the code of the class of each pixel. Its GeoTIFF holds the codes and, on pixels more than twice as big as the 1 km
-  pixels of the layer, the majority class.
+  the code of the class of each pixel. Its GeoTIFF holds the codes (in an export to Google Drive with a
+  **Resolution** of more than twice its 1 km pixels, the majority class).
 - **Temporal aggregation**: `Whole period` (the metric of all the images), `Each year, then between years` or `Each month,
   then between years` (the metric of each year or month and then the **Metric between years**). E.g. the median of the
   annual maxima: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
