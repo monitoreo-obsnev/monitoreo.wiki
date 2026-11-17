@@ -138,6 +138,21 @@ ts['rows'][:2]
 
 ![Monthly series of the Sentinel-2 NDVI in the Sierra Nevada National Park, 2022-2023](images/ndvi_sierra_nevada.png)
 
+`ts` also says which data its values come from, `data_source` (the line *Data: ...* under the chart), and, if the period
+begins before the first image of the data or ends after the last one of data that ended, `warnings`, which also come as
+Python warnings (`monitoreo.coverage.DataDatesWarning`); those of a condition of `where` begin with «where, the
+condition on ...», and a period that ends before the first image, falls between Landsat 5 and Landsat 8 or begins after
+today is an error, before Earth Engine (see [Concepts](Concepts#the-dates-of-the-data)):
+
+```python
+ts = mo.time_series(sn, 'NDVI', 'Sentinel-2', '2016-01-01', '2026-12-31', step='annual')
+# DataDatesWarning: The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on
+# 2017-03-28: the period asked for begins on 2016-01-01, so its first 15 months have no data.
+ts['data_source']   # 'COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))'
+ts['warnings']      # the same text, in a list
+mo.describe_variable('NDVI', 'Sentinel-2')['data_dates']   # {'start': '2017-03-28', 'end': None}: it goes on
+```
+
 With pandas:
 
 ```python
@@ -730,6 +745,22 @@ other uses with geemap or the Code Editor.
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
 
+## 15. The parameters of an analysis, as JSON
+
+Every result that writes files writes its parameters next to them (`parameters` in the answer), in the JSON that every
+tool reads ([Concepts](Concepts#parameters-of-an-analysis)). `monitoreo.parameters` saves them, says what can be
+applied and computes them again:
+
+```python
+from monitoreo import parameters
+
+parameters.save('time_series', dict(region={'wdpa_id': 389011}, variable='NDVI', sensor='Sentinel-2',
+                                    start='2021-01-01', end='2023-12-31', step='monthly'), 'ndvi.json')
+p = parameters.check('ndvi.json')          # analysis, parameters, not_applied (each with its reason)
+p['parameters']['sensor'] = 'Landsat'      # change one
+res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied'], what was left out)
+```
+
 ## Reference
 
 | Function | What it does | Returns |
@@ -737,13 +768,14 @@ other uses with geemap or the Code Editor.
 | `init(project, shared)` | Connects to Earth Engine: with your project or, without it (or with `shared=True`), with the shared account of MonitorEO, which does not export to Google Drive | the project |
 | `eecu_usage(limit, refresh, lang)` | Your EECUs spent this month (research EECUs with the shared account; with your account, the quota of your project) | `used_percent`, `left_percent`, `used_hours`, `limit_hours`, `warning`, `text`, `bar` |
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
+| `parameters.save(analysis, args, path)`, `parameters.check(source)`, `parameters.run(source, **outputs)` | The parameters of an analysis as JSON: save them, say what can be applied, compute them again ([section 15](#15-the-parameters-of-an-analysis-as-json)) | path; dict (`analysis`, `parameters`, `not_applied`); the result |
 | `list_variables(sensor, text, lang, theme)` | Variables of the catalog (`theme='ecosystems'`: those of a theme) | list |
 | `describe_variable(variable, sensor)` | Everything about a variable (of a categorical layer, also its classes) | dict |
 | `list_classes(variable, sensor, text, limit, lang)` | The classes of a categorical layer (`ECOREGION`, `BIOME` of `RESOLVE`): code, name, colour and, of the ecoregions, their biome (without Earth Engine) | list |
 | `describe_asset(asset)` | What an image or collection of Earth Engine is, by its ID: image or collection, bands, units, scale, dates, licence and how to cite it (it reads its metadata in Earth Engine) | `type`, `use`, `bands`, `arguments`, `references`, ... |
 | `community_themes(lang)`, `community_datasets(theme, text, kind, limit)` | Themes and datasets of the GEE Community Catalog (without Earth Engine) | lists |
 | `find_protected_areas(text, designation=None)` | Protected areas of WDPA by name (`designation='ramsar'`: only Ramsar sites) | list |
-| `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code | list |
+| `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code; level 3, the municipalities of Spain (IGN, without Earth Engine) | list |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ..., doy, interannual, other_variable, other_sensor, ylim, other_ylim)` | Time series; with `doy`, by the days of the year: a line per year or, with `interannual` or `other_variable`, the seasonal profile of one or two variables, on two y axes | `rows`, `csv`, `chart`, `scale`, `unit`, `title`; with the profile, also `profile`, `variables`, `units`, `ylim`, `other_ylim` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Map tiles | `url`, `min`, `max`, `palette` (of a categorical layer, `classes`, the legend of its classes in the region), `bounds`, `thumbnail` (`None`, and the reason in `thumbnail_error`, if Earth Engine cannot make the PNG preview in 5 minutes: the tiles are the map) |
 | `rgb_map(...)`, `has_rgb(variable, sensor)` | Tiles of the true colour of the same images and pixels as `map_layer`; whether a variable has it | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` or `False` |

@@ -45,8 +45,8 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
 | `SCF` | Frecuencia de nieve | Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | % |
 | `SCD` | Días de nieve | Landsat, MODIS MOD10A1 y MYD10A1 | días |
-| `ET` | Evapotranspiración | MODIS MOD16A2 (500 m) | kg/m²/8 días |
-| `LE` | Calor latente | MODIS MOD16A2 | J/m²/día |
+| `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
+| `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
@@ -70,7 +70,7 @@ Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 200
 pendiente, `Copernicus`, y el índice topográfico de humedad, `MERIT Hydro` (capas fijas, sin fechas); el clima,
 `ERA5-Land`, `TerraClimate`, `CHIRPS` y `WorldClim`; las ecorregiones y los biomas, `RESOLVE` (capas categóricas, sin
 fechas). Las mayúsculas y los espacios no importan (`merit hydro` es `MERIT Hydro`). Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
-2002).
+2002); todas las herramientas comprueban el periodo con ellas (ver [Las fechas de los datos](#las-fechas-de-los-datos)).
 
 ### Sensores
 
@@ -78,7 +78,7 @@ Cada sensor tiene su tamaño de píxel (la resolución espacial), su frecuencia 
 
 | Sensor | Píxel | Una imagen cada | Desde | Para |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m las bandas del infrarrojo de onda corta, que usan el LSWI y el NBR) | unos 5 días | 28-3-2017 | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
+| Sentinel-2 | 10 m (20 m las bandas del infrarrojo de onda corta, que usan el LSWI y el NBR) | unos 5 días | 28-3-2017 (reflectancia de superficie, nivel 2A) | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
 | Landsat | 30 m | 16 días (8 cuando hay dos satélites a la vez) | 1984 | Series largas y tendencias de décadas. Entre mayo de 2012 y marzo de 2013 no hay imágenes |
 | MODIS | 250 m a 1 km (4,6 km la clorofila) | 1 día, o compuestos de 4, 8 o 16 días según la variable | 2000 | Regiones grandes, la estacionalidad y las variables que solo da MODIS (evapotranspiración, LAI, aerosoles) |
 
@@ -330,8 +330,12 @@ mo.map_layer({'wdpa_id': 389011}, 'SCD', 'Landsat', '2013-10-01', '2025-05-31', 
 
 - **Qué miden**: la ET, el agua que pasa del suelo y las plantas a la atmósfera (evaporación y transpiración), en
   kg/m² cada 8 días (1 kg/m² es 1 mm de agua); el LE, la energía que se gasta en ello (J/m²/día).
-- **En MonitorEO**: el producto MOD16A2 de MODIS (500 m, sumas de 8 días), que la estima con la ecuación de
-  Penman-Monteith a partir de datos de MODIS y meteorológicos ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)).
+- **En MonitorEO**: el producto MOD16 de MODIS (500 m, sumas de 8 días), que la estima con la ecuación de
+  Penman-Monteith a partir de datos de MODIS y meteorológicos ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)):
+  desde 2000 su versión con huecos rellenos, MOD16A2GF.061 ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2GF.061)),
+  que se hace una vez al año, hasta su última imagen (diciembre del año pasado), y después el producto de 8 días
+  MOD16A2.061 ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2.061)), que en Earth Engine empieza en 2021.
+  Hasta noviembre de 2026 MonitorEO usaba solo MOD16A2.061, así que no tenía ET ni LE antes de 2021.
 - **Cómo se lee**: cada valor es el total de 8 días; la media mensual de una serie es la media de esos totales, no el
   total del mes.
 - **Cuidado**: es un modelo, no una medida, con 500 m de píxel: su incertidumbre crece a escalas finas.
@@ -947,6 +951,7 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | País entero (código ISO3), de [FAO GAUL 2025](https://data.apps.fao.org) | `{'country': 'ESP'}` | `mo_country("ESP")` | Country |
 | Unidad administrativa de nivel 1 (región, comunidad, estado...) por su código GAUL | `{'admin1': 3880}` (Andalucía) | `mo_admin(3880, level = 1)` | Administrative unit (FAO GAUL) |
 | Unidad administrativa de nivel 2 (provincia, distrito, municipio...) por su código GAUL | `{'admin2': 141938}` (provincia de Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
+| Un [municipio de España](#municipios-de-españa) (nivel 3) por su código del INE | `{'admin3': '18134'}` (Monachil) o una lista | `mo_admin("18134", level = 3)` | Administrative unit, nivel 3 |
 | La isla de un punto (de más de 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
 | Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
@@ -981,6 +986,15 @@ Con cualquiera de ellas, `within` deja solo su parte dentro de otra región
   nombre completo (*Granada, Andalucía, Spain*), porque los nombres se repiten de un país a otro. Un país es la unión
   de sus unidades de nivel 1, simplificada a 500 m. Un país o una región grande es mucha superficie: calcula con MODIS
   o con un píxel grueso.
+- <a id="municipios-de-españa"></a>**Los municipios de España** son las unidades administrativas de **nivel 3**: los
+  8.132 municipios del [servicio INSPIRE de unidades administrativas](https://www.ign.es/wfs-inspire/unidades-administrativas)
+  del Instituto Geográfico Nacional (IGN, licencia CC BY 4.0 ign.es; los límites tienen una incertidumbre de unos 40
+  m), simplificados a unos 10 m (su superficie cambia un 0,01 % en la mediana), en una tabla pública de Earth Engine, la misma para todas las herramientas, también la app de Earth Engine. Cada
+  uno se indica por su código del INE, 5 cifras (`'18134'`, Monachil), y se busca por nombre sin Earth Engine, en
+  mayúsculas o minúsculas y con o sin tildes: `find_admin_units('monachil', level=3)`,
+  `mo_admin_units("monachil", level = 3)`, `monitoreo units monachil --level 3`, el nivel 3 en QGIS y la app, o el
+  asistente. Los nombres se repiten (Castejón, Torrent...): cada uno va con su provincia. Las mancomunidades y
+  facerías no son municipios, así que no están. Todo resultado de un municipio cita al IGN.
 - Las islas son las de más de 1 km² de Global Islands (Sayre et al. 2019, licencia CC BY-SA 4.0), con su nombre si lo
   tiene (en inglés: *Majorca*).
 - Los ficheros vectoriales necesitan GDAL (lo trae el entorno de conda y QGIS).
@@ -1047,6 +1061,41 @@ Con otro `crs` (p. ej. `crs='EPSG:25830'`), los GeoTIFF van en ese. La app de Ea
 - **Periodo**: primer y último día, ambos incluidos, como `AAAA-MM-DD` (`'2022-01-01'`, `'2023-12-31'`).
 - **Temporada** (opcional, `season`): solo esos días de cada año, como `['MM-DD', 'MM-DD']`. `['06-01', '09-30']` es
   el verano de cada año; `['11-01', '02-28']` cruza el año y cuenta en el año en que empieza.
+
+### Las fechas de los datos
+
+Cada colección de imágenes tiene sus fechas. El Sentinel-2 de MonitorEO es su reflectancia de superficie
+(`COPERNICUS/S2_SR_HARMONIZED`, nivel 2A, SR), que empieza el 28-3-2017, aunque la reflectancia en el techo de la
+atmósfera de Sentinel-2 en Earth Engine (`COPERNICUS/S2_HARMONIZED`, nivel 1C, TOA, sin corrección atmosférica)
+empieza en junio de 2015; y algunas colecciones terminaron (`MODIS/MOD09GA_006_NDWI`, el NDWI de MODIS, en febrero de
+2023). Todas las herramientas comprueban el periodo con ellas antes de calcular, con las fechas de la copia del índice
+del [catálogo de datos de Earth Engine](https://developers.google.com/earth-engine/datasets) que guarda MonitorEO (se
+actualiza en cada versión):
+
+- un periodo que **termina antes de la primera imagen** de los datos, cae entre Landsat 5 y Landsat 8 (de mayo de 2012 a
+  marzo de 2013) o **empieza después de hoy** (sean cuales sean los datos) es un error que dice las fechas de los datos;
+- un periodo que **empieza antes de la primera imagen**, o termina (o incluso empieza) después de la última de datos que
+  terminaron en esa copia, se calcula con un aviso de que esos días no tienen datos (Earth Engine puede haber añadido
+  imágenes después de la copia, como hace cada año con TerraClimate); p. ej., para una serie del NDVI de Sentinel-2 de
+  2016 a 2026 (los textos de las herramientas están en inglés): *The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized
+  Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the period asked for begins on 2016-01-01, so its first 15 months
+  have no data.* Cada herramienta lo muestra: en la respuesta (`warnings`) y como aviso de Python, como aviso de R, en
+  una línea `WARNING:` de la línea de comandos, en la barra de mensajes y la ventana del resultado en QGIS, en un aviso
+  del asistente y encima del resultado de la app de Earth Engine. Los de una condición de `where` (**Only the pixels
+  where**) empiezan por *where, the condition on NDVI (Sentinel-2): ...*: son de la variable de esa condición, no del
+  resultado.
+
+Los resultados dicen también de qué datos salen sus valores (`data_source`): las colecciones de Earth Engine y su
+título, con su nivel de producto; sus gráficas lo dicen en una línea debajo, y **How it is computed** de los informes y
+del asistente en **Data source**, p. ej. *Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*.
+La de Landsat nombra las colecciones del periodo: *LANDSAT/LC08/C02/T1_L2 and LANDSAT/LC09/C02/T1_L2 (USGS Landsat 8 and
+9 Level 2, Collection 2, Tier 1)* desde 2016. `describe_variable` (`mo_describe()` en R, `monitoreo info` en la línea de
+comandos) da el primer y el último día de las imágenes de una variable, `data_dates` (`end` vacío: siguen), y su
+`data_source`. Los datos de Earth Engine indicados por su ID se comprueban con las fechas de su ficha del catálogo de
+datos de Earth Engine, si la tienen (no en la app de Earth Engine, cuya copia del índice solo tiene sus años); su última
+imagen es la del día anterior al final de la extensión de la ficha, que en una colección anual es el final de su último
+año (`ESA/WorldCover/v200`, de 2021, termina el 2022-01-01). Los mapas de cada paso de un resultado que ofrecen el
+asistente (**Date**, **▶ Play**) y el complemento de QGIS (**Map of**) son solo los que tienen imágenes de los datos.
 
 ## Del montón de imágenes a un número: métrica y estadístico
 
@@ -1713,6 +1762,9 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
   lo reproduce en Python y las referencias que hay que citar. Una receta (`download_variables`) escribe `README.txt`
   en cada carpeta, con todos sus ficheros. La respuesta de cada herramienta da su ruta (`readme`); el asistente lo
   enlaza y el plugin de QGIS lo guarda junto al CSV.
+- **Parámetros**: junto a los ficheros de cada resultado, `<nombre>.parameters.json`, los parámetros del análisis,
+  para repetirlo en cualquier herramienta ([abajo](#parámetros-de-un-análisis)). La respuesta de cada herramienta da su
+  ruta (`parameters`).
 - **Unidades**: en los textos y gráficas, como se leen (°C, kg/m²/8 días); en los ficheros, en
   [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), las unidades de las convenciones CF que leen R, Python
   (xarray, cf-units) y GDAL: `1` (adimensional, como los índices), `degC`, `kg m-2 (8 day)-1`, `J m-2 day-1`,
@@ -1720,6 +1772,29 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
   CSV, en las unidades de las bandas y en `udunits` de los metadatos. Los códigos de las clases de una capa categórica
   no tienen unidad, ni siquiera `1`: como los valores de bandera de las convenciones CF, lo que es cada código lo dicen
   sus clases.
+
+## Parámetros de un análisis
+
+Los parámetros de un análisis se guardan en JSON, el mismo en todas las herramientas (paquetes de Python y R, línea de
+órdenes, servidor MCP, asistente, plugin de QGIS y app de Earth Engine), para repetirlo, para repetirlo cambiando un
+parámetro (otra región, variable o periodo), para compartirlo (en un correo, un issue o los métodos de un artículo) o
+para llevarlo de una herramienta a otra:
+
+```json
+{"monitoreo": "0.3.52", "analysis": "time_series",
+ "parameters": {"region": {"wdpa_id": 389011}, "variable": "NDVI", "sensor": "Sentinel-2",
+                "start": "2021-01-01", "end": "2023-12-31", "step": "monthly", "metric": "mean", "stat": "mean"}}
+```
+
+`analysis` es la función del paquete de Python que lo calcula (`time_series`, `download_image`, `trend_table`,
+`compare_series`, `burn_severity`...) y `parameters`, sus argumentos, con sus nombres (los de R, la línea de órdenes y
+el servidor MCP también), sin sus ficheros: cada herramienta escribe los suyos. Cada resultado que escribe ficheros los
+escribe junto a ellos, `<nombre>.parameters.json`, y todas las herramientas los guardan y los aplican.
+
+Al aplicarlos, lo que no se puede aplicar se deja fuera y se dice, con la razón: un parámetro que el análisis no tiene
+en esta versión, una variable o un sensor que no están en el catálogo, una salida (`csv`, `path`) o, en QGIS y en la app
+de Earth Engine, lo que no pueden poner (un valor que una lista no tiene, un tipo de región que la app no tiene).
+`monitoreo` es la versión que los guardó: si se aplican en otra, la nota lo dice.
 
 ## Referencias de los resultados
 

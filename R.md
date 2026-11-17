@@ -141,6 +141,21 @@ write.csv(ts, "ndvi.csv", row.names = FALSE)   # o mo_time_series(..., csv = "nd
 
 ![Gráfica de mo_plot(): NDVI mensual de Sentinel-2 en el Parque Nacional de Sierra Nevada, 2022-2023](images/r_mo_plot.png)
 
+El atributo `data_source` (o el elemento, en los resultados que son listas) dice de qué datos salen los valores, y
+`mo_plot()` lo escribe bajo la gráfica (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*).
+Si el periodo empieza antes de la primera imagen de los datos, o termina después de la última de datos que terminaron,
+sale un aviso de R (también en el atributo `warnings`); un periodo que termina antes de la primera imagen, cae entre
+Landsat 5 y Landsat 8 o empieza después de hoy es un error (ver [Conceptos](Conceptos#las-fechas-de-los-datos)).
+`mo_describe("NDVI", "Sentinel-2")$data_dates` da las fechas de sus imágenes:
+
+```r
+ts <- mo_time_series(sn, "NDVI", "Sentinel-2", "2016-01-01", "2026-12-31", step = "annual")
+# Warning message:
+# The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the period
+# asked for begins on 2016-01-01, so its first 15 months have no data.
+attr(ts, "data_source")
+```
+
 `doy = TRUE` dibuja una línea por año sobre los días del año (con `chart`, y con `mo_plot()`), y añade las columnas
 year y doy:
 
@@ -503,6 +518,19 @@ está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que dice q
 ([Problemas frecuentes](Problemas-frecuentes#datos)). `mo_rgb_map()`, `mo_download_rgb()` y
 `mo_burn_severity()` son solo para las variables del catálogo.
 
+## 10. Parámetros de un análisis
+
+Cada resultado que escribe ficheros escribe sus parámetros junto a ellos (el atributo o elemento `parameters`), en el
+JSON que leen todas las herramientas ([Conceptos](Conceptos#parámetros-de-un-análisis)):
+
+```r
+mo_save_parameters("time_series", region = mo_wdpa(389011), variable = "NDVI", sensor = "Sentinel-2",
+                   start = "2021-01-01", end = "2023-12-31", step = "monthly", path = "ndvi.json")
+p <- mo_read_parameters("ndvi.json")   # analysis, parameters, not_applied (un aviso de R los dice)
+p$parameters$sensor <- "Landsat"       # cambiar uno
+x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
+```
+
 ## Funciones
 
 | Función | Qué hace |
@@ -510,13 +538,14 @@ está en UDUNITS o distinta de `"degree"` con `terrain`) dan un error que dice q
 | `mo_init()`, `mo_install()`, `mo_about()` | Conectar, instalar el paquete de Python, descripción, agradecimientos y cómo citar |
 | `mo_references()` | Referencias (con DOI) y créditos de un resultado, para citarlos ([más](Conceptos#referencias-de-los-resultados)) |
 | `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
+| `mo_save_parameters()`, `mo_read_parameters()`, `mo_run_parameters()` | Guardar los parámetros de un análisis en JSON, decir qué se puede aplicar y volver a calcularlos ([más](Conceptos#parámetros-de-un-análisis)) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
 | `mo_classes()` | Las clases de una capa categórica (`"ECOREGION"`, `"BIOME"` de `"RESOLVE"`): código, nombre, color y bioma, sin Earth Engine ([más](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)) |
 | `mo_asset()` | Qué es una imagen o colección de Earth Engine, por su ID ([más](Conceptos#datos-de-earth-engine-por-su-id)) |
 | `mo_find_datasets()` | Búsqueda en el catálogo de datos de Earth Engine por palabras, fechas y zona ([más](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)) |
 | `mo_community_themes()`, `mo_community()` | Temas y conjuntos de datos del catálogo de la comunidad de GEE ([más](Conceptos#catálogo-de-la-comunidad-de-gee)) |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA (`designation = "ramsar"`: solo sitios Ramsar) |
-| `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025 |
+| `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025, y los municipios de España (nivel 3) |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_biome()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones (un bioma, también solo dentro de otra región: `mo_biome(12, within = mo_country("ESP"))`) |
 | `mo_time_series()`, `mo_plot()` | Serie temporal y su gráfica (con `doy`, una línea por año, o el perfil estacional de una o dos variables en dos ejes y) |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet (uno o varios mapas) y rgee (con `rgb = TRUE`, el color verdadero) |

@@ -88,7 +88,7 @@ In **Region** there are these options:
 | **Layer (selected features or all)** | A polygon layer of the project: the selected features or, if there are none, all of them. **Name** is the field with the name of each polygon; each one gives its own series. |
 | **Map extent** | The rectangle you see on the map |
 | **Protected area (WDPA)** | Type part of the name, click **Search** and choose the area in **Area**; with **Ramsar only**, only the Ramsar sites |
-| **Administrative unit (FAO GAUL)** | Type part of the name, choose **Level 1** (regions, states...) or **Level 2** (provinces, districts, municipalities...) and, if you like, the country (ISO3), click **Search** and choose it in **Unit** |
+| **Administrative unit** | Type part of the name, choose **Level 1** (regions, states...) or **Level 2** (provinces, districts, municipalities...) of FAO GAUL 2025 and, if you like, the country (ISO3), or **Level 3 · Municipalities (Spain)** (the [municipalities of Spain](Concepts#municipalities-of-spain) of the IGN: their name, with or without accents, or their code of the INE; found at once, without Earth Engine), click **Search** and choose it in **Unit** |
 | **Country** | The ISO3 code of a country (e.g. `ESP`): the whole country (big: use MODIS or a coarse pixel) |
 | **Ecoregion at the center of the map** | The RESOLVE 2017 ecoregion of the center of the view |
 | **Biome at the center of the map** | The RESOLVE 2017 biome (the union of its ecoregions) of the center of the view, only its part in the map view |
@@ -124,7 +124,12 @@ more ([Concepts](Concepts#land-cover-mask)).
   of those in the region, **Area by class** gives the area of each class, **Gradients** uses their classes as zones and
   **Only the pixels where** keeps or leaves out some classes; they have no profile along a line (see
   [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
-- **Period**: from `2023-06-01` to `2023-08-31` (summer 2023).
+- **Period**: from `2023-06-01` to `2023-08-31` (summer 2023). A period that ends before the first image of the data,
+  falls between Landsat 5 and Landsat 8 or begins after today is refused, with their dates. One that begins before the
+  first image (the Sentinel-2 surface reflectance, Level-2A, starts on 2017-03-28) or ends after the last one of data
+  that ended is computed with a warning in the message bar and, in orange, in the window of the result, which also says,
+  under its first line and under its chart, which data the values come from (*Data: COPERNICUS/S2_SR_HARMONIZED
+  (Harmonized Sentinel-2 MSI, Level-2A (SR))*; see [Concepts](Concepts#the-dates-of-the-data)).
 - **Season**: with the **only** box and two `MM-DD` dates, only those days of each year (useful in periods of
   several years).
 - **Remove pixels with**: clouds, water, snow and aerosols, checked by default. Choosing a variable unchecks and greys out
@@ -153,15 +158,18 @@ the values: activate **Identify Features** and click on the map to see the NDVI 
 
 ![QGIS with the median Sentinel-2 NDVI of summer 2023 in Sierra Nevada National Park and the value of a pixel in the Identify Results panel](images/qgis_mapa.png)
 
-- The map is at the resolution of the data while the region has fewer than 4 million pixels; if not, with pixels 2, 3...
-  times larger (the park, at 10 m, would have 24 million: it is downloaded at 30 m). For the full resolution,
-  **Export to Google Drive**.
+- The map is always at the resolution of the data, up to 4 million pixels. If the region needs more, the plugin
+  computes nothing: before starting, a yellow warning, which stays until you close it, says how many pixels the map
+  would have, by what percentage it exceeds the limit and what to change: another sensor of the same variable whose map
+  fits (with its pixel size), a region with at most that percentage of its extent, or **Export to Google Drive**, with
+  no limit. For example, the NDVI of Sentinel-2 of the park, at 10 m, would have 24 million pixels (500% more): with
+  Landsat (30 m) it has about 2.7 million and fits. The period does not change the number of pixels.
 - The GeoTIFF is in the UTM projection of the center of the region or, if the region spans more than 40° of longitude
   (a whole biome), in EPSG:6933, an equal-area projection (see [Concepts](Concepts#projection-of-the-computations)).
 - A categorical layer (`ECOREGION` or `BIOME`) arrives with the colour of each class of those in the region, with its
   code and name in the legend of the layer (*12 Mediterranean Forests, Woodlands & Scrub*); **Identify Features** gives
-  the code of the class of each pixel. Its GeoTIFF holds the codes and, on pixels more than twice as big as the 1 km
-  pixels of the layer, the majority class.
+  the code of the class of each pixel. Its GeoTIFF holds the codes (in an export to Google Drive with a
+  **Resolution** of more than twice its 1 km pixels, the majority class).
 - **Temporal aggregation**: `Whole period` (the metric of all the images), `Each year, then between years` or `Each month,
   then between years` (the metric of each year or month and then the **Metric between years**). E.g. the median of the
   annual maxima: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
@@ -190,8 +198,8 @@ periods). If only the true colour fails with **Both**, a warning says so and the
 
 **Figure (print layout)…**, beside **Add the layer to the map**, makes a print layout of the map of the canvas for a
 report or a paper: the map with a grid of coordinates, the legend, a scale bar, a north arrow, the title and the credits
-of the data with the citation of MonitorEO; edit it and export it as PDF, PNG or SVG from its window (see
-[Concepts](Concepts#figures-of-the-maps)).
+of the data (first, which data the values come from: *Data: ...*) with the citation of MonitorEO; edit it and export it
+as PDF, PNG or SVG from its window (see [Concepts](Concepts#figures-of-the-maps)).
 
 ### 5. Compute the time series
 
@@ -207,11 +215,12 @@ Steps: `Monthly`, `Annual`, `16 days` or `Daily (days with images)`. With a laye
 per polygon.
 
 **The map of each date**: in the window of the series, **Map of** offers the map of the whole period and that of each
-date of the series: each month, year or 16-day block according to the **Step** (with the daily step, each month), with
-the **Metric of each step**. Choose one and click **Add to the map**. It arrives as a GeoTIFF with values, in a layer
-group with the name of the series, and all the maps of the series are painted with the colors of the first one so that
-they can be compared. Those of each date carry their days in the QGIS **Temporal Controller**: with several dates
-added, the controller shows them one after another, like an animation.
+date of the series: each month, year or 16-day block according to the **Step** (with the daily step, each month; only
+those with images of the data: none before the first image or after today), with the **Metric of each step**. Choose one
+and click **Add to the map**. It arrives as a GeoTIFF with values, in a layer group with the name of the series, and all
+the maps of the series are painted with the colors of the first one so that they can be compared. Those of each date
+carry their days in the QGIS **Temporal Controller**: with several dates added, the controller shows them one after
+another, like an animation.
 
 If the variable has a true colour, the row reads **Map of** [date] **Layer** [**Index** | **True colour (RGB)** |
 **Both**] **Add to the map**, as in [4. Add the map](#4-add-the-map). The true colour of a date goes into the same
@@ -306,10 +315,9 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
 5. **Compute the severity**.
 
 A window opens with the hectares of each class of the USGS over each feature of the region, each class with its colour,
-and the burned area (dNBR ≥ 0.1), and the size of the pixels it used. In big regions (more than 4 million pixels) it
-uses bigger pixels, as the maps do, and the message bar says so: then the hectares can differ a little from those of the
-other tools
-(956.4 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 10 m). It has the
+and the burned area (dNBR ≥ 0.1), and the size of the pixels it used. It always uses the pixels of the data: as the maps,
+in regions of more than 4 million pixels it computes nothing and says what to change. So it gives the same hectares as the
+other tools (956.4 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 10 m). It has the
 references to cite and the buttons **Save CSV…** and **Save GeoTIFF…**. The map gets the
 layer of the GeoTIFF with the band `severity` drawn with the classes and colours of the USGS, as in the other tools of
 MonitorEO, and their names and dNBR in the legend of the layer; it also has the bands `dnbr`, `nbr_before` and
@@ -376,6 +384,25 @@ colour ramp and credits written on it; the pixels without data in a frame are li
 Engine computes each frame), at most 120 frames. The fixed layers (elevation, slope, TWI, WorldClim, ecoregions and
 biomes) have no animation. See
 [Concepts](Concepts#animations-timelapses).
+## Parameters of an analysis
+
+The parameters of each analysis can be saved and applied again, in the JSON that every tool of MonitorEO reads
+([Concepts](Concepts#parameters-of-an-analysis)), to repeat an analysis exactly, to repeat it changing one field, or to
+take it to Python, R, the command line, the assistant or the Earth Engine app:
+
+- **Parameters ▾**, next to the button of each analysis: **Copy parameters** (to the clipboard) and **Save
+  parameters…** (a `.json` file), with the fields of the panel as that button would compute them.
+- **Apply parameters ▾**, under the version of the plugin: **Paste parameters** (from the clipboard) and **Open
+  parameters…** (a `.json` file, saved by any tool, e.g. the `….parameters.json` next to the files of a result). They
+  fill the panel (region, variable, dates, Compare with, season, pixel filters, conditions and the options of the
+  analysis) and show the group of the analysis; they never compute: press its button.
+- What cannot be applied is listed in a warning that stays until you close it, each with the reason: a parameter that
+  this version does not have, a variable that is not in the catalog, a value that a list does not have, an option
+  greyed out for the variable, or a region that the panel does not have (several protected areas, an ecoregion by its
+  code). A layer that is not in the project is added as a temporary layer, *Region of the parameters*.
+- The window of each result lists its parameters with the references, and has **Copy parameters** and **Save
+  parameters…**; saving its CSV, GeoTIFF or animation also writes `<name>.parameters.json` next to it.
+
 ## Earth Engine data by its ID
 
 The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Ecosystems**, compute any

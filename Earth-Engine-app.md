@@ -26,8 +26,9 @@ From top to bottom:
   compute, instead of a variable, any image or collection of Earth Engine (see
   [Earth Engine data by its ID](#earth-engine-data-by-its-id)).
 - **Region**: a **Protected area (WDPA)** (type part of the name, **Search** and choose it; large ones take a few seconds
-  to load; **Ramsar sites only** keeps only the Ramsar sites), an **Administrative unit (FAO GAUL)** (level 1 or 2, by
-  name and, optionally, country), the **Ecoregion** of RESOLVE 2017, the **Biome** or the **Island** where you click on
+  to load; **Ramsar sites only** keeps only the Ramsar sites), an **Administrative unit** (level 1 or 2 of FAO GAUL
+  2025, by name and, optionally, country, or level 3, a [municipality of Spain](Concepts#municipalities-of-spain) of
+  the IGN, by name or code of the INE, with the credit of its data under the region), the **Ecoregion** of RESOLVE 2017, the **Biome** or the **Island** where you click on
   the map, the **Map view** or a **Drawn polygon** (one
   click per vertex and double-click to close it). Below, its area is shown. A whole biome spans continents, so
   **Biome** keeps its part in the map view (*Click on the map over the biome: its part in the map view (a whole biome
@@ -128,6 +129,17 @@ The results appear in a panel to the right of the map: the chart, the table and 
 (or in EPSG:6933, an equal-area projection, if the region spans more than 40° of longitude, as in the other tools: see
 [Concepts](Concepts#projection-of-the-computations)), with NoData -9999, and with larger pixels than those of the data
 if the region is large. The ⤢ button of a chart opens it in another tab, from where it can be downloaded as an image.
+
+Under the result, a line says which data its values come from (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2
+MSI, Level-2A (SR))*: the collections and their product level; also those of the elevation of a profile and of the layer
+of the zones of the statistics of each band). A period that ends before the first image of the data, falls between
+Landsat 5 and Landsat 8 or begins after today is refused, with their dates; one that begins before the first image (the
+Sentinel-2 surface reflectance, Level-2A, starts on 2017-03-28) or ends after the last one of data that ended is
+computed, with a warning in orange (⚠) over the result that says which days have no data, also over «No data in that
+period.» (see [Concepts](Concepts#the-dates-of-the-data)). Those of a condition of «Only the pixels where» begin with
+«where, the condition on ...»: they are about the variable of that condition, not the result. The dates of the data of
+Earth Engine given by their ID are not checked in the app (the other tools check them with the Earth Engine data
+catalog).
 
 The map of a categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and, in the legend, its classes in
 the region with their code and name (at most 25, and then *and N more classes*); the result says how many there are
@@ -237,6 +249,22 @@ For example, **Theme of the catalog** *Elevation and Bathymetry*, **Dataset** *F
 Copernicus 30m DEM) · collection*, **Band** `b1`, **Use as** **Fixed image (image)** (it is a collection of tiles
 without dates), **Unit (UDUNITS)** `m`, and **Add to the map**: the elevation of the ground, without trees or buildings,
 with pixels of 30 m (licence CC BY-NC-SA 4.0, only for non-commercial use).
+
+## Parameters of the analysis
+
+The group **Parameters of the analysis (JSON)**, at the end of the panel, gives the parameters of an analysis in the
+JSON that every tool of MonitorEO reads ([Concepts](Concepts#parameters-of-an-analysis)), and applies them:
+
+- **Analysis** follows the last one computed (it can be changed): **Show the parameters** writes its JSON in the box,
+  to copy (Ctrl+A, Ctrl+C) and keep, share, or open in QGIS, Python, R or the command line.
+- Paste a JSON in the box (saved by any tool, e.g. a `….parameters.json` written next to the files of a result) and
+  press **Apply parameters**: the panel takes its region, variable, dates, filters, conditions and the options of the
+  analysis, and says which button computes it. It never computes by itself.
+- What cannot be applied stays listed under the buttons, each with the reason: parameters that the app does not have
+  (`scale`, `resolution`, `ylim`...), a variable that is not in the catalog, a region the app cannot use (a file, as
+  `{"file": ...}` of Python, R or the command line, or a country), a value that a list does not have. A JSON saved by another version says so.
+- The app computes on the screen: a GeoTIFF or a table of the other tools (`download_image`, `download_trend`...) is
+  applied as its map (`map_layer`, `trend_map`...), and the list says so.
 
 ## Limits
 

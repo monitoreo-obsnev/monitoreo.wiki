@@ -70,6 +70,15 @@ agua, el agua del NDWI, la Chl-a y el NDCI. Desactívalo: `quality={'snow': Fals
 `'auto'`, solo en las variables que lo miden). El complemento de QGIS y la app de Earth Engine lo desactivan solos al
 elegir la variable ([Conceptos](Conceptos#filtros-por-píxel)).
 
+**"The images of ... start on 2017-03-28: the period asked for ... has no data" (o "... so its first 15 months have no
+data").** El periodo empieza antes de la primera imagen de los datos (o termina después de la última de datos que
+terminaron): si termina antes de la primera imagen (o cae entre Landsat 5 y Landsat 8, o empieza después de hoy), no se
+calcula nada; si empieza después de la última imagen de datos que terminaron, se calcula con un aviso, porque Earth
+Engine puede haber añadido imágenes después; con alguna, esos días no tienen datos y la serie empieza más tarde que el
+periodo. El Sentinel-2 de MonitorEO es su reflectancia de superficie (nivel 2A), desde el 28-3-2017: para años
+anteriores, Landsat (desde 1984) o MODIS (desde 2000). El mensaje da las fechas de los datos, y también
+`describe_variable` (`data_dates`; ver [Conceptos](Conceptos#las-fechas-de-los-datos)).
+
 **Un mes tiene un valor raro.** Mira `n_images` y `n_pixels`: con una sola imagen o pocos píxeles válidos (nubes,
 nieve) el valor es poco representativo. Una métrica robusta (`median`) o un paso más largo ayudan.
 
@@ -401,8 +410,8 @@ UTF-8 (`Sys.getlocale()`). R 4.2 o posterior en Windows y RStudio usan UTF-8; en
 Instalados**. Si da un error al cargar, desinstálalo, reinicia QGIS e instala el zip de nuevo.
 
 **La capa se añade pero no se ve.** Comprueba que el mapa está centrado en la región (el plugin lo hace al añadirla)
-y que la capa está encendida en el panel de capas. Si la región es muy grande, se descarga con píxeles mayores; si
-no se puede descargar, el plugin añade las teselas de Earth Engine, que solo tienen colores.
+y que la capa está encendida en el panel de capas. Una región de más de 4 millones de píxeles no se calcula: un
+aviso dice qué cambiar ([QGIS](QGIS#4-añadir-el-mapa)); si el mapa no se puede descargar, el plugin añade las teselas de Earth Engine, que solo tienen colores.
 
 **Identify Features no da valores.** Funciona con las capas GeoTIFF (el caso normal). Las capas de teselas de Earth Engine
 (el recurso cuando la descarga falla) no tienen valores: usa **Export to Google Drive**.
@@ -412,8 +421,10 @@ imágenes no tienen bandas roja, verde y azul (solo las tienen las de Sentinel-2
 MODIS) o **Compare with** está marcado, y el mapa es entonces una diferencia. Con **Both**, si solo falla el color
 verdadero, el índice se añade con un aviso ([QGIS](QGIS#4-añadir-el-mapa)).
 
-**El mapa sale con píxeles más grandes que los de los datos.** Los mapas del plugin tienen como mucho 4 millones de
-píxeles. Para la resolución completa: **Export to Google Drive**.
+**«Not computed. At 10 m, the pixels of the data, the map would have...».** Los mapas del plugin van siempre a la
+resolución de los datos y tienen como mucho 4 millones de píxeles. El aviso dice en qué porcentaje pasa la región del
+límite y qué cambiar: otro sensor de la variable cuyo mapa cabe, una región más pequeña (como mucho el porcentaje de su
+extensión que dice) o **Export to Google Drive**, sin límite ([QGIS](QGIS#4-añadir-el-mapa)).
 
 **QGIS se cierra o se congela al calcular.** Actualiza el plugin a la última versión: las primeras versiones dibujaban
 las gráficas fuera del hilo principal, lo que en QGIS 4 para macOS podía cerrar QGIS.

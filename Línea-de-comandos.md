@@ -129,6 +129,16 @@ Opciones: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (en el t
 coeficiente de variación en %, ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)), `--scale`
 (píxel en metros), `--csv` y `--png`.
 
+Si el periodo empieza antes de la primera imagen de los datos, o termina después de la última de datos que terminaron,
+la orden lo dice en una línea `WARNING:` antes de calcular (un periodo que termina antes de la primera imagen, cae entre
+Landsat 5 y Landsat 8 o empieza después de hoy es un error), y la gráfica dice de qué datos salen sus valores, en una
+línea *Data: ...* debajo (ver [Conceptos](Conceptos#las-fechas-de-los-datos)). `monitoreo info NDVI --sensor Sentinel-2`
+da las fechas de sus imágenes (`data_dates`) y sus datos (`data_source`):
+
+```
+WARNING: The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the period asked for begins on 2016-01-01, so its first 15 months have no data.
+```
+
 Con `--doy`, el gráfico tiene una línea por año sobre los días del año:
 
 ```bash
@@ -566,6 +576,17 @@ monitoreo download receta.yaml --area '{"wdpa_id": 389011}' --out variables --on
 Opciones: `--layer` (capa del fichero), `--only study|ecoregion`, `--overwrite`, `--drive` (todo vía Google Drive),
 `--drive-dir` (carpeta local de Google Drive), `--no-wait` (no esperar a las exportaciones: se importan al repetir la
 orden), `--tile` y `--workers`.
+
+## Parámetros de un análisis
+
+Cada orden que escribe ficheros escribe junto a ellos los parámetros de su análisis, `<fichero>.parameters.json`, el
+JSON que leen todas las herramientas ([Conceptos](Conceptos#parámetros-de-un-análisis)). `monitoreo parameters` dice
+qué se puede aplicar, sin calcular; `monitoreo run` lo vuelve a calcular (edita el fichero para cambiar uno):
+
+```bash
+monitoreo parameters ndvi.parameters.json            # el análisis y sus parámetros; lo que no se puede aplicar, como avisos
+monitoreo run ndvi.parameters.json --out ndvi_otra   # ndvi_otra.csv, ndvi_otra.png...
+```
 
 ## Otras órdenes
 

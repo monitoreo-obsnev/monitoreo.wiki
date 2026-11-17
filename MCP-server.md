@@ -260,6 +260,12 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 - Long series over large areas take minutes: ask for a monthly or annual step, or for the export to Google Drive.
 - Ask for the CSV to check the data and to use them in other programs.
 - If a value stands out, ask how many valid images and pixels it has (`n_images`, `n_pixels`).
+- The results say which data their values come from (`data_source`, e.g. *COPERNICUS/S2_SR_HARMONIZED (Harmonized
+  Sentinel-2 MSI, Level-2A (SR))*, also under the charts) and, if the period begins before the first image of the data
+  or ends after the last one of data that ended, `warnings`, which the model tells you (those of a condition of `where`
+  begin with «where, the condition on ...»); a period that ends before the first image, falls between Landsat 5 and
+  Landsat 8 or begins after today is an error with the dates of the data. `describe_variable` gives them (`data_dates`;
+  see [Concepts](Concepts#the-dates-of-the-data)).
 - The per-pixel filters are on by default. For the NDSI ask it not to remove snow, and for the NDWI, not to remove
   water (see [Concepts](Concepts#per-pixel-filters)).
 - Ask "how many EECUs do I have left this month?" to see which part of your computing EECUs you have spent. With the
@@ -272,6 +278,8 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 |---|---|
 | `about` | What MonitorEO-OBSNEV is and who funds it |
 | `connect` | Connects to another Earth Engine project |
+| `save_parameters` | Saves the parameters of an analysis as JSON, the same in every tool ([Concepts](Concepts#parameters-of-an-analysis)); the tools that write files already write them next to them (`parameters` in their answer) |
+| `apply_parameters` | Reads such a JSON (text or file) and says which tool computes it, with which arguments and what cannot be applied, and why, without computing |
 | `eecu_usage` | Your EECUs spent this month (with the shared account, your research EECUs; with your account, the quota of your project) |
 | `list_variables`, `describe_variable` | Variables of the catalog and their details (`theme` also `terrain`, with the `TWI` of `MERIT Hydro`, and `ecosystems`) |
 | `list_classes` | The classes of a categorical layer (`variable` `ECOREGION` or `BIOME`, `sensor` `RESOLVE` by default): their code (for `classes` or `exclude` of `where` and `classes` of `zones`), name, colour and, for the ecoregions, their biome; `text` finds them by their name, `limit` and `lang` (`es`: the biomes in Spanish). Without Earth Engine |
@@ -279,7 +287,7 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 | `find_datasets` | Search of the Earth Engine data catalog by words in English, dates and area (from the copy of its index: without Earth Engine) |
 | `community_themes`, `community_datasets` | Themes and datasets of the GEE Community Catalog, with their ID (from the copy of its index: without Earth Engine) |
 | `find_protected_areas` | WDPA protected areas by name, with their ID (`designation` `ramsar`: only Ramsar sites) |
-| `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code |
+| `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code; level 3, the municipalities of Spain (IGN) |
 | `time_series` | Time series (table, CSV and chart); with `doy`, a line per year over the days of the year or, with `interannual` (the metric between the years) or `other_variable` (a second variable of the catalog on the right axis, with `other_sensor`), the seasonal profile of one or two variables; `ylim` and `other_ylim`, the y axes, e.g. `[-1, 1]` |
 | `map_layer` | Map: tile URL and preview; with `figure: true`, instead of them, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits; its path in `file`). A categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and, instead of the colour ramp, the legend of the classes of the region (`classes`), also in the figure |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles); of a categorical layer, the majority class (`mode`, the default, with `mode_label`, its code and name) and `count` |

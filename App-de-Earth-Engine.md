@@ -27,8 +27,9 @@ De arriba abajo:
   calculan, en lugar de una variable, cualquier imagen o colección de Earth Engine (ver
   [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)).
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
-  segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit (FAO GAUL)** (de
-  nivel 1 o 2, por su nombre y, si quieres, su país), la **Ecoregion** de RESOLVE 2017, el **Biome** (bioma) o la
+  segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit** (de nivel 1 o 2 de
+  FAO GAUL 2025, por su nombre y, si quieres, su país, o de nivel 3, un [municipio de España](Conceptos#municipios-de-españa)
+  del IGN, por su nombre o su código del INE, con el crédito de sus datos bajo la región), la **Ecoregion** de RESOLVE 2017, el **Biome** (bioma) o la
   **Island** en la que pulses en el mapa, el **Map view** o un
   **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie. Un bioma entero
   abarca continentes, así que **Biome** se queda con su parte en la vista del mapa (*Click on the map over the biome:
@@ -133,6 +134,17 @@ Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y 
 (o en EPSG:6933, de igual área, si la región abarca más de 40° de longitud, como en las demás herramientas: ver
 [Conceptos](Conceptos#proyección-de-los-cálculos)), con NoData -9999, y con píxeles más grandes que los de los datos si
 la región es grande. El botón ⤢ de una gráfica la abre en otra pestaña, desde donde se descarga como imagen.
+
+Bajo el resultado, una línea dice de qué datos salen sus valores (*Datos: COPERNICUS/S2_SR_HARMONIZED (Harmonized
+Sentinel-2 MSI, Level-2A (SR))*: las colecciones y su nivel de producto; también las de la elevación de un perfil y de
+la capa de las franjas de las estadísticas de cada franja). Un periodo que termina antes de la primera imagen de los
+datos, cae entre Landsat 5 y Landsat 8 o empieza después de hoy se rechaza, con sus fechas; uno que empieza antes de la
+primera imagen (la reflectancia de superficie de Sentinel-2, nivel 2A, empieza el 2017-03-28) o termina después de la
+última de datos que terminaron se calcula, con un aviso en naranja (⚠) encima del resultado que dice qué días no tienen
+datos, también encima de «No data in that period.» (ver [Conceptos](Conceptos#las-fechas-de-los-datos)). Los de una
+condición de «Only the pixels where» empiezan por «where, the condition on ...»: son de la variable de esa condición, no
+del resultado. Las fechas de los datos de Earth Engine indicados por su ID no se comprueban en la app (las demás
+herramientas las comprueban con el catálogo de datos de Earth Engine).
 
 El mapa de una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y, en la leyenda, sus clases en la
 región con su código y su nombre (como mucho 25, y después *and N more classes*); el resultado dice cuántas hay
@@ -247,6 +259,22 @@ Por ejemplo, **Theme of the catalog** *Elevation and Bathymetry*, **Dataset** *F
 Copernicus 30m DEM) · collection*, **Band** `b1`, **Use as** **Fixed image (image)** (es una colección de teselas sin
 fechas), **Unit (UDUNITS)** `m`, y **Add to the map**: la elevación del suelo, sin árboles ni edificios, con píxeles de
 30 m (licencia CC BY-NC-SA 4.0, solo para uso no comercial).
+
+## Parámetros del análisis
+
+El grupo **Parameters of the analysis (JSON)**, al final del panel, da los parámetros de un análisis en el JSON que
+leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-un-análisis)), y los aplica:
+
+- **Analysis** sigue al último que se ha calculado (se puede cambiar): **Show the parameters** escribe su JSON en el
+  cuadro, para copiarlo (Ctrl+A, Ctrl+C) y guardarlo, compartirlo o abrirlo en QGIS, Python, R o la línea de órdenes.
+- Pega en el cuadro un JSON (guardado por cualquier herramienta, p. ej. un `….parameters.json` escrito junto a los
+  ficheros de un resultado) y pulsa **Apply parameters**: el panel toma su región, variable, fechas, filtros,
+  condiciones y las opciones del análisis, y dice qué botón lo calcula. Nunca calcula por sí solo.
+- Lo que no se puede aplicar queda en una lista bajo los botones, cada cosa con su razón: parámetros que la app no tiene
+  (`scale`, `resolution`, `ylim`...), una variable que no está en el catálogo, una región que la app no puede usar (un
+  fichero, como `{"file": ...}` de Python, R o la línea de órdenes, o un país), un valor que una lista no tiene. Si el JSON es de otra versión, lo dice.
+- La app calcula en pantalla: un GeoTIFF o una tabla de las otras herramientas (`download_image`, `download_trend`...)
+  se aplica como su mapa (`map_layer`, `trend_map`...), y la lista lo dice.
 
 ## Límites
 

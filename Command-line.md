@@ -127,6 +127,16 @@ Options: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (in time:
 of variation in %, see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)), `--scale` (pixel in
 metres), `--csv` and `--png`.
 
+If the period begins before the first image of the data, or ends after the last one of data that ended, the command says
+so in a `WARNING:` line before computing (a period that ends before the first image, falls between Landsat 5 and Landsat
+8 or begins after today is an error), and the chart says which data its values come from, in a line *Data: ...* under it
+(see [Concepts](Concepts#the-dates-of-the-data)). `monitoreo info NDVI --sensor Sentinel-2` gives the dates of its
+images (`data_dates`) and its data (`data_source`):
+
+```
+WARNING: The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the period asked for begins on 2016-01-01, so its first 15 months have no data.
+```
+
 With `--doy`, the chart has a line per year over the days of the year:
 
 ```bash
@@ -566,6 +576,17 @@ monitoreo download recipe.yaml --area '{"wdpa_id": 389011}' --out variables --on
 Options: `--layer` (layer of the file), `--only study|ecoregion`, `--overwrite`, `--drive` (everything via Google
 Drive), `--drive-dir` (local folder of Google Drive), `--no-wait` (do not wait for the exports: they are imported when
 the command is repeated), `--tile` and `--workers`.
+
+## Parameters of an analysis
+
+Each command that writes files writes the parameters of its analysis next to them, `<file>.parameters.json`, the JSON
+that every tool reads ([Concepts](Concepts#parameters-of-an-analysis)). `monitoreo parameters` says what of them can
+be applied, without computing; `monitoreo run` computes them again (edit the file to change one):
+
+```bash
+monitoreo parameters ndvi.parameters.json            # the analysis and its parameters; what cannot be applied, as warnings
+monitoreo run ndvi.parameters.json --out ndvi_again  # ndvi_again.csv, ndvi_again.png...
+```
 
 ## Other commands
 

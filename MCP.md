@@ -268,6 +268,12 @@ y `unit` `degC`: la media de la temperatura máxima del mes más cálido y la m�
 - Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual, o la exportación a Google Drive.
 - Pide el CSV para comprobar los datos y para usarlos en otros programas.
 - Si un valor llama la atención, pregunta cuántas imágenes y píxeles válidos tiene (`n_images`, `n_pixels`).
+- Los resultados dicen de qué datos salen sus valores (`data_source`, p. ej. *COPERNICUS/S2_SR_HARMONIZED (Harmonized
+  Sentinel-2 MSI, Level-2A (SR))*, también bajo las gráficas) y, si el periodo empieza antes de la primera imagen de los
+  datos o termina después de la última de datos que terminaron, `warnings`, que el modelo te cuenta (los de una
+  condición de `where` empiezan por «where, the condition on ...»); un periodo que termina antes de la primera imagen,
+  cae entre Landsat 5 y Landsat 8 o empieza después de hoy es un error con las fechas de los datos. `describe_variable`
+  las da (`data_dates`; ver [Conceptos](Conceptos#las-fechas-de-los-datos)).
 - Los filtros por píxel están activados por defecto. Para el NDSI pide que no quite la nieve y para el NDWI, que no
   quite el agua (ver [Conceptos](Conceptos#filtros-por-píxel)).
 - Pregunta «¿cuántos EECU me quedan este mes?» para ver qué parte de tus EECU de cálculo has gastado. Con la cuenta
@@ -280,6 +286,8 @@ y `unit` `degC`: la media de la temperatura máxima del mes más cálido y la m�
 |---|---|
 | `about` | Qué es MonitorEO-OBSNEV y quién lo financia |
 | `connect` | Conecta con otro proyecto de Earth Engine |
+| `save_parameters` | Guarda los parámetros de un análisis en JSON, el mismo en todas las herramientas ([Conceptos](Conceptos#parámetros-de-un-análisis)); las herramientas que escriben ficheros ya los escriben junto a ellos (`parameters` en su respuesta) |
+| `apply_parameters` | Lee ese JSON (texto o fichero) y dice qué herramienta lo calcula, con qué argumentos y qué no se puede aplicar, y por qué, sin calcular |
 | `eecu_usage` | Tus EECU gastados este mes (con la cuenta compartida, tus research EECUs; con tu cuenta, la cuota de tu proyecto) |
 | `list_variables`, `describe_variable` | Variables del catálogo y sus detalles (`theme` también `terrain`, con el `TWI` de `MERIT Hydro`, y `ecosystems`) |
 | `list_classes` | Las clases de una capa categórica (`variable` `ECOREGION` o `BIOME`, `sensor` `RESOLVE` por defecto): su código (para `classes` o `exclude` de `where` y `classes` de `zones`), nombre, color y, en las ecorregiones, su bioma; `text` las busca por su nombre, `limit` y `lang` (`es`: los biomas en español). Sin Earth Engine |
@@ -287,7 +295,7 @@ y `unit` `degC`: la media de la temperatura máxima del mes más cálido y la m�
 | `find_datasets` | Búsqueda en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona (de la copia de su índice: sin Earth Engine) |
 | `community_themes`, `community_datasets` | Temas y conjuntos de datos del catálogo de la comunidad de GEE, con su ID (de la copia de su índice: sin Earth Engine) |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
-| `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código |
+| `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código; nivel 3, los municipios de España (IGN) |
 | `time_series` | Serie temporal (tabla, CSV y gráfica); con `doy`, una línea por año sobre los días del año o, con `interannual` (la métrica entre años) u `other_variable` (una segunda variable del catálogo en el eje derecho, con `other_sensor`), el perfil estacional de una o dos variables; `ylim` y `other_ylim`, los ejes y, p. ej. `[-1, 1]` |
 | `map_layer` | Mapa: URL de teselas y vista previa; con `figure: true`, en su lugar, una figura para un informe o un artículo (PNG con retícula, barra de escala, flecha del norte, escala de colores y créditos; su ruta en `file`). Una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y, en lugar de la escala de colores, la leyenda de las clases de la región (`classes`), también en la figura |
 | `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles); de una capa categórica, la clase mayoritaria (`mode`, por defecto, con `mode_label`, su código y nombre) y `count` |
