@@ -545,7 +545,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_find_datasets()` | Búsqueda en el catálogo de datos de Earth Engine por palabras, fechas y zona ([más](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)) |
 | `mo_community_themes()`, `mo_community()` | Temas y conjuntos de datos del catálogo de la comunidad de GEE ([más](Conceptos#catálogo-de-la-comunidad-de-gee)) |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA (`designation = "ramsar"`: solo sitios Ramsar) |
-| `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025 |
+| `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025, y los municipios de España (nivel 3) |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_biome()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regiones (un bioma, también solo dentro de otra región: `mo_biome(12, within = mo_country("ESP"))`) |
 | `mo_time_series()`, `mo_plot()` | Serie temporal y su gráfica (con `doy`, una línea por año, o el perfil estacional de una o dos variables en dos ejes y) |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Mapas: teselas, leaflet (uno o varios mapas) y rgee (con `rgb = TRUE`, el color verdadero) |

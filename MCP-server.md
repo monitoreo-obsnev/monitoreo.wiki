@@ -287,7 +287,7 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 | `find_datasets` | Search of the Earth Engine data catalog by words in English, dates and area (from the copy of its index: without Earth Engine) |
 | `community_themes`, `community_datasets` | Themes and datasets of the GEE Community Catalog, with their ID (from the copy of its index: without Earth Engine) |
 | `find_protected_areas` | WDPA protected areas by name, with their ID (`designation` `ramsar`: only Ramsar sites) |
-| `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code |
+| `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code; level 3, the municipalities of Spain (IGN) |
 | `time_series` | Time series (table, CSV and chart); with `doy`, a line per year over the days of the year or, with `interannual` (the metric between the years) or `other_variable` (a second variable of the catalog on the right axis, with `other_sensor`), the seasonal profile of one or two variables; `ylim` and `other_ylim`, the y axes, e.g. `[-1, 1]` |
 | `map_layer` | Map: tile URL and preview; with `figure: true`, instead of them, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits; its path in `file`). A categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and, instead of the colour ramp, the legend of the classes of the region (`classes`), also in the figure |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles); of a categorical layer, the majority class (`mode`, the default, with `mode_label`, its code and name) and `count` |

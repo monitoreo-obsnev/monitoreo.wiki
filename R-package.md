@@ -543,7 +543,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_find_datasets()` | Search of the Earth Engine data catalog by words, dates and area ([more](Concepts#searching-the-earth-engine-data-catalog)) |
 | `mo_community_themes()`, `mo_community()` | Themes and datasets of the GEE Community Catalog ([more](Concepts#gee-community-catalog)) |
 | `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
-| `mo_admin_units()` | Search administrative units of FAO GAUL 2025 |
+| `mo_admin_units()` | Search administrative units of FAO GAUL 2025, and the municipalities of Spain (level 3) |
 | `mo_wdpa()`, `mo_ecoregion()`, `mo_biome()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions (a biome, also only within another region: `mo_biome(12, within = mo_country("ESP"))`) |
 | `mo_time_series()`, `mo_plot()` | Time series and its chart (with `doy`, a line per year, or the seasonal profile of one or two variables on two y axes) |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Maps: tiles, leaflet (one or several maps) and rgee (with `rgb = TRUE`, the true colour) |

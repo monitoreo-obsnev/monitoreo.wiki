@@ -904,6 +904,7 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | País entero (código ISO3), de [FAO GAUL 2025](https://data.apps.fao.org) | `{'country': 'ESP'}` | `mo_country("ESP")` | Country |
 | Unidad administrativa de nivel 1 (región, comunidad, estado...) por su código GAUL | `{'admin1': 3880}` (Andalucía) | `mo_admin(3880, level = 1)` | Administrative unit (FAO GAUL) |
 | Unidad administrativa de nivel 2 (provincia, distrito, municipio...) por su código GAUL | `{'admin2': 141938}` (provincia de Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
+| Un [municipio de España](#municipios-de-españa) (nivel 3) por su código del INE | `{'admin3': '18134'}` (Monachil) o una lista | `mo_admin("18134", level = 3)` | Administrative unit, nivel 3 |
 | La isla de un punto (de más de 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
 | Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
@@ -938,6 +939,15 @@ Con cualquiera de ellas, `within` deja solo su parte dentro de otra región
   nombre completo (*Granada, Andalucía, Spain*), porque los nombres se repiten de un país a otro. Un país es la unión
   de sus unidades de nivel 1, simplificada a 500 m. Un país o una región grande es mucha superficie: calcula con MODIS
   o con un píxel grueso.
+- <a id="municipios-de-españa"></a>**Los municipios de España** son las unidades administrativas de **nivel 3**: los
+  8.132 municipios del [servicio INSPIRE de unidades administrativas](https://www.ign.es/wfs-inspire/unidades-administrativas)
+  del Instituto Geográfico Nacional (IGN, licencia CC BY 4.0 ign.es; los límites tienen una incertidumbre de unos 40
+  m), simplificados a unos 10 m (su superficie cambia un 0,01 % en la mediana), en una tabla pública de Earth Engine, la misma para todas las herramientas, también la app de Earth Engine. Cada
+  uno se indica por su código del INE, 5 cifras (`'18134'`, Monachil), y se busca por nombre sin Earth Engine, en
+  mayúsculas o minúsculas y con o sin tildes: `find_admin_units('monachil', level=3)`,
+  `mo_admin_units("monachil", level = 3)`, `monitoreo units monachil --level 3`, el nivel 3 en QGIS y la app, o el
+  asistente. Los nombres se repiten (Castejón, Torrent...): cada uno va con su provincia. Las mancomunidades y
+  facerías no son municipios, así que no están. Todo resultado de un municipio cita al IGN.
 - Las islas son las de más de 1 km² de Global Islands (Sayre et al. 2019, licencia CC BY-SA 4.0), con su nombre si lo
   tiene (en inglés: *Majorca*).
 - Los ficheros vectoriales necesitan GDAL (lo trae el entorno de conda y QGIS).

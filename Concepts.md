@@ -894,6 +894,7 @@ these keys:
 | A whole country (ISO3 code), of [FAO GAUL 2025](https://data.apps.fao.org) | `{'country': 'ESP'}` | `mo_country("ESP")` | Country |
 | Administrative unit of level 1 (region, state...) by its GAUL code | `{'admin1': 3880}` (Andalusia) | `mo_admin(3880, level = 1)` | Administrative unit (FAO GAUL) |
 | Administrative unit of level 2 (province, district, municipality...) by its GAUL code | `{'admin2': 141938}` (province of Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
+| A [municipality of Spain](#municipalities-of-spain) (level 3) by its code of the INE | `{'admin3': '18134'}` (Monachil) or a list | `mo_admin("18134", level = 3)` | Administrative unit, level 3 |
 | The island of a point (of more than 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
 | Rectangle (degrees) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (west, south, east, north) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Point, with a buffer in meters | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
@@ -928,6 +929,15 @@ With any of them, `within` keeps only its part inside another region
   by its full name (*Granada, Andalucía, Spain*), because names repeat from one country to another. A country is the
   union of its units of level 1, simplified to 500 m. A country or a big region is a large area: compute with MODIS
   or with a coarse pixel.
+- <a id="municipalities-of-spain"></a>**Municipalities of Spain** are the administrative units of **level 3**: the
+  8,132 municipalities of the [INSPIRE service of administrative units](https://www.ign.es/wfs-inspire/unidades-administrativas)
+  of the Instituto Geográfico Nacional (IGN, licence CC BY 4.0 ign.es; the boundaries have an uncertainty of about
+  40 m), simplified to about 10 m (their areas change by 0.01 % in the median), in a public table of Earth Engine, the same for every tool, the Earth Engine app too. Each one is given by
+  its code of the INE, 5 digits (`'18134'`, Monachil), and found by name without Earth Engine, in any case and with
+  or without accents: `find_admin_units('monachil', level=3)`, `mo_admin_units("monachil", level = 3)`,
+  `monitoreo units monachil --level 3`, level 3 in QGIS and the app, or the assistant. Names repeat (Castejón,
+  Torrent...): each one comes with its province. The shared lands (mancomunidades, facerías) are not municipalities,
+  so they are not there. Every result of a municipality credits the IGN.
 - Islands are those of more than 1 km² of Global Islands (Sayre et al. 2019, licence CC BY-SA 4.0), with their name
   if they have one (in English: *Majorca*).
 - Vector files need GDAL (the conda environment and QGIS bring it).
