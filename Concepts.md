@@ -41,8 +41,8 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `LSWI` | Land surface water index | Sentinel-2, Landsat | – |
 | `NDSI` | Normalized difference snow index | Sentinel-2, Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
 | `SCF` | Snow cover frequency | Landsat | % |
-| `ET` | Evapotranspiration | MODIS MOD16A2 (500 m) | kg/m²/8 days |
-| `LE` | Latent heat | MODIS MOD16A2 | J/m²/day |
+| `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
+| `LE` | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
@@ -278,8 +278,12 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 
 - **What they measure**: ET, the water that goes from the soil and the plants to the atmosphere (evaporation and
   transpiration), in kg/m² every 8 days (1 kg/m² is 1 mm of water); LE, the energy spent in it (J/m²/day).
-- **In MonitorEO**: the MODIS product MOD16A2 (500 m, 8-day sums), which estimates it with the Penman-Monteith equation
-  from MODIS and weather data ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)).
+- **In MonitorEO**: the MODIS product MOD16 (500 m, 8-day sums), which estimates it with the Penman-Monteith equation
+  from MODIS and weather data ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)): from 2000 its gap-filled
+  version, MOD16A2GF.061 ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2GF.061)), made once a year, up
+  to its last image (December of the year before last), and after it the 8-day product MOD16A2.061
+  ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2.061)), which in Earth Engine begins in 2021. Until
+  November 2026 MonitorEO used only MOD16A2.061, so it had no ET nor LE before 2021.
 - **How to read it**: each value is the total of 8 days; the monthly mean of a series is the mean of those totals, not
   the total of the month.
 - **Beware**: it is a model, not a measurement, with a 500 m pixel: its uncertainty grows at fine scales.

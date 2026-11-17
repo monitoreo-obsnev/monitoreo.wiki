@@ -44,8 +44,8 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `LSWI` | Índice de agua superficial terrestre | Sentinel-2, Landsat | – |
 | `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
 | `SCF` | Frecuencia de nieve | Landsat | % |
-| `ET` | Evapotranspiración | MODIS MOD16A2 (500 m) | kg/m²/8 días |
-| `LE` | Calor latente | MODIS MOD16A2 | J/m²/día |
+| `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
+| `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
@@ -283,8 +283,12 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 
 - **Qué miden**: la ET, el agua que pasa del suelo y las plantas a la atmósfera (evaporación y transpiración), en
   kg/m² cada 8 días (1 kg/m² es 1 mm de agua); el LE, la energía que se gasta en ello (J/m²/día).
-- **En MonitorEO**: el producto MOD16A2 de MODIS (500 m, sumas de 8 días), que la estima con la ecuación de
-  Penman-Monteith a partir de datos de MODIS y meteorológicos ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)).
+- **En MonitorEO**: el producto MOD16 de MODIS (500 m, sumas de 8 días), que la estima con la ecuación de
+  Penman-Monteith a partir de datos de MODIS y meteorológicos ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)):
+  desde 2000 su versión con huecos rellenos, MOD16A2GF.061 ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2GF.061)),
+  que se hace una vez al año, hasta su última imagen (diciembre del año antepasado), y después el producto de 8 días
+  MOD16A2.061 ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2.061)), que en Earth Engine empieza en 2021.
+  Hasta noviembre de 2026 MonitorEO usaba solo MOD16A2.061, así que no tenía ET ni LE antes de 2021.
 - **Cómo se lee**: cada valor es el total de 8 días; la media mensual de una serie es la media de esos totales, no el
   total del mes.
 - **Cuidado**: es un modelo, no una medida, con 500 m de píxel: su incertidumbre crece a escalas finas.
