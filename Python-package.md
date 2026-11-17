@@ -743,6 +743,22 @@ other uses with geemap or the Code Editor.
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
 
+## 15. The parameters of an analysis, as JSON
+
+Every result that writes files writes its parameters next to them (`parameters` in the answer), in the JSON that every
+tool reads ([Concepts](Concepts#parameters-of-an-analysis)). `monitoreo.parameters` saves them, says what can be
+applied and computes them again:
+
+```python
+from monitoreo import parameters
+
+parameters.save('time_series', dict(region={'wdpa_id': 389011}, variable='NDVI', sensor='Sentinel-2',
+                                    start='2021-01-01', end='2023-12-31', step='monthly'), 'ndvi.json')
+p = parameters.check('ndvi.json')          # analysis, parameters, not_applied (each with its reason)
+p['parameters']['sensor'] = 'Landsat'      # change one
+res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied'], what was left out)
+```
+
 ## Reference
 
 | Function | What it does | Returns |
@@ -750,6 +766,7 @@ other uses with geemap or the Code Editor.
 | `init(project, shared)` | Connects to Earth Engine: with your project or, without it (or with `shared=True`), with the shared account of MonitorEO, which does not export to Google Drive | the project |
 | `eecu_usage(limit, refresh, lang)` | Your EECUs spent this month (research EECUs with the shared account; with your account, the quota of your project) | `used_percent`, `left_percent`, `used_hours`, `limit_hours`, `warning`, `text`, `bar` |
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
+| `parameters.save(analysis, args, path)`, `parameters.check(source)`, `parameters.run(source, **outputs)` | The parameters of an analysis as JSON: save them, say what can be applied, compute them again ([section 15](#15-the-parameters-of-an-analysis-as-json)) | path; dict (`analysis`, `parameters`, `not_applied`); the result |
 | `list_variables(sensor, text, lang, theme)` | Variables of the catalog (`theme='ecosystems'`: those of a theme) | list |
 | `describe_variable(variable, sensor)` | Everything about a variable (of a categorical layer, also its classes) | dict |
 | `list_classes(variable, sensor, text, limit, lang)` | The classes of a categorical layer (`ECOREGION`, `BIOME` of `RESOLVE`): code, name, colour and, of the ecoregions, their biome (without Earth Engine) | list |

@@ -384,6 +384,25 @@ colour ramp and credits written on it; the pixels without data in a frame are li
 Engine computes each frame), at most 120 frames. The fixed layers (elevation, slope, TWI, WorldClim, ecoregions and
 biomes) have no animation. See
 [Concepts](Concepts#animations-timelapses).
+## Parameters of an analysis
+
+The parameters of each analysis can be saved and applied again, in the JSON that every tool of MonitorEO reads
+([Concepts](Concepts#parameters-of-an-analysis)), to repeat an analysis exactly, to repeat it changing one field, or to
+take it to Python, R, the command line, the assistant or the Earth Engine app:
+
+- **Parameters ▾**, next to the button of each analysis: **Copy parameters** (to the clipboard) and **Save
+  parameters…** (a `.json` file), with the fields of the panel as that button would compute them.
+- **Apply parameters ▾**, under the version of the plugin: **Paste parameters** (from the clipboard) and **Open
+  parameters…** (a `.json` file, saved by any tool, e.g. the `….parameters.json` next to the files of a result). They
+  fill the panel (region, variable, dates, Compare with, season, pixel filters, conditions and the options of the
+  analysis) and show the group of the analysis; they never compute: press its button.
+- What cannot be applied is listed in a warning that stays until you close it, each with the reason: a parameter that
+  this version does not have, a variable that is not in the catalog, a value that a list does not have, an option
+  greyed out for the variable, or a region that the panel does not have (several protected areas, an ecoregion by its
+  code). A layer that is not in the project is added as a temporary layer, *Region of the parameters*.
+- The window of each result lists its parameters with the references, and has **Copy parameters** and **Save
+  parameters…**; saving its CSV, GeoTIFF or animation also writes `<name>.parameters.json` next to it.
+
 ## Earth Engine data by its ID
 
 The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**, in **Theme** after **Ecosystems**, compute any

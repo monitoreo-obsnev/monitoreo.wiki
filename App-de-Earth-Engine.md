@@ -259,6 +259,22 @@ Copernicus 30m DEM) · collection*, **Band** `b1`, **Use as** **Fixed image (ima
 fechas), **Unit (UDUNITS)** `m`, y **Add to the map**: la elevación del suelo, sin árboles ni edificios, con píxeles de
 30 m (licencia CC BY-NC-SA 4.0, solo para uso no comercial).
 
+## Parámetros del análisis
+
+El grupo **Parameters of the analysis (JSON)**, al final del panel, da los parámetros de un análisis en el JSON que
+leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-un-análisis)), y los aplica:
+
+- **Analysis** sigue al último que se ha calculado (se puede cambiar): **Show the parameters** escribe su JSON en el
+  cuadro, para copiarlo (Ctrl+A, Ctrl+C) y guardarlo, compartirlo o abrirlo en QGIS, Python, R o la línea de órdenes.
+- Pega en el cuadro un JSON (guardado por cualquier herramienta, p. ej. un `….parameters.json` escrito junto a los
+  ficheros de un resultado) y pulsa **Apply parameters**: el panel toma su región, variable, fechas, filtros,
+  condiciones y las opciones del análisis, y dice qué botón lo calcula. Nunca calcula por sí solo.
+- Lo que no se puede aplicar queda en una lista bajo los botones, cada cosa con su razón: parámetros que la app no tiene
+  (`scale`, `resolution`, `ylim`...), una variable que no está en el catálogo, una región que la app no puede usar (un
+  fichero, como `{"file": ...}` de Python, R o la línea de órdenes, o un país), un valor que una lista no tiene. Si el JSON es de otra versión, lo dice.
+- La app calcula en pantalla: un GeoTIFF o una tabla de las otras herramientas (`download_image`, `download_trend`...)
+  se aplica como su mapa (`map_layer`, `trend_map`...), y la lista lo dice.
+
 ## Límites
 
 Todos los usuarios de la app comparten la cuota mensual de cálculo del proyecto de MonitorEO, así que cada petición

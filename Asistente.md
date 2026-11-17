@@ -670,6 +670,12 @@ Con `--browser`, si cierras la pestaña o el navegador mientras calcula, el cál
 vez, la página muestra toda la conversación, con lo que esté en marcha y los resultados que hayan llegado mientras
 tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes pregunta).
 
+### Repetir un análisis
+
+Cada resultado con ficheros trae también el de sus parámetros (`….parameters.json`), el JSON que leen todas las
+herramientas ([Conceptos](Conceptos#parámetros-de-un-análisis)). Pégalo en el chat (o su ruta) y pide repetirlo, o
+repetirlo cambiando algo («lo mismo con Landsat»): el asistente dice antes qué no se puede aplicar, y por qué.
+
 ## Límites
 
 - **El modelo puede equivocarse**, sobre todo los de tu ordenador, que son pequeños: lee mal una lista, pide permiso

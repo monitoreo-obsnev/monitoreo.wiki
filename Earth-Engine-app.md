@@ -249,6 +249,22 @@ Copernicus 30m DEM) · collection*, **Band** `b1`, **Use as** **Fixed image (ima
 without dates), **Unit (UDUNITS)** `m`, and **Add to the map**: the elevation of the ground, without trees or buildings,
 with pixels of 30 m (licence CC BY-NC-SA 4.0, only for non-commercial use).
 
+## Parameters of the analysis
+
+The group **Parameters of the analysis (JSON)**, at the end of the panel, gives the parameters of an analysis in the
+JSON that every tool of MonitorEO reads ([Concepts](Concepts#parameters-of-an-analysis)), and applies them:
+
+- **Analysis** follows the last one computed (it can be changed): **Show the parameters** writes its JSON in the box,
+  to copy (Ctrl+A, Ctrl+C) and keep, share, or open in QGIS, Python, R or the command line.
+- Paste a JSON in the box (saved by any tool, e.g. a `….parameters.json` written next to the files of a result) and
+  press **Apply parameters**: the panel takes its region, variable, dates, filters, conditions and the options of the
+  analysis, and says which button computes it. It never computes by itself.
+- What cannot be applied stays listed under the buttons, each with the reason: parameters that the app does not have
+  (`scale`, `resolution`, `ylim`...), a variable that is not in the catalog, a region the app cannot use (a file, as
+  `{"file": ...}` of Python, R or the command line, or a country), a value that a list does not have. A JSON saved by another version says so.
+- The app computes on the screen: a GeoTIFF or a table of the other tools (`download_image`, `download_trend`...) is
+  applied as its map (`map_layer`, `trend_map`...), and the list says so.
+
 ## Limits
 
 All the users of the app share the monthly computing quota of the MonitorEO project, so each request has a maximum

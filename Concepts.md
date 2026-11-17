@@ -1681,12 +1681,37 @@ Python and R, `--perimeter` in the command line, `perimeter: true` in the MCP se
   the call that reproduces it in Python and the references to cite. A recipe (`download_variables`) writes
   `README.txt` in each folder, with every file. The answer of each tool gives its path (`readme`); the assistant links
   it and the QGIS plugin saves it next to the CSV.
+- **Parameters**: next to the files of each result, `<name>.parameters.json`, the parameters of the analysis, to
+  repeat it in any tool ([below](#parameters-of-an-analysis)). The answer of each tool gives its path (`parameters`).
 - **Units**: in the texts and charts, as they are read (°C, kg/m²/8 days); in the files, in
   [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), the units of the CF conventions that R, Python (xarray,
   cf-units) and GDAL read: `1` (dimensionless, such as the indices), `degC`, `kg m-2 (8 day)-1`, `J m-2 day-1`,
   `mg m-3`, and the trends per year (`year-1`, `degC year-1`). They are in the columns `unit` and `slope_unit` of the
   CSVs, in the units of the bands and in `udunits` of the metadata. The class codes of a categorical layer have no
   unit, not even `1`: as the flag values of the CF conventions, what each code is is said by its classes.
+
+## Parameters of an analysis
+
+The parameters of an analysis are saved as JSON, the same in every tool (Python and R packages, command line, MCP
+server, assistant, QGIS plugin and Earth Engine app), to repeat it, to repeat it changing one parameter (another
+region, variable or period), to share it (in an email, an issue or the methods of a paper) or to take it from one tool
+to another:
+
+```json
+{"monitoreo": "0.3.52", "analysis": "time_series",
+ "parameters": {"region": {"wdpa_id": 389011}, "variable": "NDVI", "sensor": "Sentinel-2",
+                "start": "2021-01-01", "end": "2023-12-31", "step": "monthly", "metric": "mean", "stat": "mean"}}
+```
+
+`analysis` is the function of the Python package that computes it (`time_series`, `download_image`, `trend_table`,
+`compare_series`, `burn_severity`...) and `parameters` its arguments, with their names (those of R, the command line
+and the MCP server too), without its files: each tool writes its own. Every result that writes files writes them next
+to the files, `<name>.parameters.json`, and every tool saves them and applies them.
+
+When they are applied, what cannot be applied is left out and listed, with the reason: a parameter that the analysis
+does not have in this version, a variable or a sensor that is not in the catalog, an output (`csv`, `path`), or, in
+QGIS and in the Earth Engine app, what they cannot set (a value that a list does not have, a kind of region that the
+app does not have). `monitoreo` is the version that saved them: applied in another one, the note says so.
 
 ## References of the results
 

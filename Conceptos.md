@@ -1705,6 +1705,9 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
   lo reproduce en Python y las referencias que hay que citar. Una receta (`download_variables`) escribe `README.txt`
   en cada carpeta, con todos sus ficheros. La respuesta de cada herramienta da su ruta (`readme`); el asistente lo
   enlaza y el plugin de QGIS lo guarda junto al CSV.
+- **Parámetros**: junto a los ficheros de cada resultado, `<nombre>.parameters.json`, los parámetros del análisis,
+  para repetirlo en cualquier herramienta ([abajo](#parámetros-de-un-análisis)). La respuesta de cada herramienta da su
+  ruta (`parameters`).
 - **Unidades**: en los textos y gráficas, como se leen (°C, kg/m²/8 días); en los ficheros, en
   [UDUNITS](https://docs.unidata.ucar.edu/udunits/current/), las unidades de las convenciones CF que leen R, Python
   (xarray, cf-units) y GDAL: `1` (adimensional, como los índices), `degC`, `kg m-2 (8 day)-1`, `J m-2 day-1`,
@@ -1712,6 +1715,29 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
   CSV, en las unidades de las bandas y en `udunits` de los metadatos. Los códigos de las clases de una capa categórica
   no tienen unidad, ni siquiera `1`: como los valores de bandera de las convenciones CF, lo que es cada código lo dicen
   sus clases.
+
+## Parámetros de un análisis
+
+Los parámetros de un análisis se guardan en JSON, el mismo en todas las herramientas (paquetes de Python y R, línea de
+órdenes, servidor MCP, asistente, plugin de QGIS y app de Earth Engine), para repetirlo, para repetirlo cambiando un
+parámetro (otra región, variable o periodo), para compartirlo (en un correo, un issue o los métodos de un artículo) o
+para llevarlo de una herramienta a otra:
+
+```json
+{"monitoreo": "0.3.52", "analysis": "time_series",
+ "parameters": {"region": {"wdpa_id": 389011}, "variable": "NDVI", "sensor": "Sentinel-2",
+                "start": "2021-01-01", "end": "2023-12-31", "step": "monthly", "metric": "mean", "stat": "mean"}}
+```
+
+`analysis` es la función del paquete de Python que lo calcula (`time_series`, `download_image`, `trend_table`,
+`compare_series`, `burn_severity`...) y `parameters`, sus argumentos, con sus nombres (los de R, la línea de órdenes y
+el servidor MCP también), sin sus ficheros: cada herramienta escribe los suyos. Cada resultado que escribe ficheros los
+escribe junto a ellos, `<nombre>.parameters.json`, y todas las herramientas los guardan y los aplican.
+
+Al aplicarlos, lo que no se puede aplicar se deja fuera y se dice, con la razón: un parámetro que el análisis no tiene
+en esta versión, una variable o un sensor que no están en el catálogo, una salida (`csv`, `path`) o, en QGIS y en la app
+de Earth Engine, lo que no pueden poner (un valor que una lista no tiene, un tipo de región que la app no tiene).
+`monitoreo` es la versión que los guardó: si se aplican en otra, la nota lo dice.
 
 ## Referencias de los resultados
 
