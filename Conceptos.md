@@ -1697,7 +1697,7 @@ escribe junto a ellos, `<nombre>.parameters.json`, y todas las herramientas los 
 
 Al aplicarlos, lo que no se puede aplicar se deja fuera y se dice, con la razón: un parámetro que el análisis no tiene
 en esta versión, una variable o un sensor que no están en el catálogo, una salida (`csv`, `path`) o, en QGIS y en la app
-de Earth Engine, lo que no pueden poner (una capa que no está en el proyecto, un tipo de región que la app no tiene).
+de Earth Engine, lo que no pueden poner (un valor que una lista no tiene, un tipo de región que la app no tiene).
 `monitoreo` es la versión que los guardó: si se aplican en otra, la nota lo dice.
 
 ## Referencias de los resultados

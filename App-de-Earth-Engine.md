@@ -259,8 +259,8 @@ leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-u
   ficheros de un resultado) y pulsa **Apply parameters**: el panel toma su región, variable, fechas, filtros,
   condiciones y las opciones del análisis, y dice qué botón lo calcula. Nunca calcula por sí solo.
 - Lo que no se puede aplicar queda en una lista bajo los botones, cada cosa con su razón: parámetros que la app no tiene
-  (`scale`, `resolution`, `ylim`...), una variable que no está en el catálogo, una región que la app no puede usar (una
-  capa de QGIS, un país), un valor que una lista no tiene. Si el JSON es de otra versión, lo dice.
+  (`scale`, `resolution`, `ylim`...), una variable que no está en el catálogo, una región que la app no puede usar (un
+  fichero, como `{"file": ...}` de Python, R o la línea de órdenes, o un país), un valor que una lista no tiene. Si el JSON es de otra versión, lo dice.
 - La app calcula en pantalla: un GeoTIFF o una tabla de las otras herramientas (`download_image`, `download_trend`...)
   se aplica como su mapa (`map_layer`, `trend_map`...), y la lista lo dice.
 

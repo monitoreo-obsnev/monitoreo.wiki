@@ -1671,7 +1671,7 @@ to the files, `<name>.parameters.json`, and every tool saves them and applies th
 
 When they are applied, what cannot be applied is left out and listed, with the reason: a parameter that the analysis
 does not have in this version, a variable or a sensor that is not in the catalog, an output (`csv`, `path`), or, in
-QGIS and in the Earth Engine app, what they cannot set (a layer that is not in the project, a kind of region that the
+QGIS and in the Earth Engine app, what they cannot set (a value that a list does not have, a kind of region that the
 app does not have). `monitoreo` is the version that saved them: applied in another one, the note says so.
 
 ## References of the results
