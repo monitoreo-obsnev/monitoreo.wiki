@@ -216,7 +216,9 @@ píxel) y **Statistic of the region** `Mean` (de los píxeles de la región). Ca
 
 Se abre una ventana con la gráfica, la tabla (con las imágenes y los píxeles válidos de cada valor) y los botones
 **Save CSV…** y **Save chart…**. Cada serie calculada queda en la lista **Series**: elige una y pulsa
-**Show** para abrir su ventana otra vez.
+**Show** para abrir su ventana otra vez. Los días de nieve (SCD) se dibujan con una barra por paso; con **Step**
+`Daily (days with images)`, una barra y una fila de la tabla por día con imágenes: la parte de sus píxeles sin nubes con
+nieve, de 0 a 1 día.
 
 Pasos: `Monthly`, `Annual`, `16 days` o `Daily (days with images)`. Con una capa de varios polígonos, hay una línea
 por polígono.
