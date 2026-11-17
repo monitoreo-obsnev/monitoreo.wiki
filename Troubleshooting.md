@@ -397,8 +397,8 @@ of the confusion.
 Installed**. If it gives an error when loading, uninstall it, restart QGIS and install the zip again.
 
 **The layer is added but cannot be seen.** Check that the map is centered on the region (the plugin does it when adding
-it) and that the layer is switched on in the layers panel. If the region is very large, it is downloaded with larger
-pixels; if it cannot be downloaded, the plugin adds the Earth Engine tiles, which only have colors.
+it) and that the layer is switched on in the layers panel. A region of more than 4 million pixels is not computed: a
+warning says what to change ([QGIS plugin](QGIS-plugin#4-add-the-map)); if the map cannot be downloaded, the plugin adds the Earth Engine tiles, which only have colors.
 
 **Identify Features gives no values.** It works with GeoTIFF layers (the normal case). Earth Engine tile layers (the fallback when
 the download fails) have no values: use **Export to Google Drive**.
@@ -408,8 +408,10 @@ red, green and blue bands (only those of Sentinel-2 and Landsat and the cloud fr
 **Compare with** is checked, and the map is then a difference. With **Both**, if only the true colour fails, the index
 is added with a warning ([QGIS plugin](QGIS-plugin#4-add-the-map)).
 
-**The map comes out with pixels larger than those of the data.** The maps of the plugin have at most 4 million pixels.
-For full resolution: **Export to Google Drive**.
+**«Not computed. At 10 m, the pixels of the data, the map would have...».** The maps of the plugin are always at the
+resolution of the data and have at most 4 million pixels. The warning says by what percentage the region exceeds the
+limit and what to change: another sensor of the variable whose map fits, a smaller region (at most the percentage of its
+extent it says) or **Export to Google Drive**, with no limit ([QGIS plugin](QGIS-plugin#4-add-the-map)).
 
 **QGIS closes or freezes when computing.** Update the plugin to the latest version: the first versions drew the charts
 outside the main thread, which in QGIS 4 for macOS could close QGIS.

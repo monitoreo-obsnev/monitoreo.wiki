@@ -157,15 +157,18 @@ valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa
 
 ![QGIS con la mediana del NDVI de Sentinel-2 del verano de 2023 en el Parque Nacional de Sierra Nevada y el valor de un píxel en el panel Identificar resultados](images/qgis_mapa.png)
 
-- El mapa va a la resolución de los datos mientras la región tenga menos de 4 millones de píxeles; si no, con
-  píxeles 2, 3... veces mayores (el parque, a 10 m, tendría 24 millones: se descarga a 30 m). Para la resolución
-  completa, **Export to Google Drive**.
+- El mapa va siempre a la resolución de los datos, hasta 4 millones de píxeles. Si la región necesita más, el plugin no
+  calcula nada: antes de empezar, un aviso amarillo, que queda hasta que lo cierras, dice cuántos píxeles tendría el
+  mapa, en qué porcentaje pasa del límite y qué cambiar: otro sensor de la misma variable cuyo mapa cabe (con su tamaño
+  de píxel), una región con como mucho tal porcentaje de su extensión o **Export to Google Drive**, sin límite. Por
+  ejemplo, el NDVI de Sentinel-2 del parque, a 10 m, tendría 24 millones de píxeles (un 500 % más): con Landsat (30 m)
+  tiene unos 2,7 millones y cabe. El periodo no cambia el número de píxeles.
 - El GeoTIFF va en la proyección UTM del centro de la región o, si la región abarca más de 40° de longitud (un bioma
   entero), en EPSG:6933, de igual área (ver [Conceptos](Conceptos#proyección-de-los-cálculos)).
 - Una capa categórica (`ECOREGION` o `BIOME`) llega con el color de cada clase de las que hay en la región, con su
   código y su nombre en la leyenda de la capa (*12 Mediterranean Forests, Woodlands & Scrub*); **Identificar objetos**
-  da el código de la clase de cada píxel. Su GeoTIFF guarda los códigos, y en píxeles más del doble de grandes que los
-  de 1 km de la capa, la clase mayoritaria.
+  da el código de la clase de cada píxel. Su GeoTIFF guarda los códigos (en una exportación a Google Drive con
+  una **Resolution** de más del doble de su píxel de 1 km, la clase mayoritaria).
 - **Temporal aggregation**: `Whole period` (la métrica de todas las imágenes), `Each year, then between years` o `Each month,
   then between years` (la métrica de cada año o mes y después la **Metric between years**). P. ej. la mediana de los máximos
   anuales: Metric `Maximum`, `Each year, then between years`, Metric between years `Median`.
@@ -311,10 +314,9 @@ El incendio de agosto de 2023 en el Parque Nacional del Teide, como en el [paque
 5. **Compute the severity**.
 
 Se abre una ventana con las hectáreas de cada clase del USGS sobre cada polígono de la región, cada clase con su color,
-y la superficie quemada (dNBR ≥ 0,1), y el tamaño de los píxeles que ha usado. En regiones grandes (más de 4 millones
-de píxeles) usa píxeles mayores, como los mapas, y la barra de mensajes lo dice: entonces las hectáreas pueden diferir un
-poco de las de las demás herramientas (956,4 ha quemadas en la [línea de comandos](Línea-de-comandos#severidad-de-un-incendio), con
-píxeles de 10 m). Trae las referencias que citar y los botones **Save CSV…** y **Save GeoTIFF…**. Al mapa llega
+y la superficie quemada (dNBR ≥ 0,1), y el tamaño de los píxeles que ha usado. Usa siempre los píxeles de los datos: como los mapas, en regiones
+de más de 4 millones de píxeles no calcula nada y avisa de qué cambiar. Por eso da las mismas hectáreas que las
+demás herramientas (956,4 ha quemadas en la [línea de comandos](Línea-de-comandos#severidad-de-un-incendio), con píxeles de 10 m). Trae las referencias que citar y los botones **Save CSV…** y **Save GeoTIFF…**. Al mapa llega
 la capa del GeoTIFF con la banda `severity` dibujada con las clases y colores del USGS, como en las demás herramientas
 de MonitorEO, y sus nombres y su dNBR en la leyenda de la capa; tiene también las bandas `dnbr`, `nbr_before` y
 `nbr_after`, que muestra **Identificar objetos**.
