@@ -938,7 +938,7 @@ Con cualquiera de ellas, `within` deja solo su parte dentro de otra región
 - <a id="municipios-de-españa"></a>**Los municipios de España** son las unidades administrativas de **nivel 3**: los
   8.132 municipios del [servicio INSPIRE de unidades administrativas](https://www.ign.es/wfs-inspire/unidades-administrativas)
   del Instituto Geográfico Nacional (IGN, licencia CC BY 4.0 ign.es; los límites tienen una incertidumbre de unos 40
-  m), en una tabla pública de Earth Engine, la misma para todas las herramientas, también la app de Earth Engine. Cada
+  m), simplificados a unos 10 m (su superficie cambia un 0,01 % en la mediana), en una tabla pública de Earth Engine, la misma para todas las herramientas, también la app de Earth Engine. Cada
   uno se indica por su código del INE, 5 cifras (`'18134'`, Monachil), y se busca por nombre sin Earth Engine, en
   mayúsculas o minúsculas y con o sin tildes: `find_admin_units('monachil', level=3)`,
   `mo_admin_units("monachil", level = 3)`, `monitoreo units monachil --level 3`, el nivel 3 en QGIS y la app, o el

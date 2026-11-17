@@ -927,7 +927,7 @@ With any of them, `within` keeps only its part inside another region
 - <a id="municipalities-of-spain"></a>**Municipalities of Spain** are the administrative units of **level 3**: the
   8,132 municipalities of the [INSPIRE service of administrative units](https://www.ign.es/wfs-inspire/unidades-administrativas)
   of the Instituto Geográfico Nacional (IGN, licence CC BY 4.0 ign.es; the boundaries have an uncertainty of about
-  40 m), in a public table of Earth Engine, the same for every tool, the Earth Engine app too. Each one is given by
+  40 m), simplified to about 10 m (their areas change by 0.01 % in the median), in a public table of Earth Engine, the same for every tool, the Earth Engine app too. Each one is given by
   its code of the INE, 5 digits (`'18134'`, Monachil), and found by name without Earth Engine, in any case and with
   or without accents: `find_admin_units('monachil', level=3)`, `mo_admin_units("monachil", level = 3)`,
   `monitoreo units monachil --level 3`, level 3 in QGIS and the app, or the assistant. Names repeat (Castejón,
