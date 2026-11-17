@@ -1000,10 +1000,11 @@ tool checks the period against them before computing, with the dates of the copy
 [Earth Engine data catalog](https://developers.google.com/earth-engine/datasets) that MonitorEO keeps (refreshed at
 each release):
 
-- a period **without any image** of the data (before the first, after the last of data that ended, between Landsat 5
-  and Landsat 8, from May 2012 to March 2013, or after today) is an error that says the dates of the data;
-- a period that **begins before the first image**, or ends after the last image of data that ended, is computed with a
-  warning that those days have no data, e.g. for a series of the NDVI of Sentinel-2 from 2016 to 2026:
+- a period **without any image** of the data (before the first, between Landsat 5 and Landsat 8, from May 2012 to
+  March 2013, or after today) is an error that says the dates of the data;
+- a period that **begins before the first image**, or ends (or even begins) after the last image of data that ended
+  in that copy, is computed with a warning that those days have no data (Earth Engine may have added images since the
+  copy, as it does every year with TerraClimate), e.g. for a series of the NDVI of Sentinel-2 from 2016 to 2026:
   *The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the
   period asked for begins on 2016-01-01, so its first 15 months have no data.*
   Each tool shows it: in the answer (`warnings`) and as a Python warning, as an R warning, in a `WARNING:` line of the

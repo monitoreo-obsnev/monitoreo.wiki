@@ -1011,11 +1011,11 @@ empieza en junio de 2015; y algunas colecciones terminaron (`MODIS/MOD09GA_006_N
 del [catálogo de datos de Earth Engine](https://developers.google.com/earth-engine/datasets) que guarda MonitorEO (se
 actualiza en cada versión):
 
-- un periodo **sin ninguna imagen** de los datos (antes de la primera, después de la última de datos que terminaron,
-  entre Landsat 5 y Landsat 8, de mayo de 2012 a marzo de 2013, o después de hoy) es un error que dice las fechas de
-  los datos;
-- un periodo que **empieza antes de la primera imagen**, o termina después de la última de datos que terminaron, se
-  calcula con un aviso de que esos días no tienen datos; p. ej., para una serie del NDVI de Sentinel-2 de 2016 a 2026
+- un periodo **sin ninguna imagen** de los datos (antes de la primera, entre Landsat 5 y Landsat 8, de mayo de 2012 a
+  marzo de 2013, o después de hoy) es un error que dice las fechas de los datos;
+- un periodo que **empieza antes de la primera imagen**, o termina (o incluso empieza) después de la última de datos
+  que terminaron en esa copia, se calcula con un aviso de que esos días no tienen datos (Earth Engine puede haber
+  añadido imágenes después de la copia, como hace cada año con TerraClimate); p. ej., para una serie del NDVI de Sentinel-2 de 2016 a 2026
   (los textos de las herramientas están en inglés):
   *The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the
   period asked for begins on 2016-01-01, so its first 15 months have no data.*
