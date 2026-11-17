@@ -70,6 +70,15 @@ measures and the water filter removes the water of the NDWI, Chl-a and NDCI. Swi
 or `{'water': False}` (`'auto'` switches it off only for the variables that measure it). The QGIS plugin and the Earth
 Engine app switch it off by themselves when you choose the variable ([Concepts](Concepts#per-pixel-filters)).
 
+**"The images of ... start on 2017-03-28: the period asked for ... has no data" (or "... so its first 15 months have no
+data").** The period begins before the first image of the data (or ends after the last one of data that ended): if it
+ends before the first image (or falls between Landsat 5 and Landsat 8, or begins after today), nothing is computed; if
+it begins after the last image of data that ended, it is computed with a warning, as Earth Engine may have added images
+since; with some, those days have no data, and the series starts later than the period. The Sentinel-2 of MonitorEO is
+its surface reflectance (Level-2A), from 28-3-2017: for earlier years, Landsat (from 1984) or MODIS (from 2000). The
+message gives the dates of the data, and so does `describe_variable` (`data_dates`; see
+[Concepts](Concepts#the-dates-of-the-data)).
+
 **A month has a strange value.** Look at `n_images` and `n_pixels`: with a single image or few valid pixels (clouds,
 snow) the value is not very representative. A robust metric (`median`) or a longer step helps.
 

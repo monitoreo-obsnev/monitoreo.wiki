@@ -127,6 +127,16 @@ Options: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (in time:
 of variation in %, see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)), `--scale` (pixel in
 metres), `--csv` and `--png`.
 
+If the period begins before the first image of the data, or ends after the last one of data that ended, the command says
+so in a `WARNING:` line before computing (a period that ends before the first image, falls between Landsat 5 and Landsat
+8 or begins after today is an error), and the chart says which data its values come from, in a line *Data: ...* under it
+(see [Concepts](Concepts#the-dates-of-the-data)). `monitoreo info NDVI --sensor Sentinel-2` gives the dates of its
+images (`data_dates`) and its data (`data_source`):
+
+```
+WARNING: The images of COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR)) start on 2017-03-28: the period asked for begins on 2016-01-01, so its first 15 months have no data.
+```
+
 With `--doy`, the chart has a line per year over the days of the year:
 
 ```bash

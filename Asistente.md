@@ -512,6 +512,14 @@ se descargan con píxeles más grandes (pídelo: *"a 100
 m"*) o se exportan a Google Drive. Revisa **How it is computed** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 
+**How it is computed** dice también de qué datos salen los valores (**Data source**: las colecciones de Earth Engine y
+su nivel de producto, p. ej. *COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2 MSI, Level-2A (SR))*, también bajo las
+gráficas). Si el periodo empieza antes de la primera imagen de los datos, o termina después de la última de datos que
+terminaron, un aviso (⚠) bajo el resultado (o bajo el aviso de una exportación a Google Drive) dice qué días no tienen
+datos, y el modelo te lo cuenta (**Warnings** en **How it is computed**); un periodo que termina antes de la primera
+imagen, cae entre Landsat 5 y Landsat 8 o empieza después de hoy es un error con las fechas de los datos (ver
+[Conceptos](Conceptos#las-fechas-de-los-datos)).
+
 ### Mapas
 
 Los mapas que sirve Earth Engine se ven en grande arriba de los resultados, con zoom y desplazamiento: el de un mapa
@@ -529,16 +537,17 @@ Encima del mapa está su título completo: el nombre entero de la variable, el s
 área (por ejemplo, *Map of Normalized Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 ·
 Doñana (Parque Nacional)*).
 
-En **Date** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie
-(mensual: cada mes; anual: cada año, o cada verano si se pidió una temporada) o, en un mapa de varios años, cada año.
+En **Date** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie (mensual:
+cada mes; anual: cada año, o cada verano si se pidió una temporada) o, en un mapa de varios años, cada año, solo los que
+tienen imágenes de los datos (la reflectancia de superficie de Sentinel-2, desde marzo de 2017; ninguno después de hoy).
 El primero de la lista es el del resultado: el **valor interanual** si se pidió (por ejemplo, la media de las medianas
 anuales), todo el periodo o su último año. Cada fecha se prepara en Earth Engine al elegirla (unos segundos) y usa la
-misma escala de colores que el mapa del resultado, para poder compararlas. El valor de un píxel es el de la fecha que
-se ve, y **Add this view to the report** guarda esa fecha. En una tendencia de cada mes (o de cada 16 días), en
-**Part of the year** se elige la **tendencia anual** (la de los valores de cada año, la primera) o la de **cada mes**.
-En los mapas de tendencia, la casilla **Significant pixels only (p < 0.05)** deja solo los píxeles cuya tendencia
-es significativa según la prueba de Mann-Kendall; se mantiene al cambiar de mes y se puede desmarcar en cualquier
-momento. La vista que se añade al informe es la que se ve, con la casilla marcada o no.
+misma escala de colores que el mapa del resultado, para poder compararlas. El valor de un píxel es el de la fecha que se
+ve, y **Add this view to the report** guarda esa fecha. En una tendencia de cada mes (o de cada 16 días), en **Part of
+the year** se elige la **tendencia anual** (la de los valores de cada año, la primera) o la de **cada mes**. En los
+mapas de tendencia, la casilla **Significant pixels only (p < 0.05)** deja solo los píxeles cuya tendencia es
+significativa según la prueba de Mann-Kendall; se mantiene al cambiar de mes y se puede desmarcar en cualquier momento.
+La vista que se añade al informe es la que se ve, con la casilla marcada o no.
 
 También se elige:
 

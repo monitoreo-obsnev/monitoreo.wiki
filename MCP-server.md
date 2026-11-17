@@ -260,6 +260,12 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 - Long series over large areas take minutes: ask for a monthly or annual step, or for the export to Google Drive.
 - Ask for the CSV to check the data and to use them in other programs.
 - If a value stands out, ask how many valid images and pixels it has (`n_images`, `n_pixels`).
+- The results say which data their values come from (`data_source`, e.g. *COPERNICUS/S2_SR_HARMONIZED (Harmonized
+  Sentinel-2 MSI, Level-2A (SR))*, also under the charts) and, if the period begins before the first image of the data
+  or ends after the last one of data that ended, `warnings`, which the model tells you (those of a condition of `where`
+  begin with «where, the condition on ...»); a period that ends before the first image, falls between Landsat 5 and
+  Landsat 8 or begins after today is an error with the dates of the data. `describe_variable` gives them (`data_dates`;
+  see [Concepts](Concepts#the-dates-of-the-data)).
 - The per-pixel filters are on by default. For the NDSI ask it not to remove snow, and for the NDWI, not to remove
   water (see [Concepts](Concepts#per-pixel-filters)).
 - Ask "how many EECUs do I have left this month?" to see which part of your computing EECUs you have spent. With the
