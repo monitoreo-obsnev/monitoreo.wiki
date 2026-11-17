@@ -286,7 +286,7 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 - **En MonitorEO**: el producto MOD16 de MODIS (500 m, sumas de 8 días), que la estima con la ecuación de
   Penman-Monteith a partir de datos de MODIS y meteorológicos ([Mu et al., 2011](https://doi.org/10.1016/j.rse.2011.02.019)):
   desde 2000 su versión con huecos rellenos, MOD16A2GF.061 ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2GF.061)),
-  que se hace una vez al año, hasta su última imagen (diciembre del año antepasado), y después el producto de 8 días
+  que se hace una vez al año, hasta su última imagen (diciembre del año pasado), y después el producto de 8 días
   MOD16A2.061 ([Running et al., 2021](https://doi.org/10.5067/MODIS/MOD16A2.061)), que en Earth Engine empieza en 2021.
   Hasta noviembre de 2026 MonitorEO usaba solo MOD16A2.061, así que no tenía ET ni LE antes de 2021.
 - **Cómo se lee**: cada valor es el total de 8 días; la media mensual de una serie es la media de esos totales, no el
