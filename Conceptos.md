@@ -43,8 +43,8 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023) | – |
 | `LSWI` | Índice de agua superficial terrestre | Sentinel-2, Landsat | – |
 | `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
-| `SCF` | Frecuencia de nieve | Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | % |
-| `SCD` | Días de nieve | Landsat, MODIS MOD10A1 y MYD10A1 | días |
+| `SCF` | Frecuencia de nieve | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 y MYD10A1 (500 m) | % |
+| `SCD` | Días de nieve | Landsat, Sentinel-2, MODIS MOD10A1 y MYD10A1 | días |
 | `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
 | `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
@@ -239,11 +239,11 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
 
 ### SCF: frecuencia de nieve
 
-- **Qué mide**: con qué frecuencia hay nieve o hielo en cada píxel: de todas las veces que Landsat lo vio sin nubes en
-  el periodo, el porcentaje en que tenía nieve, de 0 a 100 %. Un píxel visto sin nubes 25 veces en una temporada, 6 de
+- **Qué mide**: con qué frecuencia hay nieve o hielo en cada píxel: de todas las veces que el satélite lo vio sin nubes
+  en el periodo, el porcentaje en que tenía nieve, de 0 a 100 %. Un píxel visto sin nubes 25 veces en una temporada, 6 de
   ellas con nieve, tiene una SCF del 24 %.
-- **En MonitorEO**: con Landsat (30 m; Landsat 5, 7 hasta mayo de 2003, 8 y 9) y con MODIS (500 m, más abajo). En
-  cada imagen de Landsat, cada píxel tiene nieve (100) o no (0):
+- **En MonitorEO**: con Landsat (30 m; Landsat 5, 7 hasta mayo de 2003, 8 y 9), con Sentinel-2 (20 m, desde 2017) y
+  con MODIS (500 m), estos dos más abajo. En cada imagen de Landsat, cada píxel tiene nieve (100) o no (0):
   - **Al sol**: nieve si NDSI ≥ 0,35, verde > 0,1 e infrarrojo cercano > 0,1 (reflectancia de superficie). Las dos
     últimas condiciones descartan superficies oscuras y agua, que también pueden dar un NDSI alto. Se quitan los píxeles
     que Landsat marca como agua.
@@ -262,6 +262,19 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
     NDSI ya viene del producto de la NASA ([Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P);
     [Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)). En la ZEC Sierra Nevada da la misma SCF por
     temporada que el estudio del OBSNEV con MODIS (0,04 puntos de diferencia media, 2008-09 a 2021-22).
+  - **Con Sentinel-2** (desde marzo de 2017, una imagen cada 5 días): las mismas reglas que Landsat con sus bandas
+    verde (B3), infrarrojo cercano (B8) y SWIR1 (B11, de 20 m, así que la SCF es de 20 m). Al sol, la reflectancia de
+    superficie (L2A); en la sombra del relieve, por encima de 1500 m, la TOA de la misma escena (Level-1C), con el sol
+    medio de cada escena. Las nubes, con Cloud Score+ (`cs_cdf` por debajo de 0,6; [Pasquarella et al.,
+    2023](https://doi.org/10.1109/CVPRW59228.2023.00206)), siempre, sea cual sea `quality`, y el agua con la clase 6 de
+    la SCL; solo las escenas con menos de un 80 % de nubes. Comprobado en la ZEC Sierra Nevada, temporadas 2017-18 a
+    2025-26 ([Gascoin et al., 2019](https://doi.org/10.5194/essd-11-493-2019), con Sentinel-2):
+    - los mismos días que Landsat (238 días): coinciden el 99,6 % de los píxeles al sol y el 95 % en la sombra (con la
+      reflectancia de superficie en la sombra, el 92,7 %: por eso la TOA);
+    - Cloud Score+ no toma la nieve por nube: marca como nube el 4 % de los píxeles con nieve sin nubes según MODIS a la
+      misma hora, y el 8 % de los sin nieve (la SCL, el 7 % y el 10 %);
+    - por temporada, su SCF queda a +0,2 puntos de media de la de Landsat y a −0,4 de la de MODIS Terra; cada píxel
+      tiene unas 35 a 41 observaciones sin nubes por temporada (Landsat, de 10 a 24).
 
   La SCF de un píxel es la **media** de sus imágenes, así que su métrica es siempre la media (`metric='mean'`), también
   en los mapas, cuya métrica por defecto es la mediana: las demás métricas dan un error, y QGIS y la app de Earth Engine
@@ -290,8 +303,8 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 
 - **Qué mide**: cuántos días tuvo nieve o hielo cada píxel en una temporada, un año o un mes, de 0 a los días del
   periodo: la frecuencia de nieve (SCF) pasada a días, lo que la literatura llama persistencia de la nieve.
-- **En MonitorEO**: con Landsat (30 m, desde 1984) y con MODIS Terra (MOD10A1, desde 2000) y Aqua (MYD10A1, desde julio
-  de 2002), de 500 m. Sale de las mismas imágenes que la SCF de su sensor (nieve = 100, sin nieve = 0, con sus reglas y
+- **En MonitorEO**: con Landsat (30 m, desde 1984), con Sentinel-2 (20 m, desde 2017) y con MODIS Terra (MOD10A1,
+  desde 2000) y Aqua (MYD10A1, desde julio de 2002), de 500 m. Sale de las mismas imágenes que la SCF de su sensor (nieve = 100, sin nieve = 0, con sus reglas y
   sus filtros fijos), mes a mes:
 
   días = suma de los meses de (SCF del mes / 100 × días de ese mes en el periodo)
@@ -307,15 +320,18 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 - **Cuidado**:
   - Es una **estimación**: con Landsat hay una imagen cada 8 a 16 días, menos con nubes, y los días salen de las que
     hay. Mira `n_images`: con pocas imágenes el valor es poco fiable (p. ej. la temporada 2011-12 tiene 2, porque
-    MonitorEO no usa Landsat 7 después de mayo de 2003 y Landsat 8 empieza en 2013). MODIS, con una imagen al día, sigue
-    mejor los días, pero con píxeles de 500 m.
+    MonitorEO no usa Landsat 7 después de mayo de 2003 y Landsat 8 empieza en 2013). Sentinel-2, con una imagen cada 5
+    días desde 2017, los sigue mejor que Landsat, y MODIS, con una imagen al día, mejor aún, pero con píxeles de 500 m.
   - Comprobado en la ZEC Sierra Nevada (temporadas 2008-09 a 2021-22): la SCF de MODIS coincide con la del estudio del
     OBSNEV (0,04 puntos de diferencia media), y los días de Landsat y de MODIS siguen a la SCF × los días de la
-    temporada, algo por encima cuando los meses de más nieve son los más nublados.
-  - Los mismos avisos que la SCF de su sensor: umbrales fijados en Sierra Nevada y, en Landsat, la sombra con el SRTM.
+    temporada, algo por encima cuando los meses de más nieve son los más nublados. En las temporadas 2017-18 a 2025-26,
+    los días de Sentinel-2 siguen a los de MODIS Terra (correlación de 0,95 entre temporadas; Landsat, 0,89), unos 2
+    días por debajo de media.
+  - Los mismos avisos que la SCF de su sensor: umbrales fijados en Sierra Nevada y, en Landsat y Sentinel-2, la sombra
+    con el SRTM.
 - **Referencias**: [Macander et al. (2015)](https://doi.org/10.1016/j.rse.2015.02.028), con Landsat;
   [Hammond et al. (2018)](https://doi.org/10.1002/joc.5674) y [Gascoin et al. (2015)](https://doi.org/10.5194/hess-19-2337-2015),
-  con MODIS.
+  con MODIS; [Gascoin et al. (2019)](https://doi.org/10.5194/essd-11-493-2019), con Sentinel-2.
 
 ```python
 # días de nieve de cada temporada (octubre a mayo) en el Parque Nacional de Sierra Nevada, con MODIS
@@ -324,6 +340,8 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2000-10-01', '2025-05-31', 
 # mapa de la media de días de nieve por temporada, con Landsat
 mo.map_layer({'wdpa_id': 389011}, 'SCD', 'Landsat', '2013-10-01', '2025-05-31', metric='days',
              season=['10-01', '05-31'])
+# días de nieve de cada mes de la temporada 2021-22, con Sentinel-2
+mo.time_series({'wdpa_id': 389011}, 'SCD', 'Sentinel-2', '2021-10-01', '2022-05-31', step='monthly', metric='days')
 ```
 
 ### ET y LE: evapotranspiración y calor latente
