@@ -204,6 +204,8 @@ mo.time_series(sn, 'NDSI', 'Modis', '2022-10-01', '2023-06-30', step='16-day',
                quality={'snow': False})                                             # la nieve no se quita
 mo.time_series(sn, 'SCF', 'Landsat', '1990-10-01', '2023-05-31', step='annual',
                season=['10-01', '05-31'])                      # frecuencia de nieve de cada temporada (con la media)
+mo.time_series(sn, 'SCD', 'Modis', '2000-10-01', '2023-05-31', step='annual', metric='days',
+               season=['10-01', '05-31'])                      # días de nieve de cada temporada (con la métrica days)
 mo.time_series(punto, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', step='daily')  # cada imagen
 ```
 

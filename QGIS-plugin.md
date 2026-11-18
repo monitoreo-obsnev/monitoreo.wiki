@@ -144,7 +144,7 @@ more ([Concepts](Concepts#land-cover-mask)).
   several years).
 - **Remove pixels with**: clouds, water, snow and aerosols, checked by default. Choosing a variable unchecks and greys out
   the filter of what it measures: **snow** with the NDSI, **water** with the NDWI, the Chl-a and the NDCI, and
-  **aerosols** with the ARSL; choosing another variable brings back the ones you had. With the snow cover frequency (SCF) they are fixed: greyed out,
+  **aerosols** with the ARSL; choosing another variable brings back the ones you had. With the snow cover frequency (SCF) and the snow cover days (SCD) they are fixed: greyed out,
   with **clouds** and **water** checked, and choosing another variable brings back the ones you had. The last box removes the Sentinel-2 clouds with Cloud Score+;
   unchecked, with the Sentinel-2 scene classification (SCL).
 

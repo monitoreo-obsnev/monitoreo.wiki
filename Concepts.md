@@ -15,7 +15,7 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 |---|---|
 | Vegetation | NDVI, EVI, LAI |
 | Water | NDWI, LSWI, Chl-a, NDCI |
-| Snow | NDSI, SCF |
+| Snow | NDSI, SCF, SCD |
 | Fire | NBR, RBR, RdNBR, and the burn severity |
 | Energy and temperature | LST, ALBEDO, ET, LE |
 | Atmosphere | ARSL, CF |
@@ -40,7 +40,8 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023) | – |
 | `LSWI` | Land surface water index | Sentinel-2, Landsat | – |
 | `NDSI` | Normalized difference snow index | Sentinel-2, Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
-| `SCF` | Snow cover frequency | Landsat | % |
+| `SCF` | Snow cover frequency | Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | % |
+| `SCD` | Snow cover days | Landsat, MODIS MOD10A1 and MYD10A1 | days |
 | `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
 | `LE` | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
@@ -256,8 +257,8 @@ There are two indices with this name, and MonitorEO uses one or the other depend
 - **What it measures**: how often there is snow or ice on each pixel: of all the times Landsat saw it without clouds in
   the period, the percentage in which it had snow, from 0 to 100 %. A pixel seen without clouds 25 times in a season, 6
   of them with snow, has an SCF of 24 %.
-- **In MonitorEO**: only with Landsat (30 m; Landsat 5, 7 until May 2003, 8 and 9). In each image, each pixel has snow
-  (100) or not (0):
+- **In MonitorEO**: with Landsat (30 m; Landsat 5, 7 until May 2003, 8 and 9) and with MODIS (500 m, below). In each
+  image of Landsat, each pixel has snow (100) or not (0):
   - **In the sun**: snow if NDSI ≥ 0.35, green > 0.1 and NIR > 0.1 (surface reflectance). The last two discard dark
     surfaces and water, which can also give a high NDSI. The pixels that Landsat flags as water are removed.
   - **In the shadow of the relief**: in winter the sun is low and the steep north slopes are in shadow. Snow in shadow
@@ -269,6 +270,12 @@ There are two indices with this name, and MonitorEO uses one or the other depend
     it marks shadow, not water.
   - **Clouds**: the pixels flagged as cloud or with a medium or high cloud confidence (bits 3 and 9 of `QA_PIXEL`) are
     removed; cloud shadows are kept. Only scenes with less than 80 % of clouds are used.
+  - **With MODIS** (Terra MOD10A1 since 2000, Aqua MYD10A1 since July 2002; 500 m, an image a day), from the daily snow
+    product: snow if `NDSI_Snow_Cover` ≥ 35 (an NDSI of 0.35, the same threshold) and no snow from 0 to 34; clouds,
+    water, night and the other fill values (200 to 255) have no data. It has no rule of the shadow: its NDSI comes from
+    the NASA product ([Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P);
+    [Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)). In the ZEC Sierra Nevada it gives the same SCF per
+    season as the study of the OBSNEV with MODIS (0.04 points of mean difference, 2008-09 to 2021-22).
 
   The SCF of a pixel is the **mean** of its images, so its metric is always the mean (`metric='mean'`), also in maps,
   whose default is the median: the other metrics give an error, and QGIS and the Earth Engine app set it themselves.
@@ -291,6 +298,47 @@ There are two indices with this name, and MonitorEO uses one or the other depend
 # SCF of each snow season (October to May) in the Sierra Nevada National Park
 mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31', step='annual', metric='mean',
                season=['10-01', '05-31'])
+```
+
+### SCD: snow cover days
+
+- **What it measures**: how many days each pixel had snow or ice in a season, a year or a month, from 0 to the days of
+  the period: the snow cover frequency (SCF) turned into days, what the literature calls snow persistence.
+- **In MonitorEO**: with Landsat (30 m, since 1984) and with MODIS Terra (MOD10A1, since 2000) and Aqua (MYD10A1, since
+  July 2002), of 500 m. It comes from the same images as the SCF of its sensor (snow = 100, no snow = 0, with its rules
+  and its fixed filters), month by month:
+
+  days = sum over the months of (SCF of the month / 100 × days of that month in the period)
+
+  A month without any clear image on a pixel takes the SCF of the other months (their mean, weighted by their days), so
+  the result is the SCF weighted by months × the days of the period; if every month has images, it is the sum above. Its
+  metric is always `days` (`metric='days'`), also in maps; between years (`interannual`) and over the region, any. QGIS
+  and the Earth Engine app set it themselves.
+- **How to read it**: with the annual step and the season `['10-01', '05-31']`, the snow cover days of each season (it
+  counts in the year in which it starts); with the monthly step, those of each month. In a map of the whole period
+  (`temporal='period'`), with a season, the mean days of each season; without a season, of each 12 months from the first
+  day: a period of a year or less gives its days, and one of several years, the mean per year. Trends give days per year.
+- **Beware**:
+  - It is an **estimate**: with Landsat there is an image every 8 to 16 days, fewer with clouds, and the days come from
+    those there are. Look at `n_images`: with few images the value is unreliable (e.g. the season 2011-12 has 2, because
+    MonitorEO does not use Landsat 7 after May 2003 and Landsat 8 starts in 2013). MODIS, with an image a day, follows
+    the days better, but with 500 m pixels.
+  - Checked in the ZEC Sierra Nevada (seasons 2008-09 to 2021-22): the SCF of MODIS matches that of the study of the
+    OBSNEV (0.04 points of mean difference), and the days of Landsat and MODIS follow the SCF × the days of the season,
+    somewhat above when the snowiest months are the cloudiest.
+  - The same warnings as the SCF of its sensor: thresholds set in Sierra Nevada and, with Landsat, the shadow with the
+    SRTM.
+- **References**: [Macander et al. (2015)](https://doi.org/10.1016/j.rse.2015.02.028), with Landsat;
+  [Hammond et al. (2018)](https://doi.org/10.1002/joc.5674) and [Gascoin et al. (2015)](https://doi.org/10.5194/hess-19-2337-2015),
+  with MODIS.
+
+```python
+# snow cover days of each season (October to May) in the Sierra Nevada National Park, with MODIS
+mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2000-10-01', '2025-05-31', step='annual', metric='days',
+               season=['10-01', '05-31'])
+# map of the mean snow cover days per season, with Landsat
+mo.map_layer({'wdpa_id': 389011}, 'SCD', 'Landsat', '2013-10-01', '2025-05-31', metric='days',
+             season=['10-01', '05-31'])
 ```
 
 ### ET and LE: evapotranspiration and latent heat
@@ -1133,7 +1181,7 @@ and `BIOME`): `mean`, `median`, `min`,
 `p95`, `p2.5`...); as a metric, also `sum`, `count` and `mode`. Each row of the time series also carries `n_images`, the
 images of that step, and `n_pixels`, the valid pixels that went into the value: a value with few pixels (almost all
 cloudy) is unreliable. The snow cover frequency (SCF) and the cloud frequency (CF) only have the mean of their images
-as the metric, but any statistic over the region and between years; the fixed layers (elevation, slope, TWI,
+as the metric, and the snow cover days (SCD) the metric `days`, but any statistic over the region and between years; the fixed layers (elevation, slope, TWI,
 WorldClim) have no images nor metric, only the statistics of their map over the region (`region_stats`). The
 categorical layers (`ECOREGION`, `BIOME`) have class codes: their statistic over the region is the majority class
 (`mode`) or the number of pixels (`count`), and the area of each class is given by `area_by_class`
@@ -1225,7 +1273,7 @@ designations) stay apart: the second one is `Sierra Nevada (2)`, as in the resul
 second variable of the catalog on the **right axis**: e.g. the NDSI and the NDVI, to see when the snow goes and the
 vegetation greens. It is computed exactly as the first one: the same region, period, season, step, metric, statistic,
 pixel filters (`quality`), conditions of the study area (`where`) and rule for the pixel size (each variable with its
-own pixel: `scale_m` in the CSV), with the rules of its catalog entry (the SCF and the CF only take the metric `mean`).
+own pixel: `scale_m` in the CSV), with the rules of its catalog entry (the SCF and the CF only take the metric `mean`, and the snow cover days, SCD, the metric `days`).
 It is a variable of the catalog with dates: not a fixed layer, nor data of Earth Engine by its ID (the first variable
 can be one). With `other_variable` and no `interannual`, the metric between the years is the median. In the chart the
 first variable is the blue line, on the left axis, and the other one the red line, on the right axis, each axis label
@@ -1424,7 +1472,8 @@ mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31',
   [land cover mask](#land-cover-mask); otherwise, the class of the pixel. Where the layer has no data (the sea), the
   pixel is left out.
 - A **variable with dates** is aggregated over the period of the result (its `start`, `end` and `season`) with the
-  `metric` of the condition (by default `mean`; the CF and the SCF only take the mean), and optionally `temporal` and
+  `metric` of the condition (by default `mean`; the CF and the SCF only take the mean, and the snow cover days the
+  metric `days`), and optionally `temporal` and
   `interannual` (the mean of the annual totals: `'metric': 'sum', 'temporal': 'annual'`) and `quality`. With
   `'period': [start, end]` it takes its own period instead, e.g. the climate of 1991-2020; a fixed layer filtered by a
   variable with dates needs it.

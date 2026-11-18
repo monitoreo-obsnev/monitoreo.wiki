@@ -64,7 +64,7 @@ De arriba abajo:
 - **Period (YYYY-MM-DD)**, con dos casillas: **Only this season of each year (MM-DD)** y **Compare with another
   period**.
 - **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que
-  quitan lo que mide (agua con el NDWI, nieve con el NDSI). Con la frecuencia de nieve (SCF) son fijos: salen todos
+  quitan lo que mide (agua con el NDWI, nieve con el NDSI). Con la frecuencia de nieve (SCF) y los días de nieve (SCD) son fijos: salen todos
   en gris, con nubes y agua marcados.
 - **Only the pixels where** (solo los píxeles donde): con **a variable is between two values**, una variable y su
   mínimo y máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada, o `TWI · MERIT Hydro`

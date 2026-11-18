@@ -62,7 +62,7 @@ From top to bottom:
 - **Period (YYYY-MM-DD)**, with two boxes: **Only this season of each year (MM-DD)** and **Compare with another
   period**.
 - **Remove pixels with**: the filters for **clouds and shadows**, **water**, **snow** and **aerosols**. When you choose a variable, the ones that
-  remove what it measures are unchecked (water with the NDWI, snow with the NDSI). With the snow cover frequency (SCF)
+  remove what it measures are unchecked (water with the NDWI, snow with the NDSI). With the snow cover frequency (SCF) and the snow cover days (SCD)
   they are fixed: all of them greyed out, with clouds and water checked.
 - **Only the pixels where**: with **a variable is between two values**, a variable and its min and max (empty: no
   limit), e.g. `ELEVATION · Copernicus` between `1500` and nothing, or `TWI · MERIT Hydro` from `10` (the wet valley

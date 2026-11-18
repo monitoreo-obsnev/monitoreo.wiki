@@ -16,7 +16,7 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 |---|---|
 | Vegetación (Vegetation) | NDVI, EVI, LAI |
 | Agua (Water) | NDWI, LSWI, Chl-a, NDCI |
-| Nieve (Snow) | NDSI, SCF |
+| Nieve (Snow) | NDSI, SCF, SCD |
 | Incendios (Fire) | NBR, RBR, RdNBR y la severidad de un incendio |
 | Energía y temperatura (Energy and temperature) | LST, ALBEDO, ET, LE |
 | Atmósfera (Atmosphere) | ARSL, CF |
@@ -43,7 +43,8 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023) | – |
 | `LSWI` | Índice de agua superficial terrestre | Sentinel-2, Landsat | – |
 | `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
-| `SCF` | Frecuencia de nieve | Landsat | % |
+| `SCF` | Frecuencia de nieve | Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | % |
+| `SCD` | Días de nieve | Landsat, MODIS MOD10A1 y MYD10A1 | días |
 | `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
 | `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
@@ -258,8 +259,8 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
 - **Qué mide**: con qué frecuencia hay nieve o hielo en cada píxel: de todas las veces que Landsat lo vio sin nubes en
   el periodo, el porcentaje en que tenía nieve, de 0 a 100 %. Un píxel visto sin nubes 25 veces en una temporada, 6 de
   ellas con nieve, tiene una SCF del 24 %.
-- **En MonitorEO**: solo con Landsat (30 m; Landsat 5, 7 hasta mayo de 2003, 8 y 9). En cada imagen, cada píxel tiene
-  nieve (100) o no (0):
+- **En MonitorEO**: con Landsat (30 m; Landsat 5, 7 hasta mayo de 2003, 8 y 9) y con MODIS (500 m, más abajo). En
+  cada imagen de Landsat, cada píxel tiene nieve (100) o no (0):
   - **Al sol**: nieve si NDSI ≥ 0,35, verde > 0,1 e infrarrojo cercano > 0,1 (reflectancia de superficie). Las dos
     últimas condiciones descartan superficies oscuras y agua, que también pueden dar un NDSI alto. Se quitan los píxeles
     que Landsat marca como agua.
@@ -272,6 +273,12 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
     sombra no se hace caso de la marca de agua: allí marca sombra, no agua.
   - **Nubes**: se quitan los píxeles marcados como nube o con confianza de nube media o alta (bits 3 y 9 de
     `QA_PIXEL`); las sombras de las nubes no se quitan. Solo se usan las escenas con menos de un 80 % de nubes.
+  - **Con MODIS** (Terra MOD10A1 desde 2000, Aqua MYD10A1 desde julio de 2002; 500 m, una imagen al día), del producto
+    diario de nieve: nieve si `NDSI_Snow_Cover` ≥ 35 (un NDSI de 0,35, el mismo umbral) y sin nieve de 0 a 34; las
+    nubes, el agua, la noche y los demás valores de relleno (200 a 255) quedan sin dato. No tiene regla de sombra: su
+    NDSI ya viene del producto de la NASA ([Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P);
+    [Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)). En la ZEC Sierra Nevada da la misma SCF por
+    temporada que el estudio del OBSNEV con MODIS (0,04 puntos de diferencia media, 2008-09 a 2021-22).
 
   La SCF de un píxel es la **media** de sus imágenes, así que su métrica es siempre la media (`metric='mean'`), también
   en los mapas, cuya métrica por defecto es la mediana: las demás métricas dan un error, y QGIS y la app de Earth Engine
@@ -294,6 +301,46 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
 # SCF de cada temporada de nieve (octubre a mayo) en el Parque Nacional de Sierra Nevada
 mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31', step='annual', metric='mean',
                season=['10-01', '05-31'])
+```
+
+### SCD: días de nieve
+
+- **Qué mide**: cuántos días tuvo nieve o hielo cada píxel en una temporada, un año o un mes, de 0 a los días del
+  periodo: la frecuencia de nieve (SCF) pasada a días, lo que la literatura llama persistencia de la nieve.
+- **En MonitorEO**: con Landsat (30 m, desde 1984) y con MODIS Terra (MOD10A1, desde 2000) y Aqua (MYD10A1, desde julio
+  de 2002), de 500 m. Sale de las mismas imágenes que la SCF de su sensor (nieve = 100, sin nieve = 0, con sus reglas y
+  sus filtros fijos), mes a mes:
+
+  días = suma de los meses de (SCF del mes / 100 × días de ese mes en el periodo)
+
+  Un mes sin ninguna imagen sin nubes en un píxel toma la SCF de los demás meses (su media, ponderada por sus días), así
+  que el resultado es la SCF ponderada por meses × los días del periodo; si todos los meses tienen imágenes, es la suma
+  de arriba. Su métrica es siempre `days` (`metric='days'`), también en los mapas; entre años (`interannual`) y sobre la
+  región, cualquiera. QGIS y la app de Earth Engine la ponen solos.
+- **Cómo se lee**: con el paso anual y la temporada `['10-01', '05-31']`, los días de nieve de cada temporada (cuenta en
+  el año en que empieza); con el paso mensual, los de cada mes. En un mapa de todo el periodo (`temporal='period'`), con
+  temporada, la media de los días de cada temporada; sin temporada, la de cada 12 meses desde el primer día: un periodo
+  de un año o menos da sus días, y uno de varios años, la media por año. Las tendencias dan días por año.
+- **Cuidado**:
+  - Es una **estimación**: con Landsat hay una imagen cada 8 a 16 días, menos con nubes, y los días salen de las que
+    hay. Mira `n_images`: con pocas imágenes el valor es poco fiable (p. ej. la temporada 2011-12 tiene 2, porque
+    MonitorEO no usa Landsat 7 después de mayo de 2003 y Landsat 8 empieza en 2013). MODIS, con una imagen al día, sigue
+    mejor los días, pero con píxeles de 500 m.
+  - Comprobado en la ZEC Sierra Nevada (temporadas 2008-09 a 2021-22): la SCF de MODIS coincide con la del estudio del
+    OBSNEV (0,04 puntos de diferencia media), y los días de Landsat y de MODIS siguen a la SCF × los días de la
+    temporada, algo por encima cuando los meses de más nieve son los más nublados.
+  - Los mismos avisos que la SCF de su sensor: umbrales fijados en Sierra Nevada y, en Landsat, la sombra con el SRTM.
+- **Referencias**: [Macander et al. (2015)](https://doi.org/10.1016/j.rse.2015.02.028), con Landsat;
+  [Hammond et al. (2018)](https://doi.org/10.1002/joc.5674) y [Gascoin et al. (2015)](https://doi.org/10.5194/hess-19-2337-2015),
+  con MODIS.
+
+```python
+# días de nieve de cada temporada (octubre a mayo) en el Parque Nacional de Sierra Nevada, con MODIS
+mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2000-10-01', '2025-05-31', step='annual', metric='days',
+               season=['10-01', '05-31'])
+# mapa de la media de días de nieve por temporada, con Landsat
+mo.map_layer({'wdpa_id': 389011}, 'SCD', 'Landsat', '2013-10-01', '2025-05-31', metric='days',
+             season=['10-01', '05-31'])
 ```
 
 ### ET y LE: evapotranspiración y calor latente
@@ -1147,7 +1194,7 @@ Métricas y estadísticos, para **cualquier variable continua** del catálogo (t
 `p25`, `p75`, `p95`, `p2.5`...); como métrica, también `sum`, `count` y `mode`. Cada fila de la serie lleva además
 `n_images`, las imágenes de ese paso, y `n_pixels`, los píxeles válidos que entraron en el valor: un valor con pocos
 píxeles (casi todo nublado) es poco fiable. La frecuencia de nieve (SCF) y la de nubes (CF) solo tienen la media de sus
-imágenes como métrica, pero cualquier estadístico sobre la región y entre años; las capas fijas (elevación, pendiente,
+imágenes como métrica, y los días de nieve (SCD) la métrica `days`, pero cualquier estadístico sobre la región y entre años; las capas fijas (elevación, pendiente,
 TWI, WorldClim) no tienen imágenes ni métrica, solo los estadísticos de su mapa en la región (`region_stats`). Las capas
 categóricas (`ECOREGION`, `BIOME`) tienen códigos de clases: su estadístico sobre la región es la clase mayoritaria
 (`mode`) o el número de píxeles (`count`), y la superficie de cada clase la da `area_by_class`
@@ -1243,7 +1290,7 @@ segunda variable del catálogo en el **eje derecho**: p. ej. el NDSI y el NDVI, 
 reverdece la vegetación. Se calcula exactamente como la primera: la misma región, periodo, temporada, paso, métrica,
 estadístico, filtros por píxel (`quality`), condiciones del área de estudio (`where`) y regla del tamaño del píxel (cada
 variable con su propio píxel: `scale_m` en el CSV), con las reglas de su entrada del catálogo (la SCF y la CF solo
-admiten la métrica `mean`). Es una variable del catálogo con fechas: ni una capa fija, ni datos de Earth Engine por su
+admiten la métrica `mean`, y los días de nieve, SCD, la métrica `days`). Es una variable del catálogo con fechas: ni una capa fija, ni datos de Earth Engine por su
 ID (la primera variable sí puede serlo). Con `other_variable` y sin `interannual`, la métrica entre años es la mediana.
 En el gráfico la primera variable es la línea azul, en el eje izquierdo, y la otra la línea roja, en el eje derecho,
 cada título de eje del color de su línea, con los dos nombres en la leyenda.
@@ -1446,7 +1493,7 @@ mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31',
   en la [máscara de usos del suelo](#máscara-de-usos-del-suelo); si no, la clase del píxel. Donde la capa no tiene
   datos (el mar), el píxel queda fuera.
 - Una **variable con fechas** se agrega en el periodo del resultado (su `start`, `end` y `season`) con la `metric` de
-  la condición (por defecto `mean`; la CF y la SCF solo admiten la media) y, si se quiere, `temporal` e `interannual`
+  la condición (por defecto `mean`; la CF y la SCF solo admiten la media, y los días de nieve la métrica `days`) y, si se quiere, `temporal` e `interannual`
   (la media de los totales anuales: `'metric': 'sum', 'temporal': 'annual'`) y `quality`. Con
   `'period': [inicio, fin]` usa su propio periodo, por ejemplo el clima de 1991-2020; una capa fija filtrada por una
   variable con fechas lo necesita.
