@@ -180,8 +180,26 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B8 (near infrared), 
   - **MODIS** (Aqua and Terra, NASA's L3SMI product, 4.6 km pixel): NASA's standard ocean colour algorithm, which
     combines band ratios ([O'Reilly et al., 1998](https://doi.org/10.1029/98JC02160)) with an index for waters poor in
     chlorophyll ([Hu et al., 2012](https://doi.org/10.1029/2011JC007395)).
-  - **Sentinel-2**: an empirical formula with B8, B3 and B4 **calibrated only in Sierra Nevada**, with samples of five of
-    its lakes ([Llodrà-Llabrés et al., 2026](https://doi.org/10.1029/2026WR043523)): elsewhere its values are not reliable.
+  - **Sentinel-2**: the model of bands of Table 3b of [Llodrà-Llabrés et al. (2026)](https://doi.org/10.1029/2026WR043523),
+    **calibrated only in the small high-mountain lakes of Sierra Nevada** (oligo-mesotrophic: 0.03 to 4.5 mg/m³ in its
+    56 samples of 2020, 2021 and 2023):
+    `1.0702 − 0.5751·z(B12) + 1.9729·z(B4) − 1.1902·z(B8)`, where z is the surface reflectance of each band
+    standardized with the mean and standard deviation of the samples (the constants of the formula, which give exactly
+    the coefficients of the article with [its data](https://www.hydroshare.org/resource/36d2115b22c144d4ab3f08d3e21245a8)).
+    It is only valid on the water of those lakes, best 40-60 m from the shore and worse closer than about 20 m: over
+    land, other waters (reservoirs, coastal lagoons) or the shore its values, even negative, are not chlorophyll. Nor is
+    it valid on water altered by Saharan dust: the article left out its samples of 2022, of an extreme dust deposition,
+    and on them, in the same lakes, the model gives 0.4 to 17.8 mg/m³ (half above 4) where 0.02 to 2.8 were measured.
+    Values above about 4.5 mg/m³, the highest of its samples, are outside its calibration.
+  - The model was calibrated with images corrected with 6SV and MonitorEO uses the Sen2Cor reflectance
+    (COPERNICUS/S2_SR_HARMONIZED). In lakes, Sen2Cor has done better than ELM
+    ([Llodrà-Llabrés et al., 2023](https://doi.org/10.1016/j.jag.2023.103605)), but it has not been compared with 6SV in
+    these lakes. As each band is divided by a standard deviation of only about 0.015, a difference of 0.01 of reflectance
+    changes the result by about +1.3 mg/m³ in B4, −0.8 in B8 and −0.4 in B12 (the standard deviation of the chlorophyll
+    of the samples is 1.1 mg/m³).
+  - Up to version 0.3.57 of the package the Chl-a of Sentinel-2 was the model of B8, B3 and B4 of a draft of the article
+    without that standardization: it gave about 1.07 mg/m³ everywhere, and those values are not comparable with those of
+    now.
 - **Beware**: the MODIS product is meant for the sea: on turbid coasts, reservoirs and lakes its values are unreliable,
   and with a 4.6 km pixel it is only valid for very large water bodies. Turn off the water filter (`{'water': False}` or
   `'auto'`).

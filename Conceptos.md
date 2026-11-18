@@ -183,8 +183,25 @@ que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las 
   - **MODIS** (Aqua y Terra, producto L3SMI de la NASA, 4,6 km de píxel): el algoritmo estándar de color del océano de
     la NASA, que combina cocientes de bandas ([O'Reilly et al., 1998](https://doi.org/10.1029/98JC02160)) con un índice
     para aguas pobres en clorofila ([Hu et al., 2012](https://doi.org/10.1029/2011JC007395)).
-  - **Sentinel-2**: una fórmula empírica con B8, B3 y B4 **calibrada solo en Sierra Nevada**, con muestras de cinco de
-    sus lagunas ([Llodrà-Llabrés et al., 2026](https://doi.org/10.1029/2026WR043523)): fuera de allí sus valores no son fiables.
+  - **Sentinel-2**: el modelo de bandas de la tabla 3b de [Llodrà-Llabrés et al. (2026)](https://doi.org/10.1029/2026WR043523),
+    **calibrado solo en las pequeñas lagunas de alta montaña de Sierra Nevada** (oligo-mesotróficas: de 0,03 a 4,5 mg/m³
+    en sus 56 muestras de 2020, 2021 y 2023):
+    `1,0702 − 0,5751·z(B12) + 1,9729·z(B4) − 1,1902·z(B8)`, donde z es la reflectancia de la superficie de cada banda
+    estandarizada con la media y la desviación típica de las muestras (las constantes de la fórmula, que dan exactamente
+    los coeficientes del artículo con [sus datos](https://www.hydroshare.org/resource/36d2115b22c144d4ab3f08d3e21245a8)).
+    Solo vale sobre el agua de esas lagunas, mejor a 40-60 m de la orilla y peor a menos de unos 20 m: sobre tierra, otras
+    aguas (embalses, lagunas costeras) o la orilla sus valores, incluso negativos, no son clorofila. Tampoco vale en agua
+    alterada por polvo sahariano: el artículo dejó fuera sus muestras de 2022, de una deposición extrema de polvo, y en
+    ellas, en las mismas lagunas, el modelo da de 0,4 a 17,8 mg/m³ (la mitad por encima de 4) donde se midieron de 0,02 a
+    2,8. Los valores por encima de unos 4,5 mg/m³, el máximo de sus muestras, quedan fuera de su calibración.
+  - El modelo se calibró con imágenes corregidas con 6SV y MonitorEO usa la reflectancia de Sen2Cor
+    (COPERNICUS/S2_SR_HARMONIZED). En lagos, Sen2Cor ha funcionado mejor que ELM
+    ([Llodrà-Llabrés et al., 2023](https://doi.org/10.1016/j.jag.2023.103605)), pero no se ha comparado con 6SV en estas
+    lagunas. Como cada banda se divide por una desviación típica de solo unos 0,015, una diferencia de 0,01 de
+    reflectancia cambia el resultado en unos +1,3 mg/m³ en B4, −0,8 en B8 y −0,4 en B12 (la desviación típica de la
+    clorofila de las muestras es de 1,1 mg/m³).
+  - Hasta la versión 0.3.57 del paquete la Chl-a de Sentinel-2 era el modelo de B8, B3 y B4 de un borrador del artículo
+    sin esa estandarización: daba unos 1,07 mg/m³ en todas partes, y esos valores no son comparables con los de ahora.
 - **Cuidado**: el producto de MODIS está pensado para el mar: en costas turbias, embalses y lagos sus valores son poco
   fiables, y con 4,6 km de píxel solo vale para masas de agua muy grandes. Desactiva el filtro de agua
   (`{'water': False}` o `'auto'`).
