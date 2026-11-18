@@ -222,7 +222,9 @@ In **Time series**: **Step** `Monthly`, **Metric of each step** `Mean` (of the i
 
 A window opens with the chart, the table (with the images and valid pixels of each value) and the buttons
 **Save CSV…** and **Save chart…**. Each computed series stays in the **Series** list: choose one and click
-**Show** to open its window again.
+**Show** to open its window again. The snow cover days (SCD) are drawn with a bar per step; with **Step**
+`Daily (days with images)`, a bar and a row of the table per day with images: the share of its clear pixels with snow,
+from 0 to 1 day.
 
 Steps: `Monthly`, `Annual`, `16 days` or `Daily (days with images)`. With a layer of several polygons, there is one line
 per polygon.

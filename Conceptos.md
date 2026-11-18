@@ -334,6 +334,13 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
   el año en que empieza); con el paso mensual, los de cada mes. En un mapa de todo el periodo (`temporal='period'`), con
   temporada, la media de los días de cada temporada; sin temporada, la de cada 12 meses desde el primer día: un periodo
   de un año o menos da sus días, y uno de varios años, la media por año. Las tendencias dan días por año.
+- **Gráfico y tabla**: las series de días de nieve se dibujan con **una barra por paso** (de cada temporada, mes o día),
+  las de varias regiones una al lado de otra, con su tabla debajo o al lado: en todas las herramientas (Python, línea
+  de comandos, servidor MCP, asistente, QGIS, R, app de Earth Engine y visor de resultados). Con el paso diario
+  (`step='daily'`), una barra y una fila por **cada día con imágenes**: la parte de sus píxeles sin nubes con nieve, de
+  0 a 1 día (0,8 = el 80 % de los píxeles vistos ese día tenían nieve). Un día con imágenes pero todo nubes sale sin
+  barra (en la tabla, sin valor y con 0 píxeles válidos). Para ver qué días hubo nieve, MODIS tiene una imagen cada
+  día; Sentinel-2, una cada 5; Landsat, una cada 8 a 16.
 - **Cuidado**:
   - Es una **estimación**: con Landsat hay una imagen cada 8 a 16 días, menos con nubes, y los días salen de las que
     hay. Mira `n_images`: con pocas imágenes el valor es poco fiable (p. ej. la temporada 2011-12 tiene 2, porque
@@ -359,6 +366,9 @@ mo.map_layer({'wdpa_id': 389011}, 'SCD', 'Landsat', '2013-10-01', '2025-05-31', 
              season=['10-01', '05-31'])
 # días de nieve de cada mes de la temporada 2021-22, con Sentinel-2
 mo.time_series({'wdpa_id': 389011}, 'SCD', 'Sentinel-2', '2021-10-01', '2022-05-31', step='monthly', metric='days')
+# cada día de febrero de 2022 con imagen de MODIS: la parte de los píxeles sin nubes con nieve (gráfico de barras)
+mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', step='daily', metric='days',
+               chart='dias_nieve.png')
 ```
 
 ### ET y LE: evapotranspiración y calor latente

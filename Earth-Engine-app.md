@@ -97,7 +97,9 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   tools has them). See [Concepts](Concepts#animations-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
   the year** (to compare the years: a chart for each polygon, and the year and the day of the year in the CSV) and
-  **Compute the time series**. With
+  **Compute the time series**. The snow cover days (SCD) come with a bar per step and their table under it (region,
+  date, value, images and valid pixels); with the daily **Step**, a bar per day with images: the share of its clear
+  pixels with snow, from 0 to 1 day. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
   - With **A line per year, over the days of the year** checked, **Metric between years** (**A line per year**, or a
     metric: mean, median, minimum, maximum, percentiles, standard deviation or coefficient of variation) and **Other

@@ -331,6 +331,13 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
   counts in the year in which it starts); with the monthly step, those of each month. In a map of the whole period
   (`temporal='period'`), with a season, the mean days of each season; without a season, of each 12 months from the first
   day: a period of a year or less gives its days, and one of several years, the mean per year. Trends give days per year.
+- **Chart and table**: the series of snow cover days are drawn with **a bar per step** (of each season, month or day),
+  those of several regions side by side, with their table under or next to them: in every tool (Python, command line,
+  MCP server, assistant, QGIS, R, Earth Engine app and results viewer). With the daily step (`step='daily'`), a bar and
+  a row for **each day with images**: the share of its clear pixels with snow, from 0 to 1 day (0.8 = 80 % of the
+  pixels seen that day had snow). A day with images but all clouds has no bar (in the table, no value and 0 valid
+  pixels). To see which days had snow, MODIS has an image every day; Sentinel-2, one every 5; Landsat, one every 8 to
+  16.
 - **Beware**:
   - It is an **estimate**: with Landsat there is an image every 8 to 16 days, fewer with clouds, and the days come from
     those there are. Look at `n_images`: with few images the value is unreliable (e.g. the season 2011-12 has 2, because
@@ -357,6 +364,9 @@ mo.map_layer({'wdpa_id': 389011}, 'SCD', 'Landsat', '2013-10-01', '2025-05-31', 
              season=['10-01', '05-31'])
 # snow cover days of each month of the season 2021-22, with Sentinel-2
 mo.time_series({'wdpa_id': 389011}, 'SCD', 'Sentinel-2', '2021-10-01', '2022-05-31', step='monthly', metric='days')
+# each day of February 2022 with a MODIS image: the share of the clear pixels with snow (a bar chart)
+mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', step='daily', metric='days',
+               chart='snow_days.png')
 ```
 
 ### ET and LE: evapotranspiration and latent heat

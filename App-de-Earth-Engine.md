@@ -102,7 +102,9 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
   lleva). Ver [Conceptos](Conceptos#animaciones-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
   the year** (una línea por año, para comparar los años: un gráfico por cada polígono, y el año y el día del año en el
-  CSV) y **Compute the time series**. Con
+  CSV) y **Compute the time series**. Los días de nieve (SCD) salen con una barra por paso y su tabla debajo (región,
+  fecha, valor, imágenes y píxeles válidos); con **Step** diario, una barra por día con imágenes: la parte de sus
+  píxeles sin nubes con nieve, de 0 a 1 día. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
   - Con **A line per year, over the days of the year** marcado, **Metric between years** (métrica entre años: **A line
     per year**, o una métrica: media, mediana, mínimo, máximo, percentiles, desviación típica o coeficiente de
