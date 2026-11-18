@@ -57,6 +57,8 @@ project.
    it can be different from the name you gave it. You will need it in steps 5 and 6.
 
 If you already use the Earth Engine code editor, you already have a project: it is the one shown at the top right.
+To create your account and your project step by step, with the most frequent problems, follow the guide
+[Earth Engine account](Earth-Engine-account).
 
 ## Step 2. Claude Desktop
 

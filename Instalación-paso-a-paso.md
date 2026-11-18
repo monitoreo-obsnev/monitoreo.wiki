@@ -58,6 +58,8 @@ proyecto comercial.
    guiones, y puede ser distinto del nombre que le pusiste. Lo necesitarás en los pasos 5 y 6.
 
 Si ya usas el editor de código de Earth Engine, ya tienes un proyecto: es el que aparece arriba a la derecha.
+Para crear tu cuenta y tu proyecto paso a paso, con los problemas más frecuentes, sigue la guía
+[Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
 
 ## Paso 2. Claude Desktop
 
