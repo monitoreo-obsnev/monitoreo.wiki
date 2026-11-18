@@ -34,7 +34,9 @@ From top to bottom:
   (hovering over it, also that of the package `monitoreo` it carries).
 - **Suggest a change or report an error** (top right): a new issue on GitHub (public, with a GitHub account; you can
   paste screenshots and follow the answer) or the anonymous form (no account, name or email; screenshots as a link),
-  both filled with the plugin and its version. See [Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change).
+  both filled with the plugin and its version, or **Send the logs**: the newest lines of the log of the plugin, which
+  you read and can change before sending them with the anonymous form. Each error of the message bar has that button
+  too. See [Troubleshooting](Troubleshooting#send-the-logs).
 - **Google Earth Engine**: the Google Cloud project (empty: the shared account of MonitorEO), **Connect** and
   **Authenticate…**, and the bar of your EECUs spent this month (with the shared account, your **research EECUs**), with
   the level of your project and **Check** (see [Concepts](Concepts#eecus-spent-this-month)).

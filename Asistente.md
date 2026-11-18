@@ -293,7 +293,11 @@ arriba. En una ventana estrecha, las dos partes van en pestañas (**Conversation
 Arriba a la derecha, **Suggest a change or report an error** (Sugerir un cambio o informar de un error) muestra dos
 enlaces, que ya llevan el asistente y su versión: un issue nuevo en GitHub (público, con una cuenta de GitHub; puedes
 pegar pantallazos y seguir la respuesta) o el formulario anónimo (sin cuenta, nombre ni correo; los pantallazos, como
-enlace). Ver [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio).
+enlace). Ver [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio). Debajo, **Send the
+logs** (Enviar los registros), que está también junto a cada error de la conversación, abre una ventana con las
+últimas líneas de los registros del asistente en este ordenador, sin tu nombre, correo, carpetas, claves ni proyecto:
+los lees, puedes cambiarlos y **Send** los envía al equipo con el formulario anónimo (ver
+[Enviar los registros](Problemas-frecuentes#enviar-los-registros)).
 
 Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o pulsa uno de los ejemplos. Más ejemplos:
 
