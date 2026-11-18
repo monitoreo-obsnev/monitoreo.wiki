@@ -26,6 +26,16 @@ en EPSG:6933, ver [Conceptos](Conceptos#proyección-de-los-cálculos)): dalo den
 el clima con un paso anual; para los píxeles de un bioma en un país, mejor el país con `--where` sobre las clases de
 `BIOME` (abajo) o `--zones` de `BIOME`.
 
+Un océano o mar, una de las 101 áreas marinas de la OHI de Marine Regions
+([océanos y mares](Conceptos#océanos-y-mares)), es `'{"sea": 3324}'` (su MRGID) o `'{"sea": "Alboran Sea"}'` (su
+nombre en inglés, en mayúsculas o minúsculas y con o sin acentos), o una lista, `'{"sea": [3324, 3322]}'`;
+`'{"sea_at": [-2.5, 36]}'` es el mar de un punto, y `monitoreo seas` los busca por su nombre (abajo). Los océanos son
+lo que queda de ellos fuera de sus mares, y el Mediterráneo entero son varias áreas marinas (una lista). En mar abierto
+solo tiene datos la clorofila a de MODIS (`Chl-a`, sensor `Modis`); las demás variables son de tierra, y sus resultados
+sobre un mar llevan un aviso. Una región de más de 100 000 km² (un país, un bioma, la mayoría de los mares) es un
+[área grande](Conceptos#áreas-grandes): se calcula por defecto en píxeles de 1 a 10 km, nunca más finos que los de los
+datos; un `--scale` o `--resolution` dado se usa tal cual.
+
 Escribe las opciones enteras (`--csv`, `--temporal`): algunas abreviaturas que antes funcionaban, como `--c` o `--te`,
 ahora también podrían ser `--collection` o `--terrain`, y la orden se para con `ambiguous option`.
 
@@ -103,6 +113,25 @@ SITE_ID    NAME                  DESIG                                          
 349268     Doñana                Parque Natural                                  ESP   682.4
 ```
 
+`monitoreo seas` busca los océanos y mares por su nombre en inglés, con su MRGID, sin Earth Engine:
+
+```bash
+monitoreo seas mediterranean
+```
+
+```
+MRGID  NAME                               AREA_KM2  BOUNDS
+4280   Mediterranean Sea - Eastern Basin  1168342   10.016 30.068 36.216 37.801
+4279   Mediterranean Sea - Western Basin  475507    -2.193 35.572 12.424 43.924
+```
+
+La clorofila a mensual de MODIS en el mar de Alborán en 2020:
+
+```bash
+monitoreo series Chl-a --sensor Modis --region '{"sea": "Alboran Sea"}' --start 2020-01-01 --end 2020-12-31 \
+    --step monthly --csv chl_alboran.csv --png chl_alboran.png
+```
+
 ## Serie temporal
 
 El NDVI mensual de MODIS en el Parque Nacional de Doñana en 2023:
@@ -127,7 +156,8 @@ NDVI Modis | 2023-01-01 / 2023-12-31 | monthly mean, spatial mean | scale 250 m 
 Opciones: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (en el tiempo: `mean`, `median`, `max`,
 `std`, `cv`, `p95`...), `--stat` (sobre la región: `mean`, `median`, `min`, `max`, `std`, `cv` o `pN`; `cv`, el
 coeficiente de variación en %, ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)), `--scale`
-(píxel en metros), `--csv` y `--png`.
+(píxel en metros; por defecto el de los datos, o mayor en regiones grandes: de 1 a 10 km en un
+[área grande](Conceptos#áreas-grandes)), `--csv` y `--png`.
 
 Si el periodo empieza antes de la primera imagen de los datos, o termina después de la última de datos que terminaron,
 la orden lo dice en una línea `WARNING:` antes de calcular (un periodo que termina antes de la primera imagen, cae entre
@@ -208,9 +238,10 @@ ndvi_verano.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 
 ```
 
 Opciones: `--metric` (`median` por defecto), `--temporal` y `--interannual` (la métrica de cada año y después entre
-años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros), `--out` y `--rgb`
-(abajo). Es `download_image` de [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes,
-mejor exportadas a Google Drive. La rejilla va en la zona UTM del centro de la región o, si la región abarca más de 40°
+años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros; por defecto el de
+los datos, de 1 a 10 km en un [área grande](Conceptos#áreas-grandes)), `--out` y `--rgb` (abajo). Es `download_image` de
+[Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes, mejor exportadas a Google Drive.
+La rejilla va en la zona UTM del centro de la región o, si la región abarca más de 40°
 de longitud, en EPSG:6933, de igual área (ver
 [Conceptos](Conceptos#proyección-de-los-cálculos)).
 

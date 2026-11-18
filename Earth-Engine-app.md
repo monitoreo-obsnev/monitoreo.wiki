@@ -29,12 +29,21 @@ From top to bottom:
   to load; **Ramsar sites only** keeps only the Ramsar sites), an **Administrative unit** (level 1 or 2 of FAO GAUL
   2025, by name and, optionally, country, or level 3, a [municipality of Spain](Concepts#municipalities-of-spain) of
   the IGN, by name or code of the INE, with the credit of its data under the region), the **Ecoregion** of RESOLVE 2017, the **Biome** or the **Island** where you click on
-  the map, the **Map view** or a **Drawn polygon** (one
+  the map, a **Sea or ocean (IHO)** (see below), the **Map view** or a **Drawn polygon** (one
   click per vertex and double-click to close it). Below, its area is shown. A whole biome spans continents, so
   **Biome** keeps its part in the map view (*Click on the map over the biome: its part in the map view (a whole biome
   spans continents).*): the region is named by the name of the biome followed by `· Map view`, and the limit of the app
-  (100,000 km², see [Limits](#limits)) applies to that part, so zoom in if it is too big. There is no biome in the sea
-  (*No biome at that point (the sea?).*). See [Concepts](Concepts#biomes).
+  (100,000 km², or more with MODIS or the climate: see [Limits](#limits)) applies to that part, so zoom in if it is too
+  big. There is no biome in the sea (*No biome at that point (the sea?).*). See [Concepts](Concepts#biomes).
+- **Sea or ocean (IHO)**: one of the 101 sea areas of the International Hydrographic Organization, of Marine Regions
+  ([oceans and seas](Concepts#oceans-and-seas)): type its English name (e.g. `Alboran`), **Search** and choose it in
+  **Choose the sea** (each with its area and its MRGID), or click on the map over the sea: the sea at that point. The
+  credit of Marine Regions is shown under the region. The oceans are what is left of them out of their seas (the North
+  Atlantic Ocean has neither the North Sea nor the Mediterranean), and the whole Mediterranean is several sea areas.
+  Over the open sea only the chlorophyll-a of MODIS (`Chl-a · Modis`) has data; the other variables are of the land
+  (Sentinel-2 and Landsat only see the coastal waters), and their results over a sea carry a warning. Most seas are
+  [large areas](Concepts#large-areas): only with data of pixels of 250 m or more, on pixels of 1 to 10 km (see
+  [Limits](#limits)).
 - **Land cover mask**, below the region: **Leave some land covers out of the results** unfolds the map (ESA
   WorldCover, Dynamic World, CORINE Land Cover or MODIS MCD12Q1), its **Year of the map** and a box for each land cover
   to leave out, with the classes of the map in it (e.g. *Water (511, 512, 521, 522, 523)* in CORINE). Every map,
@@ -128,7 +137,8 @@ The results appear in a panel to the right of the map: the chart, the table and 
 **Download GeoTIFF**, which prepare a download link. The GeoTIFF is in the UTM projection of the center of the region
 (or in EPSG:6933, an equal-area projection, if the region spans more than 40° of longitude, as in the other tools: see
 [Concepts](Concepts#projection-of-the-computations)), with NoData -9999, and with larger pixels than those of the data
-if the region is large. The ⤢ button of a chart opens it in another tab, from where it can be downloaded as an image.
+if the region is large (of 1 to 10 km at least in a [large area](Concepts#large-areas), of more than 100,000 km²). The ⤢
+button of a chart opens it in another tab, from where it can be downloaded as an image.
 
 Under the result, a line says which data its values come from (*Data: COPERNICUS/S2_SR_HARMONIZED (Harmonized Sentinel-2
 MSI, Level-2A (SR))*: the collections and their product level; also those of the elevation of a profile and of the layer
@@ -273,7 +283,7 @@ size:
 
 | | |
 |---|---|
-| Region | up to 100,000 km² (a biome: its part in the map view) |
+| Region | up to 100,000 km² (a biome: its part in the map view); larger regions, [large areas](Concepts#large-areas) up to 100 million km² (every ocean), only with data of pixels of 250 m or more (MODIS, the climate), computed on pixels of 1 to 10 km |
 | Sentinel-2 | regions of up to 5,000 km² (larger: Landsat or MODIS) |
 | Collections given by their ID with pixels of 20 m or less | regions of up to 5,000 km², like Sentinel-2 (fixed images: any region) |
 | Series, trends and comparisons | up to 400 steps (e.g. 33 years with a monthly step) |

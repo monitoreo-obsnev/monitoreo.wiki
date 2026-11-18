@@ -923,6 +923,8 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | Unidad administrativa de nivel 2 (provincia, distrito, municipio...) por su código GAUL | `{'admin2': 141938}` (provincia de Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
 | Un [municipio de España](#municipios-de-españa) (nivel 3) por su código del INE | `{'admin3': '18134'}` (Monachil) o una lista | `mo_admin("18134", level = 3)` | Administrative unit, nivel 3 |
 | La isla de un punto (de más de 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
+| Un [océano o mar](#océanos-y-mares) de la OHI por su MRGID o su nombre en inglés | `{'sea': 3324}` o `{'sea': 'Alboran Sea'}` (mar de Alborán), o una lista | `mo_sea(3324)`, `mo_sea("Alboran Sea")` | Sea or ocean (IHO) |
+| El mar de un punto | `{'sea_at': [-2.5, 36.0]}` | `mo_sea(lon = -2.5, lat = 36)` | Sea at the center of the map |
 | Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometría, Feature o FeatureCollection) | `{'geojson': ..., 'name_field': 'nombre'}` | `mo_geojson(...)` | – |
@@ -954,8 +956,8 @@ Con cualquiera de ellas, `within` deja solo su parte dentro de otra región
   son las de [FAO GAUL 2025](https://data.apps.fao.org) (licencia CC BY 4.0): nivel 1 (comunidades autónomas,
   regiones, estados...) y nivel 2 (provincias, distritos, municipios..., según el país). Cada una se llama por su
   nombre completo (*Granada, Andalucía, Spain*), porque los nombres se repiten de un país a otro. Un país es la unión
-  de sus unidades de nivel 1, simplificada a 500 m. Un país o una región grande es mucha superficie: calcula con MODIS
-  o con un píxel grueso.
+  de sus unidades de nivel 1, simplificada a 500 m. Un país o una región grande es un [área grande](#áreas-grandes),
+  que se calcula por defecto en píxeles de 1 a 10 km: calcula con MODIS o el clima.
 - <a id="municipios-de-españa"></a>**Los municipios de España** son las unidades administrativas de **nivel 3**: los
   8.132 municipios del [servicio INSPIRE de unidades administrativas](https://www.ign.es/wfs-inspire/unidades-administrativas)
   del Instituto Geográfico Nacional (IGN, licencia CC BY 4.0 ign.es; los límites tienen una incertidumbre de unos 40
@@ -994,7 +996,49 @@ polígono por bioma); o `{'biome_at': [lon, lat]}`, el bioma de la ecorregión d
 | R | `mo_biome(12)`, `mo_biome(lon = -3.3, lat = 37.1)`, `mo_biome(12, within = mo_country("ESP"))` |
 | Asistente | pídelo: *"NDVI anual de MODIS del bioma mediterráneo en España"* |
 | QGIS | **Region**: **Biome at the center of the map**, el bioma que contiene el centro del lienzo, solo su parte en la extensión del mapa |
-| App de Earth Engine | **Región**: **Bioma**, pulsando en el mapa: su parte en la vista del mapa, con el límite de 100 000 km² de la app |
+| App de Earth Engine | **Región**: **Bioma**, pulsando en el mapa: su parte en la vista del mapa, con el límite de 100 000 km² de la app (más con MODIS o el clima: [áreas grandes](#áreas-grandes)) |
+
+### Océanos y mares
+
+Los océanos y mares son las 101 **áreas marinas de la Organización Hidrográfica Internacional** (OHI, sus *Limits of
+Oceans and Seas*, con el océano Austral de Marine Regions), de la intersección de las zonas económicas exclusivas y las
+áreas marinas de la OHI, versión 5, de [Marine Regions](https://www.marineregions.org) (Flanders Marine Institute,
+2024, [doi:10.14284/699](https://doi.org/10.14284/699), licencia CC BY 4.0): sus 572 partes (un mar por cada zona
+económica exclusiva y por la alta mar) unidas por mar, en una tabla pública de Earth Engine, la misma para todas las
+herramientas, también la app de Earth Engine. (*IHO Sea Areas*, de 2018, tiene licencia CC BY-NC-SA 4.0: no comercial
+y compartir igual.)
+
+- Un mar se indica por su **MRGID** (el identificador de Marine Regions: 3324, el mar de Alborán) o por su **nombre en
+  inglés**, en mayúsculas o minúsculas y con o sin tildes (`'Alboran Sea'`), o por una lista de ellos (un resultado por
+  mar): `{'sea': 3324}`, `{'sea': 'Alboran Sea'}`; o como el mar de un punto, `{'sea_at': [-2.5, 36.0]}` (ninguno en
+  tierra).
+- Se buscan por nombre sin Earth Engine: `find_seas('alboran')` en Python y MCP, `mo_seas("alboran")` en R,
+  `monitoreo seas alboran`, **Sea or ocean (IHO)** en QGIS y la app, o pidiéndoselo al asistente. Cada uno viene con su
+  superficie (km², la de Marine Regions) y sus límites.
+- **Los océanos son lo que queda de ellos fuera de sus mares**: el océano Atlántico Norte no tiene ni el mar del Norte
+  ni el Mediterráneo. Y un mar puede ser varias áreas: el Mediterráneo son nueve (el mar de Alborán, el mar Balear
+  (Ibérico), los mares de Liguria, Tirreno, Adriático, Jónico y Egeo, y sus cuencas occidental y oriental), que se dan
+  como una lista; `find_seas('mediterranean')` da sus dos cuencas.
+- Los polígonos se simplifican a unos 100 m (0,001°) y, los de más de 100.000 km², a 1 km (0,01°), porque esos se
+  calculan en píxeles de 1 a 10 km: su superficie cambia un 0,07 % en la mediana, y hasta un 4 % en los mares de fiordos
+  y deltas de latitudes altas (los mares de Noruega, Láptev y Beaufort).
+- **Solo algunas variables tienen datos en mar abierto**: del catálogo, la clorofila a de MODIS (`Chl-a`, sensor
+  `Modis`: el Ocean Color L3SMI de Aqua y Terra, 4,6 km; en la copia del catálogo de datos de Earth Engine de MonitorEO
+  sus imágenes acaban el 30 de noviembre de 2025, y un periodo posterior lo avisa). El resto del catálogo es de tierra
+  (los productos de tierra de MODIS, ERA5-Land, TerraClimate, CHIRPS, WorldClim...), y Sentinel-2 y Landsat solo ven
+  las aguas costeras: sus resultados sobre un mar lo dicen en un aviso. Otros datos del mar se calculan por su ID
+  ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)), p. ej. la temperatura de la superficie del mar
+  de NOAA OISST, `NOAA/CDR/OISST/V2_1`.
+- La mayoría de los mares (75 de los 101) tienen más de 100.000 km²: son [áreas grandes](#áreas-grandes).
+- Los resultados de un mar citan Marine Regions, con su línea de crédito.
+
+| Herramienta | Cómo |
+|---|---|
+| Python, servidor MCP, línea de comandos | `{'sea': 3324}`, `{'sea': ['Alboran Sea', 'Balearic (Iberian Sea)']}`, `{'sea_at': [-2.5, 36.0]}` |
+| R | `mo_seas("alboran")`, `mo_sea(3324)`, `mo_sea(lon = -2.5, lat = 36)` |
+| Asistente | pídelo: *"clorofila mensual de MODIS en el mar de Alborán en 2020"* |
+| QGIS | **Region**: **Sea or ocean (IHO)** (búsqueda por nombre) o **Sea at the center of the map** |
+| App de Earth Engine | **Región**: **Mar u océano (IHO)**, por nombre o pulsando en el mapa |
 
 ### Una región dentro de otra (within)
 
@@ -1025,6 +1069,28 @@ Una región que cruza el meridiano de 180° (una isla o una unidad de Fiyi) se m
 límites en longitud y latitud (que entonces van de -180° a 180°): una pequeña conserva la zona UTM de su centro.
 
 Con otro `crs` (p. ej. `crs='EPSG:25830'`), los GeoTIFF van en ese. La app de Earth Engine usa la misma regla.
+
+### Áreas grandes
+
+Una región de **más de 100.000 km²** (su polígono mayor: un país, un bioma, la mayoría de los mares) es un área grande:
+sus series, tendencias, comparaciones, estadísticas, superficies por clase y los mapas para descargar se calculan por
+defecto en píxeles de **1 a 10 km**, los que dan cerca de un millón de píxeles (diez millones para las superficies por
+clase), redondeados a 1, 2, 5 o 10 km, y nunca más finos que los de los datos. Las regiones menores conservan el píxel de
+los datos, o uno mayor para cerca de un millón de píxeles, como antes.
+
+| Región | km² | NDVI de MODIS (250 m) | Chl-a de MODIS (4,6 km) |
+|---|---|---|---|
+| Mar de Alborán | 54.482 | 250 m (no es un área grande) | 4,6 km |
+| España | unos 506.000 | 1 km | – |
+| Mar Mediterráneo, cuenca occidental | 475.507 | 1 km | 4,6 km |
+| Océano Atlántico Norte | 34.363.916 | 10 km | 10 km |
+
+- Un `scale` (estadísticas) o `resolution` (mapas) dado se usa tal cual, p. ej. `scale=250` para el NDVI de MODIS en sus
+  propios píxeles, que tarda más y gasta más EECU.
+- Los mapas en pantalla (capas del mapa) los dibuja Earth Engine a la escala del zoom: la regla no es para ellos.
+- En la app de Earth Engine, un área grande (hasta 100 millones de km², todos los océanos) solo se calcula con datos de
+  píxeles de 250 m o más (MODIS, el clima); Sentinel-2 (hasta 5.000 km²) y Landsat (hasta 100.000 km²) mantienen sus
+  límites.
 
 ## Periodo y temporada
 

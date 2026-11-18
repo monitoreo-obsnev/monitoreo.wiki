@@ -90,6 +90,38 @@ MODIS o el clima y un paso anual. Para los píxeles de un bioma en un país, mej
 sobre las clases de `BIOME` (abajo) o las zonas de `BIOME`
 ([Conceptos](Conceptos#biomas), [within](Conceptos#una-región-dentro-de-otra-within)).
 
+Los [océanos y mares](Conceptos#océanos-y-mares) son las 101 áreas marinas de la Organización Hidrográfica
+Internacional (OHI, *Limits of Oceans and Seas*), de Marine Regions, las mismas en todas las herramientas. `find_seas`
+las busca por su nombre en inglés, en mayúsculas o minúsculas y con o sin acentos, sin Earth Engine:
+
+```python
+mo.find_seas('alboran')
+```
+
+```python
+[{'MRGID': 3324, 'NAME': 'Alboran Sea', 'AREA_KM2': 54482, 'BOUNDS': [-5.354, 35.071, -1.188, 36.842]}]
+```
+
+```python
+alboran = {'sea': 3324}                                # o {'sea': 'Alboran Sea'}: su MRGID o su nombre
+mar = {'sea_at': [-2.5, 36]}                           # el mar de un punto
+dos = {'sea': [3324, 3322]}                            # una lista: una serie por mar
+chl = mo.time_series(alboran, 'Chl-a', 'Modis', '2020-01-01', '2020-12-31', step='monthly')
+```
+
+Los océanos son lo que queda de ellos fuera de sus mares: el North Atlantic Ocean no tiene ni el mar del Norte ni el
+Mediterráneo, y el Mediterráneo entero son varias áreas marinas, una lista (Alboran Sea 3324, Balearic (Iberian Sea)
+3322, Ligurian Sea 3363, Tyrrhenian Sea 3386, Adriatic Sea 3314, Ionian Sea 3351, Aegean Sea 3315, Mediterranean Sea -
+Western Basin 4279 y Mediterranean Sea - Eastern Basin 4280). En mar abierto solo tiene datos la clorofila a de MODIS
+(`Chl-a`, `Modis`: el L3SMI de Aqua y Terra, 4,6 km); las demás variables son de tierra (Sentinel-2 y Landsat solo ven
+las aguas costeras), y sus resultados sobre un mar llevan un aviso (`warnings`). Los resultados sobre un mar citan
+Marine Regions (Flanders Marine Institute 2024, CC BY 4.0, https://doi.org/10.14284/699).
+
+Una región de más de 100 000 km² (un país, un bioma, la mayoría de los mares) es un
+[área grande](Conceptos#áreas-grandes): sus series, tendencias, comparaciones, estadísticas, áreas por clase y mapas
+para descargar se calculan por defecto en píxeles de 1 a 10 km, nunca más finos que los de los datos; un `scale` o
+`resolution` dado se usa tal cual.
+
 ### Solo una parte de la región
 
 `where` deja solo los píxeles cuyas variables cumplen unas condiciones, en todas las funciones con región
@@ -402,7 +434,8 @@ r = mo.download_image(punto, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', m
 El GeoTIFF es float32 con NoData −9999, en la zona UTM del centro de la región (`crs='auto'`; en una región de más de
 40° de longitud, como un bioma entero, EPSG:6933, de igual área: ver
 [Conceptos](Conceptos#proyección-de-los-cálculos)) u otro sistema (`crs='EPSG:25830'`), con el píxel de
-los datos o el que se pida (`resolution=20`). Earth Engine lo calcula por teselas en paralelo: para regiones de unos
+los datos (en un [área grande](Conceptos#áreas-grandes), de más de 100 000 km², de 1 a 10 km, nunca más fino que el de
+los datos) o el que se pida (`resolution=20`). Earth Engine lo calcula por teselas en paralelo: para regiones de unos
 millones de píxeles. Con `max_pixels=4_000_000`, una región mayor se descarga con píxeles 2, 3... veces más grandes;
 a resolución completa, mejor [exportarlo a Google Drive](#11-exportar-a-google-drive). El color verdadero de las
 mismas imágenes, en la misma rejilla: `download_rgb`
@@ -779,6 +812,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # calcularlo (res['not_applied
 | `community_themes(lang)`, `community_datasets(theme, text, kind, limit)` | Temas y conjuntos de datos del catálogo de la comunidad de GEE (sin Earth Engine) | listas |
 | `find_protected_areas(text, designation=None)` | Áreas protegidas de WDPA por nombre (`designation='ramsar'`: solo sitios Ramsar) | lista |
 | `find_admin_units(text, level=1, country=None)` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código; nivel 3, los municipios de España (IGN, sin Earth Engine) | lista |
+| `find_seas(text, limit=20)` | [Océanos y mares](Conceptos#océanos-y-mares) (las áreas marinas de la OHI, Marine Regions) por su nombre en inglés, con su MRGID (sin Earth Engine) | lista (`MRGID`, `NAME`, `AREA_KM2`, `BOUNDS`) |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ..., doy, interannual, other_variable, other_sensor, ylim, other_ylim)` | Serie temporal; con `doy`, por los días del año: una línea por año o, con `interannual` u `other_variable`, el perfil estacional de una o dos variables, en dos ejes y | `rows`, `csv`, `chart`, `scale`, `unit`, `title`; con el perfil, también `profile`, `variables`, `units`, `ylim`, `other_ylim` |
 | `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Teselas del mapa | `url`, `min`, `max`, `palette` (de una capa categórica, `classes`, la leyenda de sus clases en la región), `bounds`, `thumbnail` (`None`, y el motivo en `thumbnail_error`, si Earth Engine no consigue hacer la vista previa PNG en 5 minutos: las teselas son el mapa) |
 | `rgb_map(...)`, `has_rgb(variable, sensor)` | Teselas del color verdadero de las mismas imágenes y píxeles que `map_layer`; si una variable lo tiene | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` o `False` |
