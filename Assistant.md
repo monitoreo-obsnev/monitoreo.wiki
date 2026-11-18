@@ -289,7 +289,10 @@ a narrow window, the two parts are in tabs (**Conversation** and **Results**).
 At the top right, **Suggest a change or report an error** shows two links, already filled with the assistant and its
 version: a new issue on GitHub (public, with a GitHub account; you can paste screenshots and follow the answer) or the
 anonymous form (no account, no name and no email; screenshots as a link). See
-[Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change).
+[Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change). Below them, **Send the logs**, which is also
+next to each error of the conversation, opens a window with the newest lines of the logs of the assistant on this
+computer, without your name, email, folders, keys or project: you read them, you can change them, and **Send** sends
+them to the team with the anonymous form (see [Send the logs](Troubleshooting#send-the-logs)).
 
 Type in the box at the bottom (Enter to send, Shift+Enter for another line) or click one of the examples. More examples:
 

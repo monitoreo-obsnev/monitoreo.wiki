@@ -15,6 +15,24 @@ report an error**, which fills in the tool and its version):
 
 For an error, say the tool, the variable, the sensor, the region, the dates and the message you saw.
 
+### Send the logs
+
+The assistant and the QGIS plugin keep on this computer what they do and the errors they have, in the folder
+`MonitorEO` (or in that of `MONITOREO_OUTPUT`): `assistant.log` and `assistant-output.log` the assistant, and
+`qgis.log` the plugin (each task, how it ended and, if it failed, its traceback). Each log keeps its last 2 MB.
+
+When something fails, the button **Send the logs**, next to the error (in the conversation of the assistant; in the
+message bar of QGIS) or in the menu **Suggest a change or report an error**, opens a window with the newest lines of
+those logs and a box to tell what you were doing. The logs reach that window already without what would say who you
+are: your home folder (`~`), your user name and that of your computer, email addresses, keys and tokens, the ID of the
+installation and your project of Earth Engine. Read them: you can delete or change anything. **Send** sends them to the
+team with the anonymous form, as an error of that tool and its version (at most 40,000 characters: the beginning and
+the newest lines). If they cannot be sent (no network, or the form takes no answers), the window says why: copy the
+text and use the form or an issue.
+
+The Earth Engine app keeps no logs on the computer (everything happens in the browser): use the form or an issue with
+the message you saw.
+
 ## Earth Engine
 
 **"Please authorize access to your Earth Engine account" or "credentials not found".** You have not authenticated on

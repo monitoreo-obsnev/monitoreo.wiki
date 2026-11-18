@@ -35,8 +35,10 @@ De arriba abajo:
   publicó (al dejar el ratón encima, también la del paquete `monitoreo` que lleva).
 - **Suggest a change or report an error** (arriba a la derecha): un issue nuevo en GitHub (público, con una cuenta de
   GitHub; puedes pegar pantallazos y seguir la respuesta) o el formulario anónimo (sin cuenta, nombre ni correo; los
-  pantallazos, como enlace), los dos rellenos con el complemento y su versión. Ver
-  [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio).
+  pantallazos, como enlace), los dos rellenos con el complemento y su versión, o **Send the logs** (Enviar los
+  registros): las últimas líneas del registro del complemento, que lees y puedes cambiar antes de enviarlas con el
+  formulario anónimo. Cada error de la barra de mensajes lleva también ese botón. Ver
+  [Problemas frecuentes](Problemas-frecuentes#enviar-los-registros).
 - **Google Earth Engine**: el proyecto de Google Cloud (vacío: la cuenta compartida de MonitorEO), **Connect** y
   **Authenticate…**, y la barra de tus EECU gastados este mes (con la cuenta compartida, tus **research EECUs**), con
   el nivel de tu proyecto y **Check** (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
