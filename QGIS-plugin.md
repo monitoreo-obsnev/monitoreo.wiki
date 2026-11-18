@@ -34,7 +34,9 @@ From top to bottom:
   (hovering over it, also that of the package `monitoreo` it carries).
 - **Suggest a change or report an error** (top right): a new issue on GitHub (public, with a GitHub account; you can
   paste screenshots and follow the answer) or the anonymous form (no account, name or email; screenshots as a link),
-  both filled with the plugin and its version. See [Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change).
+  both filled with the plugin and its version, or **Send the logs**: the newest lines of the log of the plugin, which
+  you read and can change before sending them with the anonymous form. Each error of the message bar has that button
+  too. See [Troubleshooting](Troubleshooting#send-the-logs).
 - **Google Earth Engine**: the Google Cloud project (empty: the shared account of MonitorEO), **Connect** and
   **Authenticate…**, and the bar of your EECUs spent this month (with the shared account, your **research EECUs**), with
   the level of your project and **Check** (see [Concepts](Concepts#eecus-spent-this-month)).
@@ -93,12 +95,22 @@ In **Region** there are these options:
 | **Ecoregion at the center of the map** | The RESOLVE 2017 ecoregion of the center of the view |
 | **Biome at the center of the map** | The RESOLVE 2017 biome (the union of its ecoregions) of the center of the view, only its part in the map view |
 | **Island at the center of the map** | The island (of more than 1 km²) of the center of the view |
+| **Sea or ocean (IHO)** | Type part of the English name of an ocean or sea (e.g. `Alboran`), click **Search** (or Enter) and choose it in **Sea**: up to 30 of the 101 sea areas of the IHO ([oceans and seas](Concepts#oceans-and-seas)), each with its area and its MRGID (*Alboran Sea · 54,482 km² (MRGID 3324)*), found at once, without Earth Engine |
+| **Sea at the center of the map** | The sea area of the IHO of the center of the view |
 
 A whole biome spans continents, so **Biome at the center of the map** keeps its part in the map view (the region
 `{"biome_at": [lon, lat], "within": {"bbox": [...]}}`, with the center and the extent of the view): zoom out for more of
 it, and then compute with MODIS or a coarse pixel. For the pixels of a biome in a country (at the pixel of the layer
 BIOME), choose the country in **Country** and, in **Only the pixels where**, the layer `BIOME · RESOLVE` with its class
 (see [Concepts](Concepts#biomes)).
+
+The oceans and seas are those of Marine Regions, the same as in the other tools: the oceans are what is left of them out
+of their seas (the North Atlantic Ocean has neither the North Sea nor the Mediterranean), and the whole Mediterranean is
+several sea areas (Alboran, Balearic, Tyrrhenian...); the panel takes one sea. Over the open sea only the chlorophyll-a
+of MODIS (`Chl-a`, sensor `Modis`) has data; the other variables are of the land (Sentinel-2 and Landsat only see the
+coastal waters), and their results over a sea warn of it. A region of more than 100,000 km² (a country, a biome, most
+seas) is a [large area](Concepts#large-areas): its statistics, series and maps are computed by default on pixels of 1 to
+10 km, never finer than those of the data.
 
 For the tutorial: **Protected area (WDPA)**, type `Sierra Nevada`, **Search**, and in **Area** choose
 *Sierra Nevada · National Park · ESP · 859 km² (WDPA 389011)*. Look at the designation: the same name also has a
@@ -158,7 +170,8 @@ the values: activate **Identify Features** and click on the map to see the NDVI 
 
 ![QGIS with the median Sentinel-2 NDVI of summer 2023 in Sierra Nevada National Park and the value of a pixel in the Identify Results panel](images/qgis_mapa.png)
 
-- The map is always at the resolution of the data, up to 4 million pixels. If the region needs more, the plugin
+- The map is always at the resolution of the data (1 to 10 km in a [large area](Concepts#large-areas)), up to 4
+  million pixels. If the region needs more, the plugin
   computes nothing: before starting, a yellow warning, which stays until you close it, says how many pixels the map
   would have, by what percentage it exceeds the limit and what to change: another sensor of the same variable whose map
   fits (with its pixel size), a region with at most that percentage of its extent, or **Export to Google Drive**, with

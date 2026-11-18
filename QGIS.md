@@ -35,8 +35,10 @@ De arriba abajo:
   publicó (al dejar el ratón encima, también la del paquete `monitoreo` que lleva).
 - **Suggest a change or report an error** (arriba a la derecha): un issue nuevo en GitHub (público, con una cuenta de
   GitHub; puedes pegar pantallazos y seguir la respuesta) o el formulario anónimo (sin cuenta, nombre ni correo; los
-  pantallazos, como enlace), los dos rellenos con el complemento y su versión. Ver
-  [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio).
+  pantallazos, como enlace), los dos rellenos con el complemento y su versión, o **Send the logs** (Enviar los
+  registros): las últimas líneas del registro del complemento, que lees y puedes cambiar antes de enviarlas con el
+  formulario anónimo. Cada error de la barra de mensajes lleva también ese botón. Ver
+  [Problemas frecuentes](Problemas-frecuentes#enviar-los-registros).
 - **Google Earth Engine**: el proyecto de Google Cloud (vacío: la cuenta compartida de MonitorEO), **Connect** y
   **Authenticate…**, y la barra de tus EECU gastados este mes (con la cuenta compartida, tus **research EECUs**), con
   el nivel de tu proyecto y **Check** (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
@@ -96,12 +98,22 @@ En **Region** hay estas opciones:
 | **Ecoregion at the center of the map** | La ecorregión de RESOLVE 2017 del centro de la vista |
 | **Biome at the center of the map** | El bioma de RESOLVE 2017 (la unión de sus ecorregiones) del centro de la vista, solo su parte en la vista del mapa |
 | **Island at the center of the map** | La isla (de más de 1 km²) del centro de la vista |
+| **Sea or ocean (IHO)** | Escribe parte del nombre en inglés de un océano o mar (p. ej. `Alboran`), pulsa **Search** (o Intro) y elígelo en **Sea**: hasta 30 de las 101 áreas marinas de la OHI ([océanos y mares](Conceptos#océanos-y-mares)), cada una con su área y su MRGID (*Alboran Sea · 54,482 km² (MRGID 3324)*); se encuentran al momento, sin Earth Engine |
+| **Sea at the center of the map** | El área marina de la OHI del centro de la vista |
 
 Un bioma entero abarca continentes, así que **Biome at the center of the map** se queda con su parte en la vista del
 mapa (la región `{"biome_at": [lon, lat], "within": {"bbox": [...]}}`, con el centro y la extensión de la vista): aleja
 el mapa para tener más de él, y calcula entonces con MODIS o con un píxel grueso. Para los píxeles de un bioma en un
 país (al píxel de la capa BIOME), elige el país en **Country** y, en **Only the pixels where**, la capa
 `BIOME · RESOLVE` con su clase (ver [Conceptos](Conceptos#biomas)).
+
+Los océanos y mares son los de Marine Regions, los mismos que en las demás herramientas: los océanos son lo que queda de
+ellos fuera de sus mares (el North Atlantic Ocean no tiene ni el mar del Norte ni el Mediterráneo), y el Mediterráneo
+entero son varias áreas marinas (Alboran, Balearic, Tyrrhenian...); el panel toma un mar. En mar abierto solo tiene
+datos la clorofila a de MODIS (`Chl-a`, sensor `Modis`); las demás variables son de tierra (Sentinel-2 y Landsat solo
+ven las aguas costeras), y sus resultados sobre un mar lo avisan. Una región de más de 100 000 km² (un país, un bioma,
+la mayoría de los mares) es un [área grande](Conceptos#áreas-grandes): sus estadísticas, series y mapas se calculan por
+defecto en píxeles de 1 a 10 km, nunca más finos que los de los datos.
 
 Para el tutorial: **Protected area (WDPA)**, escribe `Sierra Nevada`, **Search**, y en **Area** elige
 *Sierra Nevada · Parque Nacional · ESP · 859 km² (WDPA 389011)*. Fíjate en la figura: el mismo nombre tiene también
@@ -163,7 +175,8 @@ valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa
 
 ![QGIS con la mediana del NDVI de Sentinel-2 del verano de 2023 en el Parque Nacional de Sierra Nevada y el valor de un píxel en el panel Identificar resultados](images/qgis_mapa.png)
 
-- El mapa va siempre a la resolución de los datos, hasta 4 millones de píxeles. Si la región necesita más, el plugin no
+- El mapa va siempre a la resolución de los datos (de 1 a 10 km en un [área grande](Conceptos#áreas-grandes)), hasta 4
+  millones de píxeles. Si la región necesita más, el plugin no
   calcula nada: antes de empezar, un aviso amarillo, que queda hasta que lo cierras, dice cuántos píxeles tendría el
   mapa, en qué porcentaje pasa del límite y qué cambiar: otro sensor de la misma variable cuyo mapa cabe (con su tamaño
   de píxel), una región con como mucho tal porcentaje de su extensión o **Export to Google Drive**, sin límite. Por

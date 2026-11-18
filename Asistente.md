@@ -293,7 +293,11 @@ arriba. En una ventana estrecha, las dos partes van en pestañas (**Conversation
 Arriba a la derecha, **Suggest a change or report an error** (Sugerir un cambio o informar de un error) muestra dos
 enlaces, que ya llevan el asistente y su versión: un issue nuevo en GitHub (público, con una cuenta de GitHub; puedes
 pegar pantallazos y seguir la respuesta) o el formulario anónimo (sin cuenta, nombre ni correo; los pantallazos, como
-enlace). Ver [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio).
+enlace). Ver [Problemas frecuentes](Problemas-frecuentes#informar-de-un-error-o-sugerir-un-cambio). Debajo, **Send the
+logs** (Enviar los registros), que está también junto a cada error de la conversación, abre una ventana con las
+últimas líneas de los registros del asistente en este ordenador, sin tu nombre, correo, carpetas, claves ni proyecto:
+los lees, puedes cambiarlos y **Send** los envía al equipo con el formulario anónimo (ver
+[Enviar los registros](Problemas-frecuentes#enviar-los-registros)).
 
 Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o pulsa uno de los ejemplos. Más ejemplos:
 
@@ -323,6 +327,7 @@ Escribe en la caja de abajo (Enter para enviar, Shift+Enter para otra línea) o 
   ver [Conceptos](Conceptos#twi-índice-topográfico-de-humedad))
 - *"Mapa de los biomas de Andalucía"* y *"hectáreas de cada ecorregión del Parque Nacional de Sierra Nevada"* (ver
   [Ecorregiones y biomas](#ecorregiones-y-biomas))
+- *"Clorofila mensual de MODIS en el mar de Alborán en 2020"* (un océano o mar; ver [Océanos y mares](#océanos-y-mares))
 
 Cuanto más concreta la petición (variable, sensor, lugar y fechas), mejor. Si falta algo, el asistente propone una
 opción y pregunta.
@@ -411,6 +416,23 @@ España"*: `{"biome_id": 12, "within": {"country": "ESP"}}`; ver
 resultado añade *within* y esa región. Para los píxeles de un bioma en un país, mejor el país con la condición de
 `where` sobre `BIOME`, o `zones` de `BIOME`. Los títulos de una lista de ecorregiones dan sus nombres (*Iberian
 sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions 2017); ...*).
+
+### Océanos y mares
+
+Los [océanos y mares](Conceptos#océanos-y-mares) son las 101 áreas marinas de la Organización Hidrográfica
+Internacional (OHI), de Marine Regions, las mismas que en las demás herramientas. Pide uno por su nombre, p. ej.
+*"clorofila mensual de MODIS en el mar de Alborán en 2020"*: el asistente lo busca por su nombre en inglés con
+`find_seas` (*Searching for oceans and seas named «Alboran»*) y calcula con su MRGID (`{"sea": 3324}`); no se los
+inventa. Los mares encontrados llegan en una tarjeta, **Oceans and seas named «…»**, cada uno con su área y su MRGID:
+pulsa uno para calcular sobre él (si coinciden varios y ninguno tiene el nombre exacto que escribiste, el asistente
+espera a que elijas). *"El mar del punto 36, -2.5"* es el mar de un punto (`{"sea_at": [-2.5, 36]}`).
+
+Los océanos son lo que queda de ellos fuera de sus mares (el North Atlantic Ocean no tiene ni el mar del Norte ni el
+Mediterráneo), y el Mediterráneo entero son varias áreas marinas, una lista (Alboran Sea, Balearic (Iberian Sea),
+Ligurian Sea, Tyrrhenian Sea, Adriatic Sea, Ionian Sea, Aegean Sea, Mediterranean Sea - Western Basin y Mediterranean
+Sea - Eastern Basin). En mar abierto solo tiene datos la clorofila a de MODIS (Chl-a); las demás variables son de
+tierra (Sentinel-2 y Landsat solo ven las aguas costeras), y sus resultados sobre un mar llevan un aviso (⚠). La
+mayoría de los mares son [áreas grandes](Conceptos#áreas-grandes): píxeles de 1 a 10 km por defecto.
 
 ### Otros datos de Earth Engine
 
@@ -509,7 +531,9 @@ con sus colores y su leyenda (ver [RdNBR](Conceptos#rdnbr-dnbr-relativo-miller-y
 categórica (ecorregiones, biomas), el color de cada clase y la leyenda de las del mapa, con su código y nombre (su
 GeoTIFF tiene los códigos, y su README, el nombre de cada uno). Las regiones grandes
 se descargan con píxeles más grandes (pídelo: *"a 100
-m"*) o se exportan a Google Drive. Revisa **How it is computed** antes de usar
+m"*) o se exportan a Google Drive. Una región de más de 100 000 km² (un país, un bioma, la mayoría de los mares) es un
+[área grande](Conceptos#áreas-grandes): sus series, estadísticas, mapas y GeoTIFF se calculan por defecto en píxeles de
+1 a 10 km, nunca más finos que los de los datos, salvo que pidas otro píxel. Revisa **How it is computed** antes de usar
 un resultado: es lo que se ha calculado de verdad, aunque el modelo diga otra cosa.
 
 **How it is computed** dice también de qué datos salen los valores (**Data source**: las colecciones de Earth Engine y

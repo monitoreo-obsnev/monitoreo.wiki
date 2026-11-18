@@ -181,8 +181,26 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B8 (near infrared), 
   - **MODIS** (Aqua and Terra, NASA's L3SMI product, 4.6 km pixel): NASA's standard ocean colour algorithm, which
     combines band ratios ([O'Reilly et al., 1998](https://doi.org/10.1029/98JC02160)) with an index for waters poor in
     chlorophyll ([Hu et al., 2012](https://doi.org/10.1029/2011JC007395)).
-  - **Sentinel-2**: an empirical formula with B8, B3 and B4 **calibrated only in Sierra Nevada**, with samples of five of
-    its lakes ([Llodrà-Llabrés et al., 2026](https://doi.org/10.1029/2026WR043523)): elsewhere its values are not reliable.
+  - **Sentinel-2**: the model of bands of Table 3b of [Llodrà-Llabrés et al. (2026)](https://doi.org/10.1029/2026WR043523),
+    **calibrated only in the small high-mountain lakes of Sierra Nevada** (oligo-mesotrophic: 0.03 to 4.5 mg/m³ in its
+    56 samples of 2020, 2021 and 2023):
+    `1.0702 − 0.5751·z(B12) + 1.9729·z(B4) − 1.1902·z(B8)`, where z is the surface reflectance of each band
+    standardized with the mean and standard deviation of the samples (the constants of the formula, which give exactly
+    the coefficients of the article with [its data](https://www.hydroshare.org/resource/36d2115b22c144d4ab3f08d3e21245a8)).
+    It is only valid on the water of those lakes, best 40-60 m from the shore and worse closer than about 20 m: over
+    land, other waters (reservoirs, coastal lagoons) or the shore its values, even negative, are not chlorophyll. Nor is
+    it valid on water altered by Saharan dust: the article left out its samples of 2022, of an extreme dust deposition,
+    and on them, in the same lakes, the model gives 0.4 to 17.8 mg/m³ (half above 4) where 0.02 to 2.8 were measured.
+    Values above about 4.5 mg/m³, the highest of its samples, are outside its calibration.
+  - The model was calibrated with images corrected with 6SV and MonitorEO uses the Sen2Cor reflectance
+    (COPERNICUS/S2_SR_HARMONIZED). In lakes, Sen2Cor has done better than ELM
+    ([Llodrà-Llabrés et al., 2023](https://doi.org/10.1016/j.jag.2023.103605)), but it has not been compared with 6SV in
+    these lakes. As each band is divided by a standard deviation of only about 0.015, a difference of 0.01 of reflectance
+    changes the result by about +1.3 mg/m³ in B4, −0.8 in B8 and −0.4 in B12 (the standard deviation of the chlorophyll
+    of the samples is 1.1 mg/m³).
+  - Up to version 0.3.57 of the package the Chl-a of Sentinel-2 was the model of B8, B3 and B4 of a draft of the article
+    without that standardization: it gave about 1.07 mg/m³ everywhere, and those values are not comparable with those of
+    now.
 - **Beware**: the MODIS product is meant for the sea: on turbid coasts, reservoirs and lakes its values are unreliable,
   and with a 4.6 km pixel it is only valid for very large water bodies. Turn off the water filter (`{'water': False}` or
   `'auto'`).
@@ -972,6 +990,8 @@ these keys:
 | Administrative unit of level 2 (province, district, municipality...) by its GAUL code | `{'admin2': 141938}` (province of Granada) | `mo_admin(141938, level = 2)` | Administrative unit (FAO GAUL) |
 | A [municipality of Spain](#municipalities-of-spain) (level 3) by its code of the INE | `{'admin3': '18134'}` (Monachil) or a list | `mo_admin("18134", level = 3)` | Administrative unit, level 3 |
 | The island of a point (of more than 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
+| An [ocean or sea](#oceans-and-seas) of the IHO by its MRGID or its English name | `{'sea': 3324}` or `{'sea': 'Alboran Sea'}` (Alboran Sea), or a list | `mo_sea(3324)`, `mo_sea("Alboran Sea")` | Sea or ocean (IHO) |
+| The sea of a point | `{'sea_at': [-2.5, 36.0]}` | `mo_sea(lon = -2.5, lat = 36)` | Sea at the center of the map |
 | Rectangle (degrees) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (west, south, east, north) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Point, with a buffer in meters | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometry, Feature or FeatureCollection) | `{'geojson': ..., 'name_field': 'name'}` | `mo_geojson(...)` | – |
@@ -1003,8 +1023,8 @@ With any of them, `within` keeps only its part inside another region
   are those of [FAO GAUL 2025](https://data.apps.fao.org) (licence CC BY 4.0): level 1 (autonomous communities,
   regions, states...) and level 2 (provinces, districts, municipalities..., depending on the country). Each is named
   by its full name (*Granada, Andalucía, Spain*), because names repeat from one country to another. A country is the
-  union of its units of level 1, simplified to 500 m. A country or a big region is a large area: compute with MODIS
-  or with a coarse pixel.
+  union of its units of level 1, simplified to 500 m. A country or a big region is a [large area](#large-areas),
+  computed by default on pixels of 1 to 10 km: compute with MODIS or the climate.
 - <a id="municipalities-of-spain"></a>**Municipalities of Spain** are the administrative units of **level 3**: the
   8,132 municipalities of the [INSPIRE service of administrative units](https://www.ign.es/wfs-inspire/unidades-administrativas)
   of the Instituto Geográfico Nacional (IGN, licence CC BY 4.0 ign.es; the boundaries have an uncertainty of about
@@ -1043,7 +1063,47 @@ polygon per biome); or `{'biome_at': [lon, lat]}`, the biome of the ecoregion at
 | R | `mo_biome(12)`, `mo_biome(lon = -3.3, lat = 37.1)`, `mo_biome(12, within = mo_country("ESP"))` |
 | Assistant | ask for it: *"annual NDVI of MODIS of the Mediterranean biome in Spain"* |
 | QGIS | **Region**: **Biome at the center of the map**, the biome that contains the center of the canvas, only its part in the map extent |
-| Earth Engine app | **Region**: **Biome**, clicking on the map: its part in the map view, with the limit of 100,000 km² of the app |
+| Earth Engine app | **Region**: **Biome**, clicking on the map: its part in the map view, with the limit of 100,000 km² of the app (more with MODIS or the climate: [large areas](#large-areas)) |
+
+### Oceans and seas
+
+The oceans and seas are the 101 **sea areas of the International Hydrographic Organization** (IHO, its *Limits of
+Oceans and Seas*, with the Southern Ocean of Marine Regions), from the intersect of the Exclusive Economic Zones and IHO
+sea areas, version 5, of [Marine Regions](https://www.marineregions.org) (Flanders Marine Institute, 2024,
+[doi:10.14284/699](https://doi.org/10.14284/699), licence CC BY 4.0): its 572 parts (a sea by each exclusive economic
+zone and by the high seas) dissolved by sea, in a public table of Earth Engine, the same for every tool, the Earth
+Engine app too. (*IHO Sea Areas* itself, of 2018, has a licence CC BY-NC-SA 4.0: non commercial, share alike.)
+
+- A sea is given by its **MRGID** (the identifier of Marine Regions: 3324, the Alboran Sea) or by its **English name**,
+  in any case and with or without accents (`'Alboran Sea'`), or by a list of them (a result per sea):
+  `{'sea': 3324}`, `{'sea': 'Alboran Sea'}`; or as the sea at a point, `{'sea_at': [-2.5, 36.0]}` (none on land).
+- They are found by name without Earth Engine: `find_seas('alboran')` in Python and MCP, `mo_seas("alboran")` in R,
+  `monitoreo seas alboran`, **Sea or ocean (IHO)** in QGIS and the app, or by asking the assistant. Each one comes with
+  its area (km², that of Marine Regions) and its bounds.
+- **The oceans are what is left of them out of their seas**: the North Atlantic Ocean has neither the North Sea nor the
+  Mediterranean. And a sea may be several areas: the Mediterranean is nine (the Alboran Sea, the Balearic (Iberian)
+  Sea, the Ligurian, Tyrrhenian, Adriatic, Ionian and Aegean seas, and its Western and Eastern basins), given as a
+  list; `find_seas('mediterranean')` gives its two basins.
+- The polygons are simplified to about 100 m (0.001°) and, those of more than 100,000 km², to about 1 km (0.01°), as
+  those are computed on pixels of 1 to 10 km: their areas change by 0.07 % in the median, and up to 4 % in the seas
+  of fjords and deltas of high latitudes (the Norwegian, Laptev and Beaufort seas).
+- **Only some variables have data over the open sea**: of the catalog, the chlorophyll-a of MODIS (`Chl-a`, sensor
+  `Modis`: the Ocean Color L3SMI of Aqua and Terra, 4.6 km; in the copy of the Earth Engine data catalog of MonitorEO
+  its images end on 30 November 2025, and a later period warns of it). The rest of the catalog is of the land (the
+  land products of MODIS, ERA5-Land, TerraClimate, CHIRPS, WorldClim...), and Sentinel-2 and Landsat only see the
+  coastal waters: their results over a sea say so in a warning. Other data of the sea can be computed by their ID
+  ([Earth Engine data by its ID](#earth-engine-data-by-its-id)), e.g. the sea surface temperature of NOAA OISST,
+  `NOAA/CDR/OISST/V2_1`.
+- Most seas (75 of the 101) have more than 100,000 km²: they are [large areas](#large-areas).
+- The results of a sea cite Marine Regions, with its credit line.
+
+| Tool | How |
+|---|---|
+| Python, MCP server, command line | `{'sea': 3324}`, `{'sea': ['Alboran Sea', 'Balearic (Iberian Sea)']}`, `{'sea_at': [-2.5, 36.0]}` |
+| R | `mo_seas("alboran")`, `mo_sea(3324)`, `mo_sea(lon = -2.5, lat = 36)` |
+| Assistant | ask for it: *"monthly chlorophyll of MODIS in the Alboran Sea in 2020"* |
+| QGIS | **Region**: **Sea or ocean (IHO)** (search by name) or **Sea at the center of the map** |
+| Earth Engine app | **Region**: **Sea or ocean (IHO)**, by name or clicking on the map |
 
 ### A region within another (within)
 
@@ -1073,6 +1133,27 @@ A region across the meridian of 180° (an island or a unit of Fiji) is measured 
 longitude and latitude (which then go from -180° to 180°): a small one keeps the UTM zone of its centre.
 
 With another `crs` (e.g. `crs='EPSG:25830'`), the GeoTIFFs are in that one. The Earth Engine app uses the same rule.
+
+### Large areas
+
+A region of **more than 100,000 km²** (its biggest feature: a country, a biome, most seas) is a large area: its series,
+trends, comparisons, statistics, areas by class and the maps to download are computed by default on pixels of **1 to
+10 km**, those that give about a million pixels (ten million for the areas by class), rounded to 1, 2, 5 or 10 km, and
+never finer than those of the data. The smaller regions keep the pixel of the data, or a bigger one for about a million
+pixels, as before.
+
+| Region | km² | NDVI of MODIS (250 m) | Chl-a of MODIS (4.6 km) |
+|---|---|---|---|
+| Alboran Sea | 54,482 | 250 m (not a large area) | 4.6 km |
+| Spain | about 506,000 | 1 km | – |
+| Mediterranean Sea – Western Basin | 475,507 | 1 km | 4.6 km |
+| North Atlantic Ocean | 34,363,916 | 10 km | 10 km |
+
+- A `scale` (statistics) or `resolution` (maps) given is used as it is, e.g. `scale=250` for the NDVI of MODIS on its
+  own pixels, which takes longer and spends more EECUs.
+- The maps on the screen (map layers) are drawn by Earth Engine at the scale of the zoom: the rule is not for them.
+- In the Earth Engine app, a large area (up to 100 million km², every ocean) is computed only with data of pixels of
+  250 m or more (MODIS, the climate); Sentinel-2 (up to 5,000 km²) and Landsat (up to 100,000 km²) keep their limits.
 
 ## Period and season
 

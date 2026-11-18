@@ -289,7 +289,10 @@ a narrow window, the two parts are in tabs (**Conversation** and **Results**).
 At the top right, **Suggest a change or report an error** shows two links, already filled with the assistant and its
 version: a new issue on GitHub (public, with a GitHub account; you can paste screenshots and follow the answer) or the
 anonymous form (no account, no name and no email; screenshots as a link). See
-[Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change).
+[Troubleshooting](Troubleshooting#report-an-error-or-suggest-a-change). Below them, **Send the logs**, which is also
+next to each error of the conversation, opens a window with the newest lines of the logs of the assistant on this
+computer, without your name, email, folders, keys or project: you read them, you can change them, and **Send** sends
+them to the team with the anonymous form (see [Send the logs](Troubleshooting#send-the-logs)).
 
 Type in the box at the bottom (Enter to send, Shift+Enter for another line) or click one of the examples. More examples:
 
@@ -319,6 +322,7 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
   [Concepts](Concepts#twi-topographic-wetness-index))
 - *"Map of the biomes of Andalusia"* and *"hectares of each ecoregion of Sierra Nevada National Park"* (see
   [Ecoregions and biomes](#ecoregions-and-biomes))
+- *"Monthly chlorophyll of MODIS in the Alboran Sea in 2020"* (an ocean or sea; see [Oceans and seas](#oceans-and-seas))
 
 The more specific the request (variable, sensor, place and dates), the better. If something is missing, the assistant
 suggests an option and asks.
@@ -407,6 +411,23 @@ MODIS or the climate at an annual step; the title of the result adds *within* an
 biome in a country, better the country with the condition of `where` on `BIOME`, or `zones` of `BIOME`. The titles of a
 list of ecoregions give their names (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE
 Ecoregions 2017); ...*).
+
+### Oceans and seas
+
+The [oceans and seas](Concepts#oceans-and-seas) are the 101 sea areas of the International Hydrographic Organization
+(IHO), of Marine Regions, the same as in the other tools. Ask for one by its name, e.g. *"monthly chlorophyll of MODIS
+in the Alboran Sea in 2020"*: the assistant looks it up by its English name with `find_seas` (*Searching for oceans and
+seas named «Alboran»*) and computes with its MRGID (`{"sea": 3324}`); it does not make them up. The seas found come in
+a card, **Oceans and seas named «…»**, each with its area and its MRGID: press one to compute over it (if several match
+and none has the very name you wrote, the assistant waits for you to choose). *"The sea at the point 36, -2.5"* is the
+sea at a point (`{"sea_at": [-2.5, 36]}`).
+
+The oceans are what is left of them out of their seas (the North Atlantic Ocean has neither the North Sea nor the
+Mediterranean), and the whole Mediterranean is several sea areas, a list (Alboran Sea, Balearic (Iberian Sea),
+Ligurian Sea, Tyrrhenian Sea, Adriatic Sea, Ionian Sea, Aegean Sea, Mediterranean Sea - Western Basin and Mediterranean
+Sea - Eastern Basin). Over the open sea only the chlorophyll-a of MODIS (Chl-a) has data; the other variables are of the
+land (Sentinel-2 and Landsat only see the coastal waters), and their results over a sea carry a warning (⚠). Most seas
+are [large areas](Concepts#large-areas): pixels of 1 to 10 km by default.
 
 ### Other Earth Engine data
 
@@ -503,7 +524,9 @@ with their colours and their legend (see [RdNBR](Concepts#rdnbr-relative-dnbr-mi
 categorical layer (ecoregions, biomes), the colour of each class and the legend of those in the map, with their code
 and name (its GeoTIFF has the codes, and its README, the name of each one). Large regions are
 downloaded with larger pixels (ask for it: *"at 100
-m"*) or exported to Google Drive. Check **How it is computed** before using
+m"*) or exported to Google Drive. A region of more than 100,000 km² (a country, a biome, most seas) is a
+[large area](Concepts#large-areas): its series, statistics, maps and GeoTIFFs are computed by default on pixels of 1 to
+10 km, never finer than those of the data, unless you ask for another pixel. Check **How it is computed** before using
 a result: it is what has really been computed, whatever the model says.
 
 **How it is computed** also says which data the values come from (**Data source**: the Earth Engine collections and

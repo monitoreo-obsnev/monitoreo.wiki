@@ -15,6 +15,24 @@ Earth Engine tienen el botón **Suggest a change or report an error**, que relle
 
 Para un error, di la herramienta, la variable, el sensor, la región, las fechas y el mensaje que viste.
 
+### Enviar los registros
+
+El asistente y el complemento de QGIS guardan en este ordenador lo que hacen y los errores que tienen, en la carpeta
+`MonitorEO` (o en la de `MONITOREO_OUTPUT`): `assistant.log` y `assistant-output.log` el asistente, y `qgis.log` el
+complemento (cada tarea, cómo terminó y, si falló, su traza). Cada registro guarda sus últimos 2 MB.
+
+Cuando algo falla, el botón **Send the logs** (Enviar los registros), junto al error (en la conversación del asistente;
+en la barra de mensajes de QGIS) o en el menú **Suggest a change or report an error**, abre una ventana con las últimas
+líneas de esos registros y un cuadro para contar qué estabas haciendo. Los registros llegan a esa ventana ya sin lo que
+diría quién eres: tu carpeta personal (`~`), tu nombre de usuario y el de tu ordenador, las direcciones de correo, las
+claves y los tokens, el identificador de la instalación y tu proyecto de Earth Engine. Léelos: puedes borrar o cambiar
+lo que quieras. **Send** los envía al equipo con el formulario anónimo, como un error de esa herramienta y su versión
+(como mucho 40.000 caracteres: el principio y las líneas más recientes). Si no se pueden enviar (sin red, o el
+formulario no admite respuestas), la ventana dice por qué: copia el texto y usa el formulario o un issue.
+
+La app de Earth Engine no guarda registros en el ordenador (todo pasa en el navegador): usa el formulario o un issue
+con el mensaje que viste.
+
 ## Earth Engine
 
 **"Please authorize access to your Earth Engine account" o "credentials not found".** Falta autenticarse en este
