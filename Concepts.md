@@ -40,8 +40,8 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023) | – |
 | `LSWI` | Land surface water index | Sentinel-2, Landsat | – |
 | `NDSI` | Normalized difference snow index | Sentinel-2, Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
-| `SCF` | Snow cover frequency | Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | % |
-| `SCD` | Snow cover days | Landsat, MODIS MOD10A1 and MYD10A1 | days |
+| `SCF` | Snow cover frequency | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 and MYD10A1 (500 m) | % |
+| `SCD` | Snow cover days | Landsat, Sentinel-2, MODIS MOD10A1 and MYD10A1 | days |
 | `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
 | `LE` | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
@@ -254,11 +254,11 @@ There are two indices with this name, and MonitorEO uses one or the other depend
 
 ### SCF: snow cover frequency
 
-- **What it measures**: how often there is snow or ice on each pixel: of all the times Landsat saw it without clouds in
-  the period, the percentage in which it had snow, from 0 to 100 %. A pixel seen without clouds 25 times in a season, 6
+- **What it measures**: how often there is snow or ice on each pixel: of all the times the satellite saw it without
+  clouds in the period, the percentage in which it had snow, from 0 to 100 %. A pixel seen without clouds 25 times in a season, 6
   of them with snow, has an SCF of 24 %.
-- **In MonitorEO**: with Landsat (30 m; Landsat 5, 7 until May 2003, 8 and 9) and with MODIS (500 m, below). In each
-  image of Landsat, each pixel has snow (100) or not (0):
+- **In MonitorEO**: with Landsat (30 m; Landsat 5, 7 until May 2003, 8 and 9), with Sentinel-2 (20 m, since 2017) and
+  with MODIS (500 m), these two below. In each image of Landsat, each pixel has snow (100) or not (0):
   - **In the sun**: snow if NDSI ≥ 0.35, green > 0.1 and NIR > 0.1 (surface reflectance). The last two discard dark
     surfaces and water, which can also give a high NDSI. The pixels that Landsat flags as water are removed.
   - **In the shadow of the relief**: in winter the sun is low and the steep north slopes are in shadow. Snow in shadow
@@ -276,6 +276,19 @@ There are two indices with this name, and MonitorEO uses one or the other depend
     the NASA product ([Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P);
     [Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)). In the ZEC Sierra Nevada it gives the same SCF per
     season as the study of the OBSNEV with MODIS (0.04 points of mean difference, 2008-09 to 2021-22).
+  - **With Sentinel-2** (since March 2017, an image every 5 days): the same rules as Landsat with its green (B3), near
+    infrared (B8) and SWIR1 (B11, of 20 m, so the SCF is of 20 m) bands. In the sun, the surface reflectance (L2A); in
+    the shadow of the relief, above 1500 m, the TOA of the same scene (Level-1C), with the mean sun of each scene.
+    Clouds from Cloud Score+ (`cs_cdf` below 0.6; [Pasquarella et al.,
+    2023](https://doi.org/10.1109/CVPRW59228.2023.00206)), always, whatever `quality`, and water from the class 6 of
+    the SCL; only the scenes with less than 80 % of clouds. Checked in the ZEC Sierra Nevada, seasons 2017-18 to 2025-26
+    ([Gascoin et al., 2019](https://doi.org/10.5194/essd-11-493-2019), with Sentinel-2):
+    - the same days as Landsat (238 days): 99.6 % of the pixels agree in the sun and 95 % in the shadow (with the
+      surface reflectance in the shadow, 92.7 %: hence the TOA);
+    - Cloud Score+ does not take snow for cloud: it flags as cloud 4 % of the pixels with snow and no clouds according
+      to MODIS at the same time, and 8 % of those without snow (the SCL, 7 % and 10 %);
+    - per season, its SCF is +0.2 points on average from that of Landsat and −0.4 from that of MODIS Terra; each pixel
+      has some 35 to 41 clear observations per season (Landsat, 10 to 24).
 
   The SCF of a pixel is the **mean** of its images, so its metric is always the mean (`metric='mean'`), also in maps,
   whose default is the median: the other metrics give an error, and QGIS and the Earth Engine app set it themselves.
@@ -304,8 +317,8 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 
 - **What it measures**: how many days each pixel had snow or ice in a season, a year or a month, from 0 to the days of
   the period: the snow cover frequency (SCF) turned into days, what the literature calls snow persistence.
-- **In MonitorEO**: with Landsat (30 m, since 1984) and with MODIS Terra (MOD10A1, since 2000) and Aqua (MYD10A1, since
-  July 2002), of 500 m. It comes from the same images as the SCF of its sensor (snow = 100, no snow = 0, with its rules
+- **In MonitorEO**: with Landsat (30 m, since 1984), with Sentinel-2 (20 m, since 2017) and with MODIS Terra (MOD10A1,
+  since 2000) and Aqua (MYD10A1, since July 2002), of 500 m. It comes from the same images as the SCF of its sensor (snow = 100, no snow = 0, with its rules
   and its fixed filters), month by month:
 
   days = sum over the months of (SCF of the month / 100 × days of that month in the period)
@@ -321,16 +334,19 @@ mo.time_series({'wdpa_id': 389011}, 'SCF', 'Landsat', '1990-10-01', '2025-05-31'
 - **Beware**:
   - It is an **estimate**: with Landsat there is an image every 8 to 16 days, fewer with clouds, and the days come from
     those there are. Look at `n_images`: with few images the value is unreliable (e.g. the season 2011-12 has 2, because
-    MonitorEO does not use Landsat 7 after May 2003 and Landsat 8 starts in 2013). MODIS, with an image a day, follows
-    the days better, but with 500 m pixels.
+    MonitorEO does not use Landsat 7 after May 2003 and Landsat 8 starts in 2013). Sentinel-2, with an image every 5
+    days since 2017, follows them better than Landsat, and MODIS, with an image a day, better still, but with 500 m
+    pixels.
   - Checked in the ZEC Sierra Nevada (seasons 2008-09 to 2021-22): the SCF of MODIS matches that of the study of the
     OBSNEV (0.04 points of mean difference), and the days of Landsat and MODIS follow the SCF × the days of the season,
-    somewhat above when the snowiest months are the cloudiest.
-  - The same warnings as the SCF of its sensor: thresholds set in Sierra Nevada and, with Landsat, the shadow with the
-    SRTM.
+    somewhat above when the snowiest months are the cloudiest. In the seasons 2017-18 to 2025-26, the days of
+    Sentinel-2 follow those of MODIS Terra (a correlation of 0.95 between seasons; Landsat, 0.89), some 2 days below on
+    average.
+  - The same warnings as the SCF of its sensor: thresholds set in Sierra Nevada and, with Landsat and Sentinel-2, the
+    shadow with the SRTM.
 - **References**: [Macander et al. (2015)](https://doi.org/10.1016/j.rse.2015.02.028), with Landsat;
   [Hammond et al. (2018)](https://doi.org/10.1002/joc.5674) and [Gascoin et al. (2015)](https://doi.org/10.5194/hess-19-2337-2015),
-  with MODIS.
+  with MODIS; [Gascoin et al. (2019)](https://doi.org/10.5194/essd-11-493-2019), with Sentinel-2.
 
 ```python
 # snow cover days of each season (October to May) in the Sierra Nevada National Park, with MODIS
@@ -339,6 +355,8 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2000-10-01', '2025-05-31', 
 # map of the mean snow cover days per season, with Landsat
 mo.map_layer({'wdpa_id': 389011}, 'SCD', 'Landsat', '2013-10-01', '2025-05-31', metric='days',
              season=['10-01', '05-31'])
+# snow cover days of each month of the season 2021-22, with Sentinel-2
+mo.time_series({'wdpa_id': 389011}, 'SCD', 'Sentinel-2', '2021-10-01', '2022-05-31', step='monthly', metric='days')
 ```
 
 ### ET and LE: evapotranspiration and latent heat
