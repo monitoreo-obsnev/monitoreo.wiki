@@ -175,6 +175,9 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
 - *"Annual NDVI of MODIS since 2015 only in the Mediterranean biome of Spain."* (`time_series` with the region
   `{"country": "ESP"}` and `where` `[{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}]`; or, with the region
   `{"biome_id": 12, "within": {"country": "ESP"}}`, the outline of the biome within Spain: [Concepts](Concepts#biomes))
+- *"Monthly chlorophyll of MODIS in the Alboran Sea in 2020."* (`find_seas` with `text` `Alboran`, then `time_series`
+  with the region `{"sea": 3324}`, `variable: "Chl-a"` and `sensor: "Modis"`, the only one with data over the open sea;
+  for the whole Mediterranean, the list of its sea areas: [oceans and seas](Concepts#oceans-and-seas))
 - *"Export to my Drive the Sentinel-2 NDVI of 2023 of Sierra Nevada Natural Park at 10 m"* and then *"Has it
   finished?"* (`export_image_to_drive`, `task_status`)
 - *"Prepare the input variables of a model: NDVI p5 and p95 of Sentinel-2 and annual maximum LST of MODIS from 2021 to
@@ -288,6 +291,7 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 | `community_themes`, `community_datasets` | Themes and datasets of the GEE Community Catalog, with their ID (from the copy of its index: without Earth Engine) |
 | `find_protected_areas` | WDPA protected areas by name, with their ID (`designation` `ramsar`: only Ramsar sites) |
 | `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code; level 3, the municipalities of Spain (IGN) |
+| `find_seas` | [Oceans and seas](Concepts#oceans-and-seas) (the sea areas of the IHO, Marine Regions) by their English name, with their MRGID, area and bounds (without Earth Engine) |
 | `time_series` | Time series (table, CSV and chart); with `doy`, a line per year over the days of the year or, with `interannual` (the metric between the years) or `other_variable` (a second variable of the catalog on the right axis, with `other_sensor`), the seasonal profile of one or two variables; `ylim` and `other_ylim`, the y axes, e.g. `[-1, 1]` |
 | `map_layer` | Map: tile URL and preview; with `figure: true`, instead of them, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits; its path in `file`). A categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and, instead of the colour ramp, the legend of the classes of the region (`classes`), also in the figure |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles); of a categorical layer, the majority class (`mode`, the default, with `mode_label`, its code and name) and `count` |
@@ -306,10 +310,16 @@ The options of each tool are those of the Python function of the same name ([Pyt
 are JSON objects ([Concepts](Concepts#regions)), also a biome of RESOLVE (`{"biome_id": 12}`, or
 `{"biome_at": [lon, lat]}`) and any region only within another (`{"biome_id": 12, "within": {"country": "ESP"}}`; see
 [Concepts](Concepts#biomes) and [Concepts](Concepts#a-region-within-another-within)). A whole biome spans continents:
-give it within a region, or compute with MODIS or the climate at an annual step. The titles of a list of ecoregions
-give their names (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions 2017);
-...*), not *Ecoregion [793, 794]*. The tools that compute take, instead of `variable` and `sensor`, `collection` or
-`image` with `band` (one or several), `band_reducer`, `band_scale`, `band_offset`, `unit` and `terrain`
+give it within a region, or compute with MODIS or the climate at an annual step. An ocean or sea, one of the 101 sea
+areas of the IHO of Marine Regions ([oceans and seas](Concepts#oceans-and-seas)), is `{"sea": 3324}` (the MRGID of
+`find_seas`) or `{"sea": "Alboran Sea"}` (its English name), or a list of them (the whole Mediterranean is several), and
+`{"sea_at": [lon, lat]}` is the sea at a point; over the open sea only the chlorophyll-a of MODIS (`Chl-a`, `Modis`)
+has data, and the results of the other variables over a sea carry a warning (`warnings`). A region of more than
+100,000 km² (a country, a biome, most seas) is a [large area](Concepts#large-areas): it is computed by default on
+pixels of 1 to 10 km, never finer than those of the data, unless `scale` or `resolution` is given. The titles of a list
+of ecoregions give their names (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions
+2017); ...*), not *Ecoregion [793, 794]*. The tools that compute take, instead of `variable` and `sensor`, `collection`
+or `image` with `band` (one or several), `band_reducer`, `band_scale`, `band_offset`, `unit` and `terrain`
 ([Other Earth Engine data](#other-earth-engine-data)). So `variable` and `sensor` are optional, but the dates are not:
-`time_series`, `export_time_series_to_drive`, `trend_table`, `trend_map` and `download_trend` require `start` and
-`end`, and `compare_series`, `compare_map` and `download_comparison` also `other_start` and `other_end`.
+`time_series`, `export_time_series_to_drive`, `trend_table`, `trend_map` and `download_trend` require `start` and `end`,
+and `compare_series`, `compare_map` and `download_comparison` also `other_start` and `other_end`.

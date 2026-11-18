@@ -4,6 +4,7 @@
 
 - [Primeros pasos](Primeros-pasos)
 - [Instalación paso a paso](Instalación-paso-a-paso)
+- [Cuenta de Earth Engine](Cuenta-de-Earth-Engine)
 - [Conceptos](Conceptos)
 
 **Herramientas**
@@ -32,6 +33,7 @@
 
 - [Getting started](Getting-started)
 - [Step-by-step installation](Step-by-step-installation)
+- [Earth Engine account](Earth-Engine-account)
 - [Concepts](Concepts)
 
 **Tools**

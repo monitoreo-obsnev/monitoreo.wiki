@@ -91,6 +91,9 @@ mo_ecoregion(793)                              # ecoregion by ID, or mo_ecoregio
 mo_biome(12)                                   # RESOLVE biome by its code, or mo_biome(lon = -3.3, lat = 37.1)
 mo_biome(12, within = mo_country("ESP"))       # only its part within another region
 mo_bbox(-3.6, 36.9, -2.6, 37.3)                # west, south, east, north
+mo_seas("alboran")                             # oceans and seas by English name, without Earth Engine (MRGID 3324)
+alboran <- mo_sea(3324)                        # an ocean or sea by its MRGID, or mo_sea("Alboran Sea")
+mo_sea(lon = -2.5, lat = 36)                   # the sea at a point
 mo_point(-3.42, 37.13, buffer = 1500)          # circle of 1.5 km
 zones <- mo_sf(sf::st_read("zonas.gpkg"), "nombre")   # any sf object of polygons; one series per polygon
 ```
@@ -98,6 +101,16 @@ zones <- mo_sf(sf::st_read("zonas.gpkg"), "nombre")   # any sf object of polygon
 A whole biome spans continents: give it within another region (`within`) or compute with MODIS or the climate and an
 annual step. For the pixels of a biome in a country, better the country with a condition of `where` on the classes of
 `"BIOME"` (below) or the zones of `"BIOME"` ([Concepts](Concepts#biomes)).
+
+The [oceans and seas](Concepts#oceans-and-seas) are the 101 sea areas of the International Hydrographic Organization
+(IHO), of Marine Regions, the same in every tool. The oceans are what is left of them out of their seas (the North
+Atlantic Ocean has neither the North Sea nor the Mediterranean), and the whole Mediterranean is several sea areas, a
+vector: `mo_sea(c(3324, 3322, 3363, 3386, 3314, 3351, 3315, 4279, 4280))`. Over the open sea only the chlorophyll-a of
+MODIS has data, `mo_time_series(alboran, "Chl-a", "Modis", "2020-01-01", "2020-12-31", step = "monthly")`; the other
+variables are of the land (Sentinel-2 and Landsat only see the coastal waters), and their results over a sea carry a
+warning. A region of more than 100,000 km² (a country, a biome, most seas) is a [large area](Concepts#large-areas):
+it is computed by default on pixels of 1 to 10 km, never finer than those of the data; a `scale` or `resolution` given
+is used as given.
 
 Only part of the region: `where`, in every function with a region
 ([Concepts](Concepts#filtering-the-study-area)):
@@ -248,7 +261,8 @@ terra::plot(terra::rast(f$file))
 
 The GeoTIFF is in the UTM zone of the centre of the region (`crs = "auto"`; EPSG:6933, equal area, in a region wider
 than 40° of longitude, such as a whole biome: see [Concepts](Concepts#projection-of-the-computations)) or another system
-(`crs = "EPSG:25830"`). That of a categorical layer holds the codes of the classes, and its element `classes` and its
+(`crs = "EPSG:25830"`), with the pixel of the data (1 to 10 km in a [large area](Concepts#large-areas)) or that of
+`resolution`. That of a categorical layer holds the codes of the classes, and its element `classes` and its
 README give the name of each code: `mo_download_image(sn, "ECOREGION", "RESOLVE", path = "ecoregions.tif")`.
 
 **True colour.** `mo_rgb_map()` takes the arguments of `mo_map_layer()` and gives the true colour of the same images
@@ -544,7 +558,8 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_community_themes()`, `mo_community()` | Themes and datasets of the GEE Community Catalog ([more](Concepts#gee-community-catalog)) |
 | `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
 | `mo_admin_units()` | Search administrative units of FAO GAUL 2025, and the municipalities of Spain (level 3) |
-| `mo_wdpa()`, `mo_ecoregion()`, `mo_biome()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions (a biome, also only within another region: `mo_biome(12, within = mo_country("ESP"))`) |
+| `mo_seas()` | Search oceans and seas (the sea areas of the IHO, Marine Regions) by their English name, with their MRGID, without Earth Engine ([more](Concepts#oceans-and-seas)) |
+| `mo_wdpa()`, `mo_ecoregion()`, `mo_biome()`, `mo_country()`, `mo_admin()`, `mo_island()`, `mo_sea()`, `mo_bbox()`, `mo_point()`, `mo_geojson()`, `mo_sf()` | Regions (a biome, also only within another region: `mo_biome(12, within = mo_country("ESP"))`; an ocean or sea by its MRGID or name, or the sea at a point: `mo_sea(3324)`, `mo_sea(lon = -2.5, lat = 36)`) |
 | `mo_time_series()`, `mo_plot()` | Time series and its chart (with `doy`, a line per year, or the seasonal profile of one or two variables on two y axes) |
 | `mo_map_layer()`, `mo_leaflet()`, `mo_image()` | Maps: tiles, leaflet (one or several maps) and rgee (with `rgb = TRUE`, the true colour) |
 | `mo_rgb_map()`, `mo_download_rgb()` | True colour of the images of a map: tiles and GeoTIFF ([more](Concepts#true-colour-rgb-of-the-images)) |

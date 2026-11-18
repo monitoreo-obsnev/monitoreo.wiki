@@ -25,6 +25,15 @@ Mediterranean biome in Spain is `'{"biome_id": 12, "within": {"country": "ESP"}}
 region, or compute with MODIS or the climate at an annual step; for the pixels of a biome in a country, better the
 country with `--where` on the classes of `BIOME` (below) or `--zones` of `BIOME`.
 
+An ocean or sea, one of the 101 sea areas of the IHO of Marine Regions ([oceans and seas](Concepts#oceans-and-seas)), is
+`'{"sea": 3324}'` (its MRGID) or `'{"sea": "Alboran Sea"}'` (its English name, in any case and with or without accents),
+or a list, `'{"sea": [3324, 3322]}'`; `'{"sea_at": [-2.5, 36]}'` is the sea at a point, and `monitoreo seas` finds them
+by name (below). The oceans are what is left of them out of their seas, and the whole Mediterranean is several sea areas
+(a list). Over the open sea only the chlorophyll-a of MODIS (`Chl-a`, sensor `Modis`) has data; the other variables are
+of the land, and their results over a sea carry a warning. A region of more than 100,000 km² (a country, a biome, most
+seas) is a [large area](Concepts#large-areas): it is computed by default on pixels of 1 to 10 km, never finer than those
+of the data; a `--scale` or `--resolution` given is used as given.
+
 Write the options in full (`--csv`, `--temporal`): some abbreviations that used to work, such as `--c` or `--te`, could
 now also be `--collection` or `--terrain`, and the command stops with `ambiguous option`.
 
@@ -101,6 +110,25 @@ SITE_ID    NAME                  DESIG                                          
 349268     Doñana                Parque Natural                                  ESP   682.4
 ```
 
+`monitoreo seas` finds the oceans and seas by their English name, with their MRGID, without Earth Engine:
+
+```bash
+monitoreo seas mediterranean
+```
+
+```
+MRGID  NAME                               AREA_KM2  BOUNDS
+4280   Mediterranean Sea - Eastern Basin  1168342   10.016 30.068 36.216 37.801
+4279   Mediterranean Sea - Western Basin  475507    -2.193 35.572 12.424 43.924
+```
+
+The monthly chlorophyll-a of MODIS in the Alboran Sea in 2020:
+
+```bash
+monitoreo series Chl-a --sensor Modis --region '{"sea": "Alboran Sea"}' --start 2020-01-01 --end 2020-12-31 \
+    --step monthly --csv chl_alboran.csv --png chl_alboran.png
+```
+
 ## Time series
 
 The monthly MODIS NDVI in the Doñana National Park in 2023:
@@ -125,7 +153,8 @@ NDVI Modis | 2023-01-01 / 2023-12-31 | monthly mean, spatial mean | scale 250 m 
 Options: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (in time: `mean`, `median`, `max`, `std`,
 `cv`, `p95`...), `--stat` (over the region: `mean`, `median`, `min`, `max`, `std`, `cv` or `pN`; `cv`, the coefficient
 of variation in %, see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)), `--scale` (pixel in
-metres), `--csv` and `--png`.
+metres; by default that of the data, or bigger in big regions: 1 to 10 km in a [large area](Concepts#large-areas)),
+`--csv` and `--png`.
 
 If the period begins before the first image of the data, or ends after the last one of data that ended, the command says
 so in a `WARNING:` line before computing (a period that ends before the first image, falls between Landsat 5 and Landsat
@@ -207,8 +236,8 @@ ndvi_summer.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 
 ```
 
 Options: `--metric` (`median` by default), `--temporal` and `--interannual` (the metric of each year and then across
-years, see [Concepts](Concepts#maps-aggregation-over-time)), `--resolution` (pixel in metres), `--out` and `--rgb`
-(below). It is
+years, see [Concepts](Concepts#maps-aggregation-over-time)), `--resolution` (pixel in metres; by default that of the
+data, 1 to 10 km in a [large area](Concepts#large-areas)), `--out` and `--rgb` (below). It is
 `download_image` of the [Python package](Python-package#7-download-a-map-as-geotiff): for small regions; large ones are
 better exported to Google Drive. The grid is in the UTM zone of the centre of the region or, if the region spans more
 than 40° of longitude, in EPSG:6933, of equal area (see

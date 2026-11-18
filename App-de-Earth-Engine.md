@@ -30,13 +30,22 @@ De arriba abajo:
   segundos en cargar; **Ramsar sites only** deja solo los sitios Ramsar), una **Administrative unit** (de nivel 1 o 2 de
   FAO GAUL 2025, por su nombre y, si quieres, su país, o de nivel 3, un [municipio de España](Conceptos#municipios-de-españa)
   del IGN, por su nombre o su código del INE, con el crédito de sus datos bajo la región), la **Ecoregion** de RESOLVE 2017, el **Biome** (bioma) o la
-  **Island** en la que pulses en el mapa, el **Map view** o un
+  **Island** en la que pulses en el mapa, un **Sea or ocean (IHO)** (ver abajo), el **Map view** o un
   **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie. Un bioma entero
   abarca continentes, así que **Biome** se queda con su parte en la vista del mapa (*Click on the map over the biome:
   its part in the map view (a whole biome spans continents).*): la región se llama con el nombre del bioma seguido de
-  `· Map view`, y el límite de la app (100 000 km², ver [Límites](#límites)) vale para esa parte, así que acerca el mapa
-  si es demasiado grande. En el mar no hay bioma (*No biome at that point (the sea?).*). Ver
-  [Conceptos](Conceptos#biomas).
+  `· Map view`, y el límite de la app (100 000 km², o más con MODIS o el clima: ver [Límites](#límites)) vale para esa
+  parte, así que acerca el mapa si es demasiado grande. En el mar no hay bioma (*No biome at that point (the sea?).*).
+  Ver [Conceptos](Conceptos#biomas).
+- **Sea or ocean (IHO)** (mar u océano): una de las 101 áreas marinas de la Organización Hidrográfica Internacional,
+  de Marine Regions ([océanos y mares](Conceptos#océanos-y-mares)): escribe su nombre en inglés (p. ej. `Alboran`),
+  **Search** y elígelo en **Choose the sea** (cada uno con su área y su MRGID), o pulsa en el mapa sobre el mar: el
+  mar de ese punto. Bajo la región sale el crédito de Marine Regions. Los océanos son lo que queda de ellos fuera de
+  sus mares (el North Atlantic Ocean no tiene ni el mar del Norte ni el Mediterráneo), y el Mediterráneo entero son
+  varias áreas marinas. En mar abierto solo tiene datos la clorofila a de MODIS (`Chl-a · Modis`); las demás variables
+  son de tierra (Sentinel-2 y Landsat solo ven las aguas costeras), y sus resultados sobre un mar llevan un aviso. La
+  mayoría de los mares son [áreas grandes](Conceptos#áreas-grandes): solo con datos de píxeles de 250 m o más, en
+  píxeles de 1 a 10 km (ver [Límites](#límites)).
 - **Máscara de usos del suelo** (en español en la app; *Land cover mask* en inglés), bajo la región: **Quitar algunos
   usos del suelo de los resultados** despliega el mapa (ESA WorldCover, Dynamic World, CORINE Land Cover o MODIS
   MCD12Q1), su año (**Año del mapa**) y una casilla por cada uso que quitar, con las clases del mapa en él (p. ej.
@@ -133,7 +142,8 @@ Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y 
 **Download GeoTIFF**, que preparan un enlace de descarga. El GeoTIFF va en la proyección UTM del centro de la región
 (o en EPSG:6933, de igual área, si la región abarca más de 40° de longitud, como en las demás herramientas: ver
 [Conceptos](Conceptos#proyección-de-los-cálculos)), con NoData -9999, y con píxeles más grandes que los de los datos si
-la región es grande. El botón ⤢ de una gráfica la abre en otra pestaña, desde donde se descarga como imagen.
+la región es grande (de 1 a 10 km como mínimo en un [área grande](Conceptos#áreas-grandes), de más de 100 000 km²). El
+botón ⤢ de una gráfica la abre en otra pestaña, desde donde se descarga como imagen.
 
 Bajo el resultado, una línea dice de qué datos salen sus valores (*Datos: COPERNICUS/S2_SR_HARMONIZED (Harmonized
 Sentinel-2 MSI, Level-2A (SR))*: las colecciones y su nivel de producto; también las de la elevación de un perfil y de
@@ -283,7 +293,7 @@ tiene un tamaño máximo:
 
 | | |
 |---|---|
-| Región | hasta 100 000 km² (un bioma: su parte en la vista del mapa) |
+| Región | hasta 100 000 km² (un bioma: su parte en la vista del mapa); regiones mayores, [áreas grandes](Conceptos#áreas-grandes) de hasta 100 millones de km² (todos los océanos), solo con datos de píxeles de 250 m o más (MODIS, el clima), calculadas en píxeles de 1 a 10 km |
 | Sentinel-2 | regiones de hasta 5000 km² (más grandes: Landsat o MODIS) |
 | Colecciones indicadas por su ID con píxeles de 20 m o menos | regiones de hasta 5000 km², como Sentinel-2 (imágenes fijas: cualquier región) |
 | Series, tendencias y comparaciones | hasta 400 pasos (p. ej. 33 años con paso mensual) |

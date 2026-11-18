@@ -180,6 +180,9 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
   `{"country": "ESP"}` y `where` `[{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}]`; o, con la región
   `{"biome_id": 12, "within": {"country": "ESP"}}`, el contorno del bioma dentro de España:
   [Conceptos](Conceptos#biomas))
+- *"Clorofila mensual de MODIS en el mar de Alborán en 2020."* (`find_seas` con `text` `Alboran`, después
+  `time_series` con la región `{"sea": 3324}`, `variable: "Chl-a"` y `sensor: "Modis"`, la única con datos en mar
+  abierto; para el Mediterráneo entero, la lista de sus áreas marinas: [océanos y mares](Conceptos#océanos-y-mares))
 - *"Exporta a mi Drive el NDVI de Sentinel-2 de 2023 del Parque Natural de Sierra Nevada a 10 m"* y después *"¿Ha
   terminado?"* (`export_image_to_drive`, `task_status`)
 - *"Prepara las variables de entrada de un modelo: NDVI p5 y p95 de Sentinel-2 y LST máxima anual de MODIS de 2021 a
@@ -296,6 +299,7 @@ y `unit` `degC`: la media de la temperatura máxima del mes más cálido y la m�
 | `community_themes`, `community_datasets` | Temas y conjuntos de datos del catálogo de la comunidad de GEE, con su ID (de la copia de su índice: sin Earth Engine) |
 | `find_protected_areas` | Áreas protegidas de WDPA por nombre, con su ID (`designation` `ramsar`: solo sitios Ramsar) |
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código; nivel 3, los municipios de España (IGN) |
+| `find_seas` | [Océanos y mares](Conceptos#océanos-y-mares) (las áreas marinas de la OHI, Marine Regions) por su nombre en inglés, con su MRGID, área y límites (sin Earth Engine) |
 | `time_series` | Serie temporal (tabla, CSV y gráfica); con `doy`, una línea por año sobre los días del año o, con `interannual` (la métrica entre años) u `other_variable` (una segunda variable del catálogo en el eje derecho, con `other_sensor`), el perfil estacional de una o dos variables; `ylim` y `other_ylim`, los ejes y, p. ej. `[-1, 1]` |
 | `map_layer` | Mapa: URL de teselas y vista previa; con `figure: true`, en su lugar, una figura para un informe o un artículo (PNG con retícula, barra de escala, flecha del norte, escala de colores y créditos; su ruta en `file`). Una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y, en lugar de la escala de colores, la leyenda de las clases de la región (`classes`), también en la figura |
 | `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles); de una capa categórica, la clase mayoritaria (`mode`, por defecto, con `mode_label`, su código y nombre) y `count` |
@@ -314,7 +318,14 @@ Las opciones de cada herramienta son las de la función de Python del mismo nomb
 son objetos JSON ([Conceptos](Conceptos#regiones)), también un bioma de RESOLVE (`{"biome_id": 12}`, o
 `{"biome_at": [lon, lat]}`) y cualquier región solo dentro de otra (`{"biome_id": 12, "within": {"country": "ESP"}}`;
 ver [Conceptos](Conceptos#biomas) y [Conceptos](Conceptos#una-región-dentro-de-otra-within)). Un bioma entero abarca
-continentes: dalo dentro de una región, o calcula con MODIS o el clima con un paso anual. Los títulos de una lista de
+continentes: dalo dentro de una región, o calcula con MODIS o el clima con un paso anual. Un océano o mar, una de las
+101 áreas marinas de la OHI de Marine Regions ([océanos y mares](Conceptos#océanos-y-mares)), es `{"sea": 3324}` (el
+MRGID de `find_seas`) o `{"sea": "Alboran Sea"}` (su nombre en inglés), o una lista de ellos (el Mediterráneo entero
+son varios), y `{"sea_at": [lon, lat]}` es el mar de un punto; en mar abierto solo tiene datos la clorofila a de MODIS
+(`Chl-a`, `Modis`), y los resultados de las demás variables sobre un mar llevan un aviso (`warnings`). Una región de
+más de 100 000 km² (un país, un bioma, la mayoría de los mares) es un [área grande](Conceptos#áreas-grandes): se
+calcula por defecto en píxeles de 1 a 10 km, nunca más finos que los de los datos, salvo que se dé `scale` o
+`resolution`. Los títulos de una lista de
 ecorregiones dan sus nombres (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions
 2017); ...*), no *Ecoregion [793, 794]*. Las herramientas que calculan aceptan, en lugar de `variable` y
 `sensor`, `collection` o `image` con `band` (una o varias), `band_reducer`, `band_scale`, `band_offset`, `unit` y
