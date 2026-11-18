@@ -40,6 +40,8 @@ To use your account you need:
    in the environment variable `EE_PROJECT`.
 
 If you already use the Earth Engine code editor, you already have a project: it is the one shown at the top right.
+To create your account and your project step by step, with the most frequent problems, follow the guide
+[Earth Engine account](Earth-Engine-account).
 
 ## 2. Authentication
 
