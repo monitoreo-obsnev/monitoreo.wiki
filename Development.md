@@ -176,7 +176,11 @@ Engine says that the project is in restricted mode (header `x-earth-engine-quota
 `services.watch_quota` wraps `warnings.showwarning` to note it (and prints it at most every 5 minutes) and
 `services.quota_warning` gives its text for the project connected (shared account or own), which `mcp_server.tool`
 (`quota_warning` in the answers, and at the end of the errors of the tools that compute), `assistant.py` (a notice and
-the model), `_eecu_notice` of `cli.py`, `quota_text` of the QGIS plugin and `quota_check` of R pass on. "Send the logs"
+the model), `_eecu_notice` of `cli.py`, `quota_text` of the QGIS plugin and `quota_check` of R pass on. The broker (`broker/main.py`, `restricted`) asks Earth Engine for a constant
+(`value:compute`) with a token of monitoreo-public every `QUOTA_TTL` (600 s) and reads that header: `/usage` gives
+`restricted` (`null` when it cannot ask) and, while it is `true`, 0 left (`left_hours`, `project_left_hours`), but it
+still gives tokens; `services.eecu_usage` then gives the text of the shared account as `warning` and `quota_warning`,
+also without connecting (the assistant and QGIS show it once). "Send the logs"
 (`logs.py`) fits the request to the form in `BODY_BYTES` (it answered HTTP 413 above some 32.7 KB, measured on
 2026-11-19): `collect` compacts the logs (`compact`: warnings repeated, retries of googleapiclient) and cuts them by the
 size of the request (`size`), so that what the user sees is what is sent. The MCP server enables `faulthandler` (also

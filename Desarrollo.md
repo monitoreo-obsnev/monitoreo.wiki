@@ -179,7 +179,11 @@ respuesta de Earth Engine dice que el proyecto está en modo restringido (cabece
 cada 5 minutos) y `services.quota_warning` da su texto para el proyecto conectado (cuenta compartida o propio), que
 pasan `mcp_server.tool` (`quota_warning` en las respuestas, y al final de los errores de las herramientas que
 calculan), `assistant.py` (un aviso y el modelo), `_eecu_notice` de `cli.py`, `quota_text` del complemento de QGIS y
-`quota_check` de R. «Send the logs» (`logs.py`) ajusta la petición al formulario en `BODY_BYTES` (respondía HTTP 413 por
+`quota_check` de R. El intermediario (`broker/main.py`, `restricted`) pide a Earth Engine una constante
+(`value:compute`) con un token de monitoreo-public cada `QUOTA_TTL` (600 s) y lee esa cabecera: `/usage` da
+`restricted` (`null` si no puede preguntarlo) y, mientras es `true`, 0 de lo que queda (`left_hours`,
+`project_left_hours`), pero sigue dando tokens; `services.eecu_usage` da entonces el texto de la cuenta compartida como
+`warning` y `quota_warning`, también sin conectar (el asistente y QGIS lo muestran una vez). «Send the logs» (`logs.py`) ajusta la petición al formulario en `BODY_BYTES` (respondía HTTP 413 por
 encima de unos 32,7 KB, medido el 2026-11-19): `collect` compacta los registros (`compact`: avisos repetidos,
 reintentos de googleapiclient) y los corta por el tamaño de la petición (`size`), para que lo que ve el usuario sea lo
 que se envía. El servidor MCP activa `faulthandler` (también `-X faulthandler` cuando lo arranca el asistente), y

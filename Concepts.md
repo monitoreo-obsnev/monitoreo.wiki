@@ -1985,8 +1985,10 @@ and the computations are slow or fail. The tools then warn of it: the assistant 
 tells you why it is slow), QGIS in the message bar, R with a `warning()`, the command line at the end of each command
 that computes, and the MCP server with `quota_warning` in its answers (Python: `mo.quota_warning()`); also with the
 error of a computation that fails then, and before computing: when the assistant opens and with the EECUs of the month
-(the tools ask Earth Engine, as the bar of the research EECUs of the shared account does not see it). If it is the project of the shared account of MonitorEO, the warning says how to
-compute with your own Google Cloud project, which does not wait for the others.
+(the tools ask Earth Engine). If it is the project of the shared account of MonitorEO, the warning says how to
+compute with your own Google Cloud project, which does not wait for the others; its broker also asks Earth Engine
+every 10 minutes, and while it lasts the bar of the research EECUs is full (nothing left for you), though the shared
+account still computes, slowly.
 
 The usage is that of the "Completed EECU-seconds" metric of Cloud Monitoring: it arrives with a delay of a few minutes
 and does not count the computations that fail. The tools check it at most every 5 minutes. The Earth Engine app does not

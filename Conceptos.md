@@ -2012,8 +2012,10 @@ van lentos o fallan. Las herramientas lo avisan entonces: el asistente en la con
 qué va lento), QGIS en la barra de mensajes, R con un `warning()`, la línea de comandos al final de cada orden que
 calcula y el servidor MCP con `quota_warning` en sus respuestas (Python: `mo.quota_warning()`); también junto al error
 de un cálculo que falla entonces, y antes de calcular: al abrir el asistente y con los EECU del mes (las herramientas se
-lo preguntan a Earth Engine, porque la barra de los research EECUs de la cuenta compartida no lo ve). Si es el proyecto de la cuenta compartida de MonitorEO, el aviso dice cómo calcular
-con tu propio proyecto de Google Cloud, que no espera a los demás.
+lo preguntan a Earth Engine). Si es el proyecto de la cuenta compartida de MonitorEO, el aviso dice cómo calcular
+con tu propio proyecto de Google Cloud, que no espera a los demás; su intermediario también se lo pregunta a Earth
+Engine cada 10 minutos, y mientras dura la barra de los research EECUs sale llena (no te queda nada), aunque la cuenta
+compartida sigue calculando, despacio.
 
 El consumo es el de la métrica «Completed EECU-seconds» de Cloud Monitoring: llega con unos minutos de retraso y no
 cuenta los cálculos que fallan. Las herramientas lo consultan como mucho cada 5 minutos. La app de Earth Engine no lo
