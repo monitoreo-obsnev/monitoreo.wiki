@@ -1126,8 +1126,11 @@ in metres, and the GeoTIFFs are in it with `crs='auto'`, the default:
 
 - the **UTM zone** (WGS 84) of the centre of the region;
 - or **EPSG:6933** (WGS 84 / NSIDC EASE-Grid 2.0 Global, equal area), if the region spans **more than 40° of
-  longitude**, where a UTM zone would distort it: a whole biome, Russia. Spain with the
-  Canary Islands spans some 22°: UTM.
+  longitude**, where a UTM zone would distort it: a whole biome, Russia, the Mediterranean Sea. Spain with the
+  Canary Islands spans some 22°: UTM. The tools give it to Earth Engine by its definition (its WKT), as Earth Engine
+  does not recognise the code EPSG:6933; the answers, the READMEs and the GeoTIFFs name it EPSG:6933. Before monitoreo
+  0.3.65 (QGIS plugin 0.3.55), the computations of these regions failed with *"Projection: The CRS of a map
+  projection could not be parsed"*.
 
 A region across the meridian of 180° (an island or a unit of Fiji) is measured by its real width, not by its bounds in
 longitude and latitude (which then go from -180° to 180°): a small one keeps the UTM zone of its centre.
@@ -1969,6 +1972,15 @@ Viewer role (project owners and editors have it).
 | R | `mo_eecu()` | `warning()` when connecting and computing, once a month |
 | Command line | `monitoreo eecu` | at the end of each command that computes |
 | MCP | tool `eecu_usage` | `eecu_warning` in the answers |
+
+**Restricted mode.** When a project has spent its non-commercial quota, Earth Engine puts it in
+[restricted mode](https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode): it computes
+fewer requests at the same time, answers many of them with *too many requests* (HTTP 429, which the tools try again),
+and the computations are slow or fail. The tools then warn of it: the assistant in the conversation (and its model
+tells you why it is slow), QGIS in the message bar, R with a `warning()`, the command line at the end of each command
+that computes, and the MCP server with `quota_warning` in its answers (Python: `mo.quota_warning()`); also with the
+error of a computation that fails then. If it is the project of the shared account of MonitorEO, the warning says how to
+compute with your own Google Cloud project, which does not wait for the others.
 
 The usage is that of the "Completed EECU-seconds" metric of Cloud Monitoring: it arrives with a delay of a few minutes
 and does not count the computations that fail. The tools check it at most every 5 minutes. The Earth Engine app does not

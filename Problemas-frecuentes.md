@@ -26,8 +26,13 @@ en la barra de mensajes de QGIS) o en el menú **Suggest a change or report an e
 líneas de esos registros y un cuadro para contar qué estabas haciendo. Los registros llegan a esa ventana ya sin lo que
 diría quién eres: tu carpeta personal (`~`), tu nombre de usuario y el de tu ordenador, las direcciones de correo, las
 claves y los tokens, el identificador de la instalación y tu proyecto de Earth Engine. Léelos: puedes borrar o cambiar
-lo que quieras. **Send** los envía al equipo con el formulario anónimo, como un error de esa herramienta y su versión
-(como mucho 40.000 caracteres: el principio y las líneas más recientes). Si no se pueden enviar (sin red, o el
+lo que quieras. **Send** los envía al equipo con el formulario anónimo, como un error de esa herramienta y su versión:
+el principio y las líneas más recientes, tanto como admite el formulario (unos 24 KB ya codificados). Para que
+quepan más líneas útiles, un aviso repetido sale una vez, con cuántas veces estaba, los reintentos de las peticiones a
+Earth Engine ocupan una línea, y las líneas repetidas seguidas, una con cuántas veces; los errores y sus trazas quedan
+como estaban. Lo que ves es lo que se envía (una descripción muy larga conserva su principio, acabado en « […]»). Antes
+de monitoreo 0.3.65 (complemento de QGIS 0.3.55), los registros largos fallaban con *"The form did not take the logs
+(HTTP 413)"*. Si no se pueden enviar (sin red, o el
 formulario no admite respuestas), la ventana dice por qué: copia el texto y usa el formulario o un issue.
 
 La app de Earth Engine no guarda registros en el ordenador (todo pasa en el navegador): usa el formulario o un issue
@@ -65,6 +70,14 @@ no pueden usar la cuenta compartida: actualiza el paquete (`pip install -U` o `m
 **"to see the EECUs spent, enable the Cloud Monitoring API" (o "it needs the roles Monitoring Viewer...").** Para
 leer los EECU que gasta tu proyecto, actívala en ese proyecto (gratuita, en el enlace del mensaje) o pide a su
 propietario el rol Monitoring Viewer. Los cálculos funcionan igual sin ella; solo falta la barra.
+
+**Todo va lento, "Too many requests" (HTTP 429), o un aviso de modo restringido.** El proyecto con el que calculas ha
+gastado su cuota no comercial de Earth Engine, que lo ha puesto en modo restringido (menos peticiones a la vez): ver
+[Conceptos](Conceptos#eecu-gastados-este-mes). Con la cuenta compartida de MonitorEO, usa tu propio proyecto de Google
+Cloud registrado en Earth Engine ([Cuenta de Earth Engine](Cuenta-de-Earth-Engine)): en el asistente, **Use my Google
+account** y tu proyecto en Settings; en QGIS, tu proyecto en **Project** y **Authenticate…**; en R,
+`mo_init("<tu proyecto>")`; en la línea de comandos, `--project`. Con tu propio proyecto, sube su nivel o espera al mes
+siguiente.
 
 **"Computation timed out", "User memory limit exceeded" o "Too many concurrent aggregations".** El cálculo es
 demasiado grande para una petición interactiva. MonitorEO ya parte las series en trozos y reintenta cuando Earth
@@ -317,6 +330,12 @@ opciones de la línea de comandos enteras (`--csv`, `--temporal`): con `--collec
 abreviaturas que antes funcionaban ya no dicen qué opción son.
 
 ## Asistente
+
+**"The MCP server of MonitorEO had stopped, and has started again: ask for it again".** El proceso que calcula se ha
+parado solo (un fallo grave). Vuelve a pedirlo; si se repite con la misma petición, **Send the logs** (Enviar los
+registros): desde monitoreo 0.3.65 dicen durante qué llamada se paró y, en `assistant-output.log`, dónde falló (*Fatal
+Python error* o *Windows fatal exception*). En Windows, un fallo sin esas líneas puede estar en el Visor de eventos
+(Registros de Windows > Aplicación, «Error de aplicación» de `python.exe` o `pythonw.exe`).
 
 **Windows no deja abrir el instalador («Windows protegió su PC», en un Windows en español).** El instalador no está firmado: pulsa **Más
 información** y **Ejecutar de todas formas**.

@@ -171,6 +171,18 @@ of each computation, `runNotes`), from the key `coverage` of `gee/catalog.js` (`
 `python gee/build.py --indexes-only` after refreshing the index). Tests: `tests/test_coverage.py` (also the app, in
 Node) and `qgis/test_dates_offline.py`.
 
+**Restricted mode, logs and crashes.** earthengine-api warns (a `UserWarning` of `ee/data.py`) when an answer of Earth
+Engine says that the project is in restricted mode (header `x-earth-engine-quota-status`, `parallelism_restricted`);
+`services.watch_quota` wraps `warnings.showwarning` to note it (and prints it at most every 5 minutes) and
+`services.quota_warning` gives its text for the project connected (shared account or own), which `mcp_server.tool`
+(`quota_warning` in the answers, and at the end of the errors of the tools that compute), `assistant.py` (a notice and
+the model), `_eecu_notice` of `cli.py`, `quota_text` of the QGIS plugin and `quota_check` of R pass on. "Send the logs"
+(`logs.py`) fits the request to the form in `BODY_BYTES` (it answered HTTP 413 above some 32.7 KB, measured on
+2026-11-19): `collect` compacts the logs (`compact`: warnings repeated, retries of googleapiclient) and cuts them by the
+size of the request (`size`), so that what the user sees is what is sent. The MCP server enables `faulthandler` (also
+`-X faulthandler` when the assistant starts it), and `Assistant._until_closed` logs the call during which it stopped on
+its own (`stopped_text`). Tests: `tests/test_restricted_mode.py`, `tests/test_logs.py`, `tests/test_assistant.py`.
+
 **Categorical layers.** The ecoregions and biomes of RESOLVE Ecoregions 2017 (`ECOREGION` and `BIOME`, sensor
 `RESOLVE`, theme `ecosystems` of `catalog.THEMES`; [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)) are
 entries with `classes`, the key of their table of classes in the section `classes` of `catalog.json`: `ecoregions` (847
@@ -194,7 +206,7 @@ its `within`, and the codes of `biome_id` with `biome_codes`). A biome is the un
 dissolved with a tolerance of 100 m (`BIOME_MAX_ERROR`); with `within`, only those that touch that region are joined,
 and `_within` keeps the part of each polygon inside it. `areas.auto_crs` (and `crs_for`, without Earth Engine) chooses
 the system of the statistics and grids: the UTM zone of the centre or, if the region spans more than `WIDE_DEGREES`
-(40) degrees of longitude, `GLOBAL_CRS` (EPSG:6933); `timeseries.region_crs` and
+(40) degrees of longitude, `GLOBAL_CRS` (EPSG:6933 by its WKT, as Earth Engine does not parse the code; `GLOBAL_CRS_CODE` and `crs_name` name it to users, `crs_code` identifies it with GDAL); `timeseries.region_crs` and
 `services._grid` use it, and the app, `regionCrs` of `gee/core.js`. `references._region` cites RESOLVE with a biome,
 and the data of the region of `within`; `report.region_text` names the ecoregions of a list by their names. Tests:
 `tests/test_regions.py` (without Earth Engine) and the cases of `tests/test_gee.py` with biomes.

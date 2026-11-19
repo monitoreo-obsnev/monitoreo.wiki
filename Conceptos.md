@@ -1137,8 +1137,11 @@ cuadrados de una proyección en metros, y los GeoTIFF van en ella con `crs='auto
 
 - la **zona UTM** (WGS 84) del centro de la región;
 - o **EPSG:6933** (WGS 84 / NSIDC EASE-Grid 2.0 Global, de áreas iguales), si la región abarca **más de 40° de
-  longitud**, donde una zona UTM la deformaría: un bioma entero, Rusia. España con las Canarias
-  abarca unos 22°: UTM.
+  longitud**, donde una zona UTM la deformaría: un bioma entero, Rusia, el mar Mediterráneo. España con las Canarias
+  abarca unos 22°: UTM. Las herramientas se la dan a Earth Engine por su definición (su WKT), porque Earth Engine no
+  reconoce el código EPSG:6933; las respuestas, los README y los GeoTIFF la llaman EPSG:6933. Antes de monitoreo
+  0.3.65 (complemento de QGIS 0.3.55), los cálculos de estas regiones fallaban con *"Projection: The CRS of a map
+  projection could not be parsed"*.
 
 Una región que cruza el meridiano de 180° (una isla o una unidad de Fiyi) se mide por su anchura real, no por sus
 límites en longitud y latitud (que entonces van de -180° a 180°): una pequeña conserva la zona UTM de su centro.
@@ -1996,6 +1999,15 @@ tienen los propietarios y editores del proyecto).
 | R | `mo_eecu()` | `warning()` al conectar y al calcular, una vez al mes |
 | Línea de comandos | `monitoreo eecu` | al final de cada orden que calcula |
 | MCP | herramienta `eecu_usage` | `eecu_warning` en las respuestas |
+
+**Modo restringido.** Cuando un proyecto ha gastado su cuota no comercial, Earth Engine lo pone en
+[modo restringido](https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode): calcula menos
+peticiones a la vez, responde a muchas *too many requests* (HTTP 429, que las herramientas reintentan), y los cálculos
+van lentos o fallan. Las herramientas lo avisan entonces: el asistente en la conversación (y su modelo te explica por
+qué va lento), QGIS en la barra de mensajes, R con un `warning()`, la línea de comandos al final de cada orden que
+calcula y el servidor MCP con `quota_warning` en sus respuestas (Python: `mo.quota_warning()`); también junto al error
+de un cálculo que falla entonces. Si es el proyecto de la cuenta compartida de MonitorEO, el aviso dice cómo calcular
+con tu propio proyecto de Google Cloud, que no espera a los demás.
 
 El consumo es el de la métrica «Completed EECU-seconds» de Cloud Monitoring: llega con unos minutos de retraso y no
 cuenta los cálculos que fallan. Las herramientas lo consultan como mucho cada 5 minutos. La app de Earth Engine no lo

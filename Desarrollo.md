@@ -173,6 +173,19 @@ las de cada cálculo, `runNotes`), desde la clave `coverage` de `gee/catalog.js`
 `python gee/build.py --indexes-only` después de actualizar el índice). Pruebas: `tests/test_coverage.py` (también la
 app, en Node) y `qgis/test_dates_offline.py`.
 
+**Modo restringido, registros y fallos graves.** earthengine-api avisa (un `UserWarning` de `ee/data.py`) cuando una
+respuesta de Earth Engine dice que el proyecto está en modo restringido (cabecera `x-earth-engine-quota-status`,
+`parallelism_restricted`); `services.watch_quota` envuelve `warnings.showwarning` para anotarlo (y lo escribe como mucho
+cada 5 minutos) y `services.quota_warning` da su texto para el proyecto conectado (cuenta compartida o propio), que
+pasan `mcp_server.tool` (`quota_warning` en las respuestas, y al final de los errores de las herramientas que
+calculan), `assistant.py` (un aviso y el modelo), `_eecu_notice` de `cli.py`, `quota_text` del complemento de QGIS y
+`quota_check` de R. «Send the logs» (`logs.py`) ajusta la petición al formulario en `BODY_BYTES` (respondía HTTP 413 por
+encima de unos 32,7 KB, medido el 2026-11-19): `collect` compacta los registros (`compact`: avisos repetidos,
+reintentos de googleapiclient) y los corta por el tamaño de la petición (`size`), para que lo que ve el usuario sea lo
+que se envía. El servidor MCP activa `faulthandler` (también `-X faulthandler` cuando lo arranca el asistente), y
+`Assistant._until_closed` anota la llamada durante la que se paró solo (`stopped_text`). Pruebas:
+`tests/test_restricted_mode.py`, `tests/test_logs.py`, `tests/test_assistant.py`.
+
 **Capas categóricas.** Las ecorregiones y los biomas de RESOLVE Ecoregions 2017 (`ECOREGION` y `BIOME`, sensor
 `RESOLVE`, tema `ecosystems` de `catalog.THEMES`; [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)) son
 entradas con `classes`, la clave de su tabla de clases en la sección `classes` de `catalog.json`: `ecoregions` (847
@@ -196,7 +209,7 @@ las de `catalog.ecoregions_of_biome` (las de la tabla de clases, para que Roca y
 datos), disuelta con una tolerancia de 100 m (`BIOME_MAX_ERROR`); con `within`, solo se unen las que tocan esa región,
 y `_within` deja la parte de cada polígono dentro de ella. `areas.auto_crs` (y `crs_for`, sin Earth Engine) elige el
 sistema de las estadísticas y las rejillas: la zona UTM del centro o, si la región abarca más de `WIDE_DEGREES` (40)
-grados de longitud, `GLOBAL_CRS` (EPSG:6933); lo usan `timeseries.region_crs` y
+grados de longitud, `GLOBAL_CRS` (EPSG:6933 por su WKT, porque Earth Engine no entiende el código; `GLOBAL_CRS_CODE` y `crs_name` lo nombran a los usuarios, `crs_code` lo identifica con GDAL); lo usan `timeseries.region_crs` y
 `services._grid`, y la app, `regionCrs` de `gee/core.js`. `references._region` cita RESOLVE con un bioma, y los datos
 de la región de `within`; `report.region_text` nombra las ecorregiones de una lista por su nombre. Pruebas:
 `tests/test_regions.py` (sin Earth Engine) y los casos de `tests/test_gee.py` con biomas.

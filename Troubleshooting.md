@@ -26,8 +26,12 @@ message bar of QGIS) or in the menu **Suggest a change or report an error**, ope
 those logs and a box to tell what you were doing. The logs reach that window already without what would say who you
 are: your home folder (`~`), your user name and that of your computer, email addresses, keys and tokens, the ID of the
 installation and your project of Earth Engine. Read them: you can delete or change anything. **Send** sends them to the
-team with the anonymous form, as an error of that tool and its version (at most 40,000 characters: the beginning and
-the newest lines). If they cannot be sent (no network, or the form takes no answers), the window says why: copy the
+team with the anonymous form, as an error of that tool and its version: the beginning and the newest lines, as much
+as the form takes (about 24 KB once encoded). So that more of the useful lines fit, a warning repeated appears once,
+with how many times it was there, the retries of the requests to Earth Engine take a line, and the lines repeated in a
+row, one with how many times; the errors and their tracebacks stay as they were. What you see is what is sent (a very
+long description keeps its beginning, ending in « […]»). Before monitoreo 0.3.65 (QGIS plugin 0.3.55), long logs
+failed with *"The form did not take the logs (HTTP 413)"*. If they cannot be sent (no network, or the form takes no answers), the window says why: copy the
 text and use the form or an issue.
 
 The Earth Engine app keeps no logs on the computer (everything happens in the browser): use the form or an issue with
@@ -65,6 +69,14 @@ shared account: update the package (`pip install -U` or `mo_install()`) or the Q
 **"to see the EECUs spent, enable the Cloud Monitoring API" (or "it needs the roles Monitoring Viewer...").** To read the
 EECUs that your project spends, enable it in that project (free, at the link in the message) or ask its owner for the
 Monitoring Viewer role. The computations work the same without it; only the bar is missing.
+
+**Everything is slow, "Too many requests" (HTTP 429), or a warning of restricted mode.** The project you compute with
+has spent its non-commercial quota of Earth Engine, which has put it in restricted mode (fewer requests at the same
+time): see [Concepts](Concepts#eecus-spent-this-month). With the shared account of MonitorEO, use your own Google Cloud
+project registered in Earth Engine ([Earth Engine account](Earth-Engine-account)): in the assistant, **Use my Google
+account** and your project in Settings; in QGIS, your project in **Project** and **Authenticate…**; in R,
+`mo_init("<your project>")`; in the command line, `--project`. With your own project, raise its tier or wait for the
+next month.
 
 **"Computation timed out", "User memory limit exceeded" or "Too many concurrent aggregations".** The computation is too
 large for an interactive request. MonitorEO already splits the time series into chunks and retries when Earth Engine
@@ -315,6 +327,12 @@ options of the command line in full (`--csv`, `--temporal`): with `--collection`
 that used to work no longer say which option they are.
 
 ## Assistant
+
+**"The MCP server of MonitorEO had stopped, and has started again: ask for it again".** The process that computes
+stopped on its own (a crash). Ask again; if it happens again with the same request, **Send the logs**: since monitoreo
+0.3.65 they say during which call it stopped and, in `assistant-output.log`, where it crashed (*Fatal Python error* or
+*Windows fatal exception*). On Windows, a crash without those lines may be in the Event Viewer (Windows Logs >
+Application, "Application Error" of `python.exe` or `pythonw.exe`).
 
 **Windows does not let you open the installer ("Windows protected your PC").** The installer is not signed: press **More
 info** and **Run anyway**.
