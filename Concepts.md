@@ -1094,6 +1094,11 @@ Engine app too. (*IHO Sea Areas* itself, of 2018, has a licence CC BY-NC-SA 4.0:
   coastal waters: their results over a sea say so in a warning. Other data of the sea can be computed by their ID
   ([Earth Engine data by its ID](#earth-engine-data-by-its-id)), e.g. the sea surface temperature of NOAA OISST,
   `NOAA/CDR/OISST/V2_1`.
+- **The whole Mediterranean Sea** is one more region, `{'sea': 1905}` or `{'sea': 'Mediterranean Sea'}` (MRGID of the
+  [gazetteer of Marine Regions](https://www.marineregions.org/gazetteer.php?p=details&id=1905)): its 10 sea areas of the
+  IHO (the Western and Eastern basins, the Alboran, Balearic, Ligurian, Tyrrhenian, Adriatic, Ionian and Aegean seas and
+  the Strait of Gibraltar; not the Sea of Marmara) joined, with a value per step and not one per area. The searches of
+  *Mediterranean* give it first. A list of seas, instead, gives a result per sea.
 - Most seas (75 of the 101) have more than 100,000 km²: they are [large areas](#large-areas).
 - The results of a sea cite Marine Regions, with its credit line.
 

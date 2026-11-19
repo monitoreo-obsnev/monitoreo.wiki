@@ -1104,6 +1104,11 @@ y compartir igual.)
   las aguas costeras: sus resultados sobre un mar lo dicen en un aviso. Otros datos del mar se calculan por su ID
   ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)), p. ej. la temperatura de la superficie del mar
   de NOAA OISST, `NOAA/CDR/OISST/V2_1`.
+- **El mar Mediterráneo entero** es una región más, `{'sea': 1905}` o `{'sea': 'Mediterranean Sea'}` (MRGID del
+  [nomenclátor de Marine Regions](https://www.marineregions.org/gazetteer.php?p=details&id=1905)): sus 10 áreas marinas
+  de la OHI (las cuencas occidental y oriental, los mares de Alborán, Baleares, Liguria, Tirreno, Adriático, Jónico y
+  Egeo y el estrecho de Gibraltar; no el mar de Mármara) unidas, con un valor por paso y no uno por área. Las búsquedas
+  de *Mediterranean* lo dan primero. Una lista de mares, en cambio, da un resultado por mar.
 - La mayoría de los mares (75 de los 101) tienen más de 100.000 km²: son [áreas grandes](#áreas-grandes).
 - Los resultados de un mar citan Marine Regions, con su línea de crédito.
 
