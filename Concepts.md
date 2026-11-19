@@ -1957,24 +1957,26 @@ MonitorEO on a computer: the first time it uses the shared account it creates a 
 (`~/.config/monitoreo/user_id`, with no data of yours), which labels its computations in Earth Engine. QGIS, the
 assistant, R, Python, the command line and the MCP server of the same computer share it.
 
-**With your project** they are the EECUs of that project, against the monthly quota of its
-[tier](https://developers.google.com/earth-engine/guides/noncommercial_tiers): **Community**, 150 EECU-h per month (that
-of all non-commercial projects); **Contributor**, 1,000 (with a billing account, at no cost); **Partner**, 100,000 (on
-request). The project of MonitorEO (`ee-ugr-default-project`) is Contributor, and the tools already know it. For the
-others, by default, Community; if it is another one, choose it in QGIS or in the assistant, or give it with `limit`
-(`--limit` in the command line) or with the environment variable `MONITOREO_EECU_LIMIT` (`Contributor`, `Partner` or a
-number of EECU-h). Earth Engine does not tell the tier of a project: it can be seen in the Google Cloud console, in
-Earth Engine > Configuration. When the quota runs out, Earth Engine does not stop, but it computes much more slowly
-until the next month. To read the usage, the project must have the **Cloud Monitoring API** enabled (free:
+**With your project** they are the EECUs of that project, against its monthly quota, whose limit the tools read in
+Cloud Monitoring, as Earth Engine has it (see [Two counts](#two-counts) below). It is that of the
+[tier](https://developers.google.com/earth-engine/guides/noncommercial_tiers) of the project: **Community**, 150 EECU-h
+per month (that of all non-commercial projects); **Contributor**, 1,000 (with a billing account, at no cost);
+**Partner**, 100,000 (on request). Only when Cloud Monitoring does not have that limit do the tools use the tier: the
+project of MonitorEO (`ee-ugr-default-project`) is Contributor, and the tools already know it; for the others, by
+default, Community; if it is another one, choose it in QGIS or in the assistant, or give it with `limit` (`--limit` in
+the command line) or with the environment variable `MONITOREO_EECU_LIMIT` (`Contributor`, `Partner` or a number of
+EECU-h). Earth Engine does not tell the tier of a project: it can be seen in the Google Cloud console, in Earth Engine >
+Configuration. When the quota runs out, Earth Engine does not stop, but it computes much more slowly until the next
+month. To read the usage and the quota, the project must have the **Cloud Monitoring API** enabled (free:
 https://console.cloud.google.com/apis/library/monitoring.googleapis.com) and your account must have the Monitoring
-Viewer role (project owners and editors have it).
+Viewer role (project owners and editors have it); nothing else is needed.
 
 | Tool | Where to look | Warning with less than 10 % |
 |---|---|---|
-| QGIS | **research EECUs** bar (with your project, **EECUs of the month**) of the **Google Earth Engine** group, with **Check** | in the message bar, once a month |
-| Assistant | bar under the header, with **Check** | in the conversation, once a month |
+| QGIS | **research EECUs** bar (with your project, **EECUs of the month**) of the **Google Earth Engine** group, with **Check** | in the message bar, once for each warning and day |
+| Assistant | bar under the header, with **Check** | in the conversation, once for each warning and day |
 | Python | `mo.eecu_usage()` | `EECUWarning` when connecting; `mo.eecu_warning()` |
-| R | `mo_eecu()` | `warning()` when connecting and computing, once a month |
+| R | `mo_eecu()` | `warning()` when connecting and computing, once for each warning and day |
 | Command line | `monitoreo eecu` | at the end of each command that computes |
 | MCP | tool `eecu_usage` | `eecu_warning` in the answers |
 
@@ -1987,12 +1989,32 @@ that computes, and the MCP server with `quota_warning` in its answers (Python: `
 error of a computation that fails then, and before computing: when the assistant opens and with the EECUs of the month
 (the tools ask Earth Engine). If it is the project of the shared account of MonitorEO, the warning says how to
 compute with your own Google Cloud project, which does not wait for the others; its broker also asks Earth Engine
-every 10 minutes, and while it lasts the bar of the research EECUs is full (nothing left for you), though the shared
-account still computes, slowly.
+every 10 minutes (and takes the project as restricted when Earth Engine has counted its whole quota), and while it
+lasts the bar of the research EECUs is full (nothing left for you), though the shared account still computes, slowly.
 
-The usage is that of the "Completed EECU-seconds" metric of Cloud Monitoring: it arrives with a delay of a few minutes
-and does not count the computations that fail. The tools check it at most every 5 minutes. The Earth Engine app does not
-show it (Cloud Monitoring cannot be read from it).
+#### Two counts
+
+The tools read two metrics of Cloud Monitoring:
+
+- **The computations completed**: the metric "Completed EECU-seconds"
+  (`earthengine.googleapis.com/project/cpu/usage_time`). It arrives with a delay of a few minutes and does not count
+  the computations that fail.
+- **The quota, as Earth Engine counts it**: the quota counters of the project
+  (`serviceruntime.googleapis.com/quota/allocation/usage` and `serviceruntime.googleapis.com/quota/limit`, resource
+  `consumer_quota`, of `earthengine.googleapis.com/monthly_eecu_usage_time`). They also count the computations
+  running or failed, which Earth Engine settles later, so this count is often higher than the first one and may go down
+  during the month. It is the one that puts a project in restricted mode: the project of MonitorEO reached its 1,000
+  EECU-h on 17 November 2026 at 19:48 UTC, when its computations completed were some 45 % of them.
+
+With your project, the bar shows the larger of the two, and its text gives both and the UTC time of the count of Earth
+Engine; when Earth Engine has counted the whole quota (99.5 % of it or more), nothing is left and the warning is that
+of restricted mode. If the project has no quota counters (or no monthly limit), the tools count only the computations
+completed, against the tier. With the shared account, your research EECUs are those of your computations completed (the
+counter of Earth Engine is not per user), as is what the project has left for all its users; the text says at what
+percentage of its monthly quota the project is, as Earth Engine counts it, and warns above 90 % (at 100 %, Earth Engine
+restricts it and the bar is full).
+As that counter may go down, a warning that is still true comes again the next day. The tools check them at most every
+5 minutes. The Earth Engine app does not show them (Cloud Monitoring cannot be read from it).
 
 Times measured in the Sierra Nevada National Park (860 km²), the first time each thing is computed:
 

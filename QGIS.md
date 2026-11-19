@@ -82,7 +82,10 @@ el navegador (ver [Primeros pasos](Primeros-pasos)). El proyecto se recuerda par
 La barra de debajo dice qué parte de tus EECU de este mes has gastado; se actualiza después de cada cálculo. Con la
 cuenta compartida son tus **research EECUs** (25 EECU-h al mes, solo para investigación): si te queda menos del 10 %,
 la barra de mensajes pide pasar a tu cuenta, y cuando los gastas la cuenta compartida no calcula para ti hasta el mes
-siguiente. Con tu proyecto, elige su nivel en la lista (Community si no lo sabes).
+siguiente. Con tu proyecto, la barra muestra lo mayor entre lo que cuenta Earth Engine para su cuota mensual y lo que
+han gastado los cálculos completados, frente al límite que Earth Engine tiene para él; el nivel de la lista (Community
+si no lo sabes) solo se usa cuando Cloud Monitoring no tiene esa cuota. Cada aviso (queda poco, no queda nada, cuota
+alcanzada) sale una vez al día ([Conceptos](Conceptos#dos-cuentas)).
 
 ### 2. Elegir la región
 

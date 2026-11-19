@@ -38,13 +38,15 @@ real and use the Sierra Nevada National Park (WDPA ID 389011).
 library(monitoreo)
 mo_init()                        # without the EE_PROJECT variable: the shared account of MonitorEO
 # mo_init("my-ee-project")       # or your account and your project (or mo_init() with EE_PROJECT); mo_init(""): the shared one
-mo_eecu()                       # your EECUs of this month; with your project, mo_eecu("Contributor") if that is its tier
+mo_eecu()                       # your EECUs of this month; with your project, against the quota Earth Engine counts
 ```
 
 With the shared account they are your **research EECUs** (25 EECU-h per month, for research only): if less than 10 %
-is left, `mo_init()` and the functions that compute give a `warning()` (once a month) asking you to switch to your
-account, and when they run out the shared account does not compute until the next month
-([Concepts](Concepts#eecus-spent-this-month)).
+is left, `mo_init()` and the functions that compute give a `warning()` (once for each warning and day) asking you to
+switch to your account, and when they run out the shared account does not compute until the next month
+([Concepts](Concepts#eecus-spent-this-month)). With your project, the limit is the one that Earth Engine has for it,
+and `mo_eecu("Contributor")` (its tier) only counts when Cloud Monitoring does not have that quota
+([Concepts](Concepts#two-counts)).
 
 When loaded, the package shows the description and the acknowledgements of MonitorEO; `mo_about("en")` gives them in
 English.

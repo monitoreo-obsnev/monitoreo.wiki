@@ -77,7 +77,7 @@ environment variables above.
 |---|---|
 | `EE_PROJECT` | Google Cloud project registered in Earth Engine, to compute with your account (the one of `earthengine authenticate`). Without it, the server computes with the shared account of MonitorEO, which does not export to Google Drive. It can also be given in the conversation ("connect to the project ..."), with the `connect` tool. |
 | `MONITOREO_OUTPUT` | Folder for the CSV, PNG and GeoTIFF files it generates (default `~/MonitorEO`) |
-| `MONITOREO_EECU_LIMIT` | Monthly EECU quota of your project: `Community` (default, 150 EECU-h), `Contributor`, `Partner` or a number of EECU-h ([Concepts](Concepts#eecus-spent-this-month)) |
+| `MONITOREO_EECU_LIMIT` | Monthly EECU quota of your project, only when Cloud Monitoring does not have the one that Earth Engine counts (used when there is one): `Community` (default, 150 EECU-h), `Contributor`, `Partner` or a number of EECU-h ([Concepts](Concepts#two-counts)) |
 | `PYTHONNOUSERSITE` | `1` prevents packages installed with `pip install --user` from replacing those of the environment |
 
 ### Always the latest version

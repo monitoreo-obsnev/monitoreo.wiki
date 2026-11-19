@@ -1984,24 +1984,26 @@ MonitorEO en un ordenador: la primera vez que usa la cuenta compartida crea un i
 (`~/.config/monitoreo/user_id`, sin ningún dato tuyo), con el que se etiquetan sus cálculos en Earth Engine. QGIS, el
 asistente, R, Python, la línea de comandos y el MCP de un mismo ordenador lo comparten.
 
-**Con tu proyecto** son los EECU de ese proyecto, frente a la cuota mensual de su
-[nivel](https://developers.google.com/earth-engine/guides/noncommercial_tiers): **Community**, 150 EECU-h al mes (el de
-todos los proyectos no comerciales); **Contributor**, 1000 (con una cuenta de facturación, sin coste); **Partner**,
-100 000 (bajo solicitud). El proyecto de MonitorEO (`ee-ugr-default-project`) es Contributor, y las herramientas ya
-lo saben. Para los demás, por defecto, Community; si es otro, elígelo en QGIS o en el asistente, o dalo con `limit`
-(`--limit` en la línea de comandos) o con la variable de entorno `MONITOREO_EECU_LIMIT` (`Contributor`, `Partner` o un
-número de EECU-h). Earth Engine no dice el nivel de un proyecto: se ve en la consola de Google Cloud, en Earth Engine >
-Configuración (Settings). Al agotar la cuota, Earth Engine no se para, pero calcula mucho más despacio hasta el mes siguiente.
-Para leer el consumo, el proyecto tiene que tener activada la **API de Cloud Monitoring** (gratuita:
+**Con tu proyecto** son los EECU de ese proyecto, frente a su cuota mensual, cuyo límite leen las herramientas en
+Cloud Monitoring, tal como lo tiene Earth Engine (ver [Dos cuentas](#dos-cuentas) más abajo). Es el del
+[nivel](https://developers.google.com/earth-engine/guides/noncommercial_tiers) del proyecto: **Community**, 150 EECU-h
+al mes (el de todos los proyectos no comerciales); **Contributor**, 1000 (con una cuenta de facturación, sin coste);
+**Partner**, 100 000 (bajo solicitud). Solo cuando Cloud Monitoring no tiene ese límite usan las herramientas el nivel:
+el proyecto de MonitorEO (`ee-ugr-default-project`) es Contributor, y las herramientas ya lo saben; para los demás,
+por defecto, Community; si es otro, elígelo en QGIS o en el asistente, o dalo con `limit` (`--limit` en la línea de
+comandos) o con la variable de entorno `MONITOREO_EECU_LIMIT` (`Contributor`, `Partner` o un número de EECU-h). Earth
+Engine no dice el nivel de un proyecto: se ve en la consola de Google Cloud, en Earth Engine > Configuración
+(Settings). Al agotar la cuota, Earth Engine no se para, pero calcula mucho más despacio hasta el mes siguiente. Para
+leer el consumo y la cuota, el proyecto tiene que tener activada la **API de Cloud Monitoring** (gratuita:
 https://console.cloud.google.com/apis/library/monitoring.googleapis.com) y tu cuenta, el rol Monitoring Viewer (lo
-tienen los propietarios y editores del proyecto).
+tienen los propietarios y editores del proyecto); no hace falta nada más.
 
 | Herramienta | Consulta | Aviso con menos del 10 % |
 |---|---|---|
-| QGIS | barra **research EECUs** (con tu proyecto, **EECUs of the month**) del grupo **Google Earth Engine**, con **Check** | en la barra de mensajes, una vez al mes |
-| Asistente | barra bajo la cabecera, con **Check** | en la conversación, una vez al mes |
+| QGIS | barra **research EECUs** (con tu proyecto, **EECUs of the month**) del grupo **Google Earth Engine**, con **Check** | en la barra de mensajes, una vez por aviso y día |
+| Asistente | barra bajo la cabecera, con **Check** | en la conversación, una vez por aviso y día |
 | Python | `mo.eecu_usage()` | `EECUWarning` al conectar; `mo.eecu_warning()` |
-| R | `mo_eecu()` | `warning()` al conectar y al calcular, una vez al mes |
+| R | `mo_eecu()` | `warning()` al conectar y al calcular, una vez por aviso y día |
 | Línea de comandos | `monitoreo eecu` | al final de cada orden que calcula |
 | MCP | herramienta `eecu_usage` | `eecu_warning` en las respuestas |
 
@@ -2014,12 +2016,32 @@ calcula y el servidor MCP con `quota_warning` en sus respuestas (Python: `mo.quo
 de un cálculo que falla entonces, y antes de calcular: al abrir el asistente y con los EECU del mes (las herramientas se
 lo preguntan a Earth Engine). Si es el proyecto de la cuenta compartida de MonitorEO, el aviso dice cómo calcular
 con tu propio proyecto de Google Cloud, que no espera a los demás; su intermediario también se lo pregunta a Earth
-Engine cada 10 minutos, y mientras dura la barra de los research EECUs sale llena (no te queda nada), aunque la cuenta
-compartida sigue calculando, despacio.
+Engine cada 10 minutos (y da el proyecto por restringido cuando Earth Engine ha contado toda su cuota), y mientras dura
+la barra de los research EECUs sale llena (no te queda nada), aunque la cuenta compartida sigue calculando, despacio.
 
-El consumo es el de la métrica «Completed EECU-seconds» de Cloud Monitoring: llega con unos minutos de retraso y no
-cuenta los cálculos que fallan. Las herramientas lo consultan como mucho cada 5 minutos. La app de Earth Engine no lo
-muestra (desde ella no se puede leer Cloud Monitoring).
+#### Dos cuentas
+
+Las herramientas leen dos métricas de Cloud Monitoring:
+
+- **Los cálculos completados**: la métrica «Completed EECU-seconds»
+  (`earthengine.googleapis.com/project/cpu/usage_time`). Llega con unos minutos de retraso y no cuenta los cálculos que
+  fallan.
+- **La cuota, tal como la cuenta Earth Engine**: los contadores de cuota del proyecto
+  (`serviceruntime.googleapis.com/quota/allocation/usage` y `serviceruntime.googleapis.com/quota/limit`, recurso
+  `consumer_quota`, de `earthengine.googleapis.com/monthly_eecu_usage_time`). Cuentan también los cálculos en curso o
+  que fallaron, que Earth Engine ajusta después, así que esta cuenta suele ser mayor que la primera y puede bajar
+  durante el mes. Es la que pone un proyecto en modo restringido: el proyecto de MonitorEO llegó a sus 1000 EECU-h el
+  17 de noviembre de 2026 a las 19:48 UTC, cuando sus cálculos completados eran un 45 % de ellos.
+
+Con tu proyecto, la barra muestra la mayor de las dos, y su texto da ambas y la hora UTC de la cuenta de Earth Engine;
+cuando Earth Engine ha contado toda la cuota (el 99,5 % o más), no queda nada y el aviso es el del modo restringido. Si
+el proyecto no tiene contadores de cuota (o no tiene límite mensual), las herramientas cuentan solo los cálculos
+completados, frente al nivel. Con la cuenta compartida, tus research EECUs son los de tus cálculos completados (el
+contador de Earth Engine no es por usuario), como lo que le queda al proyecto para todos sus usuarios; el texto dice en qué porcentaje de su
+cuota mensual está el proyecto, según Earth Engine, y avisa cuando pasa del 90 % (al llegar al 100 %, Earth Engine lo
+restringe y la barra sale llena). Como ese contador puede bajar, un aviso que sigue siendo cierto vuelve al día siguiente. Las herramientas las
+consultan como mucho cada 5 minutos. La app de Earth Engine no las muestra (desde ella no se puede leer Cloud
+Monitoring).
 
 Tiempos medidos en el Parque Nacional de Sierra Nevada (860 km²), la primera vez que se calcula cada cosa:
 

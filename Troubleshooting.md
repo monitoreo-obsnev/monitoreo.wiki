@@ -68,7 +68,8 @@ shared account: update the package (`pip install -U` or `mo_install()`) or the Q
 
 **"to see the EECUs spent, enable the Cloud Monitoring API" (or "it needs the roles Monitoring Viewer...").** To read the
 EECUs that your project spends, enable it in that project (free, at the link in the message) or ask its owner for the
-Monitoring Viewer role. The computations work the same without it; only the bar is missing.
+Monitoring Viewer role (the same API and role read the quota that Earth Engine counts). The computations work the same
+without it; only the bar is missing.
 
 **Everything is slow, "Too many requests" (HTTP 429), or a warning of restricted mode.** The project you compute with
 has spent its non-commercial quota of Earth Engine, which has put it in restricted mode (fewer requests at the same
@@ -77,6 +78,16 @@ project registered in Earth Engine ([Earth Engine account](Earth-Engine-account)
 account** and your project in Settings; in QGIS, your project in **Project** and **Authenticate…**; in R,
 `mo_init("<your project>")`; in the command line, `--project`. With your own project, raise its tier or wait for the
 next month.
+
+**The bar says that EECUs are left, but everything is slow or gives "Too many requests".** Earth Engine counts its
+monthly quota its own way: also the computations running or failed, which it settles later. That count can reach the
+limit while the computations completed are still well below it (the project of MonitorEO reached it on 17 November
+2026, when the completed ones were some 45 %). The tools now read both counts and the bar shows the larger, with the
+limit that Earth Engine has for your project (not the tier you chose): its text says "Earth Engine counts ... EECU-hours
+for the quota" (with the shared account, "the project of the shared account is at ...% of its monthly quota"). If it
+does not, update MonitorEO. When Earth Engine has counted the whole quota, the bar is full and the warning is that of
+restricted mode, as above; the count may go down a little when Earth Engine settles it, so the warning may come again
+another day ([Concepts](Concepts#two-counts)).
 
 **"Computation timed out", "User memory limit exceeded" or "Too many concurrent aggregations".** The computation is too
 large for an interactive request. MonitorEO already splits the time series into chunks and retries when Earth Engine

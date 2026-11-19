@@ -121,7 +121,7 @@ Las credenciales se guardan una vez por ordenador y valen para todas las herrami
 | «Not signed up for Earth Engine or project is not registered» | Registra el proyecto en `https://code.earthengine.google.com/register?project=TU-ID`. |
 | En Python, `ee.Initialize()` da error de proyecto | Indica siempre tu proyecto: `ee.Initialize(project='tu-id-de-proyecto')`. |
 | El Code Editor usa otro proyecto | Icono de perfil → **Change Cloud Project** → elige el tuyo. |
-| A final de mes todo va muy lento | Has agotado la cuota mensual y el proyecto calcula más despacio; se renueva el día 1 de cada mes ([Conceptos](Conceptos#eecu-gastados-este-mes)). |
+| A final de mes todo va muy lento | Has agotado la cuota mensual, tal como la cuenta Earth Engine (también los cálculos en curso o que fallaron, así que puede pasar antes de que lleguen a ella los completados), y el proyecto calcula más despacio; se renueva el día 1 de cada mes ([Conceptos](Conceptos#dos-cuentas)). |
 
 Más problemas de MonitorEO en [Problemas frecuentes](Problemas-frecuentes).
 

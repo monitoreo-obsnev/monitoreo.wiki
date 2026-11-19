@@ -623,7 +623,7 @@ monitoreo run ndvi.parameters.json --out ndvi_otra   # ndvi_otra.csv, ndvi_otra.
 
 ```bash
 monitoreo eecu                  # tus EECU de Earth Engine de este mes (research EECUs con la cuenta compartida)
-monitoreo --project mi-proyecto-ee eecu --limit Contributor   # los de tu proyecto, de nivel Contributor
+monitoreo --project mi-proyecto-ee eecu --limit Contributor   # los de tu proyecto (Contributor si EE no da cuota)
 monitoreo about                 # descripción y agradecimientos
 monitoreo mcp                   # servidor MCP (ver la página MCP)
 monitoreo assistant             # asistente para gestores, en su ventana (ver la página Asistente)
@@ -632,4 +632,7 @@ monitoreo --version             # la versión y la fecha en que se publicó: 0.3
 
 `monitoreo eecu` dibuja una barra con la parte de tus EECU del mes gastada (con la cuenta compartida, tus research
 EECUs; ver [Conceptos](Conceptos#eecu-gastados-este-mes)); las órdenes que calculan avisan al terminar si queda menos
-del 10 %.
+del 10 %. Con tu proyecto, la barra muestra lo mayor entre lo que cuenta Earth Engine para su cuota mensual y lo que han
+gastado los cálculos completados, frente al límite que Earth Engine tiene para él, y su texto da los dos números y la
+hora UTC de la cuenta; `--limit` (o `MONITOREO_EECU_LIMIT`) solo se usa cuando Cloud Monitoring no tiene esa cuota
+([Conceptos](Conceptos#dos-cuentas)).

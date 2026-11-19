@@ -78,8 +78,10 @@ the browser (see [Getting started](Getting-started)). The project is remembered 
 The bar below tells you which part of your EECUs of this month you have spent; it is updated after each computation.
 With the shared account they are your **research EECUs** (25 EECU-h a month, for research only): if you have less than
 10 % left, the message bar asks you to switch to your account, and when you have spent them the shared account does
-not compute for you until next month. With your own project, choose its level in the list (Community if you do not
-know).
+not compute for you until next month. With your own project, the bar shows the larger of what Earth Engine counts for
+its monthly quota and what the completed computations spent, against the limit that Earth Engine has for it; the level
+in the list (Community if you do not know) is only used when Cloud Monitoring does not have that quota. Each warning
+(little left, nothing left, quota reached) comes once a day ([Concepts](Concepts#two-counts)).
 
 ### 2. Choose the region
 

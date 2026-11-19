@@ -52,8 +52,10 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
 The window reminds you in its header, with the project and the model it uses. Below, a bar tells you which part of your
 Earth Engine computing EECUs of this month you have spent (with the shared account, your **research EECUs**: 25 EECU-h a
 month, for research only) and **Check** asks the question again; if you have less than 10 % left, the assistant says so
-in the conversation, and when they run out you have to switch to your own account. With your own project, choose its
-level in Settings (see [Concepts](Concepts#eecus-spent-this-month)).
+in the conversation (each warning once a day), and when they run out you have to switch to your own account. With your
+own project, the bar measures the larger of what Earth Engine counts for its monthly quota and what the completed
+computations spent, against the limit that Earth Engine has for it; the level in Settings is only used when Cloud
+Monitoring does not have that quota (see [Concepts](Concepts#eecus-spent-this-month)).
 
 ## Installation
 

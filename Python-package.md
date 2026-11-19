@@ -19,14 +19,18 @@ from monitoreo import services as mo
 mo.init()                     # without the EE_PROJECT variable: the shared account of MonitorEO
 # mo.init('my-ee-project')    # or your account and your project (or mo.init() with EE_PROJECT)
 
-u = mo.eecu_usage()  # your EECUs of this month (with your project: mo.eecu_usage('Contributor') if that is its tier)
+u = mo.eecu_usage()  # your EECUs of this month (with your project, against the quota that Earth Engine counts)
 print(u['bar'], u['text'])
 # [##----------------------------] 8% research EECUs: 8.0% used (2.00 of your 25 EECU-hours of this month with ...
 ```
 
 With the shared account they are your **research EECUs**: 25 EECU-h per month, for research only. If less than 10 %
 is left, `init()` gives a warning (`EECUWarning`) and `u['warning']` says what to do; when they run out, `init()` does
-not connect to the shared account until the next month ([Concepts](Concepts#eecus-spent-this-month)).
+not connect to the shared account until the next month ([Concepts](Concepts#eecus-spent-this-month)). With your
+project, the limit is the one that Earth Engine has for it and `u['used_hours']` is the larger of what Earth Engine
+counts for its quota and what your completed computations spent (`u['spent_hours']`); `limit` (e.g.
+`mo.eecu_usage('Contributor')`) or `MONITOREO_EECU_LIMIT` only count when Cloud Monitoring does not have that quota
+([Concepts](Concepts#two-counts)).
 
 ## 2. Choose the variable
 
@@ -798,7 +802,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 | Function | What it does | Returns |
 |---|---|---|
 | `init(project, shared)` | Connects to Earth Engine: with your project or, without it (or with `shared=True`), with the shared account of MonitorEO, which does not export to Google Drive | the project |
-| `eecu_usage(limit, refresh, lang)` | Your EECUs spent this month (research EECUs with the shared account; with your account, the quota of your project) | `used_percent`, `left_percent`, `used_hours`, `limit_hours`, `warning`, `text`, `bar` |
+| `eecu_usage(limit, refresh, lang)` | Your EECUs spent this month (research EECUs with the shared account; with your account, the quota of your project) | `used_percent`, `left_percent`, `used_hours` (the larger of the quota counted by Earth Engine and the completed computations), `spent_hours` (completed), `limit_hours`, `source` (`quota` or `completed`), `quota_reached`, `warning`, `quota_warning`, `text`, `bar` |
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
 | `parameters.save(analysis, args, path)`, `parameters.check(source)`, `parameters.run(source, **outputs)` | The parameters of an analysis as JSON: save them, say what can be applied, compute them again ([section 15](#15-the-parameters-of-an-analysis-as-json)) | path; dict (`analysis`, `parameters`, `not_applied`); the result |
 | `list_variables(sensor, text, lang, theme)` | Variables of the catalog (`theme='ecosystems'`: those of a theme) | list |

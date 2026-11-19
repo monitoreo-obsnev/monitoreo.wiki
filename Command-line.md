@@ -621,7 +621,7 @@ monitoreo run ndvi.parameters.json --out ndvi_again  # ndvi_again.csv, ndvi_agai
 
 ```bash
 monitoreo eecu                  # your Earth Engine EECUs of this month (research EECUs with the shared account)
-monitoreo --project my-ee-project eecu --limit Contributor   # those of your project, of tier Contributor
+monitoreo --project my-ee-project eecu --limit Contributor   # those of your project (Contributor if EE has no quota)
 monitoreo about                 # description and acknowledgements
 monitoreo mcp                   # MCP server (see the MCP server page)
 monitoreo assistant             # assistant for managers, in its own window (see the Assistant page)
@@ -630,4 +630,7 @@ monitoreo --version             # the version and the date it was released: 0.3.
 
 `monitoreo eecu` draws a bar with the part of your EECUs of the month spent (with the shared account, your research
 EECUs; see [Concepts](Concepts#eecus-spent-this-month)); the commands that compute warn you when they finish if less
-than 10 % is left.
+than 10 % is left. With your project, the bar shows the larger of what Earth Engine counts for its monthly quota and
+what the completed computations spent, against the limit that Earth Engine has for it, and its text gives both numbers
+and the UTC time of the count; `--limit` (or `MONITOREO_EECU_LIMIT`) is only used when Cloud Monitoring does not have
+that quota ([Concepts](Concepts#two-counts)).

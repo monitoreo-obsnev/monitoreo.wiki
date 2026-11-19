@@ -50,8 +50,10 @@ pensado:
 La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Debajo, una barra dice qué parte de tus
 EECU de cálculo de Earth Engine de este mes has gastado (con la cuenta compartida, tus **research EECUs**: 25 EECU-h al
 mes, solo para investigación) y **Check** (Consultar) la pregunta otra vez; si te queda menos del 10 %, el asistente lo avisa
-en la conversación, y cuando se acaban hay que pasar a tu cuenta. Con tu proyecto, elige su nivel en **Settings**
-(ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
+en la conversación (cada aviso, una vez al día), y cuando se acaban hay que pasar a tu cuenta. Con tu proyecto, la
+barra mide lo mayor entre lo que cuenta Earth Engine para su cuota mensual y lo que han gastado los cálculos
+completados, frente al límite que Earth Engine tiene para él; el nivel de **Settings** solo se usa cuando Cloud
+Monitoring no tiene esa cuota (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
 
 ## Instalación
 

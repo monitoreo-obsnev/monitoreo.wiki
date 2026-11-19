@@ -19,14 +19,18 @@ from monitoreo import services as mo
 mo.init()                     # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
 # mo.init('mi-proyecto-ee')   # o tu cuenta y tu proyecto (o mo.init() con EE_PROJECT)
 
-u = mo.eecu_usage()  # tus EECU de este mes (con tu proyecto: mo.eecu_usage('Contributor') si es su nivel)
+u = mo.eecu_usage()  # tus EECU de este mes (con tu proyecto, frente a la cuota que cuenta Earth Engine)
 print(u['bar'], u['text'])
 # [##----------------------------] 8% research EECUs: 8.0% used (2.00 of your 25 EECU-hours of this month with ...
 ```
 
 Con la cuenta compartida son tus **research EECUs**: 25 EECU-h al mes, solo para investigación. Si te queda menos del
 10 %, `init()` da un aviso (`EECUWarning`) y `u['warning']` dice qué hacer; cuando se acaban, `init()` no conecta con
-la cuenta compartida hasta el mes siguiente ([Conceptos](Conceptos#eecu-gastados-este-mes)).
+la cuenta compartida hasta el mes siguiente ([Conceptos](Conceptos#eecu-gastados-este-mes)). Con tu proyecto, el
+límite es el que Earth Engine tiene para él y `u['used_hours']` es lo mayor entre lo que cuenta Earth Engine para su
+cuota y lo que han gastado tus cálculos completados (`u['spent_hours']`); `limit` (p. ej.
+`mo.eecu_usage('Contributor')`) o `MONITOREO_EECU_LIMIT` solo cuentan cuando Cloud Monitoring no tiene esa cuota
+([Conceptos](Conceptos#dos-cuentas)).
 
 ## 2. Elegir la variable
 
@@ -804,7 +808,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # calcularlo (res['not_applied
 | Función | Qué hace | Devuelve |
 |---|---|---|
 | `init(project, shared)` | Conecta con Earth Engine: con tu proyecto o, sin él (o con `shared=True`), con la cuenta compartida de MonitorEO, que no exporta a Google Drive | el proyecto |
-| `eecu_usage(limit, refresh, lang)` | Tus EECU gastados este mes (research EECUs con la cuenta compartida; con tu cuenta, la cuota de tu proyecto) | `used_percent`, `left_percent`, `used_hours`, `limit_hours`, `warning`, `text`, `bar` |
+| `eecu_usage(limit, refresh, lang)` | Tus EECU gastados este mes (research EECUs con la cuenta compartida; con tu cuenta, la cuota de tu proyecto) | `used_percent`, `left_percent`, `used_hours` (lo mayor entre la cuota contada por Earth Engine y los cálculos completados), `spent_hours` (lo completado), `limit_hours`, `source` (`quota` o `completed`), `quota_reached`, `warning`, `quota_warning`, `text`, `bar` |
 | `about(lang)` | Descripción, agradecimientos, logotipos y enlaces | dict |
 | `parameters.save(analysis, args, path)`, `parameters.check(source)`, `parameters.run(source, **outputs)` | Los parámetros de un análisis en JSON: guardarlos, decir qué se puede aplicar, volver a calcularlos ([apartado 15](#15-los-parámetros-de-un-análisis-en-json)) | ruta; dict (`analysis`, `parameters`, `not_applied`); el resultado |
 | `list_variables(sensor, text, lang, theme)` | Variables del catálogo (`theme='ecosystems'`: las de un tema) | lista |

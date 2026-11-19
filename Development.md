@@ -178,9 +178,14 @@ Engine says that the project is in restricted mode (header `x-earth-engine-quota
 (`quota_warning` in the answers, and at the end of the errors of the tools that compute), `assistant.py` (a notice and
 the model), `_eecu_notice` of `cli.py`, `quota_text` of the QGIS plugin and `quota_check` of R pass on. The broker (`broker/main.py`, `restricted`) asks Earth Engine for a constant
 (`value:compute`) with a token of monitoreo-public every `QUOTA_TTL` (600 s) and reads that header: `/usage` gives
-`restricted` (`null` when it cannot ask) and, while it is `true`, 0 left (`left_hours`, `project_left_hours`), but it
-still gives tokens; `services.eecu_usage` then gives the text of the shared account as `warning` and `quota_warning`,
-also without connecting (the assistant and QGIS show it once). "Send the logs"
+`restricted` (`null` when it cannot ask; also `true` when Earth Engine has counted the whole quota, `quota_reached`)
+and, while it is `true`, 0 left (`left_hours`, `project_left_hours`), but it still gives tokens; `services.eecu_usage`
+then gives the text of the shared account as `warning` and `quota_warning`, also without connecting. With the user's
+own project, `services.eecu_usage` gives the text of restricted mode as `warning` and `quota_warning` when the quota
+counter of Earth Engine reaches `QUOTA_REACHED` (99.5 %) of its limit (`quota_reached`). The warnings of the EECUs
+(`eecu_warning`, the assistant, QGIS, R) are given once for each `services.eecu_warning_key` (project, account, kind:
+`reached`, `out` or `low`, and day), so that "limit reached" is not hidden by an earlier "little left" and comes again
+another day if the counter goes down and up. "Send the logs"
 (`logs.py`) fits the request to the form in `BODY_BYTES` (it answered HTTP 413 above some 32.7 KB, measured on
 2026-11-19): `collect` compacts the logs (`compact`: warnings repeated, retries of googleapiclient) and cuts them by the
 size of the request (`size`), so that what the user sees is what is sent. The MCP server enables `faulthandler` (also
@@ -466,11 +471,34 @@ it computes. The broker (`monitoreo-broker`, with the Monitoring Viewer role of 
 «Completed EECU-seconds» of Cloud Monitoring grouped by *workload tag* since the 1st of the month (one query for
 everybody, every 5 minutes) and gives no tokens to whoever has spent theirs until the next month (403 with
 `code: spent`; the token they already have lasts one hour more at most). `GET /usage?user=` tells what the user and
-the project have spent (`EECU_LIMIT`, the quota of the tier of the project, 150 by default). Without an identifier
-(versions before 0.3.21) there is no token, except with `REQUIRE_USER=0`; if Cloud Monitoring does not answer, tokens
-are given. They are changed when deploying: `USER_LIMIT=20 broker/deploy.sh ee-ugr-default-project`. The limit relies
-on good faith: whoever deletes the identifier file starts with a new one (the switch below is still there). With their
-own account, the tools read the metric of their project directly (`services.eecu_usage`).
+the project have spent. Without an identifier (versions before 0.3.21) there is no token, except with
+`REQUIRE_USER=0`; if Cloud Monitoring does not answer, tokens are given. They are changed when deploying:
+`USER_LIMIT=20 broker/deploy.sh ee-ugr-default-project`. The limit relies on good faith: whoever deletes the
+identifier file starts with a new one (the switch below is still there).
+
+Earth Engine counts the monthly quota of a project in the quota counters of Cloud Monitoring, not in the completed
+computations: `serviceruntime.googleapis.com/quota/allocation/usage` and `serviceruntime.googleapis.com/quota/limit`,
+resource `consumer_quota`, `quota_metric` `earthengine.googleapis.com/monthly_eecu_usage_time`. That counter also has
+the computations running or failed and goes down when Earth Engine settles them; it reached the limit (3,600,000
+EECU-seconds, 1,000 EECU-h) of `ee-ugr-default-project` on 2026-11-17 at 19:48 UTC, which put it in restricted mode,
+while the completed computations were some 45 % of it. `quota_seconds` (in `services.py` and in the broker) reads the
+newest point of each one in the last 50 hours of this month (the limit is written about once a day and the usage
+every 15 minutes while it changes; never the counter of the month before), and gives `None` without them or when the limit is the int64 maximum (no monthly
+limit). Reading them needs only `monitoring.timeSeries.list` (role Monitoring Viewer), as before. In the broker,
+`/usage` takes `project_limit_hours` from `quota/limit` (`EECU_LIMIT`, 1000 by default, only when it cannot be read),
+scales `project_reserve_hours` to it and gives `project_left_hours` from the completed computations (as before);
+it adds `quota_reached` (counted ≥ 99.5 % of the limit), `project_quota_used_hours`, `project_quota_limit_hours`,
+`project_quota_percent` and `project_quota_time` (UTC), and `restricted` is also `true` when `quota_reached`. The
+research EECUs of each user are still their completed computations (the counter is not by user), and tokens are
+refused only by the completed computations, not by the counter, which may go down the next day. The clients show "the
+project of the shared account is at N % of its monthly quota, as Earth Engine counts it".
+
+With their own account, the tools read the metrics of their project directly (`services.eecu_usage`): the limit is
+`quota/limit` (the tier, the argument `limit`, `MONITOREO_EECU_LIMIT`, the tier setting of the assistant and QGIS and
+`KNOWN_TIERS` are only a fallback when the counters cannot be read), and `used_hours` is the larger of what Earth
+Engine counts and what the completed computations spent. It also gives `spent_hours` (the completed ones), `source`
+(`quota` or `completed`) and `quota_reached` (then nothing is left); its `text` gives both numbers and the UTC time of
+the count. Tests: `tests/test_offline.py`, `tests/test_restricted_mode.py`.
 
 - **Deploy or update**: `broker/deploy.sh ee-ugr-default-project` with `gcloud` logged in with an account that owns the
   project (everest@go.ugr.es). It can be repeated: it creates what is missing and deploys a new revision.
