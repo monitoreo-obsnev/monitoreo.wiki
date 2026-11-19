@@ -335,7 +335,9 @@ abreviaturas que antes funcionaban ya no dicen qué opción son.
 parado solo (un fallo grave). Vuelve a pedirlo; si se repite con la misma petición, **Send the logs** (Enviar los
 registros): desde monitoreo 0.3.65 dicen durante qué llamada se paró y, en `assistant-output.log`, dónde falló (*Fatal
 Python error* o *Windows fatal exception*). En Windows, un fallo sin esas líneas puede estar en el Visor de eventos
-(Registros de Windows > Aplicación, «Error de aplicación» de `python.exe` o `pythonw.exe`).
+(Registros de Windows > Aplicación, «Error de aplicación» de `python.exe` o `pythonw.exe`). En Windows, antes de monitoreo
+0.3.66, pasaba con todas las series temporales (*Windows fatal exception: code 0xc06d007f*): numpy calculaba con MKL en
+varios hilos, que fallaban con el OpenMP de LLVM del entorno; monitoreo fija ahora `MKL_THREADING_LAYER=SEQUENTIAL`.
 
 **Windows no deja abrir el instalador («Windows protegió su PC», en un Windows en español).** El instalador no está firmado: pulsa **Más
 información** y **Ejecutar de todas formas**.

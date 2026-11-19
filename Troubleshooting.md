@@ -332,7 +332,9 @@ that used to work no longer say which option they are.
 stopped on its own (a crash). Ask again; if it happens again with the same request, **Send the logs**: since monitoreo
 0.3.65 they say during which call it stopped and, in `assistant-output.log`, where it crashed (*Fatal Python error* or
 *Windows fatal exception*). On Windows, a crash without those lines may be in the Event Viewer (Windows Logs >
-Application, "Application Error" of `python.exe` or `pythonw.exe`).
+Application, "Application Error" of `python.exe` or `pythonw.exe`). On Windows, before monitoreo 0.3.66, it happened with
+every time series (*Windows fatal exception: code 0xc06d007f*): numpy computed with MKL in several threads, which crashed
+with the OpenMP of LLVM of the environment; monitoreo now sets `MKL_THREADING_LAYER=SEQUENTIAL`.
 
 **Windows does not let you open the installer ("Windows protected your PC").** The installer is not signed: press **More
 info** and **Run anyway**.
