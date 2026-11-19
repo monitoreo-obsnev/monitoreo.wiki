@@ -74,7 +74,8 @@ De arriba abajo:
   o **is none of the classes** (no es ninguna de las clases) y sus códigos (**codes, e.g. 12, 4**); **find a class by
   its name** (buscar una clase por su nombre) da los códigos de las que tienen esas palabras, y con BIOME salen debajo
   todos los biomas con sus códigos (p. ej. `12` para el mediterráneo). Un píxel se guarda si las clases guardadas
-  cubren la mitad de él o más.
+  cubren la mitad de él o más. El botón **?** junto al título explica qué hace, con ejemplos, y enlaza a
+  [Filtrar el área de estudio](Conceptos#filtrar-el-área-de-estudio).
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
   (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)) y **Add to the map**.
 - **Area by class**: **Classes of** (clases de) un mapa de usos del suelo (**Map and year**), de la variable cortada en

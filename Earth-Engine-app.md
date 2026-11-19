@@ -71,6 +71,8 @@ From top to bottom:
   min and max, **is one of the classes** or **is none of the classes** and their codes (**codes, e.g. 12, 4**); **find a
   class by its name** gives the codes of those with those words, and with BIOME all the biomes are listed below with
   their codes (e.g. `12` for the Mediterranean one). A pixel is kept when the classes kept cover half of it or more.
+  The **?** button beside the title explains what it does, with examples, and links to
+  [Filtering the study area](Concepts#filtering-the-study-area).
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
   (**Index**, **True colour (RGB)** or **Both**: see [True colour](#true-colour)) and **Add to the map**.
 - **Area by class**: **Classes of** a land cover map (**Map and year**), of the variable cut at some values (**Breaks**,
