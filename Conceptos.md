@@ -2006,7 +2006,8 @@ peticiones a la vez, responde a muchas *too many requests* (HTTP 429, que las he
 van lentos o fallan. Las herramientas lo avisan entonces: el asistente en la conversación (y su modelo te explica por
 qué va lento), QGIS en la barra de mensajes, R con un `warning()`, la línea de comandos al final de cada orden que
 calcula y el servidor MCP con `quota_warning` en sus respuestas (Python: `mo.quota_warning()`); también junto al error
-de un cálculo que falla entonces. Si es el proyecto de la cuenta compartida de MonitorEO, el aviso dice cómo calcular
+de un cálculo que falla entonces, y antes de calcular: al abrir el asistente y con los EECU del mes (las herramientas se
+lo preguntan a Earth Engine, porque la barra de los research EECUs de la cuenta compartida no lo ve). Si es el proyecto de la cuenta compartida de MonitorEO, el aviso dice cómo calcular
 con tu propio proyecto de Google Cloud, que no espera a los demás.
 
 El consumo es el de la métrica «Completed EECU-seconds» de Cloud Monitoring: llega con unos minutos de retraso y no

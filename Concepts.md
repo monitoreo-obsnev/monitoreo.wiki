@@ -1979,7 +1979,8 @@ fewer requests at the same time, answers many of them with *too many requests* (
 and the computations are slow or fail. The tools then warn of it: the assistant in the conversation (and its model
 tells you why it is slow), QGIS in the message bar, R with a `warning()`, the command line at the end of each command
 that computes, and the MCP server with `quota_warning` in its answers (Python: `mo.quota_warning()`); also with the
-error of a computation that fails then. If it is the project of the shared account of MonitorEO, the warning says how to
+error of a computation that fails then, and before computing: when the assistant opens and with the EECUs of the month
+(the tools ask Earth Engine, as the bar of the research EECUs of the shared account does not see it). If it is the project of the shared account of MonitorEO, the warning says how to
 compute with your own Google Cloud project, which does not wait for the others.
 
 The usage is that of the "Completed EECU-seconds" metric of Cloud Monitoring: it arrives with a delay of a few minutes
