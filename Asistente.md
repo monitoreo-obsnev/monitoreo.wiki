@@ -6,7 +6,7 @@ El asistente es una forma más sencilla de usar el [servidor MCP](MCP): un chat 
 ordenador, con el modelo de lenguaje de MonitorEO, **Claude Sonnet 5.5** de Anthropic, que funciona en la nube a
 través de MonitorEO, sin instalar nada ni tener cuenta ni clave; o, si lo prefieres, con un modelo abierto que funciona
 en tu propio ordenador (con [Ollama](https://ollama.com)), que responde peor (ver [Qué modelo](#qué-modelo)). Le pides en lenguaje natural lo que quieres calcular, por ejemplo *"Serie mensual del NDVI en el
-Parque Nacional de Doñana en 2024"*. Los textos de la ventana están en inglés, pero puedes escribir en español o en inglés: el asistente responde en el idioma de cada pregunta. El asistente busca el área, elige la variable y el sensor, lanza el cálculo,
+Parque Nacional de Doñana en 2024"*. Los textos de la ventana pueden estar en español o en inglés: elígelo en la lista de idioma de arriba a la derecha (**English** / **Español**), que se recuerda para la próxima vez (por defecto, el idioma de tu navegador). Puedes escribir en español o en inglés: el asistente responde en el idioma de cada pregunta. Los títulos de los resultados, sus tablas y los informes siguen en inglés. El asistente busca el área, elige la variable y el sensor, lanza el cálculo,
 muestra los mapas de Earth Engine (pinchando en un píxel, su valor y su serie temporal) y reúne los resultados en un
 informe para imprimir o guardar en PDF.
 
