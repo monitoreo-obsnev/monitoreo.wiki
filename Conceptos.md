@@ -2017,6 +2017,30 @@ El catálogo (`catalog.json`) guarda la bibliografía (`references`), cómo cita
 el código, el nombre y el color de cada ecorregión y de cada bioma). El albedo de Sentinel-2 (ALBEDO) aún no tiene referencia de
 su fórmula; sí se citan sus datos (Sentinel-2).
 
+### Qué es cada variable: enlaces a este manual
+
+Junto a los resultados de una variable hay un enlace a su sección en [Qué mide cada variable](#qué-mide-cada-variable):
+qué mide, cómo se calcula y sus referencias. Hay uno por cada variable del resultado: la variable, la del eje derecho
+de un perfil (`other_variable`), la de las zonas y las de las condiciones de `where` (las máscaras de cobertura del
+suelo no son variables). Las variables que se explican juntas comparten un enlace, como ELEVATION y SLOPE, el clima o
+BIO01 a BIO19. La severidad de incendios enlaza a [Severidad de incendios (dNBR)](#severidad-de-incendios-dnbr) y a las
+secciones de su índice. Los datos de Earth Engine por su ID enlazan a [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id).
+Dónde están:
+
+- **Python**: `manual` en la respuesta de cada función de `monitoreo.services` (también en los mapas de geemap de
+  `monitoreo.notebook`): `[{'variable', 'title', 'url', 'url_es'}]`, con el enlace de la página en inglés (`url`) y el
+  de la página en español (`url_es`). `monitoreo.wiki.variable_section('NDVI')` da el de una variable.
+- **R**: `mo_manual(x)` imprime los de un resultado y los devuelve (`mo_manual(x, "es")`, las páginas en español).
+- **Línea de comandos**: una línea `What NDVI is: <enlace>` tras la línea del resultado.
+- **Servidor MCP**: `manual` en cada respuesta, para que el modelo dé el enlace junto a los resultados.
+- **Asistente**: «What it is (manual)» en la tarjeta de cada resultado, en el idioma de tu pregunta, y bajo cada
+  resultado de su informe.
+- **Plugin de QGIS**: al final de la ventana de cada resultado y en las propiedades de cada capa (Información,
+  resumen), bajo «What it is (manual of MonitorEO)».
+- **App de Earth Engine**: «Qué es (manual)» bajo los resultados, en el idioma de la app.
+- **Visor de resultados**: bajo cada resultado de un informe.
+- **README de los archivos**: una línea `What NDVI is: ...` con los dos enlaces.
+
 ## Cuota y tiempos
 
 Sin proyecto propio, todo se calcula con la cuenta compartida de MonitorEO, cuya cuota comparten todos sus

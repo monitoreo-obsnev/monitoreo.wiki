@@ -571,6 +571,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 |---|---|
 | `mo_init()`, `mo_install()`, `mo_about()` | Connect, install the Python package, description, acknowledgements and how to cite |
 | `mo_references()` | References (with DOI) and credits of a result, to cite them ([more](Concepts#references-of-the-results)) |
+| `mo_manual()` | Links to the sections of this manual that explain the variables of a result (`mo_manual(x, "es")`: in Spanish; [more](Concepts#what-each-variable-is-links-to-this-manual)) |
 | `mo_eecu()` | Your Earth Engine EECUs spent this month (research EECUs with the shared account) |
 | `mo_save_parameters()`, `mo_read_parameters()`, `mo_run_parameters()` | Save the parameters of an analysis as JSON, say what of them can be applied, and compute them again ([more](Concepts#parameters-of-an-analysis)) |
 | `mo_variables()`, `mo_describe()` | Variables of the catalog |

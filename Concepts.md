@@ -1988,6 +1988,30 @@ the references of each variable and method, and the tables of classes of the cat
 name and colour of each ecoregion and each biome). The albedo of Sentinel-2 (ALBEDO) has no reference of its formula yet;
 its data (Sentinel-2) are cited.
 
+### What each variable is: links to this manual
+
+Next to the results of a variable there is a link to its section in [What each variable measures](#what-each-variable-measures):
+what it measures, how it is computed and its references. There is one for each variable of the result: the variable,
+that of the right axis of a profile (`other_variable`), that of the zones and those of the conditions of `where`
+(the land cover masks are not variables). Variables explained together share one link, such as ELEVATION and SLOPE,
+the climate or BIO01 to BIO19. The burn severity links to [Burn severity (dNBR)](#burn-severity-dnbr) and to the
+sections of its index. The data of Earth Engine by their ID link to [Earth Engine data by its ID](#earth-engine-data-by-its-id).
+Where to find them:
+
+- **Python**: `manual` in the answer of each function of `monitoreo.services` (also in the geemap maps of
+  `monitoreo.notebook`): `[{'variable', 'title', 'url', 'url_es'}]`, with the link of the English page (`url`) and of
+  the Spanish one (`url_es`). `monitoreo.wiki.variable_section('NDVI')` gives that of a variable.
+- **R**: `mo_manual(x)` prints those of a result and returns them (`mo_manual(x, "es")`, the Spanish pages).
+- **Command line**: a line `What NDVI is: <link>` after the line of the result.
+- **MCP server**: `manual` in each answer, so that the model gives the link next to the results.
+- **Assistant**: «What it is (manual)» in the card of each result, in the language of your question, and under each
+  result of its report.
+- **QGIS plugin**: at the end of the window of each result and in the properties of each layer (Information,
+  abstract), under «What it is (manual of MonitorEO)».
+- **Earth Engine app**: «What it is (manual)» under the results, in the language of the app.
+- **Results viewer**: under each result of a report.
+- **README of the files**: a line `What NDVI is: ...` with both links.
+
 ## Quota and times
 
 Without a project of your own, everything is computed with the shared account of MonitorEO, whose quota all its users
