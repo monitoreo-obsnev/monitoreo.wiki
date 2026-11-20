@@ -14,6 +14,14 @@ Se abre en inglés; el botón **Español** / **English** (arriba a la derecha de
 
 ## El panel
 
+Cada grupo del panel es una **sección** plegada bajo su título: un botón **▸ Título** que la abre (**▾ Título**) y la
+cierra de nuevo. Al principio solo están abiertas **Región** y **Variable y periodo**; las demás (**Filtros de
+píxeles**, **Mapa**, **Superficie por clase**, **Gradientes**, **Animación**, **Serie temporal**, **Tendencias**,
+**Severidad de un incendio**, **Parámetros del análisis** y **Acerca de MonitorEO**) están plegadas, para que abras solo
+la que quieres usar. Una sección cerrada conserva lo que pusiste en ella, y **Apply parameters** abre la sección del
+análisis que fija. En **Filtros de píxeles** están los filtros de píxeles, la máscara de usos del suelo y la condición
+**Solo los píxeles donde**.
+
 De arriba abajo:
 
 - Bajo el subtítulo, la versión de MonitorEO de la app y la fecha en que se publicó, p. ej. **MonitorEO 0.3.41 ·
@@ -46,7 +54,7 @@ De arriba abajo:
   son de tierra (Sentinel-2 y Landsat solo ven las aguas costeras), y sus resultados sobre un mar llevan un aviso. La
   mayoría de los mares son [áreas grandes](Conceptos#áreas-grandes): solo con datos de píxeles de 250 m o más, en
   píxeles de 1 a 10 km (ver [Límites](#límites)).
-- **Máscara de usos del suelo** (en español en la app; *Land cover mask* en inglés), bajo la región: **Quitar algunos
+- **Máscara de usos del suelo** (en español en la app; *Land cover mask* en inglés), en **Filtros de píxeles**: **Quitar algunos
   usos del suelo de los resultados** despliega el mapa (ESA WorldCover, Dynamic World, CORINE Land Cover o MODIS
   MCD12Q1), su año (**Año del mapa**) y una casilla por cada uso que quitar, con las clases del mapa en él (p. ej.
   *Agua (511, 512, 521, 522, 523)* en CORINE). Cada mapa, serie, tendencia, comparación e incendio usa solo los demás

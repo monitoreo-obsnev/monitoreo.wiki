@@ -14,6 +14,13 @@ It opens in English; the button **Español** / **English** (top right of the pan
 
 ## The panel
 
+Each group of the panel is a **section** folded under its title: a button **▸ Title** that opens it (**▾ Title**)
+and closes it again. At first only **Region** and **Variable and period** are open; the others (**Pixel filters**,
+**Map**, **Area by class**, **Gradients**, **Animation**, **Time series**, **Trends**, **Burn severity of a fire**,
+**Parameters of the analysis** and **About MonitorEO**) are folded, so that you open only the one you want to use. A
+section closed keeps what you set in it, and **Apply parameters** opens the section of the analysis it sets. In
+**Pixel filters** are the filters of the pixels, the land cover mask and the condition **Only the pixels where**.
+
 From top to bottom:
 
 - Under the subtitle, the version of MonitorEO of the app and the date it was released, e.g. **MonitorEO 0.3.41 ·
@@ -44,7 +51,7 @@ From top to bottom:
   (Sentinel-2 and Landsat only see the coastal waters), and their results over a sea carry a warning. Most seas are
   [large areas](Concepts#large-areas): only with data of pixels of 250 m or more, on pixels of 1 to 10 km (see
   [Limits](#limits)).
-- **Land cover mask**, below the region: **Leave some land covers out of the results** unfolds the map (ESA
+- **Land cover mask**, in **Pixel filters**: **Leave some land covers out of the results** unfolds the map (ESA
   WorldCover, Dynamic World, CORINE Land Cover or MODIS MCD12Q1), its **Year of the map** and a box for each land cover
   to leave out, with the classes of the map in it (e.g. *Water (511, 512, 521, 522, 523)* in CORINE). Every map,
   series, trend, comparison and fire keeps only the other pixels, and their titles say which land covers were left out
