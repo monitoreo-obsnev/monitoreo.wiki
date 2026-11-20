@@ -80,7 +80,7 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Paquete de Python `monitoreo` y línea de comandos | `src/monitoreo` (`cli.py`) | [Python](Python), [Línea de comandos](Línea-de-comandos) |
 | Plugin de QGIS **MonitorEO** | `qgis/monitoreo_qgis` | [QGIS](QGIS) |
 | Servidor MCP | `src/monitoreo/mcp_server.py` | [MCP](MCP) |
-| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web, ventana y cliente del MCP), `ui/assistant.html` (la página, con Leaflet en `ui/vendor`), `report.py` (el informe y las vistas del mapa), `engine.py` (Ollama) y `manual.py` (búsqueda en esta wiki) | [Asistente](Asistente) |
+| Asistente para gestores | `src/monitoreo/assistant.py` (servidor web, ventana y cliente del MCP), `ui/assistant.html` (la página, con Leaflet en `ui/vendor`), `report.py` (el informe y las vistas del mapa), `engine.py` (Ollama) y `manual.py` (búsqueda en esta wiki); `wiki.py`, la sección de esta wiki de cada variable, para los enlaces de los resultados (`manual`; su copia en `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` comprueba que cada variable del catálogo tiene la suya y que sus títulos son los de Conceptos y Concepts) | [Asistente](Asistente) |
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
 
