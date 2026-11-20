@@ -94,10 +94,10 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   [Concepts](Concepts#gradients-elevation-bands-and-profiles).
 
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and **Make
-  the animation**: it plays the frames in the panel of results, each one with its own colours (the percentiles of
-  **Colour range** of its values; its range, next to the slider and in the list of their dates) or, with **Same colours
-  in every frame**, with the same colours in every frame (those of the map of the period or, with the metric **Count**,
-  of the median of the frames, in the legend), and the list of their dates, and **Download the GIF** prepares a link to
+  the animation**: it plays the frames in the panel of results, with **Same colours in every frame** (checked by
+  default) with the same colours in every frame (those of the map of the period or, with the metric **Count**, of the
+  median of the frames, in the legend) or, unchecked, each one with its own colours (the percentiles of **Colour
+  range** of its values; its range, next to the slider and in the list of their dates), and the list of their dates, and **Download the GIF** prepares a link to
   it (without the dates written on it: the GIF of the other tools has them). See
   [Concepts](Concepts#animations-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
@@ -201,8 +201,8 @@ the options of **Map**, **Colour range (percentiles)** gives two other percentil
 the values of the first and of the last colour (with only one of them, the other end comes from its percentile; if it
 goes beyond the other end, an error says so); they also hold for **Trends** and **Animation** (*Colours: the colour
 range of Map.*). For example, the NDVI of the summer between its percentiles 2 and 98: write `2` and `98` in **Colour
-range** and click **Add to the map**; and an animation with the same colours in every frame: check **Same colours in
-every frame** and click **Make the animation**.
+range** and click **Add to the map**; and an animation with each frame with its own colours: uncheck **Same colours
+in every frame** (checked by default) and click **Make the animation**.
 
 Under the colour bar, the legend says how it was stretched, e.g. *Colours: p2–p98 of the map over the region.*,
 *Colours: symmetric around 0, up to the largest of |p1| and |p99| of the difference over the region.* or *Colours:
@@ -303,7 +303,7 @@ JSON that every tool of MonitorEO reads ([Concepts](Concepts#parameters-of-an-an
 - The app computes on the screen: a GeoTIFF or a table of the other tools (`download_image`, `download_trend`...) is
   applied as its map (`map_layer`, `trend_map`...), and the list says so.
 - The colours go in the JSON too: `percentiles`, `vmin` and `vmax` of **Colour range** in the map, the true colour, the
-  comparison, the trend map and the animation (with `same_colours`, **Same colours in every frame**), which **Apply
+  comparison, the trend map and the animation (`same_colours: false` when **Same colours in every frame** is unchecked), which **Apply
   parameters** puts in their boxes ([The colours of the maps](#the-colours-of-the-maps)).
 
 ## Limits

@@ -52,8 +52,8 @@ analysis and year of the data, and searched by text. The filters stay in the add
   (`region_stats` of `ECOREGION` or `BIOME`) give its majority class (**Majority class**), with its code and name.
 - **One figure per figure of a map** (`map_figure`, or `map_layer` with `figure` of the MCP server and the assistant),
   with its file (PNG, PDF or SVG) to download.
-- **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp (that of each frame,
-  or the same in every frame with `same_colours`) and credits written on each frame, and its MP4 video to download if it
+- **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp (the same in every frame
+  or, with `same_colours=False`, that of each frame) and credits written on each frame, and its MP4 video to download if it
   was made (if it was deleted or moved, the animation is published without it).
 - **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the left
   of a line that you move with **Line**, e.g. the reference period on the left and the other one on the right of a

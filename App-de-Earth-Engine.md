@@ -99,10 +99,11 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
   [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
 
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make the
-  animation**: reproduce los fotogramas en el panel de resultados, cada uno con sus propios colores (los percentiles de
-  **Colour range** de sus valores; su rango, junto al deslizador y en la lista de sus fechas) o, con **Same colours in
-  every frame** (los mismos colores en todos los fotogramas), con los mismos en todos (los del mapa del periodo o, con
-  la métrica **Count**, los de la mediana de los fotogramas, en la leyenda), y la lista de sus fechas, y **Download the
+  animation**: reproduce los fotogramas en el panel de resultados, con **Same colours in every frame** (los mismos
+  colores en todos los fotogramas, marcada por defecto) con los mismos en todos (los del mapa del periodo o, con la
+  métrica **Count**, los de la mediana de los fotogramas, en la leyenda) o, sin marcar, cada uno con sus propios colores
+  (los percentiles de **Colour range** de sus valores; su rango, junto al deslizador y en la lista de sus fechas), y la
+  lista de sus fechas, y **Download the
   GIF** prepara un enlace para descargarlo (sin las fechas escritas: el GIF de las demás herramientas las lleva). Ver
   [Conceptos](Conceptos#animaciones-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
@@ -207,8 +208,9 @@ color verdadero) se estira entre los percentiles 1 y 99 de sus propios valores e
 **Rango de colores (percentiles)**) da otros dos percentiles, y **Min** y **Max** (opcionales), los valores del primer y
 del último color (con uno solo, el otro extremo sale de su percentil; si pasa del otro extremo, un error lo dice); valen
 también para **Trends** y **Animation** (*Colours: the colour range of Map.*). Por ejemplo, el NDVI del verano entre sus
-percentiles 2 y 98: escribe `2` y `98` en **Colour range** y pulsa **Add to the map**; y una animación con los mismos
-colores en todos los fotogramas: marca **Same colours in every frame** y pulsa **Make the animation**.
+percentiles 2 y 98: escribe `2` y `98` en **Colour range** y pulsa **Add to the map**; y una animación con cada
+fotograma con sus propios colores: desmarca **Same colours in every frame** (marcada por defecto) y pulsa **Make the
+animation**.
 
 Bajo la barra de colores, la leyenda dice cómo se estiró, p. ej. *Colours: p2–p98 of the map over the region.*,
 *Colours: symmetric around 0, up to the largest of |p1| and |p99| of the difference over the region.* o *Colours: range
@@ -313,7 +315,7 @@ leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-u
 - La app calcula en pantalla: un GeoTIFF o una tabla de las otras herramientas (`download_image`, `download_trend`...)
   se aplica como su mapa (`map_layer`, `trend_map`...), y la lista lo dice.
 - Los colores van también en el JSON: `percentiles`, `vmin` y `vmax` de **Colour range** en el mapa, el color verdadero,
-  la comparación, el mapa de tendencias y la animación (con `same_colours`, **Same colours in every frame**), que
+  la comparación, el mapa de tendencias y la animación (`same_colours: false` si **Same colours in every frame** está sin marcar), que
   **Apply parameters** pone en sus casillas ([Los colores de los mapas](#los-colores-de-los-mapas)).
 
 ## Límites

@@ -1411,13 +1411,16 @@ el [visor de resultados](Visor-de-resultados) y la [app de Earth Engine](App-de-
 mantiene por defecto sus percentiles 2 y 98, de las tres bandas juntas
 ([Color verdadero](#color-verdadero-rgb-de-las-imágenes)).
 
-- **Cada fecha, su rango**: el mapa de cada paso de una serie (las fechas del mapa del [asistente](Asistente#mapas), el
-  deslizador de tiempo de geemap) y cada fotograma de una animación (también en la app y en QGIS) toman su rango de sus
-  propios valores, que va escrito en su etiqueta o en el fotograma. Así se ven mejor los patrones de cada fecha, pero un
-  mismo color ya no es el mismo valor en dos fechas: para compararlas, `same_colours` (`--same-colours` en la línea de
-  órdenes, la casilla **Same colours in every frame** en la app y en QGIS) da una sola rampa a todos los fotogramas, la
-  del mapa de todo el periodo (con la suma y el recuento, la de la mediana de los fotogramas), como antes. `vmin` y
-  `vmax` juntos también dan un mismo rango a todos.
+- **Todas las fechas, el mismo rango**: el mapa de cada paso de una serie (las fechas del mapa del
+  [asistente](Asistente#mapas), el deslizador de tiempo de geemap) y cada fotograma de una animación (también en la app y
+  en QGIS) toman por defecto una sola rampa para todos, la del mapa de todo el periodo (con la suma y el recuento, la de
+  la mediana de los fotogramas), para que un mismo color sea el mismo valor en todas las fechas y se puedan comparar.
+  Para dar a cada fotograma su propio rango, de sus propios valores y escrito en su etiqueta o en el fotograma (se ven
+  mejor los patrones de cada fecha, pero un mismo color ya no es el mismo valor en dos fechas): `same_colours=False`
+  (`--own-colours` en la línea de órdenes, la casilla **Same colours in every frame** sin marcar en la app y en QGIS).
+  `vmin` y `vmax` juntos siempre dan un mismo rango a todos. En el asistente, las fechas de una suma, un recuento o unos
+  días mantienen cada una su propio rango (el de todo el periodo sería muchas veces mayor), y el color verdadero su
+  propio estiramiento.
 - **Simétricos en torno a 0**: la pendiente de Sen y la z de una tendencia, y la diferencia de dos periodos, van de −m a
   m, con m el mayor de |p1| y |p99|, para que el 0 (sin cambio) quede en el color del centro. Con un solo extremo dado
   (`vmin` o `vmax`), el otro es su simétrico en torno a 0.
@@ -1447,8 +1450,8 @@ mantiene por defecto sus percentiles 2 y 98, de las tres bandas juntas
 ```python
 # la mediana del NDVI del verano entre sus percentiles 2 y 98, en vez de 1 y 99
 mo.map_layer({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', percentiles=[2, 98])
-# una animación con los mismos colores en todos los fotogramas, para comparar los años
-mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi.gif', same_colours=True)
+# una animación con cada fotograma con sus propios colores, para ver los patrones de cada año (por defecto, los mismos en todos)
+mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi.gif', same_colours=False)
 ```
 
 ### Color verdadero (RGB) de las imágenes
@@ -1498,12 +1501,13 @@ publicar en el [visor de resultados](Visor-de-resultados#1-calcular-los-resultad
 
 Una animación muestra cómo cambia una variable a lo largo del periodo: **un fotograma por año, mes o 16 días** (en
 Python, la línea de órdenes, el servidor MCP, QGIS y R, también por día con imágenes), cada uno la métrica de las
-imágenes de su paso en cada píxel, como el mapa de ese paso. Cada fotograma tiene **sus propios colores**, estirados
-entre los percentiles 1 y 99 de sus valores (o los `percentiles` que indiques), con su rango escrito en él y en el
-README ([Colores de los mapas](#colores-de-los-mapas)). Con `same_colours`, o con el mínimo y el máximo (`vmin` y
-`vmax`), todos los fotogramas tienen **los mismos colores**, para poder compararlos: los del mapa de todo el periodo o,
-con las métricas suma (sum) y recuento (count), que crecen con las imágenes, los de la mediana de los fotogramas (la
-suma de todo el periodo sería la de todos los fotogramas, y todos tendrían el primer color). Los píxeles de la región
+imágenes de su paso en cada píxel, como el mapa de ese paso. Por defecto todos los fotogramas tienen **los mismos
+colores**, para poder compararlos: los del mapa de todo el periodo, estirados entre sus percentiles 1 y 99 (o los
+`percentiles` que indiques), o del mínimo al máximo (`vmin` y `vmax`) o, con las métricas suma (sum) y recuento (count),
+que crecen con las imágenes, los de la mediana de los fotogramas (la suma de todo el periodo sería la de todos los
+fotogramas, y todos tendrían el primer color). Con `same_colours=False` (salvo que se den `vmin` y `vmax` a la vez),
+cada fotograma tiene **sus propios colores**, estirados entre los percentiles de sus propios valores, con su rango
+escrito en él y en el README ([Colores de los mapas](#colores-de-los-mapas)). Los píxeles de la región
 sin datos en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y los de fuera de la
 región en blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el título, la escala de
 colores con su unidad y los créditos de los datos y de la región (todos, en las líneas que necesiten), y su README da la

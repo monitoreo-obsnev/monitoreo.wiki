@@ -321,14 +321,14 @@ las demás dan un error antes de calcular nada.
 ```r
 a <- mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi.gif")
 a$frames[[1]]  # date, end, label, images, min y max (su rango de colores) del primer fotograma
-# los mismos colores en todos los fotogramas
-mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi_comparable.gif", same_colours = TRUE)
+# cada fotograma con sus propios colores
+mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi_colores_propios.gif", same_colours = FALSE)
 ```
 
-Un fotograma por año (`step = "monthly"`, `"16-day"` o `"daily"` para los demás), con su fecha y sus propios colores
-(entre los percentiles 1 y 99 de sus valores, `percentiles`); con `same_colours = TRUE` (o `vmin` y `vmax`), los mismos
-en todos, los del mapa de todo el periodo (ver [Conceptos](Conceptos#animaciones-timelapses)); una ruta que acaba en
-`.mp4` escribe también un vídeo (con ffmpeg).
+Un fotograma por año (`step = "monthly"`, `"16-day"` o `"daily"` para los demás), con su fecha y los mismos colores en
+todos, los del mapa de todo el periodo (entre sus percentiles 1 y 99, `percentiles`, o de `vmin` a `vmax`); con
+`same_colours = FALSE`, cada fotograma con sus propios colores, entre los percentiles de sus propios valores (ver
+[Conceptos](Conceptos#animaciones-timelapses)); una ruta que acaba en `.mp4` escribe también un vídeo (con ffmpeg).
 
 ### Superficie por clase
 

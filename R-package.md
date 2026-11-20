@@ -321,14 +321,14 @@ the others give an error before computing anything.
 ```r
 a <- mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi.gif")
 a$frames[[1]]  # date, end, label, images, min and max (its colour range) of the first frame
-# the same colours in every frame
-mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi_comparable.gif", same_colours = TRUE)
+# each frame with its own colours
+mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi_own_colours.gif", same_colours = FALSE)
 ```
 
-A frame per year (`step = "monthly"`, `"16-day"` or `"daily"` for the others), with its date and its own colours
-(between the percentiles 1 and 99 of its values, `percentiles`); with `same_colours = TRUE` (or `vmin` and `vmax`), the
-same in every frame, those of the map of the whole period (see [Concepts](Concepts#animations-timelapses)); a path
-ending in `.mp4` also writes a video (with ffmpeg).
+A frame per year (`step = "monthly"`, `"16-day"` or `"daily"` for the others), with its date and the same colours in
+every frame, those of the map of the whole period (between its percentiles 1 and 99, `percentiles`, or from `vmin` to
+`vmax`); with `same_colours = FALSE`, each frame with its own colours, between the percentiles of its own values (see
+[Concepts](Concepts#animations-timelapses)); a path ending in `.mp4` also writes a video (with ffmpeg).
 
 ### Area by class
 

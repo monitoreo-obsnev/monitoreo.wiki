@@ -260,17 +260,17 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 
 The colour ramp of every map (`map_layer`, `trend_map`, `compare_map`, `timelapse`, `download_image`, `download_trend`,
 `download_comparison`, `rgb_map`, `download_rgb`) is stretched between the percentiles 1 and 99 of its own values over
-the region (in an animation, those of each frame), and its answer says the range and how it was computed (`stretch`; see
-[Concepts](Concepts#map-colours)). Ask for other limits and the model passes `percentiles` (two numbers, e.g. `[2, 98]`)
+the region (in an animation, those of the map of the whole period, the same for every frame), and its answer says the
+range and how it was computed (`stretch`; see [Concepts](Concepts#map-colours)). Ask for other limits and the model passes `percentiles` (two numbers, e.g. `[2, 98]`)
 or `vmin` and `vmax` (with only one of them, the other end comes from its percentile); `timelapse` with `same_colours:
-true` gives one ramp for every frame. The true colour (`rgb_map`, `download_rgb`) takes the percentiles 2 and 98 by
+false` gives each frame its own ramp. The true colour (`rgb_map`, `download_rgb`) takes the percentiles 2 and 98 by
 default, and `map_layer` and `trend_map`, `preview: false` (without the PNG preview). The maps of classes (land cover,
 ecoregions, burn severity) keep the colour of each class.
 
 - *"The map of the median Sentinel-2 NDVI of the summer of 2023 in the Sierra Nevada National Park, with the colours
   between the percentiles 2 and 98."* (`map_layer` with `percentiles: [2, 98]`)
-- *"An animation of the annual MODIS NDVI from 2001 to 2024 in the park, with the same colours in every frame."*
-  (`timelapse` with `same_colours: true`)
+- *"An animation of the annual MODIS NDVI from 2001 to 2024 in the park, each frame with its own colours."*
+  (`timelapse` with `same_colours: false`)
 - *"The snow cover frequency of the 2021-22 season on its whole scale, 0 to 100 %."* (`map_layer` with `vmin: 0` and
   `vmax: 100`)
 
@@ -322,7 +322,7 @@ ecoregions, burn severity) keep the colour of each class.
 | `download_image` | Map as GeoTIFF on the computer; `crs` `auto`: the UTM zone of the region, or EPSG:6933 if it spans more than 40° of longitude ([Concepts](Concepts#projection-of-the-computations)). A categorical layer gives the codes of its classes, with the legend of those in the file (`classes`) and its README |
 | `region_stats` with `zones`, `transect` | Gradients: the statistics of a map in each elevation band (`zones`: `{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000]}`; also of the `TWI`) or, without `breaks`, in each class of a categorical layer (`{"variable": "BIOME", "sensor": "RESOLVE"}`, and `classes` to keep some), and its profile along a line (`line`: `[[lon, lat], ...]`) with the elevation (not of a categorical layer); each with its chart |
 | `area_by_class` | Hectares and % of each class over each feature: of a land cover map of a year (`landcover`, `year`), of the map of a variable cut at some values (`breaks`), of its trend on each pixel (`trend: true`) or of the classes of a categorical layer (`variable` `ECOREGION` or `BIOME` and `sensor` `RESOLVE`, without `breaks` or `trend`: the ecoregions with their biome, and `by_group`, the hectares of each biome), with a bar chart; with `other_year`, the changes of the land cover map between the two years and a Sankey diagram |
-| `timelapse` | Animation (timelapse): a GIF (`video: true`, also an MP4) with a frame per year, month, 16 days or day with images, with its date and its own colours (`percentiles`; `same_colours: true`, the same in every frame), and its last frame as a picture |
+| `timelapse` | Animation (timelapse): a GIF (`video: true`, also an MP4) with a frame per year, month, 16 days or day with images, with its date and the same colours in every frame (those of the map of the period, `percentiles`; `same_colours: false`, each frame its own), and its last frame as a picture |
 | `rgb_map`, `download_rgb` | True colour of the same images and pixels as a map (the arguments of `map_layer` and `download_image`): tile URL and preview, or GeoTIFF with the bands `red`, `green` and `blue`; only the variables with `rgb` in `list_variables` (Sentinel-2, Landsat and the cloud frequency of MODIS) |
 | `download_variables` | Recipe of several variables as GeoTIFF (aligned grids) |
 | `trend_table`, `trend_map`, `download_trend` | Seasonal trends: table, tile map and GeoTIFF |

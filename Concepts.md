@@ -1392,13 +1392,15 @@ those of its preview, its README and its QGIS style), the geemap maps, those of 
 [results viewer](Results-viewer) and the [Earth Engine app](Earth-Engine-app). The true colour keeps its percentiles 2
 and 98 by default, of the three bands together ([True colour](#true-colour-rgb-of-the-images)).
 
-- **Each date, its own range**: the map of each step of a series (the dates of the map of the
+- **Every date, the same range**: the map of each step of a series (the dates of the map of the
   [assistant](Assistant#maps), the time slider of geemap) and each frame of an animation (also in the app and in QGIS)
-  take their range from their own values, written in their label or on the frame. The patterns of each date show
-  better, but the same colour is no longer the same value on two dates: to compare them, `same_colours`
-  (`--same-colours` in the command line, the checkbox **Same colours in every frame** in the app and in QGIS) gives one
-  ramp to every frame, that of the map of the whole period (with the sum and the count, that of the median of the
-  frames), as before. `vmin` and `vmax` together also give one range to all of them.
+  take by default one ramp for all of them, that of the map of the whole period (with the sum and the count, that of
+  the median of the frames), so that the same colour is the same value on every date and they can be compared. To give
+  each frame its own range, from its own values and written in its label or on the frame (the patterns of each date
+  show better, but the same colour is no longer the same value on two dates): `same_colours=False` (`--own-colours` in
+  the command line, the checkbox **Same colours in every frame** unchecked in the app and in QGIS). `vmin` and `vmax`
+  together always give one range to all of them. In the assistant, the dates of a sum, a count or days keep each its
+  own range (that of the whole period would be many times bigger), and the true colour its own stretch.
 - **Symmetric around 0**: Sen's slope and the z of a trend, and the difference of two periods, go from −m to m, with m
   the largest of |p1| and |p99|, so that 0 (no change) is the colour in the middle. With only one end given (`vmin` or
   `vmax`), the other one is its symmetric around 0.
@@ -1429,8 +1431,8 @@ and 98 by default, of the three bands together ([True colour](#true-colour-rgb-o
 ```python
 # the median NDVI of the summer between its percentiles 2 and 98, instead of 1 and 99
 mo.map_layer({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', percentiles=[2, 98])
-# an animation with the same colours in every frame, to compare the years
-mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi.gif', same_colours=True)
+# an animation with each frame with its own colours, to see the patterns of each year (by default, the same in all)
+mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi.gif', same_colours=False)
 ```
 
 ### True colour (RGB) of the images
@@ -1478,12 +1480,13 @@ It is `rgb_map` (tiles) and `download_rgb` (GeoTIFF) in [Python](Python-package#
 
 An animation shows how a variable changes over the period: **a frame per year, month or 16 days** (in Python, the
 command line, the MCP server, QGIS and R, also per day with images), each the metric of the images of its step on each
-pixel, as the map of that step. Each frame has **its own colours**, stretched between the percentiles 1 and 99 of its
-values (or the `percentiles` you give), with its range written on it and in the README ([Map colours](#map-colours)).
-With `same_colours`, or with the minimum and the maximum (`vmin` and `vmax`), every frame has **the same colours**, so
-that they can be compared: those of the map of the whole period or, with the metrics sum and count, which grow with the
-images, those of the median of the frames (the sum of the whole period would be that of all the frames, and every frame
-would get the first colour). The pixels of the region without data in a step (no
+pixel, as the map of that step. By default every frame has **the same colours**, so that they can be compared: those
+of the map of the whole period, stretched between its percentiles 1 and 99 (or the `percentiles` you give), or from
+the minimum to the maximum (`vmin` and `vmax`) or, with the metrics sum and count, which grow with the images, those of
+the median of the frames (the sum of the whole period would be that of all the frames, and every frame would get the
+first colour). With `same_colours=False` (unless `vmin` and `vmax` are both given), each frame has **its own colours**,
+stretched between the percentiles of its own values, with its range written on it and in the README
+([Map colours](#map-colours)). The pixels of the region without data in a step (no
 images, or all of them left out by the filters) are **light grey**, and those outside the region white, with its
 outline in black. On each frame of the GIF are written its date, the title, the colour ramp with its unit and the
 credits of the data and of the region (all of them, in as many lines as they need), and its README lists the date and

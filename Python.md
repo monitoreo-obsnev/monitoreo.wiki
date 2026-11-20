@@ -357,18 +357,18 @@ nada.
 
 ### Animación (timelapse)
 
-Un fotograma por año (o mes, 16 días o día con imágenes) con su fecha, sus propios colores (entre los percentiles 1 y
-99 de sus valores, con su rango escrito en él) y los píxeles sin datos en gris claro (ver
-[Conceptos](Conceptos#animaciones-timelapses)). Con `same_colours=True` (o `vmin` y `vmax`), los mismos colores en
-todos, los del mapa de todo el periodo, para comparar los fotogramas:
+Un fotograma por año (o mes, 16 días o día con imágenes) con su fecha, los mismos colores en todos (los del mapa de
+todo el periodo, entre sus percentiles 1 y 99, o de `vmin` a `vmax`), para comparar los fotogramas, y los píxeles sin
+datos en gris claro (ver [Conceptos](Conceptos#animaciones-timelapses)). Con `same_colours=False`, cada fotograma con
+sus propios colores (entre los percentiles 1 y 99 de sus propios valores, con su rango escrito en él):
 
 ```python
 a = mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', step='annual', path='ndvi.gif')
 a['frames'][:2]   # [{'date': '2001-01-01', 'end': '2002-01-01', 'label': '2001', 'images': 23, 'min': ..., 'max': ...}, ...]
 a['min'], a['max'], a['stretch'], a['readme']   # el menor y el mayor de los rangos de los fotogramas, y cómo
-# los mismos colores en todos los fotogramas
-mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi_comparable.gif',
-             same_colours=True)
+# cada fotograma con sus propios colores
+mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi_colores_propios.gif',
+             same_colours=False)
 # un vídeo MP4 (con ffmpeg), dos fotogramas por segundo, un fotograma por mes de los veranos
 mo.timelapse({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2019-01-01', '2024-12-31', step='monthly',
              season=['06-01', '09-30'], fps=2, path='ndsi.mp4')
@@ -811,8 +811,8 @@ m  # el mapa, con su barra de colores, el contorno del parque y los créditos
 m2, cite2 = notebook.compare({'wdpa_id': 389011}, 'NDVI', 'Modis', '2005-06-01', '2005-08-31', '2023-06-01', '2023-08-31')
 m2
 
-# el mapa de cada año con un deslizador de tiempo: cada uno con sus colores (su rango en la etiqueta) o, con
-# same_colours=True, todos con los del mapa del periodo y su barra de colores
+# el mapa de cada año con un deslizador de tiempo: todos con los colores del mapa del periodo y su barra de colores
+# o, con same_colours=False, cada uno con los suyos (su rango en la etiqueta)
 m3 = notebook.Map()
 notebook.time_slider(m3, {'wdpa_id': 389011}, 'NDVI', 'Modis', '2019-01-01', '2023-12-31', step='annual')
 m3

@@ -240,9 +240,9 @@ percentiles 2 and 98 of ...)*.
 - Con **Layer** `True colour (RGB)` solo, los percentiles (si se cambian; si no, 2 y 98) y el min y el max son los de la
   reflectancia de las tres bandas; con **Both**, **Colour range** es el del índice, y el color verdadero mantiene sus
   percentiles 2 y 98.
-- **Same colours in every map of a series or trends (those of its first map)**, en el grupo **Map**: sin marcar (por
-  defecto), cada mapa que añade **Add to the map** desde la ventana de una serie o de unas tendencias tiene sus propios
-  colores; marcada, todos los del primero, para poder compararlos.
+- **Same colours in every map of a series or trends (those of its first map)**, en el grupo **Map**: marcada (por
+  defecto), todos los mapas que añade **Add to the map** desde la ventana de una serie o de unas tendencias tienen los
+  colores del primero, para poder compararlos, como los fotogramas de una animación; sin marcar, cada uno los suyos.
 - Las capas categóricas (usos del suelo, `ECOREGION`, `BIOME`) mantienen el color de cada clase, y la severidad de
   incendios sus clases y el rango fijo del RBR.
 
@@ -273,16 +273,16 @@ por polígono.
 **El mapa de cada fecha**: en la ventana de la serie, **Map of** ofrece el mapa de todo el periodo y el de cada fecha de
 la serie: cada mes, año o bloque de 16 días según el **Step** (con el paso diario, cada mes; solo los que tienen
 imágenes de los datos: ninguno antes de la primera imagen ni después de hoy), con la **Metric of each step**. Elige uno
-y pulsa **Add to the map**. Llega como GeoTIFF con valores, en un grupo de capas con el nombre de la serie, con sus
-propios colores (los percentiles de **Colour range** del grupo **Map**) o, con **Same colours in every map of a series
-or trends** marcada, con los del primero, para poder compararlos. Los de cada fecha llevan sus días en el
+y pulsa **Add to the map**. Llega como GeoTIFF con valores, en un grupo de capas con el nombre de la serie, con los
+colores del primero, para poder compararlos (**Same colours in every map of a series or trends**, marcada por defecto)
+o, sin marcar, con sus propios colores (los percentiles de **Colour range** del grupo **Map**). Los de cada fecha llevan sus días en el
 **Controlador temporal** (*Temporal Controller*) de QGIS: con varias fechas añadidas, el controlador las muestra una
 tras otra, como una animación.
 
 Si la variable tiene color verdadero, la fila es **Map of** [fecha] **Layer** [**Index** | **True colour (RGB)** |
 **Both**] **Add to the map**, como en [4. Añadir el mapa](#4-añadir-el-mapa). El color verdadero de una fecha va al
 mismo grupo, debajo de su índice (p. ej. *NDVI Sentinel-2 · Jun 2021 · true colour*), con los mismos días en el
-Controlador temporal; con **Same colours in every map of a series or trends** marcada, todos los colores verdaderos de
+Controlador temporal; con **Same colours in every map of a series or trends** marcada (por defecto), todos los colores verdaderos de
 la serie se estiran como el primero, para poder comparar sus fechas. Las ventanas de las tendencias, las comparaciones y
 las severidades de incendios no tienen **Layer**.
 
@@ -335,8 +335,9 @@ años. **Identificar objetos** da las seis.
 También desde la ventana de las tendencias: **Map of** ofrece la tendencia anual (la de los valores de cada año) y,
 con **Parts of the year** `Months` o `16 days`, la de cada mes o bloque. Marca si quieres **Significant pixels only
 (p < 0.05)** y pulsa **Add to the map**: se añade el mismo GeoTIFF de seis bandas, en un grupo con el nombre de las
-tendencias y con sus propios colores (los de **Colour range** del grupo **Trends**) o, con **Same colours in every map
-of a series or trends** marcada, con los de su primer mapa, para comparar los meses entre sí.
+tendencias y con los colores de su primer mapa, para comparar los meses entre sí (**Same colours in every map of a
+series or trends**, marcada por defecto) o, sin marcar, con sus propios colores (los de **Colour range** del grupo
+**Trends**).
 
 Cómo se calculan y cómo leerlas: [Conceptos](Conceptos#tendencias-estacionales-mann-kendall-y-sen).
 
@@ -440,11 +441,11 @@ mayoritaria de cada zona, y no tiene perfil a lo largo de una línea. Ver
 El grupo **Animation (timelapse)** hace un GIF de la variable sobre la región y el periodo, con **A frame per** (un
 fotograma por) año, mes, 16 días o día con imágenes, la **Metric of each frame** (métrica de cada fotograma) y su
 **Speed** (fotogramas por segundo, 1 por defecto): **Make the animation** abre una ventana que lo reproduce, con la fecha, el primer
-día y las imágenes de cada fotograma, y **Save GIF…** lo guarda con su README. Cada fotograma tiene sus propios
-colores, entre los percentiles de **Colour range** (1 y 99 por defecto) de sus valores, y la tabla de la ventana da su
-rango (**Colours from**, **Colours to**); con **Same colours in every frame** marcada (o con **min** y **max**), todos
-tienen los mismos, los del mapa de todo el periodo (con la suma y el recuento, los de la mediana de los fotogramas),
-para poder compararlos. En cada uno van escritos su fecha, título, escala de colores y créditos; los píxeles sin
+día y las imágenes de cada fotograma, y **Save GIF…** lo guarda con su README. Con **Same colours in every frame** marcada
+(por defecto) o con **min** y **max**, todos los fotogramas tienen los mismos colores, para poder compararlos: los del
+mapa de todo el periodo, entre los percentiles de **Colour range** (1 y 99 por defecto) de sus valores (con la suma y el
+recuento, los de la mediana de los fotogramas). Sin marcar, cada fotograma tiene sus propios colores, entre los
+percentiles de sus propios valores, y la tabla de la ventana da su rango (**Colours from**, **Colours to**). En cada uno van escritos su fecha, título, escala de colores y créditos; los píxeles sin
 datos en un fotograma quedan en gris claro. Tarda unos minutos (Earth Engine calcula cada fotograma), como mucho 120
 fotogramas. Las capas fijas (elevación, pendiente, TWI, WorldClim, ecorregiones y biomas) no tienen animación. Ver
 [Conceptos](Conceptos#animaciones-timelapses).

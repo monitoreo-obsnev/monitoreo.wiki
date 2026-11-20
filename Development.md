@@ -267,8 +267,9 @@ reports, `publish` in those of the viewer (`legend['how']`, with the percentiles
 gives the range `(lo, hi)` of each frame or step in a single request (`getInfo`), `(None, None)` if it has no values,
 and `maps.frame_stretch(ranges, percentiles, vmin_given, vmax_given)` says how they were stretched (`per_frame`;
 `catalog` if it fails in all of them, or those without values in `catalog_frames`, from 1): `services.timelapse` uses it
-(except with `same_colours` or with `vmin` and `vmax`; `frames[i]` has its `min` and `max`, and `animation.frames` and
-the GIF, a ramp per frame), and so does `notebook.time_slider`. `trend_map` and `compare_map` make the slope, the z and
+with `same_colours=False` (by default, one ramp for every frame, that of the map of the whole period or, for the sum
+and the count, of the median of the frames: `animation.range_image`; and always with `vmin` and `vmax`; `frames[i]` has
+its `min` and `max`, and `animation.frames` and the GIF, a ramp per frame), and so does `notebook.time_slider`. `trend_map` and `compare_map` make the slope, the z and
 the difference symmetric; the tau, the p_value, the classes, the burn severity and the RBR (`fire.RBR_RANGE`) have fixed
 ranges. In the assistant, the box *Colours* asks `/api/map/range` (`Assistant.set_range`), which makes the map of the
 result again with its `percentiles`, `vmin` and `vmax` and keeps them in it (`item['range']`), and `Assistant.map_call`
@@ -330,10 +331,14 @@ of their period, or of their last year if it is longer (`Assistant.period_map`: 
 `Assistant.map_call`; if Earth Engine cannot compute them, the colour ramp of the catalog; `quick` is hidden from the
 model like the arguments of `HIDDEN`). The maps of each step (`steps.map_steps`, with the windows of `composite.windows`
 and `composite.bins`, the same ones as the series) are made when they are chosen in the page (`/api/map/step`,
-`Assistant.step_map`), each one with its own colours (its percentiles 1 and 99) or with the range the user chose for the
-result (`/api/map/range`). The QGIS plugin offers the same steps in the windows of its series and trends (`result_maps`
-in `dock.py`), but as GeoTIFF (`download_image` and `download_trend`), each one with its own ramp or, with **Same
-colours in every map of a series or trends**, with the ramp of the first map of the result applied in QGIS. If the
+`Assistant.step_map`), all with the range of the map of the result (`assistant.common_range`: that of the whole period,
+its percentiles 1 and 99, or the range the user chose for the result, `/api/map/range`), so that they can be compared
+as the frames of an animation; the maps of classes, the true colour, the parts of a trend and the metrics of
+`animation.TOTALS` (sum, count and days, whose range of the period would be as many times bigger as its dates) keep
+each one its own colours (its percentiles 1 and 99). The QGIS plugin offers the same steps in the windows of its series and trends (`result_maps`
+in `dock.py`), but as GeoTIFF (`download_image` and `download_trend`), with the ramp of the first map of the result
+applied in QGIS (**Same colours in every map of a series or trends**, checked by default) or, unchecked, each one with
+its own ramp. If the
 percentiles fail in any map, `maps.vis_params` also uses the ramp of the catalog. The value and the series of a pixel
 are `region_stats` and `time_series` with `{"point": [lon, lat]}`. **Add this view to the report** composes on the
 server (`report.map_view`, with Pillow) the background tiles and the Earth Engine ones of the frame, with the pixel

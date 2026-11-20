@@ -272,8 +272,10 @@ cada banda) y `assistant.stretch_text` en las de la página del asistente. `maps
 percentiles)` da el rango `(lo, hi)` de cada fotograma o paso en una sola petición (`getInfo`), `(None, None)` si no
 tiene valores, y `maps.frame_stretch(ranges, percentiles, vmin_given, vmax_given)` dice cómo se estiraron (`per_frame`;
 `catalog` si falta en todos, o los que no tienen valores en `catalog_frames`, desde 1): lo usan `services.timelapse`
-(salvo con `same_colours` o con `vmin` y `vmax`; `frames[i]` lleva su `min` y su `max`, y `animation.frames` y el GIF,
-una rampa por fotograma) y `notebook.time_slider`. `trend_map` y `compare_map` hacen simétricas la pendiente, la z y la
+con `same_colours=False` (por defecto, una sola rampa para todos los fotogramas, la del mapa de todo el periodo o, con
+la suma y el recuento, la de la mediana de los fotogramas: `animation.range_image`; y siempre con `vmin` y `vmax`;
+`frames[i]` lleva su `min` y su `max`, y `animation.frames` y el GIF, una rampa por fotograma) y
+`notebook.time_slider`. `trend_map` y `compare_map` hacen simétricas la pendiente, la z y la
 diferencia; la tau, el p_value, las clases, la severidad y el RBR (`fire.RBR_RANGE`) tienen rangos fijos. En el
 asistente, el recuadro *Colours* pide `/api/map/range` (`Assistant.set_range`), que rehace el mapa del resultado con sus
 `percentiles`, `vmin` y `vmax` y los guarda en él (`item['range']`), y `Assistant.map_call` se los pasa a los mapas de
@@ -335,11 +337,14 @@ depender de un CDN, con las teselas de Earth Engine de `map_layer`, `trend_map` 
 sus valores: `Assistant.map_call`; si Earth Engine no puede calcularlos, la rampa del catálogo; `quick` está oculto al
 modelo como los argumentos de `HIDDEN`). Los mapas de cada paso (`steps.map_steps`, con las ventanas de
 `composite.windows` y `composite.bins`, las mismas de las series) se hacen al elegirlos en la página
-(`/api/map/step`, `Assistant.step_map`), cada uno con sus propios colores (sus percentiles 1 y 99) o con el rango que
-el usuario eligió para el resultado (`/api/map/range`). El plugin de QGIS ofrece los mismos pasos en las ventanas de sus
-series y tendencias (`result_maps` en `dock.py`), pero como GeoTIFF (`download_image` y `download_trend`), cada uno con
-su rampa o, con **Same colours in every map of a series or trends**, con la del primer mapa del resultado aplicada en
-QGIS. Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
+(`/api/map/step`, `Assistant.step_map`), todos con el rango del mapa del resultado (`assistant.common_range`: el de
+todo el periodo, sus percentiles 1 y 99, o el rango que el usuario eligió para el resultado, `/api/map/range`), para
+poder compararlos como los fotogramas de una animación; los mapas de clases, el color verdadero, las partes de una
+tendencia y las métricas de `animation.TOTALS` (suma, recuento y días, cuyo rango del periodo sería tantas veces mayor
+como sus fechas) mantienen cada uno sus propios colores (sus percentiles 1 y 99). El plugin de QGIS ofrece los mismos pasos en las ventanas de sus
+series y tendencias (`result_maps` en `dock.py`), pero como GeoTIFF (`download_image` y `download_trend`), con la
+rampa del primer mapa del resultado aplicada en QGIS (**Same colours in every map of a series or trends**, marcada por
+defecto) o, sin marcar, cada uno con su rampa. Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
 la rampa del catálogo. El valor y la serie
 de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **Add this view to the report** compone en
 el servidor (`report.map_view`, con Pillow) las teselas del fondo y las de Earth Engine del encuadre, con el píxel

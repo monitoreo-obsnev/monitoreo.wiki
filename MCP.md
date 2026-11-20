@@ -268,17 +268,17 @@ y `unit` `degC`: la media de la temperatura máxima del mes más cálido y la m�
 
 La rampa de colores de cada mapa (`map_layer`, `trend_map`, `compare_map`, `timelapse`, `download_image`,
 `download_trend`, `download_comparison`, `rgb_map`, `download_rgb`) se estira entre los percentiles 1 y 99 de sus
-propios valores en la región (en una animación, los de cada fotograma), y su respuesta dice el rango y cómo se calculó
-(`stretch`; ver [Conceptos](Conceptos#colores-de-los-mapas)). Pide otros límites y el modelo pasa `percentiles` (dos
+propios valores en la región (en una animación, los del mapa de todo el periodo, los mismos en todos los fotogramas), y
+su respuesta dice el rango y cómo se calculó (`stretch`; ver [Conceptos](Conceptos#colores-de-los-mapas)). Pide otros límites y el modelo pasa `percentiles` (dos
 números, p. ej. `[2, 98]`) o `vmin` y `vmax` (con uno solo, el otro extremo sale de su percentil); `timelapse` con
-`same_colours: true` da una sola rampa para todos los fotogramas. El color verdadero (`rgb_map`, `download_rgb`) toma
+`same_colours: false` da a cada fotograma su propia rampa. El color verdadero (`rgb_map`, `download_rgb`) toma
 por defecto los percentiles 2 y 98, y `map_layer` y `trend_map`, `preview: false` (sin la vista previa PNG). Los mapas
 de clases (usos del suelo, ecorregiones, severidad de incendios) mantienen el color de cada clase.
 
 - *"El mapa de la mediana del NDVI de Sentinel-2 del verano de 2023 en el Parque Nacional de Sierra Nevada, con los
   colores entre los percentiles 2 y 98."* (`map_layer` con `percentiles: [2, 98]`)
-- *"Una animación del NDVI anual de MODIS de 2001 a 2024 en el parque, con los mismos colores en todos los
-  fotogramas."* (`timelapse` con `same_colours: true`)
+- *"Una animación del NDVI anual de MODIS de 2001 a 2024 en el parque, cada fotograma con sus propios colores."*
+  (`timelapse` con `same_colours: false`)
 - *"La frecuencia de nieve de la temporada 2021-22 en toda su escala, de 0 a 100 %."* (`map_layer` con `vmin: 0` y
   `vmax: 100`)
 
@@ -330,7 +330,7 @@ de clases (usos del suelo, ecorregiones, severidad de incendios) mantienen el co
 | `download_image` | Mapa en GeoTIFF en el ordenador; `crs` `auto`: la zona UTM de la región, o EPSG:6933 si abarca más de 40° de longitud ([Conceptos](Conceptos#proyección-de-los-cálculos)). Una capa categórica da los códigos de sus clases, con la leyenda de las del fichero (`classes`) y su README |
 | `region_stats` con `zones`, `transect` | Gradientes: los estadísticos de un mapa en cada franja de altitud (`zones`: `{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000]}`; también del `TWI`) o, sin `breaks`, en cada clase de una capa categórica (`{"variable": "BIOME", "sensor": "RESOLVE"}`, y `classes` para quedarse con algunas), y su perfil a lo largo de una línea (`line`: `[[lon, lat], ...]`) con la elevación (no de una capa categórica); cada uno con su gráfico |
 | `area_by_class` | Hectáreas y % de cada clase sobre cada polígono: de un mapa de usos del suelo de un año (`landcover`, `year`), del mapa de una variable cortado en unos valores (`breaks`), de su tendencia en cada píxel (`trend: true`) o de las clases de una capa categórica (`variable` `ECOREGION` o `BIOME` y `sensor` `RESOLVE`, sin `breaks` ni `trend`: las ecorregiones con su bioma, y `by_group`, las hectáreas de cada bioma), con un gráfico de barras; con `other_year`, los cambios del mapa de usos del suelo entre los dos años y un diagrama de Sankey |
-| `timelapse` | Animación (timelapse): un GIF (`video: true`, también un MP4) con un fotograma por año, mes, 16 días o día con imágenes, con su fecha y sus propios colores (`percentiles`; `same_colours: true`, los mismos en todos), y su último fotograma como imagen |
+| `timelapse` | Animación (timelapse): un GIF (`video: true`, también un MP4) con un fotograma por año, mes, 16 días o día con imágenes, con su fecha y los mismos colores en todos (los del mapa del periodo, `percentiles`; `same_colours: false`, cada fotograma los suyos), y su último fotograma como imagen |
 | `rgb_map`, `download_rgb` | Color verdadero de las mismas imágenes y píxeles que un mapa (los argumentos de `map_layer` y `download_image`): URL de teselas y vista previa, o GeoTIFF con las bandas `red`, `green` y `blue`; solo las variables con `rgb` en `list_variables` (Sentinel-2, Landsat y la frecuencia de nubes de MODIS) |
 | `download_variables` | Receta de varias variables en GeoTIFF (rejillas alineadas) |
 | `trend_table`, `trend_map`, `download_trend` | Tendencias estacionales: tabla, mapa de teselas y GeoTIFF |

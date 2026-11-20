@@ -234,9 +234,9 @@ metadata (**Layer Properties → Information**) say the range and how it was str
 - With **Layer** `True colour (RGB)` alone, the percentiles (if changed; otherwise 2 and 98) and the min and max are
   those of the reflectance of the three bands; with **Both**, **Colour range** is that of the index, and the true colour
   keeps its percentiles 2 and 98.
-- **Same colours in every map of a series or trends (those of its first map)**, in the group **Map**: unchecked (by
-  default), each map that **Add to the map** adds from the window of a series or of some trends has its own colours;
-  checked, all of them those of the first one, so that they can be compared.
+- **Same colours in every map of a series or trends (those of its first map)**, in the group **Map**: checked (by
+  default), every map that **Add to the map** adds from the window of a series or of some trends has the colours of the
+  first one, so that they can be compared, as the frames of an animation; unchecked, each one its own colours.
 - The categorical layers (land cover, `ECOREGION`, `BIOME`) keep the colour of each class, and the burn severity its
   classes and the fixed range of the RBR.
 
@@ -267,15 +267,16 @@ per polygon.
 date of the series: each month, year or 16-day block according to the **Step** (with the daily step, each month; only
 those with images of the data: none before the first image or after today), with the **Metric of each step**. Choose one
 and click **Add to the map**. It arrives as a GeoTIFF with values, in a layer group with the name of the series, with
-its own colours (the percentiles of **Colour range** of the group **Map**) or, with **Same colours in every map of a
-series or trends** checked, with those of the first one, so that they can be compared. Those of each date
+the colours of the first one, so that they can be compared (**Same colours in every map of a series or trends**,
+checked by default) or, with it unchecked, with its own colours (the percentiles of **Colour range** of the group
+**Map**). Those of each date
 carry their days in the QGIS **Temporal Controller**: with several dates added, the controller shows them one after
 another, like an animation.
 
 If the variable has a true colour, the row reads **Map of** [date] **Layer** [**Index** | **True colour (RGB)** |
 **Both**] **Add to the map**, as in [4. Add the map](#4-add-the-map). The true colour of a date goes into the same
 group, under its index (e.g. *NDVI Sentinel-2 · Jun 2021 · true colour*), with the same days in the Temporal
-Controller; with **Same colours in every map of a series or trends** checked, all the true colours of the series are
+Controller; with **Same colours in every map of a series or trends** checked (by default), all the true colours of the series are
 stretched as the first one, so that its dates can be compared.
 The windows of the trends, comparisons and burn severities have no **Layer**.
 
@@ -329,8 +330,9 @@ largest of its percentiles of **Colour range** in absolute value), τ, Z, p-valu
 Also from the trends window: **Map of** offers the annual trend (that of the values of each year) and, with **Parts of
 the year** `Months` or `16 days`, that of each month or block. Check **Significant pixels only (p < 0.05)** if you want
 and click **Add to the map**: the same six-band GeoTIFF is added, in a group with the name of the trends and with its
-own colours (those of **Colour range** of the group **Trends**) or, with **Same colours in every map of a series or
-trends** checked, with those of its first map, to compare the months with each other.
+the colours of its first map, to compare the months with each other (**Same colours in every map of a series or
+trends**, checked by default) or, with it unchecked, with its own colours (those of **Colour range** of the group
+**Trends**).
 
 How they are computed and how to read them: [Concepts](Concepts#seasonal-trends-mann-kendall-and-sen).
 
@@ -432,11 +434,11 @@ each zone, and has no profile along a line. See [Concepts](Concepts#gradients-el
 The group **Animation (timelapse)** makes a GIF of the variable over the region and the period, with **A frame per**
 year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second, 1 by
 default): **Make the animation** opens a window that plays it, with the date, the first day and the images of each
-frame, and **Save GIF…** saves it with its README. Each frame has its own colours, between the percentiles of **Colour
-range** (1 and 99 by default) of its values, and the table of the window gives its range (**Colours from**, **Colours
-to**); with **Same colours in every frame** checked (or with **min** and **max**), every frame has the same ones, those
-of the map of the whole period (with the sum and the count, those of the median of the frames), so that they can be
-compared. On each one are written its date, title, colour ramp and credits; the pixels without data in a frame are light
+frame, and **Save GIF…** saves it with its README. With **Same colours in every frame** checked (by default) or with
+**min** and **max**, every frame has the same colours, so that they can be compared: those of the map of the whole
+period, between the percentiles of **Colour range** (1 and 99 by default) of its values (with the sum and the count,
+those of the median of the frames). Unchecked, each frame has its own colours, between the percentiles of its own
+values, and the table of the window gives its range (**Colours from**, **Colours to**). On each one are written its date, title, colour ramp and credits; the pixels without data in a frame are light
 grey. It takes some minutes (Earth Engine computes each frame), at most 120 frames. The fixed layers (elevation, slope,
 TWI, WorldClim, ecoregions and biomes) have no animation. See [Concepts](Concepts#animations-timelapses).
 ## Parameters of an analysis

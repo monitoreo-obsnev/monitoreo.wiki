@@ -55,8 +55,8 @@ enviar.
   su nombre.
 - **Una figura por cada figura de un mapa** (`map_figure`, o `map_layer` con `figure` del servidor MCP y del
   asistente), con su fichero (PNG, PDF o SVG) para descargar.
-- **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores (la de
-  cada fotograma, o la misma en todos con `same_colours`) y créditos escritos en cada fotograma, y su vídeo MP4 para
+- **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores (la misma
+  en todos o, con `same_colours=False`, la de cada fotograma) y créditos escritos en cada fotograma, y su vídeo MP4 para
   descargar si se hizo (si se borró o se movió, la animación se publica sin él).
 - **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la
   izquierda de una línea que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha

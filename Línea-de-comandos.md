@@ -295,10 +295,10 @@ nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
 ## Animación (timelapse)
 
 Un GIF (o, con ffmpeg, un MP4; sin él, el GIF) de un fotograma por segundo (`--fps`) con un fotograma por año, mes, 16 días o día con imágenes (`--step`), cada uno con su
-fecha, sus propios colores (entre los percentiles 1 y 99 de sus valores, `--percentiles`; su rango, en la columna
-`colours` de la tabla de fotogramas) y su README (ver [Conceptos](Conceptos#animaciones-timelapses)). Con
-`--same-colours`, los mismos colores en todos, los del mapa del periodo (con `--metric sum` o `count`, los de la mediana
-de los fotogramas); con `--vmin` y `--vmax`, ese rango en todos:
+fecha, los mismos colores en todos (los del mapa del periodo, entre sus percentiles 1 y 99, `--percentiles`; con
+`--metric sum` o `count`, los de la mediana de los fotogramas; con `--vmin` y `--vmax`, ese rango) y su README (ver
+[Conceptos](Conceptos#animaciones-timelapses)). Con `--own-colours`, cada fotograma con sus propios colores (entre los
+percentiles de sus propios valores; su rango, en la columna `colours` de la tabla de fotogramas):
 
 ```bash
 monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
@@ -306,7 +306,7 @@ monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2
 monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 \
   --step monthly --fps 2 --out ndsi.mp4
 monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
-  --same-colours --out ndvi_comparable.gif
+  --own-colours --out ndvi_colores_propios.gif
 ```
 
 ## Figura de un mapa
@@ -320,10 +320,10 @@ monitoreo figure NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023
 ## Los colores de los mapas
 
 La rampa de colores de `image`, `figure` y `timelapse` se estira entre los percentiles 1 y 99 de los valores del mapa
-en la región (de cada fotograma, en una animación; ver [Conceptos](Conceptos#colores-de-los-mapas)), y la línea que se
-imprime dice el rango y cómo se calculó. `--percentiles BAJO ALTO` da otros, y `--vmin` y `--vmax`, los valores del
-primer y del último color (con uno solo, el otro extremo sale de su percentil); `--same-colours`, una sola rampa para
-todos los fotogramas de `timelapse`:
+en la región (en una animación, del mapa de todo el periodo, una sola rampa para todos los fotogramas; ver
+[Conceptos](Conceptos#colores-de-los-mapas)), y la línea que se imprime dice el rango y cómo se calculó. `--percentiles
+BAJO ALTO` da otros, y `--vmin` y `--vmax`, los valores del primer y del último color (con uno solo, el otro extremo
+sale de su percentil); `--own-colours`, cada fotograma de `timelapse` con su propia rampa:
 
 ```bash
 monitoreo figure NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 \

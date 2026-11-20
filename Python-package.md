@@ -355,18 +355,18 @@ variable is highest or lowest on each pixel); the others are refused with a `Val
 
 ### Animation (timelapse)
 
-A frame per year (or month, 16 days or day with images) with its date, its own colours (between the percentiles 1 and
-99 of its values, with its range written on it) and the pixels without data in light grey (see
-[Concepts](Concepts#animations-timelapses)). With `same_colours=True` (or `vmin` and `vmax`), the same colours in every
-frame, those of the map of the whole period, to compare the frames:
+A frame per year (or month, 16 days or day with images) with its date, the same colours in every frame (those of the
+map of the whole period, between its percentiles 1 and 99, or from `vmin` to `vmax`), to compare the frames, and the
+pixels without data in light grey (see [Concepts](Concepts#animations-timelapses)). With `same_colours=False`, each
+frame with its own colours (between the percentiles 1 and 99 of its own values, with its range written on it):
 
 ```python
 a = mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', step='annual', path='ndvi.gif')
 a['frames'][:2]   # [{'date': '2001-01-01', 'end': '2002-01-01', 'label': '2001', 'images': 23, 'min': ..., 'max': ...}, ...]
 a['min'], a['max'], a['stretch'], a['readme']   # the lowest and the highest of the ranges of the frames, and how
-# the same colours in every frame
-mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi_comparable.gif',
-             same_colours=True)
+# each frame with its own colours
+mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi_own_colours.gif',
+             same_colours=False)
 # an MP4 video (with ffmpeg), two frames per second, a frame per month of the summers
 mo.timelapse({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2019-01-01', '2024-12-31', step='monthly',
              season=['06-01', '09-30'], fps=2, path='ndsi.mp4')
@@ -806,8 +806,8 @@ m  # the map, with its colour bar, the outline of the park and the credits
 m2, cite2 = notebook.compare({'wdpa_id': 389011}, 'NDVI', 'Modis', '2005-06-01', '2005-08-31', '2023-06-01', '2023-08-31')
 m2
 
-# the map of each year with a time slider: each one with its own colours (its range in its label) or, with
-# same_colours=True, all of them with those of the map of the period and its colour bar
+# the map of each year with a time slider: all of them with the colours of the map of the period and its colour bar
+# or, with same_colours=False, each one with its own colours (its range in its label)
 m3 = notebook.Map()
 notebook.time_slider(m3, {'wdpa_id': 389011}, 'NDVI', 'Modis', '2019-01-01', '2023-12-31', step='annual')
 m3
