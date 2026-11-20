@@ -254,7 +254,8 @@ The median of the summer 2023 NDVI, as Earth Engine tiles and a PNG preview:
 layer = mo.map_layer(sn, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', metric='median',
                      thumbnail='ndvi_summer_2023.png')
 layer['url']       # 'https://earthengine.googleapis.com/v1/projects/.../maps/.../tiles/{z}/{x}/{y}'
-layer['min'], layer['max'], layer['bounds']   # ramp (percentiles 5 and 95) and extent [west, south, east, north]
+layer['min'], layer['max'], layer['bounds']   # ramp (percentiles 1 and 99) and extent [west, south, east, north]
+layer['stretch']['text']   # how the ramp was stretched: 'stretched between the percentiles 1 and 99 of ...'
 ```
 
 ![Median of the Sentinel-2 NDVI of summer 2023 in the Sierra Nevada National Park](images/ndvi_verano_2023.png)
@@ -299,6 +300,27 @@ Aggregations across years (see [Concepts](Concepts#maps-aggregation-over-time)):
 mo.map_layer(sn, 'LST', 'Modis', '2014-01-01', '2023-12-31', metric='max', temporal='annual', interannual='median')
 ```
 
+### The colours of the map
+
+The colour ramp is stretched between the percentiles 1 and 99 of the values of the map over the region, and `stretch`
+says how (see [Concepts](Concepts#map-colours)). `percentiles` gives others (two numbers, 0 ≤ low < high ≤ 100: if not,
+a `ValueError` before computing anything) and `vmin` and `vmax`, the values of the first and of the last colour (with
+only one of them, the other end comes from its percentile). `map_layer`, `map_figure`, `thumbnail`, `trend_map`,
+`compare_map`, `download_image`, `download_trend`, `download_comparison`, `timelapse`, `rgb_map` and `download_rgb` (2
+and 98 by default) and the functions of `monitoreo.notebook` take them:
+
+```python
+layer = mo.map_layer(sn, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', percentiles=[2, 98])
+layer['stretch']   # {'method': 'percentiles', 'percentiles': [2, 98], 'text': 'stretched between the percentiles 2
+                   #  and 98 of the values of the map over the region'}
+# the snow cover frequency on its whole scale, 0 to 100 %
+mo.map_layer(sn, 'SCF', 'Modis', '2021-10-01', '2022-05-31', metric='mean', vmin=0, vmax=100)
+```
+
+The slope and the z of `trend_map` and the difference of `compare_map` and `download_comparison` are symmetric around 0,
+up to the largest of their two percentiles in absolute value (with only one end given, the other is its symmetric); the
+tau (−1 to 1), the p-value (0 to 0.1) and the layers of classes have fixed colours.
+
 ### True colour of the images
 
 `rgb_map` takes the same arguments as `map_layer` and gives the true colour of the same images and pixels: their red,
@@ -328,13 +350,18 @@ variable is highest or lowest on each pixel); the others are refused with a `Val
 
 ### Animation (timelapse)
 
-A frame per year (or month, 16 days or day with images) with its date, the same colours in every frame and the pixels
-without data in light grey (see [Concepts](Concepts#animations-timelapses)):
+A frame per year (or month, 16 days or day with images) with its date, its own colours (between the percentiles 1 and
+99 of its values, with its range written on it) and the pixels without data in light grey (see
+[Concepts](Concepts#animations-timelapses)). With `same_colours=True` (or `vmin` and `vmax`), the same colours in every
+frame, those of the map of the whole period, to compare the frames:
 
 ```python
 a = mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', step='annual', path='ndvi.gif')
-a['frames'][:2]   # [{'date': '2001-01-01', 'end': '2002-01-01', 'label': '2001', 'images': 23}, ...]
-a['min'], a['max'], a['readme']
+a['frames'][:2]   # [{'date': '2001-01-01', 'end': '2002-01-01', 'label': '2001', 'images': 23, 'min': ..., 'max': ...}, ...]
+a['min'], a['max'], a['stretch'], a['readme']   # the lowest and the highest of the ranges of the frames, and how
+# the same colours in every frame
+mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi_comparable.gif',
+             same_colours=True)
 # an MP4 video (with ffmpeg), two frames per second, a frame per month of the summers
 mo.timelapse({'wdpa_id': 389011}, 'NDSI', 'Sentinel-2', '2019-01-01', '2024-12-31', step='monthly',
              season=['06-01', '09-30'], fps=2, path='ndsi.mp4')
@@ -438,7 +465,9 @@ The GeoTIFF is float32 with NoData −9999, in the UTM zone of the centre of the
 than 40° of longitude, such as a whole biome, EPSG:6933, equal area: see
 [Concepts](Concepts#projection-of-the-computations)) or another system (`crs='EPSG:25830'`), with the
 pixel of the data (in a [large area](Concepts#large-areas), of more than 100,000 km², of 1 to 10 km, never finer than
-that of the data) or the one requested (`resolution=20`). Earth Engine computes it in tiles, in parallel: for regions
+that of the data) or the one requested (`resolution=20`). `min` and `max` are the colours of its preview, its README and
+its QGIS style: its percentiles 1 and 99, or others with `percentiles`, or `vmin` and `vmax`. Earth Engine computes it
+in tiles, in parallel: for regions
 of a few million pixels. With `max_pixels=4_000_000`, a larger region is downloaded with pixels 2, 3... times larger;
 at full resolution, it is better to [export it to Google Drive](#11-export-to-google-drive). The true colour of the same
 images, on the same grid: `download_rgb` ([True colour of the images](#true-colour-of-the-images)).
@@ -495,7 +524,9 @@ d['unit']     # '[unitless] / year'
 ```
 
 For one month or one 16-day block: `step='monthly', part=8` (August) or `step='16-day', part=14` (days 209-224).
-`output` chooses the band of the tile map: `'slope'`, `'tau'`, `'z'`, `'p_value'`, `'intercept'` or `'n'`.
+`output` chooses the band of the tile map: `'slope'`, `'tau'`, `'z'`, `'p_value'`, `'intercept'` or `'n'`. The
+colours of the slope and the z are symmetric around 0, up to the largest of their percentiles 1 and 99 in absolute
+value (`percentiles` and `vmin` and `vmax` change them); the tau goes from −1 to 1 and the p-value from 0 to 0.1.
 
 ## 9. Compare two periods
 
@@ -528,6 +559,9 @@ mo.download_comparison(sn, 'NDVI', 'Modis', '2005-01-01', '2009-12-31', '2020-01
 ```
 
 ![Difference of the median MODIS NDVI between 2020-2024 and 2005-2009: green, increase; red, decrease](images/diferencia_ndvi.png)
+
+The colours of the difference are symmetric around 0 (no change, the colour in the middle), up to the largest of its
+percentiles 1 and 99 in absolute value; `percentiles=[2, 98]`, or `vmin` and `vmax`, change them.
 
 ### Burn severity
 
@@ -767,7 +801,8 @@ m  # the map, with its colour bar, the outline of the park and the credits
 m2, cite2 = notebook.compare({'wdpa_id': 389011}, 'NDVI', 'Modis', '2005-06-01', '2005-08-31', '2023-06-01', '2023-08-31')
 m2
 
-# the map of each year with a time slider
+# the map of each year with a time slider: each one with its own colours (its range in its label) or, with
+# same_colours=True, all of them with those of the map of the period and its colour bar
 m3 = notebook.Map()
 notebook.time_slider(m3, {'wdpa_id': 389011}, 'NDVI', 'Modis', '2019-01-01', '2023-12-31', step='annual')
 m3
@@ -775,8 +810,10 @@ m3
 
 Each function takes the arguments of `map_layer` (pixel filters, `where`, data of Earth Engine by its ID...) and returns
 what to cite with the map (`references`, `credits`). The map of a categorical layer (`ECOREGION`, `BIOME`) has, instead
-of the colour bar, the legend of its classes in the region (and `add_map` returns its `classes`). `mo.composite_image()` gives the image of Earth Engine of a map, for
-other uses with geemap or the Code Editor.
+of the colour bar, the legend of its classes in the region (and `add_map` returns its `classes`). The colours, as in
+`map_layer`: the percentiles 1 and 99 of the map, or others with `percentiles`, or `vmin` and `vmax` ([The colours of
+the map](#the-colours-of-the-map)). `mo.composite_image()` gives the image of Earth Engine of a map, for other uses with
+geemap or the Code Editor.
 
 > Wu, Q. (2020). geemap: A Python package for interactive mapping with Google Earth Engine. *Journal of Open Source
 > Software*, 5(51), 2305. https://doi.org/10.21105/joss.02305
@@ -814,13 +851,13 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 | `find_admin_units(text, level=1, country=None)` | Administrative units of FAO GAUL 2025 by name, with their code; level 3, the municipalities of Spain (IGN, without Earth Engine) | list |
 | `find_seas(text, limit=20)` | [Oceans and seas](Concepts#oceans-and-seas) (the sea areas of the IHO, Marine Regions) by their English name, with their MRGID (without Earth Engine) | list (`MRGID`, `NAME`, `AREA_KM2`, `BOUNDS`) |
 | `time_series(region, variable, sensor, start, end, step, metric, stat, ..., doy, interannual, other_variable, other_sensor, ylim, other_ylim)` | Time series; with `doy`, by the days of the year: a line per year or, with `interannual` or `other_variable`, the seasonal profile of one or two variables, on two y axes | `rows`, `csv`, `chart`, `scale`, `unit`, `title`; with the profile, also `profile`, `variables`, `units`, `ylim`, `other_ylim` |
-| `map_layer(region, variable, sensor, start, end, metric, temporal, ...)` | Map tiles | `url`, `min`, `max`, `palette` (of a categorical layer, `classes`, the legend of its classes in the region), `bounds`, `thumbnail` (`None`, and the reason in `thumbnail_error`, if Earth Engine cannot make the PNG preview in 5 minutes: the tiles are the map) |
-| `rgb_map(...)`, `has_rgb(variable, sensor)` | Tiles of the true colour of the same images and pixels as `map_layer`; whether a variable has it | `url`, `bands`, `min`, `max`, `bounds`, `thumbnail`; `True` or `False` |
+| `map_layer(region, variable, sensor, start, end, metric, temporal, ..., vmin, vmax, percentiles)` | Map tiles | `url`, `min`, `max`, `palette`, `stretch` (of a categorical layer, `classes`, the legend of its classes in the region), `bounds`, `thumbnail` (`None`, and the reason in `thumbnail_error`, if Earth Engine cannot make the PNG preview in 5 minutes: the tiles are the map) |
+| `rgb_map(...)`, `has_rgb(variable, sensor)` | Tiles of the true colour of the same images and pixels as `map_layer`; whether a variable has it | `url`, `bands`, `min`, `max`, `stretch`, `bounds`, `thumbnail`; `True` or `False` |
 | `thumbnail(...)` | Preview of the map | PNG (bytes) |
 | `composite_image(...)` | The Earth Engine image of the map | `(ee.Image, ee.FeatureCollection)` |
 | `region_stats(..., stats, zones)` | Statistics of the map by polygon (`stats`: any of `mean`, `median`, `min`, `max`, `std`, `cv`, `pN`; of a categorical layer, `mode` and `count`), or of each band or class of another layer (`zones`) | `rows`, `stats`, `scale`, `unit` |
 | `area_by_class(region, variable, sensor, ..., landcover, year, breaks, trend)` | Hectares and % of each class: of a land cover map, of a variable cut at some values, of its trend or of a categorical layer | `rows`, `mode`, `classes`, `csv`, `chart`; `by_landcover` or `by_group` |
-| `download_image(..., path)` | Map as GeoTIFF | `file`, `grid`, `resolution`, ... (of a categorical layer, `classes`) |
+| `download_image(..., path, vmin, vmax, percentiles)` | Map as GeoTIFF | `file`, `grid`, `resolution`, `min`, `max` (its colours), `stretch`, ... (of a categorical layer, `classes`) |
 | `download_rgb(..., path)` | True colour as GeoTIFF (bands `red`, `green`, `blue`), on the grid of `download_image` | `file`, `grid`, `bands`, `min`, `max`, ... |
 | `trend_table(..., step, alpha)` | Trends of the region | `rows`, `yearly`, `csv`, `chart` |
 | `trend_map(..., step, part, output, alpha)` | Tiles of the trend map | like `map_layer` |
@@ -831,6 +868,9 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 | `export_image(...)` / `time_series_to_drive(...)` | Exports to Google Drive | `operation`, `file`, `folder` |
 | `task_status(operation)` | State of an export | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Recipe of variables as GeoTIFF | summary |
+
+The functions that make maps take `percentiles`, `vmin` and `vmax` and return `stretch`
+([The colours of the map](#the-colours-of-the-map)); `timelapse`, also `same_colours`.
 
 The functions that compute also take, instead of `variable` and `sensor`, `collection` or `image`, with `band`,
 `band_reducer`, `band_scale`, `band_offset`, `unit` and `terrain`

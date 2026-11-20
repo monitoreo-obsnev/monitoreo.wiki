@@ -243,8 +243,8 @@ tiene datos (`_with_rgb`), para que sean los mismos píxeles. `composite` las ag
 datos, no la fórmula (`references.RGB`), y el visor todavía no los publica (`publish._results`). En el complemento de
 QGIS, `maps_work` (`dock.py`) calcula el índice y su color verdadero con las mismas opciones, el color verdadero con el
 tamaño de píxel del índice; en el asistente, **Layer** pide `/api/map/step` con `rgb` (`Assistant.step_map`: `rgb_map`
-con los argumentos del mapa, con su clave más `|rgb`; el primer color verdadero de un resultado sin `quick`, que calcula
-sus percentiles 2 y 98, y los siguientes, de uno en uno, con `quick` y su `vmin` y `vmax`), y `report.map_view` dibuja **Both** como dos capas. La
+con los argumentos del mapa, con su clave más `|rgb`; cada uno sin `quick`, estirado entre los percentiles 2 y 98 de su
+propia reflectancia, de uno en uno), y `report.map_view` dibuja **Both** como dos capas. La
 app de Earth Engine tiene lo mismo en `gee/core.js` (`RGB`, `rgbOf`, `checkRgb`, `image(..., rgb)`, `rgbVis`), con los
 mismos mensajes. Pruebas: `tests/test_rgb.py` (los servicios, sin Earth Engine) y el color verdadero de
 `tests/test_ee.py` (con él), `tests/test_rgb_tools.py` (línea de comandos y servidor MCP),
@@ -253,6 +253,37 @@ mismos mensajes. Pruebas: `tests/test_rgb.py` (los servicios, sin Earth Engine) 
 `tests/test_rgb_gee.py` (la app: los mismos rechazos que Python, con node, y `monitoreo_app.js` al día), los casos
 `rgb_*` de `tests/test_gee.py` (el estiramiento de la app y el de Python, con Earth Engine) y, en R,
 `r/monitoreo/tests/testthat/test-monitoreo.R`.
+
+**Colores de los mapas.** Toda rampa de colores se estira entre los percentiles `maps.STRETCH = (1, 99)` de los valores
+del mapa en la región ([Conceptos](Conceptos#colores-de-los-mapas)); el color verdadero, entre los de `maps.RGB_STRETCH
+= (2, 98)`. `maps.check_percentiles(percentiles, default=None)` comprueba, antes de Earth Engine, los que da el usuario
+(una lista o tupla de dos números, o un texto como `'1,99'` o `'2 98'`; 0 ≤ bajo < alto ≤ 100; si no, `ValueError`), y
+todos los servicios lo llaman al empezar. `maps.ordered(vmin, vmax, given, what)` rechaza con un `ValueError` un solo
+extremo dado que pasa del otro, el de su percentil (la rampa se pintaría al revés); en la pendiente, la z y la
+diferencia, el otro extremo es su simétrico en torno a 0. `download_trend`, `download_comparison` y `download_rgb`
+también toman `percentiles`, `vmin` y `vmax`. El reductor es `ee.Reducer.percentile([lo, hi], ['lo', 'hi'])`
+(`maps._reducer`): las salidas tienen nombre, `value_lo` y `value_hi` (del color verdadero, `red_lo`, `red_hi`...),
+porque las de Earth Engine para un percentil con decimales (2.5) no son obvias. `maps.vis_params(..., percentiles=None,
+describe=False)` y `maps.rgb_vis(...)`, con `describe=True`, devuelven la rampa y cómo se estiró: `maps.stretch_of(over,
+(lo, hi), vmin_given, vmax_given, catalog=False)` da `{'method': 'percentiles' | 'given' | 'mixed' | 'catalog' |
+'fixed', 'percentiles': [lo, hi], 'text'}` (`maps.stretch_text`, su texto), que es el `stretch` de los resultados de
+`map_layer`, `map_figure`, `rgb_map`, `trend_map`, `compare_map`, `download_image`, `download_rgb`,
+`download_comparison` y `timelapse`. `report.colours_text` lo pone en los hechos del README (*Colours*), `report._how`
+en las leyendas de los informes, `publish` en las del visor (`legend['how']`, con los percentiles `p_low` y `p_high` de
+cada banda) y `assistant.stretch_text` en las de la página del asistente. `maps.frame_ranges(images, geom, scale,
+percentiles)` da el rango `(lo, hi)` de cada fotograma o paso en una sola petición (`getInfo`), `(None, None)` si no
+tiene valores, y `maps.frame_stretch(ranges, percentiles, vmin_given, vmax_given)` dice cómo se estiraron (`per_frame`;
+`catalog` si falta en todos, o los que no tienen valores en `catalog_frames`, desde 1): lo usan `services.timelapse`
+(salvo con `same_colours` o con `vmin` y `vmax`; `frames[i]` lleva su `min` y su `max`, y `animation.frames` y el GIF,
+una rampa por fotograma) y `notebook.time_slider`. `trend_map` y `compare_map` hacen simétricas la pendiente, la z y la
+diferencia; la tau, el p_value, las clases, la severidad y el RBR (`fire.RBR_RANGE`) tienen rangos fijos. En el
+asistente, el recuadro *Colours* pide `/api/map/range` (`Assistant.set_range`), que rehace el mapa del resultado con sus
+`percentiles`, `vmin` y `vmax` y los guarda en él (`item['range']`), y `Assistant.map_call` se los pasa a los mapas de
+sus pasos. En QGIS, `ColourRange` (los campos de cada grupo) y `restretch` (`dock.py`); en la app, `colourRange` y
+`stretchText` (`gee/ui.js`) y `mo.STRETCH`, `mo.checkPercentiles`, `mo.checkRange`, `mo.stretchReducer`, `mo.stretchOf`,
+`mo.frameRanges` y `mo.frameVis` (`gee/core.js`). Pruebas: `tests/test_stretch.py` (todas las herramientas, sin Earth
+Engine), `tests/test_stretch_gee.py` (la app, con node), `tests/test_animation.py`, `tests/test_notebook.py`,
+`tests/test_assistant.py` y `qgis/test_parameters_offline.py`.
 
 Detalles del cálculo, en el código:
 
@@ -302,13 +333,15 @@ en otro proceso, porque pywebview solo arranca una vez en cada uno. Los mapas de
 [Leaflet](https://leafletjs.com) 1.9.4, copiado en `ui/vendor/leaflet` (licencia BSD-2) para que funcione sin
 depender de un CDN, con las teselas de Earth Engine de `map_layer`, `trend_map` y `compare_map`; los resultados sobre regiones
 (`PERIOD_MAP`) traen además el mapa de la mediana de su periodo, o de su último año si es más largo (`Assistant.period_map`: `map_layer` con
-`quick=True`, solo las teselas, sin vista previa y con la rampa de color del catálogo, porque calcular los percentiles
-de la mediana de años de imágenes sobre un espacio grande tarda o agota la memoria de Earth Engine; `quick` está oculto
-al modelo como los argumentos de `HIDDEN`). Los mapas de cada paso (`steps.map_steps`, con las ventanas de
+`quick=False` y `preview=False`, solo las teselas, sin vista previa, con sus colores entre los percentiles 1 y 99 de
+sus valores: `Assistant.map_call`; si Earth Engine no puede calcularlos, la rampa del catálogo; `quick` está oculto al
+modelo como los argumentos de `HIDDEN`). Los mapas de cada paso (`steps.map_steps`, con las ventanas de
 `composite.windows` y `composite.bins`, las mismas de las series) se hacen al elegirlos en la página
-(`/api/map/step`, `Assistant.step_map`), con `quick` y el `vmin` y `vmax` del mapa del resultado. El plugin de QGIS
-ofrece los mismos pasos en las ventanas de sus series y tendencias (`result_maps` en `dock.py`), pero como GeoTIFF
-(`download_image` y `download_trend`), con la rampa del primer mapa del resultado aplicada en QGIS. Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
+(`/api/map/step`, `Assistant.step_map`), cada uno con sus propios colores (sus percentiles 1 y 99) o con el rango que
+el usuario eligió para el resultado (`/api/map/range`). El plugin de QGIS ofrece los mismos pasos en las ventanas de sus
+series y tendencias (`result_maps` en `dock.py`), pero como GeoTIFF (`download_image` y `download_trend`), cada uno con
+su rampa o, con **Same colours in every map of a series or trends**, con la del primer mapa del resultado aplicada en
+QGIS. Si los percentiles fallan en cualquier mapa, `maps.vis_params` usa también
 la rampa del catálogo. El valor y la serie
 de un píxel son `region_stats` y `time_series` con `{"point": [lon, lat]}`. **Add this view to the report** compone en
 el servidor (`report.map_view`, con Pillow) las teselas del fondo y las de Earth Engine del encuadre, con el píxel

@@ -257,6 +257,24 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
   colour. The conditions of `where` are still variables of the catalog.
 - With the shared account, public data only: your own assets need your project (`EE_PROJECT` or the tool `connect`).
 
+## The colours of the maps
+
+The colour ramp of every map (`map_layer`, `trend_map`, `compare_map`, `timelapse`, `download_image`, `download_trend`,
+`download_comparison`, `rgb_map`, `download_rgb`) is stretched between the percentiles 1 and 99 of its own values over
+the region (in an animation, those of each frame), and its answer says the range and how it was computed (`stretch`; see
+[Concepts](Concepts#map-colours)). Ask for other limits and the model passes `percentiles` (two numbers, e.g. `[2, 98]`)
+or `vmin` and `vmax` (with only one of them, the other end comes from its percentile); `timelapse` with `same_colours:
+true` gives one ramp for every frame. The true colour (`rgb_map`, `download_rgb`) takes the percentiles 2 and 98 by
+default, and `map_layer` and `trend_map`, `preview: false` (without the PNG preview). The maps of classes (land cover,
+ecoregions, burn severity) keep the colour of each class.
+
+- *"The map of the median Sentinel-2 NDVI of the summer of 2023 in the Sierra Nevada National Park, with the colours
+  between the percentiles 2 and 98."* (`map_layer` with `percentiles: [2, 98]`)
+- *"An animation of the annual MODIS NDVI from 2001 to 2024 in the park, with the same colours in every frame."*
+  (`timelapse` with `same_colours: true`)
+- *"The snow cover frequency of the 2021-22 season on its whole scale, 0 to 100 %."* (`map_layer` with `vmin: 0` and
+  `vmax: 100`)
+
 ## Tips
 
 - The more specific the request, the better: variable, sensor, region (better with its WDPA ID), period and step.
@@ -298,7 +316,7 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 | `download_image` | Map as GeoTIFF on the computer; `crs` `auto`: the UTM zone of the region, or EPSG:6933 if it spans more than 40° of longitude ([Concepts](Concepts#projection-of-the-computations)). A categorical layer gives the codes of its classes, with the legend of those in the file (`classes`) and its README |
 | `region_stats` with `zones`, `transect` | Gradients: the statistics of a map in each elevation band (`zones`: `{"variable": "ELEVATION", "sensor": "Copernicus", "breaks": [1500, 2000]}`; also of the `TWI`) or, without `breaks`, in each class of a categorical layer (`{"variable": "BIOME", "sensor": "RESOLVE"}`, and `classes` to keep some), and its profile along a line (`line`: `[[lon, lat], ...]`) with the elevation (not of a categorical layer); each with its chart |
 | `area_by_class` | Hectares and % of each class over each feature: of a land cover map of a year (`landcover`, `year`), of the map of a variable cut at some values (`breaks`), of its trend on each pixel (`trend: true`) or of the classes of a categorical layer (`variable` `ECOREGION` or `BIOME` and `sensor` `RESOLVE`, without `breaks` or `trend`: the ecoregions with their biome, and `by_group`, the hectares of each biome), with a bar chart; with `other_year`, the changes of the land cover map between the two years and a Sankey diagram |
-| `timelapse` | Animation (timelapse): a GIF (`video: true`, also an MP4) with a frame per year, month, 16 days or day with images, with its date, and its last frame as a picture |
+| `timelapse` | Animation (timelapse): a GIF (`video: true`, also an MP4) with a frame per year, month, 16 days or day with images, with its date and its own colours (`percentiles`; `same_colours: true`, the same in every frame), and its last frame as a picture |
 | `rgb_map`, `download_rgb` | True colour of the same images and pixels as a map (the arguments of `map_layer` and `download_image`): tile URL and preview, or GeoTIFF with the bands `red`, `green` and `blue`; only the variables with `rgb` in `list_variables` (Sentinel-2, Landsat and the cloud frequency of MODIS) |
 | `download_variables` | Recipe of several variables as GeoTIFF (aligned grids) |
 | `trend_table`, `trend_map`, `download_trend` | Seasonal trends: table, tile map and GeoTIFF |
@@ -306,20 +324,21 @@ and `unit` `degC`: the mean of the maximum temperature of the warmest month and 
 | `burn_severity` | Burn severity of a fire: dNBR with the USGS classes, hectares per class and GeoTIFF; the RBR (`index: "RBR"`), continuous; or the RdNBR (`index: "RdNBR"`) with the classes of Miller and Thode (2007), the changed area and its statistics, also with MODIS (`sensor: "Modis"`, Terra, or Aqua with `collection: "MODIS/061/MYD09GA"`); with `perimeter: true`, also the polygons of the burned area in a GeoPackage, to use them as a region (`burned_min`, `min_ha`) |
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exports to Google Drive and their status |
 
-The options of each tool are those of the Python function of the same name ([Python](Python-package)); the regions
-are JSON objects ([Concepts](Concepts#regions)), also a biome of RESOLVE (`{"biome_id": 12}`, or
-`{"biome_at": [lon, lat]}`) and any region only within another (`{"biome_id": 12, "within": {"country": "ESP"}}`; see
+The options of each tool are those of the Python function of the same name ([Python](Python-package)), also
+`percentiles`, `vmin` and `vmax` of those that make maps ([the colours of the maps](#the-colours-of-the-maps)); the
+regions are JSON objects ([Concepts](Concepts#regions)), also a biome of RESOLVE (`{"biome_id": 12}`, or `{"biome_at":
+[lon, lat]}`) and any region only within another (`{"biome_id": 12, "within": {"country": "ESP"}}`; see
 [Concepts](Concepts#biomes) and [Concepts](Concepts#a-region-within-another-within)). A whole biome spans continents:
 give it within a region, or compute with MODIS or the climate at an annual step. An ocean or sea, one of the 101 sea
 areas of the IHO of Marine Regions ([oceans and seas](Concepts#oceans-and-seas)), is `{"sea": 3324}` (the MRGID of
 `find_seas`) or `{"sea": "Alboran Sea"}` (its English name), or a list of them (the whole Mediterranean is several), and
-`{"sea_at": [lon, lat]}` is the sea at a point; over the open sea only the chlorophyll-a of MODIS (`Chl-a`, `Modis`)
-has data, and the results of the other variables over a sea carry a warning (`warnings`). A region of more than
-100,000 km² (a country, a biome, most seas) is a [large area](Concepts#large-areas): it is computed by default on
-pixels of 1 to 10 km, never finer than those of the data, unless `scale` or `resolution` is given. The titles of a list
-of ecoregions give their names (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions
-2017); ...*), not *Ecoregion [793, 794]*. The tools that compute take, instead of `variable` and `sensor`, `collection`
-or `image` with `band` (one or several), `band_reducer`, `band_scale`, `band_offset`, `unit` and `terrain`
-([Other Earth Engine data](#other-earth-engine-data)). So `variable` and `sensor` are optional, but the dates are not:
-`time_series`, `export_time_series_to_drive`, `trend_table`, `trend_map` and `download_trend` require `start` and `end`,
-and `compare_series`, `compare_map` and `download_comparison` also `other_start` and `other_end`.
+`{"sea_at": [lon, lat]}` is the sea at a point; over the open sea only the chlorophyll-a of MODIS (`Chl-a`, `Modis`) has
+data, and the results of the other variables over a sea carry a warning (`warnings`). A region of more than 100,000 km²
+(a country, a biome, most seas) is a [large area](Concepts#large-areas): it is computed by default on pixels of 1 to 10
+km, never finer than those of the data, unless `scale` or `resolution` is given. The titles of a list of ecoregions give
+their names (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 of RESOLVE Ecoregions 2017); ...*), not
+*Ecoregion [793, 794]*. The tools that compute take, instead of `variable` and `sensor`, `collection` or `image` with
+`band` (one or several), `band_reducer`, `band_scale`, `band_offset`, `unit` and `terrain` ([Other Earth Engine
+data](#other-earth-engine-data)). So `variable` and `sensor` are optional, but the dates are not: `time_series`,
+`export_time_series_to_drive`, `trend_table`, `trend_map` and `download_trend` require `start` and `end`, and
+`compare_series`, `compare_map` and `download_comparison` also `other_start` and `other_end`.

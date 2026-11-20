@@ -106,6 +106,14 @@ MODIS is usually enough.
 
 ## Data
 
+**"the minimum of the colours given, 0.9, is beyond the other end of the colours of the map (0.8): give both the minimum
+and the maximum (vmin and vmax), or other percentiles".** You gave only one end of the colours (`vmin`, or `vmax`), and
+the other one, which comes from its percentile (by default the 99, or the 1), is on the other side: the ramp would be
+painted the other way round, so the map is not computed. Give both ends (`vmin=0.2, vmax=0.9`) or other percentiles
+(`percentiles=[1, 99.5]`). In the command line, `--vmin` and `--vmax`; in the Earth Engine app and in QGIS, **Min** and
+**Max** of **Colour range**; in R, `vmin` and `vmax`: all of them show the same error. In the slope, the z and the
+difference, the other end is the symmetric around 0 (see [Map colours](Concepts#map-colours)).
+
 **The NDSI comes out empty or very low; the NDWI does not see water.** The snow filter removes the snow that the NDSI
 measures and the water filter removes the water of the NDWI, Chl-a and NDCI. Switch it off: `quality={'snow': False}`
 or `{'water': False}` (`'auto'` switches it off only for the variables that measure it). The QGIS plugin and the Earth

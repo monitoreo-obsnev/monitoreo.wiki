@@ -1361,9 +1361,9 @@ A map is the variable summarized over time at each pixel, with `metric` (the med
   year to year, in %.
 - `temporal='monthly'`: the same with each month.
 
-The maps of a standard deviation or a coefficient of variation take their colours from their own range (the
-percentiles 5 and 95 of the map), not from that of the variable; if Earth Engine cannot compute it, from 0 to 100 % the
-coefficient of variation and from 0 to half the range of the variable the standard deviation.
+The maps of a standard deviation or a coefficient of variation take their colours from their own range (the percentiles
+1 and 99 of the map: see [Map colours](#map-colours)), not from that of the variable; if Earth Engine cannot compute it,
+from 0 to 100 % the coefficient of variation and from 0 to half the range of the variable the standard deviation.
 
 Maps are obtained in three ways:
 
@@ -1379,6 +1379,59 @@ Maps are obtained in three ways:
 The map of a categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and the **legend** of the classes in
 the region instead of a colour ramp, and its GeoTIFF, the codes of the classes, with their names in the README
 ([ECOREGION and BIOME](#ecoregion-and-biome-ecoregions-and-biomes)).
+
+### Map colours
+
+The colour ramp of every map is **stretched between the percentiles 1 and 99 of its own values over the region**: the
+first colour for the lowest 1 % of the pixels, the last one for the highest 1 % and, between them, the ramp of the
+variable. So a few extreme values (a cloud the filters left, the shore of a reservoir) do not take most of the ramp,
+and each map shows its own contrasts (before, the percentiles 5 and 95). It holds for every map
+with a colour ramp: the tiles and their previews (`map_layer`), the figures (`map_figure`), the maps of trends
+(`trend_map`) and comparisons (`compare_map`), the colours of a GeoTIFF (`download_image` and `download_comparison`:
+those of its preview, its README and its QGIS style), the geemap maps, those of the reports, the
+[results viewer](Results-viewer) and the [Earth Engine app](Earth-Engine-app). The true colour keeps its percentiles 2
+and 98 by default, of the three bands together ([True colour](#true-colour-rgb-of-the-images)).
+
+- **Each date, its own range**: the map of each step of a series (the dates of the map of the
+  [assistant](Assistant#maps), the time slider of geemap) and each frame of an animation (also in the app and in QGIS)
+  take their range from their own values, written in their label or on the frame. The patterns of each date show
+  better, but the same colour is no longer the same value on two dates: to compare them, `same_colours`
+  (`--same-colours` in the command line, the checkbox **Same colours in every frame** in the app and in QGIS) gives one
+  ramp to every frame, that of the map of the whole period (with the sum and the count, that of the median of the
+  frames), as before. `vmin` and `vmax` together also give one range to all of them.
+- **Symmetric around 0**: Sen's slope and the z of a trend, and the difference of two periods, go from −m to m, with m
+  the largest of |p1| and |p99|, so that 0 (no change) is the colour in the middle. With only one end given (`vmin` or
+  `vmax`), the other one is its symmetric around 0.
+- **Fixed scales**: the tau of a trend (−1 to 1) and its p-value (0 to 0.1); the maps of classes (land cover,
+  `ECOREGION`, `BIOME`: the colour of each class), the burn severity classes (dNBR, RdNBR) and the style of the RBR
+  GeoTIFF. The SCF and the SCD follow the stretch like any other variable: for the whole scale of the SCF, 0 to 100 %,
+  `vmin=0` and `vmax=100`.
+- **How to change it**: `percentiles` (two numbers, 0 ≤ low < high ≤ 100: e.g. `[2, 98]`; `[5, 95]` gives more
+  contrast, `[0, 100]` the whole range) and `vmin` and `vmax`, the values of the first and of the last colour (with only
+  one of them, the other end comes from its percentile; if that end given goes beyond the other one, e.g. `vmin=0.9` in
+  a map whose percentile 99 is 0.8, it is an error that says so: see [Troubleshooting](Troubleshooting#data)). They
+  are `percentiles=[2, 98]` in
+  [Python](Python-package#the-colours-of-the-map), `percentiles = c(2, 98)` in [R](R-package#the-colours-of-the-maps),
+  `--percentiles 2 98`, `--vmin` and `--vmax` in the [command line](Command-line#the-colours-of-the-maps),
+  `percentiles`, `vmin` and `vmax` in the tools of the [MCP server](MCP-server#the-colours-of-the-maps), the box
+  «Colours: percentiles … or min … max … Apply» over the map of the [assistant](Assistant#the-colours-of-the-maps) and
+  **Colour range** in the [QGIS plugin](QGIS-plugin#the-colours-of-the-maps) and in the map options of the
+  [Earth Engine app](Earth-Engine-app#the-colours-of-the-maps).
+- **The result says it**: every result with a map has `stretch`, how its colours were stretched: `method`
+  (`percentiles`; `given`, `vmin` and `vmax`; `mixed`, one of them; `catalog`; or `fixed`), `percentiles` and `text`.
+  The legend, the README (e.g. «Colours: 0.12 to 0.63: stretched between the percentiles 1 and 99 of the values of the
+  map over the region»), the reports and the viewer say the range and how it was computed. If Earth Engine cannot
+  compute the percentiles (big regions and long periods run out of memory) or the map is quick (`quick`), the colours
+  take the range of the variable in the catalog, and the result says so; in an animation or in the maps of each date,
+  if it fails in every frame, the range of the catalog for all of them, and if only some have no values, `stretch` lists
+  them (`catalog_frames`, from 1) and its text says so.
+
+```python
+# the median NDVI of the summer between its percentiles 2 and 98, instead of 1 and 99
+mo.map_layer({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', percentiles=[2, 98])
+# an animation with the same colours in every frame, to compare the years
+mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi.gif', same_colours=True)
+```
 
 ### True colour (RGB) of the images
 
@@ -1399,8 +1452,9 @@ mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # the true 
   give no colours and are refused, also as the metric between years (`interannual`).
 - **Stretch**: the three bands are stretched **together**, between the lowest of their percentiles 2 and the highest of
   their percentiles 98 over the region, so that the colours keep their balance (a stretch of each band would tint
-  them); `vmin` and `vmax` change it. When it is not computed (`quick`) or Earth Engine cannot compute it, the
-  reflectance from 0 to 0.3.
+  them); `percentiles` (e.g. `[1, 99]`), `vmin` and `vmax` change it. When it is not computed (`quick`) or Earth
+  Engine cannot compute it, the reflectance from 0 to 0.3. Each date has its own, from its own reflectance (the dates of
+  the map of the assistant too).
 - **Which variables**: those of Sentinel-2 (bands B4, B3 and B2) and Landsat (Collection 2 Level-2: SR_B3, SR_B2 and
   SR_B1 of Landsat 5 and 7; SR_B4, SR_B3 and SR_B2 of Landsat 8 and 9), and the cloud frequency of MODIS (`MOD09GA` and
   `MYD09GA`: `sur_refl_b01`, `b04` and `b03`). Not the other MODIS products (`MOD13Q1`, of the NDVI and the EVI, has no
@@ -1424,10 +1478,12 @@ It is `rgb_map` (tiles) and `download_rgb` (GeoTIFF) in [Python](Python-package#
 
 An animation shows how a variable changes over the period: **a frame per year, month or 16 days** (in Python, the
 command line, the MCP server, QGIS and R, also per day with images), each the metric of the images of its step on each
-pixel, as the map of that step. Every frame has **the same colours**, those of the map of the whole period (from its
-percentiles 5 and 95, or the minimum and maximum you give), so that the frames can be compared; with the metrics sum
-and count, which grow with the images, those of the median of the frames (the sum of the whole period would be that of
-all the frames, and every frame would get the first colour). The pixels of the region without data in a step (no
+pixel, as the map of that step. Each frame has **its own colours**, stretched between the percentiles 1 and 99 of its
+values (or the `percentiles` you give), with its range written on it and in the README ([Map colours](#map-colours)).
+With `same_colours`, or with the minimum and the maximum (`vmin` and `vmax`), every frame has **the same colours**, so
+that they can be compared: those of the map of the whole period or, with the metrics sum and count, which grow with the
+images, those of the median of the frames (the sum of the whole period would be that of all the frames, and every frame
+would get the first colour). The pixels of the region without data in a step (no
 images, or all of them left out by the filters) are **light grey**, and those outside the region white, with its
 outline in black. On each frame of the GIF are written its date, the title, the colour ramp with its unit and the
 credits of the data and of the region (all of them, in as many lines as they need), and its README lists the date and

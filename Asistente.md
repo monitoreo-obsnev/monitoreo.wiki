@@ -548,27 +548,31 @@ imagen, cae entre Landsat 5 y Landsat 8 o empieza después de hoy es un error co
 
 ### Mapas
 
-Los mapas que sirve Earth Engine se ven en grande arriba de los resultados, con zoom y desplazamiento: el de un mapa
-que hayas pedido (de una variable, de tendencia o de la comparación de dos periodos) y, con cada serie, estadística o
-comparación sobre una región, el de la **mediana de la variable en su periodo**, que el asistente pide a Earth Engine
-al terminar el resultado (tarda unos segundos). Si el periodo es de más de un año, este mapa es el de su **último
-año** (la mediana de varios años de imágenes tarda minutos en dibujarse), con la escala de colores fija de la
-variable; el de unas estadísticas es el mapa del que se han calculado. Con una **tendencia** (Mann-Kendall y Sen), el
-mapa es el de la **tendencia en cada píxel**: la pendiente de Sen por año (en verde, sube; en rojo, baja), con una
-escala fija de ±2 % del rango de la variable por año. Una tendencia sobre un área sale siempre completa, aunque pidas
-solo la de cada píxel: la tabla (pendiente de Sen, τ de Kendall y p-valor de cada mes o parte del año, para toda el
-área), su gráfica y el mapa de cada píxel. Si hay varios mapas, se elige en **Map** (cada uno con el
-título de su resultado, que lleva el área; el más reciente, el primero) o con **See on the map** en la tarjeta.
-Encima del mapa está su título completo: el nombre entero de la variable, el sensor, el periodo del propio mapa y el
-área (por ejemplo, *Map of Normalized Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 ·
+Los mapas que sirve Earth Engine se ven en grande arriba de los resultados, con zoom y desplazamiento: el de un mapa que
+hayas pedido (de una variable, de tendencia o de la comparación de dos periodos) y, con cada serie, estadística o
+comparación sobre una región, el de la **mediana de la variable en su periodo**, que el asistente pide a Earth Engine al
+terminar el resultado (tarda unos segundos). Si el periodo es de más de un año, este mapa es el de su **último año** (la
+mediana de varios años de imágenes tarda minutos en dibujarse), con sus colores entre los percentiles 1 y 99 de sus
+valores en la región (o el rango de la variable en el catálogo, si Earth Engine no puede calcularlos: ver [Los colores
+de los mapas](#los-colores-de-los-mapas)); el de unas estadísticas es el mapa del que se han calculado. Con una
+**tendencia** (Mann-Kendall y Sen), el mapa es el de la **tendencia en cada píxel**: la pendiente de Sen por año (en
+verde, sube; en rojo, baja), con colores simétricos en torno a 0, hasta el mayor de sus percentiles 1 y 99 en valor
+absoluto (con un solo extremo dado en el recuadro **Colours**, el otro es su simétrico). Una tendencia sobre un área
+sale siempre completa, aunque pidas solo la de cada píxel: la tabla (pendiente de Sen, τ de Kendall y p-valor de cada
+mes o parte del año, para toda el área), su gráfica y el mapa de cada píxel. Si hay varios mapas, se elige en **Map**
+(cada uno con el título de su resultado, que lleva el área; el más reciente, el primero) o con **See on the map** en la
+tarjeta. Encima del mapa está su título completo: el nombre entero de la variable, el sensor, el periodo del propio mapa
+y el área (por ejemplo, *Map of Normalized Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 ·
 Doñana (Parque Nacional)*).
 
 En **Date** se elige el mapa de **cada año, mes o periodo de 16 días** del resultado: los pasos de una serie (mensual:
 cada mes; anual: cada año, o cada verano si se pidió una temporada) o, en un mapa de varios años, cada año, solo los que
 tienen imágenes de los datos (la reflectancia de superficie de Sentinel-2, desde marzo de 2017; ninguno después de hoy).
 El primero de la lista es el del resultado: el **valor interanual** si se pidió (por ejemplo, la media de las medianas
-anuales), todo el periodo o su último año. Cada fecha se prepara en Earth Engine al elegirla (unos segundos) y usa la
-misma escala de colores que el mapa del resultado, para poder compararlas. El valor de un píxel es el de la fecha que se
+anuales), todo el periodo o su último año. Cada fecha se prepara en Earth Engine al elegirla (unos segundos) con sus
+propios colores, entre los percentiles 1 y 99 de sus valores, y su leyenda dice su rango: un mismo color no es el mismo
+valor en dos fechas (para compararlas, un mínimo y un máximo en el recuadro **Colours**: ver
+[Los colores de los mapas](#los-colores-de-los-mapas)). El valor de un píxel es el de la fecha que se
 ve, y **Add this view to the report** guarda esa fecha. En una tendencia de cada mes (o de cada 16 días), en **Part of
 the year** se elige la **tendencia anual** (la de los valores de cada año, la primera) o la de **cada mes**. En los
 mapas de tendencia, la casilla **Significant pixels only (p < 0.05)** deja solo los píxeles cuya tendencia es
@@ -589,10 +593,10 @@ También se elige:
   quemadas, suelo desnudo, nieve, agua, nubes; ver [Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)); o
   **Both**, el índice sobre su color verdadero. **Opacity** cambia el color verdadero cuando está solo y el índice con
   **Both**. La primera vez, el color verdadero se prepara en Earth Engine (unos segundos); al cambiar de **Date** se
-  mantiene la capa y se prepara el color verdadero de esa fecha, todos con el rango de reflectancia del primer color
-  verdadero del mapa (sus percentiles 2 y 98 en la región, o de 0 a 0,3 si Earth Engine no puede calcularlos), para
-  poder compararlos. **Query pixel** da siempre el valor y la serie de la variable. Si Earth Engine no puede prepararlo, un
-  aviso dice por qué y **Layer** vuelve a **Index**.
+  mantiene la capa y se prepara el color verdadero de esa fecha, cada uno estirado entre los percentiles 2 y 98 de su
+  propia reflectancia en la región (o de 0 a 0,3 si Earth Engine no puede calcularlos). **Query pixel** da siempre el
+  valor y la serie de la variable. Si Earth Engine no puede prepararlo, un aviso dice por qué y **Layer** vuelve a
+  **Index**.
 
 Para consultar un píxel, pulsa **Query pixel** (el cursor pasa a ser una flecha) y pincha en el mapa: sale el
 valor del píxel en ese mapa (en uno de tendencia, su pendiente de Sen y su p-valor) y la **serie temporal de ese
@@ -610,6 +614,25 @@ También puedes pedir el propio color verdadero (*"el color verdadero de las im�
 GeoTIFF"*): su tarjeta tiene la vista previa con la leyenda *True colour (red, green, blue): reflectance from* mín.
 *to* máx., sin barra de colores, y **See on the map**, con su propio **Date**; el GeoTIFF (bandas `red`, `green` y
 `blue`) se descarga con **Download TIF**.
+
+### Los colores de los mapas
+
+Los colores de cada mapa, y de cada una de sus fechas, se estiran entre los percentiles 1 y 99 de sus propios valores en
+la región, y su leyenda dice el rango y cómo se calculó (*Colours stretched between the percentiles 1 and 99 of the
+values of the map over the region*; ver [Conceptos](Conceptos#colores-de-los-mapas)). Para cambiarlos:
+
+- **Pídelo**: «el mapa del NDVI de Sentinel-2 del verano de 2023 en el parque, con los colores entre los percentiles 2
+  y 98» (el modelo pasa `percentiles`) o «una animación del NDVI anual del parque desde 2001, con los mismos colores en
+  todos los fotogramas» (`timelapse` con `same_colours`).
+- **Sobre el mapa**, en los mapas con una rampa de colores, el recuadro **Colours: percentiles** … **or min** … **max**
+  … **Apply**: escribe otros percentiles (1 y 99 por defecto) o el valor del primer y del último color (vacío: el de su
+  percentil) y pulsa **Apply**. El mapa de ese resultado se vuelve a hacer con ellos en Google Earth Engine (unos
+  segundos), y sus otras fechas, al elegirlas (pulsado sobre una fecha, también el mapa del resultado); los percentiles
+  que dio el modelo valen también para los mapas de cada fecha. Si Earth Engine no puede hacer el mapa con ese rango, un
+  aviso lo dice y no se guarda. La vista que se añade al informe lleva el rango en sus parámetros. Con un mínimo y un
+  máximo, todas las fechas tienen los mismos colores y se pueden comparar. No sale en los mapas de clases (usos del
+  suelo, ecorregiones, biomas, severidad de incendios), que mantienen el color de cada clase, ni en la τ y el p-valor de
+  una tendencia, con escalas fijas, ni con el color verdadero solo, que tiene su propio estiramiento.
 
 ### Superficie por clase
 
@@ -642,10 +665,11 @@ pidas otros ejes (`time_series` con `doy`, `interannual` y `other_variable`; ver
 
 ### Animaciones
 
-Pide una animación de una variable («una animación del NDVI del parque, un fotograma por año desde 2001») y el
-asistente hace un GIF con un fotograma por año (o mes) con su fecha, los mismos colores en todos y los créditos de los
-datos (`timelapse`; ver [Conceptos](Conceptos#animaciones-timelapses)). El resultado lo reproduce, con su README, y
-también el informe HTML (un GIF de más de 10 MB va al informe como su último fotograma).
+Pide una animación de una variable («una animación del NDVI del parque, un fotograma por año desde 2001») y el asistente
+hace un GIF con un fotograma por año (o mes) con su fecha, sus propios colores (su rango, escrito en él; si pides «los
+mismos colores en todos los fotogramas», una sola rampa para todos) y los créditos de los datos (`timelapse`; ver
+[Conceptos](Conceptos#animaciones-timelapses)). El resultado lo reproduce, con su README, y también el informe HTML (un
+GIF de más de 10 MB va al informe como su último fotograma).
 
 ### Comparar mapas y recorrer sus fechas
 

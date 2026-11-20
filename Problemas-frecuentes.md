@@ -107,6 +107,14 @@ MODIS suele bastar.
 
 ## Datos
 
+**"the minimum of the colours given, 0.9, is beyond the other end of the colours of the map (0.8): give both the minimum
+and the maximum (vmin and vmax), or other percentiles".** Diste un solo extremo de los colores (`vmin`, o `vmax`), y el
+otro, que sale de su percentil (por defecto el 99, o el 1), queda del otro lado: la rampa se pintaría al revés, así que
+no se calcula el mapa. Da los dos extremos (`vmin=0.2, vmax=0.9`) u otros percentiles (`percentiles=[1, 99.5]`). En la
+línea de órdenes, `--vmin` y `--vmax`; en la app de Earth Engine y en QGIS, **Min** y **Max** de **Colour range**; en R,
+`vmin` y `vmax`: todos muestran el mismo error. En la pendiente, la z y la diferencia, el otro extremo es el simétrico
+en torno a 0 (ver [Colores de los mapas](Conceptos#colores-de-los-mapas)).
+
 **El NDSI sale vacío o muy bajo; el NDWI no ve el agua.** El filtro de nieve quita la nieve que mide el NDSI y el de
 agua, el agua del NDWI, la Chl-a y el NDCI. Desactívalo: `quality={'snow': False}` o `{'water': False}` (con
 `'auto'`, solo en las variables que lo miden). El complemento de QGIS y la app de Earth Engine lo desactivan solos al

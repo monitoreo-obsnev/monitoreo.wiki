@@ -1378,8 +1378,9 @@ Un mapa es la variable resumida en el tiempo en cada píxel, con `metric` (por d
 - `temporal='monthly'`: lo mismo con cada mes.
 
 Los mapas de una desviación típica o de un coeficiente de variación toman los colores de su propio rango (los
-percentiles 5 y 95 del mapa), no del de la variable; si Earth Engine no puede calcularlo, de 0 a 100 % el coeficiente
-de variación y de 0 a la mitad del rango de la variable la desviación típica.
+percentiles 1 y 99 del mapa: ver [Colores de los mapas](#colores-de-los-mapas)), no del de la variable; si Earth Engine
+no puede calcularlo, de 0 a 100 % el coeficiente de variación y de 0 a la mitad del rango de la variable la desviación
+típica.
 
 Los mapas se obtienen de tres formas:
 
@@ -1396,6 +1397,59 @@ Los mapas se obtienen de tres formas:
 El mapa de una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y la **leyenda** de las clases de la
 región en lugar de una escala de colores, y su GeoTIFF, los códigos de las clases, con su nombre en el README
 ([ECOREGION y BIOME](#ecoregion-y-biome-ecorregiones-y-biomas)).
+
+### Colores de los mapas
+
+La rampa de colores de cada mapa se **estira entre los percentiles 1 y 99 de sus propios valores en la región**: el
+primer color para el 1 % de píxeles más bajo, el último para el 1 % más alto y, entre ellos, la rampa de la variable.
+Así, unos pocos valores extremos (una nube que dejaron los filtros, la orilla de un embalse) no se llevan casi toda la
+rampa, y cada mapa muestra sus propios contrastes (antes, los percentiles 5 y 95). Vale para
+todos los mapas con una rampa de colores: las teselas y sus vistas previas (`map_layer`), las figuras (`map_figure`),
+los mapas de tendencias (`trend_map`) y de comparaciones (`compare_map`), los colores de un GeoTIFF (`download_image` y
+`download_comparison`: los de su vista previa, su README y su estilo de QGIS), los mapas de geemap, los de los informes,
+el [visor de resultados](Visor-de-resultados) y la [app de Earth Engine](App-de-Earth-Engine). El color verdadero
+mantiene por defecto sus percentiles 2 y 98, de las tres bandas juntas
+([Color verdadero](#color-verdadero-rgb-de-las-imágenes)).
+
+- **Cada fecha, su rango**: el mapa de cada paso de una serie (las fechas del mapa del [asistente](Asistente#mapas), el
+  deslizador de tiempo de geemap) y cada fotograma de una animación (también en la app y en QGIS) toman su rango de sus
+  propios valores, que va escrito en su etiqueta o en el fotograma. Así se ven mejor los patrones de cada fecha, pero un
+  mismo color ya no es el mismo valor en dos fechas: para compararlas, `same_colours` (`--same-colours` en la línea de
+  órdenes, la casilla **Same colours in every frame** en la app y en QGIS) da una sola rampa a todos los fotogramas, la
+  del mapa de todo el periodo (con la suma y el recuento, la de la mediana de los fotogramas), como antes. `vmin` y
+  `vmax` juntos también dan un mismo rango a todos.
+- **Simétricos en torno a 0**: la pendiente de Sen y la z de una tendencia, y la diferencia de dos periodos, van de −m a
+  m, con m el mayor de |p1| y |p99|, para que el 0 (sin cambio) quede en el color del centro. Con un solo extremo dado
+  (`vmin` o `vmax`), el otro es su simétrico en torno a 0.
+- **Escalas fijas**: la tau de una tendencia (de −1 a 1) y su p-valor (de 0 a 0,1); los mapas de clases (usos del suelo,
+  `ECOREGION`, `BIOME`: el color de cada clase), las clases de severidad de incendios (dNBR, RdNBR) y el estilo del
+  GeoTIFF del RBR. La SCF y la SCD siguen el estiramiento como cualquier otra variable: para la escala completa de la
+  SCF, de 0 a 100 %, `vmin=0` y `vmax=100`.
+- **Cómo cambiarlo**: `percentiles` (dos números, 0 ≤ bajo < alto ≤ 100: p. ej. `[2, 98]`; `[5, 95]` da más contraste,
+  `[0, 100]` todo el rango) y `vmin` y `vmax`, los valores del primer y del último color (con uno solo de ellos, el otro
+  extremo sale de su percentil; si ese extremo dado pasa del otro, p. ej. `vmin=0.9` en un mapa cuyo percentil 99 es
+  0,8, es un error que lo dice: ver [Problemas frecuentes](Problemas-frecuentes#datos)). Son `percentiles=[2, 98]` en
+  [Python](Python#los-colores-del-mapa), `percentiles = c(2, 98)` en [R](R#los-colores-de-los-mapas), `--percentiles 2
+  98`, `--vmin` y `--vmax` en la [línea de órdenes](Línea-de-comandos#los-colores-de-los-mapas), `percentiles`, `vmin` y
+  `vmax` en las herramientas del [servidor MCP](MCP#los-colores-de-los-mapas), el recuadro «Colours: percentiles … or
+  min … max … Apply» sobre el mapa del [asistente](Asistente#los-colores-de-los-mapas) y **Colour range** en el [plugin
+  de QGIS](QGIS#los-colores-de-los-mapas) y en las opciones del mapa de la [app de Earth
+  Engine](App-de-Earth-Engine#los-colores-de-los-mapas).
+- **Lo dice el resultado**: cada resultado con un mapa tiene `stretch`, cómo se estiraron sus colores: `method`
+  (`percentiles`; `given`, `vmin` y `vmax`; `mixed`, uno de ellos; `catalog`; o `fixed`), `percentiles` y `text`. La
+  leyenda, el README (p. ej. «Colours: 0.12 to 0.63: stretched between the percentiles 1 and 99 of the values of the
+  map over the region»), los informes y el visor dicen el rango y cómo se calculó. Si Earth Engine no puede calcular los
+  percentiles (las regiones grandes y los periodos largos se quedan sin memoria) o el mapa es rápido (`quick`), los
+  colores van con el rango de la variable en el catálogo, y el resultado lo dice; en una animación o en los mapas de
+  cada fecha, si falta en todos los fotogramas, el rango del catálogo para todos, y si solo algunos no tienen valores,
+  `stretch` los enumera (`catalog_frames`, desde 1) y su texto lo dice.
+
+```python
+# la mediana del NDVI del verano entre sus percentiles 2 y 98, en vez de 1 y 99
+mo.map_layer({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31', percentiles=[2, 98])
+# una animación con los mismos colores en todos los fotogramas, para comparar los años
+mo.timelapse({'wdpa_id': 389011}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', path='ndvi.gif', same_colours=True)
+```
 
 ### Color verdadero (RGB) de las imágenes
 
@@ -1417,8 +1471,9 @@ mo.rgb_map(region, 'NBR', 'Landsat', '2006-01-01', '2006-12-31')     # su color 
   `mode` no dan colores y se rechazan, también como métrica entre años (`interannual`).
 - **Estiramiento**: las tres bandas se estiran **juntas**, entre el menor de sus percentiles 2 y el mayor de sus
   percentiles 98 en la región, para que los colores guarden su equilibrio (estirar cada banda por separado los
-  teñiría); `vmin` y `vmax` lo cambian. Cuando no se calcula (`quick`) o Earth Engine no puede calcularlo, la
-  reflectancia de 0 a 0,3.
+  teñiría); `percentiles` (p. ej. `[1, 99]`), `vmin` y `vmax` lo cambian. Cuando no se calcula (`quick`) o Earth
+  Engine no puede calcularlo, la reflectancia de 0 a 0,3. Cada fecha tiene el suyo, de su propia reflectancia (las
+  fechas del mapa del asistente, también).
 - **Qué variables**: las de Sentinel-2 (bandas B4, B3 y B2) y Landsat (Collection 2 Level-2: SR_B3, SR_B2 y SR_B1 de
   Landsat 5 y 7; SR_B4, SR_B3 y SR_B2 de Landsat 8 y 9), y la frecuencia de nubes de MODIS (`MOD09GA` y `MYD09GA`:
   `sur_refl_b01`, `b04` y `b03`). No los demás productos de MODIS (`MOD13Q1`, el del NDVI y el EVI, no tiene banda
@@ -1443,16 +1498,19 @@ publicar en el [visor de resultados](Visor-de-resultados#1-calcular-los-resultad
 
 Una animación muestra cómo cambia una variable a lo largo del periodo: **un fotograma por año, mes o 16 días** (en
 Python, la línea de órdenes, el servidor MCP, QGIS y R, también por día con imágenes), cada uno la métrica de las
-imágenes de su paso en cada píxel, como el mapa de ese paso. Todos los fotogramas tienen **los mismos colores**, los del
-mapa de todo el periodo (de sus percentiles 5 y 95, o el mínimo y el máximo que indiques), para poder compararlos; con
-las métricas suma (sum) y recuento (count), que crecen con las imágenes, los de la mediana de los fotogramas (la suma de
-todo el periodo sería la de todos los fotogramas, y todos tendrían el primer color). Los píxeles de la región sin datos
-en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y los de fuera de la región en
-blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el título, la escala de colores con
-su unidad y los créditos de los datos y de la región (todos, en las líneas que necesiten), y su README da la fecha y las
-imágenes de cada fotograma. Un mapa de menos de 200 píxeles de ancho (una franja de terreno) va centrado en un fotograma
-de 200 píxeles, en blanco a sus lados, para que quepan sus textos. Como mucho 120 fotogramas: para periodos largos, un
-fotograma por año. Las capas fijas (elevación, pendiente, TWI, WorldClim, ecorregiones y biomas) no tienen animación.
+imágenes de su paso en cada píxel, como el mapa de ese paso. Cada fotograma tiene **sus propios colores**, estirados
+entre los percentiles 1 y 99 de sus valores (o los `percentiles` que indiques), con su rango escrito en él y en el
+README ([Colores de los mapas](#colores-de-los-mapas)). Con `same_colours`, o con el mínimo y el máximo (`vmin` y
+`vmax`), todos los fotogramas tienen **los mismos colores**, para poder compararlos: los del mapa de todo el periodo o,
+con las métricas suma (sum) y recuento (count), que crecen con las imágenes, los de la mediana de los fotogramas (la
+suma de todo el periodo sería la de todos los fotogramas, y todos tendrían el primer color). Los píxeles de la región
+sin datos en un paso (sin imágenes, o todos quitados por los filtros) quedan en **gris claro**, y los de fuera de la
+región en blanco, con su contorno en negro. En cada fotograma del GIF van escritos su fecha, el título, la escala de
+colores con su unidad y los créditos de los datos y de la región (todos, en las líneas que necesiten), y su README da la
+fecha y las imágenes de cada fotograma. Un mapa de menos de 200 píxeles de ancho (una franja de terreno) va centrado en
+un fotograma de 200 píxeles, en blanco a sus lados, para que quepan sus textos. Como mucho 120 fotogramas: para periodos
+largos, un fotograma por año. Las capas fijas (elevación, pendiente, TWI, WorldClim, ecorregiones y biomas) no tienen
+animación.
 
 Earth Engine calcula los colores de cada fotograma en la misma malla (web Mercator, con tantos píxeles en su lado más
 largo como el ancho o el alto de los fotogramas) y se unen en un GIF de un fotograma por segundo (`fps`; con ffmpeg, también un vídeo MP4: sin él, el GIF y una nota

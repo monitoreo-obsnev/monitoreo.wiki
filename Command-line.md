@@ -232,12 +232,14 @@ monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "bu
 ```
 
 ```
-ndvi_summer.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 pixels of 10 m | 19 images | p5-p95 0.2322 to 0.8115 [unitless]
+ndvi_summer.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 pixels of 10 m | 19 images | p1-p99 <min> to <max> [unitless]
 ```
 
 Options: `--metric` (`median` by default), `--temporal` and `--interannual` (the metric of each year and then across
 years, see [Concepts](Concepts#maps-aggregation-over-time)), `--resolution` (pixel in metres; by default that of the
-data, 1 to 10 km in a [large area](Concepts#large-areas)), `--out` and `--rgb` (below). It is
+data, 1 to 10 km in a [large area](Concepts#large-areas)), `--out` and `--rgb` (below), and the colours of its
+preview, its README and its QGIS style (`p1-p99` in the line printed), `--percentiles`, `--vmin` and `--vmax`
+([The colours of the maps](#the-colours-of-the-maps)). It is
 `download_image` of the [Python package](Python-package#7-download-a-map-as-geotiff): for small regions; large ones are
 better exported to Google Drive. The grid is in the UTM zone of the centre of the region or, if the region spans more
 than 40° of longitude, in EPSG:6933, of equal area (see
@@ -269,7 +271,7 @@ monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "bu
 ```
 
 After the line of the map comes that of the true colour, with the range of its reflectance (the lowest percentile 2
-and the highest percentile 98 of the three bands):
+and the highest percentile 98 of the three bands; with `--rgb` without `--out`, those of `--percentiles`):
 
 ```
 <file>: <name>, true colour | <width> x <height> pixels of <m> m | <n> images | bands red, green, blue | reflectance <min> to <max> (p2-p98)
@@ -283,14 +285,18 @@ anything is computed (see [Troubleshooting](Troubleshooting#data)).
 ## Animation (timelapse)
 
 A GIF (or, with ffmpeg, an MP4; without it, the GIF) of a frame per second (`--fps`) with a frame per year, month, 16 days or day with images (`--step`), each with its
-date, the same colours in every frame (`--vmin`, `--vmax`; by default those of the map of the period or, with
-`--metric sum` or `count`, of the median of the frames) and its README (see [Concepts](Concepts#animations-timelapses)):
+date, its own colours (between the percentiles 1 and 99 of its values, `--percentiles`; its range, in the column
+`colours` of the table of frames) and its README (see [Concepts](Concepts#animations-timelapses)). With
+`--same-colours`, the same colours in every frame, those of the map of the period (with `--metric sum` or `count`, of
+the median of the frames); with `--vmin` and `--vmax`, that range in every frame:
 
 ```bash
 monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
   --out ndvi.gif
 monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 \
   --step monthly --fps 2 --out ndsi.mp4
+monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
+  --same-colours --out ndvi_comparable.gif
 ```
 
 ## Figure of a map
@@ -299,6 +305,21 @@ For a report or a paper (PNG, PDF or SVG; see [Concepts](Concepts#figures-of-the
 
 ```bash
 monitoreo figure NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 --out ndvi.pdf
+```
+
+## The colours of the maps
+
+The colour ramp of `image`, `figure` and `timelapse` is stretched between the percentiles 1 and 99 of the values of the
+map over the region (of each frame, in an animation; see [Concepts](Concepts#map-colours)), and the line printed says
+the range and how it was computed. `--percentiles LOW HIGH` gives others, and `--vmin` and `--vmax`, the values of the
+first and of the last colour (with only one of them, the other end comes from its percentile); `--same-colours`, one
+ramp for every frame of `timelapse`:
+
+```bash
+monitoreo figure NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 \
+  --percentiles 2 98 --out ndvi_p2_p98.png
+monitoreo image SCF --sensor Modis --region '{"wdpa_id": 389011}' --start 2021-10-01 --end 2022-05-31 \
+  --metric mean --vmin 0 --vmax 100 --out scf.tif      # the SCF on its whole scale, 0 to 100 %
 ```
 
 ## Statistics of a map by polygon

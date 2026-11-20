@@ -173,7 +173,8 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
 En el grupo **Map**: **Metric** `Median`, **Temporal aggregation** `Whole period` y **Add the layer to the map**.
 
 Al terminar (alrededor de un minuto) aparece una capa con la mediana del NDVI de cada píxel, con la rampa de colores de
-MonitorEO (estirada entre los percentiles 5 y 95), y el mapa se centra en la región. Es un GeoTIFF temporal con los
+MonitorEO (estirada entre los percentiles 1 y 99 de sus valores: ver
+[Los colores de los mapas](#los-colores-de-los-mapas)), y el mapa se centra en la región. Es un GeoTIFF temporal con los
 valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa para ver el NDVI de un píxel (aquí, 0,65).
 
 ![QGIS con la mediana del NDVI de Sentinel-2 del verano de 2023 en el Parque Nacional de Sierra Nevada y el valor de un píxel en el panel Identificar resultados](images/qgis_mapa.png)
@@ -205,7 +206,8 @@ valores: activa **Identificar objetos** (*Identify Features*) y pulsa en el mapa
 roja, verde y azul (`red`, `green`, `blue`): la reflectancia de superficie de las mismas imágenes (sensor, periodo,
 temporada y filtros por píxel) y de los mismos píxeles (también los de **Only the pixels where**), con las mismas
 **Metric**, **Temporal aggregation** y **Metric between years**, con las tres bandas estiradas juntas entre sus
-percentiles 2 y 98 (ver [Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). Con `Minimum` o `Maximum`, son
+percentiles 2 y 98 (o los de **Colour range**, si se cambian; ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)). Con `Minimum` o `Maximum`, son
 los colores de la imagen en la que la variable es más baja o más alta en cada píxel. Ayuda a leer el mapa de un índice:
 si una caída del NBR es una zona quemada, suelo desnudo, nieve, agua o nubes que dejaron los filtros. Su capa lleva el
 nombre del mapa seguido de `, true colour`; su resumen (*abstract*, la ayuda emergente en el panel **Capas**) da su
@@ -217,6 +219,32 @@ opacidad, para ver lo que hay debajo.
 TWI, BIO, ecorregiones y biomas), en las variables sin color verdadero (el NDVI y el EVI de MODIS, el clima...: solo
 lo tienen las de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS) y con **Compare with** marcado (el mapa es
 entonces la diferencia de dos periodos). Si con **Both** solo falla el color verdadero, un aviso lo dice y el índice se añade igualmente.
+
+#### Los colores de los mapas
+
+La rampa de colores de cada mapa se estira entre los percentiles 1 y 99 de sus propios valores en la región (ver
+[Conceptos](Conceptos#colores-de-los-mapas)). **Colour range**, en los grupos **Map**, **Trends (Mann-Kendall and Sen)**
+y **Animation (timelapse)**, la cambia: los dos percentiles (bajo y alto, con hasta dos decimales; p. ej. 2 y 98, o 5 y
+95 para más contraste, 0 y 100 para todo el rango) y, opcionales, **min** y **max**, los valores del primer y del último
+color en la unidad del mapa (con uno solo, el otro extremo sale de su percentil; si pasa del otro extremo, un error lo
+dice: ver [Problemas frecuentes](Problemas-frecuentes#datos)). La leyenda de la capa y sus metadatos (**Propiedades de
+la capa → Información**) dicen el rango y cómo se estiró, p. ej. *colours from 0.12 to 0.85 (stretched between the
+percentiles 2 and 98 of ...)*.
+
+- Con **Compare with**, la diferencia y, en **Trends**, la pendiente de Sen se pintan simétricas en torno a 0, hasta el
+  mayor de sus dos percentiles en valor absoluto (con un solo extremo dado, el otro es su simétrico); la τ y el p-valor
+  mantienen sus escalas fijas.
+- Con **Layer** `True colour (RGB)` solo, los percentiles (si se cambian; si no, 2 y 98) y el min y el max son los de la
+  reflectancia de las tres bandas; con **Both**, **Colour range** es el del índice, y el color verdadero mantiene sus
+  percentiles 2 y 98.
+- **Same colours in every map of a series or trends (those of its first map)**, en el grupo **Map**: sin marcar (por
+  defecto), cada mapa que añade **Add to the map** desde la ventana de una serie o de unas tendencias tiene sus propios
+  colores; marcada, todos los del primero, para poder compararlos.
+- Las capas categóricas (usos del suelo, `ECOREGION`, `BIOME`) mantienen el color de cada clase, y la severidad de
+  incendios sus clases y el rango fijo del RBR.
+
+Por ejemplo, el NDVI del verano entre sus percentiles 2 y 98: escribe `2` y `98` en **Colour range** del grupo **Map** y
+pulsa **Add the layer to the map**.
 
 **Figure (print layout)…** (figura), junto a **Add the layer to the map**, hace una composición de impresión del mapa
 del lienzo para un informe o un artículo: el mapa con una retícula de coordenadas, la leyenda, una barra de escala, una
@@ -242,16 +270,18 @@ por polígono.
 **El mapa de cada fecha**: en la ventana de la serie, **Map of** ofrece el mapa de todo el periodo y el de cada fecha de
 la serie: cada mes, año o bloque de 16 días según el **Step** (con el paso diario, cada mes; solo los que tienen
 imágenes de los datos: ninguno antes de la primera imagen ni después de hoy), con la **Metric of each step**. Elige uno
-y pulsa **Add to the map**. Llega como GeoTIFF con valores, en un grupo de capas con el nombre de la serie, y todos los
-mapas de la serie se pintan con los colores del primero para poder compararlos. Los de cada fecha llevan sus días en el
+y pulsa **Add to the map**. Llega como GeoTIFF con valores, en un grupo de capas con el nombre de la serie, con sus
+propios colores (los percentiles de **Colour range** del grupo **Map**) o, con **Same colours in every map of a series
+or trends** marcada, con los del primero, para poder compararlos. Los de cada fecha llevan sus días en el
 **Controlador temporal** (*Temporal Controller*) de QGIS: con varias fechas añadidas, el controlador las muestra una
 tras otra, como una animación.
 
 Si la variable tiene color verdadero, la fila es **Map of** [fecha] **Layer** [**Index** | **True colour (RGB)** |
 **Both**] **Add to the map**, como en [4. Añadir el mapa](#4-añadir-el-mapa). El color verdadero de una fecha va al
 mismo grupo, debajo de su índice (p. ej. *NDVI Sentinel-2 · Jun 2021 · true colour*), con los mismos días en el
-Controlador temporal, y todos los colores verdaderos de la serie se estiran como el primero, para poder comparar sus
-fechas. Las ventanas de las tendencias, las comparaciones y las severidades de incendios no tienen **Layer**.
+Controlador temporal; con **Same colours in every map of a series or trends** marcada, todos los colores verdaderos de
+la serie se estiran como el primero, para poder comparar sus fechas. Las ventanas de las tendencias, las comparaciones y
+las severidades de incendios no tienen **Layer**.
 
 Con **Chart: a line per year, over the days of the year** (una línea por año) marcada (y un paso más corto que un año),
 la ventana de la serie tiene una línea por año de enero a diciembre, para comparar los años (ver
@@ -295,13 +325,15 @@ En el ejemplo, el EVI sube en casi todos los meses, pero solo de forma significa
 
 **Trend map**: elige la **Part of the year of the map** (un mes, un bloque de 16 días o el año), marca si quieres
 **only pixels with a significant trend (p < 0.05)** y pulsa **Trend map**. Se añade un GeoTIFF con seis
-bandas por píxel: pendiente de Sen (la que se pinta, de rojo, descenso, a verde, aumento), τ, Z, p-valor, valor
-inicial y número de años. **Identificar objetos** da las seis.
+bandas por píxel: pendiente de Sen (la que se pinta, de rojo, descenso, a verde, aumento, simétrica en torno a 0
+hasta el mayor de sus percentiles de **Colour range** en valor absoluto), τ, Z, p-valor, valor inicial y número de
+años. **Identificar objetos** da las seis.
 
 También desde la ventana de las tendencias: **Map of** ofrece la tendencia anual (la de los valores de cada año) y,
 con **Parts of the year** `Months` o `16 days`, la de cada mes o bloque. Marca si quieres **Significant pixels only
 (p < 0.05)** y pulsa **Add to the map**: se añade el mismo GeoTIFF de seis bandas, en un grupo con el nombre de las
-tendencias y con los colores de su primer mapa, para comparar los meses entre sí.
+tendencias y con sus propios colores (los de **Colour range** del grupo **Trends**) o, con **Same colours in every map
+of a series or trends** marcada, con los de su primer mapa, para comparar los meses entre sí.
 
 Cómo se calculan y cómo leerlas: [Conceptos](Conceptos#tendencias-estacionales-mann-kendall-y-sen).
 
@@ -405,8 +437,11 @@ mayoritaria de cada zona, y no tiene perfil a lo largo de una línea. Ver
 El grupo **Animation (timelapse)** hace un GIF de la variable sobre la región y el periodo, con **A frame per** (un
 fotograma por) año, mes, 16 días o día con imágenes, la **Metric of each frame** (métrica de cada fotograma) y su
 **Speed** (fotogramas por segundo, 1 por defecto): **Make the animation** abre una ventana que lo reproduce, con la fecha, el primer
-día y las imágenes de cada fotograma, y **Save GIF…** lo guarda con su README. Todos los fotogramas tienen los mismos
-colores (los del mapa de todo el periodo) y su fecha, título, escala de colores y créditos escritos; los píxeles sin
+día y las imágenes de cada fotograma, y **Save GIF…** lo guarda con su README. Cada fotograma tiene sus propios
+colores, entre los percentiles de **Colour range** (1 y 99 por defecto) de sus valores, y la tabla de la ventana da su
+rango (**Colours from**, **Colours to**); con **Same colours in every frame** marcada (o con **min** y **max**), todos
+tienen los mismos, los del mapa de todo el periodo (con la suma y el recuento, los de la mediana de los fotogramas),
+para poder compararlos. En cada uno van escritos su fecha, título, escala de colores y créditos; los píxeles sin
 datos en un fotograma quedan en gris claro. Tarda unos minutos (Earth Engine calcula cada fotograma), como mucho 120
 fotogramas. Las capas fijas (elevación, pendiente, TWI, WorldClim, ecorregiones y biomas) no tienen animación. Ver
 [Conceptos](Conceptos#animaciones-timelapses).

@@ -542,25 +542,30 @@ Landsat 5 and Landsat 8 or begins after today is an error with the dates of the 
 ### Maps
 
 The maps served by Earth Engine are shown large at the top of the results, with zoom and pan: that of a map you asked
-for (of a variable, of a trend or of the comparison of two periods) and, with each series, statistics or comparison on
-a region, the map of the **median of the variable in its period**, which the assistant asks Earth Engine for when the
-result is finished (it takes a few seconds). If the period is longer than a year, this map is that of its **last
-year** (the median of several years of images takes minutes to draw), with the fixed color scale of the variable; that
-of some statistics is the map they were computed from. With a **trend** (Mann-Kendall and Sen), the map is the one of
-the **trend in each pixel**: Sen's slope per year (green, rising; red, falling), with a fixed scale of ±2 % of the
-range of the variable per year. A trend on an area always comes complete, even if you ask only for the one of each
-pixel: the table (Sen's slope, Kendall's τ and p-value of each month or part of the year, for the whole area), its
-chart and the map of each pixel. If there are several maps, choose one in **Map** (each with the title of its result,
-which includes the area; the newest first) or with **See on the map** in the card. Above the map is its full title:
-the full name of the variable, the sensor, the period of the map itself and the area (for example, *Map of Normalized
-Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 · Doñana (Parque Nacional)*).
+for (of a variable, of a trend or of the comparison of two periods) and, with each series, statistics or comparison on a
+region, the map of the **median of the variable in its period**, which the assistant asks Earth Engine for when the
+result is finished (it takes a few seconds). If the period is longer than a year, this map is that of its **last year**
+(the median of several years of images takes minutes to draw), with its colours between the percentiles 1 and 99 of its
+values over the region (or the range of the variable in the catalog, if Earth Engine cannot compute them: see [The
+colours of the maps](#the-colours-of-the-maps)); that of some statistics is the map they were computed from. With a
+**trend** (Mann-Kendall and Sen), the map is the one of the **trend in each pixel**: Sen's slope per year (green,
+rising; red, falling), with colours symmetric around 0, up to the largest of its percentiles 1 and 99 in absolute value
+(with only one end given in the box **Colours**, the other is its symmetric). A trend on an area always comes complete,
+even if you ask only for the one of each pixel: the table (Sen's slope, Kendall's τ and p-value of each month or part of
+the year, for the whole area), its chart and the map of each pixel. If there are several maps, choose one in **Map**
+(each with the title of its result, which includes the area; the newest first) or with **See on the map** in the card.
+Above the map is its full title: the full name of the variable, the sensor, the period of the map itself and the area
+(for example, *Map of Normalized Difference Vegetation Index (NDVI, Sentinel-2), 1 Jun 2024 - 31 Aug 2024 · Doñana
+(Parque Nacional)*).
 
 In **Date** you choose the map of **each year, month or 16-day period** of the result: the steps of a series (monthly:
 each month; annual: each year, or each summer if a season was asked for) or, in a map of several years, each year, only
 those with images of the data (for the Sentinel-2 surface reflectance, from March 2017; none after today). The first in
 the list is that of the result: the **interannual value** if asked for (for example, the mean of the annual medians),
-the whole period or its last year. Each date is prepared in Earth Engine when you choose it (a few seconds) and uses the
-same color scale as the map of the result, so that they can be compared. The value of a pixel is that of the date you
+the whole period or its last year. Each date is prepared in Earth Engine when you choose it (a few seconds) with its
+own colours, between the percentiles 1 and 99 of its values, and its legend says its range: the same colour is not the
+same value on two dates (to compare them, a minimum and a maximum in the box **Colours**: see
+[The colours of the maps](#the-colours-of-the-maps)). The value of a pixel is that of the date you
 see, and **Add this view to the report** saves that date. In a trend of each month (or each 16 days), in **Part of the
 year** you choose the **annual trend** (that of the values of each year, the first) or that of **each month**. In the
 trend maps, the **Significant pixels only (p < 0.05)** box leaves only the pixels whose trend is significant according
@@ -581,8 +586,8 @@ You also choose:
   snow, water, clouds; see [Concepts](Concepts#true-colour-rgb-of-the-images)); or **Both**, the index over its true
   colour. **Opacity** changes the true colour when it is alone and the index with **Both**. The first time, the true
   colour is prepared in Earth Engine (a few seconds); changing **Date** keeps the layer and prepares the true colour of
-  that date, all of them with the range of reflectance of the first true colour of the map (its percentiles 2 and 98
-  over the region, or 0 to 0.3 if Earth Engine cannot compute them), so that they can be compared. **Query pixel** always
+  that date, each one stretched between the percentiles 2 and 98 of its own reflectance over the region (or 0 to 0.3
+  if Earth Engine cannot compute them). **Query pixel** always
   gives the value and the series of the variable. If Earth Engine cannot prepare it, a notice says why and **Layer**
   goes back to **Index**.
 
@@ -602,6 +607,25 @@ You can also ask for the true colour itself (*"the true colour of the images of 
 card has the preview with the legend *True colour (red, green, blue): reflectance from* min *to* max, without a colour
 bar, and **See on the map**, with its own **Date**; the GeoTIFF (bands `red`, `green` and `blue`) is downloaded with
 **Download TIF**.
+
+### The colours of the maps
+
+The colours of every map, and of each of its dates, are stretched between the percentiles 1 and 99 of its own values
+over the region, and its legend says the range and how it was computed (*Colours stretched between the percentiles 1
+and 99 of the values of the map over the region*; see [Concepts](Concepts#map-colours)). To change them:
+
+- **Ask for it**: «the map of the Sentinel-2 NDVI of the summer of 2023 in the park, with the colours between the
+  percentiles 2 and 98» (the model passes `percentiles`) or «an animation of the annual NDVI of the park since 2001,
+  with the same colours in every frame» (`timelapse` with `same_colours`).
+- **Over the map**, in the maps with a colour ramp, the box **Colours: percentiles** … **or min** … **max** … **Apply**:
+  write other percentiles (1 and 99 by default) or the value of the first and of the last colour (empty: that of its
+  percentile) and press **Apply**. The map of that result is made again with them in Google Earth Engine (a few
+  seconds), and its other dates, when you choose them (pressed on a date, also the map of the result); the percentiles
+  the model gave also hold for the maps of each date. If Earth Engine cannot make the map with that range, a notice says
+  so and it is not kept. The view added to the report carries the range in its parameters. With a minimum and a maximum,
+  every date has the same colours and they can be compared. It is not there in the maps of classes (land cover,
+  ecoregions, biomes, burn severity), which keep the colour of each class, nor in the τ and p-value of a trend, with
+  fixed scales, nor with the true colour alone, which has its own stretch.
 
 ### Area by class
 
@@ -635,9 +659,10 @@ the years with a value of each step of the year) and its CSV.
 ### Animations
 
 Ask for an animation of a variable («an animation of the NDVI of the park, a frame per year since 2001») and the
-assistant makes a GIF with a frame per year (or month) with its date, the same colours in every frame and the credits
-of the data (`timelapse`; see [Concepts](Concepts#animations-timelapses)). The result plays it, with its README, and so
-does the HTML report (a GIF of more than 10 MB goes into the report as its last frame).
+assistant makes a GIF with a frame per year (or month) with its date, its own colours (its range, written on it; if you
+ask for «the same colours in every frame», one ramp for all of them) and the credits of the data (`timelapse`; see
+[Concepts](Concepts#animations-timelapses)). The result plays it, with its README, and so does the HTML report (a GIF of
+more than 10 MB goes into the report as its last frame).
 
 ### Comparing maps and going through the dates
 

@@ -234,12 +234,14 @@ monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "bu
 ```
 
 ```
-ndvi_verano.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 pixels of 10 m | 19 images | p5-p95 0.2322 to 0.8115 [unitless]
+ndvi_verano.tif: NDVI Sentinel-2 | 2023-06-01 / 2023-08-31 (median) | 300 x 301 pixels of 10 m | 19 images | p1-p99 <mín> to <máx> [unitless]
 ```
 
 Opciones: `--metric` (`median` por defecto), `--temporal` y `--interannual` (la métrica de cada año y después entre
 años, ver [Conceptos](Conceptos#mapas-agregación-en-el-tiempo)), `--resolution` (píxel en metros; por defecto el de
-los datos, de 1 a 10 km en un [área grande](Conceptos#áreas-grandes)), `--out` y `--rgb` (abajo). Es `download_image` de
+los datos, de 1 a 10 km en un [área grande](Conceptos#áreas-grandes)), `--out` y `--rgb` (abajo), y los colores de su
+vista previa, su README y su estilo de QGIS (`p1-p99` en la línea que se imprime), `--percentiles`, `--vmin` y `--vmax`
+([Los colores de los mapas](#los-colores-de-los-mapas)). Es `download_image` de
 [Python](Python#7-descargar-un-mapa-en-geotiff): para regiones pequeñas; las grandes, mejor exportadas a Google Drive.
 La rejilla va en la zona UTM del centro de la región o, si la región abarca más de 40°
 de longitud, en EPSG:6933, de igual área (ver
@@ -271,7 +273,7 @@ monitoreo image NDVI --sensor Sentinel-2 --region '{"point": [-3.42, 37.13], "bu
 ```
 
 Tras la línea del mapa sale la del color verdadero, con el rango de su reflectancia (el menor percentil 2 y el mayor
-percentil 98 de las tres bandas):
+percentil 98 de las tres bandas; con `--rgb` sin `--out`, los de `--percentiles`):
 
 ```
 <fichero>: <nombre>, true colour | <ancho> x <alto> pixels of <m> m | <n> images | bands red, green, blue | reflectance <mín> to <máx> (p2-p98)
@@ -285,14 +287,18 @@ nada (ver [Problemas frecuentes](Problemas-frecuentes#datos)).
 ## Animación (timelapse)
 
 Un GIF (o, con ffmpeg, un MP4; sin él, el GIF) de un fotograma por segundo (`--fps`) con un fotograma por año, mes, 16 días o día con imágenes (`--step`), cada uno con su
-fecha, los mismos colores en todos (`--vmin`, `--vmax`; por defecto los del mapa del periodo o, con `--metric sum` o
-`count`, los de la mediana de los fotogramas) y su README (ver [Conceptos](Conceptos#animaciones-timelapses)):
+fecha, sus propios colores (entre los percentiles 1 y 99 de sus valores, `--percentiles`; su rango, en la columna
+`colours` de la tabla de fotogramas) y su README (ver [Conceptos](Conceptos#animaciones-timelapses)). Con
+`--same-colours`, los mismos colores en todos, los del mapa del periodo (con `--metric sum` o `count`, los de la mediana
+de los fotogramas); con `--vmin` y `--vmax`, ese rango en todos:
 
 ```bash
 monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
   --out ndvi.gif
 monitoreo timelapse NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2019-01-01 --end 2024-12-31 \
   --step monthly --fps 2 --out ndsi.mp4
+monitoreo timelapse NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
+  --same-colours --out ndvi_comparable.gif
 ```
 
 ## Figura de un mapa
@@ -301,6 +307,21 @@ Para un informe o un artículo (PNG, PDF o SVG; ver [Conceptos](Conceptos#figura
 
 ```bash
 monitoreo figure NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 --out ndvi.pdf
+```
+
+## Los colores de los mapas
+
+La rampa de colores de `image`, `figure` y `timelapse` se estira entre los percentiles 1 y 99 de los valores del mapa
+en la región (de cada fotograma, en una animación; ver [Conceptos](Conceptos#colores-de-los-mapas)), y la línea que se
+imprime dice el rango y cómo se calculó. `--percentiles BAJO ALTO` da otros, y `--vmin` y `--vmax`, los valores del
+primer y del último color (con uno solo, el otro extremo sale de su percentil); `--same-colours`, una sola rampa para
+todos los fotogramas de `timelapse`:
+
+```bash
+monitoreo figure NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2023-06-01 --end 2023-08-31 \
+  --percentiles 2 98 --out ndvi_p2_p98.png
+monitoreo image SCF --sensor Modis --region '{"wdpa_id": 389011}' --start 2021-10-01 --end 2022-05-31 \
+  --metric mean --vmin 0 --vmax 100 --out scf.tif      # la SCF en toda su escala, de 0 a 100 %
 ```
 
 ## Estadísticas de un mapa por polígono

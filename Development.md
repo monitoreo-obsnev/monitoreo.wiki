@@ -240,14 +240,45 @@ without computing them), and the tools call `services.rgb_map`, `download_rgb` a
 does not publish them yet (`publish._results`). In the QGIS plugin, `maps_work` (`dock.py`) computes the index and its
 true colour with the same options, the true colour on the pixel size of the index; in the assistant, **Layer** asks
 `/api/map/step` with `rgb` (`Assistant.step_map`: `rgb_map` with the arguments of the map, under its key plus `|rgb`;
-the first true colour of a result without `quick`, which computes its percentiles 2 and 98, and the next ones, one at a
-time, with `quick` and its `vmin` and `vmax`), and `report.map_view` draws **Both** as two layers. The Earth Engine app has the same in `gee/core.js`
+each one without `quick`, stretched between the percentiles 2 and 98 of its own reflectance, one at a time), and
+`report.map_view` draws **Both** as two layers. The Earth Engine app has the same in `gee/core.js`
 (`RGB`, `rgbOf`, `checkRgb`, `image(..., rgb)`, `rgbVis`), with the same messages. Tests: `tests/test_rgb.py` (the
 services, without Earth Engine) and the true colour of `tests/test_ee.py` (with it), `tests/test_rgb_tools.py`
 (command line and MCP server), `tests/test_assistant_rgb.py`, `tests/test_rgb_qgis.py` and `qgis/test_rgb_offline.py`
 (QGIS plugin, see [QGIS plugin](#qgis-plugin)), `tests/test_rgb_gee.py` (the app: the same refusals as Python, with
 node, and `monitoreo_app.js` up to date), the `rgb_*` cases of `tests/test_gee.py` (the stretch of the app and of
 Python, with Earth Engine) and, in R, `r/monitoreo/tests/testthat/test-monitoreo.R`.
+
+**Map colours.** Every colour ramp is stretched between the percentiles `maps.STRETCH = (1, 99)` of the values of the
+map over the region ([Concepts](Concepts#map-colours)); the true colour, between those of `maps.RGB_STRETCH = (2, 98)`.
+`maps.check_percentiles(percentiles, default=None)` checks, before Earth Engine, those the user gives (a list or tuple
+of two numbers, or a text such as `'1,99'` or `'2 98'`; 0 ≤ low < high ≤ 100; otherwise, `ValueError`), and every
+service calls it first. `maps.ordered(vmin, vmax, given, what)` refuses with a `ValueError` a single end given that goes
+beyond the other one, that of its percentile (the ramp would be painted the other way round); in the slope, the z and
+the difference, the other end is its symmetric around 0. `download_trend`, `download_comparison` and `download_rgb` also
+take `percentiles`, `vmin` and `vmax`. The reducer is `ee.Reducer.percentile([lo, hi], ['lo', 'hi'])` (`maps._reducer`):
+its outputs are named, `value_lo` and `value_hi` (of the true colour, `red_lo`, `red_hi`...), because those of Earth
+Engine for a percentile with decimals (2.5) are not obvious. `maps.vis_params(..., percentiles=None, describe=False)`
+and `maps.rgb_vis(...)`, with `describe=True`, return the ramp and how it was stretched: `maps.stretch_of(over, (lo,
+hi), vmin_given, vmax_given, catalog=False)` gives `{'method': 'percentiles' | 'given' | 'mixed' | 'catalog' | 'fixed',
+'percentiles': [lo, hi], 'text'}` (`maps.stretch_text`, its text), which is the `stretch` of the results of `map_layer`,
+`map_figure`, `rgb_map`, `trend_map`, `compare_map`, `download_image`, `download_rgb`, `download_comparison` and
+`timelapse`. `report.colours_text` puts it in the facts of the README (*Colours*), `report._how` in the legends of the
+reports, `publish` in those of the viewer (`legend['how']`, with the percentiles `p_low` and `p_high` of each band) and
+`assistant.stretch_text` in those of the page of the assistant. `maps.frame_ranges(images, geom, scale, percentiles)`
+gives the range `(lo, hi)` of each frame or step in a single request (`getInfo`), `(None, None)` if it has no values,
+and `maps.frame_stretch(ranges, percentiles, vmin_given, vmax_given)` says how they were stretched (`per_frame`;
+`catalog` if it fails in all of them, or those without values in `catalog_frames`, from 1): `services.timelapse` uses it
+(except with `same_colours` or with `vmin` and `vmax`; `frames[i]` has its `min` and `max`, and `animation.frames` and
+the GIF, a ramp per frame), and so does `notebook.time_slider`. `trend_map` and `compare_map` make the slope, the z and
+the difference symmetric; the tau, the p_value, the classes, the burn severity and the RBR (`fire.RBR_RANGE`) have fixed
+ranges. In the assistant, the box *Colours* asks `/api/map/range` (`Assistant.set_range`), which makes the map of the
+result again with its `percentiles`, `vmin` and `vmax` and keeps them in it (`item['range']`), and `Assistant.map_call`
+passes them to the maps of its steps. In QGIS, `ColourRange` (the fields of each group) and `restretch` (`dock.py`); in
+the app, `colourRange` and `stretchText` (`gee/ui.js`) and `mo.STRETCH`, `mo.checkPercentiles`, `mo.checkRange`,
+`mo.stretchReducer`, `mo.stretchOf`, `mo.frameRanges` and `mo.frameVis` (`gee/core.js`). Tests: `tests/test_stretch.py`
+(every tool, without Earth Engine), `tests/test_stretch_gee.py` (the app, with node), `tests/test_animation.py`,
+`tests/test_notebook.py`, `tests/test_assistant.py` and `qgis/test_parameters_offline.py`.
 
 Details of the computation, in the code:
 
@@ -288,26 +319,27 @@ not exist. `tests/test_assistant.py` checks it with a test model. The instructio
 guide of sensors and the list of variables of the catalog) are in the same file and are updated with the package.
 
 The page opens in its own window with [pywebview](https://pywebview.flowrl.com) (WebKit on macOS, WebView2 on Windows,
-Qt WebEngine or GTK on Linux): `run` starts the server in a thread and the window in the main one, and closing it stops the
-server (if a computation is running, pywebview asks first: the `closing` event sets `confirm_close`, and
-`WINDOW_TEXTS` translates the question and the macOS menu; the page then does not show **Close the assistant**);
-without pywebview, or if it cannot open it, it uses the browser (`--browser` forces it). The update at startup
+Qt WebEngine or GTK on Linux): `run` starts the server in a thread and the window in the main one, and closing it stops
+the server (if a computation is running, pywebview asks first: the `closing` event sets `confirm_close`, and
+`WINDOW_TEXTS` translates the question and the macOS menu; the page then does not show **Close the assistant**); without
+pywebview, or if it cannot open it, it uses the browser (`--browser` forces it). The update at startup
 (`_update_in_window` in `cli.py`) shows a small window while pip installs and then starts the assistant in another
 process, because pywebview only starts once in each. The maps of the page use [Leaflet](https://leafletjs.com) 1.9.4,
 copied in `ui/vendor/leaflet` (BSD-2 license) so that it works without depending on a CDN, with the Earth Engine tiles
 of `map_layer`, `trend_map` and `compare_map`; the results over regions (`PERIOD_MAP`) also bring the map of the median
-of their period, or of their last year if it is longer (`Assistant.period_map`: `map_layer` with `quick=True`, only the
-tiles, without preview and with the colour ramp of the catalog, because computing the percentiles of the median of
-years of images over a large space is slow or exhausts the memory of Earth Engine; `quick` is hidden from the model
-like the arguments of `HIDDEN`). The maps of each step (`steps.map_steps`, with the windows of `composite.windows` and
-`composite.bins`, the same ones as the series) are made when they are chosen in the page (`/api/map/step`,
-`Assistant.step_map`), with `quick` and the `vmin` and `vmax` of the map of the result. The QGIS plugin offers the same
-steps in the windows of its series and trends (`result_maps` in `dock.py`), but as GeoTIFF (`download_image` and
-`download_trend`), with the ramp of the first map of the result applied in QGIS. If the percentiles fail in any map,
-`maps.vis_params` also uses the ramp of the catalog. The value and the series of a pixel are `region_stats` and
-`time_series` with `{"point": [lon, lat]}`. **Add this view to the report** composes on the server (`report.map_view`,
-with Pillow) the background tiles and the Earth Engine ones of the frame, with the pixel marked and the credits, in a
-PNG that goes inside the report.
+of their period, or of their last year if it is longer (`Assistant.period_map`: `map_layer` with `quick=False` and
+`preview=False`, only the tiles, without preview, with its colours between the percentiles 1 and 99 of its values:
+`Assistant.map_call`; if Earth Engine cannot compute them, the colour ramp of the catalog; `quick` is hidden from the
+model like the arguments of `HIDDEN`). The maps of each step (`steps.map_steps`, with the windows of `composite.windows`
+and `composite.bins`, the same ones as the series) are made when they are chosen in the page (`/api/map/step`,
+`Assistant.step_map`), each one with its own colours (its percentiles 1 and 99) or with the range the user chose for the
+result (`/api/map/range`). The QGIS plugin offers the same steps in the windows of its series and trends (`result_maps`
+in `dock.py`), but as GeoTIFF (`download_image` and `download_trend`), each one with its own ramp or, with **Same
+colours in every map of a series or trends**, with the ramp of the first map of the result applied in QGIS. If the
+percentiles fail in any map, `maps.vis_params` also uses the ramp of the catalog. The value and the series of a pixel
+are `region_stats` and `time_series` with `{"point": [lon, lat]}`. **Add this view to the report** composes on the
+server (`report.map_view`, with Pillow) the background tiles and the Earth Engine ones of the frame, with the pixel
+marked and the credits, in a PNG that goes inside the report.
 
 The installers are in `installer/`: `macos/instalar.sh`, `linux/instalar.sh` and `windows/instalar.bat` (saved with Windows line endings,
 `-text` in `.gitattributes`, and without accents). They install the `environment.yml` of `main` with micromamba in

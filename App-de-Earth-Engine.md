@@ -77,7 +77,9 @@ De arriba abajo:
   cubren la mitad de él o más. El botón **?** junto al título explica qué hace, con ejemplos, y enlaza a
   [Filtrar el área de estudio](Conceptos#filtrar-el-área-de-estudio).
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
-  (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)) y **Add to the map**.
+  (capa: **Index**, **True colour (RGB)** o **Both**; ver [Color verdadero](#color-verdadero)), **Colour range
+  (percentiles)** con **Min** y **Max** (ver [Los colores de los mapas](#los-colores-de-los-mapas)) y **Add to the
+  map**.
 - **Area by class**: **Classes of** (clases de) un mapa de usos del suelo (**Map and year**), de la variable cortada en
   unos valores (**Breaks**, con las opciones de **Map**) o de su tendencia (con las de **Trends**); **Compute the
   areas** da un gráfico de barras, las hectáreas y el % de cada clase, y su CSV; con un mapa de usos del suelo, **Its
@@ -96,11 +98,13 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
   estadística es la clase mayoritaria, en el paquete de Python `region_stats`) ni perfil. Ver
   [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
 
-- **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make
-  the animation**: reproduce los fotogramas en el panel de resultados, con los mismos colores en todos (los del mapa del
-  periodo o, con la métrica **Count**, los de la mediana de los fotogramas, en la leyenda) y la lista de sus fechas, y
-  **Download the GIF** prepara un enlace para descargarlo (sin las fechas escritas: el GIF de las demás herramientas las
-  lleva). Ver [Conceptos](Conceptos#animaciones-timelapses).
+- **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make the
+  animation**: reproduce los fotogramas en el panel de resultados, cada uno con sus propios colores (los percentiles de
+  **Colour range** de sus valores; su rango, junto al deslizador y en la lista de sus fechas) o, con **Same colours in
+  every frame** (los mismos colores en todos los fotogramas), con los mismos en todos (los del mapa del periodo o, con
+  la métrica **Count**, los de la mediana de los fotogramas, en la leyenda), y la lista de sus fechas, y **Download the
+  GIF** prepara un enlace para descargarlo (sin las fechas escritas: el GIF de las demás herramientas las lleva). Ver
+  [Conceptos](Conceptos#animaciones-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
   the year** (una línea por año, para comparar los años: un gráfico por cada polígono, y el año y el día del año en el
   CSV) y **Compute the time series**. Los días de nieve (SCD) salen con una barra por paso y su tabla debajo (región,
@@ -124,7 +128,9 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
   típica / media; ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)); la severidad del RBR y el
   RdNBR da también su desviación típica y su coeficiente de variación.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** de la región y **Trend map** de una parte del
-  año (**Part of the year of the map**) (pendiente de Sen, τ, Z, p-valor, valor inicial o años con datos).
+  año (**Part of the year of the map**) (pendiente de Sen, τ, Z, p-valor, valor inicial o años con datos), con el
+  **Colour range** de **Map**: la pendiente y la Z, simétricas en torno a 0; τ (de −1 a 1) y el p-valor (de 0 a 0,1),
+  con colores fijos.
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** y periodos **Before the fire** y **After the fire**; con **Compute the severity** da el mapa de las clases del USGS
   y la superficie de cada una con el dNBR, el mapa continuo del RBR y sus estadísticas (ver
   [Conceptos](Conceptos#rbr-relativized-burn-ratio)) o, con **RdNBR (Miller & Thode 2007 classes)**, el mapa de las
@@ -166,31 +172,49 @@ la capa).
 
 ### Cortina y fotogramas
 
-Con **Compare with another period**, el resultado de **Add to the map** tiene **Swipe: the two periods side by side**: el
-periodo de referencia a la izquierda y el otro a la derecha, en dos mapas que se mueven juntos, con los mismos colores
-(de los percentiles 5 y 95 de los dos periodos; de uno solo si el otro no tiene píxeles, y los del catálogo si ninguno
-los tiene) y su barra de colores en el mapa de la izquierda. **Back to one map**, **Close** o cualquier otro resultado
-vuelven al mapa de la app, con su leyenda (la de la diferencia). El resultado de **Make the animation** tiene un
-deslizador, **Frame on the map**, que muestra cada fotograma en el mapa, recortado a la región (alrededor se sigue viendo
-el mapa de fondo).
+Con **Compare with another period**, el resultado de **Add to the map** tiene **Swipe: the two periods side by side**:
+el periodo de referencia a la izquierda y el otro a la derecha, en dos mapas que se mueven juntos, con los mismos
+colores (de los percentiles de **Colour range** de los dos periodos, 1 y 99 por defecto; de uno solo si el otro no tiene
+píxeles, y los del catálogo si ninguno los tiene; o **Min** y **Max**, si se dan) y su barra de colores en el mapa de la
+izquierda. **Back to one map**, **Close** o cualquier otro resultado vuelven al mapa de la app, con su leyenda (la de la
+diferencia). El resultado de **Make the animation** tiene un deslizador, **Frame on the map**, que muestra cada
+fotograma en el mapa, recortado a la región (alrededor se sigue viendo el mapa de fondo).
 
 ### Color verdadero
 
 Con **Layer** en **True colour (RGB)** (en español, **Capa** en **Color verdadero (RGB)**), **Add to the map** añade el
-color verdadero de las mismas imágenes y píxeles que el mapa (sensor, periodo, temporada, filtros por píxel y **Only
-the pixels where**), con las mismas **Metric**, **Temporal aggregation** y **Metric between years** (ver
-[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)): una capa cuyo nombre termina en `· True colour (RGB)`,
-con las bandas roja, verde y azul estiradas juntas desde el menor percentil 2 hasta el mayor percentil 98 de las tres
-en la región. La leyenda dice *True colour (red, green, blue): reflectance from* mín. *to* máx. (de 0 a 0,3, con una
-nota, si Earth Engine no puede calcular los percentiles), y **Download GeoTIFF of the true colour (bands red, green,
-blue)** da su GeoTIFF: tres bandas float32 de reflectancia de superficie, NoData -9999. Con **Both** (Ambas), el color
-verdadero va debajo del índice, que lo tapa hasta que apagas el índice o lo haces transparente en el menú **Layers** del
-mapa; la leyenda tiene la barra de colores del índice y, debajo, la línea del color verdadero.
+color verdadero de las mismas imágenes y píxeles que el mapa (sensor, periodo, temporada, filtros por píxel y **Only the
+pixels where**), con las mismas **Metric**, **Temporal aggregation** y **Metric between years** (ver
+[Conceptos](Conceptos#color-verdadero-rgb-de-las-imágenes)): una capa cuyo nombre termina en `· True colour (RGB)`, con
+las bandas roja, verde y azul estiradas juntas desde el menor percentil 2 hasta el mayor percentil 98 de las tres en la
+región (o los percentiles de **Colour range**, si se cambian; no usa **Min** ni **Max**). La leyenda dice *True colour
+(red, green, blue): reflectance from* mín. *to* máx. (de 0 a 0,3, con una nota, si Earth Engine no puede calcular los
+percentiles), y **Download GeoTIFF of the true colour (bands red, green, blue)** da su GeoTIFF: tres bandas float32 de
+reflectancia de superficie, NoData -9999. Con **Both** (Ambas), el color verdadero va debajo del índice, que lo tapa
+hasta que apagas el índice o lo haces transparente en el menú **Layers** del mapa; la leyenda tiene la barra de colores
+del índice y, debajo, la línea del color verdadero.
 
 **Layer** sale en gris, en **Index**, con una nota que dice por qué, en las capas fijas, en las variables sin color
 verdadero (solo lo tienen las de Sentinel-2 y Landsat y la frecuencia de nubes de MODIS), con **Compare with another
 period** marcado (el mapa es la diferencia de los dos periodos) y con las métricas que no dan colores (la desviación
 típica o el recuento, también entre años). El mapa de tendencias y la severidad de un incendio no tienen **Layer**.
+
+### Los colores de los mapas
+
+La rampa de colores de cada mapa (también la comparación, el mapa de tendencias, cada fotograma de la animación y el
+color verdadero) se estira entre los percentiles 1 y 99 de sus propios valores en la región (ver
+[Conceptos](Conceptos#colores-de-los-mapas)). En las opciones de **Map**, **Colour range (percentiles)** (en español,
+**Rango de colores (percentiles)**) da otros dos percentiles, y **Min** y **Max** (opcionales), los valores del primer y
+del último color (con uno solo, el otro extremo sale de su percentil; si pasa del otro extremo, un error lo dice); valen
+también para **Trends** y **Animation** (*Colours: the colour range of Map.*). Por ejemplo, el NDVI del verano entre sus
+percentiles 2 y 98: escribe `2` y `98` en **Colour range** y pulsa **Add to the map**; y una animación con los mismos
+colores en todos los fotogramas: marca **Same colours in every frame** y pulsa **Make the animation**.
+
+Bajo la barra de colores, la leyenda dice cómo se estiró, p. ej. *Colours: p2–p98 of the map over the region.*,
+*Colours: symmetric around 0, up to the largest of |p1| and |p99| of the difference over the region.* o *Colours: range
+given (Min and Max).*; si Earth Engine no puede calcular los percentiles, el rango del catálogo, con una nota. El color
+verdadero mantiene sus percentiles 2 y 98 si no se cambian los de **Colour range**, y no usa **Min** ni **Max**; las
+clases, la severidad de incendios y la τ y el p-valor de una tendencia mantienen sus colores fijos.
 
 ## Datos de Earth Engine por su ID
 
@@ -288,6 +312,9 @@ leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-u
   fichero, como `{"file": ...}` de Python, R o la línea de órdenes, o un país), un valor que una lista no tiene. Si el JSON es de otra versión, lo dice.
 - La app calcula en pantalla: un GeoTIFF o una tabla de las otras herramientas (`download_image`, `download_trend`...)
   se aplica como su mapa (`map_layer`, `trend_map`...), y la lista lo dice.
+- Los colores van también en el JSON: `percentiles`, `vmin` y `vmax` de **Colour range** en el mapa, el color verdadero,
+  la comparación, el mapa de tendencias y la animación (con `same_colours`, **Same colours in every frame**), que
+  **Apply parameters** pone en sus casillas ([Los colores de los mapas](#los-colores-de-los-mapas)).
 
 ## Límites
 

@@ -74,7 +74,8 @@ From top to bottom:
   The **?** button beside the title explains what it does, with examples, and links to
   [Filtering the study area](Concepts#filtering-the-study-area).
 - **Map**: **Metric**, **Temporal aggregation** (**Whole period**, **Each year, then between years**...), **Layer**
-  (**Index**, **True colour (RGB)** or **Both**: see [True colour](#true-colour)) and **Add to the map**.
+  (**Index**, **True colour (RGB)** or **Both**: see [True colour](#true-colour)), **Colour range (percentiles)** with
+  **Min** and **Max** (see [The colours of the maps](#the-colours-of-the-maps)) and **Add to the map**.
 - **Area by class**: **Classes of** a land cover map (**Map and year**), of the variable cut at some values (**Breaks**,
   with the options of **Map**) or of its trend (with the options of **Trends**); **Compute the areas** gives a bar
   chart, the hectares and % of each class, and its CSV; with a land cover map, **Its changes to** another year (two
@@ -92,11 +93,13 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   class, in the Python package `region_stats`) nor a profile. See
   [Concepts](Concepts#gradients-elevation-bands-and-profiles).
 
-- **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and
-  **Make the animation**: it plays the frames in the panel of results, with the same colours in every frame (those of
-  the map of the period or, with the metric **Count**, of the median of the frames, in the legend) and the list of
-  their dates, and **Download the GIF** prepares a link to it (without the dates written on it: the GIF of the other
-  tools has them). See [Concepts](Concepts#animations-timelapses).
+- **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and **Make
+  the animation**: it plays the frames in the panel of results, each one with its own colours (the percentiles of
+  **Colour range** of its values; its range, next to the slider and in the list of their dates) or, with **Same colours
+  in every frame**, with the same colours in every frame (those of the map of the period or, with the metric **Count**,
+  of the median of the frames, in the legend), and the list of their dates, and **Download the GIF** prepares a link to
+  it (without the dates written on it: the GIF of the other tools has them). See
+  [Concepts](Concepts#animations-timelapses).
 - **Time series**: **Step**, **Metric of each step**, **Statistic of the region**, **A line per year, over the days of
   the year** (to compare the years: a chart for each polygon, and the year and the day of the year in the CSV) and
   **Compute the time series**. The snow cover days (SCD) come with a bar per step and their table under it (region,
@@ -120,7 +123,8 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   deviation / mean; see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)); the burn severity of
   the RBR and the RdNBR also gives their standard deviation and coefficient of variation.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** of the region and **Trend map** of a part of the year (**Part of the year of the map**; Sen's
-  slope, τ, Z, p-value, initial value or years with data).
+  slope, τ, Z, p-value, initial value or years with data), with the **Colour range** of **Map**: the slope and Z,
+  symmetric around 0; τ (−1 to 1) and the p-value (0 to 0.1), with fixed colours.
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** and periods **Before the fire** and **After the fire**; **Compute the severity** gives the map of the USGS classes
   and the area of each one with the dNBR, the continuous map of the RBR and its statistics (see
   [Concepts](Concepts#rbr-relativized-burn-ratio)), or, with **RdNBR (Miller & Thode 2007 classes)**, the map of the
@@ -163,11 +167,12 @@ layer).
 ### Swipe and frames
 
 With **Compare with another period**, the result of **Add to the map** has **Swipe: the two periods side by side**: the
-reference period on the left and the other one on the right, in two maps that move together, with the same colours
-(from the percentiles 5 and 95 of both periods; of only one if the other has no pixels, and those of the catalog if
-neither has them) and their colour bar on the left map. **Back to one map**, **Close** or any other result return to
-the map of the app, with its legend (that of the difference). The result of **Make the animation** has a slider,
-**Frame on the map**, that shows each frame on the map, cut to the region (the base map around it stays visible).
+reference period on the left and the other one on the right, in two maps that move together, with the same colours (from
+the percentiles of **Colour range** of both periods, 1 and 99 by default; of only one if the other has no pixels, and
+those of the catalog if neither has them; or **Min** and **Max**, if given) and their colour bar on the left map. **Back
+to one map**, **Close** or any other result return to the map of the app, with its legend (that of the difference). The
+result of **Make the animation** has a slider, **Frame on the map**, that shows each frame on the map, cut to the region
+(the base map around it stays visible).
 
 ### True colour
 
@@ -175,7 +180,8 @@ With **Layer** at **True colour (RGB)**, **Add to the map** adds the true colour
 map (sensor, period, season, pixel filters and **Only the pixels where**), with the same **Metric**, **Temporal
 aggregation** and **Metric between years** (see [Concepts](Concepts#true-colour-rgb-of-the-images)): a layer whose
 name ends in `· True colour (RGB)`, with the bands red, green and blue stretched together from the lowest percentile 2
-to the highest percentile 98 of the three over the region. The legend reads *True colour (red, green, blue):
+to the highest percentile 98 of the three over the region (or the percentiles of **Colour range**, if changed; it
+takes no **Min** nor **Max**). The legend reads *True colour (red, green, blue):
 reflectance from* min *to* max (from 0 to 0.3, with a note, if Earth Engine cannot compute the percentiles), and
 **Download GeoTIFF of the true colour (bands red, green, blue)** gives its GeoTIFF: three float32 bands of surface
 reflectance, NoData -9999. With **Both**, the true colour goes under the index, which hides it until you switch the
@@ -186,6 +192,23 @@ below, the line of the true colour.
 colour (only those of Sentinel-2 and Landsat and the cloud frequency of MODIS have it), with **Compare with another
 period** checked (the map is the difference of the two periods) and with the metrics that give no colours (the
 standard deviation or the count, also between years). The trend map and the burn severity have no **Layer**.
+
+### The colours of the maps
+
+The colour ramp of every map (also the comparison, the trend map, each frame of the animation and the true colour) is
+stretched between the percentiles 1 and 99 of its own values over the region (see [Concepts](Concepts#map-colours)). In
+the options of **Map**, **Colour range (percentiles)** gives two other percentiles, and **Min** and **Max** (optional),
+the values of the first and of the last colour (with only one of them, the other end comes from its percentile; if it
+goes beyond the other end, an error says so); they also hold for **Trends** and **Animation** (*Colours: the colour
+range of Map.*). For example, the NDVI of the summer between its percentiles 2 and 98: write `2` and `98` in **Colour
+range** and click **Add to the map**; and an animation with the same colours in every frame: check **Same colours in
+every frame** and click **Make the animation**.
+
+Under the colour bar, the legend says how it was stretched, e.g. *Colours: p2–p98 of the map over the region.*,
+*Colours: symmetric around 0, up to the largest of |p1| and |p99| of the difference over the region.* or *Colours:
+range given (Min and Max).*; if Earth Engine cannot compute the percentiles, the range of the catalog, with a note. The
+true colour keeps its percentiles 2 and 98 unless those of **Colour range** are changed, and takes no **Min** nor
+**Max**; the classes, the burn severity and the τ and p-value of a trend keep their fixed colours.
 
 ## Earth Engine data by its ID
 
@@ -279,6 +302,9 @@ JSON that every tool of MonitorEO reads ([Concepts](Concepts#parameters-of-an-an
   `{"file": ...}` of Python, R or the command line, or a country), a value that a list does not have. A JSON saved by another version says so.
 - The app computes on the screen: a GeoTIFF or a table of the other tools (`download_image`, `download_trend`...) is
   applied as its map (`map_layer`, `trend_map`...), and the list says so.
+- The colours go in the JSON too: `percentiles`, `vmin` and `vmax` of **Colour range** in the map, the true colour, the
+  comparison, the trend map and the animation (with `same_colours`, **Same colours in every frame**), which **Apply
+  parameters** puts in their boxes ([The colours of the maps](#the-colours-of-the-maps)).
 
 ## Limits
 

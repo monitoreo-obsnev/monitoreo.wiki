@@ -229,6 +229,22 @@ b <- mo_map_layer(mo_country("ESP"), "BIOME", "RESOLVE")
 b$classes                                      # value, label (code and name) and color of each class
 ```
 
+#### The colours of the maps
+
+The colour ramp is stretched between the percentiles 1 and 99 of the values of the map over the region, and `stretch`
+says how (its `text` goes to the legends and the README; see [Concepts](Concepts#map-colours)). `percentiles` gives
+others (two numbers, 0 ≤ low < high ≤ 100), and `vmin` and `vmax`, the values of the first and of the last colour (with
+only one of them, the other end comes from its percentile). `mo_map_layer()`, `mo_map_figure()`, `mo_image()`,
+`mo_trend_map()`, `mo_compare_map()`, `mo_download_image()`, `mo_download_trend()`, `mo_download_comparison()`,
+`mo_timelapse()` (also `same_colours`), `mo_rgb_map()` and `mo_download_rgb()` (`c(2, 98)` by default) take them:
+
+```r
+layer <- mo_map_layer(sn, "NDVI", "Sentinel-2", "2023-06-01", "2023-08-31", percentiles = c(2, 98))
+layer$stretch$text   # "stretched between the percentiles 2 and 98 of the values of the map over the region"
+# the snow cover frequency on its whole scale, 0 to 100 %
+mo_map_layer(sn, "SCF", "Modis", "2021-10-01", "2022-05-31", metric = "mean", vmin = 0, vmax = 100)
+```
+
 With rgee, the Earth Engine image and its colour ramp:
 
 ```r
@@ -297,11 +313,15 @@ the others give an error before computing anything.
 
 ```r
 a <- mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi.gif")
-a$frames[[1]]  # date, end, label and images of the first frame
+a$frames[[1]]  # date, end, label, images, min and max (its colour range) of the first frame
+# the same colours in every frame
+mo_timelapse(mo_wdpa(389011), "NDVI", "Modis", "2001-01-01", "2024-12-31", "ndvi_comparable.gif", same_colours = TRUE)
 ```
 
-A frame per year (`step = "monthly"`, `"16-day"` or `"daily"` for the others), with its date and the same colours in
-every frame (see [Concepts](Concepts#animations-timelapses)); a path ending in `.mp4` also writes a video (with ffmpeg).
+A frame per year (`step = "monthly"`, `"16-day"` or `"daily"` for the others), with its date and its own colours
+(between the percentiles 1 and 99 of its values, `percentiles`); with `same_colours = TRUE` (or `vmin` and `vmax`), the
+same in every frame, those of the map of the whole period (see [Concepts](Concepts#animations-timelapses)); a path
+ending in `.mp4` also writes a video (with ffmpeg).
 
 ### Area by class
 

@@ -29,14 +29,19 @@ enviar.
 - La zona (con su enlace a la WDPA), su superficie, las variables, los periodos, los análisis, la fecha, la autoría y
   la serie a la que pertenece.
 - La respuesta breve y el resultado.
-- **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»), con su **Opacity**: se elige la capa del GeoTIFF en **Layer** (p. ej. la
-  pendiente, el p-valor o los años con datos de una tendencia), y en las tendencias, los píxeles sin tendencia
-  significativa se pueden ver en gris («Gray where the trend is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del
-  GeoTIFF con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón. El
-  GeoTIFF de una capa categórica (las ecorregiones o los biomas, `ECOREGION` y `BIOME` de `download_image`) se pinta
-  con el color de cada clase y su leyenda tiene las clases del mapa, con su código y su nombre, como la severidad de un
-  incendio; al pulsar un píxel sale su clase (ver
-  [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)).
+- **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»), con su
+  **Opacity**: se elige la capa del GeoTIFF en **Layer** (p. ej. la pendiente, el p-valor o los años con datos de una
+  tendencia), y en las tendencias, los píxeles sin tendencia significativa se pueden ver en gris («Gray where the trend
+  is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del GeoTIFF
+  con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón. El GeoTIFF de una
+  capa categórica (las ecorregiones o los biomas, `ECOREGION` y `BIOME` de `download_image`) se pinta con el color de
+  cada clase y su leyenda tiene las clases del mapa, con su código y su nombre, como la severidad de un incendio; al
+  pulsar un píxel sale su clase (ver [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)). Los colores de la
+  capa del resultado son los suyos (sus percentiles 1 y 99, u otros con `percentiles`, o `vmin` y `vmax`), y los de las
+  demás capas continuas se estiran entre los percentiles 1 y 99 de sus valores (simétricos en torno a 0 la pendiente, la
+  z y la diferencia; fijos la τ, de −1 a 1, el p-valor, de 0 a 0,1, y las clases); bajo la barra de colores, la leyenda
+  dice cómo (*Colours: stretched between the percentiles 1 and 99 of ...*; ver
+  [Conceptos](Conceptos#colores-de-los-mapas)).
 - **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
   su %; de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
   «Sierra Nevada (2)»); para los cambios de un mapa de usos del suelo, su diagrama de Sankey (el de la primera región,
@@ -50,12 +55,14 @@ enviar.
   su nombre.
 - **Una figura por cada figura de un mapa** (`map_figure`, o `map_layer` con `figure` del servidor MCP y del
   asistente), con su fichero (PNG, PDF o SVG) para descargar.
-- **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores y
-  créditos escritos en cada fotograma, y su vídeo MP4 para descargar si se hizo (si se borró o se movió, la animación
-  se publica sin él).
-- **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la izquierda
-  de una línea que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha de una
-  comparación, con los mismos colores.
+- **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores (la de
+  cada fotograma, o la misma en todos con `same_colours`) y créditos escritos en cada fotograma, y su vídeo MP4 para
+  descargar si se hizo (si se borró o se movió, la animación se publica sin él).
+- **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la
+  izquierda de una línea que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha
+  de una comparación, con los mismos colores (del menor de sus percentiles 1 al mayor de sus percentiles 99, o de los
+  elegidos para el mapa; su leyenda lo dice: *stretched between the lowest percentile 1 and the highest percentile 99 of
+  the two periods*).
 - **Un gráfico con una línea por año** para una serie temporal publicada con `doy: true` (`time_series` con `doy`): el
   valor a lo largo de los días del año, de enero a diciembre, una línea por año natural desde el más antiguo (claro)
   hasta el más reciente (oscuro, más gruesa), con un selector de la región cuando hay varias (ver

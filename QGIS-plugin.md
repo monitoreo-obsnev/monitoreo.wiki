@@ -167,7 +167,8 @@ more ([Concepts](Concepts#land-cover-mask)).
 In the **Map** group: **Metric** `Median`, **Temporal aggregation** `Whole period` and **Add the layer to the map**.
 
 When it finishes (about a minute) a layer appears with the median NDVI of each pixel, with the MonitorEO color ramp
-(stretched between the 5th and 95th percentiles), and the map is centered on the region. It is a temporary GeoTIFF with
+(stretched between the percentiles 1 and 99 of its values: see [The colours of the maps](#the-colours-of-the-maps)),
+and the map is centered on the region. It is a temporary GeoTIFF with
 the values: activate **Identify Features** and click on the map to see the NDVI of a pixel (here, 0.65).
 
 ![QGIS with the median Sentinel-2 NDVI of summer 2023 in Sierra Nevada National Park and the value of a pixel in the Identify Results panel](images/qgis_mapa.png)
@@ -198,7 +199,8 @@ the values: activate **Identify Features** and click on the map to see the NDVI 
 colour (RGB)** or **Both**. The true colour is a temporary GeoTIFF with the bands red, green and blue: the surface
 reflectance of the same images (sensor, period, season and pixel filters) and of the same pixels (also those of **Only
 the pixels where**), with the same **Metric**, **Temporal aggregation** and **Metric between years**, the three bands
-stretched together between their percentiles 2 and 98 (see [Concepts](Concepts#true-colour-rgb-of-the-images)). With
+stretched together between their percentiles 2 and 98 (or those of **Colour range**, if changed; see
+[Concepts](Concepts#true-colour-rgb-of-the-images)). With
 `Minimum` or `Maximum`, they are the colours of the image where the variable is lowest or highest on each pixel. It
 helps to read the map of an index: whether a fall of the NBR is a burned area, bare soil, snow, water or clouds left by
 the filters. Its layer has the name of the map followed by `, true colour`; its abstract (the tooltip in the
@@ -210,6 +212,32 @@ the same grid: switch the index off, or lower its opacity, to see what is under 
 ecoregions and biomes), the variables without true colour (the NDVI and EVI of MODIS, the climate...: only those of
 Sentinel-2 and Landsat and the cloud frequency of MODIS have it) and with **Compare with** checked (the map is then the difference of two
 periods). If only the true colour fails with **Both**, a warning says so and the index is added anyway.
+
+#### The colours of the maps
+
+The colour ramp of every map is stretched between the percentiles 1 and 99 of its own values over the region (see
+[Concepts](Concepts#map-colours)). **Colour range**, in the groups **Map**, **Trends (Mann-Kendall and Sen)** and
+**Animation (timelapse)**, changes it: the two percentiles (low and high, with up to two decimals; e.g. 2 and 98, or 5
+and 95 for more contrast, 0 and 100 for the whole range) and, optional, **min** and **max**, the values of the first and
+of the last colour in the unit of the map (with only one of them, the other end comes from its percentile; if it goes
+beyond the other end, an error says so: see [Troubleshooting](Troubleshooting#data)). The legend of the layer and its
+metadata (**Layer Properties → Information**) say the range and how it was stretched, e.g. *colours from 0.12 to 0.85
+(stretched between the percentiles 2 and 98 of ...)*.
+
+- With **Compare with**, the difference and, in **Trends**, Sen's slope are painted symmetric around 0, up to the
+  largest of their two percentiles in absolute value (with only one end given, the other is its symmetric); the τ and
+  the p-value keep their fixed scales.
+- With **Layer** `True colour (RGB)` alone, the percentiles (if changed; otherwise 2 and 98) and the min and max are
+  those of the reflectance of the three bands; with **Both**, **Colour range** is that of the index, and the true colour
+  keeps its percentiles 2 and 98.
+- **Same colours in every map of a series or trends (those of its first map)**, in the group **Map**: unchecked (by
+  default), each map that **Add to the map** adds from the window of a series or of some trends has its own colours;
+  checked, all of them those of the first one, so that they can be compared.
+- The categorical layers (land cover, `ECOREGION`, `BIOME`) keep the colour of each class, and the burn severity its
+  classes and the fixed range of the RBR.
+
+For example, the NDVI of the summer between its percentiles 2 and 98: write `2` and `98` in **Colour range** of the
+group **Map** and click **Add the layer to the map**.
 
 **Figure (print layout)…**, beside **Add the layer to the map**, makes a print layout of the map of the canvas for a
 report or a paper: the map with a grid of coordinates, the legend, a scale bar, a north arrow, the title and the credits
@@ -234,15 +262,17 @@ per polygon.
 **The map of each date**: in the window of the series, **Map of** offers the map of the whole period and that of each
 date of the series: each month, year or 16-day block according to the **Step** (with the daily step, each month; only
 those with images of the data: none before the first image or after today), with the **Metric of each step**. Choose one
-and click **Add to the map**. It arrives as a GeoTIFF with values, in a layer group with the name of the series, and all
-the maps of the series are painted with the colors of the first one so that they can be compared. Those of each date
+and click **Add to the map**. It arrives as a GeoTIFF with values, in a layer group with the name of the series, with
+its own colours (the percentiles of **Colour range** of the group **Map**) or, with **Same colours in every map of a
+series or trends** checked, with those of the first one, so that they can be compared. Those of each date
 carry their days in the QGIS **Temporal Controller**: with several dates added, the controller shows them one after
 another, like an animation.
 
 If the variable has a true colour, the row reads **Map of** [date] **Layer** [**Index** | **True colour (RGB)** |
 **Both**] **Add to the map**, as in [4. Add the map](#4-add-the-map). The true colour of a date goes into the same
 group, under its index (e.g. *NDVI Sentinel-2 · Jun 2021 · true colour*), with the same days in the Temporal
-Controller, and all the true colours of the series are stretched as the first one, so that its dates can be compared.
+Controller; with **Same colours in every map of a series or trends** checked, all the true colours of the series are
+stretched as the first one, so that its dates can be compared.
 The windows of the trends, comparisons and burn severities have no **Layer**.
 
 With **Chart: a line per year, over the days of the year** checked (and a step shorter than a year), the window of the
@@ -288,13 +318,15 @@ In the example, the EVI rises in almost every month, but only significantly in A
 
 **Trend map**: choose the **Part of the year of the map** (a month, a 16-day block or the year), check if you want
 **only pixels with a significant trend (p < 0.05)** and click **Trend map**. A GeoTIFF is added with six bands per
-pixel: Sen's slope (the one that is painted, from red, decrease, to green, increase), τ, Z, p-value, initial value and
-number of years. **Identify Features** gives all six.
+pixel: Sen's slope (the one that is painted, from red, decrease, to green, increase, symmetric around 0 up to the
+largest of its percentiles of **Colour range** in absolute value), τ, Z, p-value, initial value and number of years.
+**Identify Features** gives all six.
 
 Also from the trends window: **Map of** offers the annual trend (that of the values of each year) and, with **Parts of
 the year** `Months` or `16 days`, that of each month or block. Check **Significant pixels only (p < 0.05)** if you want
-and click **Add to the map**: the same six-band GeoTIFF is added, in a group with the name of the trends and with the
-colors of its first map, to compare the months with each other.
+and click **Add to the map**: the same six-band GeoTIFF is added, in a group with the name of the trends and with its
+own colours (those of **Colour range** of the group **Trends**) or, with **Same colours in every map of a series or
+trends** checked, with those of its first map, to compare the months with each other.
 
 How they are computed and how to read them: [Concepts](Concepts#seasonal-trends-mann-kendall-and-sen).
 
@@ -394,13 +426,15 @@ each zone, and has no profile along a line. See [Concepts](Concepts#gradients-el
 ### 12. Animation (timelapse)
 
 The group **Animation (timelapse)** makes a GIF of the variable over the region and the period, with **A frame per**
-year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second, 1 by default): **Make the
-animation** opens a window that plays it, with the date, the first day and the images of each frame, and **Save GIF…**
-saves it with its README. Every frame has the same colours (those of the map of the whole period) and its date, title,
-colour ramp and credits written on it; the pixels without data in a frame are light grey. It takes some minutes (Earth
-Engine computes each frame), at most 120 frames. The fixed layers (elevation, slope, TWI, WorldClim, ecoregions and
-biomes) have no animation. See
-[Concepts](Concepts#animations-timelapses).
+year, month, 16 days or day with images, the **Metric of each frame** and its **Speed** (frames per second, 1 by
+default): **Make the animation** opens a window that plays it, with the date, the first day and the images of each
+frame, and **Save GIF…** saves it with its README. Each frame has its own colours, between the percentiles of **Colour
+range** (1 and 99 by default) of its values, and the table of the window gives its range (**Colours from**, **Colours
+to**); with **Same colours in every frame** checked (or with **min** and **max**), every frame has the same ones, those
+of the map of the whole period (with the sum and the count, those of the median of the frames), so that they can be
+compared. On each one are written its date, title, colour ramp and credits; the pixels without data in a frame are light
+grey. It takes some minutes (Earth Engine computes each frame), at most 120 frames. The fixed layers (elevation, slope,
+TWI, WorldClim, ecoregions and biomes) have no animation. See [Concepts](Concepts#animations-timelapses).
 ## Parameters of an analysis
 
 The parameters of each analysis can be saved and applied again, in the JSON that every tool of MonitorEO reads

@@ -34,7 +34,12 @@ analysis and year of the data, and searched by text. The filters stay in the add
   original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel. The GeoTIFF of a
   categorical layer (the ecoregions or the biomes, `ECOREGION` and `BIOME` of `download_image`) is drawn with the
   colour of each class and its legend has the classes of the map, with their code and name, as the burn severity; a
-  click on a pixel gives its class (see [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
+  click on a pixel gives its class (see [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)). The colours of
+  the layer of the result are its own (its percentiles 1 and 99, or others with `percentiles`, or `vmin` and `vmax`),
+  and those of the other continuous layers are stretched between the percentiles 1 and 99 of their values (symmetric
+  around 0 the slope, the z and the difference; fixed the τ, −1 to 1, the p-value, 0 to 0.1, and the classes); under
+  the colour bar, the legend says how (*Colours: stretched between the percentiles 1 and 99 of ...*; see
+  [Concepts](Concepts#map-colours)).
 - **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; of a region
   with several features, one at a time, chosen in **Region** (those with the same name numbered: “Sierra Nevada (2)”);
   for the changes of a land cover map, its Sankey diagram (of the first region, shown with its table) and the table of
@@ -47,12 +52,14 @@ analysis and year of the data, and searched by text. The filters stay in the add
   (`region_stats` of `ECOREGION` or `BIOME`) give its majority class (**Majority class**), with its code and name.
 - **One figure per figure of a map** (`map_figure`, or `map_layer` with `figure` of the MCP server and the assistant),
   with its file (PNG, PDF or SVG) to download.
-- **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp and credits written
-  on each frame, and its MP4 video to download if it was made (if it was deleted or moved, the animation is published
-  without it).
-- **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the
-  left of a line that you move with **Line**, e.g. the reference period on the left and the other one on the right of a
-  comparison, with the same colours.
+- **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp (that of each frame,
+  or the same in every frame with `same_colours`) and credits written on each frame, and its MP4 video to download if it
+  was made (if it was deleted or moved, the animation is published without it).
+- **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the left
+  of a line that you move with **Line**, e.g. the reference period on the left and the other one on the right of a
+  comparison, with the same colours (from the lowest of their percentiles 1 to the highest of their percentiles 99, or
+  of those chosen for the map; its legend says so: *stretched between the lowest percentile 1 and the highest percentile
+  99 of the two periods*).
 - **One chart with a line per year** for a time series published with `doy: true` (`time_series` with `doy`): the
   value over the days of the year, from January to December, one line per calendar year from the oldest (light) to the
   newest (dark, thicker), with a selector of the region when there are several (see
