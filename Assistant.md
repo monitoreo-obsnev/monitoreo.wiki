@@ -10,8 +10,10 @@ install and no account or key; or, if you prefer, with an open model that runs o
 starts the computation, shows the Earth Engine maps (click on a pixel to see its value and its time series) and
 gathers the results into a report to print or save as PDF.
 
-You can write in English or in Spanish: the assistant answers in the language of each question (a Spanish question gets
-a Spanish answer). The examples in this page are in English; they work the same in Spanish.
+The texts of the window can be in English or in Spanish: choose it in the list of language at the top right
+(**English** / **Español**), which is remembered for the next time (by default, the language of your browser). You can
+write in English or in Spanish: the assistant answers in the language of each question (a Spanish question gets a
+Spanish answer). The titles of the results, their tables and the reports stay in English. The examples in this page are in English; they work the same in Spanish.
 
 **The assistant does not interpret the results.** The figures, charts and maps go straight to your screen and to the
 report. The model only receives an acknowledgement ("computed and shown"), without the values, so it cannot describe
