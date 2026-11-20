@@ -49,13 +49,11 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   MonitorEO, to Anthropic (or to Google, if Gemini answers), under the terms above; with a model on your computer, it
   does not leave it. Do not upload confidential documents if you use the cloud model.
 
-The window reminds you in its header, with the project and the model it uses. Below, a bar tells you which part of your
-Earth Engine computing EECUs of this month you have spent (with the shared account, your **research EECUs**: 25 EECU-h a
-month, for research only) and **Check** asks the question again; if you have less than 10 % left, the assistant says so
-in the conversation (each warning once a day), and when they run out you have to switch to your own account. With your
-own project, the bar measures the larger of what Earth Engine counts for its monthly quota and what the completed
-computations spent, against the limit that Earth Engine has for it; the level in Settings is only used when Cloud
-Monitoring does not have that quota (see [Concepts](Concepts#eecus-spent-this-month)).
+The window reminds you in its header, with the project and the model it uses. With the shared account you have your
+Earth Engine computing **research EECUs** (25 EECU-h a month, for research only); when they run out you have to switch
+to your own account (the error says so). When Earth Engine puts the project in restricted mode, the assistant warns of
+it in the conversation. The assistant does not show the EECUs spent: its count was not that of
+Earth Engine (see [Concepts](Concepts#eecus-and-research-eecus)).
 
 ## Installation
 
@@ -129,8 +127,14 @@ The installer does everything, with no administrator rights and no need to know 
    - **Earth Engine account**: if you do nothing, the assistant computes with the shared account of MonitorEO. To
      compute with your own (and export to Google Drive), click **Use my Google account**, which opens the browser to
      sign in as `earthengine authenticate` does (once per computer; it also works for QGIS, Python, R and the MCP), and
-     type in **Your project (optional)** the one of your account registered in Earth Engine (the one you see at the top right of
-     the Code Editor), then **Save**. To go back to the shared account, leave the project empty and click **Save**.
+     choose in the list **Your project (optional)** the one of your account registered in Earth Engine: the list has the projects
+     found, **The shared account of MonitorEO (no project)** and **Another project… (write it)**, to type one (the one
+     you see at the top right of the Code Editor) and **Save**; **Look again** looks for them again. Google does not
+     let MonitorEO list all your projects, so it gives those it finds (that of `earthengine set_project`, those of the
+     Google Cloud CLI, the `ee-<user>` project that the Earth Engine registration creates, those of BigQuery and, when
+     one of them has the Resource Manager API enabled, all of them), each one checked in Earth Engine without
+     computing: if yours is missing, write it ([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
+     To go back to the shared account, choose **The shared account of MonitorEO (no project)**.
      With your account, **Change account** signs in with another one and **Log out** signs your Google account out of
      Earth Engine on this computer (it revokes its permission and deletes its credentials, also for QGIS, Python, R,
      the command line and `earthengine`): the assistant goes back to the shared account.

@@ -47,13 +47,11 @@ pensado:
   Anthropic (o a Google, si responde Gemini), con las condiciones de arriba; con un modelo de tu ordenador, no sale de
   él. No subas documentos confidenciales si usas el modelo de la nube.
 
-La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Debajo, una barra dice qué parte de tus
-EECU de cálculo de Earth Engine de este mes has gastado (con la cuenta compartida, tus **research EECUs**: 25 EECU-h al
-mes, solo para investigación) y **Check** (Consultar) la pregunta otra vez; si te queda menos del 10 %, el asistente lo avisa
-en la conversación (cada aviso, una vez al día), y cuando se acaban hay que pasar a tu cuenta. Con tu proyecto, la
-barra mide lo mayor entre lo que cuenta Earth Engine para su cuota mensual y lo que han gastado los cálculos
-completados, frente al límite que Earth Engine tiene para él; el nivel de **Settings** solo se usa cuando Cloud
-Monitoring no tiene esa cuota (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
+La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Con la cuenta compartida tienes tus
+**research EECUs** de cálculo de Earth Engine (25 EECU-h al mes, solo para investigación); cuando se acaban, hay que
+pasar a tu cuenta (el error lo dice). Cuando Earth Engine pone el proyecto en modo restringido, el asistente lo avisa en
+la conversación. El asistente no muestra los EECU gastados: su cuenta no era la de Earth Engine
+(ver [Conceptos](Conceptos#eecu-y-research-eecus)).
 
 ## Instalación
 
@@ -132,9 +130,15 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
    - **Earth Engine account**: sin hacer nada, el asistente calcula con la cuenta compartida de MonitorEO. Para
      calcular con la tuya (y exportar a Google Drive), pulsa **Use my Google account**, que abre el navegador
      para iniciar sesión como `earthengine authenticate` (una vez por ordenador; vale también para QGIS, Python, R y
-     el MCP), y escribe en **Your project (optional)** el de tu cuenta registrado en Earth Engine (el que ves arriba a la derecha
-     en el Code Editor), con **Save**. Para volver a la cuenta compartida, deja el proyecto vacío y pulsa
-     **Save**. Con tu cuenta, **Change account** inicia sesión con otra y **Log out** cierra la sesión de tu cuenta
+     el MCP), y elige en la lista **Your project (optional)** el de tu cuenta registrado en Earth Engine: la lista tiene los
+     proyectos que encuentra, **The shared account of MonitorEO (no project)** y **Another project… (write it)**, para
+     escribir uno (el que ves arriba a la derecha en el Code Editor) con **Save**; **Look again** los busca otra vez.
+     Google no deja que MonitorEO liste todos tus proyectos, así que da los que encuentra (el de `earthengine
+     set_project`, los de la CLI de Google Cloud, el `ee-<usuario>` que crea el registro de Earth Engine, los de
+     BigQuery y, si uno de ellos tiene activada la API Resource Manager, todos), cada uno comprobado en Earth Engine
+     sin calcular: si no está el tuyo, escríbelo ([Cuenta de Earth Engine](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo)).
+     Para volver a la cuenta compartida, elige **The shared account of MonitorEO (no project)**.
+     Con tu cuenta, **Change account** inicia sesión con otra y **Log out** cierra la sesión de tu cuenta
      de Google en Earth Engine en este ordenador (revoca su permiso y borra sus credenciales, también para QGIS,
      Python, R, la línea de comandos y `earthengine`): el asistente vuelve a la cuenta compartida.
    - **Language model**: no hay que hacer nada. Por defecto es **The model of MonitorEO, in the cloud: nothing to

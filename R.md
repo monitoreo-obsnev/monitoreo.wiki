@@ -38,14 +38,22 @@ son reales y usan el Parque Nacional de Sierra Nevada (ID de WDPA 389011).
 library(monitoreo)
 mo_init()                        # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
 # mo_init("mi-proyecto-ee")      # o tu cuenta y tu proyecto (o mo_init() con EE_PROJECT); mo_init(""): la compartida
-mo_eecu()                       # tus EECU de este mes; con tu proyecto, frente a la cuota que cuenta Earth Engine
+p <- mo_projects()               # tus proyectos de Google Cloud registrados en Earth Engine (tras earthengine authenticate)
+# mo_init(p$project[1])
 ```
 
-Con la cuenta compartida son tus **research EECUs** (25 EECU-h al mes, solo para investigación): si te queda menos del
-10 %, `mo_init()` y las funciones que calculan dan un `warning()` (una vez por aviso y día) que pide pasar a tu cuenta,
-y cuando se acaban la cuenta compartida no calcula hasta el mes siguiente ([Conceptos](Conceptos#eecu-gastados-este-mes)).
-Con tu proyecto, el límite es el que Earth Engine tiene para él, y `mo_eecu("Contributor")` (su nivel) solo cuenta
-cuando Cloud Monitoring no tiene esa cuota ([Conceptos](Conceptos#dos-cuentas)).
+Con la cuenta compartida tienes tus **research EECUs** (25 EECU-h al mes, solo para investigación): cuando se acaban,
+la cuenta compartida no calcula hasta el mes siguiente, y el error lo dice
+([Conceptos](Conceptos#eecu-y-research-eecus)). MonitorEO no muestra los EECU gastados. Cuando Earth Engine pone el
+proyecto en modo restringido, `mo_init()` y las funciones que calculan dan un `warning()`.
+
+`mo_projects(project = NULL)` da un data.frame con tus proyectos de Google Cloud registrados en Earth Engine (`project`,
+`name`, `registration`: `"noncommercial"` o `"commercial"`), con los atributos `account` (tu cuenta) y `register`
+(dónde registrar uno); `project`, otro que comprobar. No necesita `mo_init()`. Google no deja listar todos tus
+proyectos, así que da los que encuentra (el de `EE_PROJECT` o `earthengine set_project`, los de la CLI de Google Cloud,
+el `ee-<usuario>` que crea el registro de Earth Engine, los de BigQuery y, si uno de ellos tiene activada la API
+Resource Manager, todos), cada uno comprobado en Earth Engine sin calcular: si no está el tuyo, dalo igualmente
+([Cuenta de Earth Engine](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo)).
 
 Al cargarse, el paquete muestra la descripción y los agradecimientos de MonitorEO; `mo_about("es")` los da en
 español (por defecto, en inglés).
@@ -573,7 +581,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_init()`, `mo_install()`, `mo_about()` | Conectar, instalar el paquete de Python, descripción, agradecimientos y cómo citar |
 | `mo_references()` | Referencias (con DOI) y créditos de un resultado, para citarlos ([más](Conceptos#referencias-de-los-resultados)) |
 | `mo_manual()` | Enlaces a las secciones de este manual que explican las variables de un resultado (`mo_manual(x, "es")`: en español; [más](Conceptos#qué-es-cada-variable-enlaces-a-este-manual)) |
-| `mo_eecu()` | Tus EECU de Earth Engine gastados este mes (research EECUs con la cuenta compartida) |
+| `mo_projects()` | Tus proyectos de Google Cloud registrados en Earth Engine, para dar uno a `mo_init()` |
 | `mo_save_parameters()`, `mo_read_parameters()`, `mo_run_parameters()` | Guardar los parámetros de un análisis en JSON, decir qué se puede aplicar y volver a calcularlos ([más](Conceptos#parámetros-de-un-análisis)) |
 | `mo_variables()`, `mo_describe()` | Variables del catálogo |
 | `mo_classes()` | Las clases de una capa categórica (`"ECOREGION"`, `"BIOME"` de `"RESOLVE"`): código, nombre, color y bioma, sin Earth Engine ([más](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)) |

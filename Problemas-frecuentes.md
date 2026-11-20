@@ -59,36 +59,21 @@ conexión a internet, se han pedido demasiadas conexiones desde tu red en una ho
 intentarlo más tarde o usa tu cuenta y tu proyecto. Lo mismo si un cálculo grande falla por la cuota de la cuenta
 compartida, que comparten todos sus usuarios.
 
-**"Less than 10% of your research EECUs of this month are left" o "You have spent your research EECUs of this month".** Con la
-cuenta compartida, cada usuario tiene 25 EECU-h de cálculo al mes, solo para investigación; cuando los gasta, la
-cuenta compartida no calcula para él hasta el día 1 del mes siguiente. Pasa a tu cuenta de Earth Engine y tu proyecto
-(como arriba) ([Conceptos](Conceptos#eecu-gastados-este-mes)).
+**"you have spent your research EECUs of this month".** Con la cuenta compartida, cada usuario tiene 25 EECU-h de
+cálculo al mes, solo para investigación; cuando los gasta, la cuenta compartida no calcula para él hasta el día 1 del
+mes siguiente. Pasa a tu cuenta de Earth Engine y tu proyecto
+(como arriba) ([Conceptos](Conceptos#eecu-y-research-eecus)).
 
 **"this version of MonitorEO is too old for the shared account: update it".** Las versiones anteriores a la 0.3.21
 no pueden usar la cuenta compartida: actualiza el paquete (`pip install -U` o `mo_install()`) o el plugin de QGIS.
 
-**"to see the EECUs spent, enable the Cloud Monitoring API" (o "it needs the roles Monitoring Viewer...").** Para
-leer los EECU que gasta tu proyecto, actívala en ese proyecto (gratuita, en el enlace del mensaje) o pide a su
-propietario el rol Monitoring Viewer (la misma API y el mismo rol leen la cuota que cuenta Earth Engine). Los cálculos
-funcionan igual sin ella; solo falta la barra.
-
 **Todo va lento, "Too many requests" (HTTP 429), o un aviso de modo restringido.** El proyecto con el que calculas ha
 gastado su cuota no comercial de Earth Engine, que lo ha puesto en modo restringido (menos peticiones a la vez): ver
-[Conceptos](Conceptos#eecu-gastados-este-mes). Con la cuenta compartida de MonitorEO, usa tu propio proyecto de Google
+[Conceptos](Conceptos#eecu-y-research-eecus). Con la cuenta compartida de MonitorEO, usa tu propio proyecto de Google
 Cloud registrado en Earth Engine ([Cuenta de Earth Engine](Cuenta-de-Earth-Engine)): en el asistente, **Use my Google
-account** y tu proyecto en Settings; en QGIS, tu proyecto en **Project** y **Authenticate…**; en R,
+account** y tu proyecto en Settings; en QGIS, **Authenticate…** y tu proyecto en **Projects…** o **Project**; en R,
 `mo_init("<tu proyecto>")`; en la línea de comandos, `--project`. Con tu propio proyecto, sube su nivel o espera al mes
 siguiente.
-
-**La barra dice que quedan EECU, pero todo va lento o da "Too many requests".** Earth Engine cuenta su cuota mensual a
-su manera: también los cálculos en curso o que fallaron, que ajusta después. Esa cuenta puede llegar al límite cuando
-los cálculos completados aún están muy por debajo (el proyecto de MonitorEO llegó el 17 de noviembre de 2026, con los
-completados en un 45 %). Las herramientas leen ahora las dos cuentas y la barra muestra la mayor, con el límite que
-Earth Engine tiene para tu proyecto (no el nivel que elegiste): su texto dice "Earth Engine counts ... EECU-hours for
-the quota" (con la cuenta compartida, "the project of the shared account is at ...% of its monthly quota"). Si no lo
-dice, actualiza MonitorEO. Cuando Earth Engine ha contado toda la cuota, la barra sale llena y el aviso es el del modo
-restringido, como arriba; la cuenta puede bajar un poco cuando Earth Engine la ajusta, así que el aviso puede volver
-otro día ([Conceptos](Conceptos#dos-cuentas)).
 
 **"Computation timed out", "User memory limit exceeded" o "Too many concurrent aggregations".** El cálculo es
 demasiado grande para una petición interactiva. MonitorEO ya parte las series en trozos y reintenta cuando Earth

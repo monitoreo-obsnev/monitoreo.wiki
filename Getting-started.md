@@ -16,7 +16,7 @@ MonitorEO computes everything in Google Earth Engine, with one of these two acco
   no sign-in. It computes with the Google Cloud project of MonitorEO maps, time series, trends, comparisons, fires and
   GeoTIFFs that are downloaded to your computer. It does not export to Google Drive, and each user has 25 EECU-h of
   computation per month, their **research EECUs**, for research only
-  ([Concepts](Concepts#eecus-spent-this-month)): when you have spent them, or if the account does not respond for a
+  ([Concepts](Concepts#eecus-and-research-eecus)): when you have spent them, or if the account does not respond for a
   while, use your own. It is a non-commercial project, so it is good for the same uses described below: for the
   operational management of a public administration, commissioned work or the work of a company, use your own
   commercial project.
@@ -58,6 +58,12 @@ valid for all the tools:
 
   (or `rgee::ee_Initialize()` if you already use rgee). The browser opens to sign in with your Google account.
 
+Then each tool lists the Google Cloud projects of your account registered in Earth Engine, to choose one: the list
+**Your project (optional)** of the assistant, **Projects…** in QGIS, `monitoreo projects`, `own_projects` in the MCP
+server and in Python (`mo.own_projects()`) and `mo_projects()` in R. Google does not let MonitorEO list all your
+projects, so it gives those it finds: if yours is missing, write it
+([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
+
 ## 3. Installation
 
 | Tool | What to install |
@@ -76,7 +82,7 @@ valid for all the tools:
    **Install Plugin**.
 3. Open the panel with the **MonitorEO** button. With the **Project** field empty it already computes with the shared
    account. To use your account, press **Authenticate…**, sign in with your Google account in the browser that opens,
-   type your project and press **Connect**.
+   choose your project in the menu of **Projects…** (or type it in **Project**) and press **Connect**.
 
 It works in QGIS 4.0.3 or later, on Windows, macOS and Linux. Details in [QGIS plugin](QGIS-plugin).
 

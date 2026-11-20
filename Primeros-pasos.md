@@ -15,7 +15,7 @@ MonitorEO calcula todo en Google Earth Engine, con una de estas dos cuentas:
 - **La cuenta compartida de MonitorEO**, la de siempre que no des un proyecto: no hace falta cuenta de Earth Engine
   ni iniciar sesión. Calcula con el proyecto de Google Cloud de MonitorEO mapas, series, tendencias, comparaciones,
   incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y cada usuario tiene 25 EECU-h de
-  cálculo al mes, sus **research EECUs**, solo para investigación ([Conceptos](Conceptos#eecu-gastados-este-mes)):
+  cálculo al mes, sus **research EECUs**, solo para investigación ([Conceptos](Conceptos#eecu-y-research-eecus)):
   cuando los gastes, o si la cuenta no responde un rato, usa la tuya. Es un proyecto de
   uso no comercial, así que vale para los mismos usos que se describen abajo: para la gestión operativa de una
   administración, el trabajo por encargo o el de una empresa, usa tu propio proyecto comercial.
@@ -57,6 +57,12 @@ Solo para usar tu cuenta, una vez por ordenador. Las credenciales se guardan en
 
   (o `rgee::ee_Initialize()` si ya usas rgee). Se abre el navegador para iniciar sesión con tu cuenta de Google.
 
+Después, cada herramienta lista los proyectos de Google Cloud de tu cuenta registrados en Earth Engine, para elegir
+uno: la lista **Your project (optional)** del asistente, **Projects…** en QGIS, `monitoreo projects`, `own_projects` en
+el MCP y en Python (`mo.own_projects()`) y `mo_projects()` en R. Google no deja que MonitorEO liste todos tus
+proyectos, así que da los que encuentra: si no está el tuyo, escríbelo
+([Cuenta de Earth Engine](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo)).
+
 ## 3. Instalación
 
 | Herramienta | Qué instalar |
@@ -75,7 +81,7 @@ Solo para usar tu cuenta, una vez por ordenador. Las credenciales se guardan en
    **Instalar complemento**.
 3. Abre el panel con el botón **MonitorEO**. Con el campo **Project** vacío ya calcula con la cuenta compartida.
    Para usar tu cuenta, pulsa **Authenticate…**, inicia sesión con tu cuenta de Google en el navegador que se abre,
-   escribe tu proyecto y pulsa **Connect**.
+   elige tu proyecto en el menú de **Projects…** (o escríbelo en **Project**) y pulsa **Connect**.
 
 Funciona en QGIS 4.0.3 o posterior, en Windows, macOS y Linux. Detalles en [QGIS](QGIS).
 

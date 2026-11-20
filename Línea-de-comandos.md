@@ -10,10 +10,18 @@ Sin proyecto, calcula con la cuenta compartida de MonitorEO. Para usar tu cuenta
 Drive), da tu proyecto con `--project` (antes de la orden) o con la variable de entorno `EE_PROJECT`:
 
 ```bash
+monitoreo projects                          # tus proyectos de Google Cloud registrados en Earth Engine
 export EE_PROJECT=mi-proyecto-ee            # en Windows: set EE_PROJECT=mi-proyecto-ee
 monitoreo --help                            # órdenes disponibles
 monitoreo series --help                     # opciones de una orden
 ```
+
+`monitoreo [--project P] projects` lista los proyectos de Google Cloud de tu cuenta de Google (la de `earthengine
+authenticate`) registrados en Earth Engine, para darlos con `--project` (con `--project`, uno más que comprobar). Google
+no deja que MonitorEO liste todos tus proyectos, así que da los que encuentra (el de `EE_PROJECT` o `earthengine
+set_project`, los de la CLI de Google Cloud, el `ee-<usuario>` que crea el registro de Earth Engine, los de BigQuery y,
+si uno de ellos tiene activada la API Resource Manager, todos), cada uno comprobado en Earth Engine sin calcular: si no
+está el tuyo, dalo igualmente ([Cuenta de Earth Engine](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo)).
 
 Las regiones se escriben como JSON entre comillas simples (ver [Conceptos](Conceptos#regiones)):
 `'{"wdpa_id": 389012}'`, `'{"bbox": [-6.6, 36.8, -6.2, 37.2]}'`, `'{"file": "zonas.gpkg", "name_field": "nombre"}'`.
@@ -643,17 +651,13 @@ monitoreo run ndvi.parameters.json --out ndvi_otra   # ndvi_otra.csv, ndvi_otra.
 ## Otras órdenes
 
 ```bash
-monitoreo eecu                  # tus EECU de Earth Engine de este mes (research EECUs con la cuenta compartida)
-monitoreo --project mi-proyecto-ee eecu --limit Contributor   # los de tu proyecto (Contributor si EE no da cuota)
+monitoreo projects              # tus proyectos de Google Cloud registrados en Earth Engine
 monitoreo about                 # descripción y agradecimientos
 monitoreo mcp                   # servidor MCP (ver la página MCP)
 monitoreo assistant             # asistente para gestores, en su ventana (ver la página Asistente)
 monitoreo --version             # la versión y la fecha en que se publicó: 0.3.41 (released 2026-11-13)
 ```
 
-`monitoreo eecu` dibuja una barra con la parte de tus EECU del mes gastada (con la cuenta compartida, tus research
-EECUs; ver [Conceptos](Conceptos#eecu-gastados-este-mes)); las órdenes que calculan avisan al terminar si queda menos
-del 10 %. Con tu proyecto, la barra muestra lo mayor entre lo que cuenta Earth Engine para su cuota mensual y lo que han
-gastado los cálculos completados, frente al límite que Earth Engine tiene para él, y su texto da los dos números y la
-hora UTC de la cuenta; `--limit` (o `MONITOREO_EECU_LIMIT`) solo se usa cuando Cloud Monitoring no tiene esa cuota
-([Conceptos](Conceptos#dos-cuentas)).
+Las órdenes que calculan avisan al terminar cuando Earth Engine ha puesto el proyecto en modo restringido (con la
+cuenta compartida, cómo usar tu proyecto; ver [Conceptos](Conceptos#eecu-y-research-eecus)). MonitorEO no muestra los
+EECU gastados: su cuenta no era la de Earth Engine.

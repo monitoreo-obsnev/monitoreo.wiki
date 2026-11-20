@@ -178,17 +178,15 @@ respuesta de Earth Engine dice que el proyecto está en modo restringido (cabece
 `parallelism_restricted`); `services.watch_quota` envuelve `warnings.showwarning` para anotarlo (y lo escribe como mucho
 cada 5 minutos) y `services.quota_warning` da su texto para el proyecto conectado (cuenta compartida o propio), que
 pasan `mcp_server.tool` (`quota_warning` en las respuestas, y al final de los errores de las herramientas que
-calculan), `assistant.py` (un aviso y el modelo), `_eecu_notice` de `cli.py`, `quota_text` del complemento de QGIS y
+calculan), `assistant.py` (un aviso y el modelo), `_quota_notice` de `cli.py`, `quota_text` del complemento de QGIS y
 `quota_check` de R. El intermediario (`broker/main.py`, `restricted`) pide a Earth Engine una constante
 (`value:compute`) con un token de monitoreo-public cada `QUOTA_TTL` (600 s) y lee esa cabecera: `/usage` da
 `restricted` (`null` si no puede preguntarlo; también `true` cuando Earth Engine ha contado toda la cuota,
 `quota_reached`) y, mientras es `true`, 0 de lo que queda (`left_hours`, `project_left_hours`), pero sigue dando
-tokens; `services.eecu_usage` da entonces el texto de la cuenta compartida como `warning` y `quota_warning`, también
-sin conectar. Con el proyecto propio del usuario, `services.eecu_usage` da el texto del modo restringido como `warning`
-y `quota_warning` cuando el contador de cuota de Earth Engine llega al `QUOTA_REACHED` (99,5 %) de su límite
-(`quota_reached`). Los avisos de los EECU (`eecu_warning`, el asistente, QGIS, R) se dan una vez por cada
-`services.eecu_warning_key` (proyecto, cuenta, tipo: `reached`, `out` o `low`, y día), para que un «límite alcanzado»
-no quede oculto por un «queda poco» anterior y vuelva otro día si el contador baja y sube. «Send the logs» (`logs.py`) ajusta la petición al formulario en `BODY_BYTES` (respondía HTTP 413 por
+tokens. Las herramientas ya no leen `/usage` ni muestran los EECU gastados (se quitaron `services.eecu_usage`,
+`eecu_warning`, `monitoreo eecu`, la herramienta `eecu_usage` del MCP, `mo_eecu()` y las barras del asistente y de QGIS:
+su cuenta no era la de Earth Engine y confundía): el aviso del modo restringido sale de las respuestas de Earth Engine a
+los cálculos (`services.watch_quota`). «Send the logs» (`logs.py`) ajusta la petición al formulario en `BODY_BYTES` (respondía HTTP 413 por
 encima de unos 32,7 KB, medido el 2026-11-19): `collect` compacta los registros (`compact`: avisos repetidos,
 reintentos de googleapiclient) y los corta por el tamaño de la petición (`size`), para que lo que ve el usuario sea lo
 que se envía. El servidor MCP activa `faulthandler` (también `-X faulthandler` cuando lo arranca el asistente), y
@@ -517,8 +515,7 @@ completados: `serviceruntime.googleapis.com/quota/allocation/usage` y `serviceru
 recurso `consumer_quota`, `quota_metric` `earthengine.googleapis.com/monthly_eecu_usage_time`. Ese contador incluye
 también los cálculos en curso o que fallaron y baja cuando Earth Engine los ajusta; llegó al límite (3.600.000
 EECU-segundos, 1000 EECU-h) de `ee-ugr-default-project` el 2026-11-17 a las 19:48 UTC, lo que lo puso en modo
-restringido, cuando los cálculos completados eran un 45 % de él. `quota_seconds` (en `services.py` y en el
-intermediario) lee el punto más reciente de cada uno en las últimas 50 horas de este mes (el límite se escribe más o menos
+restringido, cuando los cálculos completados eran un 45 % de él. `quota_seconds` (en el intermediario) lee el punto más reciente de cada uno en las últimas 50 horas de este mes (el límite se escribe más o menos
 una vez al día y el uso cada 15 minutos mientras cambia; nunca el contador del mes anterior), y da `None` sin ellos o cuando el límite es
 el máximo de int64 (sin límite mensual). Leerlos solo necesita `monitoring.timeSeries.list` (rol Monitoring Viewer),
 como antes. En el intermediario, `/usage` toma `project_limit_hours` de `quota/limit` (`EECU_LIMIT`, 1000 por defecto,
@@ -527,15 +524,18 @@ completados (como antes); añade `quota_reached` (lo contado ≥ 99,5 % del lím
 `project_quota_limit_hours`, `project_quota_percent` y `project_quota_time` (UTC), y `restricted` es también `true`
 con `quota_reached`. Los research EECUs de cada usuario siguen siendo sus cálculos completados (el contador no es por
 usuario), y los tokens solo se niegan por los cálculos completados, no por el contador, que puede bajar al día
-siguiente. Los clientes muestran «el proyecto de la cuenta compartida lleva el N % de su cuota mensual, según Earth
-Engine».
+siguiente.
 
-Con su cuenta, las herramientas leen las métricas de su proyecto directamente (`services.eecu_usage`): el límite es
-`quota/limit` (el nivel, el argumento `limit`, `MONITOREO_EECU_LIMIT`, el nivel elegido en el asistente y en QGIS y
-`KNOWN_TIERS` solo se usan si no se pueden leer los contadores), y `used_hours` es lo mayor entre lo que cuenta Earth
-Engine y lo que han gastado los cálculos completados. Da además `spent_hours` (lo completado), `source` (`quota` o
-`completed`) y `quota_reached` (entonces no queda nada); su `text` da los dos números y la hora UTC de la cuenta.
-Pruebas: `tests/test_offline.py`, `tests/test_restricted_mode.py`.
+Con su cuenta, `services.own_projects(known=())` lista los proyectos de Google Cloud de la cuenta de `earthengine
+authenticate` registrados en Earth Engine (`{account, projects: [{project, name, registration}], register}`), para la
+lista del asistente (`/api/projects`), **Projects…** de QGIS, `monitoreo projects`, la herramienta `own_projects` del
+MCP y `mo_projects()` de R. El cliente OAuth de Earth Engine no tiene la API Resource Manager, así que no puede listar
+todos los proyectos del usuario: los candidatos son `known`, `EE_PROJECT`, el proyecto de `earthengine set_project` (en
+las credenciales), los de la CLI de Google Cloud (`_gcloud_projects`, de sus ficheros, sin ejecutarla), `ee-<usuario>`
+(del correo de la cuenta) y los de BigQuery; cuando uno ya encontrado responde a la API Resource Manager, todos los de
+la cuenta. De cada candidato (como mucho `PROJECTS_MAX`, 60) se pregunta a Earth Engine (`projects/{project}/config`,
+su `registrationState`: no se calcula nada), y solo se dan los registrados. Pruebas: `tests/test_offline.py`, `tests/test_assistant.py`,
+`tests/test_restricted_mode.py`.
 
 - **Desplegar o actualizar**: `broker/deploy.sh ee-ugr-default-project` con `gcloud` iniciado con una cuenta
   propietaria del proyecto (everest@go.ugr.es). Se puede repetir: crea lo que falta y despliega una revisión nueva.

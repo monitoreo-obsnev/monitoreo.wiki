@@ -38,15 +38,22 @@ real and use the Sierra Nevada National Park (WDPA ID 389011).
 library(monitoreo)
 mo_init()                        # without the EE_PROJECT variable: the shared account of MonitorEO
 # mo_init("my-ee-project")       # or your account and your project (or mo_init() with EE_PROJECT); mo_init(""): the shared one
-mo_eecu()                       # your EECUs of this month; with your project, against the quota Earth Engine counts
+p <- mo_projects()               # your Google Cloud projects registered in Earth Engine (after earthengine authenticate)
+# mo_init(p$project[1])
 ```
 
-With the shared account they are your **research EECUs** (25 EECU-h per month, for research only): if less than 10 %
-is left, `mo_init()` and the functions that compute give a `warning()` (once for each warning and day) asking you to
-switch to your account, and when they run out the shared account does not compute until the next month
-([Concepts](Concepts#eecus-spent-this-month)). With your project, the limit is the one that Earth Engine has for it,
-and `mo_eecu("Contributor")` (its tier) only counts when Cloud Monitoring does not have that quota
-([Concepts](Concepts#two-counts)).
+With the shared account you have your **research EECUs** (25 EECU-h per month, for research only): when they run out,
+the shared account does not compute until the next month, and the error says so
+([Concepts](Concepts#eecus-and-research-eecus)). MonitorEO does not show the EECUs spent. When Earth Engine puts the
+project in restricted mode, `mo_init()` and the functions that compute give a `warning()`.
+
+`mo_projects(project = NULL)` gives a data.frame of your Google Cloud projects registered in Earth Engine (`project`,
+`name`, `registration`: `"noncommercial"` or `"commercial"`), with the attributes `account` (your account) and
+`register` (where to register one); `project`, one more to check. It needs no `mo_init()`. Google does not let it list
+all your projects, so it gives those it finds (that of `EE_PROJECT` or `earthengine set_project`, those of the Google
+Cloud CLI, the `ee-<user>` project that the Earth Engine registration creates, those of BigQuery and, when one of them
+has the Resource Manager API enabled, all of them), each one checked in Earth Engine without computing: if yours is
+missing, give it anyway ([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
 
 When loaded, the package shows the description and the acknowledgements of MonitorEO; `mo_about("en")` gives them in
 English.
@@ -572,7 +579,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_init()`, `mo_install()`, `mo_about()` | Connect, install the Python package, description, acknowledgements and how to cite |
 | `mo_references()` | References (with DOI) and credits of a result, to cite them ([more](Concepts#references-of-the-results)) |
 | `mo_manual()` | Links to the sections of this manual that explain the variables of a result (`mo_manual(x, "es")`: in Spanish; [more](Concepts#what-each-variable-is-links-to-this-manual)) |
-| `mo_eecu()` | Your Earth Engine EECUs spent this month (research EECUs with the shared account) |
+| `mo_projects()` | Your Google Cloud projects registered in Earth Engine, to give one to `mo_init()` |
 | `mo_save_parameters()`, `mo_read_parameters()`, `mo_run_parameters()` | Save the parameters of an analysis as JSON, say what of them can be applied, and compute them again ([more](Concepts#parameters-of-an-analysis)) |
 | `mo_variables()`, `mo_describe()` | Variables of the catalog |
 | `mo_classes()` | The classes of a categorical layer (`"ECOREGION"`, `"BIOME"` of `"RESOLVE"`): code, name, colour and biome, without Earth Engine ([more](Concepts#ecoregion-and-biome-ecoregions-and-biomes)) |

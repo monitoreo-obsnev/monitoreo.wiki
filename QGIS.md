@@ -39,9 +39,8 @@ De arriba abajo:
   registros): las últimas líneas del registro del complemento, que lees y puedes cambiar antes de enviarlas con el
   formulario anónimo. Cada error de la barra de mensajes lleva también ese botón. Ver
   [Problemas frecuentes](Problemas-frecuentes#enviar-los-registros).
-- **Google Earth Engine**: el proyecto de Google Cloud (vacío: la cuenta compartida de MonitorEO), **Connect** y
-  **Authenticate…**, y la barra de tus EECU gastados este mes (con la cuenta compartida, tus **research EECUs**), con
-  el nivel de tu proyecto y **Check** (ver [Conceptos](Conceptos#eecu-gastados-este-mes)).
+- **Google Earth Engine**: el proyecto de Google Cloud (vacío: la cuenta compartida de MonitorEO), **Connect**,
+  **Authenticate…** y **Projects…** (tus proyectos registrados en Earth Engine).
 - **Region**: sobre qué se calcula.
 - **Land cover mask** (máscara de usos del suelo): plegado; márcalo para quitar algunos usos del suelo (agua, urbano,
   cultivos...) de todos los resultados, según un mapa de usos del suelo de un año (ver
@@ -79,13 +78,17 @@ lo comprueba). Para usar tu cuenta, escribe el identificador de tu proyecto de E
 **Connect**; la primera vez en el ordenador, pulsa antes **Authenticate…** e inicia sesión con tu cuenta de Google en
 el navegador (ver [Primeros pasos](Primeros-pasos)). El proyecto se recuerda para la próxima vez.
 
-La barra de debajo dice qué parte de tus EECU de este mes has gastado; se actualiza después de cada cálculo. Con la
-cuenta compartida son tus **research EECUs** (25 EECU-h al mes, solo para investigación): si te queda menos del 10 %,
-la barra de mensajes pide pasar a tu cuenta, y cuando los gastas la cuenta compartida no calcula para ti hasta el mes
-siguiente. Con tu proyecto, la barra muestra lo mayor entre lo que cuenta Earth Engine para su cuota mensual y lo que
-han gastado los cálculos completados, frente al límite que Earth Engine tiene para él; el nivel de la lista (Community
-si no lo sabes) solo se usa cuando Cloud Monitoring no tiene esa cuota. Cada aviso (queda poco, no queda nada, cuota
-alcanzada) sale una vez al día ([Conceptos](Conceptos#dos-cuentas)).
+**Projects…** (junto a **Authenticate…**, y se abre solo después de autenticarte) muestra un menú con tus proyectos de
+Google Cloud registrados en Earth Engine y **Shared account of MonitorEO (empty project)**: el que eliges va a
+**Project**. Google no deja que MonitorEO liste todos tus proyectos, así que da los que encuentra (el de `earthengine
+set_project`, los de la CLI de Google Cloud, el `ee-<usuario>` que crea el registro de Earth Engine, los de BigQuery y,
+si uno de ellos tiene activada la API Resource Manager, todos), cada uno comprobado en Earth Engine sin calcular: si no
+está el tuyo, escríbelo en **Project** ([Cuenta de Earth Engine](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo)).
+
+Con la cuenta compartida tienes tus **research EECUs** (25 EECU-h al mes, solo para investigación): cuando los gastas,
+la cuenta compartida no calcula para ti hasta el mes siguiente. Cuando Earth Engine pone el proyecto en modo
+restringido, la barra de mensajes lo avisa. El complemento no muestra los EECU gastados: su cuenta no era la de Earth
+Engine ([Conceptos](Conceptos#eecu-y-research-eecus)).
 
 ### 2. Elegir la región
 

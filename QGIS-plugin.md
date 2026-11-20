@@ -37,9 +37,8 @@ From top to bottom:
   both filled with the plugin and its version, or **Send the logs**: the newest lines of the log of the plugin, which
   you read and can change before sending them with the anonymous form. Each error of the message bar has that button
   too. See [Troubleshooting](Troubleshooting#send-the-logs).
-- **Google Earth Engine**: the Google Cloud project (empty: the shared account of MonitorEO), **Connect** and
-  **Authenticate…**, and the bar of your EECUs spent this month (with the shared account, your **research EECUs**), with
-  the level of your project and **Check** (see [Concepts](Concepts#eecus-spent-this-month)).
+- **Google Earth Engine**: the Google Cloud project (empty: the shared account of MonitorEO), **Connect**,
+  **Authenticate…** and **Projects…** (your projects registered in Earth Engine).
 - **Region**: what to compute on.
 - **Land cover mask**: folded; check it to leave some land covers (water, built-up, cropland...) out of every result,
   after a land cover map of a year (see [Concepts](Concepts#land-cover-mask)).
@@ -75,13 +74,18 @@ checks it). To use your account, type the identifier of your Earth Engine projec
 **Connect**; the first time on the computer, click **Authenticate…** first and sign in with your Google account in
 the browser (see [Getting started](Getting-started)). The project is remembered for next time.
 
-The bar below tells you which part of your EECUs of this month you have spent; it is updated after each computation.
-With the shared account they are your **research EECUs** (25 EECU-h a month, for research only): if you have less than
-10 % left, the message bar asks you to switch to your account, and when you have spent them the shared account does
-not compute for you until next month. With your own project, the bar shows the larger of what Earth Engine counts for
-its monthly quota and what the completed computations spent, against the limit that Earth Engine has for it; the level
-in the list (Community if you do not know) is only used when Cloud Monitoring does not have that quota. Each warning
-(little left, nothing left, quota reached) comes once a day ([Concepts](Concepts#two-counts)).
+**Projects…** (next to **Authenticate…**; it also opens after you authenticate) shows a menu with your Google Cloud
+projects registered in Earth Engine and **Shared account of MonitorEO (empty project)**: the one you choose goes to
+**Project**. Google does not let MonitorEO list all your projects, so it gives those it finds (that of `earthengine
+set_project`, those of the Google Cloud CLI, the `ee-<user>` project that the Earth Engine registration creates, those
+of BigQuery and, when one of them has the Resource Manager API enabled, all of them), each one checked in Earth Engine
+without computing: if yours is missing, type it in **Project**
+([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
+
+With the shared account you have your **research EECUs** (25 EECU-h a month, for research only): when you have spent
+them, the shared account does not compute for you until next month. When Earth Engine puts the project in restricted
+mode, the message bar warns of it. The plugin does not show the EECUs spent: its count was not that of Earth Engine
+([Concepts](Concepts#eecus-and-research-eecus)).
 
 ### 2. Choose the region
 

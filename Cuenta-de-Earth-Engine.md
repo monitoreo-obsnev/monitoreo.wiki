@@ -72,7 +72,7 @@ opción equivalente.
 6. **Deja el nivel de cuota Community.** Si te pregunta por el nivel de cuota, elige **Community** (el que viene por
    defecto): es gratuito, no necesita tarjeta y da 150 EECU-horas de cálculo al mes, suficiente para empezar. Si más
    adelante necesitas más, puedes pasar a **Contributor** (1000 EECU-horas al mes), que pide asociar una cuenta de
-   facturación aunque Google no cobra el uso no comercial ([Conceptos](Conceptos#eecu-gastados-este-mes)).
+   facturación aunque Google no cobra el uso no comercial ([Conceptos](Conceptos#eecu-y-research-eecus)).
 7. **Comprueba que todo funciona.**
    - **En el Code Editor (JavaScript).** Abre https://code.earthengine.google.com, pulsa el icono de tu perfil (arriba
      a la derecha) → **Change Cloud Project** y elige tu proyecto. Pega este código en un script nuevo y pulsa **Run**:
@@ -103,15 +103,24 @@ opción equivalente.
 Las credenciales se guardan una vez por ordenador y valen para todas las herramientas
 ([Primeros pasos](Primeros-pasos#2-autenticación)):
 
-- **QGIS**: escribe el ID en **Project** y pulsa **Authenticate…**, que abre el navegador para iniciar sesión
-  ([QGIS](QGIS)).
-- **Asistente para gestores**: en la configuración, **Use my Google account** y el ID en **Your project (optional)**
-  ([Asistente](Asistente)).
-- **Python y R**: `mo.init('tu-id-de-proyecto')` o `mo_init("tu-id-de-proyecto")`, tras `earthengine authenticate`
-  ([Python](Python), [R](R)).
-- **Línea de comandos y MCP**: `--project tu-id-de-proyecto` o la variable de entorno `EE_PROJECT`
+- **QGIS**: pulsa **Authenticate…**, que abre el navegador para iniciar sesión, y elige tu proyecto en el menú de
+  **Projects…** (o escribe el ID en **Project**) ([QGIS](QGIS)).
+- **Asistente para gestores**: en la configuración, **Use my Google account** y elige tu proyecto en la lista **Your
+  project** (o **Another project… (write it)** y escribe el ID) ([Asistente](Asistente)).
+- **Python y R**: `mo.init('tu-id-de-proyecto')` o `mo_init("tu-id-de-proyecto")`, tras `earthengine authenticate`;
+  `mo.own_projects()` y `mo_projects()` listan tus proyectos ([Python](Python), [R](R)).
+- **Línea de comandos y MCP**: `--project tu-id-de-proyecto` o la variable de entorno `EE_PROJECT`; `monitoreo
+  projects` y la herramienta `own_projects` del MCP listan tus proyectos
   ([Instalación paso a paso](Instalación-paso-a-paso#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)).
 - **App de Earth Engine**: no la necesita; calcula siempre con el proyecto de MonitorEO.
+
+**La lista de tus proyectos.** Tras iniciar sesión, MonitorEO lista los proyectos de Google Cloud de tu cuenta
+registrados en Earth Engine, para elegir uno. Google no deja que el inicio de sesión de Earth Engine liste todos tus
+proyectos de Google Cloud (su cliente OAuth no tiene la API Resource Manager), así que MonitorEO lista los que
+encuentra: el de `EE_PROJECT` o `earthengine set_project`, los de la CLI de Google Cloud, el `ee-<usuario>` que crea el
+registro de Earth Engine, los de BigQuery y, si uno de ellos tiene activada la API Resource Manager, todos; de cada
+uno pregunta a Earth Engine si está registrado, sin calcular nada. Si no está el tuyo, escríbelo; para registrar uno:
+https://code.earthengine.google.com/register.
 
 ## 4. Problemas frecuentes
 
@@ -121,7 +130,7 @@ Las credenciales se guardan una vez por ordenador y valen para todas las herrami
 | «Not signed up for Earth Engine or project is not registered» | Registra el proyecto en `https://code.earthengine.google.com/register?project=TU-ID`. |
 | En Python, `ee.Initialize()` da error de proyecto | Indica siempre tu proyecto: `ee.Initialize(project='tu-id-de-proyecto')`. |
 | El Code Editor usa otro proyecto | Icono de perfil → **Change Cloud Project** → elige el tuyo. |
-| A final de mes todo va muy lento | Has agotado la cuota mensual, tal como la cuenta Earth Engine (también los cálculos en curso o que fallaron, así que puede pasar antes de que lleguen a ella los completados), y el proyecto calcula más despacio; se renueva el día 1 de cada mes ([Conceptos](Conceptos#dos-cuentas)). |
+| A final de mes todo va muy lento | Has agotado la cuota mensual y Earth Engine ha puesto el proyecto en modo restringido: calcula más despacio; la cuota se renueva el día 1 de cada mes ([Conceptos](Conceptos#eecu-y-research-eecus)). |
 
 Más problemas de MonitorEO en [Problemas frecuentes](Problemas-frecuentes).
 

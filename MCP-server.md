@@ -75,9 +75,8 @@ environment variables above.
 
 | Variable | What for |
 |---|---|
-| `EE_PROJECT` | Google Cloud project registered in Earth Engine, to compute with your account (the one of `earthengine authenticate`). Without it, the server computes with the shared account of MonitorEO, which does not export to Google Drive. It can also be given in the conversation ("connect to the project ..."), with the `connect` tool. |
+| `EE_PROJECT` | Google Cloud project registered in Earth Engine, to compute with your account (the one of `earthengine authenticate`). Without it, the server computes with the shared account of MonitorEO, which does not export to Google Drive. It can also be given in the conversation ("connect to the project ..."), with the `connect` tool; the tool `own_projects` lists your projects ("which Earth Engine projects do I have?"). |
 | `MONITOREO_OUTPUT` | Folder for the CSV, PNG and GeoTIFF files it generates (default `~/MonitorEO`) |
-| `MONITOREO_EECU_LIMIT` | Monthly EECU quota of your project, only when Cloud Monitoring does not have the one that Earth Engine counts (used when there is one): `Community` (default, 150 EECU-h), `Contributor`, `Partner` or a number of EECU-h ([Concepts](Concepts#two-counts)) |
 | `PYTHONNOUSERSITE` | `1` prevents packages installed with `pip install --user` from replacing those of the environment |
 
 ### Always the latest version
@@ -289,9 +288,16 @@ ecoregions, burn severity) keep the colour of each class.
   see [Concepts](Concepts#the-dates-of-the-data)).
 - The per-pixel filters are on by default. For the NDSI ask it not to remove snow, and for the NDWI, not to remove
   water (see [Concepts](Concepts#per-pixel-filters)).
-- Ask "how many EECUs do I have left this month?" to see which part of your computing EECUs you have spent. With the
-  shared account they are your research EECUs (25 EECU-h a month, for research only): if less than 10 % is left, the
-  answers say so, and when they run out you have to switch to your account and your project.
+- With the shared account you have your research EECUs (25 EECU-h a month, for research only): when they run out,
+  you have to switch to your account and your project (the error says so). MonitorEO does not show the EECUs spent.
+  When Earth Engine puts the project in restricted mode, the answers warn of it (`quota_warning`)
+  ([Concepts](Concepts#eecus-and-research-eecus)).
+- Ask "which Earth Engine projects do I have?" to see your Google Cloud projects registered in Earth Engine
+  (`own_projects`, after `earthengine authenticate`) and connect with one. Google does not let MonitorEO list all your
+  projects, so it gives those it finds (that of `EE_PROJECT` or `earthengine set_project`, those of the Google Cloud
+  CLI, the `ee-<user>` project that the Earth Engine registration creates, those of BigQuery and, when one of them has
+  the Resource Manager API enabled, all of them), each one checked in Earth Engine without computing: if yours is
+  missing, give it anyway ([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
 
 ## Tools
 
@@ -301,7 +307,7 @@ ecoregions, burn severity) keep the colour of each class.
 | `connect` | Connects to another Earth Engine project |
 | `save_parameters` | Saves the parameters of an analysis as JSON, the same in every tool ([Concepts](Concepts#parameters-of-an-analysis)); the tools that write files already write them next to them (`parameters` in their answer) |
 | `apply_parameters` | Reads such a JSON (text or file) and says which tool computes it, with which arguments and what cannot be applied, and why, without computing |
-| `eecu_usage` | Your EECUs spent this month (with the shared account, your research EECUs; with your account, the quota of your project) |
+| `own_projects` | Your Google Cloud projects registered in Earth Engine (those it finds, without computing), to connect with one; `project`, one more to check |
 | `list_variables`, `describe_variable` | Variables of the catalog and their details (`theme` also `terrain`, with the `TWI` of `MERIT Hydro`, and `ecosystems`) |
 | `list_classes` | The classes of a categorical layer (`variable` `ECOREGION` or `BIOME`, `sensor` `RESOLVE` by default): their code (for `classes` or `exclude` of `where` and `classes` of `zones`), name, colour and, for the ecoregions, their biome; `text` finds them by their name, `limit` and `lang` (`es`: the biomes in Spanish). Without Earth Engine |
 | `describe_asset` | What an image or collection of Earth Engine is, by its ID: image or collection (`collection` or `image`), its bands with their unit, scale and pixel, its dates, its licence and how to cite it |

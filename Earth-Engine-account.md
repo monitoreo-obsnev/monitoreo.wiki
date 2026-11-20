@@ -73,7 +73,7 @@ different, look for the equivalent option.
 6. **Keep the Community quota tier.** If it asks for the quota tier, choose **Community** (the default one): it is
    free, needs no card and gives 150 EECU-hours of computing a month, enough to start. If you need more later, you can
    move to **Contributor** (1000 EECU-hours a month), which asks for a billing account although Google does not charge
-   for non-commercial use ([Concepts](Concepts#eecus-spent-this-month)).
+   for non-commercial use ([Concepts](Concepts#eecus-and-research-eecus)).
 7. **Check that everything works.**
    - **In the Code Editor (JavaScript).** Open https://code.earthengine.google.com, click the icon of your profile (top
      right) → **Change Cloud Project** and choose your project. Paste this code in a new script and click **Run**:
@@ -104,15 +104,24 @@ different, look for the equivalent option.
 The credentials are saved once per computer and work for every tool
 ([Getting started](Getting-started#2-authentication)):
 
-- **QGIS**: type the ID in **Project** and click **Authenticate…**, which opens the browser to sign in
-  ([QGIS plugin](QGIS-plugin)).
-- **Assistant for managers**: in the settings, **Use my Google account** and the ID in **Your project (optional)**
-  ([Assistant](Assistant)).
-- **Python and R**: `mo.init('your-project-id')` or `mo_init("your-project-id")`, after `earthengine authenticate`
-  ([Python package](Python-package), [R package](R-package)).
-- **Command line and MCP**: `--project your-project-id` or the environment variable `EE_PROJECT`
+- **QGIS**: click **Authenticate…**, which opens the browser to sign in, and choose your project in the menu of
+  **Projects…** (or type the ID in **Project**) ([QGIS plugin](QGIS-plugin)).
+- **Assistant for managers**: in the settings, **Use my Google account** and choose your project in the list **Your
+  project** (or **Another project… (write it)** and type the ID) ([Assistant](Assistant)).
+- **Python and R**: `mo.init('your-project-id')` or `mo_init("your-project-id")`, after `earthengine authenticate`;
+  `mo.own_projects()` and `mo_projects()` list your projects ([Python package](Python-package), [R package](R-package)).
+- **Command line and MCP**: `--project your-project-id` or the environment variable `EE_PROJECT`; `monitoreo projects`
+  and the tool `own_projects` of the MCP server list your projects
   ([Step-by-step installation](Step-by-step-installation#step-5-connect-with-your-google-account-and-check)).
 - **Earth Engine app**: it does not need it; it always computes with the project of MonitorEO.
+
+**The list of your projects.** After you sign in, MonitorEO lists the Google Cloud projects of your account registered
+in Earth Engine, to choose one. Google does not let the Earth Engine sign-in list all your Google Cloud projects (its
+OAuth client has no Resource Manager API), so MonitorEO lists those it finds: that of `EE_PROJECT` or `earthengine
+set_project`, those of the Google Cloud CLI, the `ee-<user>` project that the Earth Engine registration creates, those
+of BigQuery and, when one of them has the Resource Manager API enabled, all of them; it asks Earth Engine whether each
+one is registered, without computing anything. If yours is missing, write it; to register one:
+https://code.earthengine.google.com/register.
 
 ## 4. Troubleshooting
 
@@ -122,7 +131,7 @@ The credentials are saved once per computer and work for every tool
 | «Not signed up for Earth Engine or project is not registered» | Register the project at `https://code.earthengine.google.com/register?project=YOUR-ID`. |
 | In Python, `ee.Initialize()` gives a project error | Always give your project: `ee.Initialize(project='your-project-id')`. |
 | The Code Editor uses another project | Profile icon → **Change Cloud Project** → choose yours. |
-| At the end of the month everything is very slow | You have spent the monthly quota, as Earth Engine counts it (also the computations running or failed, so it can happen before the completed ones reach it), and the project computes more slowly; it is renewed on the 1st of each month ([Concepts](Concepts#two-counts)). |
+| At the end of the month everything is very slow | You have spent the monthly quota and Earth Engine has put the project in restricted mode: it computes more slowly; the quota is renewed on the 1st of each month ([Concepts](Concepts#eecus-and-research-eecus)). |
 
 More problems of MonitorEO in [Troubleshooting](Troubleshooting).
 
