@@ -18,7 +18,7 @@ Cada grupo del panel es una **sección** plegada bajo su título: un botón **�
 cierra de nuevo. Al principio solo están abiertas **Región** y **Variable y periodo**; las demás (**Filtros de
 píxeles**, **Mapa**, **Superficie por clase**, **Gradientes**, **Animación**, **Serie temporal**, **Tendencias**,
 **Severidad de un incendio**, **Parámetros del análisis** y **Acerca de MonitorEO**) están plegadas, para que abras solo
-la que quieres usar. Una sección cerrada conserva lo que pusiste en ella, y **Aplicar parámetros** abre la sección del
+la que quieres usar. Una sección cerrada conserva lo que pusiste en ella, y **Apply parameters** abre la sección del
 análisis que fija. En **Filtros de píxeles** están los filtros de píxeles, la máscara de usos del suelo y la condición
 **Solo los píxeles donde**.
 
