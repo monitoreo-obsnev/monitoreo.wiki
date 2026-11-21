@@ -48,7 +48,7 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
 | `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
-| `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
+| `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Índice normalizado de quema (incendios) | Sentinel-2, Landsat | – |
 | `RBR` | Relativized Burn Ratio: severidad de un incendio, continua (compara dos periodos) | Sentinel-2 (20 m), Landsat | – |
@@ -409,7 +409,12 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', 
     (*white-sky*), de un modelo de cómo refleja la superficie en cada dirección
     ([Schaaf et al., 2002](https://doi.org/10.1016/S0034-4257(02)00091-3)).
   - **Landsat**: la conversión de las bandas al albedo de onda corta de [Liang (2001)](https://doi.org/10.1016/S0034-4257(00)00205-4).
-  - **Sentinel-2**: una combinación de las bandas B2 a B8, B11 y B12 con el mismo principio.
+  - **Sentinel-2** (20 m): la conversión de [Bonafoni y Sekertekin (2020)](https://doi.org/10.1109/LGRS.2020.2967085),
+    0,2266·B2 + 0,1236·B3 + 0,1573·B4 + 0,3417·B8 + 0,1170·B11 + 0,0338·B12 (reflectancia de superficie): cada peso es
+    la parte de la radiación solar en superficie que cae en el intervalo de longitudes de onda de su banda. Su píxel es
+    de 20 m porque B11 y B12 son de 20 m. Antes de la versión 0.3.67 se usaban unos pesos sin referencia, sobre todo de
+    las bandas visibles y del borde rojo, que daban menos albedo a la vegetación: no compares valores de antes y de
+    después.
 - **Cuidado**: los de Landsat y Sentinel-2 suponen que la superficie refleja igual en todas direcciones, y en laderas la
   iluminación cambia el valor. No mezcles el albedo de sensores distintos.
 
@@ -2056,8 +2061,7 @@ v1.0.1 © its developers (Yamazaki et al. 2019), licence CC BY-NC 4.0 or ODbL 1.
 
 El catálogo (`catalog.json`) guarda la bibliografía (`references`), cómo citar cada conjunto de datos de Earth Engine
 (`datasets`), las referencias de cada variable y método y las tablas de clases de las capas categóricas (`classes`:
-el código, el nombre y el color de cada ecorregión y de cada bioma). El albedo de Sentinel-2 (ALBEDO) aún no tiene referencia de
-su fórmula; sí se citan sus datos (Sentinel-2).
+el código, el nombre y el color de cada ecorregión y de cada bioma).
 
 ### Qué es cada variable: enlaces a este manual
 

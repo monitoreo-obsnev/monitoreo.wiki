@@ -45,7 +45,7 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
 | `LE` | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
-| `ALBEDO` | Albedo | Sentinel-2, Landsat, MODIS MCD43A3 (500 m) | – |
+| `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Normalized burn ratio (fires) | Sentinel-2, Landsat | – |
 | `RBR` | Relativized Burn Ratio: burn severity, continuous (compares two periods) | Sentinel-2 (20 m), Landsat | – |
@@ -407,7 +407,11 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', 
     (*white-sky*), from a model of how the surface reflects in each direction
     ([Schaaf et al., 2002](https://doi.org/10.1016/S0034-4257(02)00091-3)).
   - **Landsat**: the conversion of the bands to shortwave albedo of [Liang (2001)](https://doi.org/10.1016/S0034-4257(00)00205-4).
-  - **Sentinel-2**: a combination of the bands B2 to B8, B11 and B12 on the same principle.
+  - **Sentinel-2** (20 m): the conversion of [Bonafoni and Sekertekin (2020)](https://doi.org/10.1109/LGRS.2020.2967085),
+    0.2266·B2 + 0.1236·B3 + 0.1573·B4 + 0.3417·B8 + 0.1170·B11 + 0.0338·B12 (surface reflectance): each weight is the
+    share of the solar radiation at the surface that falls in the wavelength interval of its band. Its pixel is 20 m
+    because B11 and B12 are 20 m bands. Before version 0.3.67 it used weights without a reference, mostly of the
+    visible and red-edge bands, which gave less albedo to vegetation: do not compare values from before and after.
 - **Beware**: those of Landsat and Sentinel-2 assume that the surface reflects equally in all directions, and on slopes
   the illumination changes the value. Do not mix the albedo of different sensors.
 
@@ -2025,8 +2029,7 @@ v1.0.1 © its developers (Yamazaki et al. 2019), licence CC BY-NC 4.0 or ODbL 1.
 
 The catalog (`catalog.json`) keeps the bibliography (`references`), how to cite each Earth Engine dataset (`datasets`)
 the references of each variable and method, and the tables of classes of the categorical layers (`classes`: the code,
-name and colour of each ecoregion and each biome). The albedo of Sentinel-2 (ALBEDO) has no reference of its formula yet;
-its data (Sentinel-2) are cited.
+name and colour of each ecoregion and each biome).
 
 ### What each variable is: links to this manual
 
