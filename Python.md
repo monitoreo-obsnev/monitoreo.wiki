@@ -515,6 +515,16 @@ y la recta de Sen de cada mes:
 
 ![Tendencias mensuales del NDVI de MODIS de 2005 a 2024 en el Parque Nacional de Sierra Nevada](images/tendencias_ndvi.png)
 
+**Años autocorrelacionados.** Si el valor de un año depende de los de los años anteriores (una recuperación lenta,
+años secos seguidos), el test de Mann-Kendall encuentra tendencias significativas de más. `test='hamed-rao'` (Hamed y
+Rao, 1998) o `test='tfpw'` (preblanqueo sin tendencia, Yue et al., 2002) lo corrigen, en `trend_table`, `trend_map`,
+`download_trend` y `area_by_class(trend=True)`; las filas traen entonces `n_ratio` (n/n\*) o `r1`. Ver
+[Conceptos](Conceptos#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw).
+
+```python
+t = mo.trend_table(sn, 'NDVI', 'Modis', '2005-01-01', '2024-12-31', step='monthly', test='hamed-rao')
+```
+
 **En cada píxel.** El mapa de la pendiente de Sen del NDVI anual, solo donde la tendencia es significativa:
 
 ```python

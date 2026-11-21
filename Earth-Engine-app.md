@@ -131,7 +131,9 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   the RBR and the RdNBR also gives their standard deviation and coefficient of variation.
 - **Trends (Mann-Kendall and Sen)**: **Trend table** of the region and **Trend map** of a part of the year (**Part of the year of the map**; Sen's
   slope, τ, Z, p-value, initial value or years with data), with the **Colour range** of **Map**: the slope and Z,
-  symmetric around 0; τ (−1 to 1) and the p-value (0 to 0.1), with fixed colours.
+  symmetric around 0; τ (−1 to 1) and the p-value (0 to 0.1), with fixed colours. **Test**: Mann-Kendall, or
+  corrected for the autocorrelation of the yearly values, Hamed-Rao or TFPW (see
+  [Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw)).
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** and periods **Before the fire** and **After the fire**; **Compute the severity** gives the map of the USGS classes
   and the area of each one with the dNBR, the continuous map of the RBR and its statistics (see
   [Concepts](Concepts#rbr-relativized-burn-ratio)), or, with **RdNBR (Miller & Thode 2007 classes)**, the map of the

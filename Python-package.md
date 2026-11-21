@@ -511,6 +511,16 @@ month:
 
 ![Monthly trends of the MODIS NDVI from 2005 to 2024 in the Sierra Nevada National Park](images/tendencias_ndvi.png)
 
+**Autocorrelated years.** If the value of a year depends on those of the years before (a slow recovery, dry years in a
+row), the Mann-Kendall test finds significant trends too often. `test='hamed-rao'` (Hamed and Rao, 1998) or
+`test='tfpw'` (trend-free pre-whitening, Yue et al., 2002) correct for it, in `trend_table`, `trend_map`,
+`download_trend` and `area_by_class(trend=True)`; the rows then have `n_ratio` (n/n\*) or `r1`. See
+[Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw).
+
+```python
+t = mo.trend_table(sn, 'NDVI', 'Modis', '2005-01-01', '2024-12-31', step='monthly', test='hamed-rao')
+```
+
 **In each pixel.** The map of Sen's slope of the annual NDVI, only where the trend is significant:
 
 ```python

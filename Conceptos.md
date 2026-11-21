@@ -1805,6 +1805,39 @@ Interpretación: una pendiente de +0,0019 NDVI/año con p = 0,005 en agosto de 2
 0,036 unidades de NDVI en 19 años, poco probable por azar. Un p-valor alto no prueba que no haya cambio: con pocos
 años o mucha variabilidad, el test no tiene potencia para verlo.
 
+### Valores anuales autocorrelacionados: Hamed-Rao y TFPW
+
+Los valores anuales dependen a menudo de los de los años anteriores: la vegetación se recupera despacio después de un
+incendio, varios años secos vienen seguidos. Esa correlación serial (autocorrelación) hace que el test de Mann-Kendall
+encuentre tendencias significativas de más. La opción `test` (`--test` en la línea de comandos, **Test** en el
+complemento de QGIS y la app de Earth Engine) elige el test de todas las tendencias (tabla, mapa, GeoTIFF y áreas por
+clase de tendencia):
+
+| `test` | Test | Qué cambia |
+|---|---|---|
+| `'mk'` (por defecto) | Mann-Kendall | nada: el test de arriba |
+| `'hamed-rao'` | Mann-Kendall modificado por Hamed y Rao (1998) | la varianza del test se multiplica por n/n\* (columna `n_ratio`), de la autocorrelación de los rangos de los valores sin su tendencia; cambian `z` y `p_value`, no `tau` |
+| `'tfpw'` | preblanqueo sin tendencia (*trend-free pre-whitening*, Yue et al., 2002) | el test se calcula sobre los valores sin su autocorrelación de retardo 1 (columna `r1`); cambian `tau`, `z` y `p_value` |
+
+- **Hamed-Rao**: se ordenan los valores sin su tendencia (valor − pendiente de Sen × año) y se calcula la
+  autocorrelación r_k de esos rangos para cada retardo de k años; solo cuentan los significativos (|r_k| > 1,96/√n),
+  de los retardos 1 a n − 3:
+  n/n\* = 1 + 2 / (n(n−1)(n−2)) · Σ (n−k)(n−k−1)(n−k−2) r_k (Yue et al., 2002, ec. 13). Z es el de Mann-Kendall dividido
+  por √(n/n\*): n/n\* > 1 (autocorrelación positiva) hace la tendencia menos significativa. Con pocos años, n/n\* puede
+  salir 0 o negativo: no se usa (n/n\* = 1, el test de Mann-Kendall).
+- **TFPW**: se quita a los valores la tendencia de Sen (X′ = valor − pendiente × año), se les quita su autocorrelación
+  de retardo 1, r1 (Y′ = X′(año) − r1·X′(año − 1)), se les devuelve la tendencia (Y = Y′ + pendiente × año) y se
+  calcula el test de Mann-Kendall sobre Y, que tiene un año menos. Se aplica siempre, sea cual sea r1.
+- **La pendiente de Sen y el valor inicial** son los mismos con todos los tests (los de los valores). `n` es siempre
+  los años con datos.
+- La autocorrelación es la de [pyMannKendall](https://doi.org/10.21105/joss.01556) (Hussain y Mahmud, 2019):
+  Σ (a(t) − m)(a(t+k) − m) / Σ (a(t) − m)². Los retardos son años del calendario: un año sin datos no une los años de
+  antes y de después. Con todos los años, los resultados son los de pyMannKendall y del paquete de R modifiedmk, salvo
+  que Z se calcula como arriba (sin las correcciones de continuidad y de empates).
+- Una corrección necesita al menos 3 años con datos, y con pocos años la autocorrelación se estima mal: mejor 10 años
+  o más. En cada píxel, Hamed-Rao compara cada par de años: en áreas grandes y periodos largos tarda más que los otros
+  tests.
+
 ## Comparación de dos periodos
 
 Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `other_end`).
@@ -1992,7 +2025,8 @@ Cada resultado dice qué citar con él, con su DOI:
   Copernicus Sentinel, el Copernicus DEM y Landsat
   ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id));
 - los **filtros por píxel** (Cloud Score+ y la SCL de Sen2Cor en Sentinel-2, CFMask en Landsat);
-- el **método**: Mann (1945), Kendall (1938) y Sen (1968) en las tendencias; García y Caselles (1991) y Key y Benson
+- el **método**: Mann (1945), Kendall (1938) y Sen (1968) en las tendencias, y Hamed y Rao (1998) o Yue et al.
+  (2002) en sus correcciones por autocorrelación; García y Caselles (1991) y Key y Benson
   (2006) en el dNBR; Parks et al. (2014) y Silva-Cardoza et al. (2022) en el RBR; Miller y Thode (2007) y Howe et
   al. (2022) en el RdNBR, Veraverbeke et al. (2010) en el NBR de MODIS, y Pearson (1896) en el coeficiente de
   variación;

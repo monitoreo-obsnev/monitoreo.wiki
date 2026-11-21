@@ -393,6 +393,10 @@ Only August and September have a significant trend (p < 0.05): about +0.002 NDVI
 has the values of each year and `mo_trend_table(..., chart = "trends.png")` draws the chart of each month with its Sen
 line.
 
+With `test = "hamed-rao"` or `test = "tfpw"`, the test is corrected for the autocorrelation of the yearly values
+(columns `n_ratio` or `r1`; see [Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw)); also in
+`mo_trend_map()`, `mo_download_trend()` and `mo_area_by_class(trend = TRUE)`.
+
 In each pixel, as GeoTIFF with the bands `slope`, `tau`, `z`, `p_value`, `intercept` and `n`:
 
 ```r

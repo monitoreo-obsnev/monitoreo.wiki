@@ -326,6 +326,10 @@ pendiente de Sen por año y valor inicial.
 
 En el ejemplo, el EVI sube en casi todos los meses, pero solo de forma significativa en agosto y septiembre.
 
+**Test**: `Mann-Kendall`, o corregido por la autocorrelación de los valores anuales, `Hamed-Rao (autocorrelation)` o
+`TFPW (pre-whitening)` (la tabla añade entonces n/n\* o r1); para la tabla, el mapa y **Compute the areas** de la
+tendencia. Ver [Conceptos](Conceptos#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw).
+
 **Trend map**: elige la **Part of the year of the map** (un mes, un bloque de 16 días o el año), marca si quieres
 **only pixels with a significant trend (p < 0.05)** y pulsa **Trend map**. Se añade un GeoTIFF con seis
 bandas por píxel: pendiente de Sen (la que se pinta, de rojo, descenso, a verde, aumento, simétrica en torno a 0

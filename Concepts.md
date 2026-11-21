@@ -1778,6 +1778,38 @@ Interpretation: a slope of +0.0019 NDVI/year with p = 0.005 in August from 2005 
 NDVI units in 19 years, unlikely by chance. A high p-value does not prove that there is no change: with few years or a
 lot of variability, the test has no power to see it.
 
+### Autocorrelated yearly values: Hamed-Rao and TFPW
+
+Yearly values often depend on those of the years before: the vegetation recovers slowly after a fire, several dry
+years come in a row. That serial correlation (autocorrelation) makes the Mann-Kendall test find significant trends too
+often. The option `test` (`--test` in the command line, **Test** in the QGIS plugin and the Earth Engine app) chooses
+the test of every trend (table, map, GeoTIFF and areas by trend class):
+
+| `test` | Test | What changes |
+|---|---|---|
+| `'mk'` (default) | Mann-Kendall | nothing: the test above |
+| `'hamed-rao'` | Mann-Kendall modified by Hamed and Rao (1998) | the variance of the test is multiplied by n/n\* (column `n_ratio`), from the autocorrelation of the ranks of the values without their trend; `z` and `p_value` change, `tau` does not |
+| `'tfpw'` | trend-free pre-whitening (Yue et al., 2002) | the test is computed on the values without their lag-1 autocorrelation (column `r1`); `tau`, `z` and `p_value` change |
+
+- **Hamed-Rao**: the values without their trend (value − Sen's slope × year) are ranked, and the autocorrelation r_k of
+  those ranks is computed for each lag of k years; only the significant ones (|r_k| > 1.96/√n) count, for lags 1 to
+  n − 3:
+  n/n\* = 1 + 2 / (n(n−1)(n−2)) · Σ (n−k)(n−k−1)(n−k−2) r_k (Yue et al., 2002, eq. 13). Z is that of Mann-Kendall divided
+  by √(n/n\*): n/n\* > 1 (positive autocorrelation) makes the trend less significant. With few years, n/n\* may come out
+  0 or negative: it is not used (n/n\* = 1, the Mann-Kendall test).
+- **TFPW**: Sen's trend is removed from the values (X′ = value − slope × year), their lag-1 autocorrelation r1 is
+  removed (Y′ = X′(year) − r1·X′(year − 1)), the trend is added back (Y = Y′ + slope × year) and the Mann-Kendall test
+  is computed on Y, which has one year less. It is always applied, whatever r1.
+- **Sen's slope and the intercept** are the same with every test (those of the values). `n` is always the years with
+  data.
+- The autocorrelation is that of [pyMannKendall](https://doi.org/10.21105/joss.01556) (Hussain and Mahmud, 2019):
+  Σ (a(t) − m)(a(t+k) − m) / Σ (a(t) − m)². The lags are calendar years: a year without data does not join the years
+  before and after it. With every year, the results are those of pyMannKendall and of the R package modifiedmk, except
+  that Z is computed as above (without the corrections for continuity and ties).
+- A correction needs at least 3 years with data, and with few years the autocorrelation is poorly estimated: better 10
+  years or more. On each pixel, Hamed-Rao compares every pair of years: over large areas and long periods it takes
+  longer than the other tests.
+
 ## Comparison of two periods
 
 A **reference period** (`start` to `end`) and **the other period** (`other_start` to `other_end`).
@@ -1962,7 +1994,8 @@ Every result says what to cite with it, with its DOI:
   Earth Engine data catalog or in the GEE Community Catalog says, with the credit lines of the Copernicus Sentinel data,
   the Copernicus DEM and Landsat ([Earth Engine data by its ID](#earth-engine-data-by-its-id));
 - the **pixel filters** (Cloud Score+ and the SCL of Sen2Cor for Sentinel-2, CFMask for Landsat);
-- the **method**: Mann (1945), Kendall (1938) and Sen (1968) for the trends; García and Caselles (1991) and Key and
+- the **method**: Mann (1945), Kendall (1938) and Sen (1968) for the trends, and Hamed and Rao (1998) or Yue et al.
+  (2002) for their corrections for autocorrelation; García and Caselles (1991) and Key and
   Benson (2006) for the dNBR; Parks et al. (2014) and Silva-Cardoza et al. (2022) for the RBR; Miller and Thode
   (2007) and Howe et al. (2022) for the RdNBR, Veraverbeke et al. (2010) for the NBR of MODIS, and Pearson (1896)
   for the coefficient of variation;

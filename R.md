@@ -393,6 +393,10 @@ Solo agosto y septiembre tienen una tendencia significativa (p < 0,05): unas +0,
 `attr(tr, "yearly")` tiene los valores de cada año y `mo_trend_table(..., chart = "tendencias.png")` dibuja la gráfica
 de cada mes con su recta de Sen.
 
+Con `test = "hamed-rao"` o `test = "tfpw"`, el test se corrige por la autocorrelación de los valores anuales
+(columnas `n_ratio` o `r1`; ver [Conceptos](Conceptos#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw)); también
+en `mo_trend_map()`, `mo_download_trend()` y `mo_area_by_class(trend = TRUE)`.
+
 En cada píxel, en GeoTIFF con las bandas `slope`, `tau`, `z`, `p_value`, `intercept` y `n`:
 
 ```r

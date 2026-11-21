@@ -321,6 +321,10 @@ per year and initial value.
 
 In the example, the EVI rises in almost every month, but only significantly in August and September.
 
+**Test**: `Mann-Kendall`, or corrected for the autocorrelation of the yearly values, `Hamed-Rao (autocorrelation)` or
+`TFPW (pre-whitening)` (the table then adds n/n\* or r1); for the table, the map and **Compute the areas** of the
+trend. See [Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw).
+
 **Trend map**: choose the **Part of the year of the map** (a month, a 16-day block or the year), check if you want
 **only pixels with a significant trend (p < 0.05)** and click **Trend map**. A GeoTIFF is added with six bands per
 pixel: Sen's slope (the one that is painted, from red, decrease, to green, increase, symmetric around 0 up to the

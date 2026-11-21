@@ -418,6 +418,9 @@ monitoreo trend NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2005-
     --step monthly --csv trends.csv --png trends.png
 ```
 
+`--test hamed-rao` or `--test tfpw` (also in `areas --trend`) corrects the test for the autocorrelation of the yearly
+values (columns `n_ratio` or `r1`; see [Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw)).
+
 Compare 2020-2024 with 2005-2009, month by month:
 
 ```bash
