@@ -657,7 +657,7 @@ monitoreo run ndvi.parameters.json --out ndvi_otra   # ndvi_otra.csv, ndvi_otra.
 monitoreo projects              # tus proyectos de Google Cloud registrados en Earth Engine
 monitoreo about                 # descripción y agradecimientos
 monitoreo mcp                   # servidor MCP (ver la página MCP)
-monitoreo assistant             # asistente para gestores, en su ventana (ver la página Asistente)
+monitoreo assistant             # asistente de IA, en su ventana (ver la página Asistente)
 monitoreo --version             # la versión y la fecha en que se publicó: 0.3.41 (released 2026-11-13)
 ```
 

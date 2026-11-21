@@ -11,7 +11,7 @@ result to you, with the table, the chart and the files.
 The functions are the same as those of [Python](Python-package): the assistant does not invent the data, it computes
 them with MonitorEO. It is advisable to check which tool it called and with which options (the clients show it).
 
-**Without Claude or another AI service?** The [assistant for managers](Assistant) uses this server from a chat in its
+**Without Claude or another AI service?** The [AI assistant](Assistant) uses this server from a chat in its
 own window, with an open language model on your computer (Ollama). It shows the results and the maps without
 interpreting them and gathers them into a report to print or save as PDF.
 

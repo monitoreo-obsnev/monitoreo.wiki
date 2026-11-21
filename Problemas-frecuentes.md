@@ -409,7 +409,7 @@ compartida de MonitorEO.
 **"ERROR: the port 8765 is in use".** Otro programa usa ese puerto: arranca con `monitoreo assistant --port 8800`.
 
 **"This page is of an earlier session of the assistant".** El asistente se ha cerrado o reiniciado: cierra la
-pestaña y abre el asistente otra vez (doble clic en **MonitorEO Assistant** del Escritorio o `monitoreo assistant`).
+pestaña y abre el asistente otra vez (doble clic en **MonitorEO AI Assistant** del Escritorio o `monitoreo assistant`).
 
 **Un cálculo tarda mucho y quiero pedir otra cosa.** Pulsa **Stop** (el botón **Send** mientras el asistente
 responde): para la respuesta y el cálculo en Earth Engine, y puedes escribir otra petición en el momento, por ejemplo

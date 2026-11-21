@@ -13,7 +13,7 @@ download.
 > panel, sign in to Earth Engine through the browser with the **Authenticate…** button.
 >
 > **Do you want to ask for computations in natural language without Claude?** The
-> [assistant for managers](Assistant) has an installer for Windows (double click) and macOS (double click or a single
+> [AI assistant](Assistant) has an installer for Windows (double click) and macOS (double click or a single
 > command in the Terminal), with nothing else to install.
 
 ## What you are going to install

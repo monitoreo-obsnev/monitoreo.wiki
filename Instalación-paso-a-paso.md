@@ -12,7 +12,7 @@ cosas.
 > la cuenta compartida de MonitorEO. Para usar tu cuenta, haz el paso 1 de esta guía y, en el panel de MonitorEO,
 > identifícate en Earth Engine por el navegador con el botón **Authenticate…**.
 >
-> **¿Quieres pedir cálculos en lenguaje natural sin Claude?** El [asistente para gestores](Asistente) tiene un
+> **¿Quieres pedir cálculos en lenguaje natural sin Claude?** El [asistente de IA](Asistente) tiene un
 > instalador para Windows (doble clic) y macOS (doble clic o una sola orden en el Terminal), sin nada más que
 > instalar.
 

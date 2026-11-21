@@ -18,7 +18,7 @@ models** (MCP), with step-by-step examples.
 | See maps, time series and trends in the browser, without installing anything or having an Earth Engine account | [Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) | [Earth Engine app](Earth-Engine-app) |
 | Make maps, time series and trends without programming, next to my own layers | QGIS plugin | [QGIS plugin](QGIS-plugin) |
 | Ask in natural language ("has the NDVI of Doñana changed in summer?") | MCP server, with Claude or another model | [MCP server](MCP-server) |
-| Ask for computations in natural language without Claude, with an open model on my computer, and gather them in a PDF report, without interpretation | Assistant for managers (uses the MCP server) | [Assistant](Assistant) |
+| Ask for computations in natural language without Claude, with an open model on my computer, and gather them in a PDF report, without interpretation | AI assistant (uses the MCP server) | [Assistant](Assistant) |
 | Automate analyses in scripts or notebooks | Python package | [Python package](Python-package) |
 | Run computations from the terminal | Command line (comes with the Python package) | [Command line](Command-line) |
 | Work in R with `sf`, `terra`, `ggplot2` or `rgee` | R package | [R package](R-package) |
@@ -67,7 +67,7 @@ from the **GEE Community Catalog**, whose datasets every tool lists by theme
 3. [Concepts](Concepts): variables, regions, periods, metrics, filters, trends and comparisons. It is common to all
    the tools.
 4. The manual of your tool: [Earth Engine app](Earth-Engine-app), [QGIS plugin](QGIS-plugin), [MCP server](MCP-server)
-   (and the [assistant for managers](Assistant)), [Python package](Python-package) (and [Command line](Command-line))
+   (and the [AI assistant](Assistant)), [Python package](Python-package) (and [Command line](Command-line))
    or [R package](R-package).
 5. If something fails: [Troubleshooting](Troubleshooting).
 

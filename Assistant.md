@@ -1,6 +1,6 @@
 *[Versión en español](Asistente)*
 
-# Assistant for managers
+# AI assistant
 
 The assistant is a simpler way to use the [MCP server](MCP-server): a chat in its own window, on your computer, with the
 language model of MonitorEO, **Claude Sonnet 5.5** by Anthropic, which runs in the cloud through MonitorEO, with nothing to
@@ -87,13 +87,13 @@ The installer does everything, with no administrator rights and no need to know 
 
      **With the `.command` file, without typing anything**: download
      [asistente-monitoreo-macos.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-macos.zip) and double-click it
-     (Safari unzips it by itself). Inside is **Install the MonitorEO assistant.command**, the same installer; it comes
+     (Safari unzips it by itself). Inside is **Install the MonitorEO AI assistant.command**, the same installer; it comes
      in a zip so that it keeps its permission to run. Double-click it. As it is not signed, macOS does not open it
      the first time: it warns "… Not Opened" or "Apple could not verify…". To allow it, only once:
 
      1. Click **Done** (not **Move to Trash**).
      2. Open the Apple menu > **System Settings** > **Privacy & Security** and scroll down to **Security**, where it
-        says that *Install the MonitorEO assistant.command* was blocked.
+        says that *Install the MonitorEO AI assistant.command* was blocked.
      3. Click **Open Anyway**. The button is there for an hour after the warning: if it is not, double-click the file
         again and go back to **Privacy & Security**.
      4. macOS asks again whether you want to open it: click **Open Anyway** again and, when it asks, confirm with your
@@ -105,7 +105,7 @@ The installer does everything, with no administrator rights and no need to know 
      Terminal command.
    - **Windows 10 or 11**: download
      [asistente-monitoreo-windows.zip](https://github.com/monitoreo-obsnev/monitoreo/releases/latest/download/asistente-monitoreo-windows.zip), open it and double-click
-     **Install the MonitorEO assistant.bat**. As it is not signed, Windows may warn "Windows protected your PC":
+     **Install the MonitorEO AI assistant.bat**. As it is not signed, Windows may warn "Windows protected your PC":
      click **More info** and **Run anyway**.
    - **Ubuntu 22.04, 24.04 or 26.04 LTS** (on a PC or on ARM): open the **Terminal** (press `Ctrl+Alt+T`), paste this
      command with `Ctrl+Shift+V` and press Enter:
@@ -120,7 +120,7 @@ The installer does everything, with no administrator rights and no need to know 
    A window opens that tells you what it is doing. It downloads and installs Python, Earth Engine, GDAL and MonitorEO in
    the `MonitorEO` folder of your user (about 0.2 GB to download and 1 GB on disk, and on Windows 0.3 and 1.7 GB; on a Mac, one minute). You do not
    have to type anything.
-3. When it finishes, the assistant opens in its own window, and **MonitorEO Assistant** is left on the **Desktop** (an
+3. When it finishes, the assistant opens in its own window, and **MonitorEO AI Assistant** is left on the **Desktop** (an
    app on macOS, a shortcut on Windows and on Ubuntu, where it is also among the applications: press the Super key
    and type *MonitorEO*) to open it again with a double click, with no Terminal or console. The
    installer window can be closed. To close the assistant, close its window (or, on macOS, `Cmd+Q`); with a model on
@@ -180,14 +180,14 @@ Everything stays in your user folder, without touching the system:
 | `MonitorEO` | Also: the settings (`assistant.json`), your study areas (`capas`), the reports (`informes`) and the results |
 
 To uninstall it, delete `MonitorEO/entorno`, `MonitorEO/micromamba`, `MonitorEO/ollama` and `.ollama`, and
-**MonitorEO Assistant** (or **Asistente de MonitorEO**, if it comes from an earlier version; reinstalling replaces it) from the Desktop (the results, the layers and the reports are in the rest of `MonitorEO`). To install it again,
+**MonitorEO AI Assistant** (or **MonitorEO Assistant** or **Asistente de MonitorEO**, if it comes from an earlier version; reinstalling replaces it) from the Desktop (the results, the layers and the reports are in the rest of `MonitorEO`). To install it again,
 delete `MonitorEO/entorno` and open the installer again.
 
 On Windows, while it installs, the packages are in `C:\MonitorEO-pkgs`, which it deletes at the end: in your user
 folder, the path of some of their files would pass the 260 characters that Windows allows. If an installation
 stops halfway, you can delete that folder.
 
-On Ubuntu, the installer also puts **MonitorEO Assistant** among the applications
+On Ubuntu, the installer also puts **MonitorEO AI Assistant** among the applications
 (`.local/share/applications/monitoreo-assistant.desktop`, with its icon, `.local/share/icons/monitoreo-assistant.png`),
 which opens the assistant with `MonitorEO/entorno/bin/monitoreo-assistant`: to uninstall it, delete those two files
 too.

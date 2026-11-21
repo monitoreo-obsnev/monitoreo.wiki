@@ -656,7 +656,7 @@ monitoreo run ndvi.parameters.json --out ndvi_again  # ndvi_again.csv, ndvi_agai
 monitoreo projects              # your Google Cloud projects registered in Earth Engine
 monitoreo about                 # description and acknowledgements
 monitoreo mcp                   # MCP server (see the MCP server page)
-monitoreo assistant             # assistant for managers, in its own window (see the Assistant page)
+monitoreo assistant             # AI assistant, in its own window (see the Assistant page)
 monitoreo --version             # the version and the date it was released: 0.3.41 (released 2026-11-13)
 ```
 

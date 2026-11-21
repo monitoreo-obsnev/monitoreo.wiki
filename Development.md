@@ -62,10 +62,10 @@ other change; `evals/` has its test cases.
 
 ## Languages of the texts
 
-The texts of the tools (QGIS plugin, assistant for managers, Earth Engine app, results viewer, reports, installers,
+The texts of the tools (QGIS plugin, AI assistant, Earth Engine app, results viewer, reports, installers,
 command line, R and Python packages, MCP server) are in English; the documentation is in Spanish and English. Each
 wiki page has its English page (and the README has both languages). So the new texts of a tool are written in English,
-and the new sections of the manual are written in both languages. The assistant for managers keeps answering in the
+and the new sections of the manual are written in both languages. The AI assistant keeps answering in the
 language of each question.
 
 ## Where each tool is
@@ -79,7 +79,7 @@ them; the Earth Engine app is the JavaScript translation of the core of the pack
 | Python package `monitoreo` and command line | `src/monitoreo` (`cli.py`) | [Python package](Python-package), [Command line](Command-line) |
 | QGIS plugin **MonitorEO** | `qgis/monitoreo_qgis` | [QGIS plugin](QGIS-plugin) |
 | MCP server | `src/monitoreo/mcp_server.py` | [MCP server](MCP-server) |
-| Assistant for managers | `src/monitoreo/assistant.py` (web server, window and MCP client), `ui/assistant.html` (the page, with Leaflet in `ui/vendor`), `report.py` (the report and the map views), `engine.py` (Ollama) and `manual.py` (search in this wiki); `wiki.py`, the section of this wiki of each variable, for the links of the results (`manual`; its copy in `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` checks that every variable of the catalog has its own and that their headings are those of Conceptos and Concepts) | [Assistant](Assistant) |
+| AI assistant | `src/monitoreo/assistant.py` (web server, window and MCP client), `ui/assistant.html` (the page, with Leaflet in `ui/vendor`), `report.py` (the report and the map views), `engine.py` (Ollama) and `manual.py` (search in this wiki); `wiki.py`, the section of this wiki of each variable, for the links of the results (`manual`; its copy in `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` checks that every variable of the catalog has its own and that their headings are those of Conceptos and Concepts) | [Assistant](Assistant) |
 | R package `monitoreo` | `r/monitoreo` | [R package](R-package) |
 | Results viewer | `src/monitoreo/viewer`, `monitoreo publish` | [Results viewer](Results-viewer) |
 
@@ -349,14 +349,14 @@ The installers are in `installer/`: `macos/instalar.sh`, `linux/instalar.sh` and
 `-text` in `.gitattributes`, and without accents). They install the `environment.yml` of `main` with micromamba in
 `~/MonitorEO/entorno`, create the Desktop shortcut (on Windows, a shortcut with the same name) and open the assistant
 with `python -s -m monitoreo.cli assistant`,
-without a terminal: on macOS, the app `MonitorEO Assistant.app` (an `Info.plist` and a script; since the computer
+without a terminal: on macOS, the app `MonitorEO AI Assistant.app` (an `Info.plist` and a script; since the computer
 itself creates it, it is not quarantined and does not need to be signed); on Windows, a shortcut to `pythonw.exe`.
 Without a terminal, the messages go to `~/MonitorEO/assistant-output.log`. They are downloaded from
 `raw.githubusercontent.com` with the one-line commands of [Assistant](Assistant#installation) (what curl downloads is
 not quarantined on macOS nor given the Internet mark on Windows, so they are not blocked for being unsigned) or as a
 zip: the workflow `.github/workflows/installers.yml` compresses them (`asistente-monitoreo-macos.zip`, with
-`Install the MonitorEO assistant.command` with the execute permission, and `asistente-monitoreo-windows.zip`, with
-`Install the MonitorEO assistant.bat`) and attaches them to each release; the wiki links
+`Install the MonitorEO AI assistant.command` with the execute permission, and `asistente-monitoreo-windows.zip`, with
+`Install the MonitorEO AI assistant.bat`) and attaches them to each release; the wiki links
 them at `releases/latest/download/`. To attach them to a release that already exists: *Actions > Assistant installers >
 Run workflow*, with its tag. For macOS and Windows to open the zips without warnings they would have to be signed (on
 macOS, with an Apple Developer ID certificate and its notarization). To test the macOS one without touching your

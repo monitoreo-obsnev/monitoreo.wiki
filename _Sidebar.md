@@ -174,7 +174,7 @@
 
 </details>
 
-<details><summary><a href="Asistente">Asistente para gestores</a></summary>
+<details><summary><a href="Asistente">Asistente de IA</a></summary>
 
 - [Dónde se calcula](Asistente#dónde-se-calcula)
 - [Instalación](Asistente#instalación)
@@ -569,7 +569,7 @@
 
 </details>
 
-<details><summary><a href="Assistant">Assistant for managers</a></summary>
+<details><summary><a href="Assistant">AI assistant</a></summary>
 
 - [Where it computes](Assistant#where-it-computes)
 - [Installation](Assistant#installation)

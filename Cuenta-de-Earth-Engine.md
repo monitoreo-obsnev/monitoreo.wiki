@@ -105,7 +105,7 @@ Las credenciales se guardan una vez por ordenador y valen para todas las herrami
 
 - **QGIS**: pulsa **Authenticate…**, que abre el navegador para iniciar sesión, y elige tu proyecto en el menú de
   **Projects…** (o escribe el ID en **Project**) ([QGIS](QGIS)).
-- **Asistente para gestores**: en la configuración, **Use my Google account** y elige tu proyecto en la lista **Your
+- **Asistente de IA**: en la configuración, **Use my Google account** y elige tu proyecto en la lista **Your
   project** (o **Another project… (write it)** y escribe el ID) ([Asistente](Asistente)).
 - **Python y R**: `mo.init('tu-id-de-proyecto')` o `mo_init("tu-id-de-proyecto")`, tras `earthengine authenticate`;
   `mo.own_projects()` y `mo_projects()` listan tus proyectos ([Python](Python), [R](R)).

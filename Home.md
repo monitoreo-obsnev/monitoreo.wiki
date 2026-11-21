@@ -22,7 +22,7 @@ Esta wiki es el manual de las herramientas de MonitorEO: la **app de Earth Engin
 | Ver mapas, series y tendencias en el navegador, sin instalar nada ni tener cuenta de Earth Engine | [App de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) | [App de Earth Engine](App-de-Earth-Engine) |
 | Hacer mapas, series y tendencias sin programar, junto a mis capas | Plugin de QGIS | [QGIS](QGIS) |
 | Preguntar en lenguaje natural ("¿ha cambiado el NDVI de Doñana en verano?") | Servidor MCP, con Claude u otro modelo | [MCP](MCP) |
-| Pedir cálculos en lenguaje natural sin Claude, con un modelo abierto en mi ordenador, y reunirlos en un informe en PDF, sin interpretación | Asistente para gestores (usa el servidor MCP) | [Asistente](Asistente) |
+| Pedir cálculos en lenguaje natural sin Claude, con un modelo abierto en mi ordenador, y reunirlos en un informe en PDF, sin interpretación | Asistente de IA (usa el servidor MCP) | [Asistente](Asistente) |
 | Automatizar análisis en scripts o cuadernos | Paquete de Python | [Python](Python) |
 | Lanzar cálculos desde la terminal | Línea de comandos (viene con el paquete de Python) | [Línea de comandos](Línea-de-comandos) |
 | Trabajar en R con `sf`, `terra`, `ggplot2` o `rgee` | Paquete de R | [R](R) |
@@ -70,7 +70,7 @@ todas las herramientas ([Datos de Earth Engine por su ID](Conceptos#datos-de-ear
 3. [Conceptos](Conceptos): variables, regiones, periodos, métricas, filtros, tendencias y comparaciones. Es común a
    todas las herramientas.
 4. El manual de tu herramienta: [App de Earth Engine](App-de-Earth-Engine), [QGIS](QGIS), [MCP](MCP) (y el
-   [asistente para gestores](Asistente)), [Python](Python) (y [Línea de comandos](Línea-de-comandos)) o [R](R).
+   [asistente de IA](Asistente)), [Python](Python) (y [Línea de comandos](Línea-de-comandos)) o [R](R).
 5. Si algo falla: [Problemas frecuentes](Problemas-frecuentes).
 
 El código está en el [repositorio](https://github.com/monitoreo-obsnev/monitoreo) (cómo está organizado y cómo se

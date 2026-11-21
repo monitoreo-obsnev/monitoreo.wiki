@@ -72,7 +72,7 @@ projects, so it gives those it finds: if yours is missing, write it
 | [QGIS plugin](QGIS-plugin) | The plugin zip. It has everything inside: no Python or conda needed. |
 | [Python package](Python-package) and [Command line](Command-line) | The `monitoreo` package (best with the conda environment) |
 | [MCP server](MCP-server) | The `monitoreo` package and an entry in the configuration of Claude Desktop, Claude Code or another client. Without knowing Python: [step-by-step installation](Step-by-step-installation) |
-| [Assistant for managers](Assistant) | Its [installer](Assistant#installation): double click on Windows; on macOS, double click or one command in the Terminal; one command on Ubuntu (or the conda environment). It uses the model of MonitorEO, in the cloud, with nothing more to download; a model on your computer (Ollama), optional, downloads about 5 GB the first time |
+| [AI assistant](Assistant) | Its [installer](Assistant#installation): double click on Windows; on macOS, double click or one command in the Terminal; one command on Ubuntu (or the conda environment). It uses the model of MonitorEO, in the cloud, with nothing more to download; a model on your computer (Ollama), optional, downloads about 5 GB the first time |
 | [R package](R-package) | The Python package `monitoreo` and the R package `monitoreo` |
 
 ### QGIS plugin

@@ -106,7 +106,7 @@ The credentials are saved once per computer and work for every tool
 
 - **QGIS**: click **Authenticate…**, which opens the browser to sign in, and choose your project in the menu of
   **Projects…** (or type the ID in **Project**) ([QGIS plugin](QGIS-plugin)).
-- **Assistant for managers**: in the settings, **Use my Google account** and choose your project in the list **Your
+- **AI assistant**: in the settings, **Use my Google account** and choose your project in the list **Your
   project** (or **Another project… (write it)** and type the ID) ([Assistant](Assistant)).
 - **Python and R**: `mo.init('your-project-id')` or `mo_init("your-project-id")`, after `earthengine authenticate`;
   `mo.own_projects()` and `mo_projects()` list your projects ([Python package](Python-package), [R package](R-package)).

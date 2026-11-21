@@ -405,7 +405,7 @@ MonitorEO.
 **"ERROR: the port 8765 is in use".** Another program uses that port: start with `monitoreo assistant --port 8800`.
 
 **"This page is of an earlier session of the assistant".** The assistant was closed or restarted: close the tab and
-open the assistant again (double click on **MonitorEO Assistant** on the Desktop or `monitoreo assistant`).
+open the assistant again (double click on **MonitorEO AI Assistant** on the Desktop or `monitoreo assistant`).
 
 **A computation takes long and I want to ask for something else.** Click **Stop** (the button **Send** while the
 assistant answers): it stops the answer and the computation in Earth Engine, and you can write another request at
