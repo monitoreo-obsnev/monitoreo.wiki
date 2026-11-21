@@ -412,9 +412,9 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', 
   - **Sentinel-2** (20 m): la conversión de [Bonafoni y Sekertekin (2020)](https://doi.org/10.1109/LGRS.2020.2967085),
     0,2266·B2 + 0,1236·B3 + 0,1573·B4 + 0,3417·B8 + 0,1170·B11 + 0,0338·B12 (reflectancia de superficie): cada peso es
     la parte de la radiación solar en superficie que cae en el intervalo de longitudes de onda de su banda. Su píxel es
-    de 20 m porque B11 y B12 son de 20 m. Antes de la versión 0.3.67 se usaban unos pesos sin referencia, sobre todo de
-    las bandas visibles y del borde rojo, que daban menos albedo a la vegetación: no compares valores de antes y de
-    después.
+    de 20 m porque B11 y B12 son de 20 m. Antes de la versión 0.3.67 del plugin de QGIS y de la app de Earth Engine
+    (0.3.77 del paquete) se usaban unos pesos sin referencia, sobre todo de las bandas visibles y del borde rojo, que
+    daban menos albedo a la vegetación: no compares valores de antes y de después.
 - **Cuidado**: los de Landsat y Sentinel-2 suponen que la superficie refleja igual en todas direcciones, y en laderas la
   iluminación cambia el valor. No mezcles el albedo de sensores distintos.
 

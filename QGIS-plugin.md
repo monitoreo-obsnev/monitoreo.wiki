@@ -376,7 +376,7 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
 A window opens with the hectares of each class of the USGS over each feature of the region, each class with its colour,
 and the burned area (dNBR ≥ 0.1), and the size of the pixels it used. It always uses the pixels of the data: as the maps,
 in regions of more than 4 million pixels it computes nothing and says what to change. So it gives the same hectares as the
-other tools (956.4 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 10 m). It has the
+other tools (849.8 ha burned in the [command line](Command-line#burn-severity-of-a-fire), with pixels of 20 m). It has the
 references to cite and the buttons **Save CSV…** and **Save GeoTIFF…**. The map gets the
 layer of the GeoTIFF with the band `severity` drawn with the classes and colours of the USGS, as in the other tools of
 MonitorEO, and their names and dNBR in the legend of the layer; it also has the bands `dnbr`, `nbr_before` and

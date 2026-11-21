@@ -590,9 +590,9 @@ El incendio de agosto de 2023 en el Parque Nacional del Teide, con Sentinel-2 (v
 ```python
 s = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14',   # antes
                      '2023-09-15', '2023-11-30', path='severidad.tif', csv='severidad.csv')   # después
-s['burned_ha']                                  # {'El Teide': 956.4}: hectáreas con dNBR >= 0,1
+s['burned_ha']                                  # {'El Teide': 849.8}: hectáreas con dNBR >= 0,1
 [(r['label'], round(r['ha'])) for r in s['classes'] if r['class'] >= 1]
-# [('Low severity', 559), ('Moderate-low severity', 318), ('Moderate-high severity', 79), ('High severity', 0)]
+# [('Low severity', 471), ('Moderate-low severity', 304), ('Moderate-high severity', 75), ('High severity', 0)]
 r = mo.burn_severity({'wdpa_id': 389013}, 'Sentinel-2', '2023-05-15', '2023-08-14',
                      '2023-09-15', '2023-11-30', index='RBR', path='rbr.tif')   # el RBR, continuo
 r['stats']                                      # [{'region', 'mean', 'median', 'p10', 'p90', 'min', 'max', 'ha'}]

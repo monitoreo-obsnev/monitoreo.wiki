@@ -382,7 +382,7 @@ El incendio de agosto de 2023 en el Parque Nacional del Teide, como en el [paque
 Se abre una ventana con las hectáreas de cada clase del USGS sobre cada polígono de la región, cada clase con su color,
 y la superficie quemada (dNBR ≥ 0,1), y el tamaño de los píxeles que ha usado. Usa siempre los píxeles de los datos: como los mapas, en regiones
 de más de 4 millones de píxeles no calcula nada y avisa de qué cambiar. Por eso da las mismas hectáreas que las
-demás herramientas (956,4 ha quemadas en la [línea de comandos](Línea-de-comandos#severidad-de-un-incendio), con píxeles de 10 m). Trae las referencias que citar y los botones **Save CSV…** y **Save GeoTIFF…**. Al mapa llega
+demás herramientas (849,8 ha quemadas en la [línea de comandos](Línea-de-comandos#severidad-de-un-incendio), con píxeles de 20 m). Trae las referencias que citar y los botones **Save CSV…** y **Save GeoTIFF…**. Al mapa llega
 la capa del GeoTIFF con la banda `severity` dibujada con las clases y colores del USGS, como en las demás herramientas
 de MonitorEO, y sus nombres y su dNBR en la leyenda de la capa; tiene también las bandas `dnbr`, `nbr_before` y
 `nbr_after`, que muestra **Identificar objetos**.
