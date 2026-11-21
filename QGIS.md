@@ -371,7 +371,7 @@ El incendio de agosto de 2023 en el Parque Nacional del Teide, como en el [paque
    389013).
 2. **Theme**: **Fire**. El grupo **Burn severity of a fire (dNBR, RBR or RdNBR)** aparece al final del panel; no está en los
    demás temas.
-3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** para incendios
+3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (20 m)** (**Landsat (30 m)** para incendios
    anteriores a 2017).
 4. **Before the fire**: `2023-05-15` a `2023-08-14`; **After the fire**: `2023-09-15` a `2023-11-30` (las fechas que
    trae el panel la primera vez). Cada periodo es la mediana de sus imágenes en cada píxel, con los filtros por píxel

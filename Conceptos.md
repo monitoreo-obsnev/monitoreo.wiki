@@ -38,11 +38,11 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `NDVI` | Índice de vegetación de diferencia normalizada | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 y Aqua MYD13Q1 (250 m) | – |
 | `EVI` | Índice de vegetación mejorado | Sentinel-2, Landsat, MODIS MOD13Q1 y MYD13Q1 | – |
 | `LAI` | Índice de área foliar | MODIS MCD15A3H (500 m) | – |
-| `Chl-a` | Concentración de clorofila (agua) | Sentinel-2, MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
-| `NDCI` | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 | – |
+| `Chl-a` | Concentración de clorofila (agua) | Sentinel-2 (20 m), MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
+| `NDCI` | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 (20 m) | – |
 | `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023) | – |
-| `LSWI` | Índice de agua superficial terrestre | Sentinel-2, Landsat | – |
-| `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
+| `LSWI` | Índice de agua superficial terrestre | Sentinel-2 (20 m), Landsat | – |
+| `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
 | `SCF` | Frecuencia de nieve | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 y MYD10A1 (500 m) | % |
 | `SCD` | Días de nieve | Landsat, Sentinel-2, MODIS MOD10A1 y MYD10A1 | días |
 | `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
@@ -50,9 +50,9 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
-| `NBR` | Índice normalizado de quema (incendios) | Sentinel-2, Landsat | – |
+| `NBR` | Índice normalizado de quema (incendios) | Sentinel-2 (20 m), Landsat | – |
 | `RBR` | Relativized Burn Ratio: severidad de un incendio, continua (compara dos periodos) | Sentinel-2 (20 m), Landsat | – |
-| `RdNBR` | dNBR relativo: severidad de un incendio, con sus clases (compara dos periodos) | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD09GA y Aqua MYD09GA (500 m) | – |
+| `RdNBR` | dNBR relativo: severidad de un incendio, con sus clases (compara dos periodos) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA y Aqua MYD09GA (500 m) | – |
 | `ELEVATION` | Elevación | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Pendiente | Copernicus DEM GLO-30 | grados |
 | `TWI` | Índice topográfico de humedad | MERIT Hydro (90 m) | – |
@@ -78,7 +78,7 @@ Cada sensor tiene su tamaño de píxel (la resolución espacial), su frecuencia 
 
 | Sensor | Píxel | Una imagen cada | Desde | Para |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m las bandas del infrarrojo de onda corta, que usan el LSWI y el NBR) | unos 5 días | 28-3-2017 (reflectancia de superficie, nivel 2A) | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
+| Sentinel-2 | 10 m (20 m las bandas del borde rojo y del infrarrojo de onda corta, y con ellas el LSWI, el NDSI, el NDCI, la clorofila, el NBR, el albedo y la severidad de los incendios) | unos 5 días | 28-3-2017 (reflectancia de superficie, nivel 2A) | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
 | Landsat | 30 m | 16 días (8 cuando hay dos satélites a la vez) | 1984 | Series largas y tendencias de décadas. Entre mayo de 2012 y marzo de 2013 no hay imágenes |
 | MODIS | 250 m a 1 km (4,6 km la clorofila) | 1 día, o compuestos de 4, 8 o 16 días según la variable | 2000 | Regiones grandes, la estacionalidad y las variables que solo da MODIS (evapotranspiración, LAI, aerosoles) |
 
@@ -453,7 +453,7 @@ la severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr) y, para
   imágenes con los filtros por píxel. |NBR antes| vale al menos 0,001, como en
   [Howe et al. (2022)](https://doi.org/10.3390/rs14205249), para no dividir por cero donde el NBR de antes es 0.
 - **En MonitorEO**: la variable `RdNBR`, con el NBR de:
-  - **Sentinel-2** (desde el 28-3-2017): bandas B8 y B12, 10 m. Howe et al. (2022) compararon el RdNBR de Sentinel-2
+  - **Sentinel-2** (desde el 28-3-2017): bandas B8 y B12, 20 m (el píxel de B12). Howe et al. (2022) compararon el RdNBR de Sentinel-2
     con estas bandas y el de Landsat 8 en el oeste de Norteamérica, y los umbrales de sus clases salieron parecidos a
     los del artículo.
   - **Landsat** (desde 1984; Landsat 5, 7 hasta mayo de 2003, 8 y 9): NIR y SWIR2, 30 m (las bandas 4 y 7 del Landsat
@@ -1917,7 +1917,7 @@ del incendio, **con las clases de severidad del artículo** (qué mide, sus clas
 
 RdNBR = dNBR / √|NBR antes|, con |NBR antes| de al menos 0,001
 
-- **Sensores**: `Sentinel-2` (B8 y B12, 10 m, desde 2017), `Landsat` (NIR y SWIR2, 30 m, desde 1984) y `Modis` (bandas
+- **Sensores**: `Sentinel-2` (B8 y B12, 20 m, desde 2017), `Landsat` (NIR y SWIR2, 30 m, desde 1984) y `Modis` (bandas
   2 y 7 de la reflectancia diaria, 500 m): Terra (`MODIS/061/MOD09GA`, desde 2000), la de por defecto, o Aqua con
   `collection="MODIS/061/MYD09GA"` (desde julio de 2002). MODIS solo está con el RdNBR (el dNBR y el RBR lo
   rechazan), y `collection` solo vale para el RdNBR de MODIS.
@@ -1961,7 +1961,7 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
 - **Como región**: `{'file': 'perimetro.gpkg', 'name_field': 'region'}` en Python, la línea de comandos y el
   servidor MCP; `mo_sf(sf::read_sf("perimetro.gpkg"), "region")` en R; la capa del perímetro en **Region** > **Layer**
   en QGIS; **Use as the region** en la app; y, en el asistente, el área de estudio `burned_area_<n>` que crea solo.
-- Es un perímetro **de la imagen**, no de campo: sigue los bordes de los píxeles (10 m con Sentinel-2, 30 m con
+- Es un perímetro **de la imagen**, no de campo: sigue los bordes de los píxeles (20 m con Sentinel-2, 30 m con
   Landsat, 500 m con MODIS) y los filtros de píxeles y las condiciones de **Only the pixels where** dejan huecos donde
   no hay datos (los de menos de `min_ha`, rellenos).
 

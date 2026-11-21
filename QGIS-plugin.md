@@ -367,7 +367,7 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
    389013).
 2. **Theme**: **Fire**. The group **Burn severity of a fire (dNBR, RBR or RdNBR)** appears at the bottom of the panel; it is
    not in the other themes.
-3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (10 m)** (**Landsat (30 m)** for fires before 2017).
+3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (20 m)** (**Landsat (30 m)** for fires before 2017).
 4. **Before the fire**: `2023-05-15` to `2023-08-14`; **After the fire**: `2023-09-15` to `2023-11-30` (the dates the
    panel brings the first time). Each period is the median of its images on each pixel, with the per-pixel filters you
    chose in the group **Variable** and its **Only the pixels where** (computed over the period before the fire).

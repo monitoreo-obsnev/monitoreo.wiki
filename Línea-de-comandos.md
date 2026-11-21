@@ -451,7 +451,7 @@ El Teide  4      High severity            0.66                0.3
 
 El Teide: burned area (dNBR >= 0.1) 956.4 ha
 
-Burn severity (dNBR, USGS) Sentinel-2 (median) | before 2023-05-15 / 2023-08-14, after 2023-09-15 / 2023-11-30 | pixels of 10 m | CSV severidad.csv | README severidad.README.txt
+Burn severity (dNBR, USGS) Sentinel-2 (median) | before 2023-05-15 / 2023-08-14, after 2023-09-15 / 2023-11-30 | pixels of 20 m | CSV severidad.csv | README severidad.README.txt
 ```
 
 Las hectáreas de cada clase del USGS y la superficie quemada (dNBR ≥ 0,1) de cada región, como en el
@@ -488,8 +488,8 @@ monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-1
     --other-start 2024-05-15 --other-end 2024-08-14 --index RdNBR --sensor Modis --collection MODIS/061/MYD09GA
 ```
 
-Opciones: `--index` (`dNBR` por defecto, `RBR` o `RdNBR`), `--sensor` (`Sentinel-2`, 10 m desde 2017, por defecto,
-20 m con `--index RBR`; `Landsat`, 30 m desde 1984, para incendios más antiguos; `Modis`, 500 m desde 2000, solo con
+Opciones: `--index` (`dNBR` por defecto, `RBR` o `RdNBR`), `--sensor` (`Sentinel-2`, 20 m desde 2017, por defecto;
+`Landsat`, 30 m desde 1984, para incendios más antiguos; `Modis`, 500 m desde 2000, solo con
 `--index RdNBR`), `--collection` (solo con `--index RdNBR` y `--sensor Modis`: `MODIS/061/MOD09GA`, Terra, por
 defecto, o `MODIS/061/MYD09GA`, Aqua), `--metric` (`median` por defecto), `--resolution` (píxel en metros), `--where`
 (solo los píxeles que cumplen unas condiciones, calculadas sobre el periodo antes del incendio; ver

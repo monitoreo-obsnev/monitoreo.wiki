@@ -35,11 +35,11 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `NDVI` | Normalized difference vegetation index | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 and Aqua MYD13Q1 (250 m) | – |
 | `EVI` | Enhanced vegetation index | Sentinel-2, Landsat, MODIS MOD13Q1 and MYD13Q1 | – |
 | `LAI` | Leaf area index | MODIS MCD15A3H (500 m) | – |
-| `Chl-a` | Chlorophyll concentration (water) | Sentinel-2, MODIS Aqua and Terra L3SMI (4.6 km) | mg m⁻³ |
-| `NDCI` | Normalized difference chlorophyll index (water) | Sentinel-2 | – |
+| `Chl-a` | Chlorophyll concentration (water) | Sentinel-2 (20 m), MODIS Aqua and Terra L3SMI (4.6 km) | mg m⁻³ |
+| `NDCI` | Normalized difference chlorophyll index (water) | Sentinel-2 (20 m) | – |
 | `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023) | – |
-| `LSWI` | Land surface water index | Sentinel-2, Landsat | – |
-| `NDSI` | Normalized difference snow index | Sentinel-2, Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
+| `LSWI` | Land surface water index | Sentinel-2 (20 m), Landsat | – |
+| `NDSI` | Normalized difference snow index | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
 | `SCF` | Snow cover frequency | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 and MYD10A1 (500 m) | % |
 | `SCD` | Snow cover days | Landsat, Sentinel-2, MODIS MOD10A1 and MYD10A1 | days |
 | `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
@@ -47,9 +47,9 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
-| `NBR` | Normalized burn ratio (fires) | Sentinel-2, Landsat | – |
+| `NBR` | Normalized burn ratio (fires) | Sentinel-2 (20 m), Landsat | – |
 | `RBR` | Relativized Burn Ratio: burn severity, continuous (compares two periods) | Sentinel-2 (20 m), Landsat | – |
-| `RdNBR` | Relative dNBR: burn severity, with its classes (compares two periods) | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD09GA and Aqua MYD09GA (500 m) | – |
+| `RdNBR` | Relative dNBR: burn severity, with its classes (compares two periods) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA and Aqua MYD09GA (500 m) | – |
 | `ELEVATION` | Elevation | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Slope | Copernicus DEM GLO-30 | degrees |
 | `TWI` | Topographic wetness index | MERIT Hydro (90 m) | – |
@@ -76,7 +76,7 @@ Each sensor has its pixel size (the spatial resolution), its frequency and its d
 
 | Sensor | Pixel | One image every | From | For |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m the shortwave infrared bands, which LSWI and NBR use) | about 5 days | 28-3-2017 (surface reflectance, Level-2A) | Small or detailed areas (plots, edges, lagoons) and recent periods |
+| Sentinel-2 | 10 m (20 m the red-edge and shortwave infrared bands, and so the LSWI, NDSI, NDCI, chlorophyll, NBR, albedo and burn severity) | about 5 days | 28-3-2017 (surface reflectance, Level-2A) | Small or detailed areas (plots, edges, lagoons) and recent periods |
 | Landsat | 30 m | 16 days (8 when two satellites are in orbit at once) | 1984 | Long time series and trends of decades. Between May 2012 and March 2013 there are no images |
 | MODIS | 250 m to 1 km (4.6 km chlorophyll) | 1 day, or composites of 4, 8 or 16 days depending on the variable | 2000 | Large regions, seasonality and the variables that only MODIS gives (evapotranspiration, LAI, aerosols) |
 
@@ -451,7 +451,7 @@ severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next
   with the per-pixel filters. |NBR before| is at least 0.001, as in
   [Howe et al. (2022)](https://doi.org/10.3390/rs14205249), so as not to divide by zero where the NBR before is 0.
 - **In MonitorEO**: the variable `RdNBR`, with the NBR of:
-  - **Sentinel-2** (since 28-3-2017): bands B8 and B12, 10 m. Howe et al. (2022) compared the RdNBR of Sentinel-2
+  - **Sentinel-2** (since 28-3-2017): bands B8 and B12, 20 m (the pixel of B12). Howe et al. (2022) compared the RdNBR of Sentinel-2
     with these bands and that of Landsat 8 in western North America, and the thresholds of their classes came out
     close to those of the article.
   - **Landsat** (since 1984; Landsat 5, 7 until May 2003, 8 and 9): NIR and SWIR2, 30 m (bands 4 and 7 of the Landsat
@@ -1887,7 +1887,7 @@ before the fire, **with the severity classes of the article** (what it measures,
 
 RdNBR = dNBR / √|NBR before|, with |NBR before| of at least 0.001
 
-- **Sensors**: `Sentinel-2` (B8 and B12, 10 m, since 2017), `Landsat` (NIR and SWIR2, 30 m, since 1984) and `Modis`
+- **Sensors**: `Sentinel-2` (B8 and B12, 20 m, since 2017), `Landsat` (NIR and SWIR2, 30 m, since 1984) and `Modis`
   (bands 2 and 7 of the daily reflectance, 500 m): Terra (`MODIS/061/MOD09GA`, since 2000), the default, or Aqua with
   `collection="MODIS/061/MYD09GA"` (since July 2002). MODIS is only for the RdNBR (the dNBR and the RBR refuse it),
   and `collection` is only for the RdNBR of MODIS.
@@ -1934,7 +1934,7 @@ Python and R, `--perimeter` in the command line, `perimeter: true` in the MCP se
   server; `mo_sf(sf::read_sf("perimeter.gpkg"), "region")` in R; the layer of the perimeter in **Region** > **Layer**
   in QGIS; **Use as the region** in the app; and, in the assistant, the study area `burned_area_<n>` that it makes by
   itself.
-- It is a perimeter **of the image**, not of the field: it follows the edges of the pixels (10 m with Sentinel-2, 30 m
+- It is a perimeter **of the image**, not of the field: it follows the edges of the pixels (20 m with Sentinel-2, 30 m
   with Landsat, 500 m with MODIS), and the pixel filters and the conditions of **Only the pixels where** leave holes
   where there are no data (those of less than `min_ha`, filled).
 
