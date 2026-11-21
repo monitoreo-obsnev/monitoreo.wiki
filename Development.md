@@ -20,7 +20,8 @@ same path:
 3. **Tests** that cover the change, and the offline tests pass (see [Tests](#tests)). If the roxygen of R changed,
    the help is regenerated with roxygen2. If the catalog changed, the Earth Engine app is rebuilt with `gee/build.py`;
    the test `test_app_has_the_catalog` warns if not.
-4. **The wiki**, in the Spanish and English pages, on a wiki branch with the same name.
+4. **The wiki**, in the Spanish and English pages, on a wiki branch with the same name. If its sections or pages
+   change, the sidebar (with every section) is rebuilt with `python scripts/sidebar.py`.
 5. **The changelog**, at the end of `README.md`: what users notice goes, in English, under `### Unreleased`, one line
    per change with the tools it reaches: `- **QGIS plugin, Earth Engine app**: <what users get>.`, or
    `- **Assistant** (fix): <the error that no longer happens>.` for a fix. The next version gives it its heading.

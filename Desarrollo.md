@@ -20,7 +20,8 @@ siguen el mismo camino:
 3. **Pruebas** que cubren el cambio, y las pruebas sin conexión pasan (ver [Pruebas](#pruebas)). Si cambió el
    roxygen de R, la ayuda se regenera con roxygen2. Si cambió el catálogo, la app de Earth Engine se rehace con
    `gee/build.py`; la prueba `test_app_has_the_catalog` avisa si no.
-4. **La wiki**, en las páginas en español y en inglés, en una rama de la wiki con el mismo nombre.
+4. **La wiki**, en las páginas en español y en inglés, en una rama de la wiki con el mismo nombre. Si cambian sus
+   secciones o sus páginas, la barra lateral (con todas las secciones) se rehace con `python scripts/sidebar.py`.
 5. **El registro de cambios** (*changelog*), al final del `README.md`: lo que notan los usuarios va, en inglés, bajo
    `### Unreleased`, una línea por cambio con las herramientas a las que llega:
    `- **QGIS plugin, Earth Engine app**: <lo que reciben los usuarios>.`, o
