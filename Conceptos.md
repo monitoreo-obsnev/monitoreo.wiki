@@ -1827,7 +1827,11 @@ clase de tendencia):
   salir 0 o negativo: no se usa (n/n\* = 1, el test de Mann-Kendall).
 - **TFPW**: se quita a los valores la tendencia de Sen (X′ = valor − pendiente × año), se les quita su autocorrelación
   de retardo 1, r1 (Y′ = X′(año) − r1·X′(año − 1)), se les devuelve la tendencia (Y = Y′ + pendiente × año) y se
-  calcula el test de Mann-Kendall sobre Y, que tiene un año menos. Se aplica siempre, sea cual sea r1.
+  calcula el test de Mann-Kendall sobre Y, que tiene un año menos. Se aplica siempre, sea cual sea r1. Con un r1 alto
+  puede hacer una tendencia más significativa de lo que la hace Mann-Kendall (p. ej., Z de 1,8 a 4,8 con r1 = 0,72 en
+  un píxel de 24 años de NDVI de MODIS): parte de la tendencia se toma por autocorrelación y se devuelve como tendencia
+  (Hamed, 2009, [doi:10.1016/j.jhydrol.2009.01.040](https://doi.org/10.1016/j.jhydrol.2009.01.040)). Hamed-Rao no
+  lo hace: compara ambos antes de concluir.
 - **La pendiente de Sen y el valor inicial** son los mismos con todos los tests (los de los valores). `n` es siempre
   los años con datos.
 - La autocorrelación es la de [pyMannKendall](https://doi.org/10.21105/joss.01556) (Hussain y Mahmud, 2019):

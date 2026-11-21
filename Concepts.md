@@ -1799,7 +1799,11 @@ the test of every trend (table, map, GeoTIFF and areas by trend class):
   0 or negative: it is not used (n/n\* = 1, the Mann-Kendall test).
 - **TFPW**: Sen's trend is removed from the values (X′ = value − slope × year), their lag-1 autocorrelation r1 is
   removed (Y′ = X′(year) − r1·X′(year − 1)), the trend is added back (Y = Y′ + slope × year) and the Mann-Kendall test
-  is computed on Y, which has one year less. It is always applied, whatever r1.
+  is computed on Y, which has one year less. It is always applied, whatever r1. With a high r1 it can make a trend
+  more significant than Mann-Kendall does (e.g. Z from 1.8 to 4.8 with r1 = 0.72 in a pixel of 24 years of MODIS NDVI):
+  part of the trend is taken as autocorrelation and given back as trend (Hamed, 2009,
+  [doi:10.1016/j.jhydrol.2009.01.040](https://doi.org/10.1016/j.jhydrol.2009.01.040)). Hamed-Rao does not do that:
+  compare both before concluding.
 - **Sen's slope and the intercept** are the same with every test (those of the values). `n` is always the years with
   data.
 - The autocorrelation is that of [pyMannKendall](https://doi.org/10.21105/joss.01556) (Hussain and Mahmud, 2019):
