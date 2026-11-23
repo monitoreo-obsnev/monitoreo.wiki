@@ -13,7 +13,7 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 
 | Theme | Variables |
 |---|---|
-| Vegetation | NDVI, EVI, LAI |
+| Vegetation | NDVI, EVI, LAI, CLre, CLreB7, WAVI |
 | Water | NDWI, LSWI, Chl-a, NDCI |
 | Snow | NDSI, SCF, SCD |
 | Fire | NBR, RBR, RdNBR, and the burn severity |
@@ -35,6 +35,9 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `NDVI` | Normalized difference vegetation index | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 and Aqua MYD13Q1 (250 m) | – |
 | `EVI` | Enhanced vegetation index | Sentinel-2, Landsat, MODIS MOD13Q1 and MYD13Q1 | – |
 | `LAI` | Leaf area index | MODIS MCD15A3H (500 m) | – |
+| `CLre` | Red-edge chlorophyll index (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
+| `CLreB7` | Red-edge chlorophyll index with B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
+| `WAVI` | Water adjusted vegetation index | Sentinel-2 (10 m) | – |
 | `Chl-a` | Chlorophyll concentration (water) | Sentinel-2 (20 m), MODIS Aqua and Terra L3SMI (4.6 km) | mg m⁻³ |
 | `NDCI` | Normalized difference chlorophyll index (water) | Sentinel-2 (20 m) | – |
 | `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023) | – |
@@ -76,7 +79,7 @@ Each sensor has its pixel size (the spatial resolution), its frequency and its d
 
 | Sensor | Pixel | One image every | From | For |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m the red-edge and shortwave infrared bands, and so the LSWI, NDSI, NDCI, chlorophyll, NBR, albedo and burn severity) | about 5 days | 28-3-2017 (surface reflectance, Level-2A) | Small or detailed areas (plots, edges, lagoons) and recent periods |
+| Sentinel-2 | 10 m (20 m the red-edge and shortwave infrared bands, and so the LSWI, NDSI, NDCI, chlorophyll, CLre, CLreB7, NBR, albedo and burn severity) | about 5 days | 28-3-2017 (surface reflectance, Level-2A) | Small or detailed areas (plots, edges, lagoons) and recent periods |
 | Landsat | 30 m | 16 days (8 when two satellites are in orbit at once) | 1984 | Long time series and trends of decades. Between May 2012 and March 2013 there are no images |
 | MODIS | 250 m to 1 km (4.6 km chlorophyll) | 1 day, or composites of 4, 8 or 16 days depending on the variable | 2000 | Large regions, seasonality and the variables that only MODIS gives (evapotranspiration, LAI, aerosols) |
 
@@ -135,7 +138,7 @@ On the sensors: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.rse.
 
 What each variable of the catalog measures, how MonitorEO computes it and what to bear in mind when reading it. The
 values given are **indicative**: they depend on the place, the season and the sensor. The Sentinel-2 bands that appear
-are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B8 (near infrared), B11 and B12 (shortwave infrared, 20 m).
+are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B7 (red edge, 783 nm), B8 (near infrared), B11 and B12 (shortwave infrared, 20 m).
 
 ### NDVI: Normalized Difference Vegetation Index
 
@@ -162,6 +165,31 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B8 (near infrared), 
   ([Huete et al., 2002](https://doi.org/10.1016/S0034-4257(02)00096-2)), but not every study finds that it detects
   changes better ([Hilker et al., 2015](https://doi.org/10.1016/j.rse.2015.05.020)): do not choose it for that alone.
   It is more sensitive to errors in the blue band.
+
+### CLre and CLreB7: Red-edge Chlorophyll Index
+
+- **What it measures**: the chlorophyll content of vegetation, with the red edge, the steep rise of reflectance between
+  the red and the near infrared, which shifts with chlorophyll.
+- **In MonitorEO**: NIR / red edge − 1 of Sentinel-2
+  ([Gitelson et al., 2003](https://doi.org/10.1078/0176-1617-00887);
+  [Gitelson et al., 2005](https://doi.org/10.1029/2005GL022688)). `CLre` uses B8 / B5 − 1; `CLreB7`, B7 / B5 − 1, the
+  version for Sentinel-2 of [Clevers and Gitelson (2013)](https://doi.org/10.1016/j.jag.2012.10.008). Both have a
+  pixel of 20 m, that of B5 (and B7).
+- **How to read it**: 0 without vegetation (rock, soil); it grows with chlorophyll, up to 5 or more in dense green
+  vegetation. Negative values are water or snow.
+- **Beware**: B5 is 20 m; with B8 (10 m), `CLre` mixes two resolutions. It is not the chlorophyll of water: for that,
+  NDCI or Chl-a.
+
+### WAVI: Water Adjusted Vegetation Index
+
+- **What it measures**: the greenness of vegetation also where there is water under or around it (wet meadows, aquatic
+  vegetation): a SAVI with the blue band instead of the red one.
+- **In MonitorEO**: 1.5 × (NIR − blue) / (NIR + blue + 0.5), with B8 and B2 of Sentinel-2 (10 m)
+  ([Villa et al., 2014](https://doi.org/10.1109/JSTARS.2014.2315718)).
+- **How to read it**: like the SAVI, from −1 to 1; near 0 or negative in open water, rock and snow; higher with
+  more vegetation.
+- **Beware**: the water filter removes the pixels of water, where the aquatic vegetation is: as with the NDWI, the tools
+  uncheck it with the WAVI (`'auto'`).
 
 ### LAI: Leaf Area Index
 
@@ -1533,8 +1561,8 @@ quality={'scene_clouds': 20}                  # only scenes with less than 20 % 
 - Sentinel-2 clouds are removed with [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
   (`cloud_score`: a pixel is clear if its score is at least 0.6). With `None` the SCL classification of Sentinel-2 is
   used.
-- **Beware of the variables that measure what a filter removes**: the NDSI measures snow, and the NDWI, Chl-a and NDCI
-  measure water. For them, switch that filter off (`{'snow': False}` with the NDSI, `{'water': False}` with the NDWI) or
+- **Beware of the variables that measure what a filter removes**: the NDSI measures snow, the NDWI, Chl-a and NDCI
+  measure water, and the WAVI the vegetation in and around water. For them, switch that filter off (`{'snow': False}` with the NDSI, `{'water': False}` with the NDWI) or
   use `'auto'`.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they

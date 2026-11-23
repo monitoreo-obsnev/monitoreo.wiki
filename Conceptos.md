@@ -14,7 +14,7 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 
 | Tema | Variables |
 |---|---|
-| Vegetación (Vegetation) | NDVI, EVI, LAI |
+| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI |
 | Agua (Water) | NDWI, LSWI, Chl-a, NDCI |
 | Nieve (Snow) | NDSI, SCF, SCD |
 | Incendios (Fire) | NBR, RBR, RdNBR y la severidad de un incendio |
@@ -38,6 +38,9 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `NDVI` | Índice de vegetación de diferencia normalizada | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 y Aqua MYD13Q1 (250 m) | – |
 | `EVI` | Índice de vegetación mejorado | Sentinel-2, Landsat, MODIS MOD13Q1 y MYD13Q1 | – |
 | `LAI` | Índice de área foliar | MODIS MCD15A3H (500 m) | – |
+| `CLre` | Índice de clorofila del borde rojo (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
+| `CLreB7` | Índice de clorofila del borde rojo con B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
+| `WAVI` | Índice de vegetación ajustado al agua | Sentinel-2 (10 m) | – |
 | `Chl-a` | Concentración de clorofila (agua) | Sentinel-2 (20 m), MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
 | `NDCI` | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 (20 m) | – |
 | `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023) | – |
@@ -78,7 +81,7 @@ Cada sensor tiene su tamaño de píxel (la resolución espacial), su frecuencia 
 
 | Sensor | Píxel | Una imagen cada | Desde | Para |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m las bandas del borde rojo y del infrarrojo de onda corta, y con ellas el LSWI, el NDSI, el NDCI, la clorofila, el NBR, el albedo y la severidad de los incendios) | unos 5 días | 28-3-2017 (reflectancia de superficie, nivel 2A) | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
+| Sentinel-2 | 10 m (20 m las bandas del borde rojo y del infrarrojo de onda corta, y con ellas el LSWI, el NDSI, el NDCI, la clorofila, el CLre, el CLreB7, el NBR, el albedo y la severidad de los incendios) | unos 5 días | 28-3-2017 (reflectancia de superficie, nivel 2A) | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
 | Landsat | 30 m | 16 días (8 cuando hay dos satélites a la vez) | 1984 | Series largas y tendencias de décadas. Entre mayo de 2012 y marzo de 2013 no hay imágenes |
 | MODIS | 250 m a 1 km (4,6 km la clorofila) | 1 día, o compuestos de 4, 8 o 16 días según la variable | 2000 | Regiones grandes, la estacionalidad y las variables que solo da MODIS (evapotranspiración, LAI, aerosoles) |
 
@@ -138,7 +141,7 @@ Sobre los sensores: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.
 
 Qué mide cada variable del catálogo, cómo la calcula MonitorEO y qué conviene tener en cuenta al leerla. Los valores
 que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las bandas de Sentinel-2 que aparecen son B2
-(azul), B3 (verde), B4 (rojo), B5 (borde rojo, 705 nm), B8 (infrarrojo cercano), B11 y B12 (infrarrojo de onda corta,
+(azul), B3 (verde), B4 (rojo), B5 (borde rojo, 705 nm), B7 (borde rojo, 783 nm), B8 (infrarrojo cercano), B11 y B12 (infrarrojo de onda corta,
 20 m).
 
 ### NDVI: índice de vegetación de diferencia normalizada
@@ -165,6 +168,31 @@ que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las 
   ([Huete et al., 2002](https://doi.org/10.1016/S0034-4257(02)00096-2)), pero no todos los estudios encuentran que
   detecte mejor los cambios ([Hilker et al., 2015](https://doi.org/10.1016/j.rse.2015.05.020)): no lo elijas solo por
   eso. Es más sensible a los errores de la banda azul.
+
+### CLre y CLreB7: índice de clorofila del borde rojo
+
+- **Qué mide**: el contenido de clorofila de la vegetación, con el borde rojo (red edge), la subida brusca de la
+  reflectancia entre el rojo y el infrarrojo cercano, que se desplaza con la clorofila.
+- **En MonitorEO**: NIR / borde rojo − 1 de Sentinel-2
+  ([Gitelson et al., 2003](https://doi.org/10.1078/0176-1617-00887);
+  [Gitelson et al., 2005](https://doi.org/10.1029/2005GL022688)). `CLre` usa B8 / B5 − 1; `CLreB7`, B7 / B5 − 1, la
+  versión para Sentinel-2 de [Clevers y Gitelson (2013)](https://doi.org/10.1016/j.jag.2012.10.008). Las dos tienen
+  píxel de 20 m, el de B5 (y B7).
+- **Cómo se lee**: 0 sin vegetación (roca, suelo); crece con la clorofila, hasta 5 o más en vegetación densa y verde.
+  Los valores negativos son agua o nieve.
+- **Cuidado**: B5 es de 20 m; con B8 (10 m), `CLre` mezcla dos resoluciones. No es la clorofila del agua: para esa,
+  NDCI o Chl-a.
+
+### WAVI: índice de vegetación ajustado al agua
+
+- **Qué mide**: el verdor de la vegetación también donde hay agua debajo o alrededor (prados húmedos, vegetación
+  acuática): un SAVI con el azul en lugar del rojo.
+- **En MonitorEO**: 1,5 × (NIR − azul) / (NIR + azul + 0,5), con B8 y B2 de Sentinel-2 (10 m)
+  ([Villa et al., 2014](https://doi.org/10.1109/JSTARS.2014.2315718)).
+- **Cómo se lee**: como el SAVI, de −1 a 1; cerca de 0 o negativo en agua libre, roca y nieve; más alto cuanto más
+  vegetación.
+- **Cuidado**: el filtro de agua quita los píxeles de agua, donde está la vegetación acuática: como con el NDWI, las
+  herramientas lo desmarcan con el WAVI (`'auto'`).
 
 ### LAI: índice de área foliar
 
@@ -1557,8 +1585,8 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
 - Las nubes de Sentinel-2 se quitan con [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
   (`cloud_score`: un píxel es claro si su puntuación es al menos 0,6). Con `None` se usa la clasificación SCL de
   Sentinel-2.
-- **Cuidado con las variables que miden lo que quita un filtro**: el NDSI mide la nieve y el NDWI, la Chl-a y el
-  NDCI miden el agua. Para ellas, desactiva ese filtro (`{'snow': False}` con el NDSI, `{'water': False}` con el
+- **Cuidado con las variables que miden lo que quita un filtro**: el NDSI mide la nieve, el NDWI, la Chl-a y el
+  NDCI miden el agua, y el WAVI la vegetación en el agua y a su alrededor. Para ellas, desactiva ese filtro (`{'snow': False}` con el NDSI, `{'water': False}` con el
   NDWI) o usa `'auto'`.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
