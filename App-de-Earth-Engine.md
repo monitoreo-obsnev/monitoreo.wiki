@@ -73,7 +73,10 @@ De arriba abajo:
   period**.
 - **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que
   quitan lo que mide (agua con el NDWI, nieve con el NDSI). Con la frecuencia de nieve (SCF) y los días de nieve (SCD) son fijos: salen todos
-  en gris, con nubes y agua marcados.
+  en gris, con nubes y agua marcados. Con una variable de Landsat que es una reflectancia (NDVI, EVI, NBR...), la
+  casilla **corrección topográfica SCS+C de Landsat** (sin marcar) corrige sus imágenes del efecto del relieve, para
+  comparar solanas y umbrías: ver [Corrección topográfica](Conceptos#corrección-topográfica) (Sentinel-2 ya viene
+  corregido).
 - **Only the pixels where** (solo los píxeles donde): con **a variable is between two values**, una variable y su
   mínimo y máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada, o `TWI · MERIT Hydro`
   desde `10` (los fondos de valle húmedos); con fechas, su media en el periodo. Los mapas, series, tendencias,

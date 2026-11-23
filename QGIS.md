@@ -159,6 +159,10 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
   con el ARSL; al elegir otra variable vuelven los que tenías. Con la frecuencia de nieve (SCF) y los días de nieve (SCD) son fijos: salen en gris, con **clouds** y
   **water** marcados, y al elegir otra variable vuelven los que tenías. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
   con la clasificación de escena (SCL) de Sentinel-2.
+- **Topographic correction (Landsat)** (corrección topográfica): sin marcar por defecto. Marcada, la reflectancia de
+  las imágenes de Landsat se corrige del efecto del relieve (SCS+C) antes de calcular la variable: en montaña, para
+  comparar solanas y umbrías. Solo se activa con las variables de Landsat que son reflectancias (Sentinel-2 ya viene
+  corregido). Cuándo usarla: [Corrección topográfica](Conceptos#corrección-topográfica).
 
 - **Only the pixels where** (solo los píxeles donde): hasta dos condiciones, cada una una variable entre un mínimo y un
   máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada para los píxeles por encima de

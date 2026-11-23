@@ -651,6 +651,20 @@ monitoreo parameters ndvi.parameters.json            # el análisis y sus parám
 monitoreo run ndvi.parameters.json --out ndvi_otra   # ndvi_otra.csv, ndvi_otra.png...
 ```
 
+## Corrección topográfica (Landsat)
+
+En montaña, `--topographic-correction` corrige la reflectancia de las imágenes de Landsat del efecto del relieve antes
+de calcular la variable, para comparar las solanas y las umbrías como si estuvieran igual de iluminadas (ver
+[Corrección topográfica](Conceptos#corrección-topográfica): cuándo usarla). Funciona con las órdenes que calculan una
+variable (`series`, `image`, `stats`, `figure`, `timelapse`, `transect`, `trend`, `compare`, `areas`, `burn`); no con
+Sentinel-2, que ya viene corregido. El NDVI de Landsat del verano de 2021 en el Mulhacén, con las caras norte y sur
+igual de iluminadas:
+
+```bash
+monitoreo image NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 37.10]}' --start 2021-07-01 \
+    --end 2021-09-30 --metric median --out ndvi_mulhacen.tif --topographic-correction
+```
+
 ## Otras órdenes
 
 ```bash

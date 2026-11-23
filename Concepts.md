@@ -1556,6 +1556,7 @@ quality={'snow': False}                       # keep the snow
 quality={'water': 'auto', 'snow': 'auto'}     # 'auto': off in the variables that measure it
 quality={'cloud_score': None}                 # Sentinel-2 clouds with the SCL mask
 quality={'scene_clouds': 20}                  # only scenes with less than 20 % clouds
+quality={'topographic': True}                 # Landsat: topographic correction (see below)
 ```
 
 - Sentinel-2 clouds are removed with [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1570,6 +1571,93 @@ quality={'scene_clouds': 20}                  # only scenes with less than 20 % 
 
 In QGIS they are the **Remove pixels with** check boxes of the **Variable** group; the filter of what the variable
 measures is unchecked and greyed out when you choose it.
+
+## Topographic correction
+
+In the mountains, the same vegetation does not look the same on every slope. A slope that faces the sun receives more
+light and looks **brighter** in the images; a slope that faces away from it looks **darker**, as if it had less
+vegetation or a different cover. The **topographic correction** removes most of that effect: it brings the reflectance
+of each pixel to what it would be if its slope were lit like flat ground, before the variable (NDVI, EVI...) is
+computed.
+
+**Only for Landsat.** The images of Sentinel-2 that MonitorEO uses (Level-2A, processed with Sen2Cor) **come already
+corrected** for the relief, and correcting them again would overcorrect them. In Sierra Nevada, in winter, the median
+near-infrared reflectance of the north and south faces (slopes over 15°) is 0.068 and 0.262 in the uncorrected
+Sentinel-2 images (Level-1C), but 0.191 and 0.184 in the Level-2A images of MonitorEO. Landsat (Collection 2,
+Level-2) is not corrected: there the north faces are darker (0.145 against 0.208 in summer 2021), and the correction
+brings them closer (0.165 and 0.190).
+
+### When should I use it?
+
+Switch it on (with Landsat) when:
+
+- your study area is **in the mountains** (many slopes steeper than about 5°), and
+- you **compare slopes with a different aspect** (north faces against south faces, two valleys, the two sides of a
+  ridge), or you map a variable over a whole mountain range and want the shady slopes not to look poorer than they
+  are, or
+- you use images with a **low sun**: winter, high latitudes, early dates. The lower the sun, the larger the shadows and
+  the effect of the relief.
+
+Leave it off when:
+
+- the land is **flat or gently rolling**: it changes nothing there (only slopes of 5° or more are corrected) and it
+  only makes the computation slower;
+- you only follow **the same place over the years in the same season** (a trend of the NDVI of a summer meadow): the
+  sun and the slope are almost the same every year, so the effect of the relief hardly changes the trend;
+- the variable is about **water or snow** (NDWI, NDSI): water is flat, and snow has its own rules in the shadow (the
+  SCF); or it is not a reflectance (LST, SCF, SCD, CF, MODIS, the climate): those do not take it, and the tools say so.
+
+If you are not sure, compute your result with and without it: if the values of the slopes facing the sun and of
+those facing away from it get closer, it was worth it.
+
+### How to switch it on
+
+```python
+quality={'topographic': True}                 # Python and the MCP server (with the other pixel filters)
+```
+
+```r
+quality = list(topographic = TRUE)            # R
+```
+
+```bash
+monitoreo series NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 37.10]}' --start 2021-06-01 --end 2021-09-30 --topographic-correction
+```
+
+In the QGIS plugin it is the box **Topographic correction (Landsat)** under **Remove pixels with**; in the Earth
+Engine app, the box **topographic correction SCS+C of Landsat** next to the pixel filters. They are enabled only for
+the variables of Landsat that are reflectances. To the AI assistant, ask for it in words ("with the topographic
+correction").
+
+### How it works
+
+MonitorEO uses the **SCS+C** method (sun-canopy-sensor + C) of [Soenen et al.
+(2005)](https://doi.org/10.1109/TGRS.2005.852480), made for forests in rugged terrain. For each image:
+
+1. The **illumination** of each pixel, `IC = cos Z cos S + sin Z sin S cos(A − a)`, is computed from the position of
+   the sun at the time of the image (zenith `Z` and azimuth `A`) and the slope `S` and aspect `a` of the
+   [SRTM](https://doi.org/10.1029/2005RG000183) (30 m). `IC` is 1 on a slope that faces the sun straight on, and 0 or
+   less on one in its own shadow.
+2. For each band, a straight line is fitted between its reflectance and `IC` over the pixels of the **study area and
+   10 km around it** with a slope of at least 5°, lit by the sun and without clouds: its intercept `b` and slope `m`
+   give `C = b / m`, which says how much of the light is diffuse (it does not depend on the slope).
+3. Each band is corrected as `L × (cos S cos Z + C) / (IC + C)`, and the variable is computed with the corrected
+   bands. The true colour of the same images is corrected too.
+
+Limits:
+
+- Pixels with a slope below 5°, in the shadow of the relief (`IC < 0`) or outside the SRTM (north of 60° N and south
+  of 56° S) keep their reflectance, and so does a band whose reflectance does not grow with the illumination in the
+  study area (`m ≤ 0`: there is nothing to correct).
+- `C` is fitted in your study area, so the same pixel can change slightly between two results of very different
+  study areas.
+- On slopes that the sun barely lights (`IC` near 0), the correction can give too high values in some images, as in
+  any SCS+C correction: look at the maps of the steepest shady slopes with care, and prefer a median of several
+  images (a map of a period) to a single date.
+- It needs a fit for each image: it takes longer in Earth Engine.
+
+The results say it: the README and the report have the line **Topographic correction**, and cite Soenen et al.
+(2005) and the SRTM.
 
 ## Filtering the study area
 

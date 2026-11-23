@@ -155,6 +155,10 @@ more ([Concepts](Concepts#land-cover-mask)).
   **aerosols** with the ARSL; choosing another variable brings back the ones you had. With the snow cover frequency (SCF) and the snow cover days (SCD) they are fixed: greyed out,
   with **clouds** and **water** checked, and choosing another variable brings back the ones you had. The last box removes the Sentinel-2 clouds with Cloud Score+;
   unchecked, with the Sentinel-2 scene classification (SCL).
+- **Topographic correction (Landsat)**: unchecked by default. Checked, the reflectance of the Landsat images is
+  corrected for the relief (SCS+C) before the variable is computed: in the mountains, to compare slopes facing the sun
+  and facing away. Enabled only for the variables of Landsat that are reflectances (Sentinel-2 comes already
+  corrected). When to use it: [Topographic correction](Concepts#topographic-correction).
 
 - **Only the pixels where**: up to two conditions, each a variable between a min and a max (empty: no limit), e.g.
   `ELEVATION · Copernicus` between `1500` and nothing for the pixels above 1,500 m, or `TWI · MERIT Hydro` with min `10`

@@ -1580,6 +1580,7 @@ quality={'snow': False}                       # dejar la nieve
 quality={'water': 'auto', 'snow': 'auto'}     # 'auto': desactivado en las variables que lo miden
 quality={'cloud_score': None}                 # nubes de Sentinel-2 con la máscara SCL
 quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % de nubes
+quality={'topographic': True}                 # Landsat: corrección topográfica (ver abajo)
 ```
 
 - Las nubes de Sentinel-2 se quitan con [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1594,6 +1595,93 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
 
 En QGIS son las casillas **Remove pixels with** del grupo **Variable**; el filtro de lo que mide la variable se
 desmarca y sale en gris al elegirla.
+
+## Corrección topográfica
+
+En la montaña, la misma vegetación no se ve igual en todas las laderas. Una ladera orientada al sol recibe más luz y
+se ve **más clara** en las imágenes; una orientada en sentido contrario se ve **más oscura**, como si tuviera menos
+vegetación o una cubierta distinta. La **corrección topográfica** quita la mayor parte de ese efecto: lleva la
+reflectancia de cada píxel a la que tendría si su ladera estuviera iluminada como un terreno llano, antes de calcular
+la variable (NDVI, EVI...).
+
+**Solo para Landsat.** Las imágenes de Sentinel-2 que usa MonitorEO (nivel 2A, procesadas con Sen2Cor) **ya vienen
+corregidas** del relieve, y corregirlas otra vez las sobrecorregiría. En Sierra Nevada, en invierno, la reflectancia
+mediana del infrarrojo cercano de las caras norte y sur (pendientes de más de 15°) es 0,068 y 0,262 en las imágenes de
+Sentinel-2 sin corregir (nivel 1C), pero 0,191 y 0,184 en las de nivel 2A de MonitorEO. Landsat (Colección 2, nivel
+2) no viene corregido: allí las caras norte son más oscuras (0,145 frente a 0,208 en el verano de 2021), y la
+corrección las acerca (0,165 y 0,190).
+
+### ¿Cuándo debo usarla?
+
+Actívala (con Landsat) cuando:
+
+- tu zona de estudio está **en montaña** (muchas pendientes de más de unos 5°), y
+- **comparas laderas de distinta orientación** (umbrías frente a solanas, dos valles, las dos vertientes de una
+  sierra), o haces un mapa de toda una sierra y no quieres que las umbrías parezcan más pobres de lo que son, o
+- usas imágenes con el **sol bajo**: invierno, latitudes altas, primeras horas. Cuanto más bajo el sol, más sombras y
+  más efecto del relieve.
+
+Déjala desactivada cuando:
+
+- el terreno es **llano o suavemente ondulado**: ahí no cambia nada (solo se corrigen las pendientes de 5° o más) y
+  solo hace el cálculo más lento;
+- solo sigues **el mismo sitio a lo largo de los años en la misma estación** (la tendencia del NDVI de un prado de
+  verano): el sol y la pendiente son casi iguales cada año, así que el efecto del relieve apenas cambia la tendencia;
+- la variable trata de **agua o nieve** (NDWI, NDSI): el agua es llana, y la nieve tiene sus propias reglas en la
+  sombra (la SCF); o no es una reflectancia (LST, SCF, SCD, CF, MODIS, el clima): esas no la admiten, y las
+  herramientas lo dicen.
+
+Si no lo tienes claro, calcula tu resultado con y sin ella: si los valores de las solanas y las umbrías se acercan,
+merecía la pena.
+
+### Cómo activarla
+
+```python
+quality={'topographic': True}                 # Python y el servidor MCP (con los demás filtros de píxel)
+```
+
+```r
+quality = list(topographic = TRUE)            # R
+```
+
+```bash
+monitoreo series NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 37.10]}' --start 2021-06-01 --end 2021-09-30 --topographic-correction
+```
+
+En el plugin de QGIS es la casilla **Topographic correction (Landsat)** bajo **Remove pixels with**; en la app de
+Earth Engine, la casilla **corrección topográfica SCS+C de Landsat** junto a los filtros de píxel. Solo se activan con
+las variables de Landsat que son reflectancias. Al asistente de IA, pídesela con palabras («con la corrección
+topográfica»).
+
+### Cómo funciona
+
+MonitorEO usa el método **SCS+C** (sol-cubierta-sensor + C) de [Soenen et al.
+(2005)](https://doi.org/10.1109/TGRS.2005.852480), pensado para bosques en terreno abrupto. Para cada imagen:
+
+1. Se calcula la **iluminación** de cada píxel, `IC = cos Z cos S + sen Z sen S cos(A − a)`, con la posición del sol
+   en el momento de la imagen (cenit `Z` y acimut `A`) y la pendiente `S` y la orientación `a` del
+   [SRTM](https://doi.org/10.1029/2005RG000183) (30 m). `IC` vale 1 en una ladera que mira de frente al sol, y 0 o
+   menos en una que está en su propia sombra.
+2. Para cada banda se ajusta una recta entre su reflectancia e `IC` en los píxeles de la **zona de estudio y 10 km
+   a su alrededor** con pendiente de al menos 5°, iluminados por el sol y sin nubes: su ordenada `b` y su pendiente `m`
+   dan `C = b / m`, que dice cuánta luz es difusa (no depende de la pendiente).
+3. Cada banda se corrige como `L × (cos S cos Z + C) / (IC + C)`, y la variable se calcula con las bandas corregidas.
+   El color verdadero de las mismas imágenes también se corrige.
+
+Límites:
+
+- Los píxeles con pendiente menor de 5°, en la sombra del relieve (`IC < 0`) o fuera del SRTM (al norte de 60° N y al
+  sur de 56° S) conservan su reflectancia, igual que una banda cuya reflectancia no crece con la iluminación en la zona
+  de estudio (`m ≤ 0`: no hay nada que corregir).
+- `C` se ajusta en tu zona de estudio, así que el mismo píxel puede cambiar un poco entre dos resultados de zonas de
+  estudio muy distintas.
+- En laderas que el sol apenas ilumina (`IC` cerca de 0), la corrección puede dar valores demasiado altos en alguna
+  imagen, como cualquier corrección SCS+C: mira con cuidado los mapas de las umbrías más empinadas, y mejor una mediana
+  de varias imágenes (el mapa de un periodo) que una sola fecha.
+- Necesita un ajuste por imagen: tarda más en Earth Engine.
+
+Los resultados lo dicen: el README y el informe tienen la línea **Topographic correction**, y citan a Soenen et al.
+(2005) y el SRTM.
 
 ## Filtrar el área de estudio
 

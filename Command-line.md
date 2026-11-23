@@ -650,6 +650,20 @@ monitoreo parameters ndvi.parameters.json            # the analysis and its para
 monitoreo run ndvi.parameters.json --out ndvi_again  # ndvi_again.csv, ndvi_again.png...
 ```
 
+## Topographic correction (Landsat)
+
+In the mountains, `--topographic-correction` corrects the reflectance of the Landsat images for the relief before the
+variable is computed, so that the slopes facing the sun and those facing away are compared as if they were lit alike
+(see [Topographic correction](Concepts#topographic-correction): when to use it). It works with the commands that
+compute a variable (`series`, `image`, `stats`, `figure`, `timelapse`, `transect`, `trend`, `compare`, `areas`,
+`burn`); not with Sentinel-2, which comes already corrected. The NDVI of Landsat of the summer of 2021 in the
+Mulhacén, north and south faces alike:
+
+```bash
+monitoreo image NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 37.10]}' --start 2021-07-01 \
+    --end 2021-09-30 --metric median --out ndvi_mulhacen.tif --topographic-correction
+```
+
 ## Other commands
 
 ```bash
