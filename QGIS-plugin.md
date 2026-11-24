@@ -28,7 +28,7 @@ zip of the new version over the old one.
 
 <img src="images/qgis_panel.png" width="340" align="right" alt="MonitorEO panel in QGIS">
 
-From top to bottom:
+At the top, always:
 
 - **MonitorEO 0.3.31 · released 2026-11-13** (top left): the version of the plugin and the date it was released
   (hovering over it, also that of the package `monitoreo` it carries).
@@ -37,24 +37,40 @@ From top to bottom:
   both filled with the plugin and its version, or **Send the logs**: the newest lines of the log of the plugin, which
   you read and can change before sending them with the anonymous form. Each error of the message bar has that button
   too. See [Troubleshooting](Troubleshooting#send-the-logs).
-- **Google Earth Engine**: the Google Cloud project (empty: the shared account of MonitorEO), **Connect**,
-  **Authenticate…** and **Projects…** (your projects registered in Earth Engine).
-- **Region**: what to compute on.
-- **Land cover mask**: folded; check it to leave some land covers (water, built-up, cropland...) out of every result,
-  after a land cover map of a year (see [Concepts](Concepts#land-cover-mask)).
-- **Variable**: first the **Theme** (Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate,
-  Terrain, Ecosystems, or **All the variables**), then the variable and sensor of that theme; period, another period to compare,
-  season, per-pixel filters and **Only the pixels where**. The themes **Earth Engine data (by its ID)** and **GEE
-  Community Catalog** compute, instead of a variable, any image or collection of Earth Engine (see
-  [Earth Engine data by its ID](#earth-engine-data-by-its-id)).
-- **Time series**: step, metrics and the list of computed **Series**.
-- **Trends (Mann-Kendall and Sen)**: table of the region or map per pixel.
-- **Map**: the variable summarized over time as a layer, the true colour of its images or both.
-- **Export to Google Drive**: large maps and series.
-- **Burn severity of a fire (dNBR, RBR or RdNBR)**: only in the theme **Fire** (and with **All the variables**), as in
-  the [Earth Engine app](Earth-Engine-app): index, sensor and the periods before and after the fire (see
+- **Apply parameters**: the parameters of an analysis, pasted or opened (see
+  [Parameters of an analysis](#parameters-of-an-analysis)).
+- In every tab but **Data**, a line with what the analyses use: the region, the variable and its period, and the pixel
+  filters that are not the default ones.
+
+Below, the groups of the panel in tabs. As in the [Earth Engine app](Earth-Engine-app), each group is folded under its
+title (▸, click it to unfold it, ▾): only the groups you open show their options, and a folded group shows on its title
+what is chosen in it (e.g. **Region · Sierra Nevada**). At first the groups you always need are unfolded (the project,
+the region, the variable, and the first group of each tab), and the others are folded. When you apply the parameters
+of an analysis, its tab opens and its group unfolds.
+
+- **Data**:
+  - **Google Earth Engine**: the Google Cloud project (empty: the shared account of MonitorEO), **Connect**,
+    **Authenticate…** and **Projects…** (your projects registered in Earth Engine).
+  - **Region**: what to compute on.
+  - **Variable and period**: first the **Theme** (Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere,
+    Climate, Terrain, Ecosystems, or **All the variables**), then the variable and sensor of that theme; period,
+    another period to compare and season. The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**
+    compute, instead of a variable, any image or collection of Earth Engine (see
+    [Earth Engine data by its ID](#earth-engine-data-by-its-id)).
+  - **Pixel filters** (folded): the per-pixel filters (clouds, water, snow, aerosols, Cloud Score+, snow by its NDSI,
+    topographic correction), the **Land cover mask** (folded; check it to leave some land covers, such as water,
+    built-up or cropland, out of every result, see [Concepts](Concepts#land-cover-mask)) and **Only the pixels
+    where**.
+- **Series**: **Time series** (step, metrics, the folded options of the **Chart** and the list of computed
+  **Series**) and **Trends (Mann-Kendall and Sen)** (table of the region or map per pixel, with the folded **Options
+  of the map**: significant pixels only and colour range).
+- **Maps**: **Map** (the variable summarized over time as a layer, the true colour of its images or both, with its
+  folded **Colours**), **Area by class**, **Gradients (elevation bands and profiles)** and **Animation (timelapse)**.
+- **Fire**: **Burn severity of a fire (dNBR, RBR or RdNBR)**, only in the theme **Fire** (and with **All the
+  variables**), as in the Earth Engine app: index, sensor and the periods before and after the fire (see
   [9. Burn severity of a fire](#9-burn-severity-of-a-fire)).
-- **About MonitorEO**: description, acknowledgements and links.
+- **Export**: **Export to Google Drive**, for large maps and series.
+- **About**: description, acknowledgements and links.
 
 Each option has a ⓘ button to its right: when clicked, it explains the option in a few lines, with a link to its
 section of this manual. The one of **Variable** also describes the chosen variable: unit, pixel, dates and which
@@ -122,7 +138,7 @@ For the tutorial: **Protected area (WDPA)**, type `Sierra Nevada`, **Search**, a
 *Sierra Nevada · National Park · ESP · 859 km² (WDPA 389011)*. Look at the designation: the same name also has a
 natural park, a SAC and a SPA, with different boundaries.
 
-Optionally, below the region, the group **Land cover mask** leaves out of every result (maps, series, trends,
+Optionally, in the group **Pixel filters** (tab **Data**), the group **Land cover mask** leaves out of every result (maps, series, trends,
 comparisons, exports and the burn severity) the pixels of some land covers: check it, and it unfolds with the **Map**
 (ESA WorldCover, Dynamic World, CORINE Land Cover or MODIS MCD12Q1, with their pixel and coverage), its **Year** and the
 list **Leave out**, where you check the land covers to remove (water and built-up by default). The ⓘ of **Leave out**
@@ -373,12 +389,12 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
 
 1. **Region**: **Protected area (WDPA)**, search `Teide` and choose in **Area** the national park *El Teide* (WDPA
    389013).
-2. **Theme**: **Fire**. The group **Burn severity of a fire (dNBR, RBR or RdNBR)** appears at the bottom of the panel; it is
+2. **Theme**: **Fire**. The group **Burn severity of a fire (dNBR, RBR or RdNBR)** appears in the tab **Fire**; it is
    not in the other themes.
 3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (20 m)** (**Landsat (30 m)** for fires before 2017).
 4. **Before the fire**: `2023-05-15` to `2023-08-14`; **After the fire**: `2023-09-15` to `2023-11-30` (the dates the
    panel brings the first time). Each period is the median of its images on each pixel, with the per-pixel filters you
-   chose in the group **Variable** and its **Only the pixels where** (computed over the period before the fire).
+   chose in the group **Pixel filters** and its **Only the pixels where** (computed over the period before the fire).
 5. **Compute the severity**.
 
 A window opens with the hectares of each class of the USGS over each feature of the region, each class with its colour,
