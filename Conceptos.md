@@ -1581,6 +1581,7 @@ quality={'water': 'auto', 'snow': 'auto'}     # 'auto': desactivado en las varia
 quality={'cloud_score': None}                 # nubes de Sentinel-2 con la máscara SCL
 quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % de nubes
 quality={'topographic': True}                 # Landsat: corrección topográfica (ver abajo)
+quality={'snow_ndsi': 0.4}                    # nieve también por su NDSI (Sentinel-2 y Landsat, ver abajo)
 ```
 
 - Las nubes de Sentinel-2 se quitan con [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1589,6 +1590,13 @@ quality={'topographic': True}                 # Landsat: corrección topográfic
 - **Cuidado con las variables que miden lo que quita un filtro**: el NDSI mide la nieve, el NDWI, la Chl-a y el
   NDCI miden el agua, y el WAVI la vegetación en el agua y a su alrededor. Para ellas, desactiva ese filtro (`{'snow': False}` con el NDSI, `{'water': False}` con el
   NDWI) o usa `'auto'`.
+- **Nieve por su NDSI** (`snow_ndsi`, desactivado por defecto): con el filtro de nieve activado, cada imagen de
+  Sentinel-2 y Landsat pierde además los píxeles cuyo NDSI (verde e infrarrojo de onda corta,
+  [Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P)) es ese número o más, p. ej. 0,4: los restos y
+  bordes de nieve que no marca su banda de calidad (SCL, QA_PIXEL). Una sola imagen de junio con restos de nieve basta
+  para disparar la desviación típica o el mínimo de un índice de humedad (NDMI, LSWI) en montaña. En la línea de
+  órdenes, `--snow-ndsi 0.4`; en QGIS y en la app de Earth Engine, la casilla **Snow also by its NDSI ≥ 0.4**. No
+  sirve para MODIS ni para los datos por su ID, ni tiene sentido con el NDSI, la SCF o los SCD, que miden la nieve.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
   filtros por píxel: conservan solo su propia máscara.

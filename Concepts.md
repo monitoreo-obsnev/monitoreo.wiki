@@ -1557,6 +1557,7 @@ quality={'water': 'auto', 'snow': 'auto'}     # 'auto': off in the variables tha
 quality={'cloud_score': None}                 # Sentinel-2 clouds with the SCL mask
 quality={'scene_clouds': 20}                  # only scenes with less than 20 % clouds
 quality={'topographic': True}                 # Landsat: topographic correction (see below)
+quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-2 and Landsat, see below)
 ```
 
 - Sentinel-2 clouds are removed with [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1565,6 +1566,13 @@ quality={'topographic': True}                 # Landsat: topographic correction 
 - **Beware of the variables that measure what a filter removes**: the NDSI measures snow, the NDWI, Chl-a and NDCI
   measure water, and the WAVI the vegetation in and around water. For them, switch that filter off (`{'snow': False}` with the NDSI, `{'water': False}` with the NDWI) or
   use `'auto'`.
+- **Snow by its NDSI** (`snow_ndsi`, off by default): with the snow filter on, each image of Sentinel-2 and Landsat
+  also loses the pixels whose NDSI (green and shortwave infrared,
+  [Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P)) is that number or more, e.g. 0.4: the patches and
+  edges of snow that its quality band (SCL, QA_PIXEL) misses. One image of June with some snow left is enough to raise
+  the standard deviation or the minimum of a moisture index (NDMI, LSWI) in mountains. In the command line,
+  `--snow-ndsi 0.4`; in QGIS and the Earth Engine app, the check box **Snow also by its NDSI ≥ 0.4**. Not for MODIS
+  nor the data by their ID, and it makes no sense with the NDSI, the SCF or the SCD, which measure snow.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
   keep only their own mask.
