@@ -665,6 +665,20 @@ monitoreo image NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 3
     --end 2021-09-30 --metric median --out ndvi_mulhacen.tif --topographic-correction
 ```
 
+## Nieve por su NDSI (Sentinel-2 y Landsat)
+
+`--snow-ndsi 0.4`, con el filtro de nieve activado, quita además de cada imagen los píxeles cuyo NDSI (verde, SWIR1)
+es 0,4 o más: los restos de nieve que no marca la banda de calidad, que disparan la desviación típica o el mínimo de un
+índice de humedad en montaña (ver [Filtros por píxel](Conceptos#filtros-por-píxel)). Funciona con las mismas órdenes que
+`--topographic-correction`, con las variables de Sentinel-2 y Landsat, y no con las que miden agua (el agua libre
+también tiene un NDSI alto). La desviación típica del NDMI (`LSWI`) de junio a septiembre de 2021 en el Mulhacén, sin
+los restos de nieve de junio:
+
+```bash
+monitoreo image LSWI --sensor Sentinel-2 --region '{"bbox": [-3.40, 37.03, -3.25, 37.10]}' --start 2021-06-01 \
+    --end 2021-09-30 --metric std --out ndmi_sd_mulhacen.tif --snow-ndsi 0.4
+```
+
 ## Otras órdenes
 
 ```bash

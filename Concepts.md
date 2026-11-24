@@ -1572,7 +1572,8 @@ quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-
   edges of snow that its quality band (SCL, QA_PIXEL) misses. One image of June with some snow left is enough to raise
   the standard deviation or the minimum of a moisture index (NDMI, LSWI) in mountains. In the command line,
   `--snow-ndsi 0.4`; in QGIS and the Earth Engine app, the check box **Snow also by its NDSI ≥ 0.4**. Not for MODIS
-  nor the data by their ID, and it makes no sense with the NDSI, the SCF or the SCD, which measure snow.
+  nor the data by their ID, and it makes no sense with the NDSI, the SCF or the SCD, which measure snow; it does not
+  apply to the variables that measure water (NDWI, Chl-a, NDCI, WAVI), as open water has a high NDSI too.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
   keep only their own mask.

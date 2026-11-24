@@ -1595,8 +1595,9 @@ quality={'snow_ndsi': 0.4}                    # nieve también por su NDSI (Sent
   [Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P)) es ese número o más, p. ej. 0,4: los restos y
   bordes de nieve que no marca su banda de calidad (SCL, QA_PIXEL). Una sola imagen de junio con restos de nieve basta
   para disparar la desviación típica o el mínimo de un índice de humedad (NDMI, LSWI) en montaña. En la línea de
-  órdenes, `--snow-ndsi 0.4`; en QGIS y en la app de Earth Engine, la casilla **Snow also by its NDSI ≥ 0.4**. No
-  sirve para MODIS ni para los datos por su ID, ni tiene sentido con el NDSI, la SCF o los SCD, que miden la nieve.
+  órdenes, `--snow-ndsi 0.4`; en QGIS y en la app de Earth Engine, la casilla **Snow also by its NDSI ≥ 0.4** (QGIS) o **nieve también por su NDSI ≥ 0,4** (app). No
+  sirve para MODIS ni para los datos por su ID, ni tiene sentido con el NDSI, la SCF o los SCD, que miden la nieve; no se
+  aplica a las variables que miden agua (NDWI, Chl-a, NDCI, WAVI), porque el agua libre también tiene un NDSI alto.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
   filtros por píxel: conservan solo su propia máscara.

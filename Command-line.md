@@ -664,6 +664,20 @@ monitoreo image NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 3
     --end 2021-09-30 --metric median --out ndvi_mulhacen.tif --topographic-correction
 ```
 
+## Snow by its NDSI (Sentinel-2 and Landsat)
+
+`--snow-ndsi 0.4`, with the snow filter on, also removes from each image the pixels whose NDSI (green, SWIR1) is 0.4
+or more: the patches of snow that the quality band misses, which raise the standard deviation or the minimum of a
+moisture index in the mountains (see [Per-pixel filters](Concepts#per-pixel-filters)). It works with the same commands
+as `--topographic-correction`, for the variables of Sentinel-2 and Landsat, and not for those that measure water (open
+water has a high NDSI too). The standard deviation of the NDMI (`LSWI`) of June to September 2021 in the Mulhacén,
+without the snow left in June:
+
+```bash
+monitoreo image LSWI --sensor Sentinel-2 --region '{"bbox": [-3.40, 37.03, -3.25, 37.10]}' --start 2021-06-01 \
+    --end 2021-09-30 --metric std --out ndmi_sd_mulhacen.tif --snow-ndsi 0.4
+```
+
 ## Other commands
 
 ```bash

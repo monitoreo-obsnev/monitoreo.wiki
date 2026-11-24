@@ -159,6 +159,10 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
   con el ARSL; al elegir otra variable vuelven los que tenías. Con la frecuencia de nieve (SCF) y los días de nieve (SCD) son fijos: salen en gris, con **clouds** y
   **water** marcados, y al elegir otra variable vuelven los que tenías. La última casilla quita las nubes de Sentinel-2 con Cloud Score+; sin marcar,
   con la clasificación de escena (SCL) de Sentinel-2.
+- **Snow also by its NDSI ≥ 0.4 (Sentinel-2, Landsat)** (nieve también por su NDSI): sin marcar por defecto. Marcada,
+  cada imagen pierde además los píxeles con NDSI de 0,4 o más, los restos de nieve que no marca su banda de calidad (ver
+  [Filtros por píxel](Conceptos#filtros-por-píxel)). Solo se activa con el filtro **snow** marcado, con las variables
+  de Sentinel-2 y Landsat que no miden agua.
 - **Topographic correction (Landsat)** (corrección topográfica): sin marcar por defecto. Marcada, la reflectancia de
   las imágenes de Landsat se corrige del efecto del relieve (SCS+C) antes de calcular la variable: en montaña, para
   comparar solanas y umbrías. Solo se activa con las variables de Landsat que son reflectancias (Sentinel-2 ya viene

@@ -73,7 +73,10 @@ From top to bottom:
   they are fixed: all of them greyed out, with clouds and water checked. With a variable of Landsat that is a
   reflectance (NDVI, EVI, NBR...), the box **topographic correction SCS+C of Landsat** (unchecked) corrects its images
   for the relief, to compare slopes facing the sun and facing away: see
-  [Topographic correction](Concepts#topographic-correction) (Sentinel-2 comes already corrected).
+  [Topographic correction](Concepts#topographic-correction) (Sentinel-2 comes already corrected). With a variable of
+  Sentinel-2 or Landsat that does not measure water, the box **snow also by its NDSI ≥ 0.4** (unchecked; enabled with
+  the snow filter) also removes the patches of snow that the quality band misses: see
+  [Per-pixel filters](Concepts#per-pixel-filters).
 - **Only the pixels where**: with **a variable is between two values**, a variable and its min and max (empty: no
   limit), e.g. `ELEVATION · Copernicus` between `1500` and nothing, or `TWI · MERIT Hydro` from `10` (the wet valley
   bottoms); with dates, its mean over the period. Maps, series, trends, comparisons and fires keep only those pixels

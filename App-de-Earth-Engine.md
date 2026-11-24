@@ -76,7 +76,9 @@ De arriba abajo:
   en gris, con nubes y agua marcados. Con una variable de Landsat que es una reflectancia (NDVI, EVI, NBR...), la
   casilla **corrección topográfica SCS+C de Landsat** (sin marcar) corrige sus imágenes del efecto del relieve, para
   comparar solanas y umbrías: ver [Corrección topográfica](Conceptos#corrección-topográfica) (Sentinel-2 ya viene
-  corregido).
+  corregido). Con una variable de Sentinel-2 o Landsat que no mide agua, la casilla **nieve también por su NDSI ≥ 0,4**
+  (sin marcar; activa con el filtro de nieve) quita además los restos de nieve que no marca la banda de calidad: ver
+  [Filtros por píxel](Conceptos#filtros-por-píxel).
 - **Only the pixels where** (solo los píxeles donde): con **a variable is between two values**, una variable y su
   mínimo y máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada, o `TWI · MERIT Hydro`
   desde `10` (los fondos de valle húmedos); con fechas, su media en el periodo. Los mapas, series, tendencias,
