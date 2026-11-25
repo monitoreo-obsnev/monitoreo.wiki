@@ -12,6 +12,12 @@ da los mismos valores (lo comprueban las pruebas del repositorio).
 
 Se abre en inglés; el botón **Español** / **English** (arriba a la derecha del panel) cambia el idioma. Esta página cita los textos en inglés.
 
+En un móvil, o en una ventana de menos de 800 píxeles de ancho, el panel, el mapa y los resultados ocupan todo el ancho,
+uno cada vez: **Map** (encima del panel y de los resultados) muestra el mapa, **☰ Options** (en el mapa y encima de los
+resultados) vuelve al panel y **Results** (en el mapa y encima del panel) muestra la última respuesta, que se abre sola
+al calcular algo. Elige la región y calcula en el panel; luego mira el mapa y los resultados. En una ventana más ancha
+los tres están uno al lado del otro.
+
 ## El panel
 
 Cada grupo del panel es una **sección** plegada bajo su título: un botón **▸ Título** que la abre (**▾ Título**) y la
@@ -24,7 +30,9 @@ análisis que fija. En **Filtros de píxeles** están los filtros de píxeles, l
 
 De arriba abajo:
 
-- Bajo el subtítulo, la versión de MonitorEO de la app y la fecha en que se publicó, p. ej. **MonitorEO 0.3.41 ·
+- Bajo el subtítulo, los **primeros pasos** (*First steps*): elige una región (busca un área y elígela en la lista, u
+  otro tipo de región), luego la variable y su periodo, y abre **Map**, **Time series** u otro análisis y pulsa su
+  botón. Debajo, la versión de MonitorEO de la app y la fecha en que se publicó, p. ej. **MonitorEO 0.3.41 ·
   publicada el 2026-11-13**.
 - **Suggest a change or report an error** (Sugerir un cambio o informar de un error): muestra dos enlaces, un issue
   nuevo en GitHub (público, con una cuenta de GitHub; puedes pegar pantallazos) y el formulario anónimo (sin cuenta,
@@ -39,7 +47,10 @@ De arriba abajo:
   FAO GAUL 2025, por su nombre y, si quieres, su país, o de nivel 3, un [municipio de España](Conceptos#municipios-de-españa)
   del IGN, por su nombre o su código del INE, con el crédito de sus datos bajo la región), la **Ecoregion** de RESOLVE 2017, el **Biome** (bioma) o la
   **Island** en la que pulses en el mapa, un **Sea or ocean (IHO)** (ver abajo), el **Map view** o un
-  **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie. Un bioma entero
+  **Drawn polygon** (un clic por vértice y doble clic para cerrarlo). Debajo sale su superficie; mientras se busca o
+  se carga la región lo dice ahí (*Searching…*, *Loading the region…*), y los resultados junto al mapa se quedan como
+  están. El mapa encuadra la región al cargarla, y otra vez cuando los resultados se abren o se cierran a su lado (el
+  mapa se estrecha o se ensancha), salvo que hayas movido o acercado el mapa entretanto. Un bioma entero
   abarca continentes, así que **Biome** se queda con su parte en la vista del mapa (*Click on the map over the biome:
   its part in the map view (a whole biome spans continents).*): la región se llama con el nombre del bioma seguido de
   `· Map view`, y el límite de la app (100 000 km², o más con MODIS o el clima: ver [Límites](#límites)) vale para esa
@@ -70,7 +81,10 @@ De arriba abajo:
   son zonas y **Only the pixels where** guarda o quita algunas; no tienen perfil (ver
   [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)).
 - **Period (YYYY-MM-DD)**, con dos casillas: **Only this season of each year (MM-DD)** y **Compare with another
-  period**.
+  period**. Un día que no existe (`2025-02-30`, `2025-13-01`, una temporada `06-31`) se rechaza, *Not a valid date*
+  (*Fecha no válida*), sin calcular nada, como en las demás herramientas; la temporada puede acabar el `02-29`, el 28
+  en los años no bisiestos. Un periodo que acaba antes de empezar lo dice en el idioma del panel. Los gráficos de la
+  serie temporal muestran el primer día de cada paso (el del CSV), sea cual sea la zona horaria del ordenador.
 - **Remove pixels with**: los filtros de nubes (**clouds and shadows**), **water**, **snow** y **aerosols**. Al elegir una variable se desmarcan los que
   quitan lo que mide (agua con el NDWI, nieve con el NDSI). Con la frecuencia de nieve (SCF) y los días de nieve (SCD) son fijos: salen todos
   en gris, con nubes y agua marcados. Con una variable de Landsat que es una reflectancia (NDVI, EVI, NBR...), la

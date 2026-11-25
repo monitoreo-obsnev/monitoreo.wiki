@@ -12,6 +12,12 @@ same values (the tests of the repository check it).
 
 It opens in English; the button **Español** / **English** (top right of the panel) switches the language.
 
+On a phone, or in a window less than 800 pixels wide, the panel, the map and the results take the whole width, one at a
+time: **Map** (on top of the panel and of the results) shows the map, **☰ Options** (on the map and on top of the
+results) goes back to the panel, and **Results** (on the map and on top of the panel) shows the last answer, which opens
+by itself when you compute something. Choose the region and compute in the panel, then look at the map and the results.
+In a wider window all three are side by side.
+
 ## The panel
 
 Each group of the panel is a **section** folded under its title: a button **▸ Title** that opens it (**▾ Title**)
@@ -23,7 +29,9 @@ section closed keeps what you set in it, and **Apply parameters** opens the sect
 
 From top to bottom:
 
-- Under the subtitle, the version of MonitorEO of the app and the date it was released, e.g. **MonitorEO 0.3.41 ·
+- Under the subtitle, the **first steps**: choose a region (search an area and choose it in the list, or another kind
+  of region), then the variable and its period, then open **Map**, **Time series** or another analysis and click its
+  button. Below, the version of MonitorEO of the app and the date it was released, e.g. **MonitorEO 0.3.41 ·
   released 2026-11-13**.
 - **Suggest a change or report an error**: shows two links, a new issue on GitHub (public, with a GitHub account; you
   can paste screenshots) and the anonymous form (no account, name or email), both filled with the app and its version.
@@ -37,7 +45,10 @@ From top to bottom:
   2025, by name and, optionally, country, or level 3, a [municipality of Spain](Concepts#municipalities-of-spain) of
   the IGN, by name or code of the INE, with the credit of its data under the region), the **Ecoregion** of RESOLVE 2017, the **Biome** or the **Island** where you click on
   the map, a **Sea or ocean (IHO)** (see below), the **Map view** or a **Drawn polygon** (one
-  click per vertex and double-click to close it). Below, its area is shown. A whole biome spans continents, so
+  click per vertex and double-click to close it). Below, its area is shown; while a search or the region is loading,
+  it says so there (*Searching…*, *Loading the region…*), and the results beside the map stay as they are. The map
+  frames the region when it is loaded, and again when the results open or close beside it (the map gets narrower or
+  wider), unless you moved or zoomed the map in the meantime. A whole biome spans continents, so
   **Biome** keeps its part in the map view (*Click on the map over the biome: its part in the map view (a whole biome
   spans continents).*): the region is named by the name of the biome followed by `· Map view`, and the limit of the app
   (100,000 km², or more with MODIS or the climate: see [Limits](#limits)) applies to that part, so zoom in if it is too
@@ -67,7 +78,10 @@ From top to bottom:
   and **Only the pixels where** keeps or leaves out some; they have no profiles (see
   [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
 - **Period (YYYY-MM-DD)**, with two boxes: **Only this season of each year (MM-DD)** and **Compare with another
-  period**.
+  period**. A day that does not exist (`2025-02-30`, `2025-13-01`, a season `06-31`) is refused, *Not a valid date*,
+  and nothing is computed, as in the other tools; the season may end on `02-29`, the 28th in common years. A period that
+  ends before it begins says so in the language of the panel. The charts of the time series show the first day of each
+  step (that of the CSV), whatever the time zone of the computer.
 - **Remove pixels with**: the filters for **clouds and shadows**, **water**, **snow** and **aerosols**. When you choose a variable, the ones that
   remove what it measures are unchecked (water with the NDWI, snow with the NDSI). With the snow cover frequency (SCF) and the snow cover days (SCD)
   they are fixed: all of them greyed out, with clouds and water checked. With a variable of Landsat that is a
