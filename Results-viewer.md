@@ -32,7 +32,9 @@ the PNOA orthophoto.
   the series it belongs to and its tags (each one leads to the catalog with the reports of that tag).
 - The short answer and the result.
 - **One map per GeoTIFF**, over “Map (OpenStreetMap)” or “PNOA orthophoto (Spain)” (or “No base map”): the one chosen by
-  whoever published it (`basemap`; otherwise OpenStreetMap), which can be changed in **Base map**. With its **Opacity**: you choose the layer of the GeoTIFF in **Layer** (e.g. the
+  whoever published it (`basemap`; otherwise OpenStreetMap), which can be changed in **Base map**. It opens with the
+  whole map or, if the report says so (`view`), on a part of it (e.g. where its small patches are seen); the button
+  **⤢** shows the whole map. With its **Opacity**: you choose the layer of the GeoTIFF in **Layer** (e.g. the
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
   be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
   original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel. The GeoTIFF of a
@@ -154,7 +156,8 @@ The texts can be written in the language you prefer (the viewer shows them as wr
 
 and can have `title`, `caption`, `palette` (the colors of the main layer of a map, e.g. `[8c510a, f2efe6, 01665e]`),
 `band` (the layer shown first), `significance: false` (no gray in the trends), `basemap` (the base map of that map,
-if it is not that of the report), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
+if it is not that of the report), `view` (where the map opens, `[west, south, east, north]` in degrees; also the part
+of the map in the catalog image), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
 of `burn_severity`). Of the report one can also give `question`, `keywords`, `license` and `thumbnail` (the catalog
 image; by default, the first map).
 

@@ -32,7 +32,9 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   la serie a la que pertenece y sus etiquetas (cada una lleva al catálogo con los informes de esa etiqueta).
 - La respuesta breve y el resultado.
 - **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»): el que
-  eligió quien lo publicó (`basemap`; si no, OpenStreetMap), y se puede cambiar en **Base map**. Con su
+  eligió quien lo publicó (`basemap`; si no, OpenStreetMap), y se puede cambiar en **Base map**. Se abre con el
+  mapa entero o, si el informe lo dice (`view`), en una parte de él (p. ej. donde se ven sus manchas pequeñas); el
+  botón **⤢** enseña el mapa entero. Con su
   **Opacity**: se elige la capa del GeoTIFF en **Layer** (p. ej. la pendiente, el p-valor o los años con datos de una
   tendencia), y en las tendencias, los píxeles sin tendencia significativa se pueden ver en gris («Gray where the trend
   is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del GeoTIFF
@@ -154,7 +156,8 @@ Cada resultado puede ser:
 
 y llevar `title`, `caption`, `palette` (los colores de la capa principal de un mapa, p. ej. `[8c510a, f2efe6, 01665e]`),
 `band` (la capa que se ve primero), `significance: false` (sin gris en las tendencias), `basemap` (el mapa base de
-ese mapa, si no es el del informe), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
+ese mapa, si no es el del informe), `view` (dónde se abre el mapa, `[oeste, sur, este, norte]` en grados; también es
+la parte del mapa de la imagen del catálogo), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
 `burn_severity`). Del informe se pueden dar también `question`, `keywords`, `license` y `thumbnail` (la imagen del
 catálogo; por defecto, el primer mapa).
 
