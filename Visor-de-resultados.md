@@ -174,8 +174,11 @@ descarga del servicio WMS del IGN al publicar; sin conexión, sin ella) y los cr
 
 Un resultado puede ser también una tabla hecha a partir de varios (`result: {csv: tabla.csv, unit: '%', ylabel: ...}`,
 sin `tool`), p. ej. el porcentaje de cada clase de nueve `area_by_class`, uno por verano: con las columnas `region`,
-`date` y `value` es una serie temporal, anual si todas sus fechas son el 1 de enero. Como no tiene llamada, el método del
-informe debe decir cómo se hizo.
+`date` y `value` es una serie temporal, anual si todas sus fechas son el 1 de enero; con `trend: true`, con la recta de
+Sen de sus propios valores (y el p-valor de Mann-Kendall en la leyenda). Con `chart: series_two` y la columna `variable`
+con dos variables (p. ej. el NDVI y el LSWI de cada año), es un gráfico de las dos a lo largo de los años, la primera en
+el eje de la izquierda y la segunda en el de la derecha (sus títulos, `ylabel` y `other_ylabel`). Como no tiene llamada,
+el método del informe debe decir cómo se hizo.
 
 **Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:
 `CC-BY-SA-4.0`, `CC0-1.0` o `{name: ..., url: ..., text: ...}` (el texto sigue a dos puntos: «se pueden...»). El
