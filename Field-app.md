@@ -8,7 +8,8 @@ and the layer around the point. It computes in Google Earth Engine **with the sa
 [Earth Engine app](Earth-Engine-app)** (`gee/core.js` and `gee/catalog.js`, unchanged), so it gives the same results as
 the other tools. The results are kept on the phone and can be seen without coverage.
 
-Its texts are in Spanish for now.
+It is in English and Spanish: the button **EN/ES** of the header changes the language (by default, that of the phone),
+and the points, the results and the settings are kept. The assistant answers in the language chosen.
 
 ## Install
 
@@ -40,22 +41,21 @@ developer account it lasts a year.
 
 ## Earth Engine account
 
-In **Ajustes (Settings) → cuenta (account)**:
+In **Settings → Earth Engine account**:
 
 - **The shared account of MonitorEO** (by default): free and with nothing to set up, with 25 EECU-hours a month per
   installation, like the other tools without a project (see [Earth Engine account](Earth-Engine-account)).
-- **My service account**: copy to the phone the JSON of a service account registered for Earth Engine, press **Elegir
-  JSON** (choose JSON) and then delete the copy in Downloads. The key stays only in the private storage of the app (on
+- **My service account**: copy to the phone the JSON of a service account registered for Earth Engine, press **Choose the
+  service account JSON** and then delete the copy in Downloads. The key stays only in the private storage of the app (on
   the iPhone, in the keychain) and is not backed up. The project is the `project_id` of the JSON, unless you type
   another.
 
-**Probar conexión** (test the connection) checks the account.
+**Test connection** checks the account.
 
 ## Use in the field
 
-- **Before leaving**, with wifi: add the points and press **Puntos → Precalcular ficha de todos los puntos** (compute
-  the quick sheet of every point). Also make the series or trends you want to see. Each result is kept with its date.
-- **In the field**: ◎ on the map (or **+ Mi ubicación**, my location) and then save it or **Analizar** (analyse). With
+- **Before leaving**, with wifi: add the points and press **Points → Precompute the sheet of all points**. Also make the series or trends you want to see. Each result is kept with its date.
+- **In the field**: ◎ on the map (or **+ My location**) and then save it or **Analyse**. With
   coverage it is computed at once.
 - **Analysis** of a point:
   - **Quick sheet**: NDVI, EVI, NDWI and NDSI of Sentinel-2 of the last 60 days, LST of Landsat of 90 days,
@@ -71,7 +71,7 @@ In **Ajustes (Settings) → cuenta (account)**:
   corrected) and snow also by its NDSI ≥ 0.4.
 - **Offline maps**: ⤓ on the map. Frame the area, choose the highest detail and the base map (satellite and/or
   topographic). Before downloading it says the size of the area, the tiles and the approximate MB. The areas downloaded
-  are seen or deleted in **Ajustes → Mapas sin conexión**. Download only what you will visit (personal use).
+  are seen or deleted in **Settings → Offline maps**. Download only what you will visit (personal use).
 - **Points** are imported and exported as GeoJSON or CSV.
 
 Without coverage there are no new computations, as Earth Engine is in the cloud. The points, the GPS, the results and
@@ -79,11 +79,13 @@ layers kept and the base map of the areas downloaded still work.
 
 ## Ask (assistant)
 
-The tab **Preguntar** (ask) answers questions about your points, such as "is the summer NDVI increasing here since
+The tab **Ask** answers questions about your points, such as "is the summer NDVI increasing here since
 2017?". It uses the results kept or computes what it needs with the same functions as the buttons of the analysis.
-Before a long computation it asks for confirmation, and each result is kept with the point.
+Before a long computation it asks for confirmation, and each result is kept with the point. The point in the header is
+a button to choose the point to ask about: the current location, one of the points kept or a new one, by touching the
+map or typing its coordinates.
 
-**Ajustes → Asistente** chooses the model: that of MonitorEO (free, with a daily limit, like the
+**Settings → Assistant (Ask)** chooses the model: that of MonitorEO (free, with a daily limit, like the
 [assistant](Assistant)) or your own key of Claude, Gemini or GLM. It needs a connection.
 
 Unlike the desktop assistant, here the model **receives the aggregated values** of each result (the mean of the point,
@@ -98,7 +100,7 @@ the references and credits of the data of each variable.
 
 ## Suggest a change or report an error
 
-At the end of **Ajustes** (Settings): on GitHub or with the anonymous form, as in the other tools.
+At the end of **Settings**: on GitHub or with the anonymous form, as in the other tools.
 
 ## For developers
 

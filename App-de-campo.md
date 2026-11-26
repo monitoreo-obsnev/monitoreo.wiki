@@ -8,7 +8,8 @@ la tendencia y la capa alrededor del punto. Calcula en Google Earth Engine **con
 [app de Earth Engine](App-de-Earth-Engine)** (`gee/core.js` y `gee/catalog.js`, sin cambios), así que da los mismos
 resultados que las demás herramientas. Los resultados quedan guardados en el teléfono y se ven sin cobertura.
 
-Sus textos están hoy en español.
+Está en español y en inglés: el botón **EN/ES** de la cabecera cambia el idioma (por defecto, el del teléfono) y se
+conservan los puntos, los resultados y los ajustes. El asistente responde en el idioma elegido.
 
 ## Instalar
 
@@ -40,12 +41,12 @@ desarrollador de Apple dura un año.
 
 ## Cuenta de Earth Engine
 
-En **Ajustes → cuenta**:
+En **Ajustes → Cuenta de Earth Engine**:
 
 - **Cuenta compartida de MonitorEO** (por defecto): gratis y sin configurar nada, con 25 h EECU al mes por instalación,
   como las demás herramientas sin proyecto (ver [Cuenta de Earth Engine](Cuenta-de-Earth-Engine)).
 - **Mi cuenta de servicio**: copia al teléfono el JSON de una cuenta de servicio registrada en Earth Engine, pulsa
-  **Elegir JSON** y borra después la copia de Descargas. La clave queda solo en el almacenamiento privado de la app (en
+  **Elegir JSON de la cuenta de servicio** y borra después la copia de Descargas. La clave queda solo en el almacenamiento privado de la app (en
   el iPhone, en el llavero) y no se respalda. El proyecto es el `project_id` del JSON, salvo que escribas otro.
 
 **Probar conexión** comprueba la cuenta.
@@ -81,9 +82,11 @@ resultados y capas guardados y el mapa base de las zonas descargadas.
 
 La pestaña **Preguntar** responde preguntas sobre tus puntos, como «¿el NDVI de verano está aumentando aquí desde
 2017?». Usa los resultados guardados o calcula lo que haga falta con las mismas funciones que los botones de Análisis.
-Antes de un cálculo largo pide confirmación, y cada resultado queda guardado con el punto.
+Antes de un cálculo largo pide confirmación, y cada resultado queda guardado con el punto. El punto de la cabecera es
+un botón para elegir sobre qué punto preguntar: la ubicación actual, uno de los puntos guardados o uno nuevo, tocando
+el mapa o escribiendo sus coordenadas.
 
-En **Ajustes → Asistente** se elige el modelo: el de MonitorEO (gratis, con un límite diario, como el
+En **Ajustes → Asistente (Preguntar)** se elige el modelo: el de MonitorEO (gratis, con un límite diario, como el
 [asistente](Asistente)) o tu propia clave de Claude, Gemini o GLM. Necesita conexión.
 
 A diferencia del asistente de escritorio, aquí el modelo **recibe los valores agregados** de cada resultado (la media
