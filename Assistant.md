@@ -45,10 +45,13 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   does not use it to train its models ([its terms](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)).
   If the credits of MonitorEO at Anthropic run out, **Gemini 3.8 Flash**, by Google, answers; with the paid tier of its
   API, it does not use the conversation to improve its products either ([its terms](https://aistudio.google.com/docs/terms)).
-  With **a model on your computer** (see [Which model](#which-model)), the conversation does not leave it.
+  If the model of MonitorEO does not answer and Settings has **Automatic** (the default) or **GLM**, **GLM** answers,
+  by [Z.ai](https://z.ai) (Zhipu), and the conversation goes to Z.ai: with your own key, directly; without it, through
+  the server of MonitorEO, with its backup key. With **a model on your computer** (see [Which model](#which-model)),
+  the conversation does not leave it.
 - **Your study areas** are sent to Earth Engine to compute on them; the model only sees their name.
 - **Your documents** are read on your computer and **their text goes to the language model**: with the model of
-  MonitorEO, to Anthropic (or to Google, if Gemini answers), under the terms above; with a model on your computer, it
+  MonitorEO, to Anthropic (or to Google, if Gemini answers), under the terms above; with GLM, to Z.ai; with a model on your computer, it
   does not leave it. Do not upload confidential documents if you use the cloud model.
 
 The window reminds you in its header, with the project and the model it uses. With the shared account you have your
@@ -140,8 +143,9 @@ The installer does everything, with no administrator rights and no need to know 
      With your account, **Change account** signs in with another one and **Log out** signs your Google account out of
      Earth Engine on this computer (it revokes its permission and deletes its credentials, also for QGIS, Python, R,
      the command line and `earthengine`): the assistant goes back to the shared account.
-   - **Language model**: nothing to do. By default it is **The model of MonitorEO, in the cloud: nothing to
-     install**, which downloads nothing and says "✓ ready". A model on your computer (Ollama) is optional and answers
+   - **Language model**: nothing to do. By default it is **Automatic**: the model of MonitorEO, in the cloud, which
+     downloads nothing and says "✓ ready"; if it does not answer, GLM, and then the model on your computer, if you
+     have one. A model on your computer (Ollama) is optional and answers
      worse; if you choose one, it has to be downloaded the first time (see [Which model](#which-model)).
 
    When everything is ready, Settings folds and says "· all ready". It is saved in `~/MonitorEO/assistant.json`.
@@ -213,12 +217,27 @@ Chromium, the page may stay blank).
 
 ### Which model
 
-In **Settings**, **Language model** has two options:
+In **Settings**, **Language model** has four options:
 
-- **The model of MonitorEO, in the cloud**, by default: Claude Sonnet 5.5, through the server of MonitorEO. There is
+- **Automatic**, by default: the model of MonitorEO; if it does not answer (no connection with its server, no credit,
+  busy), **GLM**; and if that does not either, **the model on your computer**, if you downloaded one. When another model
+  answers, the conversation says so ("⚠ … does not answer (…): … answers instead"), and the next message tries the
+  first one again.
+- **The model of MonitorEO, in the cloud**, only that one: Claude Sonnet 5.5, through the server of MonitorEO. There is
   nothing to install or download, but it needs a connection. It was chosen in November 2026 by comparing several models
   on typical questions of the assistant: it got almost all of them right and it is fast. Each user can ask it up to 400
   times a day (a message takes from 1 to 8 requests).
+- **GLM (Z.ai), in the cloud, with a key of its API**: the free models of [Z.ai](https://z.ai) (Zhipu),
+  `glm-4.7-flash` (the default) and `glm-4.5-flash`, chosen in the row **GLM (Z.ai)**. It works with nothing to do,
+  with the backup key of MonitorEO, which is in its server (it counts in the 400 requests a day). With your own free
+  key you have limits of your own: create it at [z.ai/manage-apikey/apikey-list](https://z.ai/manage-apikey/apikey-list)
+  (tab **Standard**, not a *GLM Coding Plan* one), paste it in that row and press **Save**; **ⓘ How to get a key**
+  opens a step-by-step guide, with pictures. The key stays on your computer only (`~/MonitorEO/assistant.json`), the
+  page never shows it again and it is not in the logs; **Remove my key** deletes it. Z.ai limits the requests at a time
+  and per minute of its free models and publishes no fixed daily limit (those of your account, at
+  [z.ai/manage-apikey/rate-limits](https://z.ai/manage-apikey/rate-limits)). If the model chosen is busy, the other
+  one answers; if your key fails, the backup one. It is a smaller model than that of MonitorEO: check **How it is
+  computed**.
 - **A model on this computer (Ollama): answers worse**: an open model that runs on your computer, for those who prefer
   that the conversation does not leave it or who work offline. The models that fit in a computer are much smaller and
   **make more mistakes**: they choose the wrong variable, place or dates, or ask permission for what they could do. If
@@ -737,7 +756,7 @@ it changing something («the same with Landsat»): the assistant says first what
   Drive. Publishing in the [results viewer](Results-viewer) is only for its administrators, with the
   [MCP](MCP-server) or [Python](Python-package).
 - **The model of MonitorEO needs a connection** and has a limit of requests a day for each user; offline, or if you
-  reach it, use a model on your computer.
+  reach it, use GLM with your own key or a model on your computer (with **Automatic**, they are used on their own).
 - **One query at a time.** Long series over large areas take minutes: ask for a monthly or annual step.
 - **Documents**: 10 MB in all; only their text (not images nor scanned PDFs), and the long ones in parts (see
   [Your documents](#your-documents-reports-and-tables)). A very long conversation with many documents may not fit in a
