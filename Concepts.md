@@ -425,6 +425,12 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', 
   - It is the day of an image: it can be up to the days between two clear images after the real melt-out (Sentinel-2,
     5; Landsat, 8 to 16; more with clouds). MODIS, with an image a day, follows it better, but with pixels of 500 m.
   - A late snowfall (May, June) delays the melt-out until that snow goes: that is what it measures.
+  - Checked with Sentinel-2 at 315 points of wet meadows (borreguiles) of Sierra Nevada (samples of B. P. Cazorla,
+    unpublished), from 2017 to 2025, with the season from 1 March, against the melt-out computed with other rules of
+    snow (SCL 11, or NDSI > 0.4 with NIR > 0.11) and other clouds (s2cloudless): the same day in 40 % of the cases,
+    within 10 days in 73 %, and about 5 days earlier in the median (an image of Sentinel-2). The correlation is 0.88
+    over all the values, 0.80 between the anomalies of each year within each point and 0.97 between the medians of
+    the years.
   - The same warnings as the SCF of its sensor: thresholds set in Sierra Nevada and, in Landsat and Sentinel-2, the
     shadow from the SRTM.
 - **References**: [Barrou Dumont et al. (2025)](https://doi.org/10.5194/tc-19-2407-2025), the SMOD of 38 years with

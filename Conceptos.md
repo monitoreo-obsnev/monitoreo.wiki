@@ -428,6 +428,11 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', 
     (Sentinel-2, 5; Landsat, 8 a 16; más con nubes). MODIS, con una imagen al día, lo sigue mejor, pero con píxeles de
     500 m.
   - Una nevada tardía (mayo, junio) retrasa el deshielo hasta que esa nieve se va: es lo que mide.
+  - Comprobado con Sentinel-2 en 315 puntos de borreguil de Sierra Nevada (muestras de B. P. Cazorla, inéditas), de
+    2017 a 2025, con la temporada desde el 1 de marzo, frente al deshielo calculado con otras reglas de nieve (SCL 11, o
+    NDSI > 0,4 con NIR > 0,11) y otras nubes (s2cloudless): el mismo día en el 40 % de los casos, a 10 días o menos en
+    el 73 %, y unos 5 días antes de mediana (una imagen de Sentinel-2). La correlación es de 0,88 entre todos los
+    valores, de 0,80 entre las anomalías de cada año dentro de cada punto y de 0,97 entre las medianas de los años.
   - Los mismos avisos que la SCF de su sensor: umbrales fijados en Sierra Nevada y, en Landsat y Sentinel-2, la sombra
     con el SRTM.
 - **Referencias**: [Barrou Dumont et al. (2025)](https://doi.org/10.5194/tc-19-2407-2025), el SMOD de 38 años con
