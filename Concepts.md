@@ -15,7 +15,7 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 |---|---|
 | Vegetation | NDVI, EVI, LAI, CLre, CLreB7, WAVI |
 | Water | NDWI, LSWI, Chl-a, NDCI |
-| Snow | NDSI, SCF, SCD |
+| Snow | NDSI, SCF, SCD, SMOD |
 | Fire | NBR, RBR, RdNBR, and the burn severity |
 | Energy and temperature | LST, ALBEDO, ET, LE |
 | Atmosphere | ARSL, CF |
@@ -45,6 +45,7 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `NDSI` | Normalized difference snow index | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
 | `SCF` | Snow cover frequency | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 and MYD10A1 (500 m) | % |
 | `SCD` | Snow cover days | Landsat, Sentinel-2, MODIS MOD10A1 and MYD10A1 | days |
+| `SMOD` | Snow melt-out day | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | day of year |
 | `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
 | `LE` | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
@@ -395,6 +396,49 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Sentinel-2', '2021-10-01', '2022-05-
 # each day of February 2022 with a MODIS image: the share of the clear pixels with snow (a bar chart)
 mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', step='daily', metric='days',
                chart='snow_days.png')
+```
+
+### SMOD: snow melt-out day
+
+- **What it measures**: the day of the year (1 = 1 January) when each pixel loses its snow: that of the first clear image
+  without snow after the last one with snow, in the season of each year. The literature calls it the snow melt-out day
+  (SMOD) or snow disappearance date.
+- **In MonitorEO**: with Sentinel-2 (20 m, since 2017), with Landsat (30 m, since 1984) and with MODIS Terra (MOD10A1,
+  since 2000) and Aqua (MYD10A1, since July 2002), of 500 m. It comes from the same images as the SCF of its sensor (snow
+  = 100, no snow = 0), with its rules, its correction of the shadows of the relief (in Landsat and Sentinel-2, the TOA
+  reflectance above 1500 m) and its fixed filters:
+
+  SMOD = day of the first image without snow after the last image with snow of the season
+
+  The season is, unless another one is given, 1 January to 31 August (`season=['01-01', '08-31']`): from 1 January, to
+  see the melt-out of the middle mountain (February, March), and until 31 August, so that the first snowfall of autumn
+  is not taken for the last one of spring. A pixel without snow in the whole season takes the day of its first clear
+  image (the snow had gone before, or there was none); one whose snow does not go in the season has no data. Its metric
+  is always `melt` (`metric='melt'`; Melt-out day in QGIS and in the Earth Engine app, which set it themselves).
+- **How to read it**: one value per year (or per season of each year). Series and trends, with the annual step
+  (`step='annual'`); maps, of a period (`temporal='period'`: the mean of the day of each year) or of each year
+  (`temporal='annual'`, with any metric between years). The monthly, 16-day and daily steps make no sense and are
+  refused. The trend (Sen's slope) is in days per year: negative, the melt-out comes earlier. A season across the new
+  year (`['10-01', '07-31']`) counts the days from the 1 January of its spring (those before are 0 or negative) and
+  belongs to the year in which it starts.
+- **Beware**:
+  - It is the day of an image: it can be up to the days between two clear images after the real melt-out (Sentinel-2,
+    5; Landsat, 8 to 16; more with clouds). MODIS, with an image a day, follows it better, but with pixels of 500 m.
+  - A late snowfall (May, June) delays the melt-out until that snow goes: that is what it measures.
+  - The same warnings as the SCF of its sensor: thresholds set in Sierra Nevada and, in Landsat and Sentinel-2, the
+    shadow from the SRTM.
+- **References**: [Barrou Dumont et al. (2025)](https://doi.org/10.5194/tc-19-2407-2025), the SMOD of 38 years with
+  Landsat, SPOT and Sentinel-2 in the Alps and the Pyrenees; [Dietz et al. (2012)](https://doi.org/10.3390/rs4082432),
+  the end of the snow with MODIS; [Gascoin et al. (2019)](https://doi.org/10.5194/essd-11-493-2019), the snow of
+  Sentinel-2.
+
+```python
+# snow melt-out day of each year in the Sierra Nevada National Park, with Sentinel-2
+mo.time_series({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-31', step='annual', metric='melt')
+# its trend from 1985 to 2025, with Landsat (days per year)
+mo.trend_table({'wdpa_id': 389011}, 'SMOD', 'Landsat', '1985-01-01', '2025-12-31', metric='melt')
+# map of the mean snow melt-out day of 2017 to 2025
+mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-31', metric='melt')
 ```
 
 ### ET and LE: evapotranspiration and latent heat
@@ -1250,7 +1294,7 @@ and `BIOME`): `mean`, `median`, `min`,
 `p95`, `p2.5`...); as a metric, also `sum`, `count` and `mode`. Each row of the time series also carries `n_images`, the
 images of that step, and `n_pixels`, the valid pixels that went into the value: a value with few pixels (almost all
 cloudy) is unreliable. The snow cover frequency (SCF) and the cloud frequency (CF) only have the mean of their images
-as the metric, and the snow cover days (SCD) the metric `days`, but any statistic over the region and between years; the fixed layers (elevation, slope, TWI,
+as the metric, the snow cover days (SCD) the metric `days` and the snow melt-out day (SMOD) the metric `melt`, but any statistic over the region and between years; the fixed layers (elevation, slope, TWI,
 WorldClim) have no images nor metric, only the statistics of their map over the region (`region_stats`). The
 categorical layers (`ECOREGION`, `BIOME`) have class codes: their statistic over the region is the majority class
 (`mode`) or the number of pixels (`count`), and the area of each class is given by `area_by_class`
@@ -1342,7 +1386,7 @@ designations) stay apart: the second one is `Sierra Nevada (2)`, as in the resul
 second variable of the catalog on the **right axis**: e.g. the NDSI and the NDVI, to see when the snow goes and the
 vegetation greens. It is computed exactly as the first one: the same region, period, season, step, metric, statistic,
 pixel filters (`quality`), conditions of the study area (`where`) and rule for the pixel size (each variable with its
-own pixel: `scale_m` in the CSV), with the rules of its catalog entry (the SCF and the CF only take the metric `mean`, and the snow cover days, SCD, the metric `days`).
+own pixel: `scale_m` in the CSV), with the rules of its catalog entry (the SCF and the CF only take the metric `mean`, the snow cover days, SCD, the metric `days`, and the snow melt-out day, SMOD, the metric `melt`).
 It is a variable of the catalog with dates: not a fixed layer, nor data of Earth Engine by its ID (the first variable
 can be one). With `other_variable` and no `interannual`, the metric between the years is the median. In the chart the
 first variable is the blue line, on the left axis, and the other one the red line, on the right axis, each axis label
@@ -1572,7 +1616,7 @@ quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-
   edges of snow that its quality band (SCL, QA_PIXEL) misses. One image of June with some snow left is enough to raise
   the standard deviation or the minimum of a moisture index (NDMI, LSWI) in mountains. In the command line,
   `--snow-ndsi 0.4`; in QGIS and the Earth Engine app, the check box **Snow also by its NDSI ≥ 0.4**. Not for MODIS
-  nor the data by their ID, and it makes no sense with the NDSI, the SCF or the SCD, which measure snow; it does not
+  nor the data by their ID, and it makes no sense with the NDSI, the SCF, the SCD or the SMOD, which measure snow; it does not
   apply to the variables that measure water (NDWI, Chl-a, NDCI, WAVI), as open water has a high NDSI too.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
@@ -1614,7 +1658,7 @@ Leave it off when:
 - you only follow **the same place over the years in the same season** (a trend of the NDVI of a summer meadow): the
   sun and the slope are almost the same every year, so the effect of the relief hardly changes the trend;
 - the variable is about **water or snow** (NDWI, NDSI): water is flat, and snow has its own rules in the shadow (the
-  SCF); or it is not a reflectance (LST, SCF, SCD, CF, MODIS, the climate): those do not take it, and the tools say so.
+  SCF); or it is not a reflectance (LST, SCF, SCD, SMOD, CF, MODIS, the climate): those do not take it, and the tools say so.
 
 If you are not sure, compute your result with and without it: if the values of the slopes facing the sun and of
 those facing away from it get closer, it was worth it.

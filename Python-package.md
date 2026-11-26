@@ -214,6 +214,8 @@ mo.time_series(sn, 'SCF', 'Landsat', '1990-10-01', '2023-05-31', step='annual',
                season=['10-01', '05-31'])                      # snow cover frequency of each season (with the mean)
 mo.time_series(sn, 'SCD', 'Modis', '2000-10-01', '2023-05-31', step='annual', metric='days',
                season=['10-01', '05-31'])                      # snow cover days of each season (with the metric days)
+mo.time_series(sn, 'SMOD', 'Sentinel-2', '2017-01-01', '2023-12-31', step='annual',
+               metric='melt')                                  # snow melt-out day of each year (with the metric melt)
 mo.time_series(point, 'NDVI', 'Sentinel-2', '2023-01-01', '2023-12-31', step='daily')  # every image
 ```
 

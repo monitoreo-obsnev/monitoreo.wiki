@@ -16,7 +16,7 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 |---|---|
 | Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI |
 | Agua (Water) | NDWI, LSWI, Chl-a, NDCI |
-| Nieve (Snow) | NDSI, SCF, SCD |
+| Nieve (Snow) | NDSI, SCF, SCD, SMOD |
 | Incendios (Fire) | NBR, RBR, RdNBR y la severidad de un incendio |
 | Energía y temperatura (Energy and temperature) | LST, ALBEDO, ET, LE |
 | Atmósfera (Atmosphere) | ARSL, CF |
@@ -48,6 +48,7 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
 | `SCF` | Frecuencia de nieve | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 y MYD10A1 (500 m) | % |
 | `SCD` | Días de nieve | Landsat, Sentinel-2, MODIS MOD10A1 y MYD10A1 | días |
+| `SMOD` | Día de deshielo | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | día del año |
 | `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
 | `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
@@ -397,6 +398,49 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Sentinel-2', '2021-10-01', '2022-05-
 # cada día de febrero de 2022 con imagen de MODIS: la parte de los píxeles sin nubes con nieve (gráfico de barras)
 mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', step='daily', metric='days',
                chart='dias_nieve.png')
+```
+
+### SMOD: día de deshielo
+
+- **Qué mide**: el día del año (1 = 1 de enero) en que cada píxel se queda sin nieve: el de la primera imagen sin nubes
+  y sin nieve después de la última con nieve, en la temporada de cada año. Es lo que la literatura llama *snow melt-out
+  day* (SMOD) o fecha de desaparición de la nieve.
+- **En MonitorEO**: con Sentinel-2 (20 m, desde 2017), con Landsat (30 m, desde 1984) y con MODIS Terra (MOD10A1, desde
+  2000) y Aqua (MYD10A1, desde julio de 2002), de 500 m. Sale de las mismas imágenes que la SCF de su sensor (nieve =
+  100, sin nieve = 0), con sus reglas, su corrección de las sombras del relieve (en Landsat y Sentinel-2, la reflectancia
+  TOA por encima de 1500 m) y sus filtros fijos:
+
+  SMOD = día de la primera imagen sin nieve después de la última imagen con nieve de la temporada
+
+  La temporada es, si no se da otra, del 1 de enero al 31 de agosto (`season=['01-01', '08-31']`): desde el 1 de enero,
+  para ver el deshielo de la media montaña (febrero, marzo), y hasta el 31 de agosto, para que la primera nevada del
+  otoño no pase por la última de la primavera. Un píxel sin nieve en toda la temporada toma el día de su primera imagen
+  sin nubes (la nieve se fue antes, o no la hubo); uno cuya nieve no se va en la temporada queda sin dato. Su métrica es
+  siempre `melt` (`metric='melt'`; «Día de deshielo» en QGIS y en la app de Earth Engine, que la ponen solos).
+- **Cómo se lee**: un valor por año (o por temporada de cada año). Series y tendencias, con el paso anual
+  (`step='annual'`); mapas, de un periodo (`temporal='period'`: la media del día de cada año) o de cada año
+  (`temporal='annual'`, con cualquier métrica entre años). Los pasos mensual, de 16 días y diario no tienen sentido y se
+  rechazan. La tendencia (pendiente de Sen) sale en días por año: negativa, el deshielo se adelanta. Una temporada que
+  cruza el año (`['10-01', '07-31']`) cuenta los días desde el 1 de enero de su primavera (los de antes, 0 o negativos)
+  y pertenece al año en que empieza.
+- **Cuidado**:
+  - Es el día de una imagen: puede llegar hasta los días que hay entre dos imágenes sin nubes después del deshielo real
+    (Sentinel-2, 5; Landsat, 8 a 16; más con nubes). MODIS, con una imagen al día, lo sigue mejor, pero con píxeles de
+    500 m.
+  - Una nevada tardía (mayo, junio) retrasa el deshielo hasta que esa nieve se va: es lo que mide.
+  - Los mismos avisos que la SCF de su sensor: umbrales fijados en Sierra Nevada y, en Landsat y Sentinel-2, la sombra
+    con el SRTM.
+- **Referencias**: [Barrou Dumont et al. (2025)](https://doi.org/10.5194/tc-19-2407-2025), el SMOD de 38 años con
+  Landsat, SPOT y Sentinel-2 en los Alpes y los Pirineos; [Dietz et al. (2012)](https://doi.org/10.3390/rs4082432), el fin
+  de la nieve con MODIS; [Gascoin et al. (2019)](https://doi.org/10.5194/essd-11-493-2019), la nieve de Sentinel-2.
+
+```python
+# día de deshielo de cada año en el Parque Nacional de Sierra Nevada, con Sentinel-2
+mo.time_series({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-31', step='annual', metric='melt')
+# su tendencia de 1985 a 2025, con Landsat (días por año)
+mo.trend_table({'wdpa_id': 389011}, 'SMOD', 'Landsat', '1985-01-01', '2025-12-31', metric='melt')
+# mapa del día de deshielo medio de 2017 a 2025
+mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-31', metric='melt')
 ```
 
 ### ET y LE: evapotranspiración y calor latente
@@ -1263,7 +1307,7 @@ Métricas y estadísticos, para **cualquier variable continua** del catálogo (t
 `p25`, `p75`, `p95`, `p2.5`...); como métrica, también `sum`, `count` y `mode`. Cada fila de la serie lleva además
 `n_images`, las imágenes de ese paso, y `n_pixels`, los píxeles válidos que entraron en el valor: un valor con pocos
 píxeles (casi todo nublado) es poco fiable. La frecuencia de nieve (SCF) y la de nubes (CF) solo tienen la media de sus
-imágenes como métrica, y los días de nieve (SCD) la métrica `days`, pero cualquier estadístico sobre la región y entre años; las capas fijas (elevación, pendiente,
+imágenes como métrica, los días de nieve (SCD) la métrica `days` y el día de deshielo (SMOD) la métrica `melt`, pero cualquier estadístico sobre la región y entre años; las capas fijas (elevación, pendiente,
 TWI, WorldClim) no tienen imágenes ni métrica, solo los estadísticos de su mapa en la región (`region_stats`). Las capas
 categóricas (`ECOREGION`, `BIOME`) tienen códigos de clases: su estadístico sobre la región es la clase mayoritaria
 (`mode`) o el número de píxeles (`count`), y la superficie de cada clase la da `area_by_class`
@@ -1359,7 +1403,7 @@ segunda variable del catálogo en el **eje derecho**: p. ej. el NDSI y el NDVI, 
 reverdece la vegetación. Se calcula exactamente como la primera: la misma región, periodo, temporada, paso, métrica,
 estadístico, filtros por píxel (`quality`), condiciones del área de estudio (`where`) y regla del tamaño del píxel (cada
 variable con su propio píxel: `scale_m` en el CSV), con las reglas de su entrada del catálogo (la SCF y la CF solo
-admiten la métrica `mean`, y los días de nieve, SCD, la métrica `days`). Es una variable del catálogo con fechas: ni una capa fija, ni datos de Earth Engine por su
+admiten la métrica `mean`, los días de nieve, SCD, la métrica `days`, y el día de deshielo, SMOD, la métrica `melt`). Es una variable del catálogo con fechas: ni una capa fija, ni datos de Earth Engine por su
 ID (la primera variable sí puede serlo). Con `other_variable` y sin `interannual`, la métrica entre años es la mediana.
 En el gráfico la primera variable es la línea azul, en el eje izquierdo, y la otra la línea roja, en el eje derecho,
 cada título de eje del color de su línea, con los dos nombres en la leyenda.
@@ -1596,7 +1640,7 @@ quality={'snow_ndsi': 0.4}                    # nieve también por su NDSI (Sent
   bordes de nieve que no marca su banda de calidad (SCL, QA_PIXEL). Una sola imagen de junio con restos de nieve basta
   para disparar la desviación típica o el mínimo de un índice de humedad (NDMI, LSWI) en montaña. En la línea de
   órdenes, `--snow-ndsi 0.4`; en QGIS y en la app de Earth Engine, la casilla **Snow also by its NDSI ≥ 0.4** (QGIS) o **nieve también por su NDSI ≥ 0,4** (app). No
-  sirve para MODIS ni para los datos por su ID, ni tiene sentido con el NDSI, la SCF o los SCD, que miden la nieve; no se
+  sirve para MODIS ni para los datos por su ID, ni tiene sentido con el NDSI, la SCF, los SCD o el SMOD, que miden la nieve; no se
   aplica a las variables que miden agua (NDWI, Chl-a, NDCI, WAVI), porque el agua libre también tiene un NDSI alto.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
@@ -1637,7 +1681,7 @@ Déjala desactivada cuando:
 - solo sigues **el mismo sitio a lo largo de los años en la misma estación** (la tendencia del NDVI de un prado de
   verano): el sol y la pendiente son casi iguales cada año, así que el efecto del relieve apenas cambia la tendencia;
 - la variable trata de **agua o nieve** (NDWI, NDSI): el agua es llana, y la nieve tiene sus propias reglas en la
-  sombra (la SCF); o no es una reflectancia (LST, SCF, SCD, CF, MODIS, el clima): esas no la admiten, y las
+  sombra (la SCF); o no es una reflectancia (LST, SCF, SCD, SMOD, CF, MODIS, el clima): esas no la admiten, y las
   herramientas lo dicen.
 
 Si no lo tienes claro, calcula tu resultado con y sin ella: si los valores de las solanas y las umbrías se acercan,
