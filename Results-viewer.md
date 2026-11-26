@@ -46,7 +46,8 @@ the PNOA orthophoto.
   around 0 the slope, the z and the difference; fixed the τ, −1 to 1, the p-value, 0 to 0.1, and the classes); under
   the colour bar, the legend says how (*Colours: stretched between the percentiles 1 and 99 of ...*; see
   [Concepts](Concepts#map-colours)).
-- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; of a region
+- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %, and a
+  legend with the colour of each class (the burn severity too, that of its classes); of a region
   with several features, one at a time, chosen in **Region** (those with the same name numbered: “Sierra Nevada (2)”);
   for the changes of a land cover map, its Sankey diagram (of the first region, shown with its table) and the table of
   the pairs of classes. The classes of a categorical layer have their own colours, and the table of the ecoregions, the
@@ -157,7 +158,8 @@ The texts can be written in the language you prefer (the viewer shows them as wr
 and can have `title`, `caption`, `palette` (the colors of the main layer of a map, e.g. `[8c510a, f2efe6, 01665e]`),
 `band` (the layer shown first), `significance: false` (no gray in the trends), `basemap` (the base map of that map,
 if it is not that of the report), `view` (where the map opens, `[west, south, east, north]` in degrees; also the part
-of the map in the catalog image), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
+of the map in the catalog image), `class_labels` (the names of the classes of an area by class, in their order, e.g.
+`[Dry, Intermediate, Wet]` instead of “below 0.05”, “0.05 to 0.1”, “0.1 or more”), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
 of `burn_severity`). Of the report one can also give `question`, `keywords`, `license` and `thumbnail` (the catalog
 image; by default, the first map).
 

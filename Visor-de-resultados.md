@@ -48,7 +48,7 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   dice cómo (*Colours: stretched between the percentiles 1 and 99 of ...*; ver
   [Conceptos](Conceptos#colores-de-los-mapas)).
 - **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
-  su %; de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
+  su %, y una leyenda con el color de cada clase (y la de la severidad de un incendio, la de sus clases); de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
   «Sierra Nevada (2)»); para los cambios de un mapa de usos del suelo, su diagrama de Sankey (el de la primera región,
   con su tabla) y la tabla de los pares de clases. Las clases de una capa categórica llevan sus propios colores, y la
   tabla de las ecorregiones, la columna **Biome** (el bioma de cada una).
@@ -157,7 +157,8 @@ Cada resultado puede ser:
 y llevar `title`, `caption`, `palette` (los colores de la capa principal de un mapa, p. ej. `[8c510a, f2efe6, 01665e]`),
 `band` (la capa que se ve primero), `significance: false` (sin gris en las tendencias), `basemap` (el mapa base de
 ese mapa, si no es el del informe), `view` (dónde se abre el mapa, `[oeste, sur, este, norte]` en grados; también es
-la parte del mapa de la imagen del catálogo), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
+la parte del mapa de la imagen del catálogo), `class_labels` (los nombres de las clases de una superficie por clase, en
+su orden, p. ej. `[Seco, Intermedio, Húmedo]` en vez de «below 0.05», «0.05 to 0.1», «0.1 or more»), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
 `burn_severity`). Del informe se pueden dar también `question`, `keywords`, `license` y `thumbnail` (la imagen del
 catálogo; por defecto, el primer mapa).
 
