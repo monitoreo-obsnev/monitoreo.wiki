@@ -307,7 +307,12 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
     nubes, el agua, la noche y los demás valores de relleno (200 a 255) quedan sin dato. No tiene regla de sombra: su
     NDSI ya viene del producto de la NASA ([Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P);
     [Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)). En la ZEC Sierra Nevada da la misma SCF por
-    temporada que el estudio del OBSNEV con MODIS (0,04 puntos de diferencia media, 2008-09 a 2021-22).
+    temporada que el estudio del OBSNEV con MODIS (0,04 puntos de diferencia media, 2008-09 a 2021-22). **No necesita
+    regla de sombra**: su NDSI es el de la reflectancia TOA, sin umbrales de brillo, y los filtros del producto (el de
+    baja reflectancia visible) no le quitan la nieve en sombra. Comprobado frente a la SCF de Landsat 8 y 9, con su
+    regla de sombra, en los 112 días con los dos de noviembre a mayo, de 2014-15 a 2024-25, en la alta Sierra Nevada:
+    MODIS Terra vio el 98,4 % de la nieve de Landsat en la sombra del relieve (píxeles de 500 m al menos a medias en
+    sombra) y el 98,4 % al sol.
   - **Con Sentinel-2** (desde marzo de 2017, una imagen cada 5 días): las mismas reglas que Landsat con sus bandas
     verde (B3), infrarrojo cercano (B8) y SWIR1 (B11, de 20 m, así que la SCF es de 20 m). Al sol, la reflectancia de
     superficie (L2A); en la sombra del relieve, por encima de 1500 m, la TOA de la misma escena (Level-1C), con el sol
@@ -408,7 +413,7 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', 
 - **En MonitorEO**: con Sentinel-2 (20 m, desde 2017), con Landsat (30 m, desde 1984) y con MODIS Terra (MOD10A1, desde
   2000) y Aqua (MYD10A1, desde julio de 2002), de 500 m. Sale de las mismas imágenes que la SCF de su sensor (nieve =
   100, sin nieve = 0), con sus reglas, su corrección de las sombras del relieve (en Landsat y Sentinel-2, la reflectancia
-  TOA por encima de 1500 m) y sus filtros fijos:
+  TOA por encima de 1500 m; MODIS no la necesita, ve la nieve en sombra como al sol) y sus filtros fijos:
 
   SMOD = día de la primera imagen sin nieve después de la última imagen con nieve de la temporada
 

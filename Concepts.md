@@ -304,7 +304,12 @@ There are two indices with this name, and MonitorEO uses one or the other depend
     water, night and the other fill values (200 to 255) have no data. It has no rule of the shadow: its NDSI comes from
     the NASA product ([Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P);
     [Riggs et al., 2017](https://doi.org/10.5194/essd-9-765-2017)). In the ZEC Sierra Nevada it gives the same SCF per
-    season as the study of the OBSNEV with MODIS (0.04 points of mean difference, 2008-09 to 2021-22).
+    season as the study of the OBSNEV with MODIS (0.04 points of mean difference, 2008-09 to 2021-22). **It needs no
+    rule of the shadow**: its NDSI is that of the TOA reflectance, without thresholds of brightness, and the screens of
+    the product (that of low visible reflectance) do not take the snow away in the shadow. Checked against the SCF of
+    Landsat 8 and 9, with its rule of the shadow, on the 112 days of both from November to May, 2014-15 to 2024-25, in
+    the high Sierra Nevada: MODIS Terra saw 98.4 % of the snow of Landsat in the shadow of the relief (pixels of 500 m
+    at least half in shadow) and 98.4 % in the sun.
   - **With Sentinel-2** (since March 2017, an image every 5 days): the same rules as Landsat with its green (B3), near
     infrared (B8) and SWIR1 (B11, of 20 m, so the SCF is of 20 m) bands. In the sun, the surface reflectance (L2A); in
     the shadow of the relief, above 1500 m, the TOA of the same scene (Level-1C), with the mean sun of each scene.
@@ -406,7 +411,7 @@ mo.time_series({'wdpa_id': 389011}, 'SCD', 'Modis', '2022-02-01', '2022-02-28', 
 - **In MonitorEO**: with Sentinel-2 (20 m, since 2017), with Landsat (30 m, since 1984) and with MODIS Terra (MOD10A1,
   since 2000) and Aqua (MYD10A1, since July 2002), of 500 m. It comes from the same images as the SCF of its sensor (snow
   = 100, no snow = 0), with its rules, its correction of the shadows of the relief (in Landsat and Sentinel-2, the TOA
-  reflectance above 1500 m) and its fixed filters:
+  reflectance above 1500 m; MODIS needs none, it sees the snow in the shadow as in the sun) and its fixed filters:
 
   SMOD = day of the first image without snow after the last image with snow of the season
 
