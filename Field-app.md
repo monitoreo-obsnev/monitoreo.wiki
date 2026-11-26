@@ -39,6 +39,18 @@ From Windows, without a Mac:
 With a free Apple ID the app expires after 7 days: install it again the same way, and the data are kept. With an Apple
 developer account it lasts a year.
 
+### Update
+
+Once a day, with a connection, the app checks on GitHub whether there is a new version and says so. **Settings →
+Versions** shows the version installed and, if there is a newer one, the button **Download the new version**. **Check
+for a new version** checks at once. The notice says how to install it:
+
+- if the APK is signed with the key of the app, Android installs it over this one and the points and the results are
+  kept;
+- if it is signed with a test key, first export the points (**Points → Export**), uninstall the app and import the
+  points afterwards; the saved results are lost;
+- on the iPhone, install it with Sideloadly as the first time, and the data are kept.
+
 ## Earth Engine account
 
 In **Settings → Earth Engine account**:

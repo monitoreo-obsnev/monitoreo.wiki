@@ -39,6 +39,17 @@ Mac:
 Con un Apple ID gratuito la app caduca a los 7 días: se reinstala igual y los datos se conservan. Con una cuenta de
 desarrollador de Apple dura un año.
 
+### Actualizar
+
+Una vez al día, con conexión, la app comprueba si hay una versión nueva en GitHub y lo avisa. **Ajustes → Versiones**
+muestra la versión instalada y, si hay otra más nueva, el botón **Descargar la versión nueva**. **Buscar versión nueva**
+lo comprueba al momento. El aviso dice cómo instalarla:
+
+- si el APK está firmado con la clave de la app, Android lo instala encima y se conservan los puntos y los resultados;
+- si está firmado con una clave de prueba, antes hay que exportar los puntos (**Puntos → Exportar**), desinstalar la
+  app e importar los puntos después; los resultados guardados se pierden;
+- en el iPhone, se instala con Sideloadly como la primera vez y se conservan los datos.
+
 ## Cuenta de Earth Engine
 
 En **Ajustes → Cuenta de Earth Engine**:
