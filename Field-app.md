@@ -1,0 +1,106 @@
+*[Versión en español](App-de-campo)*
+
+# Field app: MonitorEO Campo for Android and iPhone
+
+MonitorEO Campo is the app of MonitorEO for field work. You keep points (by GPS, by touching the map, by coordinates or
+imported) and compute the variables of MonitorEO at each of them: the value of the period, the time series, the trend
+and the layer around the point. It computes in Google Earth Engine **with the same code as the
+[Earth Engine app](Earth-Engine-app)** (`gee/core.js` and `gee/catalog.js`, unchanged), so it gives the same results as
+the other tools. The results are kept on the phone and can be seen without coverage.
+
+Its texts are in Spanish for now.
+
+## Install
+
+The APK (Android) and the `.ipa` (iPhone) are attached to each
+[release of MonitorEO](https://github.com/monitoreo-obsnev/monitoreo/releases) as `MonitorEO-Campo-<version>.apk` and
+`MonitorEO-Campo-<version>.ipa`.
+
+### Android (8.0 or later)
+
+1. Download the `.apk` on the phone, or copy it by cable, Drive or Telegram, and open it.
+2. Android will ask you to allow **installing unknown apps** for the app you open it from (the browser, Files…).
+3. To update, install the new APK over it: the points and the results are kept.
+
+With the cable and USB debugging on, it can also be installed from the computer:
+`adb install -r MonitorEO-Campo-<version>.apk`.
+
+### iPhone
+
+The app is not in the App Store. The `.ipa` has no signature, and is signed with your Apple ID when you install it.
+From Windows, without a Mac:
+
+1. Install iTunes (from apple.com, not from the Microsoft Store) and [Sideloadly](https://sideloadly.io).
+2. Connect the iPhone by cable, drag the `.ipa` onto Sideloadly, type your Apple ID and press **Start**.
+3. On the iPhone, go to **Settings › General › VPN & Device Management** and trust your Apple ID.
+4. In **Settings › Privacy & Security**, turn on **Developer Mode** and restart the phone.
+
+With a free Apple ID the app expires after 7 days: install it again the same way, and the data are kept. With an Apple
+developer account it lasts a year.
+
+## Earth Engine account
+
+In **Ajustes (Settings) → cuenta (account)**:
+
+- **The shared account of MonitorEO** (by default): free and with nothing to set up, with 25 EECU-hours a month per
+  installation, like the other tools without a project (see [Earth Engine account](Earth-Engine-account)).
+- **My service account**: copy to the phone the JSON of a service account registered for Earth Engine, press **Elegir
+  JSON** (choose JSON) and then delete the copy in Downloads. The key stays only in the private storage of the app (on
+  the iPhone, in the keychain) and is not backed up. The project is the `project_id` of the JSON, unless you type
+  another.
+
+**Probar conexión** (test the connection) checks the account.
+
+## Use in the field
+
+- **Before leaving**, with wifi: add the points and press **Puntos → Precalcular ficha de todos los puntos** (compute
+  the quick sheet of every point). Also make the series or trends you want to see. Each result is kept with its date.
+- **In the field**: ◎ on the map (or **+ Mi ubicación**, my location) and then save it or **Analizar** (analyse). With
+  coverage it is computed at once.
+- **Analysis** of a point:
+  - **Quick sheet**: NDVI, EVI, NDWI and NDSI of Sentinel-2 of the last 60 days, LST of Landsat of 90 days,
+    precipitation of ERA5-Land of the last year, elevation and slope.
+  - **Value of the period**, **time series** (monthly, 16 days or yearly) and **yearly trend** (Mann-Kendall, Hamed-Rao
+    or TFPW, with the slope of Sen and the optional season), as in the other tools (see [Concepts](Concepts)).
+  - **Layer on the map**: the variable in a circle of 3 km, kept as an image. It can be seen without coverage too, and
+    its legend changes its opacity or hides it.
+- **Radius**: the pixel of the point or a circle of 30 to 500 m. If the pixel of the variable is larger than the circle
+  (MODIS, climate), the pixel of the point is used. Each result says the pixel size it was computed with, the data it
+  used and, with ?, the section of the manual of its variable.
+- **Quality options** of MonitorEO: the SCS+C topographic correction of the reflectance of Landsat (Sentinel-2 comes
+  corrected) and snow also by its NDSI ≥ 0.4.
+- **Offline maps**: ⤓ on the map. Frame the area, choose the highest detail and the base map (satellite and/or
+  topographic). Before downloading it says the size of the area, the tiles and the approximate MB. The areas downloaded
+  are seen or deleted in **Ajustes → Mapas sin conexión**. Download only what you will visit (personal use).
+- **Points** are imported and exported as GeoJSON or CSV.
+
+Without coverage there are no new computations, as Earth Engine is in the cloud. The points, the GPS, the results and
+layers kept and the base map of the areas downloaded still work.
+
+## Ask (assistant)
+
+The tab **Preguntar** (ask) answers questions about your points, such as "is the summer NDVI increasing here since
+2017?". It uses the results kept or computes what it needs with the same functions as the buttons of the analysis.
+Before a long computation it asks for confirmation, and each result is kept with the point.
+
+**Ajustes → Asistente** chooses the model: that of MonitorEO (free, with a daily limit, like the
+[assistant](Assistant)) or your own key of Claude, Gemini or GLM. It needs a connection.
+
+Unlike the desktop assistant, here the model **receives the aggregated values** of each result (the mean of the point,
+the series, the trend with its p) so that it can explain them. Every number comes from a computation, a trend is
+significant only with p < 0.05 and every answer ends with the source of the data. The conversation and those values go
+to the provider of the model chosen.
+
+## Cite
+
+The results of the app are cited as those of MonitorEO and Google Earth Engine (see [Home](English#how-to-cite)), with
+the references and credits of the data of each variable.
+
+## Suggest a change or report an error
+
+At the end of **Ajustes** (Settings): on GitHub or with the anonymous form, as in the other tools.
+
+## For developers
+
+The code is in the folder `campo` of the repository. How it is built, tested and synchronised with its repository of
+development: see [Development](Development#field-app).

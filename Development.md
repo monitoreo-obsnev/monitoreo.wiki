@@ -82,6 +82,7 @@ them; the Earth Engine app is the JavaScript translation of the core of the pack
 | AI assistant | `src/monitoreo/assistant.py` (web server, window and MCP client), `ui/assistant.html` (the page, with Leaflet in `ui/vendor`), `report.py` (the report and the map views), `engine.py` (Ollama) and `manual.py` (search in this wiki); `wiki.py`, the section of this wiki of each variable, for the links of the results (`manual`; its copy in `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` checks that every variable of the catalog has its own and that their headings are those of Conceptos and Concepts) | [Assistant](Assistant) |
 | R package `monitoreo` | `r/monitoreo` | [R package](R-package) |
 | Results viewer | `src/monitoreo/viewer`, `monitoreo publish` | [Results viewer](Results-viewer) |
+| Field app **MonitorEO Campo** (Android and iPhone) | `campo` (a git subtree of its repository of development; see [Field app](#field-app)) | [Field app](Field-app) |
 
 Everything is computed in Google Earth Engine: with the account and project of each user or, without a project, with
 the [shared account](#shared-account) of MonitorEO (the app, always with the project of MonitorEO). The only server is
@@ -553,6 +554,57 @@ Manager API, all those of the account. Each candidate (at most `PROJECTS_MAX`, 6
   [Earth Engine app](Earth-Engine-app#for-administrators).
 - The viewer is a static folder written by `monitoreo publish`: see
   [Results viewer](Results-viewer#maintenance).
+
+## Field app
+
+MonitorEO Campo (`campo/`) is a web page (`campo/app/src/main/assets/www`: `app.js`, `ai.js`, `index.html`) inside a
+minimal native app: `MainActivity.java` and `Net.java` on Android, and `ios/Campo/*.swift` on iPhone. It computes with
+`gee/core.js` and `gee/catalog.js` **unchanged**, copied into `www/lib/`. `campo/INTEGRACION.md` describes the
+architecture, the bridge to the native code and the assistant.
+
+**Always with the core of this repository.** The copy in `www/lib/` has to be that of `gee/`:
+
+- `gee/build.py` copies it every time it writes the Earth Engine app;
+- `python campo/sync.py core` copies it by hand, after changing `gee/core.js`;
+- the Android build also copies it before building (task `monitoreoCore` of `campo/app/build.gradle`);
+- `tests/test_campo.py` fails if the copy is not that of `gee/`, or if `core.js` no longer has a function that the app
+  uses (`mo.<name>` in `app.js` and `ai.js`). Renaming or removing one of those functions requires changing the app in
+  the same PR.
+
+**Its repository of development.** The app is developed and tried in its own repository, `kampax/monitoreo-campo`
+(private). `campo/` is a git subtree of that repository. Its changes come into MonitorEO like this, on a branch of the
+change and with no changes pending:
+
+```bash
+git switch -c campo-<topic> origin/main
+python campo/sync.py pull            # brings its commits into campo/ and copies the core of gee/
+```
+
+`pull` takes the folder in `$MONITOREO_CAMPO`, `../MCP monitoreo/monitoreo-campo` or `../monitoreo-campo`, and if there
+is none, its GitHub repository. Then test it, add its entry to the changelog (`**Field app**`) and open the PR like any
+other change. What is changed in `campo/` inside MonitorEO goes back to its repository with
+`python campo/sync.py push`, to a branch `monitoreo-<branch>` that is merged there.
+
+In the repository of the app, `python preparar.py` copies the core of `../monitoreo/gee` (or of `$MONITOREO/gee`), and
+`python preparar.py --check` says whether it has it. So the app is tried with the local `monitoreo` before it is
+brought in.
+
+**Build.**
+
+- Android: JDK 17 and the Android SDK (compileSdk 35). `cd campo && ./gradlew assembleRelease` leaves the APK in
+  `campo/app/build/outputs/apk/release/`.
+- iPhone: only on a Mac, with XcodeGen (`campo/ios/project.yml`).
+
+The workflow `.github/workflows/campo.yml` (**Field app**) builds both:
+
+- on every push to `main` that changes `campo/`, `gee/core.js` or `gee/catalog.js`, as artifacts;
+- with every tag `v*`, attached to the release (`MonitorEO-Campo-<version>.apk` and `.ipa`).
+
+The APK is signed with the key of the secrets `CAMPO_KEYSTORE` (the keystore in base64), `CAMPO_KEYSTORE_PASSWORD`,
+`CAMPO_KEY_ALIAS` and `CAMPO_KEY_PASSWORD`. Without them it is signed with a debug key, for testing only: Android does
+not install an APK over one signed with another key. The `.ipa` has no signature.
+
+**Version.** `versionName` and `versionCode` of `campo/app/build.gradle`; the `.ipa` has the same.
 
 ## License
 

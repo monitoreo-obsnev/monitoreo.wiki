@@ -295,6 +295,18 @@
 
 </details>
 
+<details><summary><a href="App-de-campo">App de campo</a></summary>
+
+- [Instalar](App-de-campo#instalar)
+- [Cuenta de Earth Engine](App-de-campo#cuenta-de-earth-engine)
+- [Uso en el campo](App-de-campo#uso-en-el-campo)
+- [Preguntar (asistente)](App-de-campo#preguntar-asistente)
+- [Citar](App-de-campo#citar)
+- [Sugerir un cambio o informar de un error](App-de-campo#sugerir-un-cambio-o-informar-de-un-error)
+- [Para desarrolladores](App-de-campo#para-desarrolladores)
+
+</details>
+
 **Ayuda**
 
 <details><summary><a href="Problemas-frecuentes">Problemas frecuentes</a></summary>
@@ -687,6 +699,18 @@
 - [What each report stores](Results-viewer#what-each-report-stores)
 - [Maintenance](Results-viewer#maintenance)
 - [First reports: the National Parks Network](Results-viewer#first-reports-the-national-parks-network)
+
+</details>
+
+<details><summary><a href="Field-app">Field app</a></summary>
+
+- [Install](Field-app#install)
+- [Earth Engine account](Field-app#earth-engine-account)
+- [Use in the field](Field-app#use-in-the-field)
+- [Ask (assistant)](Field-app#ask-assistant)
+- [Cite](Field-app#cite)
+- [Suggest a change or report an error](Field-app#suggest-a-change-or-report-an-error)
+- [For developers](Field-app#for-developers)
 
 </details>
 
