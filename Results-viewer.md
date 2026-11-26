@@ -159,7 +159,10 @@ and can have `title`, `caption`, `palette` (the colors of the main layer of a ma
 `band` (the layer shown first), `significance: false` (no gray in the trends), `basemap` (the base map of that map,
 if it is not that of the report), `view` (where the map opens, `[west, south, east, north]` in degrees; also the part
 of the map in the catalog image), `class_labels` (the names of the classes of an area by class, in their order, e.g.
-`[Dry, Intermediate, Wet]` instead of “below 0.05”, “0.05 to 0.1”, “0.1 or more”), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
+`[Dry, Intermediate, Wet]` instead of “below 0.05”, “0.05 to 0.1”, “0.1 or more”; and of a map in classes), `breaks`
+(a map in the classes of its values, as `area_by_class` with `breaks`, e.g. `[0.05, 0.10]`: its layers, except the
+difference of a comparison, with a colour per class, those of `area_by_class` or those of `palette`, one per class, and
+on clicking a pixel its value and its class), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
 of `burn_severity`). Of the report one can also give `question`, `keywords`, `license` and `thumbnail` (the catalog
 image; by default, the first map).
 
@@ -169,6 +172,11 @@ is the base map its maps open over: `osm` (OpenStreetMap, the default), `pnoa` (
 Geográfico Nacional, only of Spain) or `none`. With `pnoa`, the catalog image is the map over the orthophoto (taken
 from the WMS service of the IGN when publishing; without connection, without it) and the credits of the report cite
 the orthophoto (*PNOA orthophoto CC BY 4.0 scne.es*).
+
+A result can also be a table made from several (`result: {csv: table.csv, unit: '%', ylabel: ...}`, without
+`tool`), e.g. the % of each class of nine `area_by_class`, one per summer: with the columns `region`, `date` and `value`
+it is a time series, annual if all its dates are the 1st of January. As it has no call, the method of the report has
+to say how it was made.
 
 **License.** The data and maps of a report are published under the CC BY 4.0 license unless another is given in
 `license:`: `CC-BY-SA-4.0`, `CC0-1.0` or `{name: ..., url: ..., text: ...}` (the text follows a colon: "they can be..."). The

@@ -158,7 +158,10 @@ y llevar `title`, `caption`, `palette` (los colores de la capa principal de un m
 `band` (la capa que se ve primero), `significance: false` (sin gris en las tendencias), `basemap` (el mapa base de
 ese mapa, si no es el del informe), `view` (dónde se abre el mapa, `[oeste, sur, este, norte]` en grados; también es
 la parte del mapa de la imagen del catálogo), `class_labels` (los nombres de las clases de una superficie por clase, en
-su orden, p. ej. `[Seco, Intermedio, Húmedo]` en vez de «below 0.05», «0.05 to 0.1», «0.1 or more»), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
+su orden, p. ej. `[Seco, Intermedio, Húmedo]` en vez de «below 0.05», «0.05 to 0.1», «0.1 or more»; y de un mapa en
+clases), `breaks` (un mapa en las clases de sus valores, como `area_by_class` con `breaks`, p. ej. `[0.05, 0.10]`: sus
+capas, salvo la diferencia de una comparación, con un color por clase, los de `area_by_class` o los de `palette`, uno por
+clase, y al pulsar un píxel su valor y su clase), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
 `burn_severity`). Del informe se pueden dar también `question`, `keywords`, `license` y `thumbnail` (la imagen del
 catálogo; por defecto, el primer mapa).
 
@@ -168,6 +171,11 @@ base con el que se abren sus mapas: `osm` (OpenStreetMap, por defecto), `pnoa` (
 Geográfico Nacional, solo de España) o `none`. Con `pnoa`, la imagen del catálogo es el mapa sobre la ortofoto (se
 descarga del servicio WMS del IGN al publicar; sin conexión, sin ella) y los créditos del informe citan la ortofoto
 (*PNOA orthophoto CC BY 4.0 scne.es*).
+
+Un resultado puede ser también una tabla hecha a partir de varios (`result: {csv: tabla.csv, unit: '%', ylabel: ...}`,
+sin `tool`), p. ej. el porcentaje de cada clase de nueve `area_by_class`, uno por verano: con las columnas `region`,
+`date` y `value` es una serie temporal, anual si todas sus fechas son el 1 de enero. Como no tiene llamada, el método del
+informe debe decir cómo se hizo.
 
 **Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:
 `CC-BY-SA-4.0`, `CC0-1.0` o `{name: ..., url: ..., text: ...}` (el texto sigue a dos puntos: «se pueden...»). El
