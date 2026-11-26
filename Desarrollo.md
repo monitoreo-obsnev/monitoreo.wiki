@@ -84,6 +84,7 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Asistente de IA | `src/monitoreo/assistant.py` (servidor web, ventana y cliente del MCP), `ui/assistant.html` (la página, con Leaflet en `ui/vendor`), `report.py` (el informe y las vistas del mapa), `engine.py` (Ollama) y `manual.py` (búsqueda en esta wiki); `wiki.py`, la sección de esta wiki de cada variable, para los enlaces de los resultados (`manual`; su copia en `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` comprueba que cada variable del catálogo tiene la suya y que sus títulos son los de Conceptos y Concepts) | [Asistente](Asistente) |
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
+| App de campo **MonitorEO Campo** (Android e iPhone) | `campo` (subárbol de git de su repositorio de desarrollo; ver [App de campo](#app-de-campo)) | [App de campo](App-de-campo) |
 
 Todo se calcula en Google Earth Engine: con la cuenta y el proyecto de cada usuario o, sin proyecto, con la
 [cuenta compartida](#cuenta-compartida) de MonitorEO (la app, siempre con el proyecto de MonitorEO). El único servidor
@@ -557,6 +558,55 @@ su `registrationState`: no se calcula nada), y solo se dan los registrados. Prue
   [App de Earth Engine](App-de-Earth-Engine#para-los-administradores).
 - El visor es una carpeta estática que escribe `monitoreo publish`: ver
   [Visor de resultados](Visor-de-resultados#mantenimiento).
+
+## App de campo
+
+MonitorEO Campo (`campo/`) es una página web (`campo/app/src/main/assets/www`: `app.js`, `ai.js`, `index.html`) dentro
+de una app nativa mínima: `MainActivity.java` y `Net.java` en Android, y `ios/Campo/*.swift` en iPhone. Calcula con
+`gee/core.js` y `gee/catalog.js` **sin cambios**, copiados en `www/lib/`. `campo/INTEGRACION.md` describe la
+arquitectura, el puente con el código nativo y el asistente.
+
+**Siempre con el núcleo de este repositorio.** La copia de `www/lib/` tiene que ser la de `gee/`:
+
+- `gee/build.py` la copia cada vez que escribe la app de Earth Engine;
+- `python campo/sync.py core` la copia a mano, tras cambiar `gee/core.js`;
+- la compilación de Android también la copia antes de compilar (tarea `monitoreoCore` de `campo/app/build.gradle`);
+- `tests/test_campo.py` falla si la copia no es la de `gee/`, o si `core.js` deja de tener una función que la app usa
+  (`mo.<nombre>` en `app.js` y `ai.js`). Renombrar o quitar una de esas funciones exige cambiar la app en la misma PR.
+
+**Su repositorio de desarrollo.** La app se desarrolla y se prueba en su propio repositorio, `kampax/monitoreo-campo`
+(privado). `campo/` es un subárbol de git (`git subtree`) de ese repositorio. Sus cambios entran en MonitorEO así, en
+una rama del cambio y sin cambios pendientes:
+
+```bash
+git switch -c campo-<tema> origin/main
+python campo/sync.py pull            # trae sus commits a campo/ y copia el núcleo de gee/
+```
+
+`pull` toma la carpeta de `$MONITOREO_CAMPO`, `../MCP monitoreo/monitoreo-campo` o `../monitoreo-campo`, y si no hay
+ninguna, su repositorio de GitHub. Después se prueba, se pone su entrada en el changelog (`**Field app**`) y se abre
+la PR como cualquier otro cambio. Lo que se cambie en `campo/` dentro de MonitorEO vuelve a su repositorio con
+`python campo/sync.py push`, a una rama `monitoreo-<rama>` que se fusiona allí.
+
+En el repositorio de la app, `python preparar.py` copia el núcleo de `../monitoreo/gee` (o de `$MONITOREO/gee`), y
+`python preparar.py --check` dice si lo tiene. Así se prueba la app con el `monitoreo` local antes de traerla.
+
+**Compilar.**
+
+- Android: JDK 17 y el SDK de Android (compileSdk 35). `cd campo && ./gradlew assembleRelease` deja el APK en
+  `campo/app/build/outputs/apk/release/`.
+- iPhone: solo en un Mac, con XcodeGen (`campo/ios/project.yml`).
+
+El workflow `.github/workflows/campo.yml` (**Field app**) compila los dos:
+
+- en cada push a `main` que cambie `campo/`, `gee/core.js` o `gee/catalog.js`, como artefactos;
+- con cada tag `v*`, adjuntos a la versión (`MonitorEO-Campo-<versión>.apk` y `.ipa`).
+
+El APK se firma con la clave de los secretos `CAMPO_KEYSTORE` (el keystore en base64), `CAMPO_KEYSTORE_PASSWORD`,
+`CAMPO_KEY_ALIAS` y `CAMPO_KEY_PASSWORD`. Sin ellos se firma con una clave de depuración, solo para pruebas: Android
+no instala un APK encima de otro firmado con otra clave. El `.ipa` va sin firma.
+
+**Versión.** `versionName` y `versionCode` de `campo/app/build.gradle`; el `.ipa` lleva la misma.
 
 ## Licencia
 

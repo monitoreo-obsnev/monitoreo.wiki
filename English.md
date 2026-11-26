@@ -23,6 +23,7 @@ models** (MCP), with step-by-step examples.
 | Run computations from the terminal | Command line (comes with the Python package) | [Command line](Command-line) |
 | Work in R with `sf`, `terra`, `ggplot2` or `rgee` | R package | [R package](R-package) |
 | Publish results so anyone can see them, without an account | Results viewer (administrators) | [Results viewer](Results-viewer) |
+| Compute the variables at points during field work, with the GPS, and see the results without coverage | Field app MonitorEO Campo (Android and iPhone) | [Field app](Field-app) |
 
 They all use **the same functions** of the Python package `monitoreo` (the Earth Engine app is its translation to
 JavaScript): the same computation gives the same result in all of them. Everything is computed in

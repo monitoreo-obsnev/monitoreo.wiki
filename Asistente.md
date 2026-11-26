@@ -41,10 +41,13 @@ pensado:
   usa para entrenar sus modelos ([sus condiciones](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)).
   Si se acaban los créditos de MonitorEO en Anthropic, responde **Gemini 3.8 Flash**, de Google, que con el nivel de
   pago de su API tampoco usa la conversación para mejorar sus productos ([sus condiciones](https://aistudio.google.com/docs/terms)).
-  Con **un modelo de tu ordenador** (ver [Qué modelo](#qué-modelo)), la conversación no sale de él.
+  Si el modelo de MonitorEO no responde y en Ajustes está **Automatic** (por defecto) o **GLM**, responde **GLM**, de
+  [Z.ai](https://z.ai) (Zhipu), y la conversación va a Z.ai: con tu propia clave, directamente; sin ella, a través del
+  servidor de MonitorEO, con su clave de respaldo. Con **un modelo de tu ordenador** (ver [Qué modelo](#qué-modelo)),
+  la conversación no sale de él.
 - **Tus áreas de estudio** se envían a Earth Engine para calcular sobre ellas; el modelo solo ve su nombre.
 - **Tus documentos** se leen en tu ordenador y **su texto va al modelo de lenguaje**: con el modelo de MonitorEO, a
-  Anthropic (o a Google, si responde Gemini), con las condiciones de arriba; con un modelo de tu ordenador, no sale de
+  Anthropic (o a Google, si responde Gemini), con las condiciones de arriba; con GLM, a Z.ai; con un modelo de tu ordenador, no sale de
   él. No subas documentos confidenciales si usas el modelo de la nube.
 
 La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Con la cuenta compartida tienes tus
@@ -141,8 +144,9 @@ El instalador lo hace todo, sin permisos de administrador ni saber usar una term
      Con tu cuenta, **Change account** inicia sesión con otra y **Log out** cierra la sesión de tu cuenta
      de Google en Earth Engine en este ordenador (revoca su permiso y borra sus credenciales, también para QGIS,
      Python, R, la línea de comandos y `earthengine`): el asistente vuelve a la cuenta compartida.
-   - **Language model**: no hay que hacer nada. Por defecto es **The model of MonitorEO, in the cloud: nothing to
-     install** (el modelo de MonitorEO, en la nube), que no descarga nada y dice «✓ ready». Un modelo de tu
+   - **Language model**: no hay que hacer nada. Por defecto es **Automatic** (automático): el modelo de MonitorEO,
+     en la nube, que no descarga nada y dice «✓ ready»; si no responde, GLM, y luego el modelo de tu ordenador, si
+     lo tienes. Un modelo de tu
      ordenador (Ollama) es opcional y responde peor; si lo eliges, hay que descargarlo la primera vez (ver
      [Qué modelo](#qué-modelo)).
 
@@ -214,12 +218,27 @@ Chromium, la página puede quedarse en blanco).
 
 ### Qué modelo
 
-En **Settings**, **Language model** tiene dos opciones:
+En **Settings**, **Language model** tiene cuatro opciones:
 
-- **The model of MonitorEO, in the cloud** (el modelo de MonitorEO, en la nube), por defecto: Claude Sonnet 5.5, a
+- **Automatic** (automático), por defecto: el modelo de MonitorEO; si no responde (sin conexión con su servidor, sin
+  crédito, saturado), **GLM**; y si tampoco, **el modelo de tu ordenador**, si lo has descargado. Cuando responde otro
+  modelo, la conversación lo avisa («⚠ … does not answer (…): … answers instead»), y en el mensaje siguiente se vuelve
+  a probar el primero.
+- **The model of MonitorEO, in the cloud** (el modelo de MonitorEO, en la nube), solo él: Claude Sonnet 5.5, a
   través del servidor de MonitorEO. No hay que instalar ni descargar nada, pero necesita conexión. Se eligió en
   noviembre de 2026 comparando varios modelos con preguntas típicas del asistente: acertó en casi todas y es rápido.
   Cada usuario puede hacerle hasta 400 consultas al día (un mensaje son de 1 a 8 consultas).
+- **GLM (Z.ai), in the cloud, with a key of its API**: los modelos gratuitos de [Z.ai](https://z.ai) (Zhipu),
+  `glm-4.7-flash` (por defecto) y `glm-4.5-flash`, que se eligen en la fila **GLM (Z.ai)**. Funciona sin hacer nada,
+  con la clave de respaldo de MonitorEO, que está en su servidor (cuenta en las 400 consultas al día). Con tu propia
+  clave, gratuita, tienes tus propios límites: créala en [z.ai/manage-apikey/apikey-list](https://z.ai/manage-apikey/apikey-list)
+  (pestaña **Standard**, no una del *GLM Coding Plan*), pégala en esa fila y pulsa **Save**; **ⓘ How to get a key**
+  abre una guía paso a paso, con imágenes. La clave se guarda solo en tu ordenador (`~/MonitorEO/assistant.json`), la
+  página no la vuelve a mostrar y no va en los registros; **Remove my key** la borra. Z.ai limita las peticiones a la
+  vez y por minuto de sus modelos gratuitos y no publica un límite diario fijo (los de tu cuenta, en
+  [z.ai/manage-apikey/rate-limits](https://z.ai/manage-apikey/rate-limits)). Si el modelo elegido está saturado,
+  responde el otro; si tu clave falla, la de respaldo. Es un modelo más pequeño que el de MonitorEO: comprueba
+  **How it is computed**.
 - **A model on this computer (Ollama): answers worse** (un modelo de tu ordenador, responde peor): un modelo abierto
   que funciona en tu ordenador, para quien prefiera que la conversación no salga de él o trabaje sin conexión. Los
   modelos que caben en un ordenador son mucho más pequeños y **se equivocan más**: eligen mal la variable, el lugar o
@@ -743,7 +762,7 @@ repetirlo cambiando algo («lo mismo con Landsat»): el asistente dice antes qu�
   Drive. Publicar en el [visor de resultados](Visor-de-resultados) es solo para sus
   administradores, con el [MCP](MCP) o [Python](Python).
 - **El modelo de MonitorEO necesita conexión** y tiene un límite de consultas al día por usuario; sin conexión, o si
-  lo alcanzas, usa un modelo de tu ordenador.
+  lo alcanzas, usa GLM con tu propia clave o un modelo de tu ordenador (con **Automatic**, se usan solos).
 - **Una consulta a la vez.** Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual.
 - **Los documentos**: 10 MB en total; solo su texto (no las imágenes ni los PDF escaneados), y los largos, por partes
   (ver [Tus documentos](#tus-documentos-informes-y-tablas)). Una conversación muy larga con muchos documentos puede

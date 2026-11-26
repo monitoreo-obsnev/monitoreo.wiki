@@ -27,6 +27,7 @@ Esta wiki es el manual de las herramientas de MonitorEO: la **app de Earth Engin
 | Lanzar cálculos desde la terminal | Línea de comandos (viene con el paquete de Python) | [Línea de comandos](Línea-de-comandos) |
 | Trabajar en R con `sf`, `terra`, `ggplot2` o `rgee` | Paquete de R | [R](R) |
 | Publicar resultados para que los vea cualquiera, sin cuenta | Visor de resultados (administradores) | [Visor de resultados](Visor-de-resultados) |
+| Calcular las variables en puntos durante el trabajo de campo, con el GPS, y ver los resultados sin cobertura | App de campo MonitorEO Campo (Android e iPhone) | [App de campo](App-de-campo) |
 
 Todas usan **las mismas funciones** del paquete de Python `monitoreo` (la app de Earth Engine, su traducción a
 JavaScript): el mismo cálculo da el mismo resultado en todas. Todo se calcula en
