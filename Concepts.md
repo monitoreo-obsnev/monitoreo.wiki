@@ -2364,6 +2364,25 @@ control ring, with a reference of 10 years, gives a drop of 61 % (S95 0.15) and 
 metrics as the EVEREST case study.
 The QGIS plugin does not have it yet.
 
+### The control ring
+
+Without a control area drawn by hand, `ring` (`ring=True` in Python and R, `--ring` in the command line, `ring: true`
+in the MCP server, the check box **Control ring around the region** in the Earth Engine app) builds one around the
+affected area, the region (e.g. the perimeter of a fire from `burn_severity`), as the EVEREST case studies did:
+
+- **The ring**: the land from `gap` (150 m) to `gap` + `width` (1,500 m) of the affected area, without the land within
+  `gap` of `exclude` (a region: other fires or disturbances) and only inside `within` (a region, e.g. the protected
+  area).
+- **The matching**: the pixels of both areas only between the percentiles 5 and 95 of the elevation of the affected area
+  (a condition of where added to yours; `match` also takes the slope, or nothing).
+- **What it gives**: the series of the affected area, of the ring and of their difference (`affected - control`) in
+  `time_series`, and the metrics of the three in `recovery_metrics`; `control_ring` (`monitoreo ring`,
+  `mo_control_ring()`) writes both areas to a GeoPackage, with their hectares and the where that matches them.
+
+Around the 3,383 ha burned in Lanjarón in 2005, the ring has 5,142 ha, and the matching takes the pixels between 1,300
+and 2,292 m. The ring is not always of the same ecosystem: check it on the map, and add conditions of where (a land
+cover) or draw another control when it differs.
+
 ## Files that are generated
 
 - **CSV**: one row per region and step (time series), per region and part of the year (trends and comparisons), with the

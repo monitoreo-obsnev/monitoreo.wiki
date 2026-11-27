@@ -2396,6 +2396,26 @@ En el incendio de Lanjarón (Sierra Nevada, 22 de septiembre de 2005), el NDVI d
 anillo de control, con una referencia de 10 años, da una caída del 61 % (S95 de 0,15) y un tiempo de recuperación de
 6,6 años, las mismas métricas que el caso de estudio de EVEREST. El plugin de QGIS aún no lo tiene.
 
+### El anillo de control
+
+Sin un área de control dibujada a mano, `ring` (`ring=True` en Python y R, `--ring` en la línea de comandos, `ring:
+true` en el servidor MCP, la casilla **Control ring around the region** en la app de Earth Engine) construye una
+alrededor del área afectada, la región (p. ej. el perímetro de un incendio de `burn_severity`), como hicieron los casos
+de estudio de EVEREST:
+
+- **El anillo**: el terreno de `gap` (150 m) a `gap` + `width` (1.500 m) del área afectada, sin el terreno a menos de
+  `gap` de `exclude` (una región: otros incendios o perturbaciones) y solo dentro de `within` (una región, p. ej. el
+  espacio protegido).
+- **El emparejamiento**: los píxeles de las dos áreas solo entre los percentiles 5 y 95 de la altitud del área afectada
+  (una condición de where que se añade a las tuyas; `match` admite también la pendiente, o nada).
+- **Qué da**: las series del área afectada, del anillo y de su diferencia (`affected - control`) en `time_series`, y
+  las métricas de las tres en `recovery_metrics`; `control_ring` (`monitoreo ring`, `mo_control_ring()`) escribe las
+  dos áreas en un GeoPackage, con sus hectáreas y el where que las empareja.
+
+Alrededor de las 3.383 ha quemadas en Lanjarón en 2005, el anillo tiene 5.142 ha, y el emparejamiento toma los píxeles
+entre 1.300 y 2.292 m. El anillo no siempre es del mismo ecosistema: míralo en el mapa y añade condiciones de where (una
+cubierta) o dibuja otro control cuando no lo sea.
+
 ## Ficheros que se generan
 
 - **CSV**: una fila por región y paso (series), por región y parte del año (tendencias y comparaciones), con las
