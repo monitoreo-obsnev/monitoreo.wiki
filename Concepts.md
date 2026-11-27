@@ -219,10 +219,10 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B7 (red edge, 783 nm
   bands, the water of the canopy and the soil and the structure of a forest.
 - **In MonitorEO**: the coefficients of [Crist (1985)](https://doi.org/10.1016/0034-4257(85)90102-6) for TM reflectance
   factors (blue, green, red, NIR, SWIR1, SWIR2), applied to the surface reflectance of Landsat 5, 7, 8 and 9, as the
-  Landsat time series studies do (e.g. LandTrendr, whose index of forest disturbance is the wetness): TCB = 0.2043 blue
-  + 0.4158 green + 0.5524 red + 0.5741 NIR + 0.3124 SWIR1 + 0.2303 SWIR2; TCG = −0.1603 blue − 0.2819 green − 0.4934 red
-  + 0.7940 NIR − 0.0002 SWIR1 − 0.1446 SWIR2; TCW = 0.0315 blue + 0.2021 green + 0.3102 red + 0.1594 NIR − 0.6806 SWIR1 −
-  0.6109 SWIR2.
+  studies with Landsat time series do:
+  - TCB = 0.2043 blue + 0.4158 green + 0.5524 red + 0.5741 NIR + 0.3124 SWIR1 + 0.2303 SWIR2
+  - TCG = −0.1603 blue − 0.2819 green − 0.4934 red + 0.7940 NIR − 0.0002 SWIR1 − 0.1446 SWIR2
+  - TCW = 0.0315 blue + 0.2021 green + 0.3102 red + 0.1594 NIR − 0.6806 SWIR1 − 0.6109 SWIR2
 - **How to read them**: without unit. In a summer of the pine forest of the valley of Ordesa, TCB about 0.2, TCG 0.1 to
   0.16 and TCW about −0.04; bare soil and rock raise the brightness, and a fire, a harvest or a pest lowers the wetness,
   which recovers more slowly than the greenness.

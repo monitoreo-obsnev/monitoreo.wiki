@@ -222,10 +222,10 @@ que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las 
   del dosel y del suelo y la estructura de un bosque.
 - **En MonitorEO**: los coeficientes de [Crist (1985)](https://doi.org/10.1016/0034-4257(85)90102-6) para factores de
   reflectancia de TM (azul, verde, rojo, NIR, SWIR1, SWIR2), aplicados a la reflectancia de superficie de Landsat 5, 7,
-  8 y 9, como hacen los estudios con series de Landsat (p. ej. LandTrendr, cuyo índice de perturbación forestal es la
-  humedad): TCB = 0,2043 azul + 0,4158 verde + 0,5524 rojo + 0,5741 NIR + 0,3124 SWIR1 + 0,2303 SWIR2; TCG = −0,1603 azul
-  − 0,2819 verde − 0,4934 rojo + 0,7940 NIR − 0,0002 SWIR1 − 0,1446 SWIR2; TCW = 0,0315 azul + 0,2021 verde + 0,3102 rojo
-  + 0,1594 NIR − 0,6806 SWIR1 − 0,6109 SWIR2.
+  8 y 9, como hacen los estudios con series de Landsat:
+  - TCB = 0,2043 azul + 0,4158 verde + 0,5524 rojo + 0,5741 NIR + 0,3124 SWIR1 + 0,2303 SWIR2
+  - TCG = −0,1603 azul − 0,2819 verde − 0,4934 rojo + 0,7940 NIR − 0,0002 SWIR1 − 0,1446 SWIR2
+  - TCW = 0,0315 azul + 0,2021 verde + 0,3102 rojo + 0,1594 NIR − 0,6806 SWIR1 − 0,6109 SWIR2
 - **Cómo se leen**: sin unidad. En un verano del pinar del valle de Ordesa, TCB de unos 0,2, TCG de 0,1 a 0,16 y TCW de
   unos −0,04; el suelo desnudo y la roca suben el brillo, y un incendio, una corta o una plaga bajan la humedad, que se
   recupera más despacio que el verdor.
