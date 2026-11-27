@@ -15,14 +15,15 @@ siguen el mismo camino:
 2. **Mira qué hacen los demás y anuncia tu cambio** (decisión del equipo de 2026-11-27). Las ramas se quedan en cada
    ordenador hasta su pull request, así que el trabajo en curso solo se ve en los issues con la etiqueta
    `in progress` y en los pull requests abiertos (`gh issue list --label "in progress"`, `gh pr list --state open`).
-   Si alguno toca los mismos ficheros o la misma función, ponte de acuerdo con su autor antes de empezar. Después abre
-   un issue con la etiqueta `in progress`, asignado a ti, con lo que hará el cambio y lo que tocará; su pull request
-   lo cierra (`Closes #<n>`). Una versión (su rama `release-*` es el aviso) y la documentación sola no lo necesitan.
+   Si alguno toca los mismos ficheros o la misma función, ponte de acuerdo con su autor antes de empezar. Cuando sepas
+   lo que tocará tu cambio, abre un issue con la etiqueta `in progress`, asignado a ti, con lo que hará y lo que
+   tocará; su pull request lo cierra (`Closes #<n>`). Una versión (su rama `release-*` es el aviso) y la documentación
+   sola no lo necesitan.
 3. **El cambio en todas las herramientas que tienen esa función**, con su ayuda:
    - una variable nueva va con sus referencias con DOI (de la fórmula y de los datos de Earth Engine, con su línea de
      créditos), con su unidad en UDUNITS y en la ayuda del servidor MCP, del asistente, de QGIS y de R;
    - una opción nueva llega a la línea de comandos, al servidor MCP, al asistente, a QGIS, a R, a la app de Earth
-     Engine y al visor, o se explica en el pull request por qué no.
+     Engine, a la app de campo y al visor, o se explica en el pull request por qué no.
 4. **Pruebas** que cubren el cambio, y las pruebas sin conexión pasan (ver [Pruebas](#pruebas)). Si cambió el
    roxygen de R, la ayuda se regenera con roxygen2. Si cambió el catálogo, la app de Earth Engine se rehace con
    `gee/build.py`; la prueba `test_app_has_the_catalog` avisa si no.
@@ -38,8 +39,9 @@ siguen el mismo camino:
    pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
 8. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
    comprobado. En cada pull request GitHub pasa las pruebas sin conexión y el comprobador de la rama (el flujo
-   **Tests**, `.github/workflows/tests.yml`) sobre la fusión de la rama con `main`, en un entorno limpio; `main` solo
-   admite pull requests con ese flujo en verde. Lo fusiona quien lo abrió cuando está listo y en verde
+   **Tests**, `.github/workflows/tests.yml`) sobre la fusión de la rama con `main`, en un entorno limpio; un pull
+   request solo se fusiona con ese flujo en verde (la protección de `main` puede exigirlo). Lo fusiona quien lo abrió
+   cuando está listo y en verde
    (`gh pr checks <n> --watch` y luego `gh pr merge <n> --merge --delete-branch`); a `main` no se sube nada
    directamente. Justo después, la rama de la wiki se fusiona en su `master` y se sube.
 9. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
@@ -468,11 +470,12 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
 
 **Una versión a la vez** (decisión del equipo de 2026-11-27): dos versiones empezadas a la vez tomarían los mismos
 números, la misma rama y la misma etiqueta. Antes de empezar una, comprueba que no hay otra en curso
-(`gh pr list --state open --search "head:release-"`, `git ls-remote --heads origin 'release-*'`) y toma los números de
-la última etiqueta de GitHub (`git ls-remote --tags origin 'v*'`). Si hay una en curso, espera a su fusión; un pull
+(`gh pr list --state open --search "head:release-"`, `git ls-remote --heads origin 'release-*'`). La versión del
+complemento sube un paso sobre la última etiqueta de GitHub (`git ls-remote --tags --sort=-v:refname origin 'v*' |
+head -1`), y la del paquete un paso sobre la suya en `main`. Si hay una en curso, espera a su fusión; un pull
 request fusionado antes de que esa versión fusione `main` entra en ella. Sube la rama de la versión y abre su pull
 request en cuanto tengas su commit: así la ven los demás. El comprobador falla si la etiqueta ya existe, si no es
-posterior a la última o si hay otra rama `release-*` en GitHub.
+posterior a la última o si hay en GitHub otra rama `release-*` empezada antes.
 
 1. Una rama `release-<versión del complemento>` desde `origin/main` al día, con un solo commit que sube un paso de
    parche las dos versiones: la del complemento, `version=` en `qgis/monitoreo_qgis/metadata.txt`, y la del paquete,

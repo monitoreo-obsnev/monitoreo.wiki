@@ -15,14 +15,15 @@ same path:
 2. **Look at what the others are doing, and announce your change** (team decision of 2026-11-27). Branches stay on
    each computer until their pull request, so the work in progress is only seen in the issues labelled
    `in progress` and in the open pull requests (`gh issue list --label "in progress"`, `gh pr list --state open`). If
-   one touches the same files or function, agree with its author before starting. Then open an issue with the label
-   `in progress`, assigned to yourself, with what the change will do and what it will touch; its pull request closes
-   it (`Closes #<n>`). A release (its branch `release-*` is the announcement) and documentation alone do not need one.
+   one touches the same files or function, agree with its author before starting. Once you know what your change will
+   touch, open an issue with the label `in progress`, assigned to yourself, with what it will do and what it will
+   touch; its pull request closes it (`Closes #<n>`). A release (its branch `release-*` is the announcement) and
+   documentation alone do not need one.
 3. **The change in every tool that has that function**, with its help:
    - a new variable comes with its references with DOI (of the formula and of the Earth Engine data, with its credit
      line), its unit in UDUNITS, and its place in the help of the MCP server, the assistant, QGIS and R;
-   - a new option reaches the command line, the MCP server, the assistant, QGIS, R, the Earth Engine app and the
-     viewer, or the pull request says why not.
+   - a new option reaches the command line, the MCP server, the assistant, QGIS, R, the Earth Engine app, the field
+     app and the viewer, or the pull request says why not.
 4. **Tests** that cover the change, and the offline tests pass (see [Tests](#tests)). If the roxygen of R changed,
    the help is regenerated with roxygen2. If the catalog changed, the Earth Engine app is rebuilt with `gee/build.py`;
    the test `test_app_has_the_catalog` warns if not.
@@ -36,8 +37,9 @@ same path:
    tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
 8. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
    checked. On every pull request GitHub runs the offline tests and the checker of the branch (the workflow **Tests**,
-   `.github/workflows/tests.yml`) on the merge of the branch with `main`, in a clean environment; `main` only takes
-   pull requests with that workflow green. Whoever opened it merges it when it is ready and green
+   `.github/workflows/tests.yml`) on the merge of the branch with `main`, in a clean environment; a pull request is
+   merged only with that workflow green (the protection of `main` can require it). Whoever opened it merges it when it
+   is ready and green
    (`gh pr checks <n> --watch`, then `gh pr merge <n> --merge --delete-branch`); nothing is pushed to `main` directly.
    Right after, the wiki branch is merged into its `master` and pushed.
 9. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
@@ -464,11 +466,12 @@ gets a single version, after the last:
 
 **One version at a time** (team decision of 2026-11-27): two versions started at once would take the same numbers,
 branch and tag. Before starting one, check that no other is in progress (`gh pr list --state open --search
-"head:release-"`, `git ls-remote --heads origin 'release-*'`) and take the numbers from the last tag on GitHub
-(`git ls-remote --tags origin 'v*'`). If one is in progress, wait for its merge; a pull request merged before that
+"head:release-"`, `git ls-remote --heads origin 'release-*'`). The plugin version goes one patch step above the last
+tag on GitHub (`git ls-remote --tags --sort=-v:refname origin 'v*' | head -1`), and the package one step above its
+version in `main`. If one is in progress, wait for its merge; a pull request merged before that
 version merges `main` in goes into it. Push the branch of the version and open its pull request as soon as its commit
 is made: that is how the others see it. The checker fails if the tag exists already, is not after the last one, or
-another branch `release-*` is on GitHub.
+another branch `release-*` started before it is on GitHub.
 
 1. A branch `release-<plugin version>` from an up-to-date `origin/main`, with a single commit that raises both
    versions by one patch step: the plugin's, `version=` in `qgis/monitoreo_qgis/metadata.txt`, and the package's, in
