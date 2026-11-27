@@ -2402,7 +2402,7 @@ anillo de control, con una referencia de 10 años, da una caída del 61 % (S95 d
 cartografía dónde se ha recuperado el área: la métrica temporal de cada año del periodo (dentro de una estación, p. ej.
 el verano, para que todos los años comparen la misma época), y en cada píxel las métricas de una serie anual (sin
 estacionalidad: sin STL, la tendencia es una mediana móvil de 3 años), las mismas que da `recovery_metrics` con el paso
-`annual`. Escribe un GeoTIFF con una banda cada una: `reference_median`, `reference_mad`, `impact` (la mediana de
+`annual` (en los píxeles con al menos 3 años con valor). Una estación que cruza el año nuevo se rechaza. Escribe un GeoTIFF con una banda cada una: `reference_median`, `reference_mad`, `impact` (la mediana de
 referencia menos el valor del año siguiente: positivo, una pérdida), `impact_pct` e `impact_mad` (negativos, una
 bajada), `direction`, `DIT_years`, `RRT_years` (el tiempo de recuperación; sin valor donde no se ha recuperado),
 `RET_years`, `recovered_pct` y `n_years`; y otro con una banda por año. Descarga todos los años, así que es para áreas

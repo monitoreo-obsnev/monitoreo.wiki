@@ -2369,7 +2369,8 @@ The QGIS plugin does not have it yet.
 `recovery_map` (Python and the MCP server; `monitoreo recovery-map` in the command line; `mo_recovery_map()` in R) maps
 where the area recovered: the temporal metric of each year of the period (within a season, e.g. the summer, so that
 every year compares the same time), and on each pixel the metrics of an annual series (without seasonality: no STL,
-the trend is a running median of 3 years), the same that `recovery_metrics` gives with the step `annual`. It writes a
+the trend is a running median of 3 years), the same that `recovery_metrics` gives with the step `annual` (on the pixels with at least 3 years with a value). A
+season across the new year is refused. It writes a
 GeoTIFF with a band each: `reference_median`, `reference_mad`, `impact` (the reference median minus the value of the
 year after: positive, a loss), `impact_pct` and `impact_mad` (negative, a decrease), `direction`, `DIT_years`,
 `RRT_years` (the recovery time; no value where it has not recovered), `RET_years`, `recovered_pct` and `n_years`; and
