@@ -14,14 +14,14 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 
 | Tema | Variables |
 |---|---|
-| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI |
-| Agua (Water) | NDWI, LSWI, Chl-a, NDCI |
+| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP |
+| Agua (Water) | NDWI, LSWI, MSI, Chl-a, NDCI |
 | Nieve (Snow) | NDSI, SCF, SCD, SMOD |
-| Incendios (Fire) | NBR, RBR, RdNBR y la severidad de un incendio |
+| Incendios (Fire) | NBR, RBR, RdNBR, BURNDATE y la severidad de un incendio |
 | Energía y temperatura (Energy and temperature) | LST, ALBEDO, ET, LE |
 | Atmósfera (Atmosphere) | ARSL, CF |
-| Clima (Climate) | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, BIO01 a BIO19 |
-| Relieve (Terrain) | ELEVATION, SLOPE, TWI |
+| Clima (Climate) | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, PDSI, SPEI1, SPEI3, SPEI6, SPEI12, BIO01 a BIO19 |
+| Relieve (Terrain) | ELEVATION, SLOPE, ASPECT, TWI |
 | Ecosistemas (Ecosystems) | ECOREGION, BIOME (capas categóricas, de clases) |
 
 En Python, la línea de órdenes, R y el servidor MCP, `list_variables` da el tema de cada variable y filtra por él
@@ -41,10 +41,13 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `CLre` | Índice de clorofila del borde rojo (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
 | `CLreB7` | Índice de clorofila del borde rojo con B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
 | `WAVI` | Índice de vegetación ajustado al agua | Sentinel-2 (10 m) | – |
+| `MSAVI2` | Índice de vegetación ajustado al suelo modificado | Sentinel-2 (10 m), Landsat | – |
+| `GPP`, `NPP` | Producción primaria bruta y neta, anual | MODIS Terra MOD17A3HGF y Aqua MYD17A3HGF (500 m) | kg C/m²/año |
 | `Chl-a` | Concentración de clorofila (agua) | Sentinel-2 (20 m), MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
 | `NDCI` | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 (20 m) | – |
-| `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023) | – |
-| `LSWI` | Índice de agua superficial terrestre | Sentinel-2 (20 m), Landsat | – |
+| `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023), MOD09A1 y MYD09A1 (500 m, 8 días) | – |
+| `LSWI` | Índice de agua superficial terrestre | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 y MYD09A1 (500 m, 8 días) | – |
+| `MSI` | Índice de estrés hídrico (SWIR1 / NIR) | Sentinel-2 (20 m), Landsat | – |
 | `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
 | `SCF` | Frecuencia de nieve | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 y MYD10A1 (500 m) | % |
 | `SCD` | Días de nieve | Landsat, Sentinel-2, MODIS MOD10A1 y MYD10A1 | días |
@@ -57,8 +60,10 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `NBR` | Índice normalizado de quema (incendios) | Sentinel-2 (20 m), Landsat | – |
 | `RBR` | Relativized Burn Ratio: severidad de un incendio, continua (compara dos periodos) | Sentinel-2 (20 m), Landsat | – |
 | `RdNBR` | dNBR relativo: severidad de un incendio, con sus clases (compara dos periodos) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA y Aqua MYD09GA (500 m) | – |
+| `BURNDATE` | Fecha de quema: el día del año en que ardió cada píxel | MODIS MCD64A1 (500 m, desde 2000), ESA FireCCI51 (250 m, 2001-2020) | día del año |
 | `ELEVATION` | Elevación | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Pendiente | Copernicus DEM GLO-30 | grados |
+| `ASPECT` | Orientación: hacia dónde mira cada ladera | Copernicus DEM GLO-30 | grados desde el norte |
 | `TWI` | Índice topográfico de humedad | MERIT Hydro (90 m) | – |
 | `CF` | Frecuencia de nubes | MODIS Terra MOD09GA y Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
 | `PRECIP` | Precipitación | ERA5-Land (11 km) y TerraClimate (4,6 km), mensual; CHIRPS (5,5 km), diaria | mm/mes, mm/día |
@@ -66,13 +71,15 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `PET`, `AET`, `CWD` | Evapotranspiración de referencia y real, déficit hídrico climático | TerraClimate | mm/mes |
 | `SOILM` | Humedad del suelo | TerraClimate | mm |
 | `VPD` | Déficit de presión de vapor | TerraClimate | kPa |
+| `PDSI` | Índice de severidad de sequía de Palmer | TerraClimate, mensual | – |
+| `SPEI1`, `SPEI3`, `SPEI6`, `SPEI12` | Índice estandarizado de precipitación-evapotranspiración de 1, 3, 6 y 12 meses | SPEIbase v2.11 (0,5°, mensual, 1901-2024) | – |
 | `BIO01` a `BIO19` | Variables bioclimáticas (clima de 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
 | `ECOREGION` | Ecorregión de cada píxel (su código, `ECO_ID`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
 | `BIOME` | Bioma de cada píxel (su código, `BIOME_NUM`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
 
-Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`; la elevación y la
-pendiente, `Copernicus`, y el índice topográfico de humedad, `MERIT Hydro` (capas fijas, sin fechas); el clima,
-`ERA5-Land`, `TerraClimate`, `CHIRPS` y `WorldClim`; las ecorregiones y los biomas, `RESOLVE` (capas categóricas, sin
+Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`; la elevación, la
+pendiente y la orientación, `Copernicus`, y el índice topográfico de humedad, `MERIT Hydro` (capas fijas, sin fechas); el clima,
+`ERA5-Land`, `TerraClimate`, `CHIRPS`, `SPEIbase` y `WorldClim`; las ecorregiones y los biomas, `RESOLVE` (capas categóricas, sin
 fechas). Las mayúsculas y los espacios no importan (`merit hydro` es `MERIT Hydro`). Fechas disponibles: Sentinel-2 desde el 28-3-2017, Landsat desde 1984 y MODIS desde 2000 (Aqua desde julio de
 2002); todas las herramientas comprueban el periodo con ellas (ver [Las fechas de los datos](#las-fechas-de-los-datos)).
 
@@ -82,7 +89,7 @@ Cada sensor tiene su tamaño de píxel (la resolución espacial), su frecuencia 
 
 | Sensor | Píxel | Una imagen cada | Desde | Para |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m las bandas del borde rojo y del infrarrojo de onda corta, y con ellas el LSWI, el NDSI, el NDCI, la clorofila, el CLre, el CLreB7, el NBR, el albedo y la severidad de los incendios) | unos 5 días | 28-3-2017 (reflectancia de superficie, nivel 2A) | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
+| Sentinel-2 | 10 m (20 m las bandas del borde rojo y del infrarrojo de onda corta, y con ellas el LSWI, el MSI, el NDSI, el NDCI, la clorofila, el CLre, el CLreB7, el NBR, el albedo y la severidad de los incendios) | unos 5 días | 28-3-2017 (reflectancia de superficie, nivel 2A) | Zonas pequeñas o con detalle (parcelas, bordes, lagunas) y periodos recientes |
 | Landsat | 30 m | 16 días (8 cuando hay dos satélites a la vez) | 1984 | Series largas y tendencias de décadas. Entre mayo de 2012 y marzo de 2013 no hay imágenes |
 | MODIS | 250 m a 1 km (4,6 km la clorofila) | 1 día, o compuestos de 4, 8 o 16 días según la variable | 2000 | Regiones grandes, la estacionalidad y las variables que solo da MODIS (evapotranspiración, LAI, aerosoles) |
 
@@ -195,6 +202,32 @@ que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las 
 - **Cuidado**: el filtro de agua quita los píxeles de agua, donde está la vegetación acuática: como con el NDWI, las
   herramientas lo desmarcan con el WAVI (`'auto'`).
 
+### MSAVI2: índice de vegetación ajustado al suelo modificado
+
+- **Qué mide**: el verdor de la vegetación donde se ve mucho suelo entre las plantas (zonas áridas, matorral, zonas
+  quemadas que se recuperan, pastizales ralos de alta montaña), con menos efecto del suelo claro que el NDVI.
+- **En MonitorEO**: (2 × NIR + 1 − √((2 × NIR + 1)² − 8 × (NIR − rojo))) / 2 de la reflectancia de superficie
+  ([Qi et al., 1994](https://doi.org/10.1016/0034-4257(94)90134-1)), con B8 y B4 en Sentinel-2 (10 m) y `nir` y `red`
+  en Landsat. Es el SAVI con un factor de suelo L que se ajusta a cada píxel, en lugar de un 0,5 fijo.
+- **Cómo se lee**: de −1 a 1; suelo desnudo y roca, cerca de 0 (0,1 en la alta Sierra Nevada en verano); vegetación
+  densa, de 0,6 a 0,9; más bajo que el NDVI en el mismo píxel.
+- **Cuidado**: para la vegetación densa dicen más el NDVI o el EVI; el MSAVI2 es para la rala.
+
+### GPP y NPP: producción primaria bruta y neta
+
+- **Qué mide**: el carbono que fija la vegetación en un año, por m²: la producción primaria bruta (GPP), todo lo que
+  fija la fotosíntesis, y la neta (NPP), lo que queda tras la respiración de las plantas, es decir, su crecimiento.
+- **En MonitorEO**: los productos anuales de MODIS MOD17A3HGF (Terra, 2001-2025) y MYD17A3HGF (Aqua, 2003-2025), v6.1,
+  con los huecos rellenados, 500 m ([Running et al., 2004](https://doi.org/10.1641/0006-3568(2004)054[0547:ACSMOG]2.0.CO;2)),
+  en kg de carbono por m² y año (`kg m-2 year-1` en UDUNITS: el carbono se dice en el nombre, como en las convenciones
+  CF). Se quitan sus valores de relleno (agua, zonas construidas, suelo desnudo, nieve y hielo), y no tienen filtros
+  de píxeles.
+- **Cómo se lee**: una imagen por año, fechada el 1 de enero: una serie con `step='annual'`, o un mapa de un año (o
+  la media de varios). Unos 0,4-0,5 kg C/m²/año de GPP y 0,25-0,3 de NPP en la alta Sierra Nevada; más de 1 en los
+  bosques. La NPP puede ser negativa donde la respiración supera a la fotosíntesis.
+- **Cuidado**: es un modelo (eficiencia en el uso de la luz, con la meteorología de un reanálisis y el FPAR de MODIS),
+  no una medida: sus valores siguen a la vegetación y al tiempo, pero difieren de los de las torres de eddy covariance.
+
 ### LAI: índice de área foliar
 
 - **Qué mide**: la superficie de hojas sobre cada metro cuadrado de suelo (m²/m², contando una cara de la hoja): un LAI
@@ -255,9 +288,14 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
   (verde − NIR) / (verde + NIR), con B3 y B8 en Sentinel-2. El agua da valores positivos y la vegetación y el suelo,
   negativos: sirve para delimitar láminas de agua (lagunas, embalses, zonas encharcadas). El umbral que separa el agua
   cambia de un sitio a otro: 0 es solo un punto de partida.
-- **MODIS (MOD09GA, 463 m, de 2000 a febrero de 2023): el NDWI de agua de la vegetación**
-  ([Gao, 1996](https://doi.org/10.1016/S0034-4257(96)00067-3)), con el NIR y un infrarrojo de ~1,24 µm: sube con el
-  agua de las hojas. **No es comparable** con el de Sentinel-2 y Landsat.
+- **MODIS: el NDWI de agua de la vegetación**
+  ([Gao, 1996](https://doi.org/10.1016/S0034-4257(96)00067-3)), con el NIR (banda 2) y un infrarrojo de ~1,24 µm
+  (banda 5): sube con el agua de las hojas. **No es comparable** con el de Sentinel-2 y Landsat. Sin `collection`, el
+  de MOD09GA (463 m, diario, de 2000 a febrero de 2023, un NDWI calculado por Earth Engine); para fechas posteriores,
+  las mismas bandas de la reflectancia de superficie de 8 días a 500 m, `collection='MODIS/061/MOD09A1'` (Terra, desde
+  el 18-2-2000) o `'MODIS/061/MYD09A1'` (Aqua, desde el 4-7-2002), con los filtros de píxeles de su banda `StateQA`
+  (nubes, sombras de nubes, agua, nieve y aerosoles altos, los de la reflectancia diaria de MODIS). Se quedan las dos
+  colecciones: la primera, para que no cambien los resultados calculados con ella.
 - **Cuidado**: con el NDWI de agua libre, desactiva el filtro de agua (`{'water': False}` o `'auto'`); si no, quita
   justo lo que se quiere medir.
 
@@ -266,9 +304,24 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
 - **Qué mide**: el agua de la vegetación y la humedad del suelo: baja con la sequía y sube tras las lluvias o con el
   riego ([Xiao et al., 2004](https://doi.org/10.1016/j.rse.2004.03.010)).
 - **En MonitorEO**: (NIR − SWIR1) / (NIR + SWIR1), con B8 y B11 en Sentinel-2 (20 m) y `nir` y `swir1` en Landsat: la
-  fórmula del NDWI de Gao con el infrarrojo de ~1,6 µm.
+  fórmula del NDWI de Gao con el infrarrojo de ~1,6 µm. En MODIS, las bandas 2 y 6 de la reflectancia de superficie de
+  8 días a 500 m, las del artículo: `collection='MODIS/061/MOD09A1'` (Terra, la primera) o `'MODIS/061/MYD09A1'`
+  (Aqua), con los filtros de píxeles de su banda `StateQA`.
 - **Cómo se lee**: más alto, más agua.
 - **Cuidado**: suma la señal de las hojas y la del suelo, y no las separa.
+
+### MSI: índice de estrés hídrico
+
+- **Qué mide**: el estrés hídrico de la vegetación: el infrarrojo medio (~1,6 µm) lo absorbe el agua de las hojas, y
+  el infrarrojo cercano no, así que su cociente crece cuando las hojas se secan
+  ([Hunt y Rock, 1989](https://doi.org/10.1016/0034-4257(89)90046-1)).
+- **En MonitorEO**: SWIR1 / NIR de la reflectancia de superficie, con B11 y B8 en Sentinel-2 (20 m) y `swir1` y `nir`
+  en Landsat.
+- **Cómo se lee**: **más alto es más seco**: por debajo de 1, más o menos, en vegetación verde y con agua; por encima
+  de 1,5 en vegetación seca y suelo desnudo (en torno a 0,9-1 en la roca y los canchales de la alta Sierra Nevada); no
+  tiene límite superior.
+- **Cuidado**: es el LSWI visto al revés, con las mismas bandas (LSWI = (1 − MSI) / (1 + MSI)): no le añade
+  información, pero lo usan muchos estudios de sequía y perturbaciones.
 
 ### NDSI: índice de nieve de diferencia normalizada
 
@@ -602,7 +655,29 @@ la severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr) y, para
     Greece. *Remote Sensing of Environment*, 114(11), 2548–2563. https://doi.org/10.1016/j.rse.2010.05.029 (el NBR
     de MODIS)
 
+### BURNDATE: fecha de quema
+
+- **Qué mide**: cuándo ardió cada píxel: el día del año (1 = 1 de enero) de la primera detección de la quema, de un
+  producto mensual de superficie quemada, banda `BurnDate`.
+- **En MonitorEO**: sensor `Modis`, con dos colecciones: MODIS MCD64A1 v6.1 (Terra y Aqua, 500 m, desde noviembre de
+  2000; [Giglio et al., 2018](https://doi.org/10.1016/j.rse.2018.08.005)), la primera, o
+  `collection='ESA/CCI/FireCCI/5_1'`, FireCCI51 del proyecto Fire_cci de la Climate Change Initiative de la ESA (MODIS
+  Terra a 250 m, 2001-2020; [Lizundia-Loiola et al., 2020](https://doi.org/10.1016/j.rse.2019.111493)). Solo los
+  píxeles quemados tienen valor: los no quemados (0) y las marcas (no observado, no combustible, agua) no tienen datos.
+- **Su única métrica es `min`**: el primer día en que ardió el píxel en el periodo. Da un periodo dentro de un año (un
+  año, una estación): el día del año es de su propio año, y un píxel puede volver a arder otro año. Un mapa muestra la
+  superficie quemada coloreada por su fecha; una serie mensual, el día medio de los píxeles quemados de cada mes (sin
+  valor donde no ardió nada).
+- **Cómo se lee**: el incendio de Sierra Bermeja (Málaga), que empezó el 8 de septiembre de 2021 (día 251), da una
+  mediana del día 253 en MCD64A1; el de Coín y Mijas del 30 de agosto de 2012 (día 243), 244 en MCD64A1 y 248 en
+  FireCCI51.
+- **Cuidado**: el día tiene una incertidumbre de unos días (el producto la da, pero MonitorEO no la usa), y los
+  incendios pequeños (pocos píxeles de 250 o 500 m) pueden no verse. Para la severidad de un incendio, la severidad de
+  los incendios (dNBR, RBR, RdNBR).
+
 ### ELEVATION y SLOPE: elevación y pendiente
+
+La orientación del mismo MDE, `ASPECT`, tiene su propia sección: [ASPECT: orientación](#aspect-orientación).
 
 La elevación (m) y la pendiente (grados: 0 es llano y 90, vertical) del modelo digital de elevaciones **Copernicus DEM
 GLO-30** (`COPERNICUS/DEM/GLO30_2024_1`), hecho con el radar de los satélites TanDEM-X entre 2011 y 2015, con píxeles
@@ -619,6 +694,28 @@ media de las pendientes de sus píxeles de 30 m.
 # Elevación y pendiente del Parque Nacional de Sierra Nevada
 mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # media, desviación, CV, mínimo, percentiles y máximo
 mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='pendiente.tif')
+```
+
+### ASPECT: orientación
+
+Hacia dónde mira cada ladera, en grados en el sentido de las agujas del reloj desde el norte (0 y 360 norte, 90 este,
+180 sur, 270 oeste), del mismo Copernicus DEM GLO-30 (30 m), con `ee.Terrain.aspect` (el gradiente de los cuatro
+vecinos de cada píxel, [Zevenbergen y Thorne, 1987](https://doi.org/10.1002/esp.3290120107)).
+
+- Sensor `Copernicus`; una **capa fija, sin fechas**, como la elevación y la pendiente.
+- Los **píxeles llanos** (pendiente 0: lagos, el mar, algunas llanuras) no tienen orientación, así que no tienen datos.
+- Es un ángulo: 359 y 1 son los dos el norte. Como condición de **solo los píxeles donde** (`where`), un `min` mayor
+  que el `max` cruza el norte: `{'variable': 'ASPECT', 'sensor': 'Copernicus', 'min': 315, 'max': 45}` deja las
+  laderas que miran al norte; `min` 135 y `max` 225, las que miran al sur.
+- En píxeles más del doble de grandes que los de los datos (p. ej. 1 km), la **media circular** de sus píxeles de 30 m
+  (el ángulo de la media de sus senos y cosenos), no su media: la media de 350 y 10 es 0, no 180.
+- **Cuidado**: las estadísticas de una región (media, percentiles) son las de los números, no circulares: para comparar
+  las caras norte y sur, filtra la región con `where` (o haz zonas) en lugar de promediar la orientación.
+
+```python
+# El NDVI de verano de las caras norte del Parque Nacional de Sierra Nevada
+norte = [{'variable': 'ASPECT', 'sensor': 'Copernicus', 'min': 315, 'max': 45}]
+mo.region_stats({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2022-06-01', '2022-08-31', where=norte)
 ```
 
 ### TWI: índice topográfico de humedad
@@ -703,6 +800,36 @@ no de una parcela. No tienen filtros por píxel.
 
 ```python
 mo.time_series({'wdpa_id': 389011}, 'PRECIP', 'ERA5-Land', '1991-01-01', '2020-12-31', step='annual', metric='sum')
+```
+
+### PDSI y SPEI: índices de sequía
+
+Dos índices mensuales de sequía, sin unidad: **0 es lo normal, negativo más seco y positivo más húmedo** que lo
+habitual en el lugar y la época. Son datos de clima para una región, no para una parcela, y no tienen filtros de
+píxeles.
+
+- **PDSI** (`PDSI`, sensor `TerraClimate`): el índice de severidad de sequía de Palmer (Palmer, 1965, *Meteorological
+  drought*, Research Paper 45 del U.S. Weather Bureau) de TerraClimate, 1958-2024, unos 4,6 km
+  ([Abatzoglou et al., 2018](https://doi.org/10.1038/sdata.2017.191)): el balance de agua del suelo del mes y de los
+  anteriores. De −1 a −2 sequía leve, de −2 a −3 moderada, de −3 a −4 severa y por debajo de −4 extrema.
+- **SPEI** (`SPEI1`, `SPEI3`, `SPEI6`, `SPEI12`, sensor `SPEIbase`): el índice estandarizado de
+  precipitación-evapotranspiración ([Vicente-Serrano et al., 2010](https://doi.org/10.1175/2009JCLI2909.1)) de SPEIbase
+  v2.11 del CSIC, 1901-2024, 0,5° (unos 55 km), con la evapotranspiración de referencia de Penman-Monteith FAO-56
+  ([Beguería et al., 2014](https://doi.org/10.1002/joc.3887); datos:
+  [Beguería et al., 2024](https://doi.org/10.20350/digitalCSIC/16497), licencia CC BY 4.0): la precipitación menos la
+  evapotranspiración de referencia de los últimos 1, 3, 6 o 12 meses, estandarizada (un número de desviaciones
+  típicas). Por debajo de −1 seco, de −1,5 muy seco, de −2 extremadamente seco. Las escalas cortas siguen al suelo y la
+  vegetación; las largas, a los ríos, embalses y acuíferos. Cada escala es una variable, como las bioclimáticas, para
+  poder mapearla, filtrar con ella y compararla con las demás.
+- **Cuidado**: el píxel del SPEI es de 55 km: una zona de estudio pequeña toma el valor del píxel en que cae. La página
+  de SPEIbase v2.11 del catálogo de Earth Engine pide citar los datos como SPEIbase v2.10 (su DOI), y así lo hace
+  MonitorEO.
+
+```python
+# La sequía de 2022 en la península ibérica: el SPEI de 3 meses y el PDSI de cada mes
+iberia = {'bbox': [-9.0, 37.0, -1.0, 42.5]}
+mo.time_series(iberia, 'SPEI3', 'SPEIbase', '2022-01-01', '2023-12-31', step='monthly')
+mo.time_series(iberia, 'PDSI', 'TerraClimate', '2022-01-01', '2023-12-31', step='monthly')
 ```
 
 ### BIO01 a BIO19: variables bioclimáticas de WorldClim
@@ -1774,7 +1901,11 @@ alto_y_seco = [
 mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=alto_y_seco)
 ```
 
-- Una **capa fija** (ELEVATION, SLOPE, TWI, BIO01 a BIO19) no tiene fechas: la condición es su valor.
+- Una **capa fija** (ELEVATION, SLOPE, ASPECT, TWI, BIO01 a BIO19) no tiene fechas: la condición es su valor.
+- Un **ángulo** (`ASPECT`, grados desde el norte): un `min` mayor que el `max` cruza el norte, de `min` a 360 y de 0 a
+  `max`: las laderas que miran al norte son `{'variable': 'ASPECT', 'sensor': 'Copernicus', 'min': 315, 'max': 45}`
+  (*ASPECT (Copernicus) ≥ 315 or ≤ 45 °* en el README). Solo la orientación: en las demás variables, un `min` mayor que
+  el `max` no deja ningún píxel.
 - Una **capa categórica** (`ECOREGION`, `BIOME`) se filtra por sus clases, por sus códigos (`list_classes` los da), no
   por `min` ni `max`: `classes` deja solo los píxeles de esas clases y `exclude` los quita, p. ej. solo el bioma
   mediterráneo, `{'variable': 'BIOME', 'sensor': 'RESOLVE', 'classes': [12]}`; una condición lleva una de las dos, no

@@ -13,14 +13,14 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 
 | Theme | Variables |
 |---|---|
-| Vegetation | NDVI, EVI, LAI, CLre, CLreB7, WAVI |
-| Water | NDWI, LSWI, Chl-a, NDCI |
+| Vegetation | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP |
+| Water | NDWI, LSWI, MSI, Chl-a, NDCI |
 | Snow | NDSI, SCF, SCD, SMOD |
-| Fire | NBR, RBR, RdNBR, and the burn severity |
+| Fire | NBR, RBR, RdNBR, BURNDATE, and the burn severity |
 | Energy and temperature | LST, ALBEDO, ET, LE |
 | Atmosphere | ARSL, CF |
-| Climate | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, BIO01 to BIO19 |
-| Terrain | ELEVATION, SLOPE, TWI |
+| Climate | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, PDSI, SPEI1, SPEI3, SPEI6, SPEI12, BIO01 to BIO19 |
+| Terrain | ELEVATION, SLOPE, ASPECT, TWI |
 | Ecosystems | ECOREGION, BIOME (categorical layers, of classes) |
 
 In Python, the command line, R and the MCP server, `list_variables` gives the theme of each variable and filters by it
@@ -38,10 +38,13 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `CLre` | Red-edge chlorophyll index (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
 | `CLreB7` | Red-edge chlorophyll index with B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
 | `WAVI` | Water adjusted vegetation index | Sentinel-2 (10 m) | – |
+| `MSAVI2` | Modified soil adjusted vegetation index | Sentinel-2 (10 m), Landsat | – |
+| `GPP`, `NPP` | Gross and net primary production, yearly | MODIS Terra MOD17A3HGF and Aqua MYD17A3HGF (500 m) | kg C/m²/year |
 | `Chl-a` | Chlorophyll concentration (water) | Sentinel-2 (20 m), MODIS Aqua and Terra L3SMI (4.6 km) | mg m⁻³ |
 | `NDCI` | Normalized difference chlorophyll index (water) | Sentinel-2 (20 m) | – |
-| `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023) | – |
-| `LSWI` | Land surface water index | Sentinel-2 (20 m), Landsat | – |
+| `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023), MOD09A1 and MYD09A1 (500 m, 8 days) | – |
+| `LSWI` | Land surface water index | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 and MYD09A1 (500 m, 8 days) | – |
+| `MSI` | Moisture stress index (SWIR1 / NIR) | Sentinel-2 (20 m), Landsat | – |
 | `NDSI` | Normalized difference snow index | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
 | `SCF` | Snow cover frequency | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 and MYD10A1 (500 m) | % |
 | `SCD` | Snow cover days | Landsat, Sentinel-2, MODIS MOD10A1 and MYD10A1 | days |
@@ -54,8 +57,10 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `NBR` | Normalized burn ratio (fires) | Sentinel-2 (20 m), Landsat | – |
 | `RBR` | Relativized Burn Ratio: burn severity, continuous (compares two periods) | Sentinel-2 (20 m), Landsat | – |
 | `RdNBR` | Relative dNBR: burn severity, with its classes (compares two periods) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA and Aqua MYD09GA (500 m) | – |
+| `BURNDATE` | Burn date: the day of the year when each pixel burned | MODIS MCD64A1 (500 m, since 2000), ESA FireCCI51 (250 m, 2001-2020) | day of year |
 | `ELEVATION` | Elevation | Copernicus DEM GLO-30 (30 m) | m |
 | `SLOPE` | Slope | Copernicus DEM GLO-30 | degrees |
+| `ASPECT` | Aspect: the direction each slope faces | Copernicus DEM GLO-30 | degrees from the north |
 | `TWI` | Topographic wetness index | MERIT Hydro (90 m) | – |
 | `CF` | Cloud frequency | MODIS Terra MOD09GA and Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
 | `PRECIP` | Precipitation | ERA5-Land (11 km) and TerraClimate (4.6 km), monthly; CHIRPS (5.5 km), daily | mm/month, mm/day |
@@ -63,13 +68,15 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `PET`, `AET`, `CWD` | Reference and actual evapotranspiration, climatic water deficit | TerraClimate | mm/month |
 | `SOILM` | Soil moisture | TerraClimate | mm |
 | `VPD` | Vapour pressure deficit | TerraClimate | kPa |
+| `PDSI` | Palmer drought severity index | TerraClimate, monthly | – |
+| `SPEI1`, `SPEI3`, `SPEI6`, `SPEI12` | Standardised precipitation-evapotranspiration index of 1, 3, 6 and 12 months | SPEIbase v2.11 (0.5°, monthly, 1901-2024) | – |
 | `BIO01` to `BIO19` | Bioclimatic variables (climate of 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
 | `ECOREGION` | Ecoregion of each pixel (its code, `ECO_ID`) | RESOLVE Ecoregions 2017 (1 km) | class, no unit |
 | `BIOME` | Biome of each pixel (its code, `BIOME_NUM`) | RESOLVE Ecoregions 2017 (1 km) | class, no unit |
 
 The sensors are written `Sentinel-2`, `Landsat` (Landsat 5, 7 until May 2003, 8 and 9 together) and `Modis`; the elevation and the
-slope, `Copernicus`, and the topographic wetness index, `MERIT Hydro` (fixed layers, without dates); the climate,
-`ERA5-Land`, `TerraClimate`, `CHIRPS` and `WorldClim`; the ecoregions and biomes, `RESOLVE` (categorical layers, without
+slope and the aspect, `Copernicus`, and the topographic wetness index, `MERIT Hydro` (fixed layers, without dates); the climate,
+`ERA5-Land`, `TerraClimate`, `CHIRPS`, `SPEIbase` and `WorldClim`; the ecoregions and biomes, `RESOLVE` (categorical layers, without
 dates). Case and spaces do not matter (`merit hydro` is `MERIT Hydro`).
 Available dates: Sentinel-2 from 28-3-2017, Landsat from 1984 and MODIS from 2000 (Aqua from July 2002); every tool
 checks the period against them (see [The dates of the data](#the-dates-of-the-data)).
@@ -80,7 +87,7 @@ Each sensor has its pixel size (the spatial resolution), its frequency and its d
 
 | Sensor | Pixel | One image every | From | For |
 |---|---|---|---|---|
-| Sentinel-2 | 10 m (20 m the red-edge and shortwave infrared bands, and so the LSWI, NDSI, NDCI, chlorophyll, CLre, CLreB7, NBR, albedo and burn severity) | about 5 days | 28-3-2017 (surface reflectance, Level-2A) | Small or detailed areas (plots, edges, lagoons) and recent periods |
+| Sentinel-2 | 10 m (20 m the red-edge and shortwave infrared bands, and so the LSWI, MSI, NDSI, NDCI, chlorophyll, CLre, CLreB7, NBR, albedo and burn severity) | about 5 days | 28-3-2017 (surface reflectance, Level-2A) | Small or detailed areas (plots, edges, lagoons) and recent periods |
 | Landsat | 30 m | 16 days (8 when two satellites are in orbit at once) | 1984 | Long time series and trends of decades. Between May 2012 and March 2013 there are no images |
 | MODIS | 250 m to 1 km (4.6 km chlorophyll) | 1 day, or composites of 4, 8 or 16 days depending on the variable | 2000 | Large regions, seasonality and the variables that only MODIS gives (evapotranspiration, LAI, aerosols) |
 
@@ -192,6 +199,32 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B7 (red edge, 783 nm
 - **Beware**: the water filter removes the pixels of water, where the aquatic vegetation is: as with the NDWI, the tools
   uncheck it with the WAVI (`'auto'`).
 
+### MSAVI2: Modified Soil Adjusted Vegetation Index
+
+- **What it measures**: the greenness of vegetation where much soil is seen between the plants (drylands, scrub, burned
+  areas that recover, sparse high-mountain pastures), with less of the effect of the bright soil than the NDVI.
+- **In MonitorEO**: (2 × NIR + 1 − √((2 × NIR + 1)² − 8 × (NIR − red))) / 2 of the surface reflectance
+  ([Qi et al., 1994](https://doi.org/10.1016/0034-4257(94)90134-1)), with B8 and B4 in Sentinel-2 (10 m) and `nir` and
+  `red` in Landsat. It is the SAVI with a soil factor L that adapts itself to each pixel, instead of a fixed 0.5.
+- **How to read it**: from −1 to 1; bare soil and rock near 0 (0.1 in the high Sierra Nevada in summer), dense
+  vegetation 0.6 to 0.9; lower than the NDVI on the same pixel.
+- **Beware**: for dense vegetation, the NDVI or the EVI tell more; the MSAVI2 is for the sparse one.
+
+### GPP and NPP: gross and net primary production
+
+- **What it measures**: the carbon fixed by the vegetation in a year, per m²: the gross primary production (GPP), all
+  that photosynthesis fixes, and the net one (NPP), what is left after the respiration of the plants, that is, their
+  growth.
+- **In MonitorEO**: the yearly products of MODIS MOD17A3HGF (Terra, 2001-2025) and MYD17A3HGF (Aqua, 2003-2025), v6.1,
+  gap-filled, 500 m ([Running et al., 2004](https://doi.org/10.1641/0006-3568(2004)054[0547:ACSMOG]2.0.CO;2)), in kg of
+  carbon per m² and year (`kg m-2 year-1` in UDUNITS: the carbon is said in the name, as in the CF conventions). Their
+  fill values (water, built-up land, barren land, snow and ice) are removed, and they have no pixel filters.
+- **How to read it**: an image per year, dated on its 1 January: a time series with `step='annual'`, or a map of a
+  year (or the mean of several). Some 0.4-0.5 kg C/m²/year of GPP and 0.25-0.3 of NPP in the high Sierra Nevada; above
+  1 in forests. The NPP can be negative where the respiration is bigger than the photosynthesis.
+- **Beware**: a model (light use efficiency, with the meteorology of a reanalysis and the FPAR of MODIS), not a
+  measurement: its values follow the vegetation and the weather, but they differ from those of eddy covariance towers.
+
 ### LAI: Leaf Area Index
 
 - **What it measures**: the leaf area over each square metre of ground (m²/m², counting one side of the leaf): a LAI of
@@ -253,9 +286,14 @@ There are two indices with this name, and MonitorEO uses one or the other depend
   (green − NIR) / (green + NIR), with B3 and B8 in Sentinel-2. Water gives positive values and vegetation and soil,
   negative ones: it serves to outline water bodies (ponds, reservoirs, flooded areas). The threshold that separates
   water changes from one site to another: 0 is only a starting point.
-- **MODIS (MOD09GA, 463 m, from 2000 to February 2023): the NDWI of the water in vegetation**
-  ([Gao, 1996](https://doi.org/10.1016/S0034-4257(96)00067-3)), with the NIR and an infrared of ~1.24 µm: it rises with
-  the water in the leaves. **It is not comparable** with that of Sentinel-2 and Landsat.
+- **MODIS: the NDWI of the water in vegetation**
+  ([Gao, 1996](https://doi.org/10.1016/S0034-4257(96)00067-3)), with the NIR (band 2) and an infrared of ~1.24 µm (band
+  5): it rises with the water in the leaves. **It is not comparable** with that of Sentinel-2 and Landsat. Without
+  `collection`, that of MOD09GA (463 m, daily, from 2000 to February 2023, an NDWI computed by Earth Engine); for later
+  dates, the same bands of the 8-day surface reflectance at 500 m, `collection='MODIS/061/MOD09A1'` (Terra, since
+  2000-02-18) or `'MODIS/061/MYD09A1'` (Aqua, since 2002-07-04), with the pixel filters of its band `StateQA` (clouds,
+  cloud shadows, water, snow and high aerosols, those of the daily reflectance of MODIS). Both collections stay: the
+  first one, so that the results computed with it do not change.
 - **Beware**: with the open-water NDWI, turn off the water filter (`{'water': False}` or `'auto'`); otherwise it removes
   exactly what you want to measure.
 
@@ -264,9 +302,23 @@ There are two indices with this name, and MonitorEO uses one or the other depend
 - **What it measures**: the water in vegetation and the soil moisture: it falls with drought and rises after rain or
   with irrigation ([Xiao et al., 2004](https://doi.org/10.1016/j.rse.2004.03.010)).
 - **In MonitorEO**: (NIR − SWIR1) / (NIR + SWIR1), with B8 and B11 in Sentinel-2 (20 m) and `nir` and `swir1` in Landsat:
-  Gao's NDWI formula with the ~1.6 µm infrared.
+  Gao's NDWI formula with the ~1.6 µm infrared. In MODIS, bands 2 and 6 of the 8-day surface reflectance at 500 m, those
+  of the article: `collection='MODIS/061/MOD09A1'` (Terra, the first one) or `'MODIS/061/MYD09A1'` (Aqua), with the pixel
+  filters of its band `StateQA`.
 - **How to read it**: higher, more water.
 - **Beware**: it adds up the signal of the leaves and that of the soil, and does not separate them.
+
+### MSI: Moisture Stress Index
+
+- **What it measures**: the water stress of the vegetation: the middle infrared (~1.6 µm) is absorbed by the water of
+  the leaves, and the near infrared is not, so their ratio grows as the leaves dry
+  ([Hunt and Rock, 1989](https://doi.org/10.1016/0034-4257(89)90046-1)).
+- **In MonitorEO**: SWIR1 / NIR of the surface reflectance, with B11 and B8 in Sentinel-2 (20 m) and `swir1` and `nir`
+  in Landsat.
+- **How to read it**: **higher is drier**: below about 1 in green, watered vegetation; above 1.5 in dry vegetation and
+  bare soil (around 0.9-1 in the rock and scree of the high Sierra Nevada); it has no upper limit.
+- **Beware**: it is the LSWI seen the other way round, with the same bands (LSWI = (1 − MSI) / (1 + MSI)): it adds no
+  information to it, but many studies of drought and disturbances use it.
 
 ### NDSI: Normalized Difference Snow Index
 
@@ -601,7 +653,27 @@ severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next
     Greece. *Remote Sensing of Environment*, 114(11), 2548–2563. https://doi.org/10.1016/j.rse.2010.05.029 (the NBR of
     MODIS)
 
+### BURNDATE: burn date
+
+- **What it measures**: when each pixel burned: the day of the year (1 = 1 January) of the first detection of the burn,
+  from a monthly burned area product, band `BurnDate`.
+- **In MonitorEO**: sensor `Modis`, with two collections: MODIS MCD64A1 v6.1 (Terra and Aqua, 500 m, since November
+  2000; [Giglio et al., 2018](https://doi.org/10.1016/j.rse.2018.08.005)), the first one, or
+  `collection='ESA/CCI/FireCCI/5_1'`, FireCCI51 of the Fire_cci project of the ESA Climate Change Initiative (MODIS
+  Terra at 250 m, 2001-2020; [Lizundia-Loiola et al., 2020](https://doi.org/10.1016/j.rse.2019.111493)). Only the
+  burned pixels have a value: the unburned ones (0) and the flags (not observed, not burnable, water) have no data.
+- **Its only metric is `min`**: the first day the pixel burned in the period. Give a period within one year (a year, a
+  season): the day of the year is of its own year, and a pixel can burn again another year. A map shows the burned area
+  coloured by its date; a monthly series, the mean day of the burned pixels of each month (no value where nothing
+  burned).
+- **How to read it**: the fire of Sierra Bermeja (Málaga), which began on 8 September 2021 (day 251), gives a median
+  day of 253 in MCD64A1; that of Coín and Mijas of 30 August 2012 (day 243), 244 in MCD64A1 and 248 in FireCCI51.
+- **Beware**: the day has an uncertainty of some days (the product gives it, but MonitorEO does not use it), and small
+  fires (a few pixels of 250 or 500 m) may be missed. For the severity of a fire, the burn severity (dNBR, RBR, RdNBR).
+
 ### ELEVATION and SLOPE: elevation and slope
+
+The aspect of the same DEM, `ASPECT`, has a section of its own: [ASPECT: aspect](#aspect-aspect).
 
 The elevation (m) and the slope (degrees: 0 is flat and 90, vertical) of the digital elevation model **Copernicus DEM
 GLO-30** (`COPERNICUS/DEM/GLO30_2024_1`), made with the radar of the TanDEM-X satellites between 2011 and 2015, with
@@ -618,6 +690,28 @@ mean of the slopes of their 30 m pixels.
 # Elevation and slope of the Sierra Nevada National Park
 mo.region_stats({'wdpa_id': 389011}, 'ELEVATION', 'Copernicus')     # mean, std, CV, minimum, percentiles and maximum
 mo.download_image({'wdpa_id': 389011}, 'SLOPE', 'Copernicus', path='slope.tif')
+```
+
+### ASPECT: aspect
+
+The direction that each slope faces, in degrees clockwise from the north (0 and 360 north, 90 east, 180 south, 270
+west), of the same Copernicus DEM GLO-30 (30 m), from `ee.Terrain.aspect` (the gradient of the four neighbours of each
+pixel, [Zevenbergen and Thorne, 1987](https://doi.org/10.1002/esp.3290120107)).
+
+- Sensor `Copernicus`; a **fixed layer, without dates**, like the elevation and the slope.
+- The **flat pixels** (slope 0: lakes, the sea, some plains) have no aspect, so no data.
+- It is an angle: 359 and 1 are both north. As a condition of **only the pixels where** (`where`), a `min` greater
+  than the `max` goes across the north: `{'variable': 'ASPECT', 'sensor': 'Copernicus', 'min': 315, 'max': 45}` keeps
+  the slopes that face north; `min` 135 and `max` 225, those that face south.
+- On pixels more than twice as big as those of the data (e.g. 1 km), the **circular mean** of its 30 m pixels (the
+  angle of the mean of their sines and cosines), not their mean: the mean of 350 and 10 is 0, not 180.
+- **Beware**: the statistics over a region (mean, percentiles) are those of the numbers, not circular: to compare the
+  north and south faces, filter the region with `where` (or make zones of it) instead of averaging the aspect.
+
+```python
+# The NDVI of summer of the north faces of the Sierra Nevada National Park
+north = [{'variable': 'ASPECT', 'sensor': 'Copernicus', 'min': 315, 'max': 45}]
+mo.region_stats({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2022-06-01', '2022-08-31', where=north)
 ```
 
 ### TWI: topographic wetness index
@@ -702,6 +796,34 @@ region, not of a plot. They have no pixel filters.
 
 ```python
 mo.time_series({'wdpa_id': 389011}, 'PRECIP', 'ERA5-Land', '1991-01-01', '2020-12-31', step='annual', metric='sum')
+```
+
+### PDSI and SPEI: drought indices
+
+Two monthly indices of drought, without unit: **0 is normal, negative is drier and positive wetter** than usual in the
+place and the season. They are climate data for a region, not for a plot, and have no pixel filters.
+
+- **PDSI** (`PDSI`, sensor `TerraClimate`): the Palmer Drought Severity Index (Palmer, 1965, *Meteorological drought*,
+  Research Paper 45 of the U.S. Weather Bureau) of TerraClimate, 1958-2024, some 4.6 km
+  ([Abatzoglou et al., 2018](https://doi.org/10.1038/sdata.2017.191)): the water balance of the soil of the month and
+  the months before. −1 to −2 mild, −2 to −3 moderate, −3 to −4 severe and below −4 extreme drought.
+- **SPEI** (`SPEI1`, `SPEI3`, `SPEI6`, `SPEI12`, sensor `SPEIbase`): the Standardised Precipitation-Evapotranspiration
+  Index ([Vicente-Serrano et al., 2010](https://doi.org/10.1175/2009JCLI2909.1)) of SPEIbase v2.11 of the CSIC,
+  1901-2024, 0.5° (some 55 km), with the FAO-56 Penman-Monteith reference evapotranspiration
+  ([Beguería et al., 2014](https://doi.org/10.1002/joc.3887); data:
+  [Beguería et al., 2024](https://doi.org/10.20350/digitalCSIC/16497), licence CC BY 4.0): the precipitation minus the
+  reference evapotranspiration of the last 1, 3, 6 or 12 months, standardized (a number of standard deviations). Below
+  −1 dry, below −1.5 severely dry, below −2 extremely dry. The short scales follow the soil and the vegetation, the
+  long ones the rivers, reservoirs and groundwater. Each scale is a variable, as the bioclimatic variables, so that
+  each can be mapped, filtered and compared with the others.
+- **Beware**: the pixel of the SPEI is 55 km: a small study area takes the value of the pixel it falls in. The page of
+  SPEIbase v2.11 in the Earth Engine catalog asks to cite the data as SPEIbase v2.10 (its DOI), which MonitorEO does.
+
+```python
+# The drought of 2022 in the Iberian Peninsula: the SPEI of 3 months and the PDSI of each month
+iberia = {'bbox': [-9.0, 37.0, -1.0, 42.5]}
+mo.time_series(iberia, 'SPEI3', 'SPEIbase', '2022-01-01', '2023-12-31', step='monthly')
+mo.time_series(iberia, 'PDSI', 'TerraClimate', '2022-01-01', '2023-12-31', step='monthly')
 ```
 
 ### BIO01 to BIO19: bioclimatic variables of WorldClim
@@ -1751,7 +1873,11 @@ high_and_dry = [
 mo.time_series({'wdpa_id': 389011}, 'NDVI', 'Modis', '2015-01-01', '2024-12-31', step='annual', where=high_and_dry)
 ```
 
-- A **fixed layer** (ELEVATION, SLOPE, TWI, BIO01 to BIO19) has no dates: its value is the condition.
+- A **fixed layer** (ELEVATION, SLOPE, ASPECT, TWI, BIO01 to BIO19) has no dates: its value is the condition.
+- An **angle** (`ASPECT`, degrees from the north): a `min` greater than the `max` goes across the north, from `min` to
+  360 and from 0 to `max`: the slopes that face north are `{'variable': 'ASPECT', 'sensor': 'Copernicus', 'min': 315,
+  'max': 45}` (*ASPECT (Copernicus) ≥ 315 or ≤ 45 °* in the README). Only the aspect: in the other variables, a `min`
+  greater than the `max` keeps no pixel.
 - A **categorical layer** (`ECOREGION`, `BIOME`) is filtered by its classes, by their codes (`list_classes` gives
   them), not by `min` or `max`: `classes` keeps only the pixels of those classes and `exclude` leaves them out, e.g.
   only the Mediterranean biome, `{'variable': 'BIOME', 'sensor': 'RESOLVE', 'classes': [12]}`; a condition takes one of

@@ -36,8 +36,8 @@ with no server of our own and at no cost for non-commercial use.
 
 On a protected area, an ecoregion, a biome (whole, or its part in another region, e.g. a country), a rectangle, a point
 or your own layers, with the satellite variables of the
-MonitorEO catalog (NDVI, EVI, LAI, CLre, CLreB7, WAVI, NDWI, LSWI, NDSI, chlorophyll, surface temperature, evapotranspiration, albedo,
-aerosols...) from Sentinel-2, Landsat and MODIS:
+MonitorEO catalog (NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, NDWI, LSWI, MSI, NDSI, chlorophyll, surface temperature, evapotranspiration,
+primary production, burn date, drought indices, albedo, aerosols...) from Sentinel-2, Landsat and MODIS:
 
 | | |
 |---|---|

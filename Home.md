@@ -40,8 +40,8 @@ servidor propio ni coste para el uso no comercial.
 
 Sobre un área protegida, una ecorregión, un bioma (entero o su parte en otra región, p. ej. un país), un rectángulo, un
 punto o tus propias capas, con las variables de satélite
-del catálogo de MonitorEO (NDVI, EVI, LAI, CLre, CLreB7, WAVI, NDWI, LSWI, NDSI, clorofila, temperatura de superficie,
-evapotranspiración, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
+del catálogo de MonitorEO (NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, NDWI, LSWI, MSI, NDSI, clorofila, temperatura de superficie,
+evapotranspiración, producción primaria, fecha de quema, índices de sequía, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
 
 | | |
 |---|---|
