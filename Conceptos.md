@@ -14,7 +14,7 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 
 | Tema | Variables |
 |---|---|
-| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP |
+| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP, TCB, TCG, TCW |
 | Agua (Water) | NDWI, LSWI, MSI, Chl-a, NDCI |
 | Nieve (Snow) | NDSI, SCF, SCD, SMOD |
 | Incendios (Fire) | NBR, RBR, RdNBR, BURNDATE y la severidad de un incendio |
@@ -42,6 +42,7 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `CLreB7` | Índice de clorofila del borde rojo con B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
 | `WAVI` | Índice de vegetación ajustado al agua | Sentinel-2 (10 m) | – |
 | `MSAVI2` | Índice de vegetación ajustado al suelo modificado | Sentinel-2 (10 m), Landsat | – |
+| `TCB`, `TCG`, `TCW` | Brillo, verdor y humedad del Tasseled Cap | Landsat | – |
 | `GPP`, `NPP` | Producción primaria bruta y neta, anual | MODIS Terra MOD17A3HGF y Aqua MYD17A3HGF (500 m) | kg C/m²/año |
 | `Chl-a` | Concentración de clorofila (agua) | Sentinel-2 (20 m), MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
 | `NDCI` | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 (20 m) | – |
@@ -212,6 +213,24 @@ que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las 
 - **Cómo se lee**: de −1 a 1; suelo desnudo y roca, cerca de 0 (0,1 en la alta Sierra Nevada en verano); vegetación
   densa, de 0,6 a 0,9; más bajo que el NDVI en el mismo píxel.
 - **Cuidado**: para la vegetación densa dicen más el NDVI o el EVI; el MSAVI2 es para la rala.
+
+### TCB, TCG y TCW: Tasseled Cap de Landsat
+
+- **Qué miden**: tres sumas ponderadas de las seis bandas reflectivas de Landsat: el **brillo** (TCB), el albedo de la
+  superficie; el **verdor** (TCG), el contraste del infrarrojo cercano con las bandas visibles, la vegetación verde; y
+  la **humedad** (TCW), el contraste del visible y el infrarrojo cercano con los dos infrarrojos de onda corta, el agua
+  del dosel y del suelo y la estructura de un bosque.
+- **En MonitorEO**: los coeficientes de [Crist (1985)](https://doi.org/10.1016/0034-4257(85)90102-6) para factores de
+  reflectancia de TM (azul, verde, rojo, NIR, SWIR1, SWIR2), aplicados a la reflectancia de superficie de Landsat 5, 7,
+  8 y 9, como hacen los estudios con series de Landsat (p. ej. LandTrendr, cuyo índice de perturbación forestal es la
+  humedad): TCB = 0,2043 azul + 0,4158 verde + 0,5524 rojo + 0,5741 NIR + 0,3124 SWIR1 + 0,2303 SWIR2; TCG = −0,1603 azul
+  − 0,2819 verde − 0,4934 rojo + 0,7940 NIR − 0,0002 SWIR1 − 0,1446 SWIR2; TCW = 0,0315 azul + 0,2021 verde + 0,3102 rojo
+  + 0,1594 NIR − 0,6806 SWIR1 − 0,6109 SWIR2.
+- **Cómo se leen**: sin unidad. En un verano del pinar del valle de Ordesa, TCB de unos 0,2, TCG de 0,1 a 0,16 y TCW de
+  unos −0,04; el suelo desnudo y la roca suben el brillo, y un incendio, una corta o una plaga bajan la humedad, que se
+  recupera más despacio que el verdor.
+- **Cuidado**: para series que cruzan 2013, quality `harmonize` (Landsat 5 y 7 como Landsat 8 y 9); el brillo puede
+  subir o bajar tras un incendio, así que el verdor y la humedad dicen más de la recuperación.
 
 ### GPP y NPP: producción primaria bruta y neta
 

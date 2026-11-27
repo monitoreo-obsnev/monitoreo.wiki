@@ -13,7 +13,7 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 
 | Theme | Variables |
 |---|---|
-| Vegetation | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP |
+| Vegetation | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP, TCB, TCG, TCW |
 | Water | NDWI, LSWI, MSI, Chl-a, NDCI |
 | Snow | NDSI, SCF, SCD, SMOD |
 | Fire | NBR, RBR, RdNBR, BURNDATE, and the burn severity |
@@ -39,6 +39,7 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `CLreB7` | Red-edge chlorophyll index with B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
 | `WAVI` | Water adjusted vegetation index | Sentinel-2 (10 m) | – |
 | `MSAVI2` | Modified soil adjusted vegetation index | Sentinel-2 (10 m), Landsat | – |
+| `TCB`, `TCG`, `TCW` | Tasseled Cap brightness, greenness and wetness | Landsat | – |
 | `GPP`, `NPP` | Gross and net primary production, yearly | MODIS Terra MOD17A3HGF and Aqua MYD17A3HGF (500 m) | kg C/m²/year |
 | `Chl-a` | Chlorophyll concentration (water) | Sentinel-2 (20 m), MODIS Aqua and Terra L3SMI (4.6 km) | mg m⁻³ |
 | `NDCI` | Normalized difference chlorophyll index (water) | Sentinel-2 (20 m) | – |
@@ -209,6 +210,24 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B7 (red edge, 783 nm
 - **How to read it**: from −1 to 1; bare soil and rock near 0 (0.1 in the high Sierra Nevada in summer), dense
   vegetation 0.6 to 0.9; lower than the NDVI on the same pixel.
 - **Beware**: for dense vegetation, the NDVI or the EVI tell more; the MSAVI2 is for the sparse one.
+
+### TCB, TCG and TCW: Tasseled Cap of Landsat
+
+- **What they measure**: three weighted sums of the six reflective bands of Landsat: the **brightness** (TCB), the
+  overall albedo of the surface; the **greenness** (TCG), the contrast of the near infrared with the visible bands, green
+  vegetation; and the **wetness** (TCW), the contrast of the visible and near infrared with the two shortwave infrared
+  bands, the water of the canopy and the soil and the structure of a forest.
+- **In MonitorEO**: the coefficients of [Crist (1985)](https://doi.org/10.1016/0034-4257(85)90102-6) for TM reflectance
+  factors (blue, green, red, NIR, SWIR1, SWIR2), applied to the surface reflectance of Landsat 5, 7, 8 and 9, as the
+  Landsat time series studies do (e.g. LandTrendr, whose index of forest disturbance is the wetness): TCB = 0.2043 blue
+  + 0.4158 green + 0.5524 red + 0.5741 NIR + 0.3124 SWIR1 + 0.2303 SWIR2; TCG = −0.1603 blue − 0.2819 green − 0.4934 red
+  + 0.7940 NIR − 0.0002 SWIR1 − 0.1446 SWIR2; TCW = 0.0315 blue + 0.2021 green + 0.3102 red + 0.1594 NIR − 0.6806 SWIR1 −
+  0.6109 SWIR2.
+- **How to read them**: without unit. In a summer of the pine forest of the valley of Ordesa, TCB about 0.2, TCG 0.1 to
+  0.16 and TCW about −0.04; bare soil and rock raise the brightness, and a fire, a harvest or a pest lowers the wetness,
+  which recovers more slowly than the greenness.
+- **Beware**: for series that cross 2013, quality `harmonize` (Landsat 5 and 7 as Landsat 8 and 9); the brightness can
+  go up or down after a fire, so the greenness and the wetness say more of the recovery.
 
 ### GPP and NPP: gross and net primary production
 
