@@ -272,10 +272,9 @@ name in the box next to it and click **Download** (or **Install**, the first tim
 | Model | Download | Comment |
 |---|---|---|
 | `qwen3:8b` | 5 GB | Default. Tested: about 4 s per answer on a Mac M3 Pro with 18 GB (the first one, about 20 s, while the model loads) |
-| `qwen3:4b` | 2.5 GB | Faster and with less memory; makes more mistakes (untested) |
 | `gpt-oss:20b` | 14 GB | For computers with 16 GB or more of free memory (untested) |
 
-A computer with 16 GB of memory is advisable for `qwen3:8b`.
+The models of Ollama get a context of 32,768 tokens (for the instructions, the tools and the conversation), which needs some 2.5 GB more memory than the model: a computer with 16 GB of memory is needed for `qwen3:8b`. Smaller models such as `qwen3:4b` are no longer recommended. Ollama is the last resort of the assistant, after the model of MonitorEO and GLM.
 
 ### Ollama on a server
 
