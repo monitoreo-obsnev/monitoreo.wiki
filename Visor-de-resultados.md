@@ -270,6 +270,10 @@ puede usar `catalog.json` y `report.json` para leer los resultados desde otro pr
 ## Mantenimiento
 
 - **Retirar un informe**: `monitoreo publish --remove ID --site ~/visor`.
+- **Cambiar las etiquetas de un informe publicado** sin publicarlo otra vez (p. ej. los publicados antes de las
+  etiquetas, cuyo YAML está en otro sitio): `monitoreo publish --tags ID Snow "National parks" --site ~/visor`
+  (`--tags ID` solo se las quita; en Python, `services.tag_report`). Si se publica otra vez desde un YAML sin `tags`,
+  el informe conserva las que tenía; `tags: []` se las quita.
 - **Corregir un informe**: cambiar el YAML y publicarlo otra vez (mismo `id`).
 - **Actualizar el visor** tras actualizar `monitoreo`: `monitoreo publish --site ~/visor` copia el visor nuevo y
   rehace el catálogo, sin tocar los informes.

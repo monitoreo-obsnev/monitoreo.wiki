@@ -272,6 +272,10 @@ tool and the arguments that produced it and the equivalent Python call. They are
 ## Maintenance
 
 - **Remove a report**: `monitoreo publish --remove ID --site ~/visor`.
+- **Change the tags of a published report** without publishing it again (e.g. those published before the tags, whose
+  YAML is elsewhere): `monitoreo publish --tags ID Snow "National parks" --site ~/visor` (`--tags ID` alone removes
+  them; in Python, `services.tag_report`). Published again from a YAML without `tags`, a report keeps those it had;
+  `tags: []` removes them.
 - **Correct a report**: change the YAML and publish it again (same `id`).
 - **Update the viewer** after updating `monitoreo`: `monitoreo publish --site ~/visor` copies the new viewer and
   rebuilds the catalog, without touching the reports.
