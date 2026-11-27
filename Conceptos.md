@@ -2396,6 +2396,20 @@ En el incendio de Lanjarón (Sierra Nevada, 22 de septiembre de 2005), el NDVI d
 anillo de control, con una referencia de 10 años, da una caída del 61 % (S95 de 0,15) y un tiempo de recuperación de
 6,6 años, las mismas métricas que el caso de estudio de EVEREST. El plugin de QGIS aún no lo tiene.
 
+### La recuperación en cada píxel
+
+`recovery_map` (Python y el servidor MCP; `monitoreo recovery-map` en la línea de comandos; `mo_recovery_map()` en R)
+cartografía dónde se ha recuperado el área: la métrica temporal de cada año del periodo (dentro de una estación, p. ej.
+el verano, para que todos los años comparen la misma época), y en cada píxel las métricas de una serie anual (sin
+estacionalidad: sin STL, la tendencia es una mediana móvil de 3 años), las mismas que da `recovery_metrics` con el paso
+`annual`. Escribe un GeoTIFF con una banda cada una: `reference_median`, `reference_mad`, `impact` (la mediana de
+referencia menos el valor del año siguiente: positivo, una pérdida), `impact_pct` e `impact_mad` (negativos, una
+bajada), `direction`, `DIT_years`, `RRT_years` (el tiempo de recuperación; sin valor donde no se ha recuperado),
+`RET_years`, `recovered_pct` y `n_years`; y otro con una banda por año. Descarga todos los años, así que es para áreas
+pequeñas (un incendio, un canal de aludes). En el área quemada de Lanjarón (2005), el NDVI de Landsat de los veranos de
+1999 a 2025 a 60 m da un 62 % de los píxeles de vuelta en su referencia, en una mediana de 4,8 años. El plugin de QGIS
+y la app de Earth Engine no lo tienen.
+
 ### El anillo de control
 
 Sin un área de control dibujada a mano, `ring` (`ring=True` en Python y R, `--ring` en la línea de comandos, `ring:

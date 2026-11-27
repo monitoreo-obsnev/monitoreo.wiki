@@ -2364,6 +2364,19 @@ control ring, with a reference of 10 years, gives a drop of 61 % (S95 0.15) and 
 metrics as the EVEREST case study.
 The QGIS plugin does not have it yet.
 
+### The recovery on each pixel
+
+`recovery_map` (Python and the MCP server; `monitoreo recovery-map` in the command line; `mo_recovery_map()` in R) maps
+where the area recovered: the temporal metric of each year of the period (within a season, e.g. the summer, so that
+every year compares the same time), and on each pixel the metrics of an annual series (without seasonality: no STL,
+the trend is a running median of 3 years), the same that `recovery_metrics` gives with the step `annual`. It writes a
+GeoTIFF with a band each: `reference_median`, `reference_mad`, `impact` (the reference median minus the value of the
+year after: positive, a loss), `impact_pct` and `impact_mad` (negative, a decrease), `direction`, `DIT_years`,
+`RRT_years` (the recovery time; no value where it has not recovered), `RET_years`, `recovered_pct` and `n_years`; and
+another with a band per year. Every year is downloaded, so it is for small areas (a fire, an avalanche path). Over the
+burned area of Lanjarón (2005), the NDVI of Landsat of the summers of 1999 to 2025 at 60 m gives 62 % of the pixels
+back in their reference, in a median of 4.8 years. The QGIS plugin and the Earth Engine app do not have it.
+
 ### The control ring
 
 Without a control area drawn by hand, `ring` (`ring=True` in Python and R, `--ring` in the command line, `ring: true`
