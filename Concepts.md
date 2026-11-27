@@ -1613,6 +1613,7 @@ quality={'cloud_score': None}                 # Sentinel-2 clouds with the SCL m
 quality={'scene_clouds': 20}                  # only scenes with less than 20 % clouds
 quality={'topographic': True}                 # Landsat: topographic correction (see below)
 quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-2 and Landsat, see below)
+quality={'water': 'permanent'}                # the permanent water of the JRC, not that flagged in each image (see below)
 ```
 
 - Sentinel-2 clouds are removed with [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1629,6 +1630,13 @@ quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-
   `--snow-ndsi 0.4`; in QGIS and the Earth Engine app, the check box **Snow also by its NDSI ≥ 0.4**. Not for MODIS
   nor the data by their ID, and it makes no sense with the NDSI, the SCF, the SCD or the SMOD, which measure snow; it does not
   apply to the variables that measure water (NDWI, Chl-a, NDCI, WAVI), as open water has a high NDSI too.
+- **Permanent water** (`{'water': 'permanent'}`): instead of the water flagged by the quality band of each image
+  (QA_PIXEL of Landsat, SCL of Sentinel-2), it removes the permanent water of the
+  [JRC Global Surface Water](https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater)
+  ([Pekel et al., 2016](https://doi.org/10.1038/nature20584)): the pixels where water was seen in at least 50 % of the
+  observations of 1984 to 2021. The flag of each image takes dark surfaces for water: after the fire of Lanjarón of
+  2005, Landsat 5 flagged as water 442 of the 3384 ha burned. The burn severity uses it whenever the water filter is on,
+  and the series of a burned area should use it too.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
   keep only their own mask.
@@ -2011,7 +2019,9 @@ A **reference period** (`start` to `end`) and **the other period** (`other_start
 ## Burn severity (dNBR)
 
 The severity of a fire is measured with the **dNBR**: the NBR of a period before the fire minus that of a period after
-it (each one, the median of its images with the per-pixel filters), classified with the USGS scale (Key and Benson,
+it (each one, the median of its images with the per-pixel filters; the water, the permanent water of the JRC Global
+Surface Water and not that flagged in each image, which takes burned land for water: see
+[Per-pixel filters](#per-pixel-filters)), classified with the USGS scale (Key and Benson,
 2006), like the [UN-SPIDER recommended practice](https://un-spider.org/advisory-support/recommended-practices/recommended-practice-burn-severity/burn-severity-earth-engine),
 and it is drawn with the colors of that practice in the maps, legends and charts of every tool:
 

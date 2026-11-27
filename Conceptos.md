@@ -1636,6 +1636,7 @@ quality={'cloud_score': None}                 # nubes de Sentinel-2 con la másc
 quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % de nubes
 quality={'topographic': True}                 # Landsat: corrección topográfica (ver abajo)
 quality={'snow_ndsi': 0.4}                    # nieve también por su NDSI (Sentinel-2 y Landsat, ver abajo)
+quality={'water': 'permanent'}                # el agua permanente del JRC, no la marcada en cada imagen (ver abajo)
 ```
 
 - Las nubes de Sentinel-2 se quitan con [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1652,6 +1653,13 @@ quality={'snow_ndsi': 0.4}                    # nieve también por su NDSI (Sent
   órdenes, `--snow-ndsi 0.4`; en QGIS y en la app de Earth Engine, la casilla **Snow also by its NDSI ≥ 0.4** (QGIS) o **nieve también por su NDSI ≥ 0,4** (app). No
   sirve para MODIS ni para los datos por su ID, ni tiene sentido con el NDSI, la SCF, los SCD o el SMOD, que miden la nieve; no se
   aplica a las variables que miden agua (NDWI, Chl-a, NDCI, WAVI), porque el agua libre también tiene un NDSI alto.
+- **Agua permanente** (`{'water': 'permanent'}`): en lugar del agua que marca la banda de calidad de cada imagen
+  (QA_PIXEL de Landsat, SCL de Sentinel-2), quita el agua permanente del
+  [JRC Global Surface Water](https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater)
+  ([Pekel et al., 2016](https://doi.org/10.1038/nature20584)): los píxeles donde se vio agua en al menos el 50 % de
+  las observaciones de 1984 a 2021. La marca de cada imagen confunde las superficies oscuras con agua: tras el incendio
+  de Lanjarón de 2005, Landsat 5 marcó como agua 442 de las 3384 ha quemadas. La severidad de incendios la usa siempre
+  que el filtro de agua está activado, y conviene usarla en las series de un área quemada.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
   filtros por píxel: conservan solo su propia máscara.
@@ -2038,7 +2046,9 @@ Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `othe
 ## Severidad de incendios (dNBR)
 
 La severidad de un incendio se mide con el **dNBR**: el NBR de un periodo antes del fuego menos el de un periodo
-después (cada uno, la mediana de sus imágenes con los filtros por píxel), clasificado con la escala del USGS (Key y
+después (cada uno, la mediana de sus imágenes con los filtros por píxel; el agua, la permanente del JRC Global
+Surface Water y no la marcada en cada imagen, que confunde lo quemado con agua: ver
+[Filtros por píxel](#filtros-por-píxel)), clasificado con la escala del USGS (Key y
 Benson, 2006), como la [práctica recomendada de UN-SPIDER](https://un-spider.org/advisory-support/recommended-practices/recommended-practice-burn-severity/burn-severity-earth-engine),
 y se pinta con los colores de esa práctica en los mapas, leyendas y gráficas de todas las herramientas (que dan los
 nombres de las clases en inglés):
