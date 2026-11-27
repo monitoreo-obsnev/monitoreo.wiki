@@ -2399,7 +2399,8 @@ anillo de control, con una referencia de 10 años, da una caída del 61 % (S95 d
 ### El anillo de control
 
 Sin un área de control dibujada a mano, `ring` (`ring=True` en Python y R, `--ring` en la línea de comandos, `ring:
-true` en el servidor MCP, la casilla **Control ring around the region** en la app de Earth Engine) construye una
+true` en el servidor MCP, la casilla **Anillo de control alrededor de la región (área afectada)** en la app de Earth
+Engine) construye una
 alrededor del área afectada, la región (p. ej. el perímetro de un incendio de `burn_severity`), como hicieron los casos
 de estudio de EVEREST:
 
@@ -2414,7 +2415,8 @@ de estudio de EVEREST:
 
 Alrededor de las 3.383 ha quemadas en Lanjarón en 2005, el anillo tiene 5.142 ha, y el emparejamiento toma los píxeles
 entre 1.300 y 2.292 m. El anillo no siempre es del mismo ecosistema: míralo en el mapa y añade condiciones de where (una
-cubierta) o dibuja otro control cuando no lo sea.
+cubierta) o dibuja otro control cuando no lo sea. Las islas sin quemar del interior del perímetro que quedan a más de
+`gap` del terreno quemado forman parte del anillo, como en los casos de EVEREST.
 
 ## Ficheros que se generan
 

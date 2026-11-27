@@ -2381,7 +2381,8 @@ affected area, the region (e.g. the perimeter of a fire from `burn_severity`), a
 
 Around the 3,383 ha burned in Lanjarón in 2005, the ring has 5,142 ha, and the matching takes the pixels between 1,300
 and 2,292 m. The ring is not always of the same ecosystem: check it on the map, and add conditions of where (a land
-cover) or draw another control when it differs.
+cover) or draw another control when it differs. The unburned islands inside the perimeter farther than `gap` from the
+burned land are part of the ring, as in the EVEREST cases.
 
 ## Files that are generated
 
