@@ -2311,6 +2311,40 @@ Python and R, `--perimeter` in the command line, `perimeter: true` in the MCP se
   with Landsat, 500 m with MODIS), and the pixel filters and the conditions of **Only the pixels where** leave holes
   where there are no data (those of less than `min_ha`, filled).
 
+## Recovery after a disturbance
+
+`recovery_metrics` (Python and the MCP server; `monitoreo recovery` in the command line; `mo_recovery_metrics()` in R;
+the section **Recovery after a disturbance** in the Earth Engine app; the assistant asks for it by itself) measures how
+much a variable changed with a disturbance (a fire, a frost, an avalanche, a pest) and how it recovers, with the
+metrics of the post-fire trajectories of [Marcos et al. (2023)](https://doi.org/10.1016/j.rse.2022.113441):
+
+- **The series**: the time series of the variable over the **affected area** from a few years before the event to
+  today (monthly is the best; 16 days or annual), its steps without value filled by linear interpolation (`gaps` says
+  their share), decomposed with a robust **STL** (Cleveland et al. 1990; MonitorEO computes it with its own code, the
+  same as statsmodels) into seasonality, trend and remainder.
+- **The reference**: the median ± 1 MAD of the series without seasonality in the `reference_years` before the event
+  (3 by default).
+- **Severity**: S95 = the reference median minus the percentile 95 of the first year after the event, and the impact
+  (the extreme of that year against the median, in % and in MADs); `direction` says whether the variable dropped or
+  rose.
+- **Times, in years from the event**: DIT, to the inflection of the trend (the deepest point); RRT, until the trend and
+  the running median of a year are back in the reference interval (the **recovery time**; empty if it has not
+  recovered yet); RET, until two yearly medians in a row change less than `equilibrium` (5 %): a new equilibrium, which
+  can be below the reference.
+- **Also**: the share of the loss recovered in the last year, the standardized anomalies (z) after the event against
+  the same month of the years before, the Mann-Kendall test and Sen slope of the yearly means before and after the
+  event, and the seasonal amplitude before and after it (a change of phenology, e.g. from pine forest to a deciduous
+  canopy).
+- **With a control area** (`control`: unburned land near it, of the same vegetation, e.g. a ring around the fire, as
+  the second feature of the region): the same for the control and for the difference affected − control (a BACI
+  design), which removes the variability of the climate of the region; in the difference, whose value is about 0, the
+  equilibrium is a change of less than 1 MAD.
+
+Over the fire of Lanjarón (Sierra Nevada, 22 September 2005), the NDVI of Landsat of the burned area against its
+control ring, with a reference of 10 years, gives a drop of 61 % (S95 0.15) and a recovery time of 6.6 years, the same
+metrics as the EVEREST case study.
+The QGIS plugin does not have it yet.
+
 ## Files that are generated
 
 - **CSV**: one row per region and step (time series), per region and part of the year (trends and comparisons), with the
