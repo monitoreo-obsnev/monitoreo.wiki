@@ -2264,7 +2264,7 @@ Between the period before and the period after a fire the land changes also wher
 the heath dry out in summer, a drought lowers the NBR, the phenology moves on. That change counts as dNBR, and over
 pastures or heath it can pass the threshold of low severity. With an **offset region** (`offset_region` in Python, R
 and the MCP server, `--offset-region` in the command line, **Offset region** in the QGIS plugin, a layer of polygons,
-and in the Earth Engine app), a region of **unburned land near the fire, of the same vegetation** (e.g. a ring around
+and **Use this region as the offset region** in the Earth Engine app, with that region chosen first), a region of **unburned land near the fire, of the same vegetation** (e.g. a ring around
 it without the fire), the median dNBR of its pixels is subtracted from the dNBR **before its classes, the RBR and the
 RdNBR**, as the offset of [Miller and Thode (2007)](https://doi.org/10.1016/j.rse.2006.12.006) and
 [Parks et al. (2014)](https://doi.org/10.3390/rs6031827):
@@ -2296,8 +2296,8 @@ Python and R, `--perimeter` in the command line, `perimeter: true` in the MCP se
   of the pixels), `patches` (its patches), `index`, `burned_min`, `min_ha`, `sensor`, `before` and `after`; and, in
   the answer, `perimeter`, `perimeter_ha` and `perimeter_patches`. Its README explains each field, with its unit in
   UDUNITS.
-- **Only the fire** (`seed` or `largest`; `--seed LON LAT` or `--largest`; **Keep** in the QGIS plugin and the
-  Earth Engine app): over a large region (a park, a municipality) other patches pass the threshold too: other fires,
+- **Only the fire** (`seed` or `largest`; `--seed LON LAT` or `--largest`; **Keep** in the QGIS plugin, **Patches**
+  in the Earth Engine app): over a large region (a park, a municipality) other patches pass the threshold too: other fires,
   harvests, pastures that dried. With a point in the fire (`seed=[lon, lat]`) the perimeter keeps only the patch that
   contains it (or the nearest to it); with `largest`, only the largest one; the answer says which
   (`perimeter_kept`). The hectares of the classes are still those of the whole region: give the perimeter as the

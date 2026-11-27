@@ -2300,7 +2300,7 @@ Entre el periodo antes y el periodo después de un incendio el terreno cambia ta
 brezal se secan en verano, una sequía baja el NBR, la fenología avanza. Ese cambio cuenta como dNBR, y en pastos o
 brezales puede pasar el umbral de severidad baja. Con una **región de offset** (`offset_region` en Python, R y el
 servidor MCP, `--offset-region` en la línea de comandos, **Offset region** en el plugin de QGIS, una capa de
-polígonos, y en la app de Earth Engine), una región de **terreno sin quemar cerca del incendio, de la misma
+polígonos, y **Usar esta región como región de desplazamiento** en la app de Earth Engine, con esa región elegida antes), una región de **terreno sin quemar cerca del incendio, de la misma
 vegetación** (p. ej. un anillo alrededor sin el incendio), la mediana del dNBR de sus píxeles se resta del dNBR **antes
 de sus clases, el RBR y el RdNBR**, como el offset de [Miller y Thode (2007)](https://doi.org/10.1016/j.rse.2006.12.006)
 y [Parks et al. (2014)](https://doi.org/10.3390/rs6031827):
@@ -2331,8 +2331,8 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
   **MultiPolygon por cada polígono de la región** y sus campos `region`, `ha` (su superficie, calculada sobre la malla
   de los píxeles), `patches` (sus parches), `index`, `burned_min`, `min_ha`, `sensor`, `before` y `after`; y, en la
   respuesta, `perimeter`, `perimeter_ha` y `perimeter_patches`. Su README explica cada campo, con su unidad en UDUNITS.
-- **Solo el incendio** (`seed` o `largest`; `--seed LON LAT` o `--largest`; **Keep** en el plugin de QGIS y en la app
-  de Earth Engine): en una región grande (un parque, un municipio) otras manchas pasan también el umbral: otros
+- **Solo el incendio** (`seed` o `largest`; `--seed LON LAT` o `--largest`; **Keep** en el plugin de QGIS, **Parches**
+  en la app de Earth Engine): en una región grande (un parque, un municipio) otras manchas pasan también el umbral: otros
   incendios, cortas, pastos que se secaron. Con un punto en el incendio (`seed=[lon, lat]`) el perímetro se queda solo
   con la mancha que lo contiene (o la más cercana); con `largest`, solo con la mayor; la respuesta dice cuál
   (`perimeter_kept`). Las hectáreas de las clases siguen siendo las de toda la región: da el perímetro como región de
