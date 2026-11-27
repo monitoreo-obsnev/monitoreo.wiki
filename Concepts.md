@@ -1781,7 +1781,9 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   less than that fraction of the pixels of the region has no value, and the rows (and the CSV) get the coverage of each
   step. A month with clouds, shadow or snow over most of the region gives the value of the few pixels left, which can
   be far from that of the region. In the command line, `--min-coverage 0.5`; in QGIS and the Earth Engine app, the
-  check box of 50 %.
+  check box of 50 %. The pixels of the region are those that the conditions of **where** and the land cover mask
+  keep: pixels that never have a value (a lake with the water filter) lower the coverage of every step, so leave them
+  out with a condition, or lower the fraction. A condition of where on Landsat in 2012-2013 needs its own `landsat7`.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
   keep only their own mask.

@@ -1811,7 +1811,10 @@ quality={'landsat7': True}                    # también Landsat 7 después de 2
   menos que esa fracción de los píxeles de la región se queda sin valor, y las filas (y el CSV) dan la cobertura de
   cada paso. Un mes con nubes, sombra o nieve en casi toda la región da el valor de los pocos píxeles que quedan, que
   puede estar lejos del de la región. En la línea de órdenes, `--min-coverage 0.5`; en QGIS y en la app de Earth
-  Engine, la casilla del 50 %.
+  Engine, la casilla del 50 %. Los píxeles de la región son los que dejan las condiciones de **where** y la máscara de
+  cubiertas: los píxeles que nunca tienen valor (un lago con el filtro de agua) bajan la cobertura de todos los pasos,
+  así que déjalos fuera con una condición o baja la fracción. Una condición de where sobre Landsat en 2012-2013 necesita
+  su propio `landsat7`.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
   filtros por píxel: conservan solo su propia máscara.
