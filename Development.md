@@ -467,7 +467,8 @@ gets a single version, after the last:
 **One version at a time** (team decision of 2026-11-27): two versions started at once would take the same numbers,
 branch and tag. Before starting one, check that no other is in progress (`gh pr list --state open --search
 "head:release-"`, `git ls-remote --heads origin 'release-*'`). The plugin version goes one patch step above the last
-tag on GitHub (`git ls-remote --tags --sort=-v:refname origin 'v*' | head -1`), and the package one step above its
+tag on GitHub (`git ls-remote --tags --sort=-v:refname origin 'v*' | grep -v '\^{}' | head -1`), and the package one
+step above its
 version in `main`. If one is in progress, wait for its merge; a pull request merged before that
 version merges `main` in goes into it. Push the branch of the version and open its pull request as soon as its commit
 is made: that is how the others see it. The checker fails if the tag exists already, is not after the last one, or

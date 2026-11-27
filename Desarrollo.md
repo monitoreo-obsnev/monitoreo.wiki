@@ -471,8 +471,9 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
 **Una versión a la vez** (decisión del equipo de 2026-11-27): dos versiones empezadas a la vez tomarían los mismos
 números, la misma rama y la misma etiqueta. Antes de empezar una, comprueba que no hay otra en curso
 (`gh pr list --state open --search "head:release-"`, `git ls-remote --heads origin 'release-*'`). La versión del
-complemento sube un paso sobre la última etiqueta de GitHub (`git ls-remote --tags --sort=-v:refname origin 'v*' |
-head -1`), y la del paquete un paso sobre la suya en `main`. Si hay una en curso, espera a su fusión; un pull
+complemento sube un paso sobre la última etiqueta de GitHub
+(`git ls-remote --tags --sort=-v:refname origin 'v*' | grep -v '\^{}' | head -1`), y la del paquete un paso sobre la suya en `main`.
+Si hay una en curso, espera a su fusión; un pull
 request fusionado antes de que esa versión fusione `main` entra en ella. Sube la rama de la versión y abre su pull
 request en cuanto tengas su commit: así la ven los demás. El comprobador falla si la etiqueta ya existe, si no es
 posterior a la última o si hay en GitHub otra rama `release-*` empezada antes.
