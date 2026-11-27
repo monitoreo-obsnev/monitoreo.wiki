@@ -7,31 +7,40 @@ For those who change the code of MonitorEO or publish its versions. To use the t
 
 ## How a change is made
 
-Several people change MonitorEO at the same time, and each function reaches every tool. So every change follows the
+Three people change MonitorEO at the same time, and each function reaches every tool. So every change follows the
 same path:
 
 1. **One branch per change**, from an up-to-date `origin/main` (`git fetch origin` and
    `git switch -c <topic> origin/main`). There are never commits on `main`.
-2. **The change in every tool that has that function**, with its help:
+2. **Look at what the others are doing, and announce your change** (team decision of 2026-11-27). Branches stay on
+   each computer until their pull request, so the work in progress is only seen in the issues labelled
+   `in progress` and in the open pull requests (`gh issue list --label "in progress"`, `gh pr list --state open`). If
+   one touches the same files or function, agree with its author before starting. Then open an issue with the label
+   `in progress`, assigned to yourself, with what the change will do and what it will touch; its pull request closes
+   it (`Closes #<n>`). A release (its branch `release-*` is the announcement) and documentation alone do not need one.
+3. **The change in every tool that has that function**, with its help:
    - a new variable comes with its references with DOI (of the formula and of the Earth Engine data, with its credit
      line), its unit in UDUNITS, and its place in the help of the MCP server, the assistant, QGIS and R;
    - a new option reaches the command line, the MCP server, the assistant, QGIS, R, the Earth Engine app and the
      viewer, or the pull request says why not.
-3. **Tests** that cover the change, and the offline tests pass (see [Tests](#tests)). If the roxygen of R changed,
+4. **Tests** that cover the change, and the offline tests pass (see [Tests](#tests)). If the roxygen of R changed,
    the help is regenerated with roxygen2. If the catalog changed, the Earth Engine app is rebuilt with `gee/build.py`;
    the test `test_app_has_the_catalog` warns if not.
-4. **The wiki**, in the Spanish and English pages, on a wiki branch with the same name. If its sections or pages
+5. **The wiki**, in the Spanish and English pages, on a wiki branch with the same name. If its sections or pages
    change, the sidebar (with every section) is rebuilt with `python scripts/sidebar.py`.
-5. **The changelog**, at the end of `README.md`: what users notice goes, in English, under `### Unreleased`, one line
+6. **The changelog**, at the end of `README.md`: what users notice goes, in English, under `### Unreleased`, one line
    per change with the tools it reaches: `- **QGIS plugin, Earth Engine app**: <what users get>.`, or
    `- **Assistant** (fix): <the error that no longer happens>.` for a fix. The next version gives it its heading.
    `.github/changelog.py` has the format and the names of the tools; `tests/test_changelog.py` checks it.
-6. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
+7. Just before the pull request, **`main` is merged into the branch** (`git merge origin/main`, no rebase) and the
    tests are run again: a merge without text conflicts can still break what `main` added in the meantime.
-7. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
-   checked. Whoever opened it merges it when it is ready (`gh pr merge <n> --merge --delete-branch`); nothing is
-   pushed to `main` directly. Right after, the wiki branch is merged into its `master` and pushed.
-8. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
+8. **A pull request to `main`**, with the list of the template (`.github/PULL_REQUEST_TEMPLATE.md`) and what was not
+   checked. On every pull request GitHub runs the offline tests and the checker of the branch (the workflow **Tests**,
+   `.github/workflows/tests.yml`) on the merge of the branch with `main`, in a clean environment; `main` only takes
+   pull requests with that workflow green. Whoever opened it merges it when it is ready and green
+   (`gh pr checks <n> --watch`, then `gh pr merge <n> --merge --delete-branch`); nothing is pushed to `main` directly.
+   Right after, the wiki branch is merged into its `master` and pushed.
+9. **Merged branches are always deleted.** The workflow `.github/workflows/delete-merged-branch.yml` deletes the
    branch on GitHub when its pull request is merged. Locally, delete them with `git branch -d <branch>` (it does not
    delete an unmerged branch), the wiki branch too. With `git config fetch.prune true`, `git fetch` forgets the
    branches deleted on GitHub.
@@ -47,6 +56,9 @@ python .claude/skills/monitoreo-change/scripts/check_change.py --tests
 
 The checker looks at:
 - that the work is on a branch, and that it merges into `origin/main` without conflicts;
+- that `main` has not changed the skill or `CLAUDE.md` since the branch started (Claude reads them from the branch,
+  so a branch behind `main` would follow the old rules until `main` is merged in);
+- in a version: that its tag is new and after the last one, and that no other version is in progress;
 - the references, the data and the UDUNITS units of every variable;
 - that the Earth Engine app, the wiki (with `--wiki`) and the help of the tools know the new variables;
 - the R help, `.zenodo.json` and the versions;
@@ -54,11 +66,14 @@ The checker looks at:
   changes what users get, that it has its lines.
 
 Claude asks before pushing a branch, opening or merging a pull request, updating the Earth Engine app in the Code
-Editor or deploying the broker of the shared account. After each merge it pushes the wiki and, if
+Editor or deploying the broker of the shared account; the issue that announces a change it opens without asking. After
+each merge it pushes the wiki and, if
 what users get changed, publishes a version, without asking again; documentation you ask for without code is pushed
 when it is done (team decisions of 2026-11-09). Before it computes
 in Earth Engine, it says with which project. To improve the skill, change it in a pull request like any
-other change; `evals/` has its test cases.
+other change; `evals/` has its test cases. Each of us has their own Claude, and the memory of one is invisible to the
+others: the decisions of the team go into the skill or `CLAUDE.md`, through a pull request, never only into the
+memory of one Claude.
 
 ## Languages of the texts
 
@@ -302,6 +317,10 @@ PYTHONPATH=src python -m pytest tests -q -m "not ee"   # without Earth Engine or
 EE_PROJECT=my-project pytest -m ee                  # with Earth Engine (the gee app, with npm install in gee)
 ```
 
+GitHub runs the offline tests on every pull request and every push to `main` (workflow **Tests**,
+`.github/workflows/tests.yml`), with the packages of `environment.yml` from conda-forge and without the wiki: the tests
+that need its clone are skipped there.
+
 The tests use the code of `src/` of the clone even if the environment has the GitHub version installed. If there are
 packages installed with `pip install --user`, add `PYTHONNOUSERSITE=1` (see [Troubleshooting](Troubleshooting)).
 
@@ -443,6 +462,14 @@ severity (**Perimeter**, **Burned from** and **smallest**, the RBR without a val
 a version. Changes of the docs, tests or workflows wait for the next one, and a stack of pull requests merged together
 gets a single version, after the last:
 
+**One version at a time** (team decision of 2026-11-27): two versions started at once would take the same numbers,
+branch and tag. Before starting one, check that no other is in progress (`gh pr list --state open --search
+"head:release-"`, `git ls-remote --heads origin 'release-*'`) and take the numbers from the last tag on GitHub
+(`git ls-remote --tags origin 'v*'`). If one is in progress, wait for its merge; a pull request merged before that
+version merges `main` in goes into it. Push the branch of the version and open its pull request as soon as its commit
+is made: that is how the others see it. The checker fails if the tag exists already, is not after the last one, or
+another branch `release-*` is on GitHub.
+
 1. A branch `release-<plugin version>` from an up-to-date `origin/main`, with a single commit that raises both
    versions by one patch step: the plugin's, `version=` in `qgis/monitoreo_qgis/metadata.txt`, and the package's, in
    `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION` (the three the same; see
@@ -459,8 +486,9 @@ gets a single version, after the last:
    have the new version), `python .github/changelog.py notes v<version>` (the notes the release will have on GitHub),
    `python qgis/build_plugin.py` (with `bandit` and
    `detect-secrets` installed it runs the same security scan as plugins.qgis.org) and that `metadata.txt` has no `%`.
-3. Open the pull request of the release against `main`, like any other change, and merge it when it is ready.
-   Nothing is pushed directly to `main`.
+3. Open the pull request of the release against `main`, like any other change, and merge it when it is ready and
+   the workflow **Tests** is green. If `main` moved in the meantime, merge it in first and check the lines of the
+   changelog again. Nothing is pushed directly to `main`.
 4. After the merge, put an annotated tag with the plugin version on the merge commit and push it:
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` and `git push origin v0.3.16`. The workflow creates the release.
    Claude always tags it this way. It is also valid to publish it on GitHub (*Releases > Draft a new release*, new tag
@@ -541,7 +569,10 @@ Manager API, all those of the account. Each candidate (at most `PROJECTS_MAX`, 6
 `tests/test_offline.py`, `tests/test_assistant.py`, `tests/test_restricted_mode.py`.
 
 - **Deploy or update**: `broker/deploy.sh ee-ugr-default-project` with `gcloud` logged in with an account that owns the
-  project (everest@go.ugr.es). It can be repeated: it creates what is missing and deploys a new revision.
+  project (everest@go.ugr.es). It can be repeated: it creates what is missing and deploys a new revision. Only from
+  `main` as GitHub has it, after the merge of its pull request (`git switch main && git pull`), with nothing
+  uncommitted in `broker/`: the broker is one for everyone, and a branch behind `main` would take away what the
+  others added. `deploy.sh` refuses otherwise; `ALLOW_ANY=1` skips that check, only for a test project.
 - **Stop it at once** (the tokens already given stop being valid):
   `gcloud iam service-accounts disable monitoreo-public@ee-ugr-default-project.iam.gserviceaccount.com --project ee-ugr-default-project`,
   and `enable` to open it again.

@@ -7,33 +7,42 @@ Para quien cambia el código de MonitorEO o publica sus versiones. Para usar las
 
 ## Cómo se hace un cambio
 
-Varias personas cambian MonitorEO a la vez, y cada función llega a todas las herramientas. Por eso todos los cambios
+Tres personas cambian MonitorEO a la vez, y cada función llega a todas las herramientas. Por eso todos los cambios
 siguen el mismo camino:
 
 1. **Una rama por cambio**, desde `origin/main` al día (`git fetch origin` y `git switch -c <tema> origin/main`).
    Nunca se hacen commits en `main`.
-2. **El cambio en todas las herramientas que tienen esa función**, con su ayuda:
+2. **Mira qué hacen los demás y anuncia tu cambio** (decisión del equipo de 2026-11-27). Las ramas se quedan en cada
+   ordenador hasta su pull request, así que el trabajo en curso solo se ve en los issues con la etiqueta
+   `in progress` y en los pull requests abiertos (`gh issue list --label "in progress"`, `gh pr list --state open`).
+   Si alguno toca los mismos ficheros o la misma función, ponte de acuerdo con su autor antes de empezar. Después abre
+   un issue con la etiqueta `in progress`, asignado a ti, con lo que hará el cambio y lo que tocará; su pull request
+   lo cierra (`Closes #<n>`). Una versión (su rama `release-*` es el aviso) y la documentación sola no lo necesitan.
+3. **El cambio en todas las herramientas que tienen esa función**, con su ayuda:
    - una variable nueva va con sus referencias con DOI (de la fórmula y de los datos de Earth Engine, con su línea de
      créditos), con su unidad en UDUNITS y en la ayuda del servidor MCP, del asistente, de QGIS y de R;
    - una opción nueva llega a la línea de comandos, al servidor MCP, al asistente, a QGIS, a R, a la app de Earth
      Engine y al visor, o se explica en el pull request por qué no.
-3. **Pruebas** que cubren el cambio, y las pruebas sin conexión pasan (ver [Pruebas](#pruebas)). Si cambió el
+4. **Pruebas** que cubren el cambio, y las pruebas sin conexión pasan (ver [Pruebas](#pruebas)). Si cambió el
    roxygen de R, la ayuda se regenera con roxygen2. Si cambió el catálogo, la app de Earth Engine se rehace con
    `gee/build.py`; la prueba `test_app_has_the_catalog` avisa si no.
-4. **La wiki**, en las páginas en español y en inglés, en una rama de la wiki con el mismo nombre. Si cambian sus
+5. **La wiki**, en las páginas en español y en inglés, en una rama de la wiki con el mismo nombre. Si cambian sus
    secciones o sus páginas, la barra lateral (con todas las secciones) se rehace con `python scripts/sidebar.py`.
-5. **El registro de cambios** (*changelog*), al final del `README.md`: lo que notan los usuarios va, en inglés, bajo
+6. **El registro de cambios** (*changelog*), al final del `README.md`: lo que notan los usuarios va, en inglés, bajo
    `### Unreleased`, una línea por cambio con las herramientas a las que llega:
    `- **QGIS plugin, Earth Engine app**: <lo que reciben los usuarios>.`, o
    `- **Assistant** (fix): <el error que ya no ocurre>.` para un error corregido. La versión siguiente le pone su
    título. `.github/changelog.py` tiene el formato y los nombres de las herramientas; `tests/test_changelog.py` lo
    comprueba.
-6. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
+7. Justo antes del pull request, **`main` se fusiona en la rama** (`git merge origin/main`, sin rebase) y se pasan las
    pruebas otra vez: un merge sin conflictos de texto puede romper lo que `main` añadió entretanto.
-7. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
-   comprobado. Lo fusiona quien lo abrió cuando está listo (`gh pr merge <n> --merge --delete-branch`); a `main` no
-   se sube nada directamente. Justo después, la rama de la wiki se fusiona en su `master` y se sube.
-8. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
+8. **Un pull request a `main`**, con la lista de la plantilla (`.github/PULL_REQUEST_TEMPLATE.md`) y lo que no se ha
+   comprobado. En cada pull request GitHub pasa las pruebas sin conexión y el comprobador de la rama (el flujo
+   **Tests**, `.github/workflows/tests.yml`) sobre la fusión de la rama con `main`, en un entorno limpio; `main` solo
+   admite pull requests con ese flujo en verde. Lo fusiona quien lo abrió cuando está listo y en verde
+   (`gh pr checks <n> --watch` y luego `gh pr merge <n> --merge --delete-branch`); a `main` no se sube nada
+   directamente. Justo después, la rama de la wiki se fusiona en su `master` y se sube.
+9. **Las ramas fusionadas se borran siempre.** El flujo `.github/workflows/delete-merged-branch.yml` borra la rama
    de GitHub al fusionar su pull request. En local se borran con `git branch -d <rama>` (no borra una rama sin
    fusionar), igual que la de la wiki. Con `git config fetch.prune true`, `git fetch` olvida las ramas borradas en
    GitHub.
@@ -49,6 +58,9 @@ python .claude/skills/monitoreo-change/scripts/check_change.py --tests
 
 El comprobador mira:
 - que se trabaja en una rama y que se fusiona con `origin/main` sin conflictos;
+- que `main` no ha cambiado el skill ni `CLAUDE.md` desde que empezó la rama (Claude los lee de la rama, así que una
+  rama atrasada seguiría las reglas antiguas hasta fusionar `main`);
+- en una versión: que su etiqueta es nueva y posterior a la última, y que no hay otra versión en curso;
 - las referencias, los datos y las unidades UDUNITS de cada variable;
 - que la app de Earth Engine, la wiki (con `--wiki`) y la ayuda de las herramientas conocen las variables nuevas;
 - la ayuda de R, `.zenodo.json` y las versiones;
@@ -56,11 +68,14 @@ El comprobador mira:
   lo que reciben los usuarios, que tenga sus líneas.
 
 Claude pide permiso antes de subir una rama, de abrir o fusionar un pull request, de actualizar la app de Earth Engine
-en el Code Editor o de desplegar el intermediario de la cuenta compartida. Tras cada fusión sube la wiki y, si
+en el Code Editor o de desplegar el intermediario de la cuenta compartida; el issue que anuncia un cambio lo abre sin
+preguntar. Tras cada fusión sube la wiki y, si
 cambia lo que reciben los usuarios, publica una versión, sin volver a preguntar; la documentación que le pidas sin
 código la sube al terminarla (decisiones del equipo de 2026-11-09).
 Antes de calcular en Earth Engine, dice con qué proyecto lo hará. Para mejorar el skill, cámbialo en un pull request
-como cualquier otro cambio; `evals/` tiene sus casos de prueba.
+como cualquier otro cambio; `evals/` tiene sus casos de prueba. Cada uno tiene su propio Claude, y la memoria de uno
+no la ven los demás: las decisiones del equipo van al skill o a `CLAUDE.md`, en un pull request, nunca solo a la
+memoria de un Claude.
 
 ## Idiomas de los textos
 
@@ -308,6 +323,10 @@ PYTHONPATH=src python -m pytest tests -q -m "not ee"   # sin Earth Engine ni red
 EE_PROJECT=mi-proyecto pytest -m ee                  # con Earth Engine (la app de gee, con npm install en gee)
 ```
 
+GitHub pasa las pruebas sin conexión en cada pull request y en cada subida a `main` (flujo **Tests**,
+`.github/workflows/tests.yml`), con los paquetes de `environment.yml` de conda-forge y sin la wiki: allí se saltan las
+pruebas que necesitan su clon.
+
 Las pruebas usan el código de `src/` del clon aunque el entorno tenga instalada la versión de GitHub. Si hay paquetes
 instalados con `pip install --user`, añade `PYTHONNOUSERSITE=1` (ver [Problemas frecuentes](Problemas-frecuentes)).
 
@@ -447,6 +466,14 @@ hay en `src/`, `qgis/`, `r/` o `gee/`, o el catálogo; decisión del equipo de 2
 llega a sus usuarios con una versión. Los cambios de documentación, pruebas o flujos esperan a la siguiente, y una
 pila de pull requests fusionados juntos lleva una sola versión, tras el último:
 
+**Una versión a la vez** (decisión del equipo de 2026-11-27): dos versiones empezadas a la vez tomarían los mismos
+números, la misma rama y la misma etiqueta. Antes de empezar una, comprueba que no hay otra en curso
+(`gh pr list --state open --search "head:release-"`, `git ls-remote --heads origin 'release-*'`) y toma los números de
+la última etiqueta de GitHub (`git ls-remote --tags origin 'v*'`). Si hay una en curso, espera a su fusión; un pull
+request fusionado antes de que esa versión fusione `main` entra en ella. Sube la rama de la versión y abre su pull
+request en cuanto tengas su commit: así la ven los demás. El comprobador falla si la etiqueta ya existe, si no es
+posterior a la última o si hay otra rama `release-*` en GitHub.
+
 1. Una rama `release-<versión del complemento>` desde `origin/main` al día, con un solo commit que sube un paso de
    parche las dos versiones: la del complemento, `version=` en `qgis/monitoreo_qgis/metadata.txt`, y la del paquete,
    en `pyproject.toml`, `src/monitoreo/__init__.py` y `r/monitoreo/DESCRIPTION` (las tres iguales; ver
@@ -464,8 +491,9 @@ pila de pull requests fusionados juntos lleva una sola versión, tras el último
    release en GitHub), `python qgis/build_plugin.py` (con `bandit` y
    `detect-secrets` instalados hace el mismo análisis de seguridad que plugins.qgis.org) y que `metadata.txt` no tenga
    ningún `%`.
-3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y fusiónalo cuando esté listo.
-   Nada se sube directamente a `main`.
+3. Abre el pull request de la release contra `main`, como cualquier otro cambio, y fusiónalo cuando esté listo y el
+   flujo **Tests** esté en verde. Si `main` ha avanzado entretanto, fusiónalo antes en la rama y revisa otra vez las
+   líneas del registro de cambios. Nada se sube directamente a `main`.
 4. Tras la fusión, crea en el commit de la fusión una etiqueta anotada con la versión del complemento y súbela:
    `git tag -a v0.3.16 -m "MonitorEO 0.3.16"` y `git push origin v0.3.16`. El flujo crea la release. Claude la
    etiqueta siempre así. También vale publicarla en GitHub (*Releases > Draft a new release*, etiqueta nueva sobre ese
@@ -546,6 +574,9 @@ su `registrationState`: no se calcula nada), y solo se dan los registrados. Prue
 
 - **Desplegar o actualizar**: `broker/deploy.sh ee-ugr-default-project` con `gcloud` iniciado con una cuenta
   propietaria del proyecto (everest@go.ugr.es). Se puede repetir: crea lo que falta y despliega una revisión nueva.
+  Solo desde `main` tal como lo tiene GitHub, tras la fusión de su pull request (`git switch main && git pull`), sin
+  nada sin confirmar en `broker/`: el intermediario es uno para todos, y una rama atrasada quitaría lo que han añadido
+  los demás. `deploy.sh` se niega si no; `ALLOW_ANY=1` se salta esa comprobación, solo para un proyecto de prueba.
 - **Pararla al momento** (los tokens ya dados dejan de valer):
   `gcloud iam service-accounts disable monitoreo-public@ee-ugr-default-project.iam.gserviceaccount.com --project ee-ugr-default-project`,
   y `enable` para volver a abrirla.
