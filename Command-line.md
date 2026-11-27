@@ -230,6 +230,18 @@ monitoreo series NDVI --sensor Modis --region '{"country": "ESP"}' --start 2015-
   --step annual --where '[{"variable": "BIOME", "sensor": "RESOLVE", "classes": [12]}]'
 ```
 
+### How many images a period has
+
+`monitoreo count` gives, for each year (`--step annual`, the default), month or 16 days, the images over the region,
+the valid observations per pixel after the pixel filters and the fraction of the region with data (see
+[Concepts](Concepts#per-pixel-filters)), to choose the period of a series or a trend. The months of Landsat 5 in the
+valley of Ordesa in the 1990s:
+
+```bash
+monitoreo count NDVI --sensor Landsat --region '{"bbox": [-0.10, 42.64, -0.03, 42.68]}' --start 1990-01-01 \
+  --end 1999-12-31 --step monthly --csv landsat5_months.csv
+```
+
 ## Map as GeoTIFF
 
 The median of the Sentinel-2 NDVI of summer 2023 in a circle of 1.5 km radius in Sierra Nevada, at the resolution of
@@ -503,6 +515,16 @@ monitoreo burn --region '{"wdpa_id": 389013}' --start 2023-05-15 --end 2023-08-1
     --other-start 2023-09-15 --other-end 2023-11-30 --perimeter perimeter.gpkg --min-ha 2
 monitoreo series NDVI --sensor Sentinel-2 --region '{"file": "perimeter.gpkg", "name_field": "region"}' \
     --start 2023-09-01 --end 2025-08-31
+```
+
+Over a large region, `--largest` or `--seed LON LAT` (a point in the fire) keep in the perimeter only the patch of
+the fire, and `--offset-region` subtracts from the dNBR the median dNBR of unburned land near the fire, before the
+classes, the RBR and the RdNBR (see [Concepts](Concepts#offset-of-the-dnbr)):
+
+```bash
+monitoreo burn --sensor Landsat --region '{"bbox": [-3.60, 36.88, -3.36, 37.06]}' --start 2005-06-01 \
+    --end 2005-09-15 --other-start 2005-10-01 --other-end 2005-11-30 --perimeter lanjaron.gpkg \
+    --seed -3.486 36.977 --offset-region '{"file": "ring.geojson"}'
 ```
 
 ## Other Earth Engine data, by its ID

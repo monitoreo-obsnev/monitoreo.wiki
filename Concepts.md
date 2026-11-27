@@ -1784,6 +1784,13 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   check box of 50 %. The pixels of the region are those that the conditions of **where** and the land cover mask
   keep: pixels that never have a value (a lake with the water filter) lower the coverage of every step, so leave them
   out with a condition, or lower the fraction. A condition of where on Landsat in 2012-2013 needs its own `landsat7`.
+- **How many images a period has** (`image_count` in Python and the MCP server, `monitoreo count` in the command line,
+  `mo_image_count()` in R; the assistant asks for it by itself): for each year, month or 16 days of a period, the
+  **images** of the step over the region (`n_images`), the **valid observations per pixel** after the pixel filters
+  (`observations`: the images with a value on each pixel, averaged over the pixels with at least one) and the
+  **coverage** (the fraction of the region with at least one). Use it before a series or a trend when the data may be
+  few (the summers of Landsat 5 in the 1990s, cloudy winters, a short season) to choose the period, the step and the
+  season. In QGIS and the Earth Engine app, the time series with the metric **count** gives the observations.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
   keep only their own mask.
@@ -2245,11 +2252,28 @@ RdNBR = dNBR / √|NBR before|, with |NBR before| of at least 0.001
 - **The period after, one year after the fire, in the same time of the year as the one before** (the extended
   assessment with which the classes were calibrated): for the August 2023 fire of Teide, before from 15-5-2023 to
   14-8-2023 and after from 15-5-2024 to 14-8-2024.
-- As the dNBR and the RBR of MonitorEO, it is **without the offset** of the article (the mean dNBR of an unburned
-  area outside the fire) and **on the scale of the dNBR**: the article multiplies the NBR by 1000 (an RdNBR of 0.641
-  here is 641 there).
+- As the dNBR and the RBR of MonitorEO, it is **without the offset** of the article (the dNBR of an unburned area
+  outside the fire) unless an [offset region](#offset-of-the-dnbr) gives it, and **on the scale of the dNBR**: the
+  article multiplies the NBR by 1000 (an RdNBR of 0.641 here is 641 there).
 - With **MODIS** (500 m), the classes are **approximate**: the pixels mix burned and unburned land, their RdNBR is
   less extreme and small fires are missed.
+
+### Offset of the dNBR
+
+Between the period before and the period after a fire the land changes also where it did not burn: the pastures and
+the heath dry out in summer, a drought lowers the NBR, the phenology moves on. That change counts as dNBR, and over
+pastures or heath it can pass the threshold of low severity. With an **offset region** (`offset_region` in Python, R
+and the MCP server, `--offset-region` in the command line, **Offset region** in the QGIS plugin, a layer of polygons,
+and in the Earth Engine app), a region of **unburned land near the fire, of the same vegetation** (e.g. a ring around
+it without the fire), the median dNBR of its pixels is subtracted from the dNBR **before its classes, the RBR and the
+RdNBR**, as the offset of [Miller and Thode (2007)](https://doi.org/10.1016/j.rse.2006.12.006) and
+[Parks et al. (2014)](https://doi.org/10.3390/rs6031827):
+
+dNBR − offset · (dNBR − offset) / (NBR before + 1.001) · (dNBR − offset) / √|NBR before|
+
+The answer gives the offset (`offset`), and the band `dnbr` of the GeoTIFF is the dNBR without it. Over the fire of
+Lanjarón of September 2005 (Landsat 5), a ring of unburned land around it gives an offset of 0.027; the RdNBR of that
+ring has then a median of about 0.
 
 ### Perimeter of the burned area
 
@@ -2272,6 +2296,13 @@ Python and R, `--perimeter` in the command line, `perimeter: true` in the MCP se
   of the pixels), `patches` (its patches), `index`, `burned_min`, `min_ha`, `sensor`, `before` and `after`; and, in
   the answer, `perimeter`, `perimeter_ha` and `perimeter_patches`. Its README explains each field, with its unit in
   UDUNITS.
+- **Only the fire** (`seed` or `largest`; `--seed LON LAT` or `--largest`; **Keep** in the QGIS plugin and the
+  Earth Engine app): over a large region (a park, a municipality) other patches pass the threshold too: other fires,
+  harvests, pastures that dried. With a point in the fire (`seed=[lon, lat]`) the perimeter keeps only the patch that
+  contains it (or the nearest to it); with `largest`, only the largest one; the answer says which
+  (`perimeter_kept`). The hectares of the classes are still those of the whole region: give the perimeter as the
+  region of another burn severity for those of the fire alone. Over a box of 24 × 20 km around the fire of Lanjarón
+  of 2005, the perimeter has 480 patches; the largest, the fire, 3,957 ha with Landsat 5 (3,381 ha official).
 - **As a region**: `{'file': 'perimeter.gpkg', 'name_field': 'region'}` in Python, the command line and the MCP
   server; `mo_sf(sf::read_sf("perimeter.gpkg"), "region")` in R; the layer of the perimeter in **Region** > **Layer**
   in QGIS; **Use as the region** in the app; and, in the assistant, the study area `burned_area_<n>` that it makes by

@@ -363,10 +363,11 @@ to the same commit: a mirror, which keeps every version if the repository of the
 forward, so no push drops a version of it).
 
 **Why the app is split.** Earth Engine refuses any file of a repository bigger than 512 KiB (524,288 bytes; the size
-of the push does not matter), and the app in a single script (`monitoreo_app.js`) is about 740 KB. So in the
-repository the app is the script `app` (`core.js` and `ui.js`, about 280 KB) and the modules `catalog_1`,
-`catalog_2`... with the catalog (its keys packed into modules of at most 500,000 bytes), which `app` loads with
-`require('users/monitoreo-obsnev/monitoreo:catalog_1')`; Earth Engine bundles them when it publishes the app. They are
+of the push does not matter), and the app in a single script (`monitoreo_app.js`) is about 1 MB. So in the
+repository the app is the script `app` (`ui.js`, about 270 KB), the module `core` (`core.js`, about 250 KB) and the
+modules `catalog_1`, `catalog_2`... with the catalog (its keys packed into modules of at most 516,096 bytes): `app`
+loads `core` with `require('users/monitoreo-obsnev/monitoreo:core')`, and `core` loads the modules of the catalog
+the same way; Earth Engine bundles them when it publishes the app. They are
 in ASCII, with the accents as `\u` escapes, like `monitoreo_app.js`. `python gee/build.py --modules DIR` writes them
 into a folder, without Earth Engine.
 

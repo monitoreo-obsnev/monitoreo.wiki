@@ -374,10 +374,11 @@ Earth Engine, `users/monitoreo-obsnev/monitoreo` (cuenta everest@go.ugr.es, usua
 `master` solo avanza, así que ningún push le quita una versión).
 
 **Por qué la app va dividida.** Earth Engine rechaza cualquier archivo de un repositorio de más de 512 KiB (524.288
-bytes; el tamaño del push no importa), y la app en un solo script (`monitoreo_app.js`) ocupa unos 740 KB. Por eso en
-el repositorio la app es el script `app` (`core.js` y `ui.js`, unos 280 KB) y los módulos `catalog_1`,
-`catalog_2`... con el catálogo (sus claves repartidas en módulos de 500.000 bytes como mucho), que `app` carga con
-`require('users/monitoreo-obsnev/monitoreo:catalog_1')`; Earth Engine los empaqueta al publicar la app. Están en
+bytes; el tamaño del push no importa), y la app en un solo script (`monitoreo_app.js`) ocupa cerca de 1 MB. Por eso
+en el repositorio la app es el script `app` (`ui.js`, unos 270 KB), el módulo `core` (`core.js`, unos 250 KB) y los
+módulos `catalog_1`, `catalog_2`... con el catálogo (sus claves repartidas en módulos de 516.096 bytes como mucho):
+`app` carga `core` con `require('users/monitoreo-obsnev/monitoreo:core')`, y `core` carga los módulos del catálogo
+del mismo modo; Earth Engine los empaqueta al publicar la app. Están en
 ASCII, con los acentos como escapes `\u`, igual que `monitoreo_app.js`. `python gee/build.py --modules CARPETA` los
 escribe en una carpeta, sin Earth Engine.
 
