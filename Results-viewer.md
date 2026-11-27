@@ -19,7 +19,7 @@ any purpose, also commercial, giving credit to the source.
 
 **The catalog** (`index.html`) has one card per report, with its image, the area, the question, the short answer, the
 variables, the years of the data, the types of analysis and its tags (e.g. the project, PRESINMED). It can be filtered
-by park or area, variable, type of analysis, year of the data and tag (**Tag**, only if some report has tags), and
+by area, variable, type of analysis, year of the data and tag (**Tag**, only if some report has tags), and
 searched by text. The filters stay in the address of the page, which can be sent: `?tag=PRESINMED` are the reports of
 PRESINMED. The image of the card of a report whose maps open over the orthophoto (`basemap: pnoa`) is its first map over
 the PNOA orthophoto.
@@ -28,9 +28,10 @@ the PNOA orthophoto.
 
 **Each report** (`report.html?id=...`) shows:
 
+- Its question and, right below it, the short answer.
 - The area (with its link to the WDPA), its surface, the variables, the periods, the analyses, the date, the authorship
   the series it belongs to and its tags (each one leads to the catalog with the reports of that tag).
-- The short answer and the result.
+- The result.
 - **One map per GeoTIFF**, over “Map (OpenStreetMap)” or “PNOA orthophoto (Spain)” (or “No base map”): the one chosen by
   whoever published it (`basemap`; otherwise OpenStreetMap), which can be changed in **Base map**. It opens with the
   whole map or, if the report says so (`view`), on a part of it (e.g. where its small patches are seen); the button

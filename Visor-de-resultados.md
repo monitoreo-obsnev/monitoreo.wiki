@@ -19,7 +19,7 @@ para cualquier fin, también comercial, citando la fuente.
 
 **El catálogo** (`index.html`) tiene una tarjeta por informe, con su imagen, la zona, la pregunta, la respuesta
 breve, las variables, los años de los datos, los tipos de análisis y sus etiquetas (*tags*, p. ej. el proyecto,
-PRESINMED). Se filtra por parque o zona, variable, tipo de análisis, año de los datos y etiqueta (**Tag**, solo si
+PRESINMED). Se filtra por zona, variable, tipo de análisis, año de los datos y etiqueta (**Tag**, solo si
 algún informe tiene etiquetas), y se busca por texto. Los filtros quedan en la dirección de la página, que se puede
 enviar: `?tag=PRESINMED` son los informes de PRESINMED. La imagen de la tarjeta de un informe cuyos mapas se abren
 sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA.
@@ -28,9 +28,10 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
 
 **Cada informe** (`report.html?id=...`) muestra:
 
+- Su pregunta y, justo debajo, la respuesta breve.
 - La zona (con su enlace a la WDPA), su superficie, las variables, los periodos, los análisis, la fecha, la autoría y
   la serie a la que pertenece y sus etiquetas (cada una lleva al catálogo con los informes de esa etiqueta).
-- La respuesta breve y el resultado.
+- El resultado.
 - **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»): el que
   eligió quien lo publicó (`basemap`; si no, OpenStreetMap), y se puede cambiar en **Base map**. Se abre con el
   mapa entero o, si el informe lo dice (`view`), en una parte de él (p. ej. donde se ven sus manchas pequeñas); el
