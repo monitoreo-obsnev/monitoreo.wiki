@@ -28,16 +28,33 @@ With the cable and USB debugging on, it can also be installed from the computer:
 
 ### iPhone
 
-The app is not in the App Store. The `.ipa` has no signature, and is signed with your Apple ID when you install it.
-From Windows, without a Mac:
+**For now, the iPhone version is installed only from a computer, with [Sideloadly](https://sideloadly.io) or
+[AltStore](https://altstore.io), and it is for testing.** It is not in the App Store nor in TestFlight. The `.ipa` has
+no signature: those tools sign it with your Apple ID when they install it. Opening the `.ipa` on the iPhone itself does
+not install it.
 
-1. Install iTunes (from apple.com, not from the Microsoft Store) and [Sideloadly](https://sideloadly.io).
+With Sideloadly, from Windows or a Mac:
+
+1. On Windows, install iTunes (from apple.com, not from the Microsoft Store). Then install [Sideloadly](https://sideloadly.io).
 2. Connect the iPhone by cable, drag the `.ipa` onto Sideloadly, type your Apple ID and press **Start**.
 3. On the iPhone, go to **Settings › General › VPN & Device Management** and trust your Apple ID.
 4. In **Settings › Privacy & Security**, turn on **Developer Mode** and restart the phone.
 
-With a free Apple ID the app expires after 7 days: install it again the same way, and the data are kept. With an Apple
-developer account it lasts a year.
+With AltStore the steps are similar. Install AltServer on the computer and AltStore on the iPhone, then open the `.ipa`
+from AltStore. AltStore renews the signature by itself, over Wi-Fi, while the computer is on with AltServer.
+
+What to know:
+
+- **It expires after 7 days.** With a free Apple ID the signature lasts 7 days, and then the app does not open.
+  Install it again the same way (or let AltStore renew it): the points and the results are kept.
+- **At most 3 apps.** A free Apple ID has at most 3 apps installed this way at the same time.
+- **A secondary Apple ID.** Sideloadly and AltStore are not made by Apple, and you give them your Apple ID: better use
+  a secondary one, not your main one.
+- **With a Mac and Xcode** it can also be installed from the code (`campo/ios`, see
+  [Development](Development#field-app)), with the same expiry of 7 days.
+
+For it to last a year, or to install it without a computer (TestFlight or the App Store), an Apple developer account
+(Apple Developer Program) is needed, which MonitorEO does not have yet.
 
 ### Update
 
@@ -49,7 +66,7 @@ for a new version** checks at once. The notice says how to install it:
   kept;
 - if it is signed with a test key, first export the points (**Points → Export**), uninstall the app and import the
   points afterwards; the saved results are lost;
-- on the iPhone, install it with Sideloadly as the first time, and the data are kept.
+- on the iPhone, install it with Sideloadly or AltStore as the first time, and the data are kept.
 
 ## Earth Engine account
 

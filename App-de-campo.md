@@ -28,16 +28,32 @@ Con el cable y la depuración USB activada también se puede instalar desde el o
 
 ### iPhone
 
-La app no está en la App Store. El `.ipa` no lleva firma y se firma con tu Apple ID al instalarlo. Desde Windows, sin
-Mac:
+**De momento, la versión para iPhone solo se instala desde un ordenador, con [Sideloadly](https://sideloadly.io) o
+[AltStore](https://altstore.io), y sirve para pruebas.** No está en la App Store ni en TestFlight. El `.ipa` no lleva
+firma: esas herramientas lo firman con tu Apple ID al instalarlo. Abrir el `.ipa` en el propio iPhone no lo instala.
 
-1. Instala iTunes (de apple.com, no de la Microsoft Store) y [Sideloadly](https://sideloadly.io).
+Con Sideloadly, desde Windows o Mac:
+
+1. En Windows, instala iTunes (de apple.com, no de la Microsoft Store). Después instala [Sideloadly](https://sideloadly.io).
 2. Conecta el iPhone por cable, arrastra el `.ipa` a Sideloadly, escribe tu Apple ID y pulsa **Start**.
 3. En el iPhone, ve a **Ajustes › General › VPN y gestión de dispositivos** y confía en tu Apple ID.
 4. En **Ajustes › Privacidad y seguridad**, activa el **Modo de desarrollador** y reinicia el teléfono.
 
-Con un Apple ID gratuito la app caduca a los 7 días: se reinstala igual y los datos se conservan. Con una cuenta de
-desarrollador de Apple dura un año.
+Con AltStore los pasos son parecidos. Instala AltServer en el ordenador y AltStore en el iPhone, y abre el `.ipa` desde
+AltStore. AltStore renueva la firma solo, por Wi-Fi, si el ordenador está encendido con AltServer.
+
+Lo que hay que saber:
+
+- **Caduca a los 7 días.** Con un Apple ID gratuito, la firma dura 7 días y después la app no abre. Reinstálala igual
+  (o deja que AltStore la renueve): los puntos y los resultados se conservan.
+- **Como mucho 3 apps.** Un Apple ID gratuito tiene como máximo 3 apps instaladas así a la vez.
+- **Un Apple ID secundario.** Sideloadly y AltStore no son de Apple, y les das tu Apple ID: mejor usar uno secundario,
+  no el principal.
+- **Con un Mac y Xcode** también se instala desde el código (`campo/ios`, ver [Desarrollo](Desarrollo#app-de-campo)),
+  con la misma caducidad de 7 días.
+
+Para que dure un año, o para instalarla sin ordenador (TestFlight o App Store), hace falta la cuenta de desarrollador
+de Apple (Apple Developer Program), que MonitorEO aún no tiene.
 
 ### Actualizar
 
@@ -48,7 +64,7 @@ lo comprueba al momento. El aviso dice cómo instalarla:
 - si el APK está firmado con la clave de la app, Android lo instala encima y se conservan los puntos y los resultados;
 - si está firmado con una clave de prueba, antes hay que exportar los puntos (**Puntos → Exportar**), desinstalar la
   app e importar los puntos después; los resultados guardados se pierden;
-- en el iPhone, se instala con Sideloadly como la primera vez y se conservan los datos.
+- en el iPhone, se instala con Sideloadly o AltStore como la primera vez y se conservan los datos.
 
 ## Cuenta de Earth Engine
 
