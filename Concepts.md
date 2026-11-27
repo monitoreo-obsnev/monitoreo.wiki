@@ -1736,6 +1736,8 @@ quality={'scene_clouds': 20}                  # only scenes with less than 20 % 
 quality={'topographic': True}                 # Landsat: topographic correction (see below)
 quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-2 and Landsat, see below)
 quality={'water': 'permanent'}                # the permanent water of the JRC, not that flagged in each image (see below)
+quality={'harmonize': True}                   # Landsat 5 and 7 as Landsat 8 and 9 (see below)
+quality={'landsat7': True}                    # Landsat 7 after 2003 too, with its stripes (see below)
 ```
 
 - Sentinel-2 clouds are removed with [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1759,6 +1761,27 @@ quality={'water': 'permanent'}                # the permanent water of the JRC, 
   observations of 1984 to 2021. The flag of each image takes dark surfaces for water: after the fire of Lanjarón of
   2005, Landsat 5 flagged as water 442 of the 3384 ha burned. The burn severity uses it whenever the water filter is on,
   and the series of a burned area should use it too.
+- **Landsat 5 and 7 harmonized** (`{'harmonize': True}`, off by default): the sensors of Landsat 5 (TM) and 7 (ETM+)
+  see the same surface with other reflectances than that of Landsat 8 and 9 (OLI), whose bands are narrower: its NDVI
+  is higher. In a series from 1985 to 2025 that is a step in 2013 that a trend takes for a change. With `harmonize`,
+  each reflectance band of Landsat 5 and 7 is turned into that of OLI with the ordinary least squares functions of ETM+
+  to OLI of [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024) (OLI = 0.0412 + 0.8462 × NIR of ETM+, for
+  example), before the variable is computed. Only for the variables of Landsat computed from its reflectance (not
+  the LST, the SCF, the SCD, the SMOD or the CF). In the command line, `--harmonize`; in QGIS and the Earth Engine app,
+  the check box **Harmonize Landsat 5 and 7 with Landsat 8 and 9**. The difference between a burned area and its
+  control (both with the same sensors) does not need it; the trend of one area over the change of sensor does.
+- **Landsat 7 after 2003** (`{'landsat7': True}`, off by default): MonitorEO uses Landsat 7 only until 2003-05-31,
+  when the scan line corrector of its sensor failed; after it, each image has stripes without data (about 22 % of the
+  scene). With `landsat7` its images after that day are used too: more images in cloudy places, and images from
+  2012-05-05 to 2013-03-18, between the last of Landsat 5 and the first of Landsat 8, a period that without it has no
+  data (the tools refuse it and say so). In the command line, `--landsat7`; in QGIS and the Earth Engine app, the check
+  box **Also Landsat 7 after 2003**. The stripes lower the valid pixels of each step: use it with the minimum coverage.
+- **Minimum coverage** of the time series, their comparison, the trend table and the export of the series
+  (`min_coverage`, a fraction, e.g. 0.5): a step (a month, a year) whose valid pixels, after the pixel filters, are
+  less than that fraction of the pixels of the region has no value, and the rows (and the CSV) get the coverage of each
+  step. A month with clouds, shadow or snow over most of the region gives the value of the few pixels left, which can
+  be far from that of the region. In the command line, `--min-coverage 0.5`; in QGIS and the Earth Engine app, the
+  check box of 50 %.
 - The MODIS fill values (e.g. 250, cloud, in the snow of MOD10A1) are always removed.
 - The data given by their ID ([Earth Engine data by its ID](#earth-engine-data-by-its-id)) have no pixel filters: they
   keep only their own mask.

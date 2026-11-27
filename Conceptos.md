@@ -1764,6 +1764,8 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
 quality={'topographic': True}                 # Landsat: corrección topográfica (ver abajo)
 quality={'snow_ndsi': 0.4}                    # nieve también por su NDSI (Sentinel-2 y Landsat, ver abajo)
 quality={'water': 'permanent'}                # el agua permanente del JRC, no la marcada en cada imagen (ver abajo)
+quality={'harmonize': True}                   # Landsat 5 y 7 como Landsat 8 y 9 (ver abajo)
+quality={'landsat7': True}                    # también Landsat 7 después de 2003, con sus franjas (ver abajo)
 ```
 
 - Las nubes de Sentinel-2 se quitan con [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED)
@@ -1787,6 +1789,29 @@ quality={'water': 'permanent'}                # el agua permanente del JRC, no l
   las observaciones de 1984 a 2021. La marca de cada imagen confunde las superficies oscuras con agua: tras el incendio
   de Lanjarón de 2005, Landsat 5 marcó como agua 442 de las 3384 ha quemadas. La severidad de incendios la usa siempre
   que el filtro de agua está activado, y conviene usarla en las series de un área quemada.
+- **Landsat 5 y 7 armonizados** (`{'harmonize': True}`, desactivado por defecto): los sensores de Landsat 5 (TM) y 7
+  (ETM+) ven la misma superficie con otras reflectancias que el de Landsat 8 y 9 (OLI), de bandas más estrechas: su
+  NDVI es más alto. En una serie de 1985 a 2025 eso es un salto en 2013 que una tendencia toma por un cambio. Con
+  `harmonize`, cada banda de reflectancia de Landsat 5 y 7 se convierte en la de OLI con las funciones de mínimos
+  cuadrados ordinarios de ETM+ a OLI de [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024) (por ejemplo,
+  OLI = 0,0412 + 0,8462 × NIR de ETM+), antes de calcular la variable. Solo para las variables de Landsat que se
+  calculan con su reflectancia (no la LST, la SCF, el SCD, el SMOD ni la CF). En la línea de órdenes, `--harmonize`; en
+  QGIS y en la app de Earth Engine, la casilla **Harmonize Landsat 5 and 7 with Landsat 8 and 9**. La diferencia entre
+  un área quemada y su control (las dos con los mismos sensores) no la necesita; la tendencia de un área a lo largo del
+  cambio de sensor, sí.
+- **Landsat 7 después de 2003** (`{'landsat7': True}`, desactivado por defecto): MonitorEO usa Landsat 7 solo hasta el
+  2003-05-31, cuando falló el corrector de líneas de barrido de su sensor; desde entonces cada imagen tiene franjas sin
+  datos (en torno al 22 % de la escena). Con `landsat7` se usan también sus imágenes posteriores: más imágenes en
+  lugares nubosos, e imágenes del 2012-05-05 al 2013-03-18, entre la última de Landsat 5 y la primera de Landsat 8, un
+  periodo que sin ella no tiene datos (las herramientas lo rechazan y lo dicen). En la línea de órdenes, `--landsat7`;
+  en QGIS y en la app de Earth Engine, la casilla **Also Landsat 7 after 2003**. Las franjas bajan los píxeles válidos
+  de cada paso: úsala con la cobertura mínima.
+- **Cobertura mínima** de las series temporales, su comparación, la tabla de tendencias y la exportación de las series
+  (`min_coverage`, una fracción, p. ej. 0,5): un paso (un mes, un año) cuyos píxeles válidos, tras los filtros, son
+  menos que esa fracción de los píxeles de la región se queda sin valor, y las filas (y el CSV) dan la cobertura de
+  cada paso. Un mes con nubes, sombra o nieve en casi toda la región da el valor de los pocos píxeles que quedan, que
+  puede estar lejos del de la región. En la línea de órdenes, `--min-coverage 0.5`; en QGIS y en la app de Earth
+  Engine, la casilla del 50 %.
 - Los valores de relleno de MODIS (p. ej. 250, nube, en la nieve de MOD10A1) se quitan siempre.
 - Los datos que se dan por su ID ([Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)) no tienen
   filtros por píxel: conservan solo su propia máscara.
