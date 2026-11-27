@@ -18,18 +18,24 @@ para cualquier fin, también comercial, citando la fuente.
 ## Qué ve quien lo visita
 
 **El catálogo** (`index.html`) tiene una tarjeta por informe, con su imagen, la zona, la pregunta, la respuesta
-breve, las variables, los años de los datos y los tipos de análisis. Se filtra por parque o zona, variable, tipo de
-análisis y año de los datos, y se busca por texto. Los filtros quedan en la dirección de la página, que se puede
-enviar.
+breve, las variables, los años de los datos, los tipos de análisis y sus etiquetas (*tags*, p. ej. el proyecto,
+PRESINMED). Se filtra por zona, variable, tipo de análisis, año de los datos y etiqueta (**Tag**, solo si
+algún informe tiene etiquetas), y se busca por texto. Los filtros quedan en la dirección de la página, que se puede
+enviar: `?tag=PRESINMED` son los informes de PRESINMED. La imagen de la tarjeta de un informe cuyos mapas se abren
+sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA.
 
 <p align="center"><img src="images/visor_catalogo.jpg" width="760" alt="Catálogo del visor de resultados con los informes de siete parques nacionales y los filtros por parque, variable, análisis y año"></p>
 
 **Cada informe** (`report.html?id=...`) muestra:
 
+- Su pregunta y, justo debajo, la respuesta breve.
 - La zona (con su enlace a la WDPA), su superficie, las variables, los periodos, los análisis, la fecha, la autoría y
-  la serie a la que pertenece.
-- La respuesta breve y el resultado.
-- **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»), con su
+  la serie a la que pertenece y sus etiquetas (cada una lleva al catálogo con los informes de esa etiqueta).
+- El resultado.
+- **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»): el que
+  eligió quien lo publicó (`basemap`; si no, OpenStreetMap), y se puede cambiar en **Base map**. Se abre con el
+  mapa entero o, si el informe lo dice (`view`), en una parte de él (p. ej. donde se ven sus manchas pequeñas); el
+  botón **⤢** enseña el mapa entero. Con su
   **Opacity**: se elige la capa del GeoTIFF en **Layer** (p. ej. la pendiente, el p-valor o los años con datos de una
   tendencia), y en las tendencias, los píxeles sin tendencia significativa se pueden ver en gris («Gray where the trend
   is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del GeoTIFF
@@ -43,7 +49,7 @@ enviar.
   dice cómo (*Colours: stretched between the percentiles 1 and 99 of ...*; ver
   [Conceptos](Conceptos#colores-de-los-mapas)).
 - **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
-  su %; de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
+  su %, y una leyenda con el color de cada clase (y la de la severidad de un incendio, la de sus clases); de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
   «Sierra Nevada (2)»); para los cambios de un mapa de usos del suelo, su diagrama de Sankey (el de la primera región,
   con su tabla) y la tabla de los pares de clases. Las clases de una capa categórica llevan sus propios colores, y la
   tabla de las ecorregiones, la columna **Biome** (el bioma de cada una).
@@ -66,7 +72,9 @@ enviar.
 - **Un gráfico con una línea por año** para una serie temporal publicada con `doy: true` (`time_series` con `doy`): el
   valor a lo largo de los días del año, de enero a diciembre, una línea por año natural desde el más antiguo (claro)
   hasta el más reciente (oscuro, más gruesa), con un selector de la región cuando hay varias (ver
-  [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)), y el eje y de su `ylim` si se dio.
+  [Conceptos](Conceptos#una-línea-por-año-sobre-los-días-del-año)), y el eje y de su `ylim` si se dio. Con muchos
+  años, en **Years** se marcan los que se ven (con **All** y **None**, todos o ninguno), y cada año conserva su
+  color.
 - **Un gráfico del perfil estacional** para una serie temporal publicada con `doy: true` e `interannual` u
   `other_variable` (el tipo de análisis Seasonal profile): una línea por variable sobre los días del año, la primera en
   el eje izquierdo y la otra en el eje derecho, cada eje con su propia escala y su título con su unidad (el `ylim` y el
@@ -127,6 +135,8 @@ region: {name: Teide, full_name: Parque Nacional del Teide, area_km2: 188}
 authors: [Observatorio de Cambio Global de Sierra Nevada (OBSNEV), Universidad de Granada]
 published: 2026-10-29                   # por defecto, hoy
 collection: Red de Parques Nacionales, octubre de 2026
+tags: [Red de Parques Nacionales]       # etiquetas cortas, p. ej. el proyecto: el catálogo filtra por ellas
+basemap: pnoa                           # mapa base de sus mapas: osm (por defecto), pnoa (ortofoto) o none
 files: mcp_out                          # dónde buscar por su nombre los ficheros de los resultados
 results:
   - answer: data/te_burn.json           # la respuesta de una herramienta MCP guardada con su llamada
@@ -146,9 +156,30 @@ Cada resultado puede ser:
 | `file: ruta/del/fichero.tif` | un fichero que escribió el servidor MCP: su llamada se busca en su registro `calls.jsonl` |
 
 y llevar `title`, `caption`, `palette` (los colores de la capa principal de un mapa, p. ej. `[8c510a, f2efe6, 01665e]`),
-`band` (la capa que se ve primero), `significance: false` (sin gris en las tendencias), `chart_title` y
-`chart_caption` (los del gráfico, o de la tabla del RBR, de `burn_severity`). Del informe se pueden dar también `question`, `keywords`,
-`license` y `thumbnail` (la imagen del catálogo; por defecto, el primer mapa).
+`band` (la capa que se ve primero), `significance: false` (sin gris en las tendencias), `basemap` (el mapa base de
+ese mapa, si no es el del informe), `view` (dónde se abre el mapa, `[oeste, sur, este, norte]` en grados; también es
+la parte del mapa de la imagen del catálogo), `class_labels` (los nombres de las clases de una superficie por clase, en
+su orden, p. ej. `[Seco, Intermedio, Húmedo]` en vez de «below 0.05», «0.05 to 0.1», «0.1 or more»; y de un mapa en
+clases), `breaks` (un mapa en las clases de sus valores, como `area_by_class` con `breaks`, p. ej. `[0.05, 0.10]`: sus
+capas, salvo la diferencia de una comparación, con un color por clase, los de `area_by_class` o los de `palette`, uno por
+clase, y al pulsar un píxel su valor y su clase), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
+`burn_severity`). Del informe se pueden dar también `question`, `keywords`, `license` y `thumbnail` (la imagen del
+catálogo; por defecto, el primer mapa).
+
+**Etiquetas y mapa base.** `tags` son etiquetas cortas (hasta 40 caracteres, sin `<` ni `>`), como el proyecto o la
+serie de informes: salen en la tarjeta y en la ficha del informe, y el catálogo filtra por ellas. `basemap` es el mapa
+base con el que se abren sus mapas: `osm` (OpenStreetMap, por defecto), `pnoa` (la ortofoto del PNOA del Instituto
+Geográfico Nacional, solo de España) o `none`. Con `pnoa`, la imagen del catálogo es el mapa sobre la ortofoto (se
+descarga del servicio WMS del IGN al publicar; sin conexión, sin ella) y los créditos del informe citan la ortofoto
+(*PNOA orthophoto CC BY 4.0 scne.es*).
+
+Un resultado puede ser también una tabla hecha a partir de varios (`result: {csv: tabla.csv, unit: '%', ylabel: ...}`,
+sin `tool`), p. ej. el porcentaje de cada clase de nueve `area_by_class`, uno por verano: con las columnas `region`,
+`date` y `value` es una serie temporal, anual si todas sus fechas son el 1 de enero; con `trend: true`, con la recta de
+Sen de sus propios valores (y el p-valor de Mann-Kendall en la leyenda). Con `chart: series_two` y la columna `variable`
+con dos variables (p. ej. el NDVI y el LSWI de cada año), es un gráfico de las dos a lo largo de los años, la primera en
+el eje de la izquierda y la segunda en el de la derecha (sus títulos, `ylabel` y `other_ylabel`). Como no tiene llamada,
+el método del informe debe decir cómo se hizo.
 
 **Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:
 `CC-BY-SA-4.0`, `CC0-1.0` o `{name: ..., url: ..., text: ...}` (el texto sigue a dos puntos: «se pueden...»). El
@@ -202,8 +233,9 @@ monitoreo publish --check --site ~/visor
 La herramienta `publish_report` publica en la carpeta del sitio (`site`, la variable `MONITOREO_SITE` o
 `~/MonitorEO/visor`) los ficheros que acaban de escribir las otras herramientas, con los textos del informe. El
 servidor guarda cada llamada que escribe ficheros en `MONITOREO_OUTPUT/calls.jsonl`, y de ahí saca la llamada de cada
-fichero. Por ejemplo: *"Publica en el visor el mapa y la tabla de la tendencia que acabas de calcular, con el título
-'¿Ha cambiado el verdor de Sierra Nevada?' y un resumen de una frase"*. El informe queda en la carpeta; se hace
+fichero. También admite `tags` y `basemap`. Por ejemplo: *"Publica en el visor el mapa y la tabla de la tendencia
+que acabas de calcular, con el título '¿Ha cambiado el verdor de Sierra Nevada?', un resumen de una frase, la etiqueta
+PRESINMED y la ortofoto de fondo"*. El informe queda en la carpeta; se hace
 público al subirla (paso 4).
 
 ### Desde Python
@@ -238,6 +270,10 @@ puede usar `catalog.json` y `report.json` para leer los resultados desde otro pr
 ## Mantenimiento
 
 - **Retirar un informe**: `monitoreo publish --remove ID --site ~/visor`.
+- **Cambiar las etiquetas de un informe publicado** sin publicarlo otra vez (p. ej. los publicados antes de las
+  etiquetas, cuyo YAML está en otro sitio): `monitoreo publish --tags ID Snow "National parks" --site ~/visor`
+  (`--tags ID` solo se las quita; en Python, `services.tag_report`). Si se publica otra vez desde un YAML sin `tags`,
+  el informe conserva las que tenía; `tags: []` se las quita.
 - **Corregir un informe**: cambiar el YAML y publicarlo otra vez (mismo `id`).
 - **Actualizar el visor** tras actualizar `monitoreo`: `monitoreo publish --site ~/visor` copia el visor nuevo y
   rehace el catálogo, sin tocar los informes.

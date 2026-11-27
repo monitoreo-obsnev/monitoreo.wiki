@@ -18,17 +18,24 @@ any purpose, also commercial, giving credit to the source.
 ## What visitors see
 
 **The catalog** (`index.html`) has one card per report, with its image, the area, the question, the short answer, the
-variables, the years of the data and the types of analysis. It can be filtered by park or area, variable, type of
-analysis and year of the data, and searched by text. The filters stay in the address of the page, which can be sent.
+variables, the years of the data, the types of analysis and its tags (e.g. the project, PRESINMED). It can be filtered
+by area, variable, type of analysis, year of the data and tag (**Tag**, only if some report has tags), and
+searched by text. The filters stay in the address of the page, which can be sent: `?tag=PRESINMED` are the reports of
+PRESINMED. The image of the card of a report whose maps open over the orthophoto (`basemap: pnoa`) is its first map over
+the PNOA orthophoto.
 
 <p align="center"><img src="images/visor_catalogo.jpg" width="760" alt="Catalog of the results viewer with the reports of seven national parks and the filters by park, variable, analysis and year"></p>
 
 **Each report** (`report.html?id=...`) shows:
 
+- Its question and, right below it, the short answer.
 - The area (with its link to the WDPA), its surface, the variables, the periods, the analyses, the date, the authorship
-  and the series it belongs to.
-- The short answer and the result.
-- **One map per GeoTIFF**, over “Map (OpenStreetMap)” or “PNOA orthophoto (Spain)” (or “No base map”), with its **Opacity**: you choose the layer of the GeoTIFF in **Layer** (e.g. the
+  the series it belongs to and its tags (each one leads to the catalog with the reports of that tag).
+- The result.
+- **One map per GeoTIFF**, over “Map (OpenStreetMap)” or “PNOA orthophoto (Spain)” (or “No base map”): the one chosen by
+  whoever published it (`basemap`; otherwise OpenStreetMap), which can be changed in **Base map**. It opens with the
+  whole map or, if the report says so (`view`), on a part of it (e.g. where its small patches are seen); the button
+  **⤢** shows the whole map. With its **Opacity**: you choose the layer of the GeoTIFF in **Layer** (e.g. the
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
   be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
   original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel. The GeoTIFF of a
@@ -40,7 +47,8 @@ analysis and year of the data, and searched by text. The filters stay in the add
   around 0 the slope, the z and the difference; fixed the τ, −1 to 1, the p-value, 0 to 0.1, and the classes); under
   the colour bar, the legend says how (*Colours: stretched between the percentiles 1 and 99 of ...*; see
   [Concepts](Concepts#map-colours)).
-- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %; of a region
+- **One bar chart per area by class** (`area_by_class`): the hectares of each class with its colour and its %, and a
+  legend with the colour of each class (the burn severity too, that of its classes); of a region
   with several features, one at a time, chosen in **Region** (those with the same name numbered: “Sierra Nevada (2)”);
   for the changes of a land cover map, its Sankey diagram (of the first region, shown with its table) and the table of
   the pairs of classes. The classes of a categorical layer have their own colours, and the table of the ecoregions, the
@@ -63,7 +71,9 @@ analysis and year of the data, and searched by text. The filters stay in the add
 - **One chart with a line per year** for a time series published with `doy: true` (`time_series` with `doy`): the
   value over the days of the year, from January to December, one line per calendar year from the oldest (light) to the
   newest (dark, thicker), with a selector of the region when there are several (see
-  [Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)), and the y axis of its `ylim` if it was given.
+  [Concepts](Concepts#a-line-per-year-over-the-days-of-the-year)), and the y axis of its `ylim` if it was given. With
+  many years, **Years** has a checkbox for each one to choose those shown (**All** and **None**: all or none), and
+  each year keeps its colour.
 - **One chart of the seasonal profile** for a time series published with `doy: true` and `interannual` or
   `other_variable` (the type of analysis Seasonal profile): a line per variable over the days of the year, the first
   one on the left axis and the other one on the right axis, each axis with its own scale and its title with its unit
@@ -126,6 +136,8 @@ region: {name: Teide, full_name: Teide National Park, area_km2: 188}
 authors: [Observatorio de Cambio Global de Sierra Nevada (OBSNEV), Universidad de Granada]
 published: 2026-10-29                   # by default, today
 collection: National Parks Network, October 2026
+tags: [National Parks Network]        # short labels, e.g. the project: the catalog filters by them
+basemap: pnoa                           # base map of its maps: osm (default), pnoa (orthophoto) or none
 files: mcp_out                          # where to look up the result files by name
 results:
   - answer: data/te_burn.json           # the answer of an MCP tool saved with its call
@@ -145,9 +157,30 @@ The texts can be written in the language you prefer (the viewer shows them as wr
 | `file: path/of/the/file.tif` | a file written by the MCP server: its call is looked up in its `calls.jsonl` log |
 
 and can have `title`, `caption`, `palette` (the colors of the main layer of a map, e.g. `[8c510a, f2efe6, 01665e]`),
-`band` (the layer shown first), `significance: false` (no gray in the trends), `chart_title` and
-`chart_caption` (those of the chart, or of the table of the RBR, of `burn_severity`). Of the report one can also give `question`, `keywords`,
-`license` and `thumbnail` (the catalog image; by default, the first map).
+`band` (the layer shown first), `significance: false` (no gray in the trends), `basemap` (the base map of that map,
+if it is not that of the report), `view` (where the map opens, `[west, south, east, north]` in degrees; also the part
+of the map in the catalog image), `class_labels` (the names of the classes of an area by class, in their order, e.g.
+`[Dry, Intermediate, Wet]` instead of “below 0.05”, “0.05 to 0.1”, “0.1 or more”; and of a map in classes), `breaks`
+(a map in the classes of its values, as `area_by_class` with `breaks`, e.g. `[0.05, 0.10]`: its layers, except the
+difference of a comparison, with a colour per class, those of `area_by_class` or those of `palette`, one per class, and
+on clicking a pixel its value and its class), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
+of `burn_severity`). Of the report one can also give `question`, `keywords`, `license` and `thumbnail` (the catalog
+image; by default, the first map).
+
+**Tags and base map.** `tags` are short labels (up to 40 characters, without `<` or `>`), such as the project or the
+series of reports: they appear on the card and on the page of the report, and the catalog filters by them. `basemap`
+is the base map its maps open over: `osm` (OpenStreetMap, the default), `pnoa` (the PNOA orthophoto of the Instituto
+Geográfico Nacional, only of Spain) or `none`. With `pnoa`, the catalog image is the map over the orthophoto (taken
+from the WMS service of the IGN when publishing; without connection, without it) and the credits of the report cite
+the orthophoto (*PNOA orthophoto CC BY 4.0 scne.es*).
+
+A result can also be a table made from several (`result: {csv: table.csv, unit: '%', ylabel: ...}`, without
+`tool`), e.g. the % of each class of nine `area_by_class`, one per summer: with the columns `region`, `date` and `value`
+it is a time series, annual if all its dates are the 1st of January; with `trend: true`, with the Sen line of its own
+values (and the Mann-Kendall p-value in its legend). With `chart: series_two` and the column `variable` with two
+variables (e.g. the NDVI and the LSWI of each year), it is a chart of both over the years, the first on the left axis
+and the second on the right one (their titles, `ylabel` and `other_ylabel`). As it has no call, the method of the report
+has to say how it was made.
 
 **License.** The data and maps of a report are published under the CC BY 4.0 license unless another is given in
 `license:`: `CC-BY-SA-4.0`, `CC0-1.0` or `{name: ..., url: ..., text: ...}` (the text follows a colon: "they can be..."). The
@@ -201,9 +234,10 @@ monitoreo publish --check --site ~/visor
 
 The `publish_report` tool publishes to the site folder (`site`, the `MONITOREO_SITE` variable or
 `~/MonitorEO/visor`) the files that the other tools have just written, with the texts of the report. The server saves
-each call that writes files in `MONITOREO_OUTPUT/calls.jsonl`, and from there it gets the call of each file. For
-example: *"Publish in the viewer the map and the table of the trend you just computed, with the title
-'Has the greenness of Sierra Nevada changed?' and a one-sentence summary"*. The report stays in the folder; it becomes
+each call that writes files in `MONITOREO_OUTPUT/calls.jsonl`, and from there it gets the call of each file. It also
+takes `tags` and `basemap`. For example: *"Publish in the viewer the map and the table of the trend you just computed,
+with the title 'Has the greenness of Sierra Nevada changed?', a one-sentence summary, the tag PRESINMED and the
+orthophoto as base map"*. The report stays in the folder; it becomes
 public when you upload it (step 4).
 
 ### From Python
@@ -238,6 +272,10 @@ tool and the arguments that produced it and the equivalent Python call. They are
 ## Maintenance
 
 - **Remove a report**: `monitoreo publish --remove ID --site ~/visor`.
+- **Change the tags of a published report** without publishing it again (e.g. those published before the tags, whose
+  YAML is elsewhere): `monitoreo publish --tags ID Snow "National parks" --site ~/visor` (`--tags ID` alone removes
+  them; in Python, `services.tag_report`). Published again from a YAML without `tags`, a report keeps those it had;
+  `tags: []` removes them.
 - **Correct a report**: change the YAML and publish it again (same `id`).
 - **Update the viewer** after updating `monitoreo`: `monitoreo publish --site ~/visor` copies the new viewer and
   rebuilds the catalog, without touching the reports.
