@@ -553,6 +553,11 @@ mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-3
     at 30 m but measured with thermal pixels of 60 to 120 m depending on the satellite.
 - **Beware**: there are data only under clear skies, so the series have gaps and lean towards the days without clouds.
   The time of the pass, the slope and the aspect (sunny or shady slopes) change it a lot.
+- **Snow**: the LST of MODIS (day and night) leaves out the pixels with snow that day by default, as that of Landsat:
+  those where the daily snow product of the same satellite (MOD10A1 of Terra, MYD10A1 of Aqua) has an NDSI_Snow_Cover
+  of 35 or more. `quality: {"snow": false}` keeps them (to study the snow itself).
+- **Annual trends**: an annual value is the mean of the clear images of the year, which in a mountain are mostly of
+  summer; `trend_table` with `deseasonalize: true` gives each month the same weight (see Seasonal trends).
 
 - **At night** (`LST_NIGHT`): the land surface temperature of the night, to see the cold air that pools in valleys
   and hollows (inversions) and the cold refuges of the mountains:
@@ -573,7 +578,9 @@ mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-3
 - **In MonitorEO**:
   - **MODIS** (MCD43A3, 500 m): the mean of the shortwave albedo with direct light (*black-sky*) and with diffuse light
     (*white-sky*), from a model of how the surface reflects in each direction
-    ([Schaaf et al., 2002](https://doi.org/10.1016/S0034-4257(02)00091-3)).
+    ([Schaaf et al., 2002](https://doi.org/10.1016/S0034-4257(02)00091-3)). It keeps the full inversions (quality 0) and
+    the magnitude inversions (quality 1, with too few clear observations for the full model), which are those over
+    snow and in cloudy winters: with only the first, the albedo of snow was almost missing (until package 0.3.98).
   - **Landsat**: the conversion of the bands to shortwave albedo of [Liang (2001)](https://doi.org/10.1016/S0034-4257(00)00205-4).
   - **Sentinel-2** (20 m): the conversion of [Bonafoni and Sekertekin
     (2020)](https://doi.org/10.1109/LGRS.2020.2967085), 0.2266·B2 + 0.1236·B3 + 0.1573·B4 + 0.3417·B8 + 0.1170·B11 +
@@ -2205,6 +2212,16 @@ as the zonal statistics by group and the transects of geemap (Wu, 2020):
 
 ## Seasonal trends (Mann-Kendall and Sen)
 
+**Annual values from the months** (`deseasonalize: true`, `--deseasonalize`, step `annual`): the value of each year is
+the mean of the monthly values of the climatology plus the mean anomaly of its months (each month against its own mean
+over the years), so every month weighs the same and a missing month does not move the year. Without it, the annual
+value is the mean of the images of the year: with the LST of a mountain, mostly the clear days of summer, so that a
+change in the clear days can look like a trend. A year needs half of the months with values.
+
+**MODIS on its own grid**: at the resolution of the data, the statistics of a variable of MODIS (time series, trends,
+anomalies, `region_stats`) are computed on the sinusoidal grid of its products (pixels of 231.7, 463.3 or 926.6 m),
+each pixel once, not on pixels of 1000 m of the UTM zone (since package 0.3.98).
+
 Has the variable changed over the years, and in which part of the year?
 
 1. Each year gives a value for each **part of the year** (`step`):
@@ -2285,10 +2302,11 @@ A **reference period** (`start` to `end`) and **the other period** (`other_start
 ## Standardized anomalies
 
 `anomalies` (`monitoreo anomalies`, `mo_anomalies()`, the MCP server and the assistant) gives the **z of each step**
-of a time series (`step` monthly, 16-day or annual): its value minus the mean of the same part of the year (that month,
+of a time series (`step` daily, monthly, 16-day or annual): its value minus the mean of the same part of the year (that month,
 those 16 days; the year) in the years of the reference period (`reference`, inside `start` to `end`; by default the
 whole period), divided by their standard deviation (sample). A part of the year needs at least `min_years` (3) values in
-the reference; with fewer, or without variation between them, it has no z.
+the reference; with fewer, or without variation between them, it has no z. A daily step (e.g. a heat wave) is compared
+with the days of the reference years within 7 days of the same date, as one day a year is too few and often cloudy.
 
 It also gives the **episodes**: runs of consecutive steps with |z| ≥ `threshold` (1.5) of the same sign, with their
 first and last step, number of steps, peak (the most extreme z), intensity (the sum of their z) and mean z. A step

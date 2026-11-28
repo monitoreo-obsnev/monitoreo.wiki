@@ -555,6 +555,11 @@ mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-3
     servida a 30 m pero medida con píxeles térmicos de 60 a 120 m según el satélite.
 - **Cuidado**: solo hay dato con cielo despejado, así que las series tienen huecos y se inclinan hacia los días sin
   nubes. La hora de paso, la pendiente y la orientación (laderas al sol o a la sombra) la cambian mucho.
+- **Nieve**: la LST de MODIS (de día y de noche) deja fuera por defecto los píxeles con nieve ese día, como la de
+  Landsat: aquellos en que el producto diario de nieve del mismo satélite (MOD10A1 de Terra, MYD10A1 de Aqua) tiene un
+  NDSI_Snow_Cover de 35 o más. `quality: {"snow": false}` los conserva (para estudiar la propia nieve).
+- **Tendencias anuales**: un valor anual es la media de las imágenes despejadas del año, que en la montaña son sobre
+  todo de verano; `trend_table` con `deseasonalize: true` da a cada mes el mismo peso (ver Tendencias estacionales).
 
 - **De noche** (`LST_NIGHT`): la temperatura de la superficie de la noche, para ver el aire frío que se acumula en
   valles y hondonadas (inversiones) y los refugios fríos de la montaña:
@@ -576,7 +581,9 @@ mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-3
 - **En MonitorEO**:
   - **MODIS** (MCD43A3, 500 m): la media del albedo de onda corta con luz directa (*black-sky*) y con luz difusa
     (*white-sky*), de un modelo de cómo refleja la superficie en cada dirección
-    ([Schaaf et al., 2002](https://doi.org/10.1016/S0034-4257(02)00091-3)).
+    ([Schaaf et al., 2002](https://doi.org/10.1016/S0034-4257(02)00091-3)). Conserva las inversiones completas (calidad 0) y las de
+    magnitud (calidad 1, con pocas observaciones despejadas para el modelo completo), que son las de la nieve y los
+    inviernos nubosos: con solo las primeras, faltaba casi todo el albedo de la nieve (hasta el paquete 0.3.98).
   - **Landsat**: la conversión de las bandas al albedo de onda corta de [Liang (2001)](https://doi.org/10.1016/S0034-4257(00)00205-4).
   - **Sentinel-2** (20 m): la conversión de [Bonafoni y Sekertekin (2020)](https://doi.org/10.1109/LGRS.2020.2967085),
     0,2266·B2 + 0,1236·B3 + 0,1573·B4 + 0,3417·B8 + 0,1170·B11 + 0,0338·B12 (reflectancia de superficie): cada peso es
@@ -2244,6 +2251,16 @@ estadísticas zonales por grupo y los transectos de geemap (Wu, 2020):
 
 ## Tendencias estacionales (Mann-Kendall y Sen)
 
+**Valores anuales a partir de los meses** (`deseasonalize: true`, `--deseasonalize`, paso `annual`): el valor de cada
+año es la media de los valores mensuales de la climatología más la anomalía media de sus meses (cada mes frente a su
+propia media de los años), de modo que cada mes pesa lo mismo y un mes que falta no mueve el año. Sin ello, el valor
+anual es la media de las imágenes del año: con la LST de una montaña, sobre todo los días despejados de verano, y un
+cambio en los días despejados puede parecer una tendencia. Un año necesita la mitad de los meses con valor.
+
+**MODIS en su propia rejilla**: a la resolución de los datos, las estadísticas de una variable de MODIS (series,
+tendencias, anomalías, `region_stats`) se calculan en la rejilla sinusoidal de sus productos (píxeles de 231,7, 463,3
+o 926,6 m), cada píxel una vez, y no en píxeles de 1000 m de la zona UTM (desde el paquete 0.3.98).
+
 ¿Ha cambiado la variable a lo largo de los años, y en qué época del año?
 
 1. Cada año da un valor de cada **parte del año** (`step`):
@@ -2326,10 +2343,12 @@ Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `othe
 ## Anomalías estandarizadas
 
 `anomalies` (`monitoreo anomalies`, `mo_anomalies()`, el servidor MCP y el asistente) da la **z de cada paso** de una
-serie temporal (`step` mensual, de 16 días o anual): su valor menos la media de la misma parte del año (ese mes, esos
+serie temporal (`step` diario, mensual, de 16 días o anual): su valor menos la media de la misma parte del año (ese mes, esos
 16 días; el año) en los años del periodo de referencia (`reference`, dentro de `start` a `end`; por defecto todo el
 periodo), dividido por su desviación típica (muestral). Una parte del año necesita al menos `min_years` (3) valores en
-la referencia; con menos, o sin variación entre ellos, no tiene z.
+la referencia; con menos, o sin variación entre ellos, no tiene z. Un paso diario (p. ej., una ola de calor) se compara
+con los días de los años de referencia a menos de 7 días de la misma fecha, porque un día al año es poco y a menudo
+está nublado.
 
 También da los **episodios**: rachas de pasos consecutivos con |z| ≥ `threshold` (1,5) del mismo signo, con su primer y
 último paso, su número de pasos, su pico (la z más extrema), su intensidad (la suma de sus z) y su z media. Un paso sin
