@@ -297,6 +297,7 @@ los problemas y las fuentes.
   `skill://monitoreo/<nombre>/SKILL.md`, que los clientes con skills cargan cuando una tarea lo necesita.
 - Para los clientes sin la extensión: la herramienta `recipes` (sin nombre, la lista; con un nombre, su texto), y
   también `monitoreo recipes [NOMBRE]` en la línea de comandos y `mo_recipes()` en R.
+- El [asistente](Asistente) las encuentra cuando busca en el manual (también con preguntas en español).
 - Cada nuevo caso de estudio hecho con MonitorEO añade su receta.
 
 ## Consejos

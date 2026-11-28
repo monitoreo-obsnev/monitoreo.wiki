@@ -288,6 +288,7 @@ regions and periods, the results to expect with the file of each number, the pit
   `skill://monitoreo/<name>/SKILL.md`, which the clients with skills load when a task needs it.
 - For the clients without the extension: the tool `recipes` (without a name, the list; with a name, its text), and
   also `monitoreo recipes [NAME]` in the command line and `mo_recipes()` in R.
+- The [assistant](Assistant) finds them when it searches the manual (also for questions in Spanish).
 - Each new case study done with MonitorEO adds its recipe.
 
 ## Tips
