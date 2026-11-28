@@ -444,6 +444,13 @@ anuales (columnas `n_ratio` o `r1`; ver [Conceptos](Conceptos#valores-anuales-au
 
 Comparar 2020-2024 con 2005-2009, mes a mes:
 
+`monitoreo anomalies` da las [anomalías estandarizadas](Conceptos#anomalías-estandarizadas) de cada paso y sus
+episodios:
+
+```bash
+monitoreo anomalies NDVI --sensor Modis --region '{"wdpa_id": 555700945}' --start 2001-01-01 --end 2024-12-31 --step annual --season 06-01 09-30 --reference 2001-01-01 2015-12-31 --csv anomalias.csv
+```
+
 ```bash
 monitoreo compare NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2005-01-01 --end 2009-12-31 \
     --other-start 2020-01-01 --other-end 2024-12-31 --step monthly --csv comparacion.csv --png comparacion.png

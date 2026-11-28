@@ -885,6 +885,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # calcularlo (res['not_applied
 | `trend_table(..., step, alpha)` | Tendencias de la región | `rows`, `yearly`, `csv`, `chart` |
 | `trend_map(..., step, part, output, alpha)` | Teselas del mapa de tendencias | como `map_layer` |
 | `download_trend(..., step, part, path)` | Tendencias por píxel en GeoTIFF | `file`, `bands`, ... |
+| `anomalies(region, variable, sensor, start, end, step, reference, threshold, min_years)` | [Anomalías estandarizadas](Conceptos#anomalías-estandarizadas) y sus episodios | `rows`, `episodes`, `summary`, `csv`, `episodes_csv`, `chart` |
 | `compare_series(..., other_start, other_end, step)` | Comparación de periodos | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Mapa de la diferencia | como `map_layer` / `download_image` |
 | `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index, collection)` | Severidad de un incendio (dNBR, clases del USGS; con `index='RBR'`, el RBR; con `index='RdNBR'`, el RdNBR y las clases de Miller y Thode, también con MODIS) | `classes`, `burned_ha` (o `stats` del RBR; el RdNBR, los tres), `file` |

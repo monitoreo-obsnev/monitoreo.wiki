@@ -444,6 +444,13 @@ values (columns `n_ratio` or `r1`; see [Concepts](Concepts#autocorrelated-yearly
 
 Compare 2020-2024 with 2005-2009, month by month:
 
+`monitoreo anomalies` gives the [standardized anomalies](Concepts#standardized-anomalies) of each step and their
+episodes:
+
+```bash
+monitoreo anomalies NDVI --sensor Modis --region '{"wdpa_id": 555700945}' --start 2001-01-01 --end 2024-12-31 --step annual --season 06-01 09-30 --reference 2001-01-01 2015-12-31 --csv anomalies.csv
+```
+
 ```bash
 monitoreo compare NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2005-01-01 --end 2009-12-31 \
     --other-start 2020-01-01 --other-end 2024-12-31 --step monthly --csv comparison.csv --png comparison.png

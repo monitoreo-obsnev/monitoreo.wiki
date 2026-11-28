@@ -2264,6 +2264,33 @@ A **reference period** (`start` to `end`) and **the other period** (`other_start
   over the years of each period, and their difference (other − reference).
 - **In map** (`compare_map`, `download_comparison`): the variable aggregated over time (as in the maps) in each period
   and their difference; the GeoTIFF has the bands `difference`, `reference` and `other`.
+- **In standardized anomalies** (`z=True` in `compare_map` and `download_comparison`; the box **In standardized
+  anomalies (z)** of the app): the metric of each year of the other period (in its season), their mean, minus the
+  mean of those of the years of the reference period (at least 3), divided by their standard deviation between years:
+  z = −2 is two standard deviations below the usual of the reference years. The GeoTIFF has the bands `z`,
+  `difference`, `reference`, `reference_std` and `other`.
+
+## Standardized anomalies
+
+`anomalies` (`monitoreo anomalies`, `mo_anomalies()`, the MCP server and the assistant) gives the **z of each step**
+of a time series (`step` monthly, 16-day or annual): its value minus the mean of the same part of the year (that month,
+those 16 days; the year) in the years of the reference period (`reference`, inside `start` to `end`; by default the
+whole period), divided by their standard deviation (sample). A part of the year needs at least `min_years` (3) values in
+the reference; with fewer, or without variation between them, it has no z.
+
+It also gives the **episodes**: runs of consecutive steps with |z| ≥ `threshold` (1.5) of the same sign, with their
+first and last step, number of steps, peak (the most extreme z), intensity (the sum of their z) and mean z. A step
+without a z ends an episode. They are written to a CSV of the steps and another of the episodes, with a chart of the z.
+
+```python
+# The summers of 2001-2024 of the Sierra de las Nieves against those of 2001-2015
+mo.anomalies({'wdpa_id': 555700945}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', step='annual',
+             season=['06-01', '09-30'], reference=['2001-01-01', '2015-12-31'], csv='anomalies.csv')
+```
+
+The z says how unusual a step is against the variation of the reference years, not whether the change is lasting (for
+that, the [trends](#seasonal-trends-mann-kendall-and-sen) or the [recovery](#recovery-after-a-disturbance)). With
+few reference years (3 to 5) the standard deviation is uncertain, and so is the z.
 
 ## Burn severity (dNBR)
 

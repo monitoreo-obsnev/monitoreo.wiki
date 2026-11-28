@@ -608,6 +608,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_map_figure()` | Figura de un mapa para un informe o un artículo (PNG, PDF o SVG) |
 | `mo_timelapse()` | Animación (timelapse): un GIF o un MP4 con un fotograma por año, mes, 16 días o día con imágenes |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Tendencias estacionales |
+| `mo_anomalies()` | [Anomalías estandarizadas](Conceptos#anomalías-estandarizadas) y sus episodios (`z = TRUE` en `mo_compare_map()` y `mo_download_comparison()`: su mapa) |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparación de periodos |
 | `mo_burn_severity()` | Severidad de un incendio (dNBR, clases del USGS; el RBR con `index = "RBR"`; o el RdNBR y las clases de Miller y Thode con `index = "RdNBR"`, también con MODIS) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exportaciones a Google Drive |

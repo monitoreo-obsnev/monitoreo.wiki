@@ -880,6 +880,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 | `trend_table(..., step, alpha)` | Trends of the region | `rows`, `yearly`, `csv`, `chart` |
 | `trend_map(..., step, part, output, alpha)` | Tiles of the trend map | like `map_layer` |
 | `download_trend(..., step, part, path)` | Trends by pixel as GeoTIFF | `file`, `bands`, ... |
+| `anomalies(region, variable, sensor, start, end, step, reference, threshold, min_years)` | [Standardized anomalies](Concepts#standardized-anomalies) and their episodes | `rows`, `episodes`, `summary`, `csv`, `episodes_csv`, `chart` |
 | `compare_series(..., other_start, other_end, step)` | Comparison of periods | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Map of the difference | like `map_layer` / `download_image` |
 | `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index, collection)` | Burn severity (dNBR, USGS classes; with `index='RBR'`, the RBR; with `index='RdNBR'`, the RdNBR and the classes of Miller and Thode, also with MODIS) | `classes`, `burned_ha` (or `stats` of the RBR; the RdNBR, all three), `file` |

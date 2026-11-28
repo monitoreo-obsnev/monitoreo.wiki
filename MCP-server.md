@@ -327,6 +327,7 @@ ecoregions, burn severity) keep the colour of each class.
 | `rgb_map`, `download_rgb` | True colour of the same images and pixels as a map (the arguments of `map_layer` and `download_image`): tile URL and preview, or GeoTIFF with the bands `red`, `green` and `blue`; only the variables with `rgb` in `list_variables` (Sentinel-2, Landsat and the cloud frequency of MODIS) |
 | `download_variables` | Recipe of several variables as GeoTIFF (aligned grids) |
 | `trend_table`, `trend_map`, `download_trend` | Seasonal trends: table, tile map and GeoTIFF |
+| `anomalies` | [Standardized anomalies](Concepts#standardized-anomalies): the z of each step against the same part of the year in a reference period, and the episodes of consecutive anomalous steps; `compare_map` and `download_comparison` with `z` map them |
 | `compare_series`, `compare_map`, `download_comparison` | Comparison of two periods: table, map and GeoTIFF |
 | `burn_severity` | Burn severity of a fire: dNBR with the USGS classes, hectares per class and GeoTIFF; the RBR (`index: "RBR"`), continuous; or the RdNBR (`index: "RdNBR"`) with the classes of Miller and Thode (2007), the changed area and its statistics, also with MODIS (`sensor: "Modis"`, Terra, or Aqua with `collection: "MODIS/061/MYD09GA"`); with `perimeter: true`, also the polygons of the burned area in a GeoPackage, to use them as a region (`burned_min`, `min_ha`) |
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exports to Google Drive and their status |

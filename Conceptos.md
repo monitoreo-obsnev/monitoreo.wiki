@@ -2304,6 +2304,33 @@ Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `othe
 - **En mapa** (`compare_map`, `download_comparison`): la variable agregada en el tiempo (como en los mapas) en
   cada periodo y su diferencia; el GeoTIFF tiene las bandas `difference`, `reference` y `other`.
 
+- **En anomalías estandarizadas** (`z=True` en `compare_map` y `download_comparison`; la casilla **En anomalías
+  estandarizadas (z)** de la app): la métrica de cada año del otro periodo (en su temporada), su media, menos la media
+  de las de los años del periodo de referencia (al menos 3), dividida por su desviación típica entre años: z = −2 es
+  dos desviaciones típicas por debajo de lo habitual en los años de referencia. El GeoTIFF tiene las bandas `z`,
+  `difference`, `reference`, `reference_std` y `other`.
+
+## Anomalías estandarizadas
+
+`anomalies` (`monitoreo anomalies`, `mo_anomalies()`, el servidor MCP y el asistente) da la **z de cada paso** de una
+serie temporal (`step` mensual, de 16 días o anual): su valor menos la media de la misma parte del año (ese mes, esos
+16 días; el año) en los años del periodo de referencia (`reference`, dentro de `start` a `end`; por defecto todo el
+periodo), dividido por su desviación típica (muestral). Una parte del año necesita al menos `min_years` (3) valores en
+la referencia; con menos, o sin variación entre ellos, no tiene z.
+
+También da los **episodios**: rachas de pasos consecutivos con |z| ≥ `threshold` (1,5) del mismo signo, con su primer y
+último paso, su número de pasos, su pico (la z más extrema), su intensidad (la suma de sus z) y su z media. Un paso sin
+z termina un episodio. Se escriben en un CSV de los pasos y otro de los episodios, con un gráfico de las z.
+
+```python
+# Los veranos de 2001-2024 de la Sierra de las Nieves frente a los de 2001-2015
+mo.anomalies({'wdpa_id': 555700945}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31', step='annual',
+             season=['06-01', '09-30'], reference=['2001-01-01', '2015-12-31'], csv='anomalias.csv')
+```
+
+La z dice lo inusual que es un paso frente a la variación de los años de referencia, no si el cambio es duradero (para
+eso, las [tendencias](#tendencias-estacionales-mann-kendall-y-sen) o la [recuperación](#recuperación-tras-una-perturbación)).
+Con pocos años de referencia (3 a 5) la desviación típica es incierta, y también la z.
 ## Severidad de incendios (dNBR)
 
 La severidad de un incendio se mide con el **dNBR**: el NBR de un periodo antes del fuego menos el de un periodo

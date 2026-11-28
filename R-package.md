@@ -606,6 +606,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_map_figure()` | Figure of a map for a report or a paper (PNG, PDF or SVG) |
 | `mo_timelapse()` | Animation (timelapse): a GIF or MP4 with a frame per year, month, 16 days or day with images |
 | `mo_trend_table()`, `mo_trend_map()`, `mo_download_trend()` | Seasonal trends |
+| `mo_anomalies()` | [Standardized anomalies](Concepts#standardized-anomalies) and their episodes (`z = TRUE` in `mo_compare_map()` and `mo_download_comparison()`: their map) |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparison of periods |
 | `mo_burn_severity()` | Burn severity (dNBR, USGS classes; the RBR with `index = "RBR"`; or the RdNBR and the classes of Miller and Thode with `index = "RdNBR"`, also with MODIS) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exports to Google Drive |
