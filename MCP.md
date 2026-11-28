@@ -282,6 +282,23 @@ de clases (usos del suelo, ecorregiones, severidad de incendios) mantienen el co
 - *"La frecuencia de nieve de la temporada 2021-22 en toda su escala, de 0 a 100 %."* (`map_layer` con `vmin: 0` y
   `vmax: 100`)
 
+## Recetas de los casos de estudio (skills)
+
+El servidor MCP sirve las **recetas** de los casos de estudio hechos con MonitorEO, para repetirlos o adaptarlos: las
+perturbaciones de ocho parques nacionales del proyecto EVEREST (incendios, una helada tardía, un decaimiento de pino
+negro, un alud) y el método que siguieron (`monitoreo-disturbance-case-study`: comprobar las imágenes, la zona afectada
+y su control, la severidad, las anomalías y tendencias, la recuperación con un BACI, la validación y las citas). Cada
+receta tiene las llamadas exactas a las herramientas en orden (con el equivalente actual donde una herramienta hace ya
+un paso que se hizo a mano), las regiones y periodos, los resultados que cabe esperar con el fichero de cada cifra,
+los problemas y las fuentes.
+
+- Son **skills** de la [extensión Skills de MCP](https://modelcontextprotocol.io/extensions/skills/overview)
+  (`io.modelcontextprotocol/skills`, con mcp 2): `skills/list` las lista y cada una es el recurso
+  `skill://monitoreo/<nombre>/SKILL.md`, que los clientes con skills cargan cuando una tarea lo necesita.
+- Para los clientes sin la extensión: la herramienta `recipes` (sin nombre, la lista; con un nombre, su texto), y
+  también `monitoreo recipes [NOMBRE]` en la línea de comandos y `mo_recipes()` en R.
+- Cada nuevo caso de estudio hecho con MonitorEO añade su receta.
+
 ## Consejos
 
 - Cuanto más concreta la petición, mejor: variable, sensor, región (mejor con su ID de WDPA), periodo y paso.

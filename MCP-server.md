@@ -274,6 +274,22 @@ ecoregions, burn severity) keep the colour of each class.
 - *"The snow cover frequency of the 2021-22 season on its whole scale, 0 to 100 %."* (`map_layer` with `vmin: 0` and
   `vmax: 100`)
 
+## Recipes of the case studies (skills)
+
+The MCP server serves the **recipes** of the case studies done with MonitorEO, to repeat or adapt them: the
+disturbances of eight national parks of the EVEREST project (fires, a late frost, a dieback of mountain pine, an
+avalanche) and the method they followed (`monitoreo-disturbance-case-study`: check the images, the affected area and its
+control, severity, anomalies and trends, the recovery with a BACI, validation and citation). Each recipe has the exact
+calls of the tools in order (with the newer equivalent where a tool now does a step that was done by hand), the
+regions and periods, the results to expect with the file of each number, the pitfalls and the sources.
+
+- They are **skills** of the [extension Skills of MCP](https://modelcontextprotocol.io/extensions/skills/overview)
+  (`io.modelcontextprotocol/skills`, with mcp 2): `skills/list` lists them and each one is the resource
+  `skill://monitoreo/<name>/SKILL.md`, which the clients with skills load when a task needs it.
+- For the clients without the extension: the tool `recipes` (without a name, the list; with a name, its text), and
+  also `monitoreo recipes [NAME]` in the command line and `mo_recipes()` in R.
+- Each new case study done with MonitorEO adds its recipe.
+
 ## Tips
 
 - The more specific the request, the better: variable, sensor, region (better with its WDPA ID), period and step.
