@@ -286,7 +286,10 @@ de clases (usos del suelo, ecorregiones, severidad de incendios) mantienen el co
 
 El servidor MCP sirve las **recetas** de los casos de estudio hechos con MonitorEO, para repetirlos o adaptarlos: las
 perturbaciones de ocho parques nacionales del proyecto EVEREST (incendios, una helada tardía, un decaimiento de pino
-negro, un alud) y el método que siguieron (`monitoreo-disturbance-case-study`: comprobar las imágenes, la zona afectada
+negro, un alud), once casos de estudio de preguntas aplicadas a la gestión (borreguiles y turberas, el pinsapar, el
+retamar del Teide, los pinares aclarados, la procesionaria del pino, los microrrefugios nivales y térmicos, los
+ungulados y sus pastos, la nieve y el polvo para las acequias de careo, la amortiguación térmica de la vegetación y su
+efecto en el clima local) y el método que siguieron (`monitoreo-disturbance-case-study`: comprobar las imágenes, la zona afectada
 y su control, la severidad, las anomalías y tendencias, la recuperación con un BACI, la validación y las citas). Cada
 receta tiene las llamadas exactas a las herramientas en orden (con el equivalente actual donde una herramienta hace ya
 un paso que se hizo a mano), las regiones y periodos, los resultados que cabe esperar con el fichero de cada cifra,

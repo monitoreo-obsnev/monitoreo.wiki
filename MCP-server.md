@@ -278,7 +278,10 @@ ecoregions, burn severity) keep the colour of each class.
 
 The MCP server serves the **recipes** of the case studies done with MonitorEO, to repeat or adapt them: the
 disturbances of eight national parks of the EVEREST project (fires, a late frost, a dieback of mountain pine, an
-avalanche) and the method they followed (`monitoreo-disturbance-case-study`: check the images, the affected area and its
+avalanche), eleven case studies of applied management questions (borreguiles and peat bogs, the Spanish fir forest,
+the retamar of the Teide, thinned pine plantations, the pine processionary moth, snow and thermal microrefugia,
+ungulates and their pastures, snow and dust for the careo channels, the thermal buffering of vegetation and its effect
+on the local climate) and the method they followed (`monitoreo-disturbance-case-study`: check the images, the affected area and its
 control, severity, anomalies and trends, the recovery with a BACI, validation and citation). Each recipe has the exact
 calls of the tools in order (with the newer equivalent where a tool now does a step that was done by hand), the
 regions and periods, the results to expect with the file of each number, the pitfalls and the sources.

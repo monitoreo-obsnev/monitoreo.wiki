@@ -360,7 +360,8 @@ It also answers questions about the tool with this manual, which it downloads fr
 resolution?"*, *"Which cloud filters are applied?"*, *"How do I cite MonitorEO?"*. Below the answer, the sections of
 the manual it took it from appear (**From the manual: …**), with their link.
 
-It also knows the recipes of the case studies (how each disturbance of the EVEREST national parks was computed):
+It also knows the recipes of the case studies (how each disturbance and each management case of the EVEREST national
+parks was computed):
 *"How was the Teide fire of 2023 studied?"*. The model of MonitorEO and GLM read the whole recipe and can explain
 each step; a model of this computer (Ollama) reads its main parts and gives you its link.
 
