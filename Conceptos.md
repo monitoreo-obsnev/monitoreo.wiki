@@ -2493,6 +2493,11 @@ métricas de las trayectorias posincendio de [Marcos et al. (2023)](https://doi.
   del incendio, como segundo polígono de la región): lo mismo para el control y para la diferencia afectada − control
   (un diseño BACI), que quita la variabilidad del clima de la región; en la diferencia, cuyo valor ronda 0, el
   equilibrio es un cambio de menos de 1 MAD.
+- **Varias parejas a la vez** (`pairs`, en lugar de `affected` y `control`: una lista de `[afectada, control]`,
+  nombres de polígonos de la región; `monitoreo recovery --pairs '[["vallado1", "entorno1"], ["vallado2",
+  "entorno2"]]'`, `mo_recovery_metrics(pairs = list(c("vallado1", "entorno1"), ...))`): el mismo BACI de cada pareja
+  en una llamada, p. ej. los vallados y el terreno alrededor de cada uno, rodales tratados y sin tratar, o lagos con y
+  sin peces introducidos; la tabla tiene las tres series de cada pareja, y el gráfico la diferencia de cada una.
 
 En el incendio de Lanjarón (Sierra Nevada, 22 de septiembre de 2005), el NDVI de Landsat del área quemada frente a su
 anillo de control, con una referencia de 10 años, da una caída del 61 % (S95 de 0,15) y un tiempo de recuperación de

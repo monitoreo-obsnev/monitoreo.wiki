@@ -2457,6 +2457,11 @@ metrics of the post-fire trajectories of [Marcos et al. (2023)](https://doi.org/
   the second feature of the region): the same for the control and for the difference affected − control (a BACI
   design), which removes the variability of the climate of the region; in the difference, whose value is about 0, the
   equilibrium is a change of less than 1 MAD.
+- **Several pairs at once** (`pairs`, instead of `affected` and `control`: a list of `[affected, control]`, names of
+  features of the region; `monitoreo recovery --pairs '[["fence1", "around1"], ["fence2", "around2"]]'`,
+  `mo_recovery_metrics(pairs = list(c("fence1", "around1"), ...))`): the same BACI of each pair in one call, e.g. the
+  fenced plots and the land around each, treated and untreated stands, or lakes with and without introduced fish; the
+  table has the three series of each pair, and the chart the difference of each pair.
 
 Over the fire of Lanjarón (Sierra Nevada, 22 September 2005), the NDVI of Landsat of the burned area against its
 control ring, with a reference of 10 years, gives a drop of 61 % (S95 0.15) and a recovery time of 6.6 years, the same
