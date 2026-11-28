@@ -17,7 +17,7 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 | Water | NDWI, LSWI, MSI, Chl-a, NDCI |
 | Snow | NDSI, SCF, SCD, SMOD |
 | Fire | NBR, RBR, RdNBR, BURNDATE, and the burn severity |
-| Energy and temperature | LST, ALBEDO, ET, LE |
+| Energy and temperature | LST, LST_NIGHT, ALBEDO, ET, LE |
 | Atmosphere | ARSL, CF |
 | Climate | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, PDSI, SPEI1, SPEI3, SPEI6, SPEI12, BIO01 to BIO19 |
 | Terrain | ELEVATION, SLOPE, ASPECT, TWI |
@@ -53,6 +53,7 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 | `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
 | `LE` | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
 | `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
+| `LST_NIGHT` | Land surface temperature of the night | MODIS MOD11A1 and MYD11A1 (1 km), ECOSTRESS (70 m) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Normalized burn ratio (fires) | Sentinel-2 (20 m), Landsat | – |
@@ -552,6 +553,17 @@ mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-3
     at 30 m but measured with thermal pixels of 60 to 120 m depending on the satellite.
 - **Beware**: there are data only under clear skies, so the series have gaps and lean towards the days without clouds.
   The time of the pass, the slope and the aspect (sunny or shady slopes) change it a lot.
+
+- **At night** (`LST_NIGHT`): the land surface temperature of the night, to see the cold air that pools in valleys
+  and hollows (inversions) and the cold refuges of the mountains:
+  - sensor `Modis`: MOD11A1 (Terra, about 22:30) and MYD11A1 (Aqua, about 1:30), band `LST_Night_1km`, 1 km, since
+    2000, only the pixels of good quality of the night (`QC_Night` bits 0-1 = 0);
+  - sensor `ECOSTRESS`: ECO_L2T_LSTE v002 (`NASA/ECOSTRESS/L2T_LSTE/V2`, [Hook & Hulley, 2022](https://doi.org/10.5067/ECOSTRESS/ECO_L2T_LSTE.002);
+    [Hulley et al., 2022](https://doi.org/10.1109/TGRS.2021.3079879)), 70 m, since 2018-07-09, from the International
+    Space Station, which passes over a place at a different hour each time: only its images between 22 h and 4 h of
+    local solar time (the hour of the image plus the longitude of the centre of its tile / 15), night all the year in
+    the mid latitudes, without clouds nor water (its bands `cloud` and `water`). Its images of the day are too few for
+    series (in Sierra Nevada, 2 to 8 a year), so it has no day LST. A few nights a month: monthly or annual steps.
 
 ### ALBEDO
 

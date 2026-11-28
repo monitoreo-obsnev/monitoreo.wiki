@@ -18,7 +18,7 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 | Agua (Water) | NDWI, LSWI, MSI, Chl-a, NDCI |
 | Nieve (Snow) | NDSI, SCF, SCD, SMOD |
 | Incendios (Fire) | NBR, RBR, RdNBR, BURNDATE y la severidad de un incendio |
-| Energía y temperatura (Energy and temperature) | LST, ALBEDO, ET, LE |
+| Energía y temperatura (Energy and temperature) | LST, LST_NIGHT, ALBEDO, ET, LE |
 | Atmósfera (Atmosphere) | ARSL, CF |
 | Clima (Climate) | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, PDSI, SPEI1, SPEI3, SPEI6, SPEI12, BIO01 a BIO19 |
 | Relieve (Terrain) | ELEVATION, SLOPE, ASPECT, TWI |
@@ -56,6 +56,7 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
 | `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
 | `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
+| `LST_NIGHT` | Temperatura de la superficie de noche | MODIS MOD11A1 y MYD11A1 (1 km), ECOSTRESS (70 m) | ºC |
 | `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
 | `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
 | `NBR` | Índice normalizado de quema (incendios) | Sentinel-2 (20 m), Landsat | – |
@@ -554,6 +555,18 @@ mo.map_layer({'wdpa_id': 389011}, 'SMOD', 'Sentinel-2', '2017-01-01', '2025-12-3
     servida a 30 m pero medida con píxeles térmicos de 60 a 120 m según el satélite.
 - **Cuidado**: solo hay dato con cielo despejado, así que las series tienen huecos y se inclinan hacia los días sin
   nubes. La hora de paso, la pendiente y la orientación (laderas al sol o a la sombra) la cambian mucho.
+
+- **De noche** (`LST_NIGHT`): la temperatura de la superficie de la noche, para ver el aire frío que se acumula en
+  valles y hondonadas (inversiones) y los refugios fríos de la montaña:
+  - sensor `Modis`: MOD11A1 (Terra, hacia las 22:30) y MYD11A1 (Aqua, hacia la 1:30), banda `LST_Night_1km`, 1 km,
+    desde 2000, solo los píxeles de buena calidad de la noche (`QC_Night` bits 0-1 = 0);
+  - sensor `ECOSTRESS`: ECO_L2T_LSTE v002 (`NASA/ECOSTRESS/L2T_LSTE/V2`, [Hook y Hulley, 2022](https://doi.org/10.5067/ECOSTRESS/ECO_L2T_LSTE.002);
+    [Hulley et al., 2022](https://doi.org/10.1109/TGRS.2021.3079879)), 70 m, desde el 2018-07-09, desde la Estación
+    Espacial Internacional, que pasa por un lugar a una hora distinta cada vez: solo sus imágenes de entre las 22 h y
+    las 4 h de hora solar local (la hora de la imagen más la longitud del centro de su tesela / 15), de noche todo el
+    año en latitudes medias, sin nubes ni agua (sus bandas `cloud` y `water`). Sus imágenes de día son demasiado pocas
+    para series (en Sierra Nevada, de 2 a 8 al año), así que no tiene LST de día. Unas pocas noches al mes: pasos
+    mensuales o anuales.
 
 ### ALBEDO
 
