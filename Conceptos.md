@@ -14,7 +14,7 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 
 | Tema | Variables |
 |---|---|
-| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP, TCB, TCG, TCW |
+| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP, TCB, TCG, TCW, CANOPY_HEIGHT, TREE_COVER |
 | Agua (Water) | NDWI, LSWI, MSI, Chl-a, NDCI |
 | Nieve (Snow) | NDSI, SCF, SCD, SMOD |
 | Incendios (Fire) | NBR, RBR, RdNBR, BURNDATE y la severidad de un incendio |
@@ -66,6 +66,8 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | `SLOPE` | Pendiente | Copernicus DEM GLO-30 | grados |
 | `ASPECT` | Orientación: hacia dónde mira cada ladera | Copernicus DEM GLO-30 | grados desde el norte |
 | `TWI` | Índice topográfico de humedad | MERIT Hydro (90 m) | – |
+| `CANOPY_HEIGHT` | Altura del dosel (2020) | ETH Global Canopy Height (10 m) | m |
+| `TREE_COVER` | Cobertura arbórea (2000) | Hansen Global Forest Change v1.13 (30 m) | % |
 | `CF` | Frecuencia de nubes | MODIS Terra MOD09GA y Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
 | `PRECIP` | Precipitación | ERA5-Land (11 km) y TerraClimate (4,6 km), mensual; CHIRPS (5,5 km), diaria | mm/mes, mm/día |
 | `TMEAN`, `TMIN`, `TMAX` | Temperatura del aire media, mínima y máxima | ERA5-Land; `TMIN` y `TMAX`, también TerraClimate | °C |
@@ -785,6 +787,43 @@ mo.map_layer({'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-3
   - Zevenbergen, L. W., y Thorne, C. R. (1987). Quantitative analysis of land surface topography. *Earth Surface
     Processes and Landforms*, 12(1), 47–56. https://doi.org/10.1002/esp.3290120107
 
+
+### CANOPY_HEIGHT y TREE_COVER: altura del dosel y cobertura arbórea
+
+- **Qué miden**: la estructura del dosel forestal, como capas fijas, sin fechas (como la elevación):
+  - `CANOPY_HEIGHT` (sensor `ETH`): la altura de la parte alta del dosel en 2020, en metros, a 10 m, de la ETH de
+    Zúrich ([Lang et al., 2023](https://doi.org/10.1038/s41559-023-02206-6)): la estima un modelo de aprendizaje
+    profundo a partir de las imágenes de Sentinel-2 de 2020, entrenado con las alturas del lidar GEDI (una imagen del
+    GEE Community Catalog, `users/nlang/ETH_GlobalCanopyHeight_2020_10m_v1`; su desviación típica es
+    `users/nlang/ETH_GlobalCanopyHeightSD_2020_10m_v1`). Es una estimación, no una medida: sus errores crecen con la
+    altura de los árboles y en pendientes fuertes, y no ve los claros más pequeños que su píxel.
+  - `TREE_COVER` (sensor `Hansen`): el % de cada píxel de 30 m cubierto por la copa de la vegetación de más de 5 m en
+    2000, a partir de Landsat, del Global Forest Change v1.13 (2000-2025)
+    ([Hansen et al., 2013](https://doi.org/10.1126/science.1244693); banda `treecover2000` de
+    `UMD/hansen/global_forest_change_2025_v1_13`). Es la cobertura de 2000: las pérdidas desde entonces están en su
+    banda `lossyear` (1 a 25 para 2001 a 2025), que se puede calcular con `image` y `band`.
+- **Cómo usarlas**: mapas, GeoTIFF y estadísticas de una región; zonas de `region_stats` (p. ej., la tendencia del
+  NDVI por clases de cobertura arbórea) y condiciones de `where` (solo el bosque: `{'variable': 'TREE_COVER',
+  'sensor': 'Hansen', 'min': 50}`; solo los rodales altos: `{'variable': 'CANOPY_HEIGHT', 'sensor': 'ETH', 'min':
+  10}`). Sin series temporales, tendencias ni comparación de periodos; no hacen falta `start` ni `end`, y no se
+  aplican el periodo, la métrica ni los filtros de píxeles. En píxeles de más del doble que los de los datos, la media
+  de sus píxeles.
+- **Licencia**: las dos son CC BY 4.0; lo dicen los créditos de los resultados.
+
+```python
+# La altura del dosel del Parque Nacional de la Sierra de las Nieves, y el NDVI solo donde la cobertura arbórea
+# pasaba del 50 %
+mo.region_stats({'wdpa_id': 555700945}, 'CANOPY_HEIGHT', 'ETH')
+mo.map_layer({'wdpa_id': 555700945}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31',
+             where=[{'variable': 'TREE_COVER', 'sensor': 'Hansen', 'min': 50}])
+```
+
+- **Referencias**:
+  - Lang, N., Jetz, W., Schindler, K., & Wegner, J. D. (2023). A high-resolution canopy height model of the Earth.
+    *Nature Ecology & Evolution*, 7(11), 1778–1789. https://doi.org/10.1038/s41559-023-02206-6
+  - Hansen, M. C., Potapov, P. V., Moore, R., Hancher, M., Turubanova, S. A., Tyukavina, A., et al. (2013).
+    High-resolution global maps of 21st-century forest cover change. *Science*, 342(6160), 850–853.
+    https://doi.org/10.1126/science.1244693
 ### CF: frecuencia de nubes
 
 - **Qué mide**: con qué frecuencia hay nubes sobre cada píxel: de todas las veces que el satélite lo vio en el periodo,
