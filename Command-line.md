@@ -119,6 +119,15 @@ SITE_ID    NAME                  DESIG                                          
 349268     Doñana                Parque Natural                                  ESP   682.4
 ```
 
+`monitoreo burnt` finds the burnt areas of EFFIS (2000 to today) in a region or a country, the largest first; their
+[official perimeter](Concepts#official-perimeters) is `--region '{"effis_id": ID}'`, and that of an activation of
+Copernicus EMS, `--region '{"ems": "EMSR375"}'`:
+
+```bash
+monitoreo burnt --region '{"wdpa_id": 555546231}' --start 2010-01-01 --min-area 50
+monitoreo burnt --country PT --start 2022-01-01 --end 2022-12-31 --min-area 5000
+```
+
 `monitoreo seas` finds the oceans and seas by their English name, with their MRGID, without Earth Engine:
 
 ```bash

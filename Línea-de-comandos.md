@@ -121,6 +121,15 @@ SITE_ID    NAME                  DESIG                                          
 349268     Doñana                Parque Natural                                  ESP   682.4
 ```
 
+`monitoreo burnt` busca las áreas quemadas de EFFIS (de 2000 a hoy) en una región o un país, de mayor a menor; su
+[perímetro oficial](Conceptos#perímetros-oficiales) es `--region '{"effis_id": ID}'`, y el de una activación de
+Copernicus EMS, `--region '{"ems": "EMSR375"}'`:
+
+```bash
+monitoreo burnt --region '{"wdpa_id": 555546231}' --start 2010-01-01 --min-area 50
+monitoreo burnt --country PT --start 2022-01-01 --end 2022-12-31 --min-area 5000
+```
+
 `monitoreo seas` busca los océanos y mares por su nombre en inglés, con su MRGID, sin Earth Engine:
 
 ```bash

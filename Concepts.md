@@ -1225,6 +1225,10 @@ these keys:
 | Point, with a buffer in meters | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometry, Feature or FeatureCollection) | `{'geojson': ..., 'name_field': 'name'}` | `mo_geojson(...)` | – |
 | Vector file (GeoPackage, shapefile...) | `{'file': 'zones.gpkg', 'name_field': 'name'}` (and `layer`) | `mo_sf(sf::st_read("zones.gpkg"), "name")` | Layer (selected features or all) |
+| An [official perimeter](#official-perimeters) of [Copernicus EMS](https://mapping.emergency.copernicus.eu): the burnt or flooded area of an activation | `{'ems': 'EMSR375'}` (and `aoi`, `product`, `monitoring`) | `mo_ems("EMSR375")` | – |
+| A burnt area of [EFFIS](https://forest-fire.emergency.copernicus.eu) by its id | `{'effis_id': 17545}` or a list | `mo_effis(17545)` | – |
+| A layer of a WFS (e.g. the burnt areas of ICNF) | `{'wfs': URL, 'layer': 'BDG:ardida_2022'}` (and `cql_filter`, `filter`, `name_field`, `dissolve`) | `mo_wfs(URL, "BDG:ardida_2022")` | Add it as a layer |
+| A vector file on the web (e.g. the fire perimeters of REDIAM) | `{'url': URL}` (and `layer`, `filter`, `name_field`, `dissolve`) | `mo_url(URL)` | Add it as a layer |
 
 With any of them, `within` keeps only its part inside another region
 ([A region within another](#a-region-within-another-within)).
@@ -1266,6 +1270,37 @@ With any of them, `within` keeps only its part inside another region
 - Islands are those of more than 1 km² of Global Islands (Sayre et al. 2019, licence CC BY-SA 4.0), with their name
   if they have one (in English: *Majorca*).
 - Vector files need GDAL (the conda environment and QGIS bring it).
+
+### Official perimeters
+
+<a id="official-perimeters"></a>The perimeters that official services publish are regions too. MonitorEO downloads
+them once, to `~/MonitorEO/perimeters` (with a note next to each file of where it comes from and when), sends their
+polygons to Earth Engine simplified by 5 m, and cites them with the credit lines their sources ask for:
+
+- **Copernicus EMS** (rapid mapping): `{'ems': 'EMSR375'}` is the observed event (the burnt area of a fire, the
+  flooded area of a flood) of each area of interest (AOI) of the activation, a feature each, from its grading product
+  or, without one, its last delineation (its last monitoring). `aoi` (its number), `product` (`'delineation'` or
+  `'grading'`) and `monitoring` (its number; 0 is the first product) choose others. It works with the activations of
+  the dashboard of EMS (from 2023) and with the earlier ones, whose vector packages their page links. The credit line
+  is the one of the [citation guidelines of EMS](https://mapping.emergency.copernicus.eu/about/citation-guidelines/),
+  e.g. *Copernicus Emergency Management Service (© 2019 European Union), [EMSR375] La Granja de San Ildefonso (AOI01):
+  Grading Map*.
+- **EFFIS**: `{'effis_id': 17545}` is a burnt area of the European Forest Fire Information System (2000 to today),
+  named by its place, date and hectares. `find_burnt_areas` finds them in a region
+  (`find_burnt_areas({'wdpa_id': 555546231}, start='2010-01-01', min_area_ha=50)`) or in a country
+  (`find_burnt_areas(country='PT', start='2022-01-01', end='2022-12-31')`), the largest first: also
+  `monitoreo burnt`, `mo_burnt_areas()`, the MCP server and the assistant. They cite San-Miguel-Ayanz et al. (2012),
+  [doi:10.5772/28441](https://doi.org/10.5772/28441).
+- **A WFS**: `{'wfs': 'https://si.icnf.pt/wfs/areas_ardidas', 'layer': 'BDG:ardida_2022', 'cql_filter': 'AreaHaSIG >
+  10000', 'name_field': 'Cod_SGIF'}` are the burnt areas of ICNF (Portugal) of 2022 of more than 10,000 ha.
+  `cql_filter` goes to the server (GeoServer understands it), `filter` is an OGR SQL condition applied after the
+  download, and `dissolve` joins all the features in one. The layers of a WFS are in its GetCapabilities.
+- **A file on the web**: `{'url': ...}` (GeoJSON, GeoPackage, KML, a zipped shapefile...), with `layer`, `filter`,
+  `name_field` and `dissolve`, e.g. the fire perimeters that REDIAM (Andalusia) publishes as files. A server whose
+  certificate cannot be verified is not used: download the file yourself and give it as `{'file': ...}`.
+- The answers of the services are kept 7 days, and the products of EMS for ever (each version has its own name).
+  Downloads of more than 500 MB are refused. The Earth Engine app cannot download outside Earth Engine, so it does not
+  have them; in QGIS, add the WFS or the file as a layer, which is a region.
 
 ### Biomes
 

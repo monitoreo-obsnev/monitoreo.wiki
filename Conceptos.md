@@ -1237,6 +1237,10 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometría, Feature o FeatureCollection) | `{'geojson': ..., 'name_field': 'nombre'}` | `mo_geojson(...)` | – |
 | Fichero vectorial (GeoPackage, shapefile...) | `{'file': 'zonas.gpkg', 'name_field': 'nombre'}` (y `layer`) | `mo_sf(sf::st_read("zonas.gpkg"), "nombre")` | Layer (selected features or all) |
+| Un [perímetro oficial](#perímetros-oficiales) de [Copernicus EMS](https://mapping.emergency.copernicus.eu): la superficie quemada o inundada de una activación | `{'ems': 'EMSR375'}` (y `aoi`, `product`, `monitoring`) | `mo_ems("EMSR375")` | – |
+| Un área quemada de [EFFIS](https://forest-fire.emergency.copernicus.eu) por su id | `{'effis_id': 17545}` o una lista | `mo_effis(17545)` | – |
+| Una capa de un WFS (p. ej. las áreas quemadas del ICNF) | `{'wfs': URL, 'layer': 'BDG:ardida_2022'}` (y `cql_filter`, `filter`, `name_field`, `dissolve`) | `mo_wfs(URL, "BDG:ardida_2022")` | Añádela como capa |
+| Un fichero vectorial de la web (p. ej. los perímetros de incendios de la REDIAM) | `{'url': URL}` (y `layer`, `filter`, `name_field`, `dissolve`) | `mo_url(URL)` | Añádelo como capa |
 
 Con cualquiera de ellas, `within` deja solo su parte dentro de otra región
 ([Una región dentro de otra](#una-región-dentro-de-otra-within)).
@@ -1278,6 +1282,38 @@ Con cualquiera de ellas, `within` deja solo su parte dentro de otra región
 - Las islas son las de más de 1 km² de Global Islands (Sayre et al. 2019, licencia CC BY-SA 4.0), con su nombre si lo
   tiene (en inglés: *Majorca*).
 - Los ficheros vectoriales necesitan GDAL (lo trae el entorno de conda y QGIS).
+
+### Perímetros oficiales
+
+<a id="perímetros-oficiales"></a>Los perímetros que publican los servicios oficiales también son regiones. MonitorEO
+los descarga una vez, en `~/MonitorEO/perimeters` (junto a cada fichero, una nota de dónde viene y cuándo), manda sus
+polígonos a Earth Engine simplificados a 5 m y los cita con las líneas de créditos que piden sus fuentes:
+
+- **Copernicus EMS** (cartografía rápida): `{'ems': 'EMSR375'}` es el evento observado (la superficie quemada de un
+  incendio, la inundada de una inundación) de cada área de interés (AOI) de la activación, una entidad cada una, de su
+  producto de *grading* o, si no tiene, de su última delineación (su último seguimiento). `aoi` (su número), `product`
+  (`'delineation'` o `'grading'`) y `monitoring` (su número; 0 es el primer producto) eligen otros. Funciona con las
+  activaciones del panel de EMS (desde 2023) y con las anteriores, cuyos paquetes vectoriales enlaza su página. La
+  línea de créditos es la de las [pautas de cita de EMS](https://mapping.emergency.copernicus.eu/about/citation-guidelines/),
+  p. ej. *Copernicus Emergency Management Service (© 2019 European Union), [EMSR375] La Granja de San Ildefonso
+  (AOI01): Grading Map*.
+- **EFFIS**: `{'effis_id': 17545}` es un área quemada del Sistema Europeo de Información sobre Incendios Forestales
+  (de 2000 a hoy), con el nombre de su lugar, su fecha y sus hectáreas. `find_burnt_areas` las busca en una región
+  (`find_burnt_areas({'wdpa_id': 555546231}, start='2010-01-01', min_area_ha=50)`) o en un país
+  (`find_burnt_areas(country='PT', start='2022-01-01', end='2022-12-31')`), de mayor a menor: también
+  `monitoreo burnt`, `mo_burnt_areas()`, el servidor MCP y el asistente. Se citan con San-Miguel-Ayanz et al. (2012),
+  [doi:10.5772/28441](https://doi.org/10.5772/28441).
+- **Un WFS**: `{'wfs': 'https://si.icnf.pt/wfs/areas_ardidas', 'layer': 'BDG:ardida_2022', 'cql_filter': 'AreaHaSIG >
+  10000', 'name_field': 'Cod_SGIF'}` son las áreas quemadas del ICNF (Portugal) de 2022 de más de 10.000 ha.
+  `cql_filter` va al servidor (lo entiende GeoServer), `filter` es una condición de OGR SQL que se aplica tras la
+  descarga y `dissolve` une todas las entidades en una. Las capas de un WFS están en su GetCapabilities.
+- **Un fichero de la web**: `{'url': ...}` (GeoJSON, GeoPackage, KML, un shapefile comprimido...), con `layer`,
+  `filter`, `name_field` y `dissolve`, p. ej. los perímetros de incendios que la REDIAM (Andalucía) publica como
+  ficheros. No se usa un servidor cuyo certificado no se puede verificar: descarga el fichero tú y dalo como
+  `{'file': ...}`.
+- Las respuestas de los servicios se guardan 7 días, y los productos de EMS para siempre (cada versión tiene su propio
+  nombre). Las descargas de más de 500 MB se rechazan. La app de Earth Engine no puede descargar fuera de Earth Engine,
+  así que no los tiene; en QGIS, añade el WFS o el fichero como capa, que es una región.
 
 ### Biomas
 
