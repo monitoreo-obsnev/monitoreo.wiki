@@ -363,6 +363,10 @@ También responde preguntas sobre la herramienta con este manual, que descarga d
 su resolución?"*, *"¿Qué filtros de nubes se aplican?"*, *"¿Cómo cito MonitorEO?"*. Debajo de la respuesta salen los
 apartados del manual de los que la ha sacado (**From the manual: …**), con su enlace.
 
+También conoce las recetas de los casos de estudio (cómo se calculó cada perturbación de los parques nacionales de
+EVEREST): *"¿Cómo se estudió el incendio del Teide de 2023?"*. El modelo de MonitorEO y GLM leen la receta entera y
+pueden explicar cada paso; un modelo de este ordenador (Ollama) lee sus partes principales y te da su enlace.
+
 Si no sabes qué preguntar o cómo, pídele ejemplos: *"¿Hay algún artículo del equipo sobre la tendencia de la vegetación
 en espacios protegidos?"*. Busca en las [publicaciones del equipo](Publicaciones), cada una con la pregunta que
 respondió, y te propone la petición que lo hace con MonitorEO, ajustada a tu área y tus fechas.
