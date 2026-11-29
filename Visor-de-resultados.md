@@ -32,13 +32,13 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
 - La zona (con su enlace a la WDPA), su superficie, las variables, los periodos, los análisis, la fecha, la autoría y
   la serie a la que pertenece y sus etiquetas (cada una lleva al catálogo con los informes de esa etiqueta).
 - El resultado.
-- **Un mapa por cada GeoTIFF**, sobre «Map (OpenStreetMap)» o «PNOA orthophoto (Spain)» (o «No base map»): el que
-  eligió quien lo publicó (`basemap`; si no, OpenStreetMap), y se puede cambiar en **Base map**. Se abre con el
+- **Un mapa por cada GeoTIFF**, sobre «Mapa (OpenStreetMap)» u «Ortofoto PNOA (España)» (o «Sin mapa de fondo»): el que
+  eligió quien lo publicó (`basemap`; si no, OpenStreetMap), y se puede cambiar en **Mapa de fondo**. Se abre con el
   mapa entero o, si el informe lo dice (`view`), en una parte de él (p. ej. donde se ven sus manchas pequeñas); el
   botón **⤢** enseña el mapa entero. Con su
-  **Opacity**: se elige la capa del GeoTIFF en **Layer** (p. ej. la pendiente, el p-valor o los años con datos de una
-  tendencia), y en las tendencias, los píxeles sin tendencia significativa se pueden ver en gris («Gray where the trend
-  is not significant (p ≥ 0.05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del GeoTIFF
+  **Opacidad**: se elige la capa del GeoTIFF en **Capa** (p. ej. la pendiente, el p-valor o los años con datos de una
+  tendencia), y en las tendencias, los píxeles sin tendencia significativa se pueden ver en gris («En gris donde la
+  tendencia no es significativa (p ≥ 0,05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del GeoTIFF
   con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón. El GeoTIFF de una
   capa categórica (las ecorregiones o los biomas, `ECOREGION` y `BIOME` de `download_image`) se pinta con el color de
   cada clase y su leyenda tiene las clases del mapa, con su código y su nombre, como la severidad de un incendio; al
@@ -89,7 +89,7 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   no tiene clases, es una tabla de sus estadísticos en cada región (media, mediana, percentiles 10 y 90, mínimo, máximo
   y hectáreas). Cada gráfico tiene su tabla, se descarga en PNG o SVG y muestra los valores al pasar el ratón.
 - El método y las secciones del informe, las descargas (GeoTIFF, CSV, gráficos, PDF) y, en cada resultado, **cómo se
-  calculó** («How it was computed»): la herramienta, la llamada equivalente en Python y sus argumentos. Los datos de
+  calculó**: la herramienta, la llamada equivalente en Python y sus argumentos. Los datos de
   Earth Engine por su ID se nombran por su ID y su banda o, con varias bandas combinadas, por su suma o su media
   (*IDAHO_EPSCOR/TERRACLIMATE sum of aet, def*; ver [Conceptos](Conceptos#varias-bandas-su-suma-o-su-media)).
 - Cómo citarlo y su licencia, y la descripción, los agradecimientos y los logos de MonitorEO-OBSNEV.
@@ -98,7 +98,20 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
 
 <p align="center"><img src="images/visor_serie.jpg" width="760" alt="NDVI medio de julio y agosto en Ordesa de 1985 a 2024, con las rectas de Sen de toda la serie y de cada generación de Landsat, y las cifras de la tendencia"></p>
 
-Funciona en el móvil y en modo oscuro, y no necesita instalar nada. Los textos del visor están en inglés («Results of MonitorEO», «Choose a report to see its maps, charts and data.»); los de cada informe (título, respuesta, método) están como los escribió quien lo publicó.
+Funciona en el móvil y en modo oscuro, y no necesita instalar nada.
+
+**En español y en inglés.** La cabecera de las dos páginas tiene un selector **English / Español**. El idioma es el de
+la dirección (`?lang=es` o `?lang=en`), si no el que eligió quien lo visita la última vez (guardado en el navegador), y
+si no el del navegador (español si está en español; inglés en otro caso). Cada idioma está entero en su idioma: el
+catálogo muestra solo los informes publicados en él, y todos los textos de las páginas (filtros, botones, la ficha del
+informe, «Cómo se calculó», las descargas, «Cómo citar», los mapas, los gráficos con sus etiquetas emergentes y tablas,
+los mensajes y el pie) están en ese idioma, con sus números y fechas (en español, `0,25` y `29 oct 2026`). Cambiar de
+idioma en un informe abre el mismo informe en el otro idioma; si no está publicado en ese idioma, la página lo dice, con
+un enlace a la versión que existe y al catálogo. Los enlaces entre las páginas mantienen el idioma. Cuando el idioma
+viene solo del navegador o de una elección guardada (no de `?lang=`), un catálogo sin ningún informe en ese idioma se
+abre en el idioma que los tiene; y cuando viene solo del navegador, un informe publicado solo en el otro idioma (un
+enlace antiguo `report.html?id=...`) se abre en ese idioma. Los textos de cada
+informe (título, respuesta, método) están como los escribió quien lo publicó, en el idioma del informe.
 
 ## Publicar un informe
 
@@ -163,8 +176,21 @@ su orden, p. ej. `[Seco, Intermedio, Húmedo]` en vez de «below 0.05», «0.05 
 clases), `breaks` (un mapa en las clases de sus valores, como `area_by_class` con `breaks`, p. ej. `[0.05, 0.10]`: sus
 capas, salvo la diferencia de una comparación, con un color por clase, los de `area_by_class` o los de `palette`, uno por
 clase, y al pulsar un píxel su valor y su clase), `chart_title` y `chart_caption` (los del gráfico, o de la tabla del RBR, de
-`burn_severity`). Del informe se pueden dar también `question`, `keywords`, `license` y `thumbnail` (la imagen del
-catálogo; por defecto, el primer mapa).
+`burn_severity`), `png` (el PNG de su gráfico para descargar: ver [Dos idiomas](#dos-idiomas)) y `labels` (ver más
+abajo). Del informe se pueden dar también `question`, `keywords`, `license`, `thumbnail` (la imagen del catálogo; por
+defecto, el primer mapa), `lang` y `labels`.
+
+**Nombres de las regiones en los gráficos.** Las series, zonas y leyendas de los gráficos llevan el nombre de las
+regiones de las llamadas, como los tienen sus CSV (p. ej. `pinar_denso`, `afectada_solana_sant_maurici`, `control`).
+`labels` da los nombres que muestra el visor en su lugar, en el idioma del informe, sin cambiar los ficheros de datos
+(cada gráfico de `report.json` los guarda en `region_labels`):
+
+```yaml
+labels: {pinar_denso: Pinar denso, afectada_solana_sant_maurici: Solana quemada, control: Control}
+results:
+  - answer: data/series.json
+    labels: {control: Anillo de control}  # solo de este resultado, sobre los del informe
+```
 
 **Etiquetas y mapa base.** `tags` son etiquetas cortas (hasta 40 caracteres, sin `<` ni `>`), como el proyecto o la
 serie de informes: salen en la tarjeta y en la ficha del informe, y el catálogo filtra por ellas. `basemap` es el mapa
@@ -183,10 +209,42 @@ el método del informe debe decir cómo se hizo.
 
 **Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:
 `CC-BY-SA-4.0`, `CC0-1.0` o `{name: ..., url: ..., text: ...}` (el texto sigue a dos puntos: «se pueden...»). El
-visor la muestra en la ficha del informe y en «How to cite», y la del sitio en el pie de cada página.
+visor la muestra en la ficha del informe y en «Cómo citar», y la del sitio en el pie de cada página.
 
 La zona, su ID de WDPA, las variables, los periodos y los tipos de análisis se sacan de las llamadas. Un YAML puede
 tener varios informes en `reports:`; sus otras claves valen para todos.
+
+### Dos idiomas
+
+Un informe está en un idioma, `lang: en` (inglés, por defecto) o `lang: es` (español). Los dos idiomas de un informe son
+**dos informes con el mismo `id`** y distinto `lang`, cada uno con sus textos en su idioma; sus resultados (datos,
+mapas, tablas) son los mismos ficheros. En un YAML, un `lang` arriba vale para todos sus informes:
+
+```yaml
+id: 2026-10-teide-incendio
+files: mcp_out
+results: [{answer: data/te_burn.json}]
+reports:
+  - {lang: en, title: Which part of the park did the August 2023 fire burn?, summary: 956 ha burned ...}
+  - {lang: es, title: ¿Qué parte del parque quemó el incendio de agosto de 2023?, summary: Ardieron 956 ha ...}
+```
+
+Los textos que escribe la propia publicación salen en el idioma del informe: los títulos por defecto de los resultados,
+los nombres y unidades de las capas de los mapas, sus leyendas (las clases de severidad, las clases de los valores) y
+cómo se estiraron sus colores, los nombres de las variables y de los análisis, los títulos de los ficheros de las
+descargas, los periodos (`15 may 2023 - 14 ago 2023`), la autoría por defecto y la licencia. Los códigos de las variables
+(NDVI, LST) y las referencias se quedan como están.
+
+Cada idioma tiene su propia imagen del catálogo (`thumbnail.png`, `thumbnail.es.png`: el `thumbnail` de cada uno, o su
+primer mapa). Otras imágenes con textos también pueden ser distintas en cada idioma: las figuras (`file:` de un PNG, PDF
+o SVG) y las descargas. Si el fichero de un idioma no es igual que el del otro, cada uno guarda el suyo
+(`files/figura.es.png`); publicar un idioma nunca sustituye los ficheros del otro. Los gráficos PNG que dibujan las herramientas (`time_series`, `trend_table`, `compare_series`,
+`area_by_class`...) tienen sus textos en inglés: un informe en español no los ofrece (el visor dibuja cada gráfico a
+partir de su CSV, en español), salvo que su resultado dé uno con `png: ruta/del/grafico.png`. Otras imágenes que
+dibujan las herramientas se muestran tal cual, con sus textos en inglés: las animaciones (GIF y MP4 de `timelapse`),
+las figuras de mapas (`map_figure`, o `map_layer` con `figure`) y el diagrama de Sankey de los cambios de una cubierta del
+suelo (`area_by_class` con dos años). Al publicar un informe en español que las tiene se avisa de cada una; para tenerlas
+en español, da tu propio fichero (`file:` de la figura o de la animación, `png:` del diagrama).
 
 ### 3. Publicar en la carpeta del sitio
 
@@ -196,7 +254,8 @@ monitoreo publish informe.yaml --site ~/visor
 
 Convierte los GeoTIFF a COG, copia los CSV y las descargas, hace la imagen del catálogo, escribe el `report.json` del
 informe y vuelve a hacer `catalog.json` con todos los informes, y copia el visor. Antes de escribir nada comprueba el
-informe: si falta un fichero o un dato, no publica nada. Volver a publicar el mismo `id` sustituye el informe.
+informe: si falta un fichero o un dato, no publica nada. Volver a publicar el mismo `id` en el mismo idioma sustituye
+ese informe; el otro idioma del mismo `id` y sus ficheros se quedan.
 
 ```bash
 monitoreo serve ~/visor          # el visor en este ordenador: http://127.0.0.1:8000/
@@ -233,7 +292,8 @@ monitoreo publish --check --site ~/visor
 La herramienta `publish_report` publica en la carpeta del sitio (`site`, la variable `MONITOREO_SITE` o
 `~/MonitorEO/visor`) los ficheros que acaban de escribir las otras herramientas, con los textos del informe. El
 servidor guarda cada llamada que escribe ficheros en `MONITOREO_OUTPUT/calls.jsonl`, y de ahí saca la llamada de cada
-fichero. También admite `tags` y `basemap`. Por ejemplo: *"Publica en el visor el mapa y la tabla de la tendencia
+fichero. También admite `tags`, `basemap` y `lang` (`en` o `es`: para los dos idiomas, se llama dos veces con el
+mismo `report_id`). Por ejemplo: *"Publica en el visor el mapa y la tabla de la tendencia
 que acabas de calcular, con el título '¿Ha cambiado el verdor de Sierra Nevada?', un resumen de una frase, la etiqueta
 PRESINMED y la ortofoto de fondo"*. El informe queda en la carpeta; se hace
 público al subirla (paso 4).
@@ -245,7 +305,8 @@ import monitoreo.services as mo
 
 mo.publish_report('informe.yaml', site='~/visor')          # o un diccionario con las mismas claves
 mo.check_site('~/visor')                                    # [] si todo está bien
-mo.remove_report('2026-10-teide-incendio', site='~/visor')
+mo.remove_report('2026-10-teide-incendio', site='~/visor')            # los dos idiomas
+mo.remove_report('2026-10-teide-incendio', site='~/visor', lang='es') # solo el de español
 ```
 
 ## Qué guarda cada informe
@@ -253,14 +314,19 @@ mo.remove_report('2026-10-teide-incendio', site='~/visor')
 ```
 visor/
   index.html, report.html, assets/      el visor
-  catalog.json                          los informes, del más reciente al más antiguo
+  catalog.json                          los informes, del más reciente al más antiguo: una entrada por id e idioma
   reports/2026-10-teide-incendio/
-    report.json                         textos, zona, variables, periodos, resultados, ficheros y llamadas
+    report.json                         el informe en inglés: textos, zona, variables, periodos, resultados, ficheros y llamadas
+    report.es.json                      el mismo informe en español
     maps/*.tif                          los mapas en COG, con todas sus capas
     data/*.csv                          las tablas
     files/                              los gráficos PNG de las herramientas y las demás descargas
-    thumbnail.png                       la imagen del catálogo
+    thumbnail.png                       la imagen del catálogo (thumbnail.es.png: la del informe en español)
 ```
+
+Cada entrada de `catalog.json` tiene su `lang` y su `path` (`reports/<id>/report.json` o `reports/<id>/report.es.json`),
+y el catálogo tiene el pie de cada idioma (`about_by_lang`, `license_by_lang`). Los sitios publicados antes de los
+idiomas, cuyos informes no tienen `lang`, están en inglés y siguen siendo válidos.
 
 `report.json` describe cada resultado: un mapa (su COG, su sistema de referencia, sus límites en grados, su resolución
 y, de cada capa, su nombre, su unidad, su leyenda y sus estadísticas) o un gráfico (su CSV, su tipo y su unidad), con
@@ -269,10 +335,12 @@ puede usar `catalog.json` y `report.json` para leer los resultados desde otro pr
 
 ## Mantenimiento
 
-- **Retirar un informe**: `monitoreo publish --remove ID --site ~/visor`.
+- **Retirar un informe**: `monitoreo publish --remove ID --site ~/visor` (los dos idiomas); solo uno de ellos, con sus
+  ficheros que no usa el otro: `monitoreo publish --remove ID --lang es --site ~/visor`.
 - **Cambiar las etiquetas de un informe publicado** sin publicarlo otra vez (p. ej. los publicados antes de las
   etiquetas, cuyo YAML está en otro sitio): `monitoreo publish --tags ID Snow "National parks" --site ~/visor`
-  (`--tags ID` solo se las quita; en Python, `services.tag_report`). Si se publica otra vez desde un YAML sin `tags`,
+  (`--tags ID` solo se las quita; en Python, `services.tag_report`): las de los dos idiomas. Si se publica otra vez
+  desde un YAML sin `tags`,
   el informe conserva las que tenía; `tags: []` se las quita.
 - **Corregir un informe**: cambiar el YAML y publicarlo otra vez (mismo `id`).
 - **Actualizar el visor** tras actualizar `monitoreo`: `monitoreo publish --site ~/visor` copia el visor nuevo y

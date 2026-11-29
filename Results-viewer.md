@@ -100,6 +100,18 @@ the PNOA orthophoto.
 
 It works on mobile and in dark mode, and nothing needs to be installed.
 
+**In English and in Spanish.** The header of both pages has a switch **English / Español**. The language is that of
+the address (`?lang=es` or `?lang=en`), else the one the visitor chose last time (saved in the browser), else that of
+the browser (Spanish if it is Spanish, English otherwise). Each language is entirely in its language: the catalog shows
+only the reports published in it, and every text of the pages (filters, buttons, the sheet of the report, “How it was
+computed”, the downloads, “How to cite”, the maps, the charts with their tooltips and tables, the messages and the
+footer) is in that language, with its numbers and dates (in Spanish, `0,25` and `29 oct 2026`). Switching the language
+on a report opens the same report in the other language; if it is not published in that language, the page says so,
+with a link to the version that exists and to the catalog. The links between the pages keep the language. When the
+language comes only from the browser or from a saved choice (not from `?lang=`), a catalog without any report in that
+language opens in the language that has them; and when it comes only from the browser, a report published only in the
+other language (an old link `report.html?id=...`) opens in that language.
+
 ## Publishing a report
 
 You need the MonitorEO Python environment with GDAL (the conda one of [Getting started](Getting-started)): the GeoTIFFs
@@ -148,7 +160,7 @@ downloads:
   - {path: informe.pdf, title: Full report (PDF)}
 ```
 
-The texts can be written in the language you prefer (the viewer shows them as written; the texts of the viewer itself are in English). Each result can be:
+The texts of a report are shown as written, in the language of the report (`lang`, below). Each result can be:
 
 | Form | For |
 |---|---|
@@ -164,8 +176,21 @@ of the map in the catalog image), `class_labels` (the names of the classes of an
 (a map in the classes of its values, as `area_by_class` with `breaks`, e.g. `[0.05, 0.10]`: its layers, except the
 difference of a comparison, with a colour per class, those of `area_by_class` or those of `palette`, one per class, and
 on clicking a pixel its value and its class), `chart_title` and `chart_caption` (those of the chart, or of the table of the RBR,
-of `burn_severity`). Of the report one can also give `question`, `keywords`, `license` and `thumbnail` (the catalog
-image; by default, the first map).
+of `burn_severity`), `png` (the PNG of its chart to download: see [Two languages](#two-languages)) and `labels` (see
+below). Of the report one can also give `question`, `keywords`, `license`, `thumbnail` (the catalog image; by default,
+the first map), `lang` and `labels`.
+
+**Names of the regions in the charts.** The series, zones and legends of the charts are named after the regions of the
+calls, as their CSVs have them (e.g. `pinar_denso`, `afectada_solana_sant_maurici`, `control`). `labels` gives the
+names the viewer shows instead, in the language of the report, without changing the data files (each chart of
+`report.json` keeps them in `region_labels`):
+
+```yaml
+labels: {pinar_denso: Dense pine forest, afectada_solana_sant_maurici: Burned south slope, control: Control}
+results:
+  - answer: data/series.json
+    labels: {control: Control ring}       # of this result only, over those of the report
+```
 
 **Tags and base map.** `tags` are short labels (up to 40 characters, without `<` or `>`), such as the project or the
 series of reports: they appear on the card and on the page of the report, and the catalog filters by them. `basemap`
@@ -189,6 +214,39 @@ viewer shows it in the sheet of the report and in “How to cite”, and that of
 The area, its WDPA ID, the variables, the periods and the types of analysis are taken from the calls. A YAML can have
 several reports in `reports:`; its other keys apply to all of them.
 
+### Two languages
+
+A report is in one language, `lang: en` (English, the default) or `lang: es` (Spanish). The two languages of a report
+are **two reports with the same `id`** and different `lang`, each with its texts in its language; their results (data,
+maps, tables) are the same files. In one YAML, a `lang` at the top applies to all its reports:
+
+```yaml
+id: 2026-10-teide-incendio
+files: mcp_out
+results: [{answer: data/te_burn.json}]
+reports:
+  - {lang: en, title: Which part of the park did the August 2023 fire burn?, summary: 956 ha burned ...}
+  - {lang: es, title: ¿Qué parte del parque quemó el incendio de agosto de 2023?, summary: Ardieron 956 ha ...}
+```
+
+The texts that publishing writes itself come out in the language of the report: the default titles of the results, the
+names and units of the layers of the maps, their legends (the severity classes, the classes of the values) and how
+their colours were stretched, the names of the variables and of the analyses, the titles of the files in the downloads,
+the periods (`15 may 2023 - 14 ago 2023`), the default authorship and the license. The codes of the variables (NDVI,
+LST) and the references stay as they are.
+
+Each language has its own catalog image (`thumbnail.png`, `thumbnail.es.png`: a `thumbnail` of each spec, or its
+first map). Other images with texts can be different in each language too: the figures (`file:` of a PNG, PDF or SVG)
+and the downloads. If the file of one language is not the same as that of the other, each keeps its own
+(`files/figure.es.png`); publishing one language never replaces the files of the other. The PNG charts that the tools draw (`time_series`, `trend_table`,
+`compare_series`, `area_by_class`...) have their texts in English: a report in Spanish does not offer them (the viewer
+draws each chart from its CSV, in Spanish), unless its result gives one with `png: path/of/the/chart.png`. Other
+images that the tools draw are shown as they are, with their texts in English: the animations (GIF and MP4 of
+`timelapse`), the figures of maps (`map_figure`, or `map_layer` with `figure`) and the Sankey diagram of the changes of
+a land cover (`area_by_class` with two years). Publishing a report in Spanish with them prints a warning for each one;
+to have them in Spanish, give your own file (`file:` of the figure or animation, `png:` of the diagram).
+
+
 ### 3. Publish to the site folder
 
 ```bash
@@ -197,8 +255,8 @@ monitoreo publish informe.yaml --site ~/visor
 
 It converts the GeoTIFFs to COG, copies the CSVs and the downloads, makes the catalog image, writes the `report.json` of
 the report and rebuilds `catalog.json` with all the reports, and copies the viewer. Before writing anything it checks the
-report: if a file or a piece of data is missing, it publishes nothing. Publishing the same `id` again replaces the
-report.
+report: if a file or a piece of data is missing, it publishes nothing. Publishing the same `id` and language again
+replaces that report; the other language of the same `id` and its files stay.
 
 ```bash
 monitoreo serve ~/visor          # the viewer on this computer: http://127.0.0.1:8000/
@@ -235,7 +293,7 @@ monitoreo publish --check --site ~/visor
 The `publish_report` tool publishes to the site folder (`site`, the `MONITOREO_SITE` variable or
 `~/MonitorEO/visor`) the files that the other tools have just written, with the texts of the report. The server saves
 each call that writes files in `MONITOREO_OUTPUT/calls.jsonl`, and from there it gets the call of each file. It also
-takes `tags` and `basemap`. For example: *"Publish in the viewer the map and the table of the trend you just computed,
+takes `tags`, `basemap` and `lang` (`en` or `es`: for both languages, call it twice with the same `report_id`). For example: *"Publish in the viewer the map and the table of the trend you just computed,
 with the title 'Has the greenness of Sierra Nevada changed?', a one-sentence summary, the tag PRESINMED and the
 orthophoto as base map"*. The report stays in the folder; it becomes
 public when you upload it (step 4).
@@ -247,7 +305,8 @@ import monitoreo.services as mo
 
 mo.publish_report('informe.yaml', site='~/visor')          # or a dictionary with the same keys
 mo.check_site('~/visor')                                    # [] if everything is fine
-mo.remove_report('2026-10-teide-incendio', site='~/visor')
+mo.remove_report('2026-10-teide-incendio', site='~/visor')            # both languages
+mo.remove_report('2026-10-teide-incendio', site='~/visor', lang='es') # only the Spanish one
 ```
 
 ## What each report stores
@@ -255,14 +314,19 @@ mo.remove_report('2026-10-teide-incendio', site='~/visor')
 ```
 visor/
   index.html, report.html, assets/      the viewer
-  catalog.json                          the reports, from the newest to the oldest
+  catalog.json                          the reports, from the newest to the oldest: one entry per id and language
   reports/2026-10-teide-incendio/
-    report.json                         texts, area, variables, periods, results, files and calls
+    report.json                         the report in English: texts, area, variables, periods, results, files and calls
+    report.es.json                      the same report in Spanish
     maps/*.tif                          the maps as COG, with all their layers
     data/*.csv                          the tables
     files/                              the PNG charts of the tools and the other downloads
-    thumbnail.png                       the catalog image
+    thumbnail.png                       the catalog image (thumbnail.es.png: that of the report in Spanish)
 ```
+
+Each entry of `catalog.json` has its `lang` and its `path` (`reports/<id>/report.json` or `reports/<id>/report.es.json`),
+and the catalog has the footer of each language (`about_by_lang`, `license_by_lang`). The sites published before the
+languages, whose reports have no `lang`, are in English and stay valid.
 
 `report.json` describes each result: a map (its COG, its reference system, its bounds in degrees, its resolution and,
 for each layer, its name, its unit, its legend and its statistics) or a chart (its CSV, its type and its unit), with the
@@ -271,10 +335,12 @@ tool and the arguments that produced it and the equivalent Python call. They are
 
 ## Maintenance
 
-- **Remove a report**: `monitoreo publish --remove ID --site ~/visor`.
+- **Remove a report**: `monitoreo publish --remove ID --site ~/visor` (both languages); only one of them, with its
+  files that the other one does not use: `monitoreo publish --remove ID --lang es --site ~/visor`.
 - **Change the tags of a published report** without publishing it again (e.g. those published before the tags, whose
   YAML is elsewhere): `monitoreo publish --tags ID Snow "National parks" --site ~/visor` (`--tags ID` alone removes
-  them; in Python, `services.tag_report`). Published again from a YAML without `tags`, a report keeps those it had;
+  them; in Python, `services.tag_report`): those of both languages. Published again from a YAML without `tags`, a
+  report keeps those it had;
   `tags: []` removes them.
 - **Correct a report**: change the YAML and publish it again (same `id`).
 - **Update the viewer** after updating `monitoreo`: `monitoreo publish --site ~/visor` copies the new viewer and
