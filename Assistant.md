@@ -714,17 +714,27 @@ the credits (`map_layer` with `figure`; see [Concepts](Concepts#figures-of-the-m
 
 ### Report
 
-**Create report (N)** gathers the results marked **In the report** (also the map views and the series of a pixel that you
-saved): it asks for a title, saves it in
+**Create report (N)** gathers everything, without you choosing anything: every result (also the map views and the
+series of a pixel that you saved) with its chart or map and its table of values, and a section **Data and methods**. It
+asks for a title, saves it in
 `~/MonitorEO/informes` and opens it in the browser. It is a single HTML file, with the charts and maps inside, that can
 be moved, sent or opened offline. The PDF needs no printer, nor a PDF printer: click **Print or save as PDF** and, as
 the destination, **Save as PDF**, which every browser has (in Firefox, **Save to PDF**; in Safari, the menu **PDF** at
 the bottom of the dialog > **Save as PDF**). Turn off "Headers and footers" in the options of the browser's dialog.
 
-Each result has its sheet (how it was computed), the chart or the map and the Python call that reproduces it. The
-table of values is only included if you check **Table in the report** in its card (the long ones, in an appendix at
-the end); the values are always in the CSV. At the end come the citation of MonitorEO, the funding and the logos. The
-report has no text from the model and no interpretation of the results.
+**Data and methods**, at the start, says where it was computed (Google Earth Engine, with your project or the shared
+account of MonitorEO) and gathers how all the results were computed: the variables, the sensors and their collections,
+the data sources, the discarded pixels, the time steps, the temporal metrics and spatial statistics, the methods and the
+trend tests, each with the numbers of the results it applies to when it is not all of them. Then each result has its
+sheet (how it was computed), the chart or the map, its table of values (the long ones, in an appendix at the end; the
+values are also in the CSV), the link to its section of the manual and the Python call that reproduces it. At the end
+come the references, the credits of the data, the citation of MonitorEO, the funding and the logos. The report has no
+text from the model and no interpretation of the results.
+
+To leave something out, ask for it in the chat before pressing **Create report**: *"the report only with results 2 and
+3"*, *"without the tables"*, *"without result 1"*, *"without the data and methods"*. The assistant keeps it (a notice
+says what the report will have, and so does the dialog of the title) until you ask for the whole report again
+(*"the whole report"*) or start a **New request**.
 
 **New request** starts another conversation. The files of the results stay in `~/MonitorEO`.
 

@@ -718,18 +718,28 @@ norte, escala de colores y los créditos (`map_layer` con `figure`; ver [Concept
 
 ### Informe
 
-**Create report** reúne los resultados marcados con **In the report** (también las vistas del mapa y las series de
-un píxel que hayas guardado): pide un título, lo guarda en
+**Create report** lo reúne todo, sin que tengas que elegir nada: todos los resultados (también las vistas del mapa y
+las series de un píxel que hayas guardado) con su gráfica o mapa y su tabla de valores, y una sección **Data and
+methods** (datos y métodos). Pide un título, lo guarda en
 `~/MonitorEO/informes` y lo abre en el navegador. Es un solo archivo HTML, con las gráficas y los mapas dentro, que
 se puede mover, enviar o abrir sin conexión. Para el PDF no hace falta ninguna impresora, ni una impresora PDF: pulsa
 **Print or save as PDF** y, como destino, **Guardar como PDF**, que traen todos los navegadores (en Safari, el menú
 **PDF** de abajo del diálogo > **Guardar como PDF**). Desactiva «Encabezados y pies de página» en las opciones del
 diálogo del navegador.
 
-Cada resultado lleva su ficha (cómo se calculó), la gráfica o el mapa y la llamada de Python que lo reproduce. La
-tabla de valores solo va si marcas **Table in the report** en su tarjeta (las largas, en un anexo al final); los
-valores están siempre en el CSV. Al final van la cita de MonitorEO, la financiación y los logos. El informe no
-tiene ningún texto del modelo ni interpretación de los resultados.
+**Data and methods**, al principio, dice dónde se calculó (Google Earth Engine, con tu proyecto o con la cuenta
+compartida de MonitorEO) y reúne cómo se calcularon todos los resultados: las variables, los sensores y sus colecciones,
+las fuentes de datos, los píxeles descartados, los pasos de tiempo, las métricas temporales y los estadísticos
+espaciales, los métodos y los tests de tendencia, cada uno con los números de los resultados a los que se aplica cuando
+no son todos. Después, cada resultado lleva su ficha (cómo se calculó), la gráfica o el mapa, su tabla de valores (las
+largas, en un anexo al final; los valores están también en el CSV), el enlace a su sección del manual y la llamada de
+Python que lo reproduce. Al final van las referencias, los créditos de los datos, la cita de MonitorEO, la financiación
+y los logos. El informe no tiene ningún texto del modelo ni interpretación de los resultados.
+
+Para dejar algo fuera, pídelo en el chat antes de pulsar **Create report**: *"el informe solo con los resultados 2 y
+3"*, *"sin las tablas"*, *"sin el resultado 1"*, *"sin los datos y métodos"*. El asistente lo guarda (un aviso dice lo
+que tendrá el informe, y también el diálogo del título) hasta que pidas otra vez el informe completo (*"el informe
+completo"*) o empieces una **New request**.
 
 **New request** empieza otra conversación. Los archivos de los resultados se quedan en `~/MonitorEO`.
 
