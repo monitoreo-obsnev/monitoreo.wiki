@@ -38,7 +38,8 @@ the PNOA orthophoto.
   **⤢** shows the whole map. With its **Opacity**: you choose the layer of the GeoTIFF in **Layer** (e.g. the
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
   be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
-  original resolution. You zoom with the buttons or with Ctrl (⌘ on a Mac) and the mouse wheel. The GeoTIFF of a
+  original resolution. You zoom in and out with the mouse wheel or the buttons, and **Show the layer** hides the layer
+  of the result, to see the base map under it. The GeoTIFF of a
   categorical layer (the ecoregions or the biomes, `ECOREGION` and `BIOME` of `download_image`) is drawn with the
   colour of each class and its legend has the classes of the map, with their code and name, as the burn severity; a
   click on a pixel gives its class (see [Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)). The colours of

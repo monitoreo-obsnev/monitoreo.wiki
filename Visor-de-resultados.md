@@ -39,7 +39,8 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   **Opacidad**: se elige la capa del GeoTIFF en **Capa** (p. ej. la pendiente, el p-valor o los años con datos de una
   tendencia), y en las tendencias, los píxeles sin tendencia significativa se pueden ver en gris («En gris donde la
   tendencia no es significativa (p ≥ 0,05)»). **Al pulsar un píxel** aparecen los valores de todas sus capas, leídos del GeoTIFF
-  con su resolución original. Se acerca con los botones o con Ctrl (⌘ en Mac) y la rueda del ratón. El GeoTIFF de una
+  con su resolución original. Se acerca y se aleja con la rueda del ratón o con los botones, y **Mostrar la capa**
+  quita la capa del resultado, para ver el mapa de fondo debajo. El GeoTIFF de una
   capa categórica (las ecorregiones o los biomas, `ECOREGION` y `BIOME` de `download_image`) se pinta con el color de
   cada clase y su leyenda tiene las clases del mapa, con su código y su nombre, como la severidad de un incendio; al
   pulsar un píxel sale su clase (ver [Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)). Los colores de la
