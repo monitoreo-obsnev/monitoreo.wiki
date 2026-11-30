@@ -13,7 +13,7 @@ reviewed and maintained.
 The public site is **<https://monitoreo-obsnev.github.io/resultados/>**, from the repository
 [monitoreo-obsnev/resultados](https://github.com/monitoreo-obsnev/resultados). Its data and maps are published under the
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license: they can be copied, redistributed and adapted for
-any purpose, also commercial, giving credit to the source.
+any purpose, even commercially, provided the source is credited.
 
 ## What visitors see
 
@@ -37,7 +37,7 @@ the PNOA orthophoto.
   whole map or, if the report says so (`view`), on a part of it (e.g. where its small patches are seen); the button
   **⤢** shows the whole map. With its **Opacity**: you choose the layer of the GeoTIFF in **Layer** (e.g. the
   slope, the p-value or the years with data of a trend), and in the trends, the pixels without a significant trend can
-  be shown in gray (“Gray where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
+  be shown in grey (“Grey where the trend is not significant (p ≥ 0.05)”). **When you click a pixel**, the values of all its layers appear, read from the GeoTIFF at its
   original resolution. You zoom in and out with the mouse wheel or the buttons, and **Show the layer** hides the layer
   of the result, to see the base map under it. The GeoTIFF of a
   categorical layer (the ecoregions or the biomes, `ECOREGION` and `BIOME` of `download_image`) is drawn with the
