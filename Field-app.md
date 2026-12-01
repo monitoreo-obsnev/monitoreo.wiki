@@ -11,6 +11,10 @@ the other tools. The results are kept on the phone and can be seen without cover
 It is in English and Spanish: the button **EN/ES** of the header changes the language (by default, that of the phone),
 and the points, the results and the settings are kept. The assistant answers in the language chosen.
 
+It has a dark mode (since 0.5.1): **Settings → Appearance → Theme** is **Automatic (that of the phone)**, by default,
+which follows the phone and changes when it does, or **Light** or **Dark**, whatever the phone says. The page, the
+controls of the map, the charts and the bars of the system take its colours; the base map does not change.
+
 ## Install
 
 The APK (Android) and the `.ipa` (iPhone) are attached to each

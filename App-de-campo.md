@@ -11,6 +11,10 @@ resultados que las demás herramientas. Los resultados quedan guardados en el te
 Está en español y en inglés: el botón **EN/ES** de la cabecera cambia el idioma (por defecto, el del teléfono) y se
 conservan los puntos, los resultados y los ajustes. El asistente responde en el idioma elegido.
 
+Tiene modo oscuro (desde la 0.5.1): **Ajustes → Apariencia → Tema** es **Automático (el del teléfono)**, por defecto,
+que sigue al teléfono y cambia cuando él cambia, o **Claro** u **Oscuro**, diga lo que diga el teléfono. La página, los
+controles del mapa, los gráficos y las barras del sistema toman sus colores; el mapa base no cambia.
+
 ## Instalar
 
 El APK (Android) y el `.ipa` (iPhone) se adjuntan a cada
