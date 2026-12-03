@@ -632,12 +632,14 @@ python campo/sync.py pull            # trae sus últimos commits a campo/ y copi
   `campo/app/build/outputs/apk/release/`.
 - iPhone: solo en un Mac, con XcodeGen (`campo/ios/project.yml`).
 
-En el simulador de iPhone (Xcode y `brew install xcodegen`), con un simulador abierto:
+En el simulador de iPhone (Xcode y `brew install xcodegen`), con un simulador abierto (`open -a Simulator`), y con la
+versión de `campo/app/build.gradle`, como el workflow:
 
 ```bash
 cd campo
 (cd ios && xcodegen generate)
-xcodebuild -project ios/Campo.xcodeproj -scheme Campo -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build
+V=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" app/build.gradle); C=$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' app/build.gradle)
+xcodebuild -project ios/Campo.xcodeproj -scheme Campo -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build MARKETING_VERSION=$V CURRENT_PROJECT_VERSION=$C build
 xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Campo.app
 xcrun simctl launch booted es.ugr.monitoreo.campo
 ```
