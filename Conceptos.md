@@ -1916,11 +1916,16 @@ quality={'landsat7': True}                    # también Landsat 7 después de 2
   Landsat 8. No se aplica a la LST, la SCF, el SCD, el SMOD ni la CF, ni al NDWI ni al NDSI, que miden agua y nieve: las
   funciones se hicieron para vegetación y suelo, y sobre la reflectancia oscura del agua sus ordenadas en el origen son
   tan grandes como la propia reflectancia (un NDWI de agua libre de 0,33 pasaría a −0,05, el de tierra), y sobre la
-  brillante de la nieve bajan el NDSI en torno a 0,1 (0,45 pasaría a 0,37, por debajo del umbral de nieve de 0,4). Para
+  brillante de la nieve bajan el NDSI en torno a 0,1 (0,45 pasaría a 0,37, por debajo del umbral de nieve de 0,4; el de la SCF, el SCD y el SMOD de Landsat es 0,35). Para
   usar la reflectancia de cada sensor tal cual, `{'harmonize': False}`; en la línea de órdenes, `--no-harmonize`; en
   QGIS y en la app de Earth Engine, desmarca la casilla **Harmonize Landsat 5 and 7 with Landsat 8 and 9**. La
   diferencia entre un área quemada y su control (las dos con los mismos sensores) no la necesita; la tendencia de un
-  área a lo largo del cambio de sensor, sí.
+  área a lo largo del cambio de sensor, sí. Cuando una variable de Landsat sin armonizar (las que no pueden tenerla,
+  como la nieve, o cualquiera con `{'harmonize': False}`) toma sus valores de Landsat 5 o 7 y de Landsat 8 o 9, en un
+  periodo que cruza 2013 o en los dos periodos de una comparación (uno antes y otro después), el resultado lo avisa en
+  sus advertencias: parte del cambio puede venir del cambio de sensor y no de la superficie. Por ejemplo, el NDSI o la
+  SCF de 1985 a 2025: el aviso no impide el cálculo, pero una tendencia con un salto en 2013 hay que leerla con cuidado
+  (compara, por ejemplo, las tendencias de antes y de después de 2013).
 - **Landsat 7 después de 2003** (`{'landsat7': True}`, desactivado por defecto): MonitorEO usa Landsat 7 solo hasta el
   2003-05-31, cuando falló el corrector de líneas de barrido de su sensor; desde entonces cada imagen tiene franjas sin
   datos (en torno al 22 % de la escena). Con `landsat7` se usan también sus imágenes posteriores: más imágenes en
