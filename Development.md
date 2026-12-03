@@ -629,6 +629,21 @@ python campo/sync.py pull            # brings its last commits into campo/ and c
   `campo/app/build/outputs/apk/release/`.
 - iPhone: only on a Mac, with XcodeGen (`campo/ios/project.yml`).
 
+In the iPhone simulator (Xcode and `brew install xcodegen`), with a simulator open:
+
+```bash
+cd campo
+(cd ios && xcodegen generate)
+xcodebuild -project ios/Campo.xcodeproj -scheme Campo -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build
+xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Campo.app
+xcrun simctl launch booted es.ugr.monitoreo.campo
+```
+
+The app uses the UIKit scene life cycle (`SceneDelegate` in `campo/ios/Campo/AppDelegate.swift` and
+`UIApplicationSceneManifest` in `campo/ios/Info.plist`): built with the iOS 27 SDK, an app without scenes closes at
+launch. On iOS, `style.css` gives the fields 16 px (with less, iOS zooms the page in when typing and does not zoom back)
+and takes the native look off the date fields (iOS draws them wider than half the screen, and they overlap).
+
 The workflow `.github/workflows/campo.yml` (**Field app**) builds both:
 
 - on every push to `main` that changes `campo/`, `gee/core.js` or `gee/catalog.js`, as artifacts;
