@@ -1875,24 +1875,26 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
 - **Landsat 5 and 7 harmonized** (`{'harmonize': True}`, on by default): the sensors of Landsat 5 (TM) and 7 (ETM+)
   see the same surface with other reflectances than that of Landsat 8 and 9 (OLI), whose bands are narrower: its NDVI
   is higher. In a series from 1985 to 2025 that is a step in 2013 that a trend takes for a change. So, by default,
-  each reflectance band of Landsat 5 and 7 is turned into that of OLI with the ordinary least squares functions of ETM+
-  to OLI of [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024) (OLI = 0.0412 + 0.8462 × NIR of ETM+, for
-  example), before the variable is computed; Landsat 8 and 9 do not change. It applies to the variables of Landsat
+  each reflectance band of Landsat 5 and 7 is turned into that of OLI with the ordinary least squares functions of
+  ETM+ to OLI of [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024) (OLI = 0.0412 + 0.8462 × NIR of ETM+,
+  for example), before the variable is computed; Landsat 8 and 9 do not change. It applies to the variables of Landsat
   computed from its reflectance, the NBR of the burn severity too: the dNBR of a fire between images of Landsat 5 or 7
   is lower than without it (in an example, 0.55 instead of 0.64), as it would be seen by Landsat 8. It does not apply
   to the LST, the SCF, the SCD, the SMOD or the CF, nor to the NDWI and the NDSI, which measure water and snow: the
   functions were made for vegetation and soil, and on the dark reflectance of water their intercepts are as large as
   the reflectance itself (an NDWI of open water of 0.33 would become −0.05, that of land), and on the bright one of
-  snow they lower the NDSI by about 0.1 (0.45 would become 0.37, below the threshold of snow of 0.4; that of the SCF, SCD and SMOD of Landsat is 0.35). To use the
-  reflectance of each sensor as it is, `{'harmonize': False}`; in the command line, `--no-harmonize`; in QGIS and the
-  Earth Engine app, uncheck the box **Harmonize Landsat 5 and 7 with Landsat 8 and 9**. The difference between a
-  burned area and its control (both with the same sensors) does not need it; the trend of one area over the change of
-  sensor does. When a variable of Landsat without it (those that cannot have it, as the snow, or any with
-  `{'harmonize': False}`) takes its values from Landsat 5 or 7 and from Landsat 8 or 9, in a period that crosses 2013 or
-  in the two periods of a comparison (one before and one after), the result says so in its warnings: part of the change
-  may come from the change of sensor, not from the surface. For example, the NDSI or the SCF from 1985 to 2025: the
+  snow they lower the NDSI by about 0.1 (0.45 would become 0.37, below the threshold of snow of 0.4; that of the SCF,
+  SCD and SMOD of Landsat is 0.35). To use the reflectance of each sensor as it is, `{'harmonize': False}`; in the
+  command line, `--no-harmonize`; in QGIS and the Earth Engine app, uncheck the box **Harmonize Landsat 5 and 7 with
+  Landsat 8 and 9**. The difference between a burned area and its control (both with the same sensors) does not need
+  it; the trend of one area over the change of sensor does. When a variable of Landsat without it (those that cannot
+  have it, as the snow, or any with `{'harmonize': False}`) takes its values from Landsat 5 or 7 and from Landsat 8 or
+  9, in a period with images of both (one that crosses 2013, or any after 2013 with Landsat 7 after 2003) or in the
+  two periods of a comparison (one before and one after), the result says so in its warnings: part of the change may
+  come from the change of sensor, not from the surface. For example, the NDSI or the SCF from 1985 to 2025: the
   warning does not stop the computation, but a trend with a step in 2013 has to be read with care (compare, for
-  example, the trends before and after 2013).
+  example, the trends before and after 2013). It does not warn of the counts of images (`image_count`, metric
+  `count`), which do not read the reflectance.
 - **Landsat 7 after 2003** (`{'landsat7': True}`, off by default): MonitorEO uses Landsat 7 only until 2003-05-31,
   when the scan line corrector of its sensor failed; after it, each image has stripes without data (about 22 % of the
   scene). With `landsat7` its images after that day are used too: more images in cloudy places, and images from
