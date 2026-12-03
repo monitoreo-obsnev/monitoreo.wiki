@@ -99,7 +99,10 @@ In **Settings → Earth Engine account**:
     its legend changes its opacity or hides it.
 - **Radius**: the pixel of the point or a circle of 30 to 500 m. If the pixel of the variable is larger than the circle
   (MODIS, climate), the pixel of the point is used. Each result says the pixel size it was computed with, the data it
-  used and, with ?, the section of the manual of its variable.
+  used and, with ?, the section of the manual of its variable. Its warnings come under it (⚠), as in the other tools:
+  the days of the period without data, or the values of a Landsat variable that is not harmonized from Landsat 5 or 7
+  and from Landsat 8 or 9 (e.g. the NDSI across 2013: part of a change may come from the change of sensor, see
+  [Concepts](Concepts)). The results kept before version 0.5.2 of the app have none.
 - **Quality options** of MonitorEO: the SCS+C topographic correction of the reflectance of Landsat (Sentinel-2 comes
   corrected) and snow also by its NDSI ≥ 0.4.
 - **Offline maps**: ⤓ on the map. Frame the area, choose the highest detail and the base map (satellite and/or
@@ -122,9 +125,9 @@ map or typing its coordinates.
 [assistant](Assistant)) or your own key of Claude, Gemini or GLM. It needs a connection.
 
 Unlike the desktop assistant, here the model **receives the aggregated values** of each result (the mean of the point,
-the series, the trend with its p) so that it can explain them. Every number comes from a computation, a trend is
-significant only with p < 0.05 and every answer ends with the source of the data. The conversation and those values go
-to the provider of the model chosen.
+the series, the trend with its p) and its warnings, so that it can explain them. Every number comes from a computation,
+a trend is significant only with p < 0.05 and every answer ends with the source of the data. The conversation and those
+values go to the provider of the model chosen.
 
 ## Cite
 

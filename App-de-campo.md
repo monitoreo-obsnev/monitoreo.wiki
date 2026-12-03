@@ -98,7 +98,10 @@ En **Ajustes → Cuenta de Earth Engine**:
     leyenda permite cambiar la opacidad u ocultarla.
 - **Radio**: el píxel del punto o un círculo de 30 a 500 m. Si el píxel de la variable es mayor que el círculo (MODIS,
   clima), se usa el píxel del punto. Cada resultado dice con qué tamaño de píxel se calculó, qué datos usó y, con ?, la
-  sección del manual de su variable.
+  sección del manual de su variable. Debajo van sus avisos (⚠), como en las demás herramientas: los días del periodo
+  sin datos, o los valores de una variable de Landsat sin armonizar que vienen de Landsat 5 o 7 y de Landsat 8 o 9 (p.
+  ej. el NDSI a lo largo de 2013: parte de un cambio puede venir del cambio de sensor, ver [Conceptos](Conceptos)). Los
+  resultados guardados antes de la versión 0.5.2 de la app no los tienen.
 - **Opciones de calidad** de MonitorEO: corrección topográfica SCS+C de la reflectancia de Landsat (Sentinel-2 ya viene
   corregido) y nieve también por su NDSI ≥ 0,4.
 - **Mapas sin conexión**: ⤓ en el mapa. Encuadra la zona, elige el detalle máximo y el mapa base (satélite y/o
@@ -121,9 +124,9 @@ En **Ajustes → Asistente (Preguntar)** se elige el modelo: el de MonitorEO (gr
 [asistente](Asistente)) o tu propia clave de Claude, Gemini o GLM. Necesita conexión.
 
 A diferencia del asistente de escritorio, aquí el modelo **recibe los valores agregados** de cada resultado (la media
-del punto, la serie, la tendencia con su p) para poder explicarlos. Todo número sale de un cálculo, una tendencia solo
-es significativa con p < 0,05 y cada respuesta termina con la fuente de los datos. La conversación y esos valores van
-al proveedor del modelo elegido.
+del punto, la serie, la tendencia con su p) y sus avisos, para poder explicarlos. Todo número sale de un cálculo, una
+tendencia solo es significativa con p < 0,05 y cada respuesta termina con la fuente de los datos. La conversación y esos
+valores van al proveedor del modelo elegido.
 
 ## Citar
 
