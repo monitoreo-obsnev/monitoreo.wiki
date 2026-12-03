@@ -194,6 +194,11 @@ ts['warnings']      # el mismo texto, en una lista
 mo.describe_variable('NDVI', 'Sentinel-2')['data_dates']   # {'start': '2017-03-28', 'end': None}: sigue
 ```
 
+Una variable de Landsat sin armonizar (el NDSI, por ejemplo, o cualquiera con `quality={'harmonize': False}`) cuyos
+valores salen de Landsat 5 o 7 y de Landsat 8 o 9 tiene también un aviso, `monitoreo.coverage.LandsatSensorsWarning`
+(un `DataDatesWarning`): parte de un cambio puede venir del cambio de sensor (ver
+[Conceptos](Conceptos#filtros-por-píxel), Landsat 5 y 7 armonizados).
+
 Con pandas:
 
 ```python
