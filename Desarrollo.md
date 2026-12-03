@@ -101,7 +101,7 @@ la app de Earth Engine es la traducción a JavaScript del núcleo del paquete.
 | Asistente de IA | `src/monitoreo/assistant.py` (servidor web, ventana y cliente del MCP), `ui/assistant.html` (la página, con Leaflet en `ui/vendor`), `report.py` (el informe y las vistas del mapa), `engine.py` (Ollama) y `manual.py` (búsqueda en esta wiki); `wiki.py`, la sección de esta wiki de cada variable, para los enlaces de los resultados (`manual`; su copia en `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` comprueba que cada variable del catálogo tiene la suya y que sus títulos son los de Conceptos y Concepts) | [Asistente](Asistente) |
 | Paquete de R `monitoreo` | `r/monitoreo` | [R](R) |
 | Visor de resultados | `src/monitoreo/viewer`, `monitoreo publish` | [Visor de resultados](Visor-de-resultados) |
-| App de campo **MonitorEO Campo** (Android e iPhone) | `campo` (subárbol de git de su repositorio de desarrollo; ver [App de campo](#app-de-campo)) | [App de campo](App-de-campo) |
+| App de campo **MonitorEO Campo** (Android e iPhone) | `campo` (ver [App de campo](#app-de-campo)) | [App de campo](App-de-campo) |
 
 Todo se calcula en Google Earth Engine: con la cuenta y el proyecto de cada usuario o, sin proyecto, con la
 [cuenta compartida](#cuenta-compartida) de MonitorEO (la app, siempre con el proyecto de MonitorEO). El único servidor
@@ -609,22 +609,22 @@ arquitectura, el puente con el código nativo y el asistente.
 - `tests/test_campo.py` falla si la copia no es la de `gee/`, o si `core.js` deja de tener una función que la app usa
   (`mo.<nombre>` en `app.js` y `ai.js`). Renombrar o quitar una de esas funciones exige cambiar la app en la misma PR.
 
-**Su repositorio de desarrollo.** La app se desarrolla y se prueba en su propio repositorio, `kampax/monitoreo-campo`
-(privado). `campo/` es un subárbol de git (`git subtree`) de ese repositorio. Sus cambios entran en MonitorEO así, en
-una rama del cambio y sin cambios pendientes:
+**Se desarrolla aquí.** Desde el 2026-12-03 la app se desarrolla en este repositorio, en `campo/`, como las demás
+herramientas: una rama desde `origin/main`, sus pruebas, su entrada `**Field app**` en el changelog y una PR. Así, un
+cambio del núcleo que los usuarios ven en un resultado (un aviso nuevo, un campo de la respuesta) llega a las pantallas
+de la app (`app.js`) y a su asistente (`ai.js`) en la misma PR. Un cambio de la app sube su versión (`versionName` y
+`versionCode` de `campo/app/build.gradle`): su aviso de versión nueva la compara con el APK de la última release.
+
+Hasta entonces se desarrollaba en su propio repositorio, `kampax/monitoreo-campo` (privado), del que `campo/` era un
+subárbol de git; ahora no vuelve nada a él. Sus últimos cambios que aún no estén aquí entran una vez, antes de
+archivarlo, en una rama del cambio y sin cambios pendientes (lo hace alguien con acceso a él):
 
 ```bash
-git switch -c campo-<tema> origin/main
-python campo/sync.py pull            # trae sus commits a campo/ y copia el núcleo de gee/
+git switch -c campo-ultimos-cambios origin/main
+python campo/sync.py pull            # trae sus últimos commits a campo/ y copia el núcleo de gee/
 ```
 
-`pull` toma la carpeta de `$MONITOREO_CAMPO`, `../MCP monitoreo/monitoreo-campo` o `../monitoreo-campo`, y si no hay
-ninguna, su repositorio de GitHub. Después se prueba, se pone su entrada en el changelog (`**Field app**`) y se abre
-la PR como cualquier otro cambio. Lo que se cambie en `campo/` dentro de MonitorEO vuelve a su repositorio con
-`python campo/sync.py push`, a una rama `monitoreo-<rama>` que se fusiona allí.
-
-En el repositorio de la app, `python preparar.py` copia el núcleo de `../monitoreo/gee` (o de `$MONITOREO/gee`), y
-`python preparar.py --check` dice si lo tiene. Así se prueba la app con el `monitoreo` local antes de traerla.
+`python campo/preparar.py` también copia el núcleo de `gee/` a la app, y `--check` dice si lo tiene.
 
 **Compilar.**
 

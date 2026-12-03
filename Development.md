@@ -99,7 +99,7 @@ them; the Earth Engine app is the JavaScript translation of the core of the pack
 | AI assistant | `src/monitoreo/assistant.py` (web server, window and MCP client), `ui/assistant.html` (the page, with Leaflet in `ui/vendor`), `report.py` (the report and the map views), `engine.py` (Ollama) and `manual.py` (search in this wiki); `wiki.py`, the section of this wiki of each variable, for the links of the results (`manual`; its copy in `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` checks that every variable of the catalog has its own and that their headings are those of Conceptos and Concepts) | [Assistant](Assistant) |
 | R package `monitoreo` | `r/monitoreo` | [R package](R-package) |
 | Results viewer | `src/monitoreo/viewer`, `monitoreo publish` | [Results viewer](Results-viewer) |
-| Field app **MonitorEO Campo** (Android and iPhone) | `campo` (a git subtree of its repository of development; see [Field app](#field-app)) | [Field app](Field-app) |
+| Field app **MonitorEO Campo** (Android and iPhone) | `campo` (see [Field app](#field-app)) | [Field app](Field-app) |
 
 Everything is computed in Google Earth Engine: with the account and project of each user or, without a project, with
 the [shared account](#shared-account) of MonitorEO (the app, always with the project of MonitorEO). The only server is
@@ -606,23 +606,22 @@ architecture, the bridge to the native code and the assistant.
   uses (`mo.<name>` in `app.js` and `ai.js`). Renaming or removing one of those functions requires changing the app in
   the same PR.
 
-**Its repository of development.** The app is developed and tried in its own repository, `kampax/monitoreo-campo`
-(private). `campo/` is a git subtree of that repository. Its changes come into MonitorEO like this, on a branch of the
-change and with no changes pending:
+**Developed here.** Since 2026-12-03 the app is developed in this repository, in `campo/`, like the other tools: a
+branch from `origin/main`, its tests, its entry `**Field app**` in the changelog and a PR. So a change of the core that
+users see in a result (a new warning, a field of the answer) reaches the screens of the app (`app.js`) and its
+assistant (`ai.js`) in the same PR. A change of the app raises its version (`versionName` and `versionCode` of
+`campo/app/build.gradle`): its notice of a new version compares it with the APK of the last release.
+
+Until then it was developed in its own repository, `kampax/monitoreo-campo` (private), of which `campo/` was a git
+subtree; nothing goes back to it now. Its last changes not yet here come in once, before it is archived, on a branch of
+the change and with no changes pending (by someone with access to it):
 
 ```bash
-git switch -c campo-<topic> origin/main
-python campo/sync.py pull            # brings its commits into campo/ and copies the core of gee/
+git switch -c campo-last-changes origin/main
+python campo/sync.py pull            # brings its last commits into campo/ and copies the core of gee/
 ```
 
-`pull` takes the folder in `$MONITOREO_CAMPO`, `../MCP monitoreo/monitoreo-campo` or `../monitoreo-campo`, and if there
-is none, its GitHub repository. Then test it, add its entry to the changelog (`**Field app**`) and open the PR like any
-other change. What is changed in `campo/` inside MonitorEO goes back to its repository with
-`python campo/sync.py push`, to a branch `monitoreo-<branch>` that is merged there.
-
-In the repository of the app, `python preparar.py` copies the core of `../monitoreo/gee` (or of `$MONITOREO/gee`), and
-`python preparar.py --check` says whether it has it. So the app is tried with the local `monitoreo` before it is
-brought in.
+`python campo/preparar.py` copies the core of `gee/` into the app too, and `--check` says whether it has it.
 
 **Build.**
 
