@@ -206,7 +206,9 @@ sin `tool`), p. ej. el porcentaje de cada clase de nueve `area_by_class`, uno po
 Sen de sus propios valores (y el p-valor de Mann-Kendall en la leyenda). Con `chart: series_two` y la columna `variable`
 con dos variables (p. ej. el NDVI y el LSWI de cada año), es un gráfico de las dos a lo largo de los años, la primera en
 el eje de la izquierda y la segunda en el de la derecha (sus títulos, `ylabel` y `other_ylabel`). Como no tiene llamada,
-el método del informe debe decir cómo se hizo.
+el método del informe debe decir cómo se hizo, y `uses:` las variables del catálogo con que se hizo (p. ej.
+`uses: [{variable: NDVI, sensor: Landsat}, {variable: LSWI, sensor: Landsat}]`): el informe las lista entre sus
+variables y cita sus referencias, como las de una llamada.
 
 **Licencia.** Los datos y mapas de un informe se publican con licencia CC BY 4.0 si no da otra en `license:`:
 `CC-BY-SA-4.0`, `CC0-1.0` o `{name: ..., url: ..., text: ...}` (el texto sigue a dos puntos: «se pueden...»). El

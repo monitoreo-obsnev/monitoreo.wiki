@@ -206,7 +206,9 @@ it is a time series, annual if all its dates are the 1st of January; with `trend
 values (and the Mann-Kendall p-value in its legend). With `chart: series_two` and the column `variable` with two
 variables (e.g. the NDVI and the LSWI of each year), it is a chart of both over the years, the first on the left axis
 and the second on the right one (their titles, `ylabel` and `other_ylabel`). As it has no call, the method of the report
-has to say how it was made.
+has to say how it was made, and `uses:` the variables of the catalog it was made from (e.g.
+`uses: [{variable: NDVI, sensor: Landsat}, {variable: LSWI, sensor: Landsat}]`): the report lists them among its
+variables and cites their references, as those of a call.
 
 **License.** The data and maps of a report are published under the CC BY 4.0 license unless another is given in
 `license:`: `CC-BY-SA-4.0`, `CC0-1.0` or `{name: ..., url: ..., text: ...}` (the text follows a colon: "they can be..."). The
