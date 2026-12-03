@@ -98,10 +98,10 @@ En **Ajustes → Cuenta de Earth Engine**:
     leyenda permite cambiar la opacidad u ocultarla.
 - **Radio**: el píxel del punto o un círculo de 30 a 500 m. Si el píxel de la variable es mayor que el círculo (MODIS,
   clima), se usa el píxel del punto. Cada resultado dice con qué tamaño de píxel se calculó, qué datos usó y, con ?, la
-  sección del manual de su variable. Debajo van sus avisos (⚠), como en las demás herramientas: los días del periodo
-  sin datos, o los valores de una variable de Landsat sin armonizar que vienen de Landsat 5 o 7 y de Landsat 8 o 9 (p.
-  ej. el NDSI a lo largo de 2013: parte de un cambio puede venir del cambio de sensor, ver [Conceptos](Conceptos)). Los
-  resultados guardados antes de la versión 0.5.2 de la app no los tienen.
+  sección del manual de su variable. Debajo van sus avisos (⚠, en inglés, como en las demás herramientas): los días
+  del periodo sin datos, o los valores de una variable de Landsat sin armonizar que vienen de Landsat 5 o 7 y de
+  Landsat 8 o 9 (p. ej. el NDSI a lo largo de 2013: parte de un cambio puede venir del cambio de sensor, ver
+  [Conceptos](Conceptos)). Los resultados guardados antes de la versión 0.5.2 de la app no los tienen.
 - **Opciones de calidad** de MonitorEO: corrección topográfica SCS+C de la reflectancia de Landsat (Sentinel-2 ya viene
   corregido) y nieve también por su NDSI ≥ 0,4.
 - **Mapas sin conexión**: ⤓ en el mapa. Encuadra la zona, elige el detalle máximo y el mapa base (satélite y/o
