@@ -2752,21 +2752,6 @@ de un cálculo que falla entonces (lo dicen las respuestas de Earth Engine a los
 cuenta compartida de MonitorEO, el aviso dice cómo calcular con tu propio proyecto de Google Cloud, que no espera a los
 demás; la cuenta compartida sigue calculando, despacio.
 
-### Condiciones de uso de la cuenta compartida
-
-La cuenta compartida de Earth Engine y el modelo de lenguaje del asistente son **solo para las herramientas de
-MonitorEO y sus usuarios**: QGIS, el asistente, R, Python, la línea de comandos, el servidor MCP y la app de campo. No
-son para otras aplicaciones, aunque estén hechas con el código de MonitorEO, que es abierto. Una aplicación basada en
-MonitorEO calcula con su propio proyecto de Earth Engine y su propio modelo, o con un intermediario propio (la carpeta
-`broker/` del repositorio y la variable `MONITOREO_BROKER`). Por eso:
-
-- el paquete de Python solo usa la cuenta compartida si se le pide, con `mo.init(shared=True)`; sin proyecto ni
-  `shared=True`, pide un proyecto ([Python](Python#1-conectar-con-earth-engine));
-- cada herramienta de MonitorEO dice su nombre al intermediario de la cuenta compartida;
-- el modelo de lenguaje de MonitorEO solo responde al asistente de MonitorEO, con sus herramientas.
-
-El equipo puede bloquear una instalación o una dirección que use la cuenta compartida fuera de estas condiciones.
-
 Tiempos medidos en el Parque Nacional de Sierra Nevada (860 km²), la primera vez que se calcula cada cosa:
 
 | Cálculo | Tiempo |
@@ -2779,3 +2764,19 @@ Tiempos medidos en el Parque Nacional de Sierra Nevada (860 km²), la primera ve
 
 Las series muy largas sobre áreas grandes (años de datos diarios, o muchas regiones) van mejor con paso mensual o
 anual, o exportadas a Google Drive.
+
+### Condiciones de uso de la cuenta compartida
+
+La cuenta compartida de Earth Engine y el modelo de lenguaje del asistente son **solo para las herramientas de
+MonitorEO y sus usuarios**: QGIS, el asistente, R, Python, la línea de comandos, el servidor MCP y la app de campo. No
+son para otras aplicaciones, aunque estén hechas con el código de MonitorEO, que es abierto. Una aplicación basada en
+MonitorEO calcula con su propio proyecto de Earth Engine y su propio modelo, o con un intermediario propio (la carpeta
+`broker/` del repositorio y la variable `MONITOREO_BROKER`). Por eso:
+
+- el paquete de Python solo usa la cuenta compartida si se le pide, con `mo.init(shared=True)`; sin proyecto ni
+  `shared=True`, pide un proyecto ([Python](Python#1-conectar-con-earth-engine));
+- cada herramienta de MonitorEO dice su nombre al intermediario de la cuenta compartida;
+- el modelo de lenguaje de MonitorEO solo responde a los asistentes de MonitorEO (el del paquete y el de la app de
+  campo), con sus herramientas.
+
+El equipo puede bloquear una instalación o una dirección que use la cuenta compartida fuera de estas condiciones.

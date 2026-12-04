@@ -58,10 +58,10 @@ your project (`mo.init('my-ee-project')` or the variable `EE_PROJECT`) or, as a 
 `mo.init(shared=True)` ([terms of use](Concepts#terms-of-use-of-the-shared-account)).
 
 **"the shared account of MonitorEO is only for the tools of MonitorEO: update yours" or "this installation may not use
-the shared account of MonitorEO".** Your version of the tool is from before December 2026 and does not tell the shared
-account its name (update it), or that installation or address is blocked for using it outside its
+the shared account of MonitorEO".** Your version of the tool is older than v0.3.103 (package 0.3.113) and does not tell
+the shared account its name (update it), or that installation or address is blocked for using it outside its
 [terms of use](Concepts#terms-of-use-of-the-shared-account). Meanwhile, use your account and your project. In the
-assistant, "the language model of MonitorEO only answers the assistant of MonitorEO" means the same for its model:
+assistant, "the language model of MonitorEO only answers the assistants of MonitorEO" means the same for its model:
 choose a model on your computer in **Settings**.
 
 **"cannot connect to Earth Engine with the shared account of MonitorEO".** The shared account does not respond: there is

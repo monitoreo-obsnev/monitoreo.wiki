@@ -533,20 +533,25 @@ shared account: the package alone asks for a project (`services.NO_PROJECT`), so
 not use it unawares. `services._broker` sends the name and the version of the package in each request
 (`?app=...&version=...`). In the broker:
 
-- `REQUIRE_APP=1` (0 by default, until few versions from before December 2026 are left) gives no tokens nor answers to
-  requests without a tool (400, `code: app`);
+- `REQUIRE_APP=1` (0 by default, until few versions from before v0.3.103, package 0.3.113, are left) gives no tokens
+  nor answers to requests without a tool (400, `code: app`);
 - `BLOCKED` (addresses, user IDs or tools separated by commas) gives nothing to those it names (403, `code: blocked`);
-- `/chat` only answers the assistant of MonitorEO: its instructions begin with `ASSISTANT` ("You are the assistant of
-  MonitorEO") and the model only gets the tools of `ASSISTANT_TOOLS` (the others are dropped and their names go to the
-  log, `dropped_tools=`; without any, 403, `code: scope`). A new tool of the assistant also goes in `ASSISTANT_TOOLS`
-  (`tests/test_offline.py` checks it), and the broker is deployed with the version that brings it;
+- `/chat` only answers the assistants of MonitorEO (`ASSISTANTS`), from the tool `assistant`, from `campo` or from a
+  version that does not say its tool. Those of the package begin their instructions with `ASSISTANT` ("You are the
+  assistant of MonitorEO"), and those of the field app with `CAMPO` ("Eres el asistente de MonitorEO Campo"). The model
+  only gets the tools of that assistant (`ASSISTANT_TOOLS` or `CAMPO_TOOLS`); the others are dropped and their names go
+  to the log (`dropped_tools=`), and without any the answer is 403, `code: scope`. The only request without tools is the
+  test of the model in the settings of the field app (`CAMPO_TEST`). A new tool of an assistant also goes in its list
+  (`tests/test_offline.py` checks both), and the broker is deployed with the version that brings it;
 - `CHAT_DAY` (1000 by default; at most 78 a day in November 2026) limits the requests of `/chat` of everyone together a
-  day (429, `code: all`), whatever their IDs;
+  day (429, `code: all`), whatever their IDs. Each instance of Cloud Run counts its own from the start of the day (UTC)
+  or of the instance, and there are at most 2, so it is a limit of the cost, not an exact count;
 - `/usage` gives `project_other_hours`: what the project computed without the ID of a user (the Earth Engine app, the
   team, or someone with a token outside the tools), to watch it.
 
-They are changed when deploying, like the others: `REQUIRE_APP=1 BLOCKED=203.0.113.7 broker/deploy.sh
-ee-ugr-default-project`. Whoever copies on purpose the name of a tool and the instructions of the assistant can still
+They are changed when deploying: `REQUIRE_APP=1 BLOCKED=203.0.113.7 broker/deploy.sh ee-ugr-default-project`. Unlike
+the others, `deploy.sh` keeps them from the broker deployed when they are not given, so that a deploy of someone else
+does not end a block; `REQUIRE_APP=0` and `BLOCKED=` (empty) undo them. Whoever copies on purpose the name of a tool and the instructions of the assistant can still
 use them: with open code and without user accounts, these measures prevent the use by default or by oversight, not the
 deliberate one, which `BLOCKED` cuts off once it is seen.
 

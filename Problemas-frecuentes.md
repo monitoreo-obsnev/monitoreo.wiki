@@ -59,10 +59,10 @@ da tu proyecto (`mo.init('mi-proyecto-ee')` o la variable `EE_PROJECT`) o, como 
 `mo.init(shared=True)` ([condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)).
 
 **"the shared account of MonitorEO is only for the tools of MonitorEO: update yours" o "this installation may not use
-the shared account of MonitorEO".** Tu versión de la herramienta es anterior a diciembre de 2026 y no dice su nombre a
-la cuenta compartida (actualízala), o esa instalación o dirección está bloqueada por usarla fuera de sus
+the shared account of MonitorEO".** Tu versión de la herramienta es anterior a la v0.3.103 (paquete 0.3.113) y no
+dice su nombre a la cuenta compartida (actualízala), o esa instalación o dirección está bloqueada por usarla fuera de sus
 [condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida). Mientras tanto, usa tu cuenta y tu
-proyecto. En el asistente, «the language model of MonitorEO only answers the assistant of MonitorEO» quiere decir lo
+proyecto. En el asistente, «the language model of MonitorEO only answers the assistants of MonitorEO» quiere decir lo
 mismo para su modelo: elige un modelo en tu ordenador en **Settings**.
 
 **"cannot connect to Earth Engine with the shared account of MonitorEO".** La cuenta compartida no responde: no hay

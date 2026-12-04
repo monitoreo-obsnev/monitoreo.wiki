@@ -2707,21 +2707,6 @@ error of a computation that fails then (the answers of Earth Engine to the compu
 of the shared account of MonitorEO, the warning says how to compute with your own Google Cloud project, which does not
 wait for the others; the shared account still computes, slowly.
 
-### Terms of use of the shared account
-
-The shared Earth Engine account and the language model of the assistant are **only for the tools of MonitorEO and
-their users**: QGIS, the assistant, R, Python, the command line, the MCP server and the field app. They are not for
-other applications, even if they are built with the code of MonitorEO, which is open. An application based on
-MonitorEO computes with its own Earth Engine project and its own model, or with a broker of its own (the folder
-`broker/` of the repository and the variable `MONITOREO_BROKER`). So:
-
-- the Python package uses the shared account only when asked, with `mo.init(shared=True)`; without a project nor
-  `shared=True`, it asks for a project ([Python package](Python-package#1-connect-to-earth-engine));
-- each tool of MonitorEO tells the broker of the shared account its name;
-- the language model of MonitorEO only answers the assistant of MonitorEO, with its tools.
-
-The team may block an installation or an address that uses the shared account outside these terms.
-
 Times measured in the Sierra Nevada National Park (860 km²), the first time each thing is computed:
 
 | Computation | Time |
@@ -2734,3 +2719,19 @@ Times measured in the Sierra Nevada National Park (860 km²), the first time eac
 
 Very long time series over large areas (years of daily data, or many regions) work better with a monthly or annual
 step, or exported to Google Drive.
+
+### Terms of use of the shared account
+
+The shared Earth Engine account and the language model of the assistant are **only for the tools of MonitorEO and
+their users**: QGIS, the assistant, R, Python, the command line, the MCP server and the field app. They are not for
+other applications, even if they are built with the code of MonitorEO, which is open. An application based on
+MonitorEO computes with its own Earth Engine project and its own model, or with a broker of its own (the folder
+`broker/` of the repository and the variable `MONITOREO_BROKER`). So:
+
+- the Python package uses the shared account only when asked, with `mo.init(shared=True)`; without a project nor
+  `shared=True`, it asks for a project ([Python package](Python-package#1-connect-to-earth-engine));
+- each tool of MonitorEO tells the broker of the shared account its name;
+- the language model of MonitorEO only answers the assistants of MonitorEO (that of the package and that of the field
+  app), with their tools.
+
+The team may block an installation or an address that uses the shared account outside these terms.

@@ -538,21 +538,28 @@ la app de campo manda `campo`), y solo entonces `init()` sin proyecto usa la cue
 proyecto (`services.NO_PROJECT`), para que una aplicación hecha con él no la use sin saberlo. `services._broker` manda
 el nombre y la versión del paquete en cada petición (`?app=...&version=...`). En el intermediario:
 
-- `REQUIRE_APP=1` (0 por defecto, hasta que queden pocas versiones anteriores a diciembre de 2026) no da tokens ni
-  respuestas a las peticiones sin herramienta (400, `code: app`);
+- `REQUIRE_APP=1` (0 por defecto, hasta que queden pocas versiones anteriores a la v0.3.103, paquete 0.3.113) no da
+  tokens ni respuestas a las peticiones sin herramienta (400, `code: app`);
 - `BLOCKED` (direcciones, identificadores de usuario o herramientas separados por comas) no da nada a las que nombra
   (403, `code: blocked`);
-- `/chat` solo responde al asistente de MonitorEO: sus instrucciones empiezan por `ASSISTANT` («You are the assistant
-  of MonitorEO») y el modelo solo recibe las herramientas de `ASSISTANT_TOOLS` (las demás se quitan y sus nombres van
-  al registro, `dropped_tools=`; sin ninguna, 403, `code: scope`). Una herramienta nueva del asistente va también en
-  `ASSISTANT_TOOLS` (`tests/test_offline.py` lo comprueba), y el intermediario se despliega con la versión que la trae;
+- `/chat` solo responde a los asistentes de MonitorEO (`ASSISTANTS`), desde la herramienta `assistant`, desde `campo`
+  o desde una versión que no dice su herramienta. Los del paquete empiezan sus instrucciones por `ASSISTANT` («You are
+  the assistant of MonitorEO»), y los de la app de campo por `CAMPO` («Eres el asistente de MonitorEO Campo»). El modelo
+  solo recibe las herramientas de ese asistente (`ASSISTANT_TOOLS` o `CAMPO_TOOLS`); las demás se quitan y sus nombres
+  van al registro (`dropped_tools=`), y sin ninguna la respuesta es 403, `code: scope`. La única petición sin
+  herramientas es la prueba del modelo en los ajustes de la app de campo (`CAMPO_TEST`). Una herramienta nueva de un
+  asistente va también en su lista (`tests/test_offline.py` comprueba las dos), y el intermediario se despliega con la
+  versión que la trae;
 - `CHAT_DAY` (1000 por defecto; como mucho 78 al día en noviembre de 2026) limita las peticiones de `/chat` de todos
-  juntos al día (429, `code: all`), sean cuales sean sus identificadores;
+  juntos al día (429, `code: all`), sean cuales sean sus identificadores. Cada instancia de Cloud Run cuenta las suyas
+  desde el inicio del día (UTC) o de la instancia, y hay 2 como mucho, así que es un límite del coste, no una cuenta
+  exacta;
 - `/usage` da `project_other_hours`: lo calculado por el proyecto sin el identificador de un usuario (la app de Earth
   Engine, el equipo, o alguien con un token fuera de las herramientas), para vigilarlo.
 
-Se cambian al desplegar, como los demás: `REQUIRE_APP=1 BLOCKED=203.0.113.7 broker/deploy.sh ee-ugr-default-project`.
-Quien copie a propósito el nombre de una herramienta y las instrucciones del asistente puede seguir usándolos: con un
+Se cambian al desplegar: `REQUIRE_APP=1 BLOCKED=203.0.113.7 broker/deploy.sh ee-ugr-default-project`. A diferencia de
+los demás, `deploy.sh` los mantiene del intermediario desplegado cuando no se dan, para que un despliegue de otra
+persona no acabe con un bloqueo; `REQUIRE_APP=0` y `BLOCKED=` (vacío) los deshacen. Quien copie a propósito el nombre de una herramienta y las instrucciones del asistente puede seguir usándolos: con un
 código abierto y sin cuentas de usuario, estas medidas evitan el uso por defecto o por descuido, no el deliberado, que
 `BLOCKED` corta cuando se ve.
 
