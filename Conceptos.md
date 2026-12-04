@@ -2711,8 +2711,8 @@ Dónde están:
 
 ## Cuota y tiempos
 
-Sin proyecto propio, todo se calcula con la cuenta compartida de MonitorEO, cuya cuota comparten todos sus
-usuarios; con tu proyecto, con tu cuenta de Earth Engine y la cuota de ese proyecto (el uso no comercial es gratuito,
+Sin proyecto propio, todo se calcula con la cuenta compartida de MonitorEO (en Python, con `mo.init(shared=True)`;
+[condiciones de uso](#condiciones-de-uso-de-la-cuenta-compartida)), cuya cuota comparten todos sus usuarios; con tu proyecto, con tu cuenta de Earth Engine y la cuota de ese proyecto (el uso no comercial es gratuito,
 con una cuota mensual de cómputo por proyecto de Google Cloud). Las exportaciones a Google Drive necesitan tu cuenta
 ([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)). Earth Engine guarda en caché lo ya calculado:
 repetir un cálculo es mucho más rápido.
@@ -2751,6 +2751,21 @@ calcula y el servidor MCP con `quota_warning` en sus respuestas (Python: `mo.quo
 de un cálculo que falla entonces (lo dicen las respuestas de Earth Engine a los cálculos). Si es el proyecto de la
 cuenta compartida de MonitorEO, el aviso dice cómo calcular con tu propio proyecto de Google Cloud, que no espera a los
 demás; la cuenta compartida sigue calculando, despacio.
+
+### Condiciones de uso de la cuenta compartida
+
+La cuenta compartida de Earth Engine y el modelo de lenguaje del asistente son **solo para las herramientas de
+MonitorEO y sus usuarios**: QGIS, el asistente, R, Python, la línea de comandos, el servidor MCP y la app de campo. No
+son para otras aplicaciones, aunque estén hechas con el código de MonitorEO, que es abierto. Una aplicación basada en
+MonitorEO calcula con su propio proyecto de Earth Engine y su propio modelo, o con un intermediario propio (la carpeta
+`broker/` del repositorio y la variable `MONITOREO_BROKER`). Por eso:
+
+- el paquete de Python solo usa la cuenta compartida si se le pide, con `mo.init(shared=True)`; sin proyecto ni
+  `shared=True`, pide un proyecto ([Python](Python#1-conectar-con-earth-engine));
+- cada herramienta de MonitorEO dice su nombre al intermediario de la cuenta compartida;
+- el modelo de lenguaje de MonitorEO solo responde al asistente de MonitorEO, con sus herramientas.
+
+El equipo puede bloquear una instalación o una dirección que use la cuenta compartida fuera de estas condiciones.
 
 Tiempos medidos en el Parque Nacional de Sierra Nevada (860 km²), la primera vez que se calcula cada cosa:
 

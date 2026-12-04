@@ -522,13 +522,39 @@ pull request; el servidor MCP se actualiza solo a la última versión de GitHub 
 
 ## Cuenta compartida
 
-Sin proyecto (`init()` sin `EE_PROJECT`, `init(shared=True)`, el campo de proyecto vacío en QGIS y en el asistente,
-`mo_init("")` en R), las herramientas calculan con la cuenta de servicio `monitoreo-public` del proyecto
+Con `init(shared=True)`, o sin proyecto en una herramienta de MonitorEO (el campo de proyecto vacío en QGIS y en el
+asistente, `mo_init("")` en R, la línea de comandos sin `--project` ni `EE_PROJECT`, el servidor MCP), las
+herramientas calculan con la cuenta de servicio `monitoreo-public` del proyecto
 `ee-ugr-default-project`. Su token, de una hora y solo para Earth Engine, lo da el intermediario de `broker/`
 (`main.py`, solo con la biblioteca estándar de Python), desplegado en Cloud Run en
 https://monitoreo-broker-872770286973.europe-west1.run.app (`GET /token`; su dirección está en `services.BROKER`, y
 `MONITOREO_BROKER` la cambia). El paquete pide otro token cuando caduca y no deja exportar a Google Drive con esta
 cuenta.
+
+La cuenta compartida es solo para las herramientas de MonitorEO
+([condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)). Cada una se nombra con
+`services.set_app(...)` (`qgis`, `cli`, `mcp`, `assistant`, `r`; `python` es el paquete solo, con `init(shared=True)`;
+la app de campo manda `campo`), y solo entonces `init()` sin proyecto usa la cuenta compartida: el paquete solo pide un
+proyecto (`services.NO_PROJECT`), para que una aplicación hecha con él no la use sin saberlo. `services._broker` manda
+el nombre y la versión del paquete en cada petición (`?app=...&version=...`). En el intermediario:
+
+- `REQUIRE_APP=1` (0 por defecto, hasta que queden pocas versiones anteriores a diciembre de 2026) no da tokens ni
+  respuestas a las peticiones sin herramienta (400, `code: app`);
+- `BLOCKED` (direcciones, identificadores de usuario o herramientas separados por comas) no da nada a las que nombra
+  (403, `code: blocked`);
+- `/chat` solo responde al asistente de MonitorEO: sus instrucciones empiezan por `ASSISTANT` («You are the assistant
+  of MonitorEO») y el modelo solo recibe las herramientas de `ASSISTANT_TOOLS` (las demás se quitan y sus nombres van
+  al registro, `dropped_tools=`; sin ninguna, 403, `code: scope`). Una herramienta nueva del asistente va también en
+  `ASSISTANT_TOOLS` (`tests/test_offline.py` lo comprueba), y el intermediario se despliega con la versión que la trae;
+- `CHAT_DAY` (1000 por defecto; como mucho 78 al día en noviembre de 2026) limita las peticiones de `/chat` de todos
+  juntos al día (429, `code: all`), sean cuales sean sus identificadores;
+- `/usage` da `project_other_hours`: lo calculado por el proyecto sin el identificador de un usuario (la app de Earth
+  Engine, el equipo, o alguien con un token fuera de las herramientas), para vigilarlo.
+
+Se cambian al desplegar, como los demás: `REQUIRE_APP=1 BLOCKED=203.0.113.7 broker/deploy.sh ee-ugr-default-project`.
+Quien copie a propósito el nombre de una herramienta y las instrucciones del asistente puede seguir usándolos: con un
+código abierto y sin cuentas de usuario, estas medidas evitan el uso por defecto o por descuido, no el deliberado, que
+`BLOCKED` corta cuando se ve.
 
 No hay ninguna clave que pueda filtrarse: el servicio se ejecuta como `monitoreo-broker`, que solo puede crear tokens
 de `monitoreo-public`, y esta tiene el rol `monitoreoCompute`, que solo calcula (valores, píxeles, mapas, miniaturas y

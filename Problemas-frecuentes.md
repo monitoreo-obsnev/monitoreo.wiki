@@ -54,6 +54,17 @@ compartida de MonitorEO: inicia sesión con tu cuenta y da tu proyecto en la her
 variable de entorno `EE_PROJECT`. Con la cuenta compartida, los GeoTIFF de regiones no muy grandes se descargan al
 ordenador (`download_image`, **Map (GeoTIFF)** con **Add the layer to the map**).
 
+**"no Earth Engine project" (Python).** El paquete de Python, solo, no usa la cuenta compartida sin que se le pida:
+da tu proyecto (`mo.init('mi-proyecto-ee')` o la variable `EE_PROJECT`) o, como usuario de MonitorEO,
+`mo.init(shared=True)` ([condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)).
+
+**"the shared account of MonitorEO is only for the tools of MonitorEO: update yours" o "this installation may not use
+the shared account of MonitorEO".** Tu versión de la herramienta es anterior a diciembre de 2026 y no dice su nombre a
+la cuenta compartida (actualízala), o esa instalación o dirección está bloqueada por usarla fuera de sus
+[condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida). Mientras tanto, usa tu cuenta y tu
+proyecto. En el asistente, «the language model of MonitorEO only answers the assistant of MonitorEO» quiere decir lo
+mismo para su modelo: elige un modelo en tu ordenador en **Settings**.
+
 **"cannot connect to Earth Engine with the shared account of MonitorEO".** La cuenta compartida no responde: no hay
 conexión a internet, se han pedido demasiadas conexiones desde tu red en una hora o el servicio está parado. Vuelve a
 intentarlo más tarde o usa tu cuenta y tu proyecto. Lo mismo si un cálculo grande falla por la cuota de la cuenta

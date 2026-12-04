@@ -16,13 +16,18 @@ Los ejemplos de esta página son reales y usan el **Parque Nacional de Sierra Ne
 ```python
 from monitoreo import services as mo
 
-mo.init()                     # sin la variable EE_PROJECT: la cuenta compartida de MonitorEO
+mo.init(shared=True)          # la cuenta compartida de MonitorEO
 # mo.init('mi-proyecto-ee')   # o tu cuenta y tu proyecto (o mo.init() con EE_PROJECT)
 
 p = mo.own_projects()  # tus proyectos de Google Cloud registrados en Earth Engine (tras earthengine authenticate)
 # {'account': 'tu@correo', 'projects': [{'project': 'ee-tunombre', 'name': None, 'registration': 'noncommercial'}],
 #  'register': 'https://code.earthengine.google.com/register'}
 ```
+
+Sin proyecto ni `shared=True`, `mo.init()` no conecta y pide un proyecto: la cuenta compartida es solo para MonitorEO y
+sus usuarios, no para otras aplicaciones hechas con el paquete
+([condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)). Las herramientas de MonitorEO (QGIS, el
+asistente, R, la línea de comandos y el servidor MCP) siguen usándola cuando no tienen proyecto.
 
 Con la cuenta compartida tienes tus **research EECUs**: 25 EECU-h al mes, solo para investigación; cuando se acaban,
 `init()` no conecta con la cuenta compartida hasta el mes siguiente, y el error lo dice
@@ -818,7 +823,7 @@ pip install "monitoreo[notebook] @ https://github.com/monitoreo-obsnev/monitoreo
 ```python
 import monitoreo.services as mo
 from monitoreo import notebook
-mo.init()
+mo.init(shared=True)  # o mo.init('mi-proyecto-ee')
 
 m = notebook.Map()
 cite = notebook.add_map(m, {'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31')

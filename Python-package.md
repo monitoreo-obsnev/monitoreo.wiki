@@ -16,13 +16,18 @@ The examples on this page are real and use the **Sierra Nevada National Park** (
 ```python
 from monitoreo import services as mo
 
-mo.init()                     # without the EE_PROJECT variable: the shared account of MonitorEO
+mo.init(shared=True)          # the shared account of MonitorEO
 # mo.init('my-ee-project')    # or your account and your project (or mo.init() with EE_PROJECT)
 
 p = mo.own_projects()  # your Google Cloud projects registered in Earth Engine (after earthengine authenticate)
 # {'account': 'you@mail', 'projects': [{'project': 'ee-yourname', 'name': None, 'registration': 'noncommercial'}],
 #  'register': 'https://code.earthengine.google.com/register'}
 ```
+
+Without a project nor `shared=True`, `mo.init()` does not connect and asks for a project: the shared account is only
+for MonitorEO and its users, not for other applications built with the package
+([terms of use](Concepts#terms-of-use-of-the-shared-account)). The tools of MonitorEO (QGIS, the assistant, R, the
+command line and the MCP server) still use it when they have no project.
 
 With the shared account you have your **research EECUs**: 25 EECU-h per month, for research only; when they run out,
 `init()` does not connect to the shared account until the next month, and the error says so
@@ -813,7 +818,7 @@ pip install "monitoreo[notebook] @ https://github.com/monitoreo-obsnev/monitoreo
 ```python
 import monitoreo.services as mo
 from monitoreo import notebook
-mo.init()
+mo.init(shared=True)  # or mo.init('my-ee-project')
 
 m = notebook.Map()
 cite = notebook.add_map(m, {'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31')
