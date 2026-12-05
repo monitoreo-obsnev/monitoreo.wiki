@@ -508,6 +508,10 @@ another branch `release-*` started before it is on GitHub.
 
 To attach the zip to a release that already exists: *Actions > QGIS plugin > Run workflow*, with its tag.
 
+**Its downloads**, day by day and compared with the plugins of its age: [QGIS plugin downloads](QGIS-plugin-downloads).
+The action *Plugin stats* (`.github/plugin_stats.py`) collects them every day and keeps them in the branch
+`plugin-stats`.
+
 ## Python and R packages
 
 The version is in `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION`. They are installed from

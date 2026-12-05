@@ -54,11 +54,15 @@
   - [EVI: índice de vegetación mejorado](Conceptos#evi-índice-de-vegetación-mejorado)
   - [CLre y CLreB7: índice de clorofila del borde rojo](Conceptos#clre-y-clreb7-índice-de-clorofila-del-borde-rojo)
   - [WAVI: índice de vegetación ajustado al agua](Conceptos#wavi-índice-de-vegetación-ajustado-al-agua)
+  - [MSAVI2: índice de vegetación ajustado al suelo modificado](Conceptos#msavi2-índice-de-vegetación-ajustado-al-suelo-modificado)
+  - [TCB, TCG y TCW: Tasseled Cap de Landsat](Conceptos#tcb-tcg-y-tcw-tasseled-cap-de-landsat)
+  - [GPP y NPP: producción primaria bruta y neta](Conceptos#gpp-y-npp-producción-primaria-bruta-y-neta)
   - [LAI: índice de área foliar](Conceptos#lai-índice-de-área-foliar)
   - [Chl-a: clorofila a en el agua](Conceptos#chl-a-clorofila-a-en-el-agua)
   - [NDCI: índice de clorofila de diferencia normalizada](Conceptos#ndci-índice-de-clorofila-de-diferencia-normalizada)
   - [NDWI: índice de agua de diferencia normalizada](Conceptos#ndwi-índice-de-agua-de-diferencia-normalizada)
   - [LSWI: índice de agua superficial terrestre](Conceptos#lswi-índice-de-agua-superficial-terrestre)
+  - [MSI: índice de estrés hídrico](Conceptos#msi-índice-de-estrés-hídrico)
   - [NDSI: índice de nieve de diferencia normalizada](Conceptos#ndsi-índice-de-nieve-de-diferencia-normalizada)
   - [SCF: frecuencia de nieve](Conceptos#scf-frecuencia-de-nieve)
   - [SCD: días de nieve](Conceptos#scd-días-de-nieve)
@@ -69,10 +73,14 @@
   - [ARSL: profundidad óptica de aerosoles](Conceptos#arsl-profundidad-óptica-de-aerosoles)
   - [NBR y RBR: incendios](Conceptos#nbr-y-rbr-incendios)
   - [RdNBR: dNBR relativo (incendios)](Conceptos#rdnbr-dnbr-relativo-incendios)
+  - [BURNDATE: fecha de quema](Conceptos#burndate-fecha-de-quema)
   - [ELEVATION y SLOPE: elevación y pendiente](Conceptos#elevation-y-slope-elevación-y-pendiente)
+  - [ASPECT: orientación](Conceptos#aspect-orientación)
   - [TWI: índice topográfico de humedad](Conceptos#twi-índice-topográfico-de-humedad)
+  - [CANOPYHEIGHT y TREECOVER: altura del dosel y cobertura arbórea](Conceptos#canopyheight-y-treecover-altura-del-dosel-y-cobertura-arbórea)
   - [CF: frecuencia de nubes](Conceptos#cf-frecuencia-de-nubes)
   - [Clima: precipitación, temperatura y balance de agua](Conceptos#clima-precipitación-temperatura-y-balance-de-agua)
+  - [PDSI y SPEI: índices de sequía](Conceptos#pdsi-y-spei-índices-de-sequía)
   - [BIO01 a BIO19: variables bioclimáticas de WorldClim](Conceptos#bio01-a-bio19-variables-bioclimáticas-de-worldclim)
   - [ECOREGION y BIOME: ecorregiones y biomas](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)
 - [Datos de Earth Engine por su ID](Conceptos#datos-de-earth-engine-por-su-id)
@@ -80,6 +88,7 @@
   - [Buscar en el catálogo de datos de Earth Engine](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)
 - [Catálogo de la comunidad de GEE](Conceptos#catálogo-de-la-comunidad-de-gee)
 - [Regiones](Conceptos#regiones)
+  - [Perímetros oficiales](Conceptos#perímetros-oficiales)
   - [Biomas](Conceptos#biomas)
   - [Océanos y mares](Conceptos#océanos-y-mares)
   - [Una región dentro de otra (within)](Conceptos#una-región-dentro-de-otra-within)
@@ -110,16 +119,22 @@
 - [Tendencias estacionales (Mann-Kendall y Sen)](Conceptos#tendencias-estacionales-mann-kendall-y-sen)
   - [Valores anuales autocorrelacionados: Hamed-Rao y TFPW](Conceptos#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw)
 - [Comparación de dos periodos](Conceptos#comparación-de-dos-periodos)
+- [Anomalías estandarizadas](Conceptos#anomalías-estandarizadas)
 - [Severidad de incendios (dNBR)](Conceptos#severidad-de-incendios-dnbr)
   - [RBR (Relativized Burn Ratio)](Conceptos#rbr-relativized-burn-ratio)
   - [RdNBR (dNBR relativo, Miller y Thode 2007)](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)
+  - [Offset del dNBR](Conceptos#offset-del-dnbr)
   - [Perímetro de la superficie quemada](Conceptos#perímetro-de-la-superficie-quemada)
+- [Recuperación tras una perturbación](Conceptos#recuperación-tras-una-perturbación)
+  - [La recuperación en cada píxel](Conceptos#la-recuperación-en-cada-píxel)
+  - [El anillo de control](Conceptos#el-anillo-de-control)
 - [Ficheros que se generan](Conceptos#ficheros-que-se-generan)
 - [Parámetros de un análisis](Conceptos#parámetros-de-un-análisis)
 - [Referencias de los resultados](Conceptos#referencias-de-los-resultados)
   - [Qué es cada variable: enlaces a este manual](Conceptos#qué-es-cada-variable-enlaces-a-este-manual)
 - [Cuota y tiempos](Conceptos#cuota-y-tiempos)
   - [EECU y research EECUs](Conceptos#eecu-y-research-eecus)
+  - [Condiciones de uso de la cuenta compartida](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)
 
 </details>
 
@@ -176,6 +191,7 @@
 - [Ejemplos](MCP#ejemplos)
 - [Otros datos de Earth Engine](MCP#otros-datos-de-earth-engine)
 - [Los colores de los mapas](MCP#los-colores-de-los-mapas)
+- [Recetas de los casos de estudio (skills)](MCP#recetas-de-los-casos-de-estudio-skills)
 - [Consejos](MCP#consejos)
 - [Herramientas](MCP#herramientas)
 
@@ -250,6 +266,7 @@
 
 - [Buscar variables y áreas](Línea-de-comandos#buscar-variables-y-áreas)
 - [Serie temporal](Línea-de-comandos#serie-temporal)
+  - [Cuántas imágenes tiene un periodo](Línea-de-comandos#cuántas-imágenes-tiene-un-periodo)
 - [Mapa en GeoTIFF](Línea-de-comandos#mapa-en-geotiff)
 - [Animación (timelapse)](Línea-de-comandos#animación-timelapse)
 - [Figura de un mapa](Línea-de-comandos#figura-de-un-mapa)
@@ -294,6 +311,7 @@
 - [Publicar un informe](Visor-de-resultados#publicar-un-informe)
   - [1. Calcular los resultados](Visor-de-resultados#1-calcular-los-resultados)
   - [2. Describir el informe](Visor-de-resultados#2-describir-el-informe)
+  - [Dos idiomas](Visor-de-resultados#dos-idiomas)
   - [3. Publicar en la carpeta del sitio](Visor-de-resultados#3-publicar-en-la-carpeta-del-sitio)
   - [4. Publicarlo en internet](Visor-de-resultados#4-publicarlo-en-internet)
   - [Desde el asistente (MCP)](Visor-de-resultados#desde-el-asistente-mcp)
@@ -416,6 +434,16 @@
 
 </details>
 
+<details><summary><a href="Descargas-del-plugin-de-QGIS">Descargas del plugin de QGIS</a></summary>
+
+- [MonitorEO entre los plugins de su edad](Descargas-del-plugin-de-QGIS#monitoreo-entre-los-plugins-de-su-edad)
+- [Descargas de cada versión](Descargas-del-plugin-de-QGIS#descargas-de-cada-versión)
+- [Día a día](Descargas-del-plugin-de-QGIS#día-a-día)
+- [Cómo leerlas](Descargas-del-plugin-de-QGIS#cómo-leerlas)
+- [De dónde salen](Descargas-del-plugin-de-QGIS#de-dónde-salen)
+
+</details>
+
 ---
 
 **[English](English)**
@@ -474,11 +502,15 @@
   - [EVI: Enhanced Vegetation Index](Concepts#evi-enhanced-vegetation-index)
   - [CLre and CLreB7: Red-edge Chlorophyll Index](Concepts#clre-and-clreb7-red-edge-chlorophyll-index)
   - [WAVI: Water Adjusted Vegetation Index](Concepts#wavi-water-adjusted-vegetation-index)
+  - [MSAVI2: Modified Soil Adjusted Vegetation Index](Concepts#msavi2-modified-soil-adjusted-vegetation-index)
+  - [TCB, TCG and TCW: Tasseled Cap of Landsat](Concepts#tcb-tcg-and-tcw-tasseled-cap-of-landsat)
+  - [GPP and NPP: gross and net primary production](Concepts#gpp-and-npp-gross-and-net-primary-production)
   - [LAI: Leaf Area Index](Concepts#lai-leaf-area-index)
   - [Chl-a: chlorophyll a in water](Concepts#chl-a-chlorophyll-a-in-water)
   - [NDCI: Normalized Difference Chlorophyll Index](Concepts#ndci-normalized-difference-chlorophyll-index)
   - [NDWI: Normalized Difference Water Index](Concepts#ndwi-normalized-difference-water-index)
   - [LSWI: Land Surface Water Index](Concepts#lswi-land-surface-water-index)
+  - [MSI: Moisture Stress Index](Concepts#msi-moisture-stress-index)
   - [NDSI: Normalized Difference Snow Index](Concepts#ndsi-normalized-difference-snow-index)
   - [SCF: snow cover frequency](Concepts#scf-snow-cover-frequency)
   - [SCD: snow cover days](Concepts#scd-snow-cover-days)
@@ -489,10 +521,14 @@
   - [ARSL: Aerosol Optical Depth](Concepts#arsl-aerosol-optical-depth)
   - [NBR and RBR: fires](Concepts#nbr-and-rbr-fires)
   - [RdNBR: relative dNBR (fires)](Concepts#rdnbr-relative-dnbr-fires)
+  - [BURNDATE: burn date](Concepts#burndate-burn-date)
   - [ELEVATION and SLOPE: elevation and slope](Concepts#elevation-and-slope-elevation-and-slope)
+  - [ASPECT: aspect](Concepts#aspect-aspect)
   - [TWI: topographic wetness index](Concepts#twi-topographic-wetness-index)
+  - [CANOPYHEIGHT and TREECOVER: canopy height and tree cover](Concepts#canopyheight-and-treecover-canopy-height-and-tree-cover)
   - [CF: cloud frequency](Concepts#cf-cloud-frequency)
   - [Climate: precipitation, temperature and water balance](Concepts#climate-precipitation-temperature-and-water-balance)
+  - [PDSI and SPEI: drought indices](Concepts#pdsi-and-spei-drought-indices)
   - [BIO01 to BIO19: bioclimatic variables of WorldClim](Concepts#bio01-to-bio19-bioclimatic-variables-of-worldclim)
   - [ECOREGION and BIOME: ecoregions and biomes](Concepts#ecoregion-and-biome-ecoregions-and-biomes)
 - [Earth Engine data by its ID](Concepts#earth-engine-data-by-its-id)
@@ -500,6 +536,7 @@
   - [Searching the Earth Engine data catalog](Concepts#searching-the-earth-engine-data-catalog)
 - [GEE Community Catalog](Concepts#gee-community-catalog)
 - [Regions](Concepts#regions)
+  - [Official perimeters](Concepts#official-perimeters)
   - [Biomes](Concepts#biomes)
   - [Oceans and seas](Concepts#oceans-and-seas)
   - [A region within another (within)](Concepts#a-region-within-another-within)
@@ -530,16 +567,22 @@
 - [Seasonal trends (Mann-Kendall and Sen)](Concepts#seasonal-trends-mann-kendall-and-sen)
   - [Autocorrelated yearly values: Hamed-Rao and TFPW](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw)
 - [Comparison of two periods](Concepts#comparison-of-two-periods)
+- [Standardized anomalies](Concepts#standardized-anomalies)
 - [Burn severity (dNBR)](Concepts#burn-severity-dnbr)
   - [RBR (Relativized Burn Ratio)](Concepts#rbr-relativized-burn-ratio)
   - [RdNBR (relative dNBR, Miller and Thode 2007)](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)
+  - [Offset of the dNBR](Concepts#offset-of-the-dnbr)
   - [Perimeter of the burned area](Concepts#perimeter-of-the-burned-area)
+- [Recovery after a disturbance](Concepts#recovery-after-a-disturbance)
+  - [The recovery on each pixel](Concepts#the-recovery-on-each-pixel)
+  - [The control ring](Concepts#the-control-ring)
 - [Files that are generated](Concepts#files-that-are-generated)
 - [Parameters of an analysis](Concepts#parameters-of-an-analysis)
 - [References of the results](Concepts#references-of-the-results)
   - [What each variable is: links to this manual](Concepts#what-each-variable-is-links-to-this-manual)
 - [Quota and times](Concepts#quota-and-times)
   - [EECUs and research EECUs](Concepts#eecus-and-research-eecus)
+  - [Terms of use of the shared account](Concepts#terms-of-use-of-the-shared-account)
 
 </details>
 
@@ -596,6 +639,7 @@
 - [Examples](MCP-server#examples)
 - [Other Earth Engine data](MCP-server#other-earth-engine-data)
 - [The colours of the maps](MCP-server#the-colours-of-the-maps)
+- [Recipes of the case studies (skills)](MCP-server#recipes-of-the-case-studies-skills)
 - [Tips](MCP-server#tips)
 - [Tools](MCP-server#tools)
 
@@ -670,6 +714,7 @@
 
 - [Find variables and areas](Command-line#find-variables-and-areas)
 - [Time series](Command-line#time-series)
+  - [How many images a period has](Command-line#how-many-images-a-period-has)
 - [Map as GeoTIFF](Command-line#map-as-geotiff)
 - [Animation (timelapse)](Command-line#animation-timelapse)
 - [Figure of a map](Command-line#figure-of-a-map)
@@ -714,6 +759,7 @@
 - [Publishing a report](Results-viewer#publishing-a-report)
   - [1. Compute the results](Results-viewer#1-compute-the-results)
   - [2. Describe the report](Results-viewer#2-describe-the-report)
+  - [Two languages](Results-viewer#two-languages)
   - [3. Publish to the site folder](Results-viewer#3-publish-to-the-site-folder)
   - [4. Publish it on the internet](Results-viewer#4-publish-it-on-the-internet)
   - [From the assistant (MCP)](Results-viewer#from-the-assistant-mcp)
@@ -833,6 +879,16 @@
 - [Earth Engine app and results viewer](Development#earth-engine-app-and-results-viewer)
 - [Field app](Development#field-app)
 - [License](Development#license)
+
+</details>
+
+<details><summary><a href="QGIS-plugin-downloads">QGIS plugin downloads</a></summary>
+
+- [MonitorEO among the plugins of its age](QGIS-plugin-downloads#monitoreo-among-the-plugins-of-its-age)
+- [Downloads of each version](QGIS-plugin-downloads#downloads-of-each-version)
+- [Day by day](QGIS-plugin-downloads#day-by-day)
+- [How to read them](QGIS-plugin-downloads#how-to-read-them)
+- [Where they come from](QGIS-plugin-downloads#where-they-come-from)
 
 </details>
 

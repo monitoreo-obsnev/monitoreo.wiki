@@ -32,7 +32,8 @@ SIDEBAR = {
         ("Ayuda", [("Problemas-frecuentes", "Problemas frecuentes"),
                    ("Publicaciones", "Publicaciones del equipo: ejemplos de preguntas"),
                    ("https://github.com/monitoreo-obsnev/monitoreo/issues", "Issues"),
-                   ("Desarrollo", "Desarrollo")]),
+                   ("Desarrollo", "Desarrollo"),
+                   ("Descargas-del-plugin-de-QGIS", "Descargas del plugin de QGIS")]),
     ],
     "en": [
         ("Start", [("Getting-started", "Getting started"),
@@ -51,7 +52,8 @@ SIDEBAR = {
         ("Help", [("Troubleshooting", "Troubleshooting"),
                   ("Publications", "Publications of the team: example questions"),
                   ("https://github.com/monitoreo-obsnev/monitoreo/issues", "Issues"),
-                  ("Development", "Development")]),
+                  ("Development", "Development"),
+                  ("QGIS-plugin-downloads", "QGIS plugin downloads")]),
     ],
 }
 
