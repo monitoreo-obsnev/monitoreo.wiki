@@ -130,17 +130,17 @@ The basics to understand the variables and use them with care (true of any satel
 - **Clouds, shadows and snow** hide the surface: MonitorEO removes those pixels (see [Per-pixel filters](#per-pixel-filters))
   and summarizes the images that are left. In winter, in high mountains, few may be left: look at `n_images` and
   `n_pixels`.
-- **Each sensor gives somewhat different values.** Their bands are not identical, so the Sentinel-2 NDVI is not exactly
-  that of Landsat or of MODIS: do not mix sensors in a series or a trend. `Landsat` merges the surface reflectance of
-  Collection 2 Level 2 of Landsat 5, 7 (until May 2003), 8 and 9, processed by the USGS. Without adjustment, small,
-  systematic differences remain: with Collection 2, over Europe, about 0.02 of NDVI between Landsat 5 and 7 and about
-  0.03 between Landsat 7 and 8 ([Trevisiol et al., 2024](https://doi.org/10.1109/TGRS.2023.3343071)); Landsat 8 and 9
-  carry almost the same sensor. That is why, by default, MonitorEO turns the reflectance of Landsat 5 and 7 into that
-  of Landsat 8 and 9 ([Landsat 5 and 7 harmonized](#per-pixel-filters), with the functions of
-  [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024), fitted on data processed before Collection 2). Even
-  so, in trends of decades a step in 2013 (from Landsat 5 and 7 to Landsat 8, after the gap of May 2012 to March 2013)
-  may be the change of sensor: compare it with MODIS (since 2000) or Sentinel-2 (since 2017). Data of Landsat given by
-  their ID are taken as they are.
+- **Each sensor gives somewhat different values.** Their bands are not identical, so the Sentinel-2 NDVI is not
+  exactly that of Landsat or of MODIS: do not mix sensors in a series or a trend. `Landsat` merges the surface
+  reflectance of Collection 2 Level 2 of Landsat 5, 7 (until May 2003), 8 and 9, processed by the USGS. Without
+  adjustment, small, systematic differences remain: with Collection 2, over Europe, about 0.02 of NDVI between Landsat
+  5 and 7 and about 0.03 between Landsat 7 and 8 ([Trevisiol et al.,
+  2024](https://doi.org/10.1109/TGRS.2023.3343071)); Landsat 8 and 9 carry almost the same sensor. That is why, by
+  default, MonitorEO turns the reflectance of Landsat 5 and 7 into that of Landsat 8 and 9 ([Landsat 5 and 7
+  harmonized](#per-pixel-filters), with functions that MonitorEO fitted on Collection 2). Even so, in trends of
+  decades a step in 2013 (from Landsat 5 and 7 to Landsat 8, after the gap of May 2012 to March 2013) may be the
+  change of sensor: compare it with MODIS (since 2000) or Sentinel-2 (since 2017). Data of Landsat given by their ID
+  are taken as they are.
 - **It is an estimate.** For management decisions, check the values against field data or knowledge of the place.
 
 On the sensors: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.rse.2011.11.026)), Landsat
@@ -1874,19 +1874,31 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   and the series of a burned area should use it too.
 - **Landsat 5 and 7 harmonized** (`{'harmonize': True}`, on by default): the sensors of Landsat 5 (TM) and 7 (ETM+)
   see the same surface with other reflectances than that of Landsat 8 and 9 (OLI), whose bands are narrower: its NDVI
-  is higher. In a series from 1985 to 2025 that is a step in 2013 that a trend takes for a change. So, by default,
-  each reflectance band of Landsat 5 and 7 is turned into that of OLI with the ordinary least squares functions of
-  ETM+ to OLI of [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024) (OLI = 0.0412 + 0.8462 × NIR of ETM+,
-  for example), before the variable is computed; Landsat 8 and 9 do not change. It applies to the variables of Landsat
-  computed from its reflectance, the NBR of the burn severity too: the dNBR of a fire between images of Landsat 5 or 7
-  is lower than without it (in an example, 0.55 instead of 0.64), as it would be seen by Landsat 8. It does not apply
-  to the LST, the SCF, the SCD, the SMOD or the CF, nor to the NDWI and the NDSI, which measure water and snow: the
-  functions were made for vegetation and soil, and on the dark reflectance of water their intercepts are as large as
-  the reflectance itself (an NDWI of open water of 0.33 would become −0.05, that of land), and on the bright one of
-  snow they lower the NDSI by about 0.1 (0.45 would become 0.37, below the threshold of snow of 0.4; that of the SCF,
-  SCD and SMOD of Landsat is 0.35). To use the reflectance of each sensor as it is, `{'harmonize': False}`; in the
-  command line, `--no-harmonize`; in QGIS and the Earth Engine app, uncheck the box **Harmonize Landsat 5 and 7 with
-  Landsat 8 and 9**. The difference between a burned area and its control (both with the same sensors) does not need
+  is higher, also in Collection 2 (on average over the land, that of OLI is 0.031 above that of ETM+, and that of ETM+
+  0.015 above that of TM). In a series from 1985 to 2025 that is a step in 2013 that a trend takes for a change. So,
+  by default, each reflectance band of Landsat 5 and 7 is turned into that of OLI before the variable is computed,
+  with functions that MonitorEO fitted on Collection 2: one for Landsat 7 (ETM+ to OLI; for example, OLI = 0.0048 +
+  1.0225 × NIR of ETM+) and one for Landsat 5 (TM to OLI); Landsat 8 and 9 do not change. They were fitted with the
+  method of [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024), on images of two satellites that sensed the
+  same ground one day apart where the swaths of adjacent paths overlap: 6853 pairs of ETM+ and OLI (2013–2016) and
+  9775 of TM and ETM+ (1999–2011), at random points of the 14 biomes of the Earth weighted by their land area, by
+  reduced major axis ([Warton et al., 2006](https://doi.org/10.1017/S1464793106007007)), which treats both sensors
+  alike. With them, the NDVI of Landsat 5 or 7 differs from that of Landsat 8 by 0.003 on average, and by about 0.01
+  at most in any biome; the folder
+  [harmonization](https://github.com/monitoreo-obsnev/monitoreo/tree/main/harmonization) of the repository has the
+  sample, the fit and its validation. Until v0.3.103 they were the functions of ETM+ to OLI of Roy et al. (2016)
+  themselves, fitted on data processed before Collection 2, whose slopes (0.85 to 0.91) lowered the dNBR of a fire by
+  13–17 %. It applies to the variables of Landsat computed from its reflectance, the NBR of the burn severity too: the
+  dNBR of a fire between images of Landsat 5 or 7 is a little lower than without it (in an example, 0.62 instead of
+  0.64), as it would be seen by Landsat 8. The TM changed over its life: the difference of the NDVI between ETM+ and
+  TM grew from about 0.007 in 1999 to 0.021 in 2011, and one function for the whole period leaves about −0.008 in 1999
+  and +0.004 in 2011 (before 1999 there is no ETM+ to check it with). It does not apply to the LST, the SCF, the SCD,
+  the SMOD or the CF, nor to the NDWI and the NDSI, which measure water and snow: the pixels of water and snow were
+  left out of the sample of the functions, and on the dark reflectance of open water or the bright one of snow a small
+  error moves the NDWI across 0 or the NDSI across its threshold of snow (about 0.4; that of the SCF, SCD and SMOD of
+  Landsat is 0.35). To use the reflectance of each sensor as it is, `{'harmonize': False}`; in the command line,
+  `--no-harmonize`; in QGIS and the Earth Engine app, uncheck the box **Harmonize Landsat 5 and 7 with Landsat 8 and 9
+  (Collection 2)**. The difference between a burned area and its control (both with the same sensors) does not need
   it; the trend of one area over the change of sensor does. When a variable of Landsat without it (those that cannot
   have it, as the snow, or any with `{'harmonize': False}`) takes its values from Landsat 5 or 7 and from Landsat 8 or
   9, in a period with images of both (one that crosses 2013, or any after 2013 with Landsat 7 after 2003) or in the

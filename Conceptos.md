@@ -136,14 +136,13 @@ Lo básico para entender y usar con cuidado las variables (vale para cualquier s
   exactamente el de Landsat ni el de MODIS: no mezcles sensores en una serie ni en una tendencia. `Landsat` junta la
   reflectancia de superficie de la Collection 2 Level 2 de Landsat 5, 7 (hasta mayo de 2003), 8 y 9, procesada por el
   USGS. Sin ajustarlos, quedan diferencias pequeñas pero sistemáticas: con la Collection 2, en Europa, unas 0,02 de
-  NDVI entre Landsat 5 y 7 y unas 0,03 entre Landsat 7 y 8
-  ([Trevisiol et al., 2024](https://doi.org/10.1109/TGRS.2023.3343071)); Landsat 8 y 9 llevan casi el mismo sensor. Por
-  eso, por defecto, MonitorEO convierte la reflectancia de Landsat 5 y 7 en la de Landsat 8 y 9
-  ([Landsat 5 y 7 armonizados](#filtros-por-píxel), con las funciones de
-  [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024), ajustadas con datos procesados antes de la
-  Collection 2). Aun así, en tendencias de décadas, un salto en 2013 (de Landsat 5 y 7 a Landsat 8, tras el hueco de
-  mayo de 2012 a marzo de 2013) puede ser el cambio de sensor: compáralo con MODIS (desde 2000) o Sentinel-2 (desde
-  2017). Los datos de Landsat dados por su ID se toman tal cual.
+  NDVI entre Landsat 5 y 7 y unas 0,03 entre Landsat 7 y 8 ([Trevisiol et al.,
+  2024](https://doi.org/10.1109/TGRS.2023.3343071)); Landsat 8 y 9 llevan casi el mismo sensor. Por eso, por defecto,
+  MonitorEO convierte la reflectancia de Landsat 5 y 7 en la de Landsat 8 y 9 ([Landsat 5 y 7
+  armonizados](#filtros-por-píxel), con funciones que MonitorEO ajustó en la Collection 2). Aun así, en tendencias de
+  décadas, un salto en 2013 (de Landsat 5 y 7 a Landsat 8, tras el hueco de mayo de 2012 a marzo de 2013) puede ser el
+  cambio de sensor: compáralo con MODIS (desde 2000) o Sentinel-2 (desde 2017). Los datos de Landsat dados por su ID
+  se toman tal cual.
 - **Es una estimación.** Para decisiones de gestión, contrasta los valores con datos de campo o con el conocimiento del
   lugar.
 
@@ -1907,28 +1906,39 @@ quality={'landsat7': True}                    # también Landsat 7 después de 2
   que el filtro de agua está activado, y conviene usarla en las series de un área quemada.
 - **Landsat 5 y 7 armonizados** (`{'harmonize': True}`, activado por defecto): los sensores de Landsat 5 (TM) y 7
   (ETM+) ven la misma superficie con otras reflectancias que el de Landsat 8 y 9 (OLI), de bandas más estrechas: su
-  NDVI es más alto. En una serie de 1985 a 2025 eso es un salto en 2013 que una tendencia toma por un cambio. Por eso,
-  por defecto, cada banda de reflectancia de Landsat 5 y 7 se convierte en la de OLI con las funciones de mínimos
-  cuadrados ordinarios de ETM+ a OLI de [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024) (por ejemplo,
-  OLI = 0,0412 + 0,8462 × NIR de ETM+), antes de calcular la variable; Landsat 8 y 9 no cambian. Se aplica a las
-  variables de Landsat que se calculan con su reflectancia, también al NBR de la severidad de incendios: el dNBR de un
-  incendio entre imágenes de Landsat 5 o 7 es menor que sin ella (en un ejemplo, 0,55 en vez de 0,64), como lo vería
-  Landsat 8. No se aplica a la LST, la SCF, el SCD, el SMOD ni la CF, ni al NDWI ni al NDSI, que miden agua y nieve:
-  las funciones se hicieron para vegetación y suelo, y sobre la reflectancia oscura del agua sus ordenadas en el
-  origen son tan grandes como la propia reflectancia (un NDWI de agua libre de 0,33 pasaría a −0,05, el de tierra), y
-  sobre la brillante de la nieve bajan el NDSI en torno a 0,1 (0,45 pasaría a 0,37, por debajo del umbral de nieve de
-  0,4; el de la SCF, el SCD y el SMOD de Landsat es 0,35). Para usar la reflectancia de cada sensor tal cual,
-  `{'harmonize': False}`; en la línea de órdenes, `--no-harmonize`; en QGIS y en la app de Earth Engine, desmarca la
-  casilla **Harmonize Landsat 5 and 7 with Landsat 8 and 9**. La diferencia entre un área quemada y su control (las
-  dos con los mismos sensores) no la necesita; la tendencia de un área a lo largo del cambio de sensor, sí. Cuando una
-  variable de Landsat sin armonizar (las que no pueden tenerla, como la nieve, o cualquiera con `{'harmonize':
-  False}`) toma sus valores de Landsat 5 o 7 y de Landsat 8 o 9, en un periodo con imágenes de los dos (uno que cruza
-  2013, o cualquiera después de 2013 con Landsat 7 después de 2003) o en los dos periodos de una comparación (uno
-  antes y otro después), el resultado lo avisa en sus advertencias: parte del cambio puede venir del cambio de sensor
-  y no de la superficie. Por ejemplo, el NDSI o la SCF de 1985 a 2025: el aviso no impide el cálculo, pero una
-  tendencia con un salto en 2013 hay que leerla con cuidado (compara, por ejemplo, las tendencias de antes y de
-  después de 2013). No avisa de los recuentos de imágenes (`image_count`, métrica `count`), que no leen la
-  reflectancia.
+  NDVI es más alto, también en la Collection 2 (de media en tierra, el de OLI supera en 0,031 al de ETM+, y el de ETM+
+  en 0,015 al de TM). En una serie de 1985 a 2025 eso es un salto en 2013 que una tendencia toma por un cambio. Por
+  eso, por defecto, cada banda de reflectancia de Landsat 5 y 7 se convierte en la de OLI antes de calcular la
+  variable, con funciones que MonitorEO ajustó en la Collection 2: una para Landsat 7 (de ETM+ a OLI; por ejemplo,
+  OLI = 0,0048 + 1,0225 × NIR de ETM+) y otra para Landsat 5 (de TM a OLI); Landsat 8 y 9 no cambian. Se ajustaron con el
+  método de [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024), con imágenes de dos satélites que tomaron
+  el mismo terreno con un día de diferencia donde se solapan las pasadas de órbitas vecinas: 6853 pares de ETM+ y OLI
+  (2013–2016) y 9775 de TM y ETM+ (1999–2011), en puntos al azar de los 14 biomas de la Tierra ponderados por su
+  superficie de tierra, por eje mayor reducido ([Warton et al., 2006](https://doi.org/10.1017/S1464793106007007)), que
+  trata igual a los dos sensores. Con ellas, el NDVI de Landsat 5 o 7 difiere del de Landsat 8 en 0,003 de media, y en
+  torno a 0,01 como mucho en cualquier bioma; la carpeta
+  [harmonization](https://github.com/monitoreo-obsnev/monitoreo/tree/main/harmonization) del repositorio tiene la
+  muestra, el ajuste y su validación. Hasta la v0.3.103 eran las propias funciones de ETM+ a OLI de Roy et al. (2016),
+  ajustadas con datos procesados antes de la Collection 2, cuyas pendientes (0,85 a 0,91) bajaban el dNBR de un
+  incendio un 13–17 %. Se aplica a las variables de Landsat que se calculan con su reflectancia, también al NBR de la
+  severidad de incendios: el dNBR de un incendio entre imágenes de Landsat 5 o 7 es algo menor que sin ella (en un
+  ejemplo, 0,62 en vez de 0,64), como lo vería Landsat 8. El TM cambió a lo largo de su vida: la diferencia de NDVI
+  entre ETM+ y TM creció de unas 0,007 en 1999 a 0,021 en 2011, y una sola función para todo el periodo deja unas
+  −0,008 en 1999 y +0,004 en 2011 (antes de 1999 no hay ETM+ con el que comprobarlo). No se aplica a la LST, la SCF,
+  el SCD, el SMOD ni la CF, ni al NDWI ni al NDSI, que miden agua y nieve: los píxeles de agua y de nieve quedaron
+  fuera de la muestra de las funciones, y sobre la reflectancia oscura del agua libre o la brillante de la nieve un
+  error pequeño lleva el NDWI al otro lado de 0 o el NDSI al otro lado de su umbral de nieve (unos 0,4; el de la SCF,
+  el SCD y el SMOD de Landsat es 0,35). Para usar la reflectancia de cada sensor tal cual, `{'harmonize': False}`; en
+  la línea de órdenes, `--no-harmonize`; en QGIS y en la app de Earth Engine, desmarca la casilla **Harmonize Landsat
+  5 and 7 with Landsat 8 and 9 (Collection 2)**. La diferencia entre un área quemada y su control (las dos con los
+  mismos sensores) no la necesita; la tendencia de un área a lo largo del cambio de sensor, sí. Cuando una variable de
+  Landsat sin armonizar (las que no pueden tenerla, como la nieve, o cualquiera con `{'harmonize': False}`) toma sus
+  valores de Landsat 5 o 7 y de Landsat 8 o 9, en un periodo con imágenes de los dos (uno que cruza 2013, o cualquiera
+  después de 2013 con Landsat 7 después de 2003) o en los dos periodos de una comparación (uno antes y otro después),
+  el resultado lo avisa en sus advertencias: parte del cambio puede venir del cambio de sensor y no de la superficie.
+  Por ejemplo, el NDSI o la SCF de 1985 a 2025: el aviso no impide el cálculo, pero una tendencia con un salto en 2013
+  hay que leerla con cuidado (compara, por ejemplo, las tendencias de antes y de después de 2013). No avisa de los
+  recuentos de imágenes (`image_count`, métrica `count`), que no leen la reflectancia.
 - **Landsat 7 después de 2003** (`{'landsat7': True}`, desactivado por defecto): MonitorEO usa Landsat 7 solo hasta el
   2003-05-31, cuando falló el corrector de líneas de barrido de su sensor; desde entonces cada imagen tiene franjas sin
   datos (en torno al 22 % de la escena). Con `landsat7` se usan también sus imágenes posteriores: más imágenes en
