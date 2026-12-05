@@ -1883,20 +1883,22 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   same ground one day apart where the swaths of adjacent paths overlap: 6853 pairs of ETM+ and OLI (2013–2016) and
   9775 of TM and ETM+ (1999–2011), at random points of the 14 biomes of the Earth weighted by their land area, by
   reduced major axis ([Warton et al., 2006](https://doi.org/10.1017/S1464793106007007)), which treats both sensors
-  alike. With them, the NDVI of Landsat 5 or 7 differs from that of Landsat 8 by 0.003 on average, and by about 0.01
-  at most in any biome; the folder
+  alike. With them, the NDVI of Landsat 7 differs from that of Landsat 8 by 0.003 on average (by about 0.01 at most in
+  any biome), and that of Landsat 5 from that of Landsat 7 by 0.001; the folder
   [harmonization](https://github.com/monitoreo-obsnev/monitoreo/tree/main/harmonization) of the repository has the
   sample, the fit and its validation. Until v0.3.103 they were the functions of ETM+ to OLI of Roy et al. (2016)
   themselves, fitted on data processed before Collection 2, whose slopes (0.85 to 0.91) lowered the dNBR of a fire by
-  13–17 %. It applies to the variables of Landsat computed from its reflectance, the NBR of the burn severity too: the
-  dNBR of a fire between images of Landsat 5 or 7 is a little lower than without it (in an example, 0.62 instead of
-  0.64), as it would be seen by Landsat 8. The TM changed over its life: the difference of the NDVI between ETM+ and
-  TM grew from about 0.007 in 1999 to 0.021 in 2011, and one function for the whole period leaves about −0.008 in 1999
-  and +0.004 in 2011 (before 1999 there is no ETM+ to check it with). It does not apply to the LST, the SCF, the SCD,
-  the SMOD or the CF, nor to the NDWI and the NDSI, which measure water and snow: the pixels of water and snow were
-  left out of the sample of the functions, and on the dark reflectance of open water or the bright one of snow a small
-  error moves the NDWI across 0 or the NDSI across its threshold of snow (about 0.4; that of the SCF, SCD and SMOD of
-  Landsat is 0.35). To use the reflectance of each sensor as it is, `{'harmonize': False}`; in the command line,
+  about 15 %. It applies to the variables of Landsat computed from its reflectance, the NBR of the burn severity too:
+  the dNBR of a fire between images of Landsat 5 or 7 is a little lower than without it (in an example, 0.62 instead
+  of 0.64), as it would be seen by Landsat 8. The TM changed over its life: the difference of the NDVI between ETM+
+  and TM grew from about 0.007 in 1999 to 0.021 in 2011, and one function for the whole period leaves about −0.008 in
+  1999 and +0.004 in 2011 (before 1999 there is no ETM+ to check it with). Nor was the function of Landsat 7 checked
+  after 2016 (its images after 2003 come with **Also Landsat 7 after 2003**), when its orbit drifted. It does not
+  apply to the LST, the SCF, the SCD, the SMOD or the CF, nor to the NDWI and the NDSI, which measure water and snow:
+  the pixels of water and snow were left out of the sample of the functions; on the dark reflectance of open water a
+  small error of a function is a large change of the NDWI (that of open water, 0.33, would become 0.25 or less), and
+  on the bright one of snow it moves the NDSI across its threshold of snow (about 0.4; that of the SCF, SCD and SMOD
+  of Landsat is 0.35). To use the reflectance of each sensor as it is, `{'harmonize': False}`; in the command line,
   `--no-harmonize`; in QGIS and the Earth Engine app, uncheck the box **Harmonize Landsat 5 and 7 with Landsat 8 and 9
   (Collection 2)**. The difference between a burned area and its control (both with the same sensors) does not need
   it; the trend of one area over the change of sensor does. When a variable of Landsat without it (those that cannot
