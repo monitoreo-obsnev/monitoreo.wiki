@@ -538,8 +538,8 @@ la app de campo manda `campo`), y solo entonces `init()` sin proyecto usa la cue
 proyecto (`services.NO_PROJECT`), para que una aplicación hecha con él no la use sin saberlo. `services._broker` manda
 el nombre y la versión del paquete en cada petición (`?app=...&version=...`). En el intermediario:
 
-- `REQUIRE_APP=1` (0 por defecto, hasta que queden pocas versiones anteriores a la v0.3.103, paquete 0.3.113) no da
-  tokens ni respuestas a las peticiones sin herramienta (400, `code: app`);
+- `REQUIRE_APP=1` (0 por defecto, hasta que queden pocas versiones anteriores a la v0.3.103, el paquete 0.3.113 y
+  MonitorEO Campo 0.5.4) no da tokens ni respuestas a las peticiones sin herramienta (400, `code: app`);
 - `BLOCKED` (direcciones, identificadores de usuario o herramientas separados por comas) no da nada a las que nombra
   (403, `code: blocked`);
 - `/chat` solo responde a los asistentes de MonitorEO (`ASSISTANTS`), desde la herramienta `assistant`, desde `campo`

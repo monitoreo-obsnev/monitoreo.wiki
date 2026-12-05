@@ -533,8 +533,8 @@ shared account: the package alone asks for a project (`services.NO_PROJECT`), so
 not use it unawares. `services._broker` sends the name and the version of the package in each request
 (`?app=...&version=...`). In the broker:
 
-- `REQUIRE_APP=1` (0 by default, until few versions from before v0.3.103, package 0.3.113, are left) gives no tokens
-  nor answers to requests without a tool (400, `code: app`);
+- `REQUIRE_APP=1` (0 by default, until few versions from before v0.3.103, package 0.3.113 and MonitorEO Campo 0.5.4,
+  are left) gives no tokens nor answers to requests without a tool (400, `code: app`);
 - `BLOCKED` (addresses, user IDs or tools separated by commas) gives nothing to those it names (403, `code: blocked`);
 - `/chat` only answers the assistants of MonitorEO (`ASSISTANTS`), from the tool `assistant`, from `campo` or from a
   version that does not say its tool. Those of the package begin their instructions with `ASSISTANT` ("You are the
