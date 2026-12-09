@@ -106,11 +106,69 @@ En **Ajustes → Cuenta de Earth Engine**:
   corregido) y nieve también por su NDSI ≥ 0,4.
 - **Mapas sin conexión**: ⤓ en el mapa. Encuadra la zona, elige el detalle máximo y el mapa base (satélite y/o
   topográfico). Antes de descargar dice el tamaño de la zona, las teselas y los MB aproximados. Las zonas descargadas se
-  ven o se borran en **Ajustes → Mapas sin conexión**. Descarga solo lo que vayas a visitar (uso personal).
+  ven o se borran en **Ajustes → Mapas sin conexión**. Descarga solo lo que vayas a visitar (uso personal). Con la
+  zona se puede descargar la [grilla de píxeles](#grilla-de-píxeles) de un sensor.
 - **Puntos**: se importan y exportan en GeoJSON o CSV.
 
 Sin cobertura no hay cálculos nuevos, porque Earth Engine está en la nube. Sí funcionan los puntos, el GPS, los
 resultados y capas guardados y el mapa base de las zonas descargadas.
+
+## Grilla de píxeles
+
+Para muestrear en el centro de los píxeles de un sensor, la app dibuja sobre una zona la grilla real de sus píxeles:
+Sentinel-2 de 10 m (por defecto) o de 20 m, Landsat de 30 m o MODIS de 250, 500 o 1000 m.
+
+- **Descargarla**: ⤓ en el mapa, como un mapa sin conexión. Debajo de los mapas base, marca **Grilla de píxeles** y
+  elige el sensor. La estimación dice cuántos píxeles tendrá; el máximo es 20 000 (acerca el mapa o elige un sensor de
+  píxel más grande). Se puede descargar solo la grilla, sin mapas base, y entonces también sin conexión. Primero se
+  calcula la grilla y después se descargan las teselas; si la grilla falla, las teselas siguen y el mensaje final dice
+  por qué. La grilla se guarda con su zona.
+- **En el mapa**: las celdas con líneas finas y sus centros, del mismo color pero más tenues: amarillo claro sobre el
+  satélite y naranja oscuro sobre el topográfico. Con el mapa lejos solo se ve el contorno punteado de la zona; al
+  acercarlo, las celdas, y después también los centros.
+- **Tocar un píxel** abre el punto nuevo en el centro exacto de ese píxel (no en el punto tocado), con la línea
+  «Centro del píxel de …» y el CRS. Fuera de la grilla, el mapa funciona como siempre.
+- **El recuadro de la grilla**, arriba a la izquierda, tiene la opacidad (se recuerda) y el botón **Quitar**, que la
+  saca del mapa sin borrarla de la zona. Se vuelve a mostrar en **Ajustes → Mapas sin conexión** (botón **Grilla**;
+  **Ver** encuadra la zona con su grilla). Se ve una grilla a la vez, y la app la recuerda al reabrirse.
+
+### Cómo se calcula
+
+Con conexión, en Earth Engine (Gorelick et al., 2017): `Geometry.coveringGrid` del rectángulo de la zona en la
+proyección de una banda de la imagen más reciente del sensor en el centro de la zona (del último año, o de cualquier
+fecha si no hay), es decir, la grilla de los propios datos: B4 o B11 de `COPERNICUS/S2_SR_HARMONIZED`, SR_B4 de
+`LANDSAT/LC08/C02/T1_L2`, sur_refl_b01 de `MODIS/061/MOD09GQ`, sur_refl_b03 de `MODIS/061/MOD09GA` y LST_Day_1km de
+`MODIS/061/MOD11A1`. El resumen dice «de Earth Engine».
+
+Sin conexión, o si Earth Engine no responde, se calcula **en el teléfono** («calculada en el teléfono»), con las mismas
+convenciones que da Earth Engine:
+
+- **Sentinel-2** (L2A): UTM de la zona del centro, con los bordes de los píxeles en múltiplos de 10 o 20 m.
+- **Landsat** (Colección 2, nivel 2): UTM, con los bordes a 15 m de los múltiplos de 30 m; en el hemisferio sur (EPSG:327zz),
+  la y a 25 m, porque el USGS lo grilla en la zona norte con y negativa.
+- **MODIS** (C6.1): proyección sinusoidal sobre la esfera de 6 371 007,181 m (SR-ORG:6974), con la grilla de sus
+  teselas (Wolfe et al., 1998).
+
+La UTM se calcula con las series de Krüger de 6.º orden (Karney, 2011). Antes de calcular, la app comprueba que sus
+proyecciones reproducen valores de Earth Engine a menos de 1 cm, y que la zona está donde esta grilla es correcta: UTM
+entre 80° S y 84° N, fuera de las excepciones de Noruega y Svalbard, sin cruzar el ecuador; MODIS a más de 5° de los
+polos. Si algo falla no hay grilla, y la app dice por qué. Con conexión, la grilla de Earth Engine se compara con la del
+teléfono (tres centros, a menos de 5 cm); si no coinciden, la lista de zonas lo dice. Las dos dan los mismos centros; el
+número de celdas puede diferir en una o dos celdas del borde.
+
+**Cerca del borde de una zona UTM** (a menos de 0,6° para Sentinel-2 o 1,6° para Landsat) la app avisa: algunas
+imágenes de esa zona pueden venir en la zona UTM vecina, con otra grilla (en −6° de longitud, Sentinel-2 tiene teselas
+en las zonas 29 y 30). Si la zona cruza el límite entre dos zonas UTM, se usa la de su centro.
+
+Referencias:
+
+- Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine:
+  Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27.
+  https://doi.org/10.1016/j.rse.2017.06.031
+- Karney, C. F. F. (2011). Transverse Mercator with an accuracy of a few nanometers. *Journal of Geodesy*, 85, 475–485.
+  https://doi.org/10.1007/s00190-011-0445-3
+- Wolfe, R. E., Roy, D. P., & Vermote, E. (1998). MODIS land data storage, gridding, and compositing methodology:
+  Level 2 grid. *IEEE Transactions on Geoscience and Remote Sensing*, 36(4), 1324–1338. https://doi.org/10.1109/36.701082
 
 ## Preguntar (asistente)
 
