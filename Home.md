@@ -18,8 +18,8 @@ Esta wiki es el manual de las herramientas de MonitorEO: la **app de Earth Engin
 | Publicar resultados para que los vea cualquiera, sin cuenta | Visor de resultados (administradores) | [Visor de resultados](Visor-de-resultados) |
 | Pedir cálculos en lenguaje natural sin Claude, con un modelo abierto en mi ordenador, y reunirlos en un informe en PDF, sin interpretación | Asistente de IA (usa el servidor MCP) | [Asistente](Asistente) |
 | Ver mapas, series y tendencias en el navegador, sin instalar nada ni tener cuenta de Earth Engine | [App de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) | [App de Earth Engine](App-de-Earth-Engine) |
-| Calcular las variables en puntos durante el trabajo de campo, con el GPS, y ver los resultados sin cobertura | App de campo MonitorEO Campo (Android e iPhone) | [App de campo](App-de-campo) |
 | Hacer mapas, series y tendencias sin programar, junto a mis capas | Plugin de QGIS | [QGIS](QGIS) |
+| Calcular las variables en puntos durante el trabajo de campo, con el GPS, y ver los resultados sin cobertura | App de campo MonitorEO Campo (Android e iPhone) | [App de campo](App-de-campo) |
 | Trabajar en R con `sf`, `terra`, `ggplot2` o `rgee` | Paquete de R | [R](R) |
 | Automatizar análisis en scripts o cuadernos | Paquete de Python | [Python](Python) |
 | Lanzar cálculos desde la terminal | Línea de comandos (viene con el paquete de Python) | [Línea de comandos](Línea-de-comandos) |

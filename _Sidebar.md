@@ -190,23 +190,6 @@
 
 </details>
 
-<details><summary><a href="App-de-campo">App de campo</a></summary>
-
-- [Instalar](App-de-campo#instalar)
-  - [Android (8.0 o posterior)](App-de-campo#android-80-o-posterior)
-  - [iPhone](App-de-campo#iphone)
-  - [Actualizar](App-de-campo#actualizar)
-- [Cuenta de Earth Engine](App-de-campo#cuenta-de-earth-engine)
-- [Uso en el campo](App-de-campo#uso-en-el-campo)
-- [Grilla de píxeles](App-de-campo#grilla-de-píxeles)
-  - [Cómo se calcula](App-de-campo#cómo-se-calcula)
-- [Preguntar (asistente)](App-de-campo#preguntar-asistente)
-- [Citar](App-de-campo#citar)
-- [Sugerir un cambio o informar de un error](App-de-campo#sugerir-un-cambio-o-informar-de-un-error)
-- [Para desarrolladores](App-de-campo#para-desarrolladores)
-
-</details>
-
 <details><summary><a href="QGIS">QGIS</a></summary>
 
 - [Instalación](QGIS#instalación)
@@ -229,6 +212,23 @@
   - [Buscar en el catálogo de datos de Earth Engine](QGIS#buscar-en-el-catálogo-de-datos-de-earth-engine)
   - [Catálogo de la comunidad de GEE](QGIS#catálogo-de-la-comunidad-de-gee)
 - [Consejos](QGIS#consejos)
+
+</details>
+
+<details><summary><a href="App-de-campo">App de campo</a></summary>
+
+- [Instalar](App-de-campo#instalar)
+  - [Android (8.0 o posterior)](App-de-campo#android-80-o-posterior)
+  - [iPhone](App-de-campo#iphone)
+  - [Actualizar](App-de-campo#actualizar)
+- [Cuenta de Earth Engine](App-de-campo#cuenta-de-earth-engine)
+- [Uso en el campo](App-de-campo#uso-en-el-campo)
+- [Grilla de píxeles](App-de-campo#grilla-de-píxeles)
+  - [Cómo se calcula](App-de-campo#cómo-se-calcula)
+- [Preguntar (asistente)](App-de-campo#preguntar-asistente)
+- [Citar](App-de-campo#citar)
+- [Sugerir un cambio o informar de un error](App-de-campo#sugerir-un-cambio-o-informar-de-un-error)
+- [Para desarrolladores](App-de-campo#para-desarrolladores)
 
 </details>
 
@@ -640,23 +640,6 @@
 
 </details>
 
-<details><summary><a href="Field-app">Field app</a></summary>
-
-- [Install](Field-app#install)
-  - [Android (8.0 or later)](Field-app#android-80-or-later)
-  - [iPhone](Field-app#iphone)
-  - [Update](Field-app#update)
-- [Earth Engine account](Field-app#earth-engine-account)
-- [Use in the field](Field-app#use-in-the-field)
-- [Pixel grid](Field-app#pixel-grid)
-  - [How it is computed](Field-app#how-it-is-computed)
-- [Ask (assistant)](Field-app#ask-assistant)
-- [Cite](Field-app#cite)
-- [Suggest a change or report an error](Field-app#suggest-a-change-or-report-an-error)
-- [For developers](Field-app#for-developers)
-
-</details>
-
 <details><summary><a href="QGIS-plugin">QGIS plugin</a></summary>
 
 - [Installation](QGIS-plugin#installation)
@@ -679,6 +662,23 @@
   - [Searching the Earth Engine data catalog](QGIS-plugin#searching-the-earth-engine-data-catalog)
   - [GEE Community Catalog](QGIS-plugin#gee-community-catalog)
 - [Tips](QGIS-plugin#tips)
+
+</details>
+
+<details><summary><a href="Field-app">Field app</a></summary>
+
+- [Install](Field-app#install)
+  - [Android (8.0 or later)](Field-app#android-80-or-later)
+  - [iPhone](Field-app#iphone)
+  - [Update](Field-app#update)
+- [Earth Engine account](Field-app#earth-engine-account)
+- [Use in the field](Field-app#use-in-the-field)
+- [Pixel grid](Field-app#pixel-grid)
+  - [How it is computed](Field-app#how-it-is-computed)
+- [Ask (assistant)](Field-app#ask-assistant)
+- [Cite](Field-app#cite)
+- [Suggest a change or report an error](Field-app#suggest-a-change-or-report-an-error)
+- [For developers](Field-app#for-developers)
 
 </details>
 
