@@ -51,7 +51,7 @@ pensado:
   él. No subas documentos confidenciales si usas el modelo de la nube.
 
 La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Con la cuenta compartida tienes tus
-**research EECUs** de cálculo de Earth Engine (25 EECU-h al mes, solo para investigación); cuando se acaban, hay que
+**research EECUs** de cálculo de Earth Engine (100 EECU-h al mes, solo para investigación); cuando se acaban, hay que
 pasar a tu cuenta (el error lo dice). Cuando Earth Engine pone el proyecto en modo restringido, el asistente lo avisa en
 la conversación. El asistente no muestra los EECU gastados: su cuenta no era la de Earth Engine
 (ver [Conceptos](Conceptos#eecu-y-research-eecus)).
@@ -227,10 +227,10 @@ En **Settings**, **Language model** tiene cuatro opciones:
 - **The model of MonitorEO, in the cloud** (el modelo de MonitorEO, en la nube), solo él: Claude Sonnet 5.5, a
   través del servidor de MonitorEO. No hay que instalar ni descargar nada, pero necesita conexión. Se eligió en
   noviembre de 2026 comparando varios modelos con preguntas típicas del asistente: acertó en casi todas y es rápido.
-  Cada usuario puede hacerle hasta 400 consultas al día (un mensaje son de 1 a 8 consultas).
+  Cada usuario puede hacerle hasta 1600 consultas al día (un mensaje son de 1 a 8 consultas).
 - **GLM (Z.ai), in the cloud, with a key of its API**: los modelos gratuitos de [Z.ai](https://z.ai) (Zhipu),
   `glm-4.7-flash` (por defecto) y `glm-4.5-flash`, que se eligen en la fila **GLM (Z.ai)**. Funciona sin hacer nada,
-  con la clave de respaldo de MonitorEO, que está en su servidor (cuenta en las 400 consultas al día). Con tu propia
+  con la clave de respaldo de MonitorEO, que está en su servidor (cuenta en las 1600 consultas al día). Con tu propia
   clave, gratuita, tienes tus propios límites: créala en [z.ai/manage-apikey/apikey-list](https://z.ai/manage-apikey/apikey-list)
   (pestaña **Standard**, no una del *GLM Coding Plan*), pégala en esa fila y pulsa **Save**; **ⓘ How to get a key**
   abre una guía paso a paso, con imágenes. La clave se guarda solo en tu ordenador (`~/MonitorEO/assistant.json`), la

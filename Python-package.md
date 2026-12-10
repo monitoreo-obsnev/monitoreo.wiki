@@ -75,7 +75,7 @@ for MonitorEO and its users, not for other applications built with the package
 ([terms of use](Concepts#terms-of-use-of-the-shared-account)). The tools of MonitorEO (QGIS, the assistant, R, the
 command line and the MCP server) still use it when they have no project.
 
-With the shared account you have your **research EECUs**: 25 EECU-h per month, for research only; when they run out,
+With the shared account you have your **research EECUs**: 100 EECU-h per month, for research only; when they run out,
 `init()` does not connect to the shared account until the next month, and the error says so
 ([Concepts](Concepts#eecus-and-research-eecus)). MonitorEO does not show the EECUs spent. When Earth Engine puts the
 project in restricted mode, `mo.quota_warning()` gives the warning.

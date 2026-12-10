@@ -74,7 +74,7 @@ lo comprueba al momento. El aviso dice cómo instalarla:
 
 En **Ajustes → Cuenta de Earth Engine**:
 
-- **Cuenta compartida de MonitorEO** (por defecto): gratis y sin configurar nada, con 25 h EECU al mes por instalación,
+- **Cuenta compartida de MonitorEO** (por defecto): gratis y sin configurar nada, con 100 h EECU al mes por instalación,
   como las demás herramientas sin proyecto (ver [Cuenta de Earth Engine](Cuenta-de-Earth-Engine)).
 - **Mi cuenta de servicio**: copia al teléfono el JSON de una cuenta de servicio registrada en Earth Engine, pulsa
   **Elegir JSON de la cuenta de servicio** y borra después la copia de Descargas. La clave queda solo en el almacenamiento privado de la app (en

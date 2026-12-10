@@ -75,7 +75,7 @@ sus usuarios, no para otras aplicaciones hechas con el paquete
 ([condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)). Las herramientas de MonitorEO (QGIS, el
 asistente, R, la línea de comandos y el servidor MCP) siguen usándola cuando no tienen proyecto.
 
-Con la cuenta compartida tienes tus **research EECUs**: 25 EECU-h al mes, solo para investigación; cuando se acaban,
+Con la cuenta compartida tienes tus **research EECUs**: 100 EECU-h al mes, solo para investigación; cuando se acaban,
 `init()` no conecta con la cuenta compartida hasta el mes siguiente, y el error lo dice
 ([Conceptos](Conceptos#eecu-y-research-eecus)). MonitorEO no muestra los EECU gastados. Cuando Earth Engine pone el
 proyecto en modo restringido, `mo.quota_warning()` da el aviso.

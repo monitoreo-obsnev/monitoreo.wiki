@@ -583,7 +583,7 @@ regions and periods, the results to expect with the file of each number, the pit
   see [Concepts](Concepts#the-dates-of-the-data)).
 - The per-pixel filters are on by default. For the NDSI ask it not to remove snow, and for the NDWI, not to remove
   water (see [Concepts](Concepts#per-pixel-filters)).
-- With the shared account you have your research EECUs (25 EECU-h a month, for research only): when they run out,
+- With the shared account you have your research EECUs (100 EECU-h a month, for research only): when they run out,
   you have to switch to your account and your project (the error says so). MonitorEO does not show the EECUs spent.
   When Earth Engine puts the project in restricted mode, the answers warn of it (`quota_warning`)
   ([Concepts](Concepts#eecus-and-research-eecus)).

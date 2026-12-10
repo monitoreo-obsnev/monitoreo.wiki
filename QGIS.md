@@ -102,7 +102,7 @@ set_project`, los de la CLI de Google Cloud, el `ee-<usuario>` que crea el regis
 si uno de ellos tiene activada la API Resource Manager, todos), cada uno comprobado en Earth Engine sin calcular: si no
 está el tuyo, escríbelo en **Project** ([Cuenta de Earth Engine](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo)).
 
-Con la cuenta compartida tienes tus **research EECUs** (25 EECU-h al mes, solo para investigación): cuando los gastas,
+Con la cuenta compartida tienes tus **research EECUs** (100 EECU-h al mes, solo para investigación): cuando los gastas,
 la cuenta compartida no calcula para ti hasta el mes siguiente. Cuando Earth Engine pone el proyecto en modo
 restringido, la barra de mensajes lo avisa. El complemento no muestra los EECU gastados: su cuenta no era la de Earth
 Engine ([Conceptos](Conceptos#eecu-y-research-eecus)).

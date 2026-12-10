@@ -70,7 +70,7 @@ conexión a internet, se han pedido demasiadas conexiones desde tu red en una ho
 intentarlo más tarde o usa tu cuenta y tu proyecto. Lo mismo si un cálculo grande falla por la cuota de la cuenta
 compartida, que comparten todos sus usuarios.
 
-**"you have spent your research EECUs of this month".** Con la cuenta compartida, cada usuario tiene 25 EECU-h de
+**"you have spent your research EECUs of this month".** Con la cuenta compartida, cada usuario tiene 100 EECU-h de
 cálculo al mes, solo para investigación; cuando los gasta, la cuenta compartida no calcula para él hasta el día 1 del
 mes siguiente. Pasa a tu cuenta de Earth Engine y tu proyecto
 (como arriba) ([Conceptos](Conceptos#eecu-y-research-eecus)).

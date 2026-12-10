@@ -2693,7 +2693,7 @@ processors. Each non-commercial project has a monthly quota of EECUs, renewed on
 Pacific time. MonitorEO does not show the EECUs spent: its count was not that of Earth Engine and confused users; the
 usage of your project can be seen in the Google Cloud console.
 
-**With the shared account**, each user has their **research EECUs**: **25 EECU-h per month**, for research only, so
+**With the shared account**, each user has their **research EECUs**: **100 EECU-h per month**, for research only, so
 that nobody spends everybody's. The project of MonitorEO has 100,000 EECU-h a month (Partner tier, since December
 2026) and keeps 10 % (10,000) for the Earth Engine app: if the project reaches that reserve, the shared account stops computing for everyone until the
 next month. When you have spent your research EECUs, the shared account does not compute for you until the next month

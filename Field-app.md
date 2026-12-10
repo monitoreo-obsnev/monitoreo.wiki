@@ -76,7 +76,7 @@ for a new version** checks at once. The notice says how to install it:
 
 In **Settings → Earth Engine account**:
 
-- **The shared account of MonitorEO** (by default): free and with nothing to set up, with 25 EECU-hours a month per
+- **The shared account of MonitorEO** (by default): free and with nothing to set up, with 100 EECU-hours a month per
   installation, like the other tools without a project (see [Earth Engine account](Earth-Engine-account)).
 - **My service account**: copy to the phone the JSON of a service account registered for Earth Engine, press **Choose the
   service account JSON** and then delete the copy in Downloads. The key stays only in the private storage of the app (on

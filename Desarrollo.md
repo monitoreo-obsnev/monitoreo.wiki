@@ -554,7 +554,7 @@ el nombre y la versión del paquete en cada petición (`?app=...&version=...`). 
   herramientas es la prueba del modelo en los ajustes de la app de campo (`CAMPO_TEST`). Una herramienta nueva de un
   asistente va también en su lista (`tests/test_offline.py` comprueba las dos), y el intermediario se despliega con la
   versión que la trae;
-- `CHAT_DAY` (1000 por defecto; como mucho 78 al día en noviembre de 2026) limita las peticiones de `/chat` de todos
+- `CHAT_DAY` (4000 por defecto, 1000 antes del 10 de diciembre de 2026; como mucho 78 al día en noviembre de 2026) limita las peticiones de `/chat` de todos
   juntos al día (429, `code: all`), sean cuales sean sus identificadores. Cada instancia de Cloud Run cuenta las suyas
   desde el inicio del día (UTC) o de la instancia, y hay 2 como mucho, así que es un límite del coste, no una cuenta
   exacta;
@@ -571,10 +571,10 @@ No hay ninguna clave que pueda filtrarse: el servicio se ejecuta como `monitoreo
 de `monitoreo-public`, y esta tiene el rol `monitoreoCompute`, que solo calcula (valores, píxeles, mapas, miniaturas y
 tablas del catálogo público de Earth Engine): no lee los assets del proyecto ni sus tareas, ni exporta. Por eso no se
 usa el rol `earthengine.viewer`, que dejaría a cualquiera con un token leer los assets del proyecto. El contenedor lo
-compila `monitoreo-build` (rol `run.builder`). Cada dirección puede pedir 60 tokens por hora; la cuota de Earth Engine
+compila `monitoreo-build` (rol `run.builder`). Cada dirección puede pedir `LIMIT` tokens por hora (240 por defecto, 60 antes del 10 de diciembre de 2026: los participantes de un taller salen todos por la misma dirección); la cuota de Earth Engine
 es la del proyecto, compartida con la app.
 
-Cada usuario de la cuenta compartida tiene sus **research EECUs**: `USER_LIMIT` EECU-h al mes (10 por defecto), para
+Cada usuario de la cuenta compartida tiene sus **research EECUs**: `USER_LIMIT` EECU-h al mes (100 por defecto, 25 antes del 10 de diciembre de 2026), para
 que nadie gaste la cuota del proyecto, que es de todos. El usuario es el identificador anónimo de cada instalación
 (`services.user_id()`: `mo-` y 16 cifras hexadecimales al azar, en `~/.config/monitoreo/user_id`), que el paquete
 manda al pedir el token (`/token?user=`) y pone como *workload tag* de Earth Engine en todo lo que calcula. El

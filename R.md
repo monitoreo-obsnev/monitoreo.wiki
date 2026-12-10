@@ -46,7 +46,7 @@ p <- mo_projects()               # tus proyectos de Google Cloud registrados en 
 # mo_init(p$project[1])
 ```
 
-Con la cuenta compartida tienes tus **research EECUs** (25 EECU-h al mes, solo para investigación): cuando se acaban,
+Con la cuenta compartida tienes tus **research EECUs** (100 EECU-h al mes, solo para investigación): cuando se acaban,
 la cuenta compartida no calcula hasta el mes siguiente, y el error lo dice
 ([Conceptos](Conceptos#eecu-y-research-eecus)). MonitorEO no muestra los EECU gastados. Cuando Earth Engine pone el
 proyecto en modo restringido, `mo_init()` y las funciones que calculan dan un `warning()`.

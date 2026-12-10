@@ -55,7 +55,7 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   does not leave it. Do not upload confidential documents if you use the cloud model.
 
 The window reminds you in its header, with the project and the model it uses. With the shared account you have your
-Earth Engine computing **research EECUs** (25 EECU-h a month, for research only); when they run out you have to switch
+Earth Engine computing **research EECUs** (100 EECU-h a month, for research only); when they run out you have to switch
 to your own account (the error says so). When Earth Engine puts the project in restricted mode, the assistant warns of
 it in the conversation. The assistant does not show the EECUs spent: its count was not that of
 Earth Engine (see [Concepts](Concepts#eecus-and-research-eecus)).
@@ -225,11 +225,11 @@ In **Settings**, **Language model** has four options:
   first one again.
 - **The model of MonitorEO, in the cloud**, only that one: Claude Sonnet 5.5, through the server of MonitorEO. There is
   nothing to install or download, but it needs a connection. It was chosen in November 2026 by comparing several models
-  on typical questions of the assistant: it got almost all of them right and it is fast. Each user can ask it up to 400
+  on typical questions of the assistant: it got almost all of them right and it is fast. Each user can ask it up to 1600
   times a day (a message takes from 1 to 8 requests).
 - **GLM (Z.ai), in the cloud, with a key of its API**: the free models of [Z.ai](https://z.ai) (Zhipu),
   `glm-4.7-flash` (the default) and `glm-4.5-flash`, chosen in the row **GLM (Z.ai)**. It works with nothing to do,
-  with the backup key of MonitorEO, which is in its server (it counts in the 400 requests a day). With your own free
+  with the backup key of MonitorEO, which is in its server (it counts in the 1600 requests a day). With your own free
   key you have limits of your own: create it at [z.ai/manage-apikey/apikey-list](https://z.ai/manage-apikey/apikey-list)
   (tab **Standard**, not a *GLM Coding Plan* one), paste it in that row and press **Save**; **ⓘ How to get a key**
   opens a step-by-step guide, with pictures. The key stays on your computer only (`~/MonitorEO/assistant.json`), the

@@ -547,7 +547,7 @@ not use it unawares. `services._broker` sends the name and the version of the pa
   to the log (`dropped_tools=`), and without any the answer is 403, `code: scope`. The only request without tools is the
   test of the model in the settings of the field app (`CAMPO_TEST`). A new tool of an assistant also goes in its list
   (`tests/test_offline.py` checks both), and the broker is deployed with the version that brings it;
-- `CHAT_DAY` (1000 by default; at most 78 a day in November 2026) limits the requests of `/chat` of everyone together a
+- `CHAT_DAY` (4000 by default, 1000 before 2026-12-10; at most 78 a day in November 2026) limits the requests of `/chat` of everyone together a
   day (429, `code: all`), whatever their IDs. Each instance of Cloud Run counts its own from the start of the day (UTC)
   or of the instance, and there are at most 2, so it is a limit of the cost, not an exact count;
 - `/usage` gives `project_other_hours`: what the project computed without the ID of a user (the Earth Engine app, the
@@ -563,10 +563,10 @@ There is no key that can leak: the service runs as `monitoreo-broker`, which can
 `monitoreo-public`, and this one has the role `monitoreoCompute`, which only computes (values, pixels, maps, thumbnails
 and tables of the public Earth Engine catalog): it does not read the assets of the project nor its tasks, nor export.
 That is why the role `earthengine.viewer` is not used, as it would let anyone with a token read the assets of the
-project. The container is built by `monitoreo-build` (role `run.builder`). Each address can ask for 60 tokens per hour;
+project. The container is built by `monitoreo-build` (role `run.builder`). Each address can ask for `LIMIT` tokens per hour (240 by default, 60 before 2026-12-10: the participants of a workshop all come from the same address);
 the Earth Engine quota is that of the project, shared with the app.
 
-Each user of the shared account has their **research EECUs**: `USER_LIMIT` EECU-h per month (10 by default), so that
+Each user of the shared account has their **research EECUs**: `USER_LIMIT` EECU-h per month (100 by default, 25 before 2026-12-10), so that
 nobody spends the quota of the project, which belongs to everyone. The user is the anonymous identifier of each
 installation (`services.user_id()`: `mo-` and 16 random hexadecimal digits, in `~/.config/monitoreo/user_id`), which
 the package sends when asking for the token (`/token?user=`) and sets as the Earth Engine *workload tag* of everything

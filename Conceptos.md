@@ -2736,7 +2736,7 @@ hora de uno de sus procesadores. Cada proyecto no comercial tiene una cuota mens
 cada mes, a medianoche de la hora del Pacífico. MonitorEO no muestra los EECU gastados: su cuenta no era la de Earth
 Engine y confundía; el consumo de tu proyecto se ve en la consola de Google Cloud.
 
-**Con la cuenta compartida**, cada usuario tiene sus **research EECUs**: **25 EECU-h al mes**, solo para
+**Con la cuenta compartida**, cada usuario tiene sus **research EECUs**: **100 EECU-h al mes**, solo para
 investigación, para que nadie gaste los de todos. El proyecto de MonitorEO tiene 100.000 EECU-h al mes
 (nivel Partner, desde diciembre de 2026) y guarda el 10 % (10.000) para la app de Earth Engine: si el proyecto llega a esa reserva, la cuenta compartida deja de
 calcular para todos hasta el mes siguiente. Cuando gastas tus research EECUs, la cuenta compartida no calcula para ti

@@ -69,7 +69,7 @@ no internet connection, too many connections were made from your network in an h
 later or use your account and your project. The same if a large computation fails because of the quota of the shared
 account, which all its users share.
 
-**"you have spent your research EECUs of this month".** With the shared account, each user has 25 EECU-h of
+**"you have spent your research EECUs of this month".** With the shared account, each user has 100 EECU-h of
 computation per month, for research only; when they are spent, the shared account does not compute for them until the
 1st of the next month. Switch to your Earth Engine account and your project (as above) ([Concepts](Concepts#eecus-and-research-eecus)).
 

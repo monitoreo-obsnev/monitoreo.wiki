@@ -98,7 +98,7 @@ of BigQuery and, when one of them has the Resource Manager API enabled, all of t
 without computing: if yours is missing, type it in **Project**
 ([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
 
-With the shared account you have your **research EECUs** (25 EECU-h a month, for research only): when you have spent
+With the shared account you have your **research EECUs** (100 EECU-h a month, for research only): when you have spent
 them, the shared account does not compute for you until next month. When Earth Engine puts the project in restricted
 mode, the message bar warns of it. The plugin does not show the EECUs spent: its count was not that of Earth Engine
 ([Concepts](Concepts#eecus-and-research-eecus)).
