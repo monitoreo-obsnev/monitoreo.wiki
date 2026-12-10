@@ -35,12 +35,15 @@ servidor propio ni coste para el uso no comercial.
 ## ¿Por dónde empiezo?
 
 1. Para probar sin instalar nada: la [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
-2. Instala la herramienta que vayas a usar: el manual de cada una empieza por su instalación. El plugin de
-   [QGIS](QGIS#instalación) es un zip, sin Python ni terminal; el [asistente de IA](Asistente#instalación) tiene un
-   instalador; para usar MonitorEO con Claude, el [MCP](MCP#instalación) tiene una
-   [instalación paso a paso](MCP#instalación-paso-a-paso-sin-saber-programar) para quien no ha usado nunca una
-   terminal; y [Python](Python#instalación) (también para la línea de comandos) y [R](R#instalación) tienen la suya en
-   su manual. Sin más, MonitorEO calcula con su cuenta compartida; si quieres usar la tuya: [Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
+2. Instala la herramienta que vayas a usar (el manual de cada una empieza por su instalación):
+   - [Asistente de IA](Asistente#instalación): con su instalador.
+   - [QGIS](QGIS#instalación): un zip, sin Python ni terminal.
+   - [App de campo](App-de-campo#instalar): en el móvil, Android o iPhone.
+   - [R](R#instalación) y [Python](Python#instalación) (también para la línea de comandos): en el manual de cada uno.
+   - [MCP](MCP#instalación), para usar MonitorEO con Claude; si nunca has usado una terminal, con su
+     [instalación paso a paso](MCP#instalación-paso-a-paso-sin-saber-programar).
+   - Sin más, MonitorEO calcula con su cuenta compartida; si quieres usar la tuya:
+     [Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
 3. [Conceptos](Conceptos): variables, regiones, periodos, métricas, filtros, tendencias y comparaciones. Es común a
    todas las herramientas.
 4. El manual de tu herramienta: [App de Earth Engine](App-de-Earth-Engine), [QGIS](QGIS), [MCP](MCP) (y el
