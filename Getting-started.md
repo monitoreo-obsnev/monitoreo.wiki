@@ -2,115 +2,16 @@
 
 # Getting started
 
-All you need is to **install** the tool you are going to use: otherwise, MonitorEO computes in Google Earth Engine with
-its **shared account**, with no account of your own and no sign-in. With **your Earth Engine account** and your Google
-Cloud project, the computations count against your quota and you can also export to Google Drive. The
-[Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) is not even installed: it
-opens in the browser ([manual](Earth-Engine-app)).
+This page has been split up: the installation of each tool is now at the beginning of its manual.
 
-## 1. Earth Engine account and project
-
-MonitorEO computes everything in Google Earth Engine, with one of these two accounts:
-
-- **The shared account of MonitorEO**, that of the tools of MonitorEO (app, QGIS, assistant, MCP, command line and R)
-  when you do not give a project; in the Python package, ask for it with `mo.init(shared=True)`. You need no Earth
-  Engine account and no sign-in. It computes with the Google Cloud project of MonitorEO maps, time series, trends, comparisons, fires and
-  GeoTIFFs that are downloaded to your computer. It does not export to Google Drive, and each user has 25 EECU-h of
-  computation per month, their **research EECUs**, for research only
-  ([Concepts](Concepts#eecus-and-research-eecus)): when you have spent them, or if the account does not respond for a
-  while, use your own.
-- **Your account and your project**: a Google Cloud project registered in Earth Engine, free for non-commercial use.
-  The computations count against the quota of your project and you can export to Google Drive (maps of large regions
-  at full resolution, long time series). It is enough to give the **project ID** (e.g. `my-ee-project`, not its
-  display name) in each tool or, once for all of them, in the environment variable `EE_PROJECT`. If you already use the
-  Earth Engine code editor, you already have a project: it is the one shown at the top right.
-
-The shared account belongs to a non-commercial project: for the operational management of a public administration,
-commissioned work or the work of a company, use your own commercial project
-([what each type of project covers](Earth-Engine-account#non-commercial-and-commercial-use)). How to create your
-account and your project, step by step and with the most frequent problems: [Earth Engine account](Earth-Engine-account).
-
-## 2. Authentication
-
-Only to use your account, once per computer. The credentials are stored in `~/.config/earthengine/credentials` and are
-valid for all the tools:
-
-- **QGIS**: the **Authenticate…** button of the MonitorEO panel, which opens the browser to sign in with your Google
-  account. It is the recommended way in QGIS: no terminal needed.
-- **Python, command line, MCP and R**: in a terminal with the MonitorEO environment activated,
-
-  ```bash
-  earthengine authenticate
-  ```
-
-  (or `rgee::ee_Initialize()` if you already use rgee). The browser opens to sign in with your Google account.
-
-Then choose your project in each tool, from the list of yours that each one gives (if it is missing, write it):
-[Your project in MonitorEO](Earth-Engine-account#3-your-project-in-monitoreo).
-
-## 3. Installation
-
-| Tool | What to install |
+| Tool | Installation |
 |---|---|
-| [Earth Engine app](Earth-Engine-app) | Nothing, and no Earth Engine account. |
-| [QGIS plugin](QGIS-plugin) | The plugin zip. It has everything inside: no Python or conda needed. |
-| [Python package](Python-package) and [Command line](Command-line) | The `monitoreo` package (best with the conda environment) |
-| [MCP server](MCP-server) | The `monitoreo` package and an entry in the configuration of Claude Desktop, Claude Code or another client. Without knowing Python: [step-by-step installation](Step-by-step-installation) |
-| [AI assistant](Assistant) | Its [installer](Assistant#installation): double click on Windows; on macOS, double click or one command in the Terminal; one command on Ubuntu (or the conda environment). It uses the model of MonitorEO, in the cloud, with nothing more to download; a model on your computer (Ollama), optional, downloads about 5 GB the first time |
-| [R package](R-package) | The Python package `monitoreo` and the R package `monitoreo` |
+| Earth Engine app | Nothing: it opens in the browser ([manual](Earth-Engine-app)) |
+| QGIS | [QGIS plugin: Installation](QGIS-plugin#installation) |
+| MCP (Claude and other assistants) | [MCP server: Installation](MCP-server#installation) and, without knowing how to program, [step by step](MCP-server#step-by-step-installation-without-knowing-how-to-program) |
+| AI assistant | [Assistant: Installation](Assistant#installation) |
+| Python and command line | [Python package: Installation](Python-package#installation) |
+| R | [R package: Installation](R-package#installation) |
 
-### QGIS plugin
-
-1. Download `monitoreo_qgis-<version>.zip` from the [latest release](https://github.com/monitoreo-obsnev/monitoreo/releases/latest).
-2. In QGIS: **Plugins > Manage and Install Plugins > Install from ZIP**, choose the zip and
-   **Install Plugin**.
-3. Open the panel with the **MonitorEO** button. With the **Project** field empty it already computes with the shared
-   account. To use your account, press **Authenticate…**, sign in with your Google account in the browser that opens,
-   choose your project in the menu of **Projects…** (or type it in **Project**) and press **Connect**.
-
-It works in QGIS 4.0.3 or later, on Windows, macOS and Linux. Details in [QGIS plugin](QGIS-plugin).
-
-### Python package (also for the MCP and R)
-
-This section assumes you know how to use a terminal and conda. If not, follow the
-[step-by-step installation](Step-by-step-installation), which explains each command.
-
-With [Miniforge](https://github.com/conda-forge/miniforge) (conda with conda-forge only; the `defaults` channel of
-Anaconda requires a license for large organizations):
-
-```bash
-curl -O https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/environment.yml
-conda env create -f environment.yml
-conda activate monitoreo
-earthengine authenticate        # only to use your Earth Engine account
-```
-
-The `monitoreo` environment brings Python 3.12, Earth Engine, GDAL (to read vector layers and write GeoTIFF),
-matplotlib (charts), the MCP server and the `monitoreo` package from GitHub.
-
-Or with pip, in any Python 3.9 or later (without GDAL, regions from files do not work):
-
-```bash
-pip install "monitoreo[mcp,plot] @ https://github.com/monitoreo-obsnev/monitoreo/archive/refs/heads/main.zip"
-```
-
-Check that everything works:
-
-```bash
-monitoreo parks "Sierra Nevada"
-```
-
-It should list the protected areas with that name and their WDPA ID, computed with the shared account; with your
-account, `monitoreo --project my-ee-project parks "Sierra Nevada"`.
-
-### Updating
-
-- **Python and R**: repeat the pip installation adding `--force-reinstall` (or `mo_install()` in R).
-- **MCP and assistant**: they update themselves to the latest version from GitHub every time they start.
-- **QGIS**: download the zip of the new release and install it over the old one.
-
-`monitoreo --version` (or `monitoreo.__version__`) gives the installed version.
-
-## Next step
-
-Read [Concepts](Concepts) (variables, regions, periods and filters) and follow the manual of your tool.
+Your Earth Engine account and project (optional: without them, MonitorEO computes with its shared account):
+[Earth Engine account](Earth-Engine-account). The variables, regions, periods and filters: [Concepts](Concepts).

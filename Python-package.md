@@ -6,10 +6,56 @@ The `monitoreo` package is the base of all the tools: the QGIS plugin, the MCP s
 functions. They are all in `monitoreo.services`, return Python dictionaries and lists (easy to pass to pandas) and can
 write CSV, PNG and GeoTIFF files.
 
-Installation and authentication: [Getting started](Getting-started). The common options (regions, periods, metrics,
+The common options (regions, periods, metrics,
 filters) are explained in [Concepts](Concepts).
 
 The examples on this page are real and use the **Sierra Nevada National Park** (WDPA ID 389011).
+
+## Installation
+
+With [Miniforge](https://github.com/conda-forge/miniforge) (conda with conda-forge only; the `defaults` channel of
+Anaconda requires a license for large organizations):
+
+```bash
+curl -O https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/environment.yml
+conda env create -f environment.yml
+conda activate monitoreo
+```
+
+The `monitoreo` environment brings Python 3.12, Earth Engine, GDAL (to read vector layers and write GeoTIFF),
+matplotlib (charts), the MCP server and the `monitoreo` package from GitHub.
+
+Or with pip, in any Python 3.9 or later (without GDAL, regions from files do not work):
+
+```bash
+pip install "monitoreo[mcp,plot] @ https://github.com/monitoreo-obsnev/monitoreo/archive/refs/heads/main.zip"
+```
+
+If you have never used a terminal or conda, the [step-by-step installation](MCP-server#step-3-python-miniforge)
+explains how to install Miniforge and the environment on Windows and macOS.
+
+**Your Earth Engine account**, only if you are going to use it (without it, `mo.init(shared=True)` computes with the
+shared account of MonitorEO): once per computer, in a terminal with the environment activated,
+
+```bash
+earthengine authenticate
+```
+
+(or `rgee::ee_Initialize()` if you already use rgee). The browser opens to sign in with your Google account. The
+credentials are saved in `~/.config/earthengine/credentials` and also work for the command line, the MCP server, R
+and QGIS. How to create the account and choose your project: [Earth Engine account](Earth-Engine-account).
+
+Check that everything works:
+
+```bash
+monitoreo parks "Sierra Nevada"
+```
+
+It should list the protected areas with that name and their WDPA ID, computed with the shared account; with your
+account, `monitoreo --project my-ee-project parks "Sierra Nevada"`.
+
+**Updating**: repeat the pip installation adding `--force-reinstall`. `monitoreo --version` (or
+`monitoreo.__version__`) gives the installed version.
 
 ## 1. Connect to Earth Engine
 

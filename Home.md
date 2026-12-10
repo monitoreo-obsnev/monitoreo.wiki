@@ -64,10 +64,12 @@ todas las herramientas ([Datos de Earth Engine por su ID](Conceptos#datos-de-ear
 ## Por dónde empezar
 
 1. Para probar sin instalar nada: la [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
-2. [Primeros pasos](Primeros-pasos): la instalación de cada herramienta y, si quieres, tu cuenta de Earth Engine
-   (sin ella, MonitorEO calcula con su cuenta compartida). Si nunca has
-   usado Python ni una terminal, el plugin de [QGIS](QGIS) no necesita nada más, y para usar MonitorEO con Claude
-   está la [instalación paso a paso](Instalación-paso-a-paso).
+2. Instala la herramienta que vayas a usar: el manual de cada una empieza por su instalación. El plugin de
+   [QGIS](QGIS#instalación) es un zip, sin Python ni terminal; el [asistente de IA](Asistente#instalación) tiene un
+   instalador; para usar MonitorEO con Claude, el [MCP](MCP#instalación) tiene una
+   [instalación paso a paso](MCP#instalación-paso-a-paso-sin-saber-programar) para quien no ha usado nunca una
+   terminal; y [Python](Python#instalación) (también para la línea de comandos) y [R](R#instalación) tienen la suya en
+   su manual. Sin más, MonitorEO calcula con su cuenta compartida; si quieres usar la tuya: [Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
 3. [Conceptos](Conceptos): variables, regiones, periodos, métricas, filtros, tendencias y comparaciones. Es común a
    todas las herramientas.
 4. El manual de tu herramienta: [App de Earth Engine](App-de-Earth-Engine), [QGIS](QGIS), [MCP](MCP) (y el

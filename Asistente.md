@@ -199,7 +199,7 @@ ficheros.
 
 ### Con el entorno de conda
 
-Si ya tienes el entorno de MonitorEO ([Primeros pasos](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r)), no
+Si ya tienes el entorno de MonitorEO ([Python](Python#instalación)), no
 necesitas el instalador:
 
 ```bash

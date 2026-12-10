@@ -3,7 +3,7 @@
 # Development
 
 For those who change the code of MonitorEO or publish its versions. To use the tools, start with
-[Getting started](Getting-started).
+[Home](English#where-to-start).
 
 ## How a change is made
 

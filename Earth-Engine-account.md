@@ -11,7 +11,7 @@ project registered in Earth Engine**.
 > **Do you need it to use MonitorEO?** No: without an account of your own, MonitorEO computes with its shared account,
 > and the [Earth Engine app](Earth-Engine-app) is used in the browser without an account. With yours, the computations
 > count against the quota of your project, you can export to Google Drive and you keep computing when you have spent
-> your research EECUs of the shared account ([Concepts](Concepts#eecus-and-research-eecus)). You also need it to write
+> your research EECUs of the shared account or when it does not respond for a while ([Concepts](Concepts#eecus-and-research-eecus)). You also need it to write
 > your own Earth Engine scripts, and for any use that is not non-commercial (see below).
 
 ## 1. Before you start
@@ -110,18 +110,21 @@ different, look for the equivalent option.
 
 ## 3. Your project in MonitorEO
 
-The credentials are saved once per computer and work for every tool
-([Getting started](Getting-started#2-authentication)):
+Each tool takes the **project ID** (e.g. `my-ee-project`), not its display name. If you already use the Earth
+Engine Code Editor, you already have a project: it is the one shown at the top right.
+
+The credentials are saved once per computer (in `~/.config/earthengine/credentials`) and work for every tool:
 
 - **QGIS**: click **Authenticate…**, which opens the browser to sign in, and choose your project in the menu of
   **Projects…** (or type the ID in **Project**) ([QGIS plugin](QGIS-plugin)).
 - **AI assistant**: in the settings, **Use my Google account** and choose your project in the list **Your
   project (optional)** (or **Another project… (write it)** and type the ID) ([Assistant](Assistant)).
-- **Python and R**: `mo.init('your-project-id')` or `mo_init("your-project-id")`, after `earthengine authenticate`;
+- **Python and R**: `mo.init('your-project-id')` or `mo_init("your-project-id")`, after `earthengine authenticate` in a terminal with the
+  environment of MonitorEO ([Python package](Python-package#installation));
   `mo.own_projects()` and `mo_projects()` list your projects ([Python package](Python-package), [R package](R-package)).
 - **Command line and MCP**: `--project your-project-id` or the environment variable `EE_PROJECT`; `monitoreo projects`
   and the tool `own_projects` of the MCP server list your projects
-  ([Step-by-step installation](Step-by-step-installation#step-5-connect-with-your-google-account-and-check)).
+  ([Command line](Command-line), [MCP server](MCP-server#step-5-connect-with-your-google-account-and-check)).
 - **Earth Engine app**: it does not need it; it always computes with the project of MonitorEO.
 
 **The list of your projects.** After you sign in, MonitorEO lists the Google Cloud projects of your account registered

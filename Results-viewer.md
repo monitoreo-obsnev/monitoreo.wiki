@@ -115,7 +115,7 @@ other language (an old link `report.html?id=...`) opens in that language.
 
 ## Publishing a report
 
-You need the MonitorEO Python environment with GDAL (the conda one of [Getting started](Getting-started)): the GeoTIFFs
+You need the MonitorEO Python environment with GDAL (the conda one of the [installation of the Python package](Python-package#installation)): the GeoTIFFs
 are converted to **Cloud Optimized GeoTIFF** (COG), which the browser reads in parts.
 
 ### 1. Compute the results

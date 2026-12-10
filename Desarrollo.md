@@ -3,7 +3,7 @@
 # Desarrollo
 
 Para quien cambia el código de MonitorEO o publica sus versiones. Para usar las herramientas, empieza por
-[Primeros pasos](Primeros-pasos).
+[Inicio](Home#por-dónde-empezar).
 
 ## Cómo se hace un cambio
 

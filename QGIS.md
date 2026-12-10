@@ -19,7 +19,8 @@ Las opciones (variables, regiones, métricas, filtros, tendencias) se explican e
 4. Ya puedes calcular: con el campo **Project** vacío, MonitorEO usa su cuenta compartida, sin iniciar sesión. Para
    calcular con tu cuenta de Earth Engine (y exportar a Google Drive), pulsa **Authenticate…**, inicia sesión con tu
    cuenta de Google en la página que se abre (una vez por ordenador; no hace falta terminal ni
-   `earthengine authenticate`) y escribe tu proyecto en **Project**.
+   `earthengine authenticate`), elige tu proyecto en el menú de **Projects…** (o escríbelo en **Project**) y pulsa
+   **Connect**.
 
 El zip lleva dentro el paquete `monitoreo` y la librería de Earth Engine: no hay que instalar nada más. Funciona en
 QGIS 4.0.3 o posterior, en Windows, macOS y Linux (en QGIS 3, las versiones del plugin hasta la 0.3.3). Para
@@ -92,7 +93,7 @@ registro** de QGIS (*Log Messages*).
 Con el campo **Project** vacío, MonitorEO calcula con su cuenta compartida: no hay que hacer nada más (**Connect**
 lo comprueba). Para usar tu cuenta, escribe el identificador de tu proyecto de Earth Engine en **Project** y pulsa
 **Connect**; la primera vez en el ordenador, pulsa antes **Authenticate…** e inicia sesión con tu cuenta de Google en
-el navegador (ver [Primeros pasos](Primeros-pasos)). El proyecto se recuerda para la próxima vez.
+el navegador (ver [Instalación](#instalación)). El proyecto se recuerda para la próxima vez.
 
 **Projects…** (junto a **Authenticate…**, y se abre solo después de autenticarte) muestra un menú con tus proyectos de
 Google Cloud registrados en Earth Engine y **Shared account of MonitorEO (empty project)**: el que eliges va a

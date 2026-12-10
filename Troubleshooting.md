@@ -41,7 +41,7 @@ the message you saw.
 
 **"Please authorize access to your Earth Engine account" or "credentials not found".** You have not authenticated on
 this computer: `earthengine authenticate` in the terminal of the environment, or the **Authenticate…** button of QGIS
-([Getting started](Getting-started#2-authentication)).
+([Python package](Python-package#installation), [QGIS plugin](QGIS-plugin#installation)).
 
 **"Project ... is not registered" or "Caller does not have required permission to use project".** The project is not
 registered in Earth Engine or your account has no permission on it. Check the ID (not the display name) and register it
@@ -313,7 +313,7 @@ the connection is back.
 ## Python and MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** You are in another Python: activate the environment
-(`conda activate monitoreo`) or install the package in yours ([Getting started](Getting-started)).
+(`conda activate monitoreo`) or install the package in yours ([Python package](Python-package#installation)).
 
 **Strange errors when importing (`typing_extensions`, `pydantic`, `numpy`) in the MCP.** Packages installed with
 `pip install --user` in `~/.local` replace those of the environment. Put `PYTHONNOUSERSITE=1` in the `env` of the MCP
@@ -327,7 +327,7 @@ conda environment (`conda install -c conda-forge gdal`).
 opens: a comma is usually missing or extra) and that you have not deleted what the file already had, and quit Claude
 Desktop completely before opening it (macOS: `Cmd+Q`; Windows: **☰ > File > Exit**). The server logs are in the
 **Developer** menu of Claude Desktop (on macOS, in `~/Library/Logs/Claude/mcp-server-monitoreo.log`; on Windows, in
-`%APPDATA%\Claude\logs\`). Step by step: [step-by-step installation](Step-by-step-installation#step-6-add-monitoreo-to-claude-desktop).
+`%APPDATA%\Claude\logs\`). Step by step: [step-by-step installation](MCP-server#step-6-add-monitoreo-to-claude-desktop).
 
 **The MCP does not update.** It needs a connection to GitHub when it starts and the package must be installed in the
 environment (not a development copy). Restart the client so it starts again.

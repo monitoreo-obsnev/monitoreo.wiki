@@ -16,9 +16,7 @@ WIKI = Path(__file__).resolve().parent.parent
 # (heading of the group, [(page, title in the sidebar), ...]) for each language
 SIDEBAR = {
     "es": [
-        ("Empezar", [("Primeros-pasos", "Primeros pasos"),
-                     ("Instalación-paso-a-paso", "Instalación paso a paso"),
-                     ("Cuenta-de-Earth-Engine", "Cuenta de Earth Engine"),
+        ("Empezar", [("Cuenta-de-Earth-Engine", "Cuenta de Earth Engine"),
                      ("Conceptos", "Conceptos")]),
         ("Herramientas", [("App-de-Earth-Engine", "App de Earth Engine"),
                           ("QGIS", "QGIS"),
@@ -36,9 +34,7 @@ SIDEBAR = {
                    ("Descargas-del-plugin-de-QGIS", "Descargas del plugin de QGIS")]),
     ],
     "en": [
-        ("Start", [("Getting-started", "Getting started"),
-                   ("Step-by-step-installation", "Step-by-step installation"),
-                   ("Earth-Engine-account", "Earth Engine account"),
+        ("Start", [("Earth-Engine-account", "Earth Engine account"),
                    ("Concepts", "Concepts")]),
         ("Tools", [("Earth-Engine-app", "Earth Engine app"),
                    ("QGIS-plugin", "QGIS plugin"),

@@ -4,7 +4,7 @@
 
 El paquete de Python instala la orden `monitoreo`, que hace lo mismo que las funciones de [Python](Python) desde la
 terminal: útil para scripts de shell, tareas programadas o un vistazo rápido sin abrir Python. Instalación:
-[Primeros pasos](Primeros-pasos).
+[Python](Python#instalación).
 
 Sin proyecto, calcula con la cuenta compartida de MonitorEO. Para usar tu cuenta de Earth Engine (y exportar a Google
 Drive), da tu proyecto con `--project` (antes de la orden) o con la variable de entorno `EE_PROJECT`:

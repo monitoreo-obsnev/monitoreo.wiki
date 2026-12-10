@@ -116,7 +116,7 @@ informe (título, respuesta, método) están como los escribió quien lo public�
 
 ## Publicar un informe
 
-Hace falta el entorno de Python de MonitorEO con GDAL (el de conda de [Primeros pasos](Primeros-pasos)): los GeoTIFF
+Hace falta el entorno de Python de MonitorEO con GDAL (el de conda de la [instalación de Python](Python#instalación)): los GeoTIFF
 se convierten a **Cloud Optimized GeoTIFF** (COG), que el navegador lee por partes.
 
 ### 1. Calcular los resultados

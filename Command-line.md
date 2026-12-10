@@ -4,7 +4,8 @@
 
 The Python package installs the `monitoreo` command, which does the same as the functions of the
 [Python package](Python-package) from the terminal: useful for shell scripts, scheduled tasks or a quick look without
-opening Python. Installation: [Getting started](Getting-started).
+opening Python. Installation:
+[Python package](Python-package#installation).
 
 Without a project, it computes with the shared account of MonitorEO. To use your Earth Engine account (and export to
 Google Drive), give your project with `--project` (before the command) or with the environment variable `EE_PROJECT`:

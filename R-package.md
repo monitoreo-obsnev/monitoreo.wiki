@@ -11,8 +11,9 @@ real and use the Sierra Nevada National Park (WDPA ID 389011).
 
 ## Installation
 
-1. **The Python of MonitorEO.** The simplest is the conda environment of [Getting started](Getting-started) (and
-   `earthengine authenticate`, only to use your Earth Engine account).
+1. **The Python of MonitorEO.** The simplest is the conda environment of the
+   [installation of the Python package](Python-package#installation) (and `earthengine authenticate`, or
+   `rgee::ee_Initialize()` if you already use rgee, only to use your Earth Engine account).
 2. **The R package**, from GitHub:
 
    ```r
@@ -31,6 +32,9 @@ real and use the Sierra Nevada National Park (WDPA ID 389011).
    ```
 
    If you already use rgee with its own Python, you can install the Python package in it with `mo_install()`.
+
+**Updating**: the Python package, with `mo_install()` or as the [installation of the Python
+package](Python-package#installation) says; the R package, repeating `remotes::install_github(...)`.
 
 ## 1. Connect
 

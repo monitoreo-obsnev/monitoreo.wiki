@@ -198,7 +198,7 @@ too.
 
 ### With the conda environment
 
-If you already have the MonitorEO environment ([Getting started](Getting-started#python-package-also-for-the-mcp-and-r)), you
+If you already have the MonitorEO environment ([Python package](Python-package#installation)), you
 do not need the installer:
 
 ```bash

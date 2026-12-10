@@ -42,7 +42,7 @@ con el mensaje que viste.
 
 **"Please authorize access to your Earth Engine account" o "credentials not found".** Falta autenticarse en este
 ordenador: `earthengine authenticate` en la terminal del entorno, o el botón **Authenticate…** de QGIS
-([Primeros pasos](Primeros-pasos#2-autenticación)).
+([Python](Python#instalación), [QGIS](QGIS#instalación)).
 
 **"Project ... is not registered" o "Caller does not have required permission to use project".** El proyecto no
 está registrado en Earth Engine o tu cuenta no tiene permiso en él. Comprueba el identificador (no el nombre visible)
@@ -317,7 +317,7 @@ a leer un minuto después: repite la petición cuando vuelva la conexión.
 ## Python y MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** Estás en otro Python: activa el entorno
-(`conda activate monitoreo`) o instala el paquete en el tuyo ([Primeros pasos](Primeros-pasos)).
+(`conda activate monitoreo`) o instala el paquete en el tuyo ([Python](Python#instalación)).
 
 **Errores raros al importar (`typing_extensions`, `pydantic`, `numpy`) en el MCP.** Paquetes instalados con
 `pip install --user` en `~/.local` sustituyen a los del entorno. Pon `PYTHONNOUSERSITE=1` en el `env` del servidor
@@ -331,7 +331,7 @@ monitoreo` con el entorno activado), que el JSON es válido (si no lo es, Claude
 o sobrar una coma) y que no has borrado lo que ya tenía el fichero, y cierra Claude Desktop del todo antes de
 abrirlo (macOS: `Cmd+Q`; Windows: **☰ > File > Exit**). Los registros del servidor están en el menú **Developer** de
 Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; en Windows, en
-`%APPDATA%\Claude\logs\`). Paso a paso: [instalación paso a paso](Instalación-paso-a-paso#paso-6-añadir-monitoreo-a-claude-desktop).
+`%APPDATA%\Claude\logs\`). Paso a paso: [instalación paso a paso](MCP#paso-6-añadir-monitoreo-a-claude-desktop).
 
 **El MCP no se actualiza.** Necesita conexión con GitHub al arrancar y que el paquete esté instalado en el entorno
 (no una copia de desarrollo). Reinicia el cliente para que arranque de nuevo.

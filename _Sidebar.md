@@ -2,35 +2,6 @@
 
 **Empezar**
 
-<details><summary><a href="Primeros-pasos">Primeros pasos</a></summary>
-
-- [1. Cuenta y proyecto de Earth Engine](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)
-- [2. Autenticación](Primeros-pasos#2-autenticación)
-- [3. Instalación](Primeros-pasos#3-instalación)
-  - [Plugin de QGIS](Primeros-pasos#plugin-de-qgis)
-  - [Paquete de Python (también para el MCP y R)](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r)
-  - [Actualizar](Primeros-pasos#actualizar)
-- [Siguiente paso](Primeros-pasos#siguiente-paso)
-
-</details>
-
-<details><summary><a href="Instalación-paso-a-paso">Instalación paso a paso</a></summary>
-
-- [Qué vas a instalar](Instalación-paso-a-paso#qué-vas-a-instalar)
-- [Paso 1. Cuenta y proyecto de Earth Engine](Instalación-paso-a-paso#paso-1-cuenta-y-proyecto-de-earth-engine)
-- [Paso 2. Claude Desktop](Instalación-paso-a-paso#paso-2-claude-desktop)
-- [Paso 3. Python (Miniforge)](Instalación-paso-a-paso#paso-3-python-miniforge)
-  - [Windows](Instalación-paso-a-paso#windows)
-  - [macOS](Instalación-paso-a-paso#macos)
-- [Paso 4. MonitorEO](Instalación-paso-a-paso#paso-4-monitoreo)
-- [Paso 5. Conectar con tu cuenta de Google y comprobar](Instalación-paso-a-paso#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)
-- [Paso 6. Añadir MonitorEO a Claude Desktop](Instalación-paso-a-paso#paso-6-añadir-monitoreo-a-claude-desktop)
-- [Paso 7. La primera pregunta](Instalación-paso-a-paso#paso-7-la-primera-pregunta)
-- [Si algo falla](Instalación-paso-a-paso#si-algo-falla)
-- [Actualizar y desinstalar](Instalación-paso-a-paso#actualizar-y-desinstalar)
-
-</details>
-
 <details><summary><a href="Cuenta-de-Earth-Engine">Cuenta de Earth Engine</a></summary>
 
 - [1. Antes de empezar](Cuenta-de-Earth-Engine#1-antes-de-empezar)
@@ -188,6 +159,17 @@
   - [Otros clientes](MCP#otros-clientes)
   - [Variables de entorno](MCP#variables-de-entorno)
   - [Siempre la última versión](MCP#siempre-la-última-versión)
+- [Instalación paso a paso (sin saber programar)](MCP#instalación-paso-a-paso-sin-saber-programar)
+  - [Qué vas a instalar](MCP#qué-vas-a-instalar)
+  - [Paso 1. Cuenta y proyecto de Earth Engine](MCP#paso-1-cuenta-y-proyecto-de-earth-engine)
+  - [Paso 2. Claude Desktop](MCP#paso-2-claude-desktop)
+  - [Paso 3. Python (Miniforge)](MCP#paso-3-python-miniforge)
+  - [Paso 4. MonitorEO](MCP#paso-4-monitoreo)
+  - [Paso 5. Conectar con tu cuenta de Google y comprobar](MCP#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)
+  - [Paso 6. Añadir MonitorEO a Claude Desktop](MCP#paso-6-añadir-monitoreo-a-claude-desktop)
+  - [Paso 7. La primera pregunta](MCP#paso-7-la-primera-pregunta)
+  - [Si algo falla](MCP#si-algo-falla)
+  - [Actualizar y desinstalar](MCP#actualizar-y-desinstalar)
 - [Ejemplos](MCP#ejemplos)
 - [Otros datos de Earth Engine](MCP#otros-datos-de-earth-engine)
 - [Los colores de los mapas](MCP#los-colores-de-los-mapas)
@@ -235,6 +217,7 @@
 
 <details><summary><a href="Python">Python</a></summary>
 
+- [Instalación](Python#instalación)
 - [1. Conectar con Earth Engine](Python#1-conectar-con-earth-engine)
 - [2. Elegir la variable](Python#2-elegir-la-variable)
 - [3. Elegir la región](Python#3-elegir-la-región)
@@ -458,35 +441,6 @@
 
 **Start**
 
-<details><summary><a href="Getting-started">Getting started</a></summary>
-
-- [1. Earth Engine account and project](Getting-started#1-earth-engine-account-and-project)
-- [2. Authentication](Getting-started#2-authentication)
-- [3. Installation](Getting-started#3-installation)
-  - [QGIS plugin](Getting-started#qgis-plugin)
-  - [Python package (also for the MCP and R)](Getting-started#python-package-also-for-the-mcp-and-r)
-  - [Updating](Getting-started#updating)
-- [Next step](Getting-started#next-step)
-
-</details>
-
-<details><summary><a href="Step-by-step-installation">Step-by-step installation</a></summary>
-
-- [What you are going to install](Step-by-step-installation#what-you-are-going-to-install)
-- [Step 1. Earth Engine account and project](Step-by-step-installation#step-1-earth-engine-account-and-project)
-- [Step 2. Claude Desktop](Step-by-step-installation#step-2-claude-desktop)
-- [Step 3. Python (Miniforge)](Step-by-step-installation#step-3-python-miniforge)
-  - [Windows](Step-by-step-installation#windows)
-  - [macOS](Step-by-step-installation#macos)
-- [Step 4. MonitorEO](Step-by-step-installation#step-4-monitoreo)
-- [Step 5. Connect with your Google account and check](Step-by-step-installation#step-5-connect-with-your-google-account-and-check)
-- [Step 6. Add MonitorEO to Claude Desktop](Step-by-step-installation#step-6-add-monitoreo-to-claude-desktop)
-- [Step 7. The first question](Step-by-step-installation#step-7-the-first-question)
-- [If something fails](Step-by-step-installation#if-something-fails)
-- [Updating and uninstalling](Step-by-step-installation#updating-and-uninstalling)
-
-</details>
-
 <details><summary><a href="Earth-Engine-account">Earth Engine account</a></summary>
 
 - [1. Before you start](Earth-Engine-account#1-before-you-start)
@@ -644,6 +598,17 @@
   - [Other clients](MCP-server#other-clients)
   - [Environment variables](MCP-server#environment-variables)
   - [Always the latest version](MCP-server#always-the-latest-version)
+- [Step-by-step installation (without knowing how to program)](MCP-server#step-by-step-installation-without-knowing-how-to-program)
+  - [What you are going to install](MCP-server#what-you-are-going-to-install)
+  - [Step 1. Earth Engine account and project](MCP-server#step-1-earth-engine-account-and-project)
+  - [Step 2. Claude Desktop](MCP-server#step-2-claude-desktop)
+  - [Step 3. Python (Miniforge)](MCP-server#step-3-python-miniforge)
+  - [Step 4. MonitorEO](MCP-server#step-4-monitoreo)
+  - [Step 5. Connect with your Google account and check](MCP-server#step-5-connect-with-your-google-account-and-check)
+  - [Step 6. Add MonitorEO to Claude Desktop](MCP-server#step-6-add-monitoreo-to-claude-desktop)
+  - [Step 7. The first question](MCP-server#step-7-the-first-question)
+  - [If something fails](MCP-server#if-something-fails)
+  - [Updating and uninstalling](MCP-server#updating-and-uninstalling)
 - [Examples](MCP-server#examples)
 - [Other Earth Engine data](MCP-server#other-earth-engine-data)
 - [The colours of the maps](MCP-server#the-colours-of-the-maps)
@@ -691,6 +656,7 @@
 
 <details><summary><a href="Python-package">Python package</a></summary>
 
+- [Installation](Python-package#installation)
 - [1. Connect to Earth Engine](Python-package#1-connect-to-earth-engine)
 - [2. Choose the variable](Python-package#2-choose-the-variable)
 - [3. Choose the region](Python-package#3-choose-the-region)

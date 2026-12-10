@@ -11,7 +11,7 @@ geoespaciales (Landsat, Sentinel, MODIS, modelos de elevación, clima…). Para 
 > **¿Hace falta para usar MonitorEO?** No: sin cuenta propia, MonitorEO calcula con su cuenta compartida, y la
 > [app de Earth Engine](App-de-Earth-Engine) se usa en el navegador sin cuenta. Con la tuya, los cálculos cuentan en la
 > cuota de tu proyecto, puedes exportar a Google Drive y sigues calculando cuando gastes tus research EECUs de la
-> cuenta compartida ([Conceptos](Conceptos#eecu-y-research-eecus)). También la necesitas para escribir tus propios
+> cuenta compartida o si no responde un rato ([Conceptos](Conceptos#eecu-y-research-eecus)). También la necesitas para escribir tus propios
 > scripts de Earth Engine, y para cualquier uso que no sea no comercial (ver abajo).
 
 ## 1. Antes de empezar
@@ -109,18 +109,22 @@ opción equivalente.
 
 ## 3. Tu proyecto en MonitorEO
 
-Las credenciales se guardan una vez por ordenador y valen para todas las herramientas
-([Primeros pasos](Primeros-pasos#2-autenticación)):
+En cada herramienta se da el **identificador del proyecto** (p. ej. `mi-proyecto-ee`), no su nombre visible. Si ya
+usas el editor de código de Earth Engine, ya tienes un proyecto: es el que aparece arriba a la derecha.
+
+Las credenciales se guardan una vez por ordenador (en `~/.config/earthengine/credentials`) y valen para todas las
+herramientas:
 
 - **QGIS**: pulsa **Authenticate…**, que abre el navegador para iniciar sesión, y elige tu proyecto en el menú de
   **Projects…** (o escribe el ID en **Project**) ([QGIS](QGIS)).
 - **Asistente de IA**: en la configuración, **Use my Google account** y elige tu proyecto en la lista **Your
   project (optional)** (o **Another project… (write it)** y escribe el ID) ([Asistente](Asistente)).
-- **Python y R**: `mo.init('tu-id-de-proyecto')` o `mo_init("tu-id-de-proyecto")`, tras `earthengine authenticate`;
+- **Python y R**: `mo.init('tu-id-de-proyecto')` o `mo_init("tu-id-de-proyecto")`, tras `earthengine authenticate` en una terminal con el entorno de MonitorEO
+  ([Python](Python#instalación));
   `mo.own_projects()` y `mo_projects()` listan tus proyectos ([Python](Python), [R](R)).
 - **Línea de comandos y MCP**: `--project tu-id-de-proyecto` o la variable de entorno `EE_PROJECT`; `monitoreo
   projects` y la herramienta `own_projects` del MCP listan tus proyectos
-  ([Instalación paso a paso](Instalación-paso-a-paso#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)).
+  ([Línea de comandos](Línea-de-comandos), [MCP](MCP#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)).
 - **App de Earth Engine**: no la necesita; calcula siempre con el proyecto de MonitorEO.
 
 **La lista de tus proyectos.** Tras iniciar sesión, MonitorEO lista los proyectos de Google Cloud de tu cuenta

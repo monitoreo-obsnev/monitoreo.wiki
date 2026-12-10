@@ -6,10 +6,56 @@ El paquete `monitoreo` es la base de todas las herramientas: el plugin de QGIS, 
 llaman a sus funciones. Todas están en `monitoreo.services`, devuelven diccionarios y listas de Python (fáciles de
 pasar a pandas) y pueden escribir CSV, PNG y GeoTIFF.
 
-Instalación y autenticación: [Primeros pasos](Primeros-pasos). Las opciones comunes (regiones, periodos, métricas,
+Las opciones comunes (regiones, periodos, métricas,
 filtros) se explican en [Conceptos](Conceptos).
 
 Los ejemplos de esta página son reales y usan el **Parque Nacional de Sierra Nevada** (ID de WDPA 389011).
+
+## Instalación
+
+Con [Miniforge](https://github.com/conda-forge/miniforge) (conda solo con conda-forge; el canal `defaults` de
+Anaconda exige licencia a organizaciones grandes):
+
+```bash
+curl -O https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/environment.yml
+conda env create -f environment.yml
+conda activate monitoreo
+```
+
+El entorno `monitoreo` trae Python 3.12, Earth Engine, GDAL (para leer capas vectoriales y escribir GeoTIFF),
+matplotlib (gráficas), el servidor MCP y el paquete `monitoreo` de GitHub.
+
+O con pip, en cualquier Python 3.9 o posterior (sin GDAL, las regiones desde ficheros no funcionan):
+
+```bash
+pip install "monitoreo[mcp,plot] @ https://github.com/monitoreo-obsnev/monitoreo/archive/refs/heads/main.zip"
+```
+
+Si nunca has usado una terminal ni conda, la [instalación paso a paso](MCP#paso-3-python-miniforge) explica cómo
+instalar Miniforge y el entorno en Windows y macOS.
+
+**Tu cuenta de Earth Engine**, solo si vas a usarla (sin ella, `mo.init(shared=True)` calcula con la cuenta compartida
+de MonitorEO): una vez por ordenador, en una terminal con el entorno activado,
+
+```bash
+earthengine authenticate
+```
+
+(o `rgee::ee_Initialize()` si ya usas rgee). Se abre el navegador para iniciar sesión con tu cuenta de Google. Las
+credenciales se guardan en `~/.config/earthengine/credentials` y valen también para la línea de comandos, el MCP, R y
+QGIS. Cómo crear la cuenta y elegir tu proyecto: [Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
+
+Comprueba que todo va bien:
+
+```bash
+monitoreo parks "Sierra Nevada"
+```
+
+Debe listar las áreas protegidas con ese nombre y su ID de WDPA, calculadas con la cuenta compartida; con tu cuenta,
+`monitoreo --project mi-proyecto-ee parks "Sierra Nevada"`.
+
+**Actualizar**: repite la instalación con pip añadiendo `--force-reinstall`. `monitoreo --version` (o
+`monitoreo.__version__`) da la versión instalada.
 
 ## 1. Conectar con Earth Engine
 

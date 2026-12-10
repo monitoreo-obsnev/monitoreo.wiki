@@ -61,10 +61,14 @@ from the **GEE Community Catalog**, whose datasets every tool lists by theme
 ## Where to start
 
 1. To try it without installing anything: the [Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
-2. [Getting started](Getting-started): the installation of each tool and, if you want, your Earth Engine account
-   (without it, MonitorEO computes with its shared account). If you have never used Python or a terminal, the
-   [QGIS plugin](QGIS-plugin) needs nothing else, and to use MonitorEO with Claude there is the
-   [step-by-step installation](Step-by-step-installation).
+2. Install the tool you are going to use: the manual of each one begins with its installation. The
+   [QGIS plugin](QGIS-plugin#installation) is a zip, without Python or a terminal; the
+   [AI assistant](Assistant#installation) has an installer; to use MonitorEO with Claude, the
+   [MCP server](MCP-server#installation) has a
+   [step-by-step installation](MCP-server#step-by-step-installation-without-knowing-how-to-program) for those who have
+   never used a terminal; and the [Python package](Python-package#installation) (also for the command line) and the
+   [R package](R-package#installation) have theirs in their manual. With nothing else, MonitorEO computes with its shared
+   account; if you want to use yours: [Earth Engine account](Earth-Engine-account).
 3. [Concepts](Concepts): variables, regions, periods, metrics, filters, trends and comparisons. It is common to all
    the tools.
 4. The manual of your tool: [Earth Engine app](Earth-Engine-app), [QGIS plugin](QGIS-plugin), [MCP server](MCP-server)
