@@ -264,6 +264,17 @@ por su nombre), `ylabel` y `other_ylabel`, `ylim` y `other_ylim` (los ejes dados
 con `ylim=(0, 0.8)` y `other_ylim=(-0.2, 1)`; con una sola variable (`interannual` sin `other_variable`), hay un solo
 eje.
 
+### Cuántas imágenes tiene un periodo
+
+`image_count` da, para cada año (o mes, 16 días o día), las imágenes y las observaciones válidas de una variable en la
+región después de los filtros por píxel, para elegir un periodo antes de analizarlo
+([Conceptos](Conceptos#filtros-por-píxel)):
+
+```python
+c = mo.image_count(sn, 'NDVI', 'Landsat', '1985-01-01', '2000-12-31', season=['06-01', '09-30'], csv='imagenes.csv')
+c['summary']   # por polígono: pasos, imágenes, pasos sin datos, observaciones mínimas y medianas, cobertura mínima
+```
+
 ## 5. Mapa
 
 La mediana del NDVI del verano de 2023, como teselas de Earth Engine y una vista previa en PNG:
@@ -640,6 +651,33 @@ ndvi = mo.time_series(quemado, 'NDVI', 'Sentinel-2', '2023-09-01', '2025-08-31')
 `burned_min` cambia el valor desde el que un píxel está quemado (obligatorio con `index='RBR'`, que no tiene clases) y
 `min_ha`, el parche y la isla más pequeños (`min_ha=0`: todos los píxeles).
 
+### Recuperación tras una perturbación
+
+`recovery_metrics` mide cuánto cambió una variable con un incendio, una helada o un alud y cómo se recupera (las
+métricas de Marcos et al., 2023: severidad, impacto y los tiempos DIT, RRT y RET), en el área afectada y, con un
+control, en la diferencia afectada − control; `recovery_map`, las mismas en cada píxel; y `control_ring`, el anillo de
+control alrededor del área afectada (ver [Conceptos](Conceptos#recuperación-tras-una-perturbación)). El incendio de
+Lanjarón del 22 de septiembre de 2005, con su perímetro como región (p. ej. el de `burn_severity` con `perimeter`):
+
+```python
+quemado = {'file': 'lanjaron_2005.gpkg'}
+r = mo.recovery_metrics(quemado, 'NDVI', 'Landsat', '1995-01-01', '2025-12-31', event='2005-09-22',
+                        reference_years=10, ring=True, csv='recuperacion.csv', chart='recuperacion.png')
+m = r['metrics']['affected']
+m.get('S95'), m.get('impact_pct'), m.get('RRT_years')   # la caída (en la unidad de la variable), el impacto en % de
+                                             # la referencia y el tiempo de recuperación, en años
+r['metrics']['difference']                   # las del área afectada menos su anillo de control (BACI)
+
+anillo = mo.control_ring(quemado, path='lanjaron_control.gpkg')   # las dos áreas, para verlas en un mapa
+anillo['ha'], anillo['where']                # sus hectáreas, y la condición que empareja sus píxeles por altitud
+
+mo.recovery_map(quemado, 'NDVI', 'Landsat', '1999-01-01', '2025-12-31', event='2005-09-22',
+                season=['07-01', '09-30'], path='recuperacion.tif')   # RRT_years y las demás, una banda cada una
+```
+
+Sin `ring`, el control es otro polígono de la región (`affected` y `control`, sus nombres), y varias parejas van en
+`pairs`. `time_series(..., ring=True)` da también las series del anillo y de la diferencia.
+
 ## 10. Leer los GeoTIFF
 
 Con GDAL (viene en el entorno de conda) o rasterio:
@@ -870,7 +908,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # calcularlo (res['not_applied
 
 | Función | Qué hace | Devuelve |
 |---|---|---|
-| `init(project, shared)` | Conecta con Earth Engine: con tu proyecto o, sin él (o con `shared=True`), con la cuenta compartida de MonitorEO, que no exporta a Google Drive | el proyecto |
+| `init(project, shared)` | Conecta con Earth Engine: con tu proyecto (o el de `EE_PROJECT`) o, con `shared=True`, con la cuenta compartida de MonitorEO, que no exporta a Google Drive; sin ninguno de los dos, pide un proyecto | el proyecto |
 | `own_projects(known=())` | Tus proyectos de Google Cloud registrados en Earth Engine (los que encuentra MonitorEO, sin calcular), para elegir uno | `account`, `projects` (`project`, `name`, `registration`), `register` |
 | `about(lang)` | Descripción, agradecimientos, logotipos y enlaces | dict |
 | `parameters.save(analysis, args, path)`, `parameters.check(source)`, `parameters.run(source, **outputs)` | Los parámetros de un análisis en JSON: guardarlos, decir qué se puede aplicar, volver a calcularlos ([apartado 15](#15-los-parámetros-de-un-análisis-en-json)) | ruta; dict (`analysis`, `parameters`, `not_applied`); el resultado |
@@ -899,6 +937,10 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # calcularlo (res['not_applied
 | `compare_series(..., other_start, other_end, step)` | Comparación de periodos | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Mapa de la diferencia | como `map_layer` / `download_image` |
 | `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index, collection)` | Severidad de un incendio (dNBR, clases del USGS; con `index='RBR'`, el RBR; con `index='RdNBR'`, el RdNBR y las clases de Miller y Thode, también con MODIS) | `classes`, `burned_ha` (o `stats` del RBR; el RdNBR, los tres), `file` |
+| `image_count(region, variable, sensor, start, end, step, season)` | Imágenes y observaciones válidas de cada paso de un periodo ([más](#cuántas-imágenes-tiene-un-periodo)) | `rows`, `summary`, `csv`, `chart` |
+| `recovery_metrics(region, variable, sensor, start, end, event, affected, control, ring, pairs, ...)` | Severidad y recuperación tras una perturbación (Marcos et al., 2023), con un control ([más](#recuperación-tras-una-perturbación)) | `metrics`, `rows`, `series`, `csv`, `chart` |
+| `recovery_map(region, variable, sensor, start, end, event, season, path, ...)` | La recuperación en cada píxel, en GeoTIFF | `file`, `yearly`, `bands`, `summary` |
+| `control_ring(region, gap, width, exclude, within, match, path)` | El anillo de control alrededor de un área afectada | `region`, `where`, `ha`, `file` |
 | `export_image(...)` / `time_series_to_drive(...)` | Exportaciones a Google Drive | `operation`, `file`, `folder` |
 | `task_status(operation)` | Estado de una exportación | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Receta de variables en GeoTIFF | resumen |

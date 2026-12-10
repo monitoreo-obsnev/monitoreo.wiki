@@ -752,6 +752,17 @@ With `--browser`, if you close the tab or the browser while it computes, the com
 assistant again, the page shows the whole conversation, with what is running and the results that have arrived
 meanwhile. In its own window, closing it closes the assistant (if it is computing, it asks first).
 
+### Recovery after a disturbance
+
+Ask about the severity and the recovery after a fire, a frost or an avalanche: «How long did the NDVI take to recover
+after the Lanjarón fire of September 2005? Compare it with a control ring around it». The assistant computes the
+series of the affected area, that of its control and their difference, with the metrics of Marcos et al. (2023): the
+drop, the impact and the times to the inflection, the recovery and the new equilibrium (`recovery_metrics`); and, if
+you ask for them, the map of the recovery on each pixel (`recovery_map`) or the control ring as a file
+(`control_ring`). Before choosing a period, «how many Landsat images are there each summer of the 1990s in the park?»
+makes it count the images and the valid observations (`image_count`). See
+[Concepts](Concepts#recovery-after-a-disturbance).
+
 ### Repeat an analysis
 
 Each result that has files also has the file of its parameters (`….parameters.json`), the JSON that every tool reads

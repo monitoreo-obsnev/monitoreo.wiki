@@ -12,8 +12,9 @@ Google Cloud, los cálculos cuentan en tu cuota y además puedes exportar a Goog
 
 MonitorEO calcula todo en Google Earth Engine, con una de estas dos cuentas:
 
-- **La cuenta compartida de MonitorEO**, la de siempre que no des un proyecto: no hace falta cuenta de Earth Engine
-  ni iniciar sesión. Calcula con el proyecto de Google Cloud de MonitorEO mapas, series, tendencias, comparaciones,
+- **La cuenta compartida de MonitorEO**, la de las herramientas de MonitorEO (app, QGIS, asistente, MCP, línea de
+  comandos y R) cuando no das un proyecto; en el paquete de Python, pídela con `mo.init(shared=True)`. No hace falta
+  cuenta de Earth Engine ni iniciar sesión. Calcula con el proyecto de Google Cloud de MonitorEO mapas, series, tendencias, comparaciones,
   incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y cada usuario tiene 25 EECU-h de
   cálculo al mes, sus **research EECUs**, solo para investigación ([Conceptos](Conceptos#eecu-y-research-eecus)):
   cuando los gastes, o si la cuenta no responde un rato, usa la tuya.

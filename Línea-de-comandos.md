@@ -546,6 +546,26 @@ monitoreo burn --sensor Landsat --region '{"bbox": [-3.60, 36.88, -3.36, 37.06]}
     --seed -3.486 36.977 --offset-region '{"file": "anillo.geojson"}'
 ```
 
+## Recuperación tras una perturbación
+
+`monitoreo recovery` mide cuánto cambió una variable con una perturbación y cómo se recupera (Marcos et al., 2023), en
+el área afectada y, con un control, en la diferencia afectada − control; `monitoreo recovery-map`, en cada píxel; y
+`monitoreo ring` escribe el anillo de control alrededor del área afectada (ver
+[Conceptos](Conceptos#recuperación-tras-una-perturbación)). El incendio de Lanjarón de 2005, con su perímetro como
+región y su anillo de control:
+
+```bash
+monitoreo recovery NDVI --sensor Landsat --region '{"file": "lanjaron_2005.gpkg"}' --start 1995-01-01 \
+    --end 2025-12-31 --event 2005-09-22 --reference-years 10 --ring --csv recuperacion.csv --png recuperacion.png
+monitoreo ring --region '{"file": "lanjaron_2005.gpkg"}' --out lanjaron_control.gpkg
+monitoreo recovery-map NDVI --sensor Landsat --region '{"file": "lanjaron_2005.gpkg"}' --start 1999-01-01 \
+    --end 2025-12-31 --event 2005-09-22 --season 07-01 09-30 --out recuperacion.tif
+```
+
+Sin `--ring`, el control es otro polígono de la región (`--affected` y `--control`, sus nombres), y varias parejas van
+en `--pairs`. `--ring-gap`, `--ring-width`, `--ring-exclude`, `--ring-within` y `--ring-match` cambian el anillo, que
+también da `monitoreo series --ring`.
+
 ## Otros datos de Earth Engine, por su ID
 
 `series`, `image`, `trend` y `compare` calculan también cualquier imagen o colección de imágenes de Earth Engine por su

@@ -350,6 +350,9 @@ regions and periods, the results to expect with the file of each number, the pit
 | `anomalies` | [Standardized anomalies](Concepts#standardized-anomalies): the z of each step against the same part of the year in a reference period, and the episodes of consecutive anomalous steps; `compare_map` and `download_comparison` with `z` map them |
 | `compare_series`, `compare_map`, `download_comparison` | Comparison of two periods: table, map and GeoTIFF |
 | `burn_severity` | Burn severity of a fire: dNBR with the USGS classes, hectares per class and GeoTIFF; the RBR (`index: "RBR"`), continuous; or the RdNBR (`index: "RdNBR"`) with the classes of Miller and Thode (2007), the changed area and its statistics, also with MODIS (`sensor: "Modis"`, Terra, or Aqua with `collection: "MODIS/061/MYD09GA"`); with `perimeter: true`, also the polygons of the burned area in a GeoPackage, to use them as a region (`burned_min`, `min_ha`) |
+| `image_count` | Images and valid observations of each step of a period, after the pixel filters, to choose a period ([Concepts](Concepts#per-pixel-filters)) |
+| `recovery_metrics`, `recovery_map`, `control_ring` | Severity and recovery after a disturbance (Marcos et al., 2023) over the affected area, its control and their difference (`ring: true`: a control ring around the region), on each pixel (GeoTIFF), and the control ring in a vector file ([Concepts](Concepts#recovery-after-a-disturbance)) |
+| `publish_report` | Publishes a report with the files of the results in the [results viewer](Results-viewer#from-the-assistant-mcp) |
 | `export_image_to_drive`, `export_time_series_to_drive`, `task_status` | Exports to Google Drive and their status |
 
 The options of each tool are those of the Python function of the same name ([Python](Python-package)), also

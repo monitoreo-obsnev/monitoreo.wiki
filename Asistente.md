@@ -759,6 +759,17 @@ Con `--browser`, si cierras la pestaña o el navegador mientras calcula, el cál
 vez, la página muestra toda la conversación, con lo que esté en marcha y los resultados que hayan llegado mientras
 tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes pregunta).
 
+### Recuperación tras una perturbación
+
+Pregunta por la severidad y la recuperación tras un incendio, una helada o un alud: «¿Cuánto tardó en recuperarse el
+NDVI tras el incendio de Lanjarón de septiembre de 2005? Compáralo con un anillo de control alrededor». El asistente
+calcula la serie del área afectada, la de su control y su diferencia, con las métricas de Marcos et al. (2023): la
+caída, el impacto y los tiempos hasta la inflexión, la recuperación y el nuevo equilibrio (`recovery_metrics`); y, si lo
+pides, el mapa de la recuperación en cada píxel (`recovery_map`) o el anillo de control como fichero (`control_ring`).
+Antes de elegir un periodo, «¿cuántas imágenes de Landsat hay cada verano de los años noventa en el parque?» le hace
+contar las imágenes y las observaciones válidas (`image_count`). Ver
+[Conceptos](Conceptos#recuperación-tras-una-perturbación).
+
 ### Repetir un análisis
 
 Cada resultado con ficheros trae también el de sus parámetros (`….parameters.json`), el JSON que leen todas las

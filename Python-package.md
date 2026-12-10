@@ -263,6 +263,16 @@ variable, by its name), `ylabel` and `other_ylabel`, `ylim` and `other_ylim` (th
 `ylim=(0, 0.8)` and `other_ylim=(-0.2, 1)`; with a single variable (`interannual` without `other_variable`), there is
 one axis.
 
+### How many images a period has
+
+`image_count` gives, for each year (or month, 16 days or day), the images and the valid observations of a variable over the
+region after the pixel filters, to choose a period before analysing it ([Concepts](Concepts#per-pixel-filters)):
+
+```python
+c = mo.image_count(sn, 'NDVI', 'Landsat', '1985-01-01', '2000-12-31', season=['06-01', '09-30'], csv='images.csv')
+c['summary']   # per polygon: steps, images, steps without data, minimum and median observations, minimum coverage
+```
+
 ## 5. Map
 
 The median of the summer 2023 NDVI, as Earth Engine tiles and a PNG preview:
@@ -636,6 +646,33 @@ ndvi = mo.time_series(burned, 'NDVI', 'Sentinel-2', '2023-09-01', '2025-08-31') 
 `burned_min` changes the value from which a pixel is burned (needed with `index='RBR'`, which has no classes) and
 `min_ha`, the smallest patch and island (`min_ha=0`: every pixel).
 
+### Recovery after a disturbance
+
+`recovery_metrics` measures how much a variable changed with a fire, a frost or an avalanche and how it recovers (the
+metrics of Marcos et al., 2023: severity, impact and the times DIT, RRT and RET), over the affected area and, with a
+control, over the difference affected − control; `recovery_map`, the same on each pixel; and `control_ring`, the
+control ring around the affected area (see [Concepts](Concepts#recovery-after-a-disturbance)). The fire of Lanjarón of
+22 September 2005, with its perimeter as the region (e.g. that of `burn_severity` with `perimeter`):
+
+```python
+burned = {'file': 'lanjaron_2005.gpkg'}
+r = mo.recovery_metrics(burned, 'NDVI', 'Landsat', '1995-01-01', '2025-12-31', event='2005-09-22',
+                        reference_years=10, ring=True, csv='recovery.csv', chart='recovery.png')
+m = r['metrics']['affected']
+m.get('S95'), m.get('impact_pct'), m.get('RRT_years')   # the drop (in the unit of the variable), the impact in % of
+                                             # the reference and the recovery time, in years
+r['metrics']['difference']                   # those of the affected area minus its control ring (BACI)
+
+ring = mo.control_ring(burned, path='lanjaron_control.gpkg')   # both areas, to see them on a map
+ring['ha'], ring['where']                    # their hectares, and the condition that matches their pixels by elevation
+
+mo.recovery_map(burned, 'NDVI', 'Landsat', '1999-01-01', '2025-12-31', event='2005-09-22',
+                season=['07-01', '09-30'], path='recovery.tif')   # RRT_years and the others, a band each
+```
+
+Without `ring`, the control is another polygon of the region (`affected` and `control`, their names), and several
+pairs go in `pairs`. `time_series(..., ring=True)` also gives the series of the ring and of the difference.
+
 ## 10. Read the GeoTIFF files
 
 With GDAL (it comes in the conda environment) or rasterio:
@@ -865,7 +902,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 
 | Function | What it does | Returns |
 |---|---|---|
-| `init(project, shared)` | Connects to Earth Engine: with your project or, without it (or with `shared=True`), with the shared account of MonitorEO, which does not export to Google Drive | the project |
+| `init(project, shared)` | Connects to Earth Engine: with your project (or that of `EE_PROJECT`) or, with `shared=True`, with the shared account of MonitorEO, which does not export to Google Drive; with neither, it asks for a project | the project |
 | `own_projects(known=())` | Your Google Cloud projects registered in Earth Engine (those MonitorEO finds, without computing), to choose one | `account`, `projects` (`project`, `name`, `registration`), `register` |
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
 | `parameters.save(analysis, args, path)`, `parameters.check(source)`, `parameters.run(source, **outputs)` | The parameters of an analysis as JSON: save them, say what can be applied, compute them again ([section 15](#15-the-parameters-of-an-analysis-as-json)) | path; dict (`analysis`, `parameters`, `not_applied`); the result |
@@ -894,6 +931,10 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 | `compare_series(..., other_start, other_end, step)` | Comparison of periods | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Map of the difference | like `map_layer` / `download_image` |
 | `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index, collection)` | Burn severity (dNBR, USGS classes; with `index='RBR'`, the RBR; with `index='RdNBR'`, the RdNBR and the classes of Miller and Thode, also with MODIS) | `classes`, `burned_ha` (or `stats` of the RBR; the RdNBR, all three), `file` |
+| `image_count(region, variable, sensor, start, end, step, season)` | Images and valid observations of each step of a period ([more](#how-many-images-a-period-has)) | `rows`, `summary`, `csv`, `chart` |
+| `recovery_metrics(region, variable, sensor, start, end, event, affected, control, ring, pairs, ...)` | Severity and recovery after a disturbance (Marcos et al., 2023), with a control ([more](#recovery-after-a-disturbance)) | `metrics`, `rows`, `series`, `csv`, `chart` |
+| `recovery_map(region, variable, sensor, start, end, event, season, path, ...)` | The recovery on each pixel, as a GeoTIFF | `file`, `yearly`, `bands`, `summary` |
+| `control_ring(region, gap, width, exclude, within, match, path)` | The control ring around an affected area | `region`, `where`, `ha`, `file` |
 | `export_image(...)` / `time_series_to_drive(...)` | Exports to Google Drive | `operation`, `file`, `folder` |
 | `task_status(operation)` | State of an export | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Recipe of variables as GeoTIFF | summary |

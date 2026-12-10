@@ -12,8 +12,9 @@ opens in the browser ([manual](Earth-Engine-app)).
 
 MonitorEO computes everything in Google Earth Engine, with one of these two accounts:
 
-- **The shared account of MonitorEO**, the default when you do not give a project: you need no Earth Engine account and
-  no sign-in. It computes with the Google Cloud project of MonitorEO maps, time series, trends, comparisons, fires and
+- **The shared account of MonitorEO**, that of the tools of MonitorEO (app, QGIS, assistant, MCP, command line and R)
+  when you do not give a project; in the Python package, ask for it with `mo.init(shared=True)`. You need no Earth
+  Engine account and no sign-in. It computes with the Google Cloud project of MonitorEO maps, time series, trends, comparisons, fires and
   GeoTIFFs that are downloaded to your computer. It does not export to Google Drive, and each user has 25 EECU-h of
   computation per month, their **research EECUs**, for research only
   ([Concepts](Concepts#eecus-and-research-eecus)): when you have spent them, or if the account does not respond for a

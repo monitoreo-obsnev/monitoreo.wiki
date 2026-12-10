@@ -216,6 +216,15 @@ mo_time_series(zones, "NDVI", "Sentinel-2", "2023-01-01", "2023-12-31", season =
 mo_time_series(sn, "NDSI", "Modis", "2022-10-01", "2023-06-30", step = "16-day", quality = list(snow = FALSE))
 ```
 
+### How many images a period has
+
+`mo_image_count()` gives the images and the valid observations of each year (or month, 16 days or day) after the pixel
+filters, to choose a period ([Concepts](Concepts#per-pixel-filters)):
+
+```r
+mo_image_count(sn, "NDVI", "Landsat", "1985-01-01", "2000-12-31", season = c("06-01", "09-30"))
+```
+
 ## 4. Maps
 
 Earth Engine tiles in leaflet (over an orthoimage):
@@ -475,6 +484,23 @@ burned <- sf::read_sf("perimeter.gpkg")
 ndvi <- mo_time_series(mo_sf(burned, "region"), "NDVI", "Sentinel-2", "2023-09-01", "2025-08-31")
 ```
 
+### Recovery after a disturbance
+
+`mo_recovery_metrics()` measures how much a variable changed with a disturbance and how it recovers (Marcos et al.,
+2023), over the affected area, its control and their difference; `mo_recovery_map()`, on each pixel; and
+`mo_control_ring()` writes the control ring around the affected area (see
+[Concepts](Concepts#recovery-after-a-disturbance)). The fire of Lanjarón of 2005, with its perimeter as the region:
+
+```r
+burned <- mo_sf(sf::st_read("lanjaron_2005.gpkg"))
+r <- mo_recovery_metrics(burned, "NDVI", "Landsat", "1995-01-01", "2025-12-31", event = "2005-09-22",
+                         reference_years = 10, ring = TRUE, csv = "recovery.csv", chart = "recovery.png")
+attr(r, "metrics")$affected$RRT_years      # the recovery time, in years (r is the table of the metrics)
+mo_control_ring(burned, path = "lanjaron_control.gpkg")
+mo_recovery_map(burned, "NDVI", "Landsat", "1999-01-01", "2025-12-31", event = "2005-09-22",
+                season = c("07-01", "09-30"), path = "recovery.tif")
+```
+
 ## 8. Exports and recipes
 
 ```r
@@ -609,6 +635,9 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_anomalies()` | [Standardized anomalies](Concepts#standardized-anomalies) and their episodes (`z = TRUE` in `mo_compare_map()` and `mo_download_comparison()`: their map) |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparison of periods |
 | `mo_burn_severity()` | Burn severity (dNBR, USGS classes; the RBR with `index = "RBR"`; or the RdNBR and the classes of Miller and Thode with `index = "RdNBR"`, also with MODIS) |
+| `mo_image_count()` | Images and valid observations of each step of a period ([more](#how-many-images-a-period-has)) |
+| `mo_recovery_metrics()`, `mo_recovery_map()`, `mo_control_ring()` | Severity and recovery after a disturbance, over the region and on each pixel, and the control ring ([more](#recovery-after-a-disturbance)) |
+| `mo_recipes()` | The recipes of the case studies done with MonitorEO: the list, or one ([more](MCP-server#recipes-of-the-case-studies-skills)) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exports to Google Drive |
 
 The arguments are those of the functions of the same name of the [Python package](Python-package): those that compute
