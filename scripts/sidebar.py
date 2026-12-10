@@ -55,7 +55,6 @@ SIDEBAR = {
     ],
 }
 
-HEADER = True  # also _Header.md, the index of the pages on top of each page (a trial, 2026-12-10)
 OPEN = ("Home", "English")  # pages whose sections show without opening them
 
 HEAD = "**[Inicio](Home)** · **[English](English)**"
@@ -130,21 +129,6 @@ def main():
     text = "\n\n".join([HEAD, language(SIDEBAR["es"]), "---", MIDDLE, language(SIDEBAR["en"]), "---", FOOT]) + "\n"
     (WIKI / "_Sidebar.md").write_text(text, encoding="utf-8")
     print(f"_Sidebar.md: {text.count('](')} links")
-    if HEADER:
-        header = "<br>".join(index(SIDEBAR[lang]) for lang in ("es", "en")) + "\n"
-        (WIKI / "_Header.md").write_text(header, encoding="utf-8")
-        print(f"_Header.md: {header.count('](')} links")
-
-
-def index(groups):
-    """One line of the header: the pages of each group, without their sections."""
-    parts = []
-    for group, pages in groups:
-        links = " · ".join(f"[{title.split(':')[0]}]({page})" for page, title in pages)
-        parts.append(f"**{group}:** {links}")
-        if group in ("Empezar", "Start"):  # Home first, without its group
-            parts[-1] = links
-    return " &nbsp;|&nbsp; ".join(parts)
 
 
 if __name__ == "__main__":
