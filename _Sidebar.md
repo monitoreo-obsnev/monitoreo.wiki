@@ -5,8 +5,8 @@
 <details open><summary><a href="Home">Inicio</a></summary>
 
 - [¿Qué herramienta uso?](Home#qué-herramienta-uso)
-- [¿Qué se puede hacer?](Home#qué-se-puede-hacer)
 - [¿Por dónde empiezo?](Home#por-dónde-empiezo)
+- [¿Qué se puede hacer?](Home#qué-se-puede-hacer)
 - [¿Cómo se cita?](Home#cómo-se-cita)
 - [Agradecimientos](Home#agradecimientos)
 - [Licencia](Home#licencia)
@@ -455,8 +455,8 @@
 <details open><summary><a href="English">Home</a></summary>
 
 - [Which tool do I use?](English#which-tool-do-i-use)
-- [What can I do?](English#what-can-i-do)
 - [Where do I start?](English#where-do-i-start)
+- [What can I do?](English#what-can-i-do)
 - [How do I cite it?](English#how-do-i-cite-it)
 - [Acknowledgements](English#acknowledgements)
 - [License](English#license)

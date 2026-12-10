@@ -32,31 +32,6 @@ servidor propio ni coste para el uso no comercial.
 
 **Novedades.** Lo que trae cada versión está en el [registro de cambios](https://github.com/monitoreo-obsnev/monitoreo#changelog) (en inglés), al final del README.
 
-## ¿Qué se puede hacer?
-
-Sobre un área protegida, una ecorregión, un bioma (entero o su parte en otra región, p. ej. un país), un rectángulo, un
-punto o tus propias capas, con las variables de satélite
-del catálogo de MonitorEO (NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, NDWI, LSWI, MSI, NDSI, clorofila, temperatura de superficie,
-evapotranspiración, producción primaria, fecha de quema, índices de sequía, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
-
-| | |
-|---|---|
-| **Series temporales**: un valor por día, 16 días, mes o año, en tabla, CSV y gráfica.<br><img src="images/ndvi_sierra_nevada.png" width="420" alt="Serie mensual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada, 2022-2023"> | **Mapas** de la variable resumida en el tiempo, como teselas o GeoTIFF con valores.<br><img src="images/ndvi_verano_2023.png" width="420" alt="Mediana del NDVI de Sentinel-2 del verano de 2023 en el Parque Nacional de Sierra Nevada"> |
-| **Tendencias estacionales** (Mann-Kendall y pendiente de Sen) de cada mes, 16 días o año.<br><img src="images/tendencias_ndvi.png" width="420" alt="Tendencias mensuales del NDVI de MODIS de 2005 a 2024 en el Parque Nacional de Sierra Nevada"> | **Comparación de dos periodos**, en gráfica y en mapa de diferencias.<br><img src="images/comparacion_ndvi.png" width="420" alt="NDVI mensual de MODIS en 2005-2009 y en 2020-2024 en el Parque Nacional de Sierra Nevada"> |
-
-Y además: la severidad de los incendios (dNBR con las clases del USGS, RBR, o RdNBR con las clases de Miller y Thode,
-2007, también con MODIS), estadísticas de un mapa en cada polígono, descargas de GeoTIFF (una variable o una receta de varias en
-rejillas alineadas, para modelos), y exportaciones de mapas y series grandes a Google Drive. Con el relieve (elevación,
-pendiente e índice topográfico de humedad), el clima y las **ecorregiones y los biomas de RESOLVE 2017**: sus mapas con
-la leyenda de sus clases, la superficie de cada clase, una variable en cada ecorregión o bioma y solo los píxeles de
-algunos ([Conceptos](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)).
-
-No solo las variables del catálogo: los mapas, las series temporales, las tendencias y las comparaciones funcionan
-también con **cualquier imagen o colección de Earth Engine indicada por su ID** (una imagen sin fechas, solo mapas; una
-banda, o varias sumadas o promediadas en cada píxel), del
-catálogo de datos de Earth Engine o del **catálogo de la comunidad de GEE**, cuyos conjuntos de datos listan por temas
-todas las herramientas ([Datos de Earth Engine por su ID](Conceptos#datos-de-earth-engine-por-su-id)).
-
 ## ¿Por dónde empiezo?
 
 1. Para probar sin instalar nada: la [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
@@ -75,6 +50,40 @@ todas las herramientas ([Datos de Earth Engine por su ID](Conceptos#datos-de-ear
 El código está en el [repositorio](https://github.com/monitoreo-obsnev/monitoreo) (cómo está organizado y cómo se
 prueba y se publica: [Desarrollo](Desarrollo)); las dudas y errores, en sus
 [issues](https://github.com/monitoreo-obsnev/monitoreo/issues).
+
+## ¿Qué se puede hacer?
+
+Sobre un área protegida, una ecorregión, un bioma (entero o su parte en otra región, p. ej. un país), un rectángulo, un
+punto o tus propias capas, con las variables de satélite
+del catálogo de MonitorEO (NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, NDWI, LSWI, MSI, NDSI, clorofila, temperatura de superficie,
+evapotranspiración, producción primaria, fecha de quema, índices de sequía, albedo, aerosoles...) de Sentinel-2, Landsat y MODIS:
+
+| | |
+|---|---|
+| **Series temporales**: un valor por día, 16 días, mes o año, en tabla, CSV y gráfica.<br><img src="images/ndvi_sierra_nevada.png" width="420" alt="Serie mensual del NDVI de Sentinel-2 en el Parque Nacional de Sierra Nevada, 2022-2023"> | **Mapas** de la variable resumida en el tiempo, como teselas o GeoTIFF con valores.<br><img src="images/ndvi_verano_2023.png" width="420" alt="Mediana del NDVI de Sentinel-2 del verano de 2023 en el Parque Nacional de Sierra Nevada"> |
+| **Tendencias estacionales** (Mann-Kendall y pendiente de Sen) de cada mes, 16 días o año.<br><img src="images/tendencias_ndvi.png" width="420" alt="Tendencias mensuales del NDVI de MODIS de 2005 a 2024 en el Parque Nacional de Sierra Nevada"> | **Comparación de dos periodos**, en gráfica y en mapa de diferencias.<br><img src="images/comparacion_ndvi.png" width="420" alt="NDVI mensual de MODIS en 2005-2009 y en 2020-2024 en el Parque Nacional de Sierra Nevada"> |
+
+Y además, por ejemplo:
+
+- 🔥 **Incendios**: la severidad (dNBR con las clases del USGS, RBR o RdNBR con las de Miller y Thode, 2007, también
+  con MODIS) y el perímetro de la superficie quemada. *¿Cuánto ardió en el incendio de Lanjarón de 2005, y con qué
+  severidad?* ([Severidad de incendios](Conceptos#severidad-de-incendios-dnbr))
+- 🌱 **Recuperación tras una perturbación**: cuánto tarda la vegetación en volver a su estado anterior, comparada con
+  un anillo de control alrededor. *¿Se ha recuperado ya el NDVI del área quemada?*
+  ([Recuperación](Conceptos#recuperación-tras-una-perturbación))
+- 📉 **Anomalías**: cuánto se aparta cada mes o año de lo normal. *¿Fue el verano de 2022 anormalmente seco en
+  Doñana?* ([Anomalías estandarizadas](Conceptos#anomalías-estandarizadas))
+- 🎞️ **Animaciones** (GIF o MP4) de una variable año a año o mes a mes.
+  ([Animaciones](Conceptos#animaciones-timelapses))
+- 🗺️ **Estadísticas por polígono** de un mapa, y **descargas de GeoTIFF** (una variable, o una receta de varias en
+  rejillas alineadas, para modelos). Con tu cuenta, **exportaciones** de mapas y series grandes a Google Drive.
+- ⛰️ **Relieve, clima, ecorregiones y biomas** (RESOLVE 2017): sus mapas con la leyenda de sus clases, la superficie
+  de cada clase, una variable en cada ecorregión o bioma, o solo los píxeles de algunos. *¿Qué superficie de cada bioma
+  hay en España?* ([Ecorregiones y biomas](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas))
+- 🛰️ **Cualquier imagen o colección de Earth Engine indicada por su ID**, no solo las variables del catálogo: del
+  catálogo de datos de Earth Engine o del **catálogo de la comunidad de GEE**, que todas las herramientas listan por
+  temas. *¿Qué datos de población hay en el catálogo de la comunidad?*
+  ([Datos de Earth Engine por su ID](Conceptos#datos-de-earth-engine-por-su-id))
 
 ## ¿Cómo se cita?
 

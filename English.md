@@ -32,32 +32,6 @@ with no server of our own and at no cost for non-commercial use.
 
 **What's new.** What each version brings is in the [changelog](https://github.com/monitoreo-obsnev/monitoreo#changelog), at the end of the README.
 
-## What can I do?
-
-On a protected area, an ecoregion, a biome (whole, or its part in another region, e.g. a country), a rectangle, a point
-or your own layers, with the satellite variables of the
-MonitorEO catalog (NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, NDWI, LSWI, MSI, NDSI, chlorophyll, surface temperature, evapotranspiration,
-primary production, burn date, drought indices, albedo, aerosols...) from Sentinel-2, Landsat and MODIS:
-
-| | |
-|---|---|
-| **Time series**: one value per day, 16 days, month or year, as a table, CSV and chart.<br><img src="images/ndvi_sierra_nevada.png" width="420" alt="Monthly time series of Sentinel-2 NDVI in the Sierra Nevada National Park, 2022-2023"> | **Maps** of the variable summarized over time, as tiles or GeoTIFF with values.<br><img src="images/ndvi_verano_2023.png" width="420" alt="Median Sentinel-2 NDVI of summer 2023 in the Sierra Nevada National Park"> |
-| **Seasonal trends** (Mann-Kendall and Sen's slope) of each month, 16 days or year.<br><img src="images/tendencias_ndvi.png" width="420" alt="Monthly trends of MODIS NDVI from 2005 to 2024 in the Sierra Nevada National Park"> | **Comparison of two periods**, as a chart and as a map of differences.<br><img src="images/comparacion_ndvi.png" width="420" alt="Monthly MODIS NDVI in 2005-2009 and in 2020-2024 in the Sierra Nevada National Park"> |
-
-And also: burn severity of fires (dNBR with the USGS classes, RBR, or RdNBR with the classes of Miller and Thode,
-2007, also with MODIS), statistics of a map in each polygon, GeoTIFF downloads
-(one variable, or a recipe of several on aligned grids, for models), and exports of large maps and time series to
-Google Drive. With the terrain (elevation, slope and topographic wetness index), the climate and the **ecoregions and
-biomes of RESOLVE 2017**: their maps with the legend of their classes, the area of each class, a variable in each
-ecoregion or biome and only the pixels of some of them
-([Concepts](Concepts#ecoregion-and-biome-ecoregions-and-biomes)).
-
-Not only the variables of the catalog: maps, time series, trends and comparisons also work with **any image or
-collection of Earth Engine given by its ID** (an image without dates, only maps; one band, or several summed or
-averaged on each pixel), from the Earth Engine data catalog or
-from the **GEE Community Catalog**, whose datasets every tool lists by theme
-([Earth Engine data by its ID](Concepts#earth-engine-data-by-its-id)).
-
 ## Where do I start?
 
 1. To try it without installing anything: the [Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
@@ -79,6 +53,39 @@ from the **GEE Community Catalog**, whose datasets every tool lists by theme
 The code is in the [repository](https://github.com/monitoreo-obsnev/monitoreo) (how it is organized, tested and
 published: [Development](Development)); questions and bugs go to its
 [issues](https://github.com/monitoreo-obsnev/monitoreo/issues).
+
+## What can I do?
+
+On a protected area, an ecoregion, a biome (whole, or its part in another region, e.g. a country), a rectangle, a point
+or your own layers, with the satellite variables of the
+MonitorEO catalog (NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, NDWI, LSWI, MSI, NDSI, chlorophyll, surface temperature, evapotranspiration,
+primary production, burn date, drought indices, albedo, aerosols...) from Sentinel-2, Landsat and MODIS:
+
+| | |
+|---|---|
+| **Time series**: one value per day, 16 days, month or year, as a table, CSV and chart.<br><img src="images/ndvi_sierra_nevada.png" width="420" alt="Monthly time series of Sentinel-2 NDVI in the Sierra Nevada National Park, 2022-2023"> | **Maps** of the variable summarized over time, as tiles or GeoTIFF with values.<br><img src="images/ndvi_verano_2023.png" width="420" alt="Median Sentinel-2 NDVI of summer 2023 in the Sierra Nevada National Park"> |
+| **Seasonal trends** (Mann-Kendall and Sen's slope) of each month, 16 days or year.<br><img src="images/tendencias_ndvi.png" width="420" alt="Monthly trends of MODIS NDVI from 2005 to 2024 in the Sierra Nevada National Park"> | **Comparison of two periods**, as a chart and as a map of differences.<br><img src="images/comparacion_ndvi.png" width="420" alt="Monthly MODIS NDVI in 2005-2009 and in 2020-2024 in the Sierra Nevada National Park"> |
+
+And also, for example:
+
+- 🔥 **Fires**: the burn severity (dNBR with the USGS classes, RBR or RdNBR with those of Miller and Thode, 2007, also
+  with MODIS) and the perimeter of the burned area. *How much burned in the Lanjarón fire of 2005, and how severely?*
+  ([Burn severity](Concepts#burn-severity-dnbr))
+- 🌱 **Recovery after a disturbance**: how long the vegetation takes to return to its former state, compared with a
+  control ring around it. *Has the NDVI of the burned area recovered yet?*
+  ([Recovery](Concepts#recovery-after-a-disturbance))
+- 📉 **Anomalies**: how far each month or year is from normal. *Was the summer of 2022 abnormally dry in Doñana?*
+  ([Standardized anomalies](Concepts#standardized-anomalies))
+- 🎞️ **Animations** (GIF or MP4) of a variable year by year or month by month.
+  ([Animations](Concepts#animations-timelapses))
+- 🗺️ **Statistics per polygon** of a map, and **GeoTIFF downloads** (one variable, or a recipe of several on aligned
+  grids, for models). With your account, **exports** of large maps and time series to Google Drive.
+- ⛰️ **Terrain, climate, ecoregions and biomes** (RESOLVE 2017): their maps with the legend of their classes, the area
+  of each class, a variable in each ecoregion or biome, or only the pixels of some of them. *How much of each biome is
+  there in Spain?* ([Ecoregions and biomes](Concepts#ecoregion-and-biome-ecoregions-and-biomes))
+- 🛰️ **Any image or collection of Earth Engine given by its ID**, not only the variables of the catalog: from the Earth
+  Engine data catalog or from the **GEE Community Catalog**, which every tool lists by theme. *What population data
+  are there in the community catalog?* ([Earth Engine data by its ID](Concepts#earth-engine-data-by-its-id))
 
 ## How do I cite it?
 
