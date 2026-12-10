@@ -436,7 +436,7 @@
 
 </details>
 
-<details><summary><a href="Descargas-del-plugin-de-QGIS">Descargas del plugin de QGIS</a></summary>
+<details><summary><a href="Descargas-del-plugin-de-QGIS">Estadísticas de uso del plugin de QGIS</a></summary>
 
 - [MonitorEO entre los plugins de su edad](Descargas-del-plugin-de-QGIS#monitoreo-entre-los-plugins-de-su-edad)
 - [Descargas de cada versión](Descargas-del-plugin-de-QGIS#descargas-de-cada-versión)
@@ -886,7 +886,7 @@
 
 </details>
 
-<details><summary><a href="QGIS-plugin-downloads">QGIS plugin downloads</a></summary>
+<details><summary><a href="QGIS-plugin-downloads">QGIS plugin usage statistics</a></summary>
 
 - [MonitorEO among the plugins of its age](QGIS-plugin-downloads#monitoreo-among-the-plugins-of-its-age)
 - [Downloads of each version](QGIS-plugin-downloads#downloads-of-each-version)

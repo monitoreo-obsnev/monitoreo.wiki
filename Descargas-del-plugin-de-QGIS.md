@@ -1,6 +1,6 @@
 *[English version](QGIS-plugin-downloads)*
 
-# Descargas del plugin de QGIS
+# Estadísticas de uso del plugin de QGIS
 
 Cuántas veces se ha descargado el [plugin de QGIS](QGIS) de MonitorEO en
 [plugins.qgis.org](https://plugins.qgis.org/plugins/monitoreo_qgis/), día a día, y cómo se compara con los plugins

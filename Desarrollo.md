@@ -514,7 +514,7 @@ posterior a la última o si hay en GitHub otra rama `release-*` empezada antes.
 Para adjuntar el zip a una release que ya existe: *Actions > QGIS plugin > Run workflow*, con su etiqueta.
 
 **Sus descargas**, día a día y comparadas con los plugins de su edad:
-[Descargas del plugin de QGIS](Descargas-del-plugin-de-QGIS). Las recoge cada día la acción *Plugin stats*
+[Estadísticas de uso del plugin de QGIS](Descargas-del-plugin-de-QGIS). Las recoge cada día la acción *Plugin stats*
 (`.github/plugin_stats.py`), que las guarda en la rama `plugin-stats`.
 
 ## Paquetes de Python y R
