@@ -122,71 +122,20 @@
 
 **Herramientas**
 
-<details><summary><a href="App-de-Earth-Engine">App de Earth Engine</a></summary>
+<details><summary><a href="Visor-de-resultados">Visor de resultados</a></summary>
 
-- [El panel](App-de-Earth-Engine#el-panel)
-  - [Cortina y fotogramas](App-de-Earth-Engine#cortina-y-fotogramas)
-  - [Color verdadero](App-de-Earth-Engine#color-verdadero)
-  - [Los colores de los mapas](App-de-Earth-Engine#los-colores-de-los-mapas)
-- [Datos de Earth Engine por su ID](App-de-Earth-Engine#datos-de-earth-engine-por-su-id)
-  - [Buscar en el catálogo de datos de Earth Engine](App-de-Earth-Engine#buscar-en-el-catálogo-de-datos-de-earth-engine)
-  - [Catálogo de la comunidad de GEE](App-de-Earth-Engine#catálogo-de-la-comunidad-de-gee)
-- [Parámetros del análisis](App-de-Earth-Engine#parámetros-del-análisis)
-- [Límites](App-de-Earth-Engine#límites)
-- [Para los administradores](App-de-Earth-Engine#para-los-administradores)
-
-</details>
-
-<details><summary><a href="QGIS">QGIS</a></summary>
-
-- [Instalación](QGIS#instalación)
-- [El panel](QGIS#el-panel)
-- [Tutorial: el NDVI del Parque Nacional de Sierra Nevada](QGIS#tutorial-el-ndvi-del-parque-nacional-de-sierra-nevada)
-  - [1. Conectar](QGIS#1-conectar)
-  - [2. Elegir la región](QGIS#2-elegir-la-región)
-  - [3. Elegir la variable y el periodo](QGIS#3-elegir-la-variable-y-el-periodo)
-  - [4. Añadir el mapa](QGIS#4-añadir-el-mapa)
-  - [5. Calcular la serie temporal](QGIS#5-calcular-la-serie-temporal)
-  - [6. Tendencias](QGIS#6-tendencias)
-  - [7. Comparar dos periodos](QGIS#7-comparar-dos-periodos)
-  - [8. Exportar a Google Drive](QGIS#8-exportar-a-google-drive)
-  - [9. Severidad de un incendio](QGIS#9-severidad-de-un-incendio)
-  - [10. Superficie por clase](QGIS#10-superficie-por-clase)
-  - [11. Gradientes: franjas de altitud y perfiles](QGIS#11-gradientes-franjas-de-altitud-y-perfiles)
-  - [12. Animación (timelapse)](QGIS#12-animación-timelapse)
-- [Parámetros de un análisis](QGIS#parámetros-de-un-análisis)
-- [Datos de Earth Engine por su ID](QGIS#datos-de-earth-engine-por-su-id)
-  - [Buscar en el catálogo de datos de Earth Engine](QGIS#buscar-en-el-catálogo-de-datos-de-earth-engine)
-  - [Catálogo de la comunidad de GEE](QGIS#catálogo-de-la-comunidad-de-gee)
-- [Consejos](QGIS#consejos)
-
-</details>
-
-<details><summary><a href="MCP">MCP: Claude y otros asistentes</a></summary>
-
-- [Instalación](MCP#instalación)
-  - [Claude Desktop](MCP#claude-desktop)
-  - [Claude Code](MCP#claude-code)
-  - [Otros clientes](MCP#otros-clientes)
-  - [Variables de entorno](MCP#variables-de-entorno)
-  - [Siempre la última versión](MCP#siempre-la-última-versión)
-- [Instalación paso a paso (sin saber programar)](MCP#instalación-paso-a-paso-sin-saber-programar)
-  - [Qué vas a instalar](MCP#qué-vas-a-instalar)
-  - [Paso 1. Cuenta y proyecto de Earth Engine](MCP#paso-1-cuenta-y-proyecto-de-earth-engine)
-  - [Paso 2. Claude Desktop](MCP#paso-2-claude-desktop)
-  - [Paso 3. Python (Miniforge)](MCP#paso-3-python-miniforge)
-  - [Paso 4. MonitorEO](MCP#paso-4-monitoreo)
-  - [Paso 5. Conectar con tu cuenta de Google y comprobar](MCP#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)
-  - [Paso 6. Añadir MonitorEO a Claude Desktop](MCP#paso-6-añadir-monitoreo-a-claude-desktop)
-  - [Paso 7. La primera pregunta](MCP#paso-7-la-primera-pregunta)
-  - [Si algo falla](MCP#si-algo-falla)
-  - [Actualizar y desinstalar](MCP#actualizar-y-desinstalar)
-- [Ejemplos](MCP#ejemplos)
-- [Otros datos de Earth Engine](MCP#otros-datos-de-earth-engine)
-- [Los colores de los mapas](MCP#los-colores-de-los-mapas)
-- [Recetas de los casos de estudio (skills)](MCP#recetas-de-los-casos-de-estudio-skills)
-- [Consejos](MCP#consejos)
-- [Herramientas](MCP#herramientas)
+- [Qué ve quien lo visita](Visor-de-resultados#qué-ve-quien-lo-visita)
+- [Publicar un informe](Visor-de-resultados#publicar-un-informe)
+  - [1. Calcular los resultados](Visor-de-resultados#1-calcular-los-resultados)
+  - [2. Describir el informe](Visor-de-resultados#2-describir-el-informe)
+  - [Dos idiomas](Visor-de-resultados#dos-idiomas)
+  - [3. Publicar en la carpeta del sitio](Visor-de-resultados#3-publicar-en-la-carpeta-del-sitio)
+  - [4. Publicarlo en internet](Visor-de-resultados#4-publicarlo-en-internet)
+  - [Desde el asistente (MCP)](Visor-de-resultados#desde-el-asistente-mcp)
+  - [Desde Python](Visor-de-resultados#desde-python)
+- [Qué guarda cada informe](Visor-de-resultados#qué-guarda-cada-informe)
+- [Mantenimiento](Visor-de-resultados#mantenimiento)
+- [Primeros informes: la Red de Parques Nacionales](Visor-de-resultados#primeros-informes-la-red-de-parques-nacionales)
 
 </details>
 
@@ -223,6 +172,85 @@
   - [Recuperación tras una perturbación](Asistente#recuperación-tras-una-perturbación)
   - [Repetir un análisis](Asistente#repetir-un-análisis)
 - [Límites](Asistente#límites)
+
+</details>
+
+<details><summary><a href="App-de-Earth-Engine">App de Earth Engine</a></summary>
+
+- [El panel](App-de-Earth-Engine#el-panel)
+  - [Cortina y fotogramas](App-de-Earth-Engine#cortina-y-fotogramas)
+  - [Color verdadero](App-de-Earth-Engine#color-verdadero)
+  - [Los colores de los mapas](App-de-Earth-Engine#los-colores-de-los-mapas)
+- [Datos de Earth Engine por su ID](App-de-Earth-Engine#datos-de-earth-engine-por-su-id)
+  - [Buscar en el catálogo de datos de Earth Engine](App-de-Earth-Engine#buscar-en-el-catálogo-de-datos-de-earth-engine)
+  - [Catálogo de la comunidad de GEE](App-de-Earth-Engine#catálogo-de-la-comunidad-de-gee)
+- [Parámetros del análisis](App-de-Earth-Engine#parámetros-del-análisis)
+- [Límites](App-de-Earth-Engine#límites)
+- [Para los administradores](App-de-Earth-Engine#para-los-administradores)
+
+</details>
+
+<details><summary><a href="App-de-campo">App de campo</a></summary>
+
+- [Instalar](App-de-campo#instalar)
+  - [Android (8.0 o posterior)](App-de-campo#android-80-o-posterior)
+  - [iPhone](App-de-campo#iphone)
+  - [Actualizar](App-de-campo#actualizar)
+- [Cuenta de Earth Engine](App-de-campo#cuenta-de-earth-engine)
+- [Uso en el campo](App-de-campo#uso-en-el-campo)
+- [Grilla de píxeles](App-de-campo#grilla-de-píxeles)
+  - [Cómo se calcula](App-de-campo#cómo-se-calcula)
+- [Preguntar (asistente)](App-de-campo#preguntar-asistente)
+- [Citar](App-de-campo#citar)
+- [Sugerir un cambio o informar de un error](App-de-campo#sugerir-un-cambio-o-informar-de-un-error)
+- [Para desarrolladores](App-de-campo#para-desarrolladores)
+
+</details>
+
+<details><summary><a href="QGIS">QGIS</a></summary>
+
+- [Instalación](QGIS#instalación)
+- [El panel](QGIS#el-panel)
+- [Tutorial: el NDVI del Parque Nacional de Sierra Nevada](QGIS#tutorial-el-ndvi-del-parque-nacional-de-sierra-nevada)
+  - [1. Conectar](QGIS#1-conectar)
+  - [2. Elegir la región](QGIS#2-elegir-la-región)
+  - [3. Elegir la variable y el periodo](QGIS#3-elegir-la-variable-y-el-periodo)
+  - [4. Añadir el mapa](QGIS#4-añadir-el-mapa)
+  - [5. Calcular la serie temporal](QGIS#5-calcular-la-serie-temporal)
+  - [6. Tendencias](QGIS#6-tendencias)
+  - [7. Comparar dos periodos](QGIS#7-comparar-dos-periodos)
+  - [8. Exportar a Google Drive](QGIS#8-exportar-a-google-drive)
+  - [9. Severidad de un incendio](QGIS#9-severidad-de-un-incendio)
+  - [10. Superficie por clase](QGIS#10-superficie-por-clase)
+  - [11. Gradientes: franjas de altitud y perfiles](QGIS#11-gradientes-franjas-de-altitud-y-perfiles)
+  - [12. Animación (timelapse)](QGIS#12-animación-timelapse)
+- [Parámetros de un análisis](QGIS#parámetros-de-un-análisis)
+- [Datos de Earth Engine por su ID](QGIS#datos-de-earth-engine-por-su-id)
+  - [Buscar en el catálogo de datos de Earth Engine](QGIS#buscar-en-el-catálogo-de-datos-de-earth-engine)
+  - [Catálogo de la comunidad de GEE](QGIS#catálogo-de-la-comunidad-de-gee)
+- [Consejos](QGIS#consejos)
+
+</details>
+
+<details><summary><a href="R">R</a></summary>
+
+- [Instalación](R#instalación)
+- [1. Conectar](R#1-conectar)
+- [2. Variables y regiones](R#2-variables-y-regiones)
+- [3. Serie temporal](R#3-serie-temporal)
+  - [Cuántas imágenes tiene un periodo](R#cuántas-imágenes-tiene-un-periodo)
+- [4. Mapas](R#4-mapas)
+  - [Animación (timelapse)](R#animación-timelapse)
+  - [Superficie por clase](R#superficie-por-clase)
+  - [Gradientes: franjas de altitud y perfiles](R#gradientes-franjas-de-altitud-y-perfiles)
+- [5. Tendencias](R#5-tendencias)
+- [6. Comparar dos periodos](R#6-comparar-dos-periodos)
+- [7. Severidad de un incendio](R#7-severidad-de-un-incendio)
+  - [Recuperación tras una perturbación](R#recuperación-tras-una-perturbación)
+- [8. Exportaciones y recetas](R#8-exportaciones-y-recetas)
+- [9. Otros datos de Earth Engine, por su ID](R#9-otros-datos-de-earth-engine-por-su-id)
+- [10. Parámetros de un análisis](R#10-parámetros-de-un-análisis)
+- [Funciones](R#funciones)
 
 </details>
 
@@ -283,59 +311,31 @@
 
 </details>
 
-<details><summary><a href="R">R</a></summary>
+<details><summary><a href="MCP">MCP: Claude y otros asistentes</a></summary>
 
-- [Instalación](R#instalación)
-- [1. Conectar](R#1-conectar)
-- [2. Variables y regiones](R#2-variables-y-regiones)
-- [3. Serie temporal](R#3-serie-temporal)
-  - [Cuántas imágenes tiene un periodo](R#cuántas-imágenes-tiene-un-periodo)
-- [4. Mapas](R#4-mapas)
-  - [Animación (timelapse)](R#animación-timelapse)
-  - [Superficie por clase](R#superficie-por-clase)
-  - [Gradientes: franjas de altitud y perfiles](R#gradientes-franjas-de-altitud-y-perfiles)
-- [5. Tendencias](R#5-tendencias)
-- [6. Comparar dos periodos](R#6-comparar-dos-periodos)
-- [7. Severidad de un incendio](R#7-severidad-de-un-incendio)
-  - [Recuperación tras una perturbación](R#recuperación-tras-una-perturbación)
-- [8. Exportaciones y recetas](R#8-exportaciones-y-recetas)
-- [9. Otros datos de Earth Engine, por su ID](R#9-otros-datos-de-earth-engine-por-su-id)
-- [10. Parámetros de un análisis](R#10-parámetros-de-un-análisis)
-- [Funciones](R#funciones)
-
-</details>
-
-<details><summary><a href="Visor-de-resultados">Visor de resultados</a></summary>
-
-- [Qué ve quien lo visita](Visor-de-resultados#qué-ve-quien-lo-visita)
-- [Publicar un informe](Visor-de-resultados#publicar-un-informe)
-  - [1. Calcular los resultados](Visor-de-resultados#1-calcular-los-resultados)
-  - [2. Describir el informe](Visor-de-resultados#2-describir-el-informe)
-  - [Dos idiomas](Visor-de-resultados#dos-idiomas)
-  - [3. Publicar en la carpeta del sitio](Visor-de-resultados#3-publicar-en-la-carpeta-del-sitio)
-  - [4. Publicarlo en internet](Visor-de-resultados#4-publicarlo-en-internet)
-  - [Desde el asistente (MCP)](Visor-de-resultados#desde-el-asistente-mcp)
-  - [Desde Python](Visor-de-resultados#desde-python)
-- [Qué guarda cada informe](Visor-de-resultados#qué-guarda-cada-informe)
-- [Mantenimiento](Visor-de-resultados#mantenimiento)
-- [Primeros informes: la Red de Parques Nacionales](Visor-de-resultados#primeros-informes-la-red-de-parques-nacionales)
-
-</details>
-
-<details><summary><a href="App-de-campo">App de campo</a></summary>
-
-- [Instalar](App-de-campo#instalar)
-  - [Android (8.0 o posterior)](App-de-campo#android-80-o-posterior)
-  - [iPhone](App-de-campo#iphone)
-  - [Actualizar](App-de-campo#actualizar)
-- [Cuenta de Earth Engine](App-de-campo#cuenta-de-earth-engine)
-- [Uso en el campo](App-de-campo#uso-en-el-campo)
-- [Grilla de píxeles](App-de-campo#grilla-de-píxeles)
-  - [Cómo se calcula](App-de-campo#cómo-se-calcula)
-- [Preguntar (asistente)](App-de-campo#preguntar-asistente)
-- [Citar](App-de-campo#citar)
-- [Sugerir un cambio o informar de un error](App-de-campo#sugerir-un-cambio-o-informar-de-un-error)
-- [Para desarrolladores](App-de-campo#para-desarrolladores)
+- [Instalación](MCP#instalación)
+  - [Claude Desktop](MCP#claude-desktop)
+  - [Claude Code](MCP#claude-code)
+  - [Otros clientes](MCP#otros-clientes)
+  - [Variables de entorno](MCP#variables-de-entorno)
+  - [Siempre la última versión](MCP#siempre-la-última-versión)
+- [Instalación paso a paso (sin saber programar)](MCP#instalación-paso-a-paso-sin-saber-programar)
+  - [Qué vas a instalar](MCP#qué-vas-a-instalar)
+  - [Paso 1. Cuenta y proyecto de Earth Engine](MCP#paso-1-cuenta-y-proyecto-de-earth-engine)
+  - [Paso 2. Claude Desktop](MCP#paso-2-claude-desktop)
+  - [Paso 3. Python (Miniforge)](MCP#paso-3-python-miniforge)
+  - [Paso 4. MonitorEO](MCP#paso-4-monitoreo)
+  - [Paso 5. Conectar con tu cuenta de Google y comprobar](MCP#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)
+  - [Paso 6. Añadir MonitorEO a Claude Desktop](MCP#paso-6-añadir-monitoreo-a-claude-desktop)
+  - [Paso 7. La primera pregunta](MCP#paso-7-la-primera-pregunta)
+  - [Si algo falla](MCP#si-algo-falla)
+  - [Actualizar y desinstalar](MCP#actualizar-y-desinstalar)
+- [Ejemplos](MCP#ejemplos)
+- [Otros datos de Earth Engine](MCP#otros-datos-de-earth-engine)
+- [Los colores de los mapas](MCP#los-colores-de-los-mapas)
+- [Recetas de los casos de estudio (skills)](MCP#recetas-de-los-casos-de-estudio-skills)
+- [Consejos](MCP#consejos)
+- [Herramientas](MCP#herramientas)
 
 </details>
 
@@ -572,71 +572,20 @@
 
 **Tools**
 
-<details><summary><a href="Earth-Engine-app">Earth Engine app</a></summary>
+<details><summary><a href="Results-viewer">Results viewer</a></summary>
 
-- [The panel](Earth-Engine-app#the-panel)
-  - [Swipe and frames](Earth-Engine-app#swipe-and-frames)
-  - [True colour](Earth-Engine-app#true-colour)
-  - [The colours of the maps](Earth-Engine-app#the-colours-of-the-maps)
-- [Earth Engine data by its ID](Earth-Engine-app#earth-engine-data-by-its-id)
-  - [Searching the Earth Engine data catalog](Earth-Engine-app#searching-the-earth-engine-data-catalog)
-  - [GEE Community Catalog](Earth-Engine-app#gee-community-catalog)
-- [Parameters of the analysis](Earth-Engine-app#parameters-of-the-analysis)
-- [Limits](Earth-Engine-app#limits)
-- [For administrators](Earth-Engine-app#for-administrators)
-
-</details>
-
-<details><summary><a href="QGIS-plugin">QGIS plugin</a></summary>
-
-- [Installation](QGIS-plugin#installation)
-- [The panel](QGIS-plugin#the-panel)
-- [Tutorial: the NDVI of Sierra Nevada National Park](QGIS-plugin#tutorial-the-ndvi-of-sierra-nevada-national-park)
-  - [1. Connect](QGIS-plugin#1-connect)
-  - [2. Choose the region](QGIS-plugin#2-choose-the-region)
-  - [3. Choose the variable and the period](QGIS-plugin#3-choose-the-variable-and-the-period)
-  - [4. Add the map](QGIS-plugin#4-add-the-map)
-  - [5. Compute the time series](QGIS-plugin#5-compute-the-time-series)
-  - [6. Trends](QGIS-plugin#6-trends)
-  - [7. Compare two periods](QGIS-plugin#7-compare-two-periods)
-  - [8. Export to Google Drive](QGIS-plugin#8-export-to-google-drive)
-  - [9. Burn severity of a fire](QGIS-plugin#9-burn-severity-of-a-fire)
-  - [10. Area by class](QGIS-plugin#10-area-by-class)
-  - [11. Gradients: elevation bands and profiles](QGIS-plugin#11-gradients-elevation-bands-and-profiles)
-  - [12. Animation (timelapse)](QGIS-plugin#12-animation-timelapse)
-- [Parameters of an analysis](QGIS-plugin#parameters-of-an-analysis)
-- [Earth Engine data by its ID](QGIS-plugin#earth-engine-data-by-its-id)
-  - [Searching the Earth Engine data catalog](QGIS-plugin#searching-the-earth-engine-data-catalog)
-  - [GEE Community Catalog](QGIS-plugin#gee-community-catalog)
-- [Tips](QGIS-plugin#tips)
-
-</details>
-
-<details><summary><a href="MCP-server">MCP: Claude and other assistants</a></summary>
-
-- [Installation](MCP-server#installation)
-  - [Claude Desktop](MCP-server#claude-desktop)
-  - [Claude Code](MCP-server#claude-code)
-  - [Other clients](MCP-server#other-clients)
-  - [Environment variables](MCP-server#environment-variables)
-  - [Always the latest version](MCP-server#always-the-latest-version)
-- [Step-by-step installation (without knowing how to program)](MCP-server#step-by-step-installation-without-knowing-how-to-program)
-  - [What you are going to install](MCP-server#what-you-are-going-to-install)
-  - [Step 1. Earth Engine account and project](MCP-server#step-1-earth-engine-account-and-project)
-  - [Step 2. Claude Desktop](MCP-server#step-2-claude-desktop)
-  - [Step 3. Python (Miniforge)](MCP-server#step-3-python-miniforge)
-  - [Step 4. MonitorEO](MCP-server#step-4-monitoreo)
-  - [Step 5. Connect with your Google account and check](MCP-server#step-5-connect-with-your-google-account-and-check)
-  - [Step 6. Add MonitorEO to Claude Desktop](MCP-server#step-6-add-monitoreo-to-claude-desktop)
-  - [Step 7. The first question](MCP-server#step-7-the-first-question)
-  - [If something fails](MCP-server#if-something-fails)
-  - [Updating and uninstalling](MCP-server#updating-and-uninstalling)
-- [Examples](MCP-server#examples)
-- [Other Earth Engine data](MCP-server#other-earth-engine-data)
-- [The colours of the maps](MCP-server#the-colours-of-the-maps)
-- [Recipes of the case studies (skills)](MCP-server#recipes-of-the-case-studies-skills)
-- [Tips](MCP-server#tips)
-- [Tools](MCP-server#tools)
+- [What visitors see](Results-viewer#what-visitors-see)
+- [Publishing a report](Results-viewer#publishing-a-report)
+  - [1. Compute the results](Results-viewer#1-compute-the-results)
+  - [2. Describe the report](Results-viewer#2-describe-the-report)
+  - [Two languages](Results-viewer#two-languages)
+  - [3. Publish to the site folder](Results-viewer#3-publish-to-the-site-folder)
+  - [4. Publish it on the internet](Results-viewer#4-publish-it-on-the-internet)
+  - [From the assistant (MCP)](Results-viewer#from-the-assistant-mcp)
+  - [From Python](Results-viewer#from-python)
+- [What each report stores](Results-viewer#what-each-report-stores)
+- [Maintenance](Results-viewer#maintenance)
+- [First reports: the National Parks Network](Results-viewer#first-reports-the-national-parks-network)
 
 </details>
 
@@ -673,6 +622,85 @@
   - [Recovery after a disturbance](Assistant#recovery-after-a-disturbance)
   - [Repeat an analysis](Assistant#repeat-an-analysis)
 - [Limits](Assistant#limits)
+
+</details>
+
+<details><summary><a href="Earth-Engine-app">Earth Engine app</a></summary>
+
+- [The panel](Earth-Engine-app#the-panel)
+  - [Swipe and frames](Earth-Engine-app#swipe-and-frames)
+  - [True colour](Earth-Engine-app#true-colour)
+  - [The colours of the maps](Earth-Engine-app#the-colours-of-the-maps)
+- [Earth Engine data by its ID](Earth-Engine-app#earth-engine-data-by-its-id)
+  - [Searching the Earth Engine data catalog](Earth-Engine-app#searching-the-earth-engine-data-catalog)
+  - [GEE Community Catalog](Earth-Engine-app#gee-community-catalog)
+- [Parameters of the analysis](Earth-Engine-app#parameters-of-the-analysis)
+- [Limits](Earth-Engine-app#limits)
+- [For administrators](Earth-Engine-app#for-administrators)
+
+</details>
+
+<details><summary><a href="Field-app">Field app</a></summary>
+
+- [Install](Field-app#install)
+  - [Android (8.0 or later)](Field-app#android-80-or-later)
+  - [iPhone](Field-app#iphone)
+  - [Update](Field-app#update)
+- [Earth Engine account](Field-app#earth-engine-account)
+- [Use in the field](Field-app#use-in-the-field)
+- [Pixel grid](Field-app#pixel-grid)
+  - [How it is computed](Field-app#how-it-is-computed)
+- [Ask (assistant)](Field-app#ask-assistant)
+- [Cite](Field-app#cite)
+- [Suggest a change or report an error](Field-app#suggest-a-change-or-report-an-error)
+- [For developers](Field-app#for-developers)
+
+</details>
+
+<details><summary><a href="QGIS-plugin">QGIS plugin</a></summary>
+
+- [Installation](QGIS-plugin#installation)
+- [The panel](QGIS-plugin#the-panel)
+- [Tutorial: the NDVI of Sierra Nevada National Park](QGIS-plugin#tutorial-the-ndvi-of-sierra-nevada-national-park)
+  - [1. Connect](QGIS-plugin#1-connect)
+  - [2. Choose the region](QGIS-plugin#2-choose-the-region)
+  - [3. Choose the variable and the period](QGIS-plugin#3-choose-the-variable-and-the-period)
+  - [4. Add the map](QGIS-plugin#4-add-the-map)
+  - [5. Compute the time series](QGIS-plugin#5-compute-the-time-series)
+  - [6. Trends](QGIS-plugin#6-trends)
+  - [7. Compare two periods](QGIS-plugin#7-compare-two-periods)
+  - [8. Export to Google Drive](QGIS-plugin#8-export-to-google-drive)
+  - [9. Burn severity of a fire](QGIS-plugin#9-burn-severity-of-a-fire)
+  - [10. Area by class](QGIS-plugin#10-area-by-class)
+  - [11. Gradients: elevation bands and profiles](QGIS-plugin#11-gradients-elevation-bands-and-profiles)
+  - [12. Animation (timelapse)](QGIS-plugin#12-animation-timelapse)
+- [Parameters of an analysis](QGIS-plugin#parameters-of-an-analysis)
+- [Earth Engine data by its ID](QGIS-plugin#earth-engine-data-by-its-id)
+  - [Searching the Earth Engine data catalog](QGIS-plugin#searching-the-earth-engine-data-catalog)
+  - [GEE Community Catalog](QGIS-plugin#gee-community-catalog)
+- [Tips](QGIS-plugin#tips)
+
+</details>
+
+<details><summary><a href="R-package">R package</a></summary>
+
+- [Installation](R-package#installation)
+- [1. Connect](R-package#1-connect)
+- [2. Variables and regions](R-package#2-variables-and-regions)
+- [3. Time series](R-package#3-time-series)
+  - [How many images a period has](R-package#how-many-images-a-period-has)
+- [4. Maps](R-package#4-maps)
+  - [Animation (timelapse)](R-package#animation-timelapse)
+  - [Area by class](R-package#area-by-class)
+  - [Gradients: elevation bands and profiles](R-package#gradients-elevation-bands-and-profiles)
+- [5. Trends](R-package#5-trends)
+- [6. Compare two periods](R-package#6-compare-two-periods)
+- [7. Burn severity](R-package#7-burn-severity)
+  - [Recovery after a disturbance](R-package#recovery-after-a-disturbance)
+- [8. Exports and recipes](R-package#8-exports-and-recipes)
+- [9. Other Earth Engine data, by its ID](R-package#9-other-earth-engine-data-by-its-id)
+- [10. Parameters of an analysis](R-package#10-parameters-of-an-analysis)
+- [Functions](R-package#functions)
 
 </details>
 
@@ -733,59 +761,31 @@
 
 </details>
 
-<details><summary><a href="R-package">R package</a></summary>
+<details><summary><a href="MCP-server">MCP: Claude and other assistants</a></summary>
 
-- [Installation](R-package#installation)
-- [1. Connect](R-package#1-connect)
-- [2. Variables and regions](R-package#2-variables-and-regions)
-- [3. Time series](R-package#3-time-series)
-  - [How many images a period has](R-package#how-many-images-a-period-has)
-- [4. Maps](R-package#4-maps)
-  - [Animation (timelapse)](R-package#animation-timelapse)
-  - [Area by class](R-package#area-by-class)
-  - [Gradients: elevation bands and profiles](R-package#gradients-elevation-bands-and-profiles)
-- [5. Trends](R-package#5-trends)
-- [6. Compare two periods](R-package#6-compare-two-periods)
-- [7. Burn severity](R-package#7-burn-severity)
-  - [Recovery after a disturbance](R-package#recovery-after-a-disturbance)
-- [8. Exports and recipes](R-package#8-exports-and-recipes)
-- [9. Other Earth Engine data, by its ID](R-package#9-other-earth-engine-data-by-its-id)
-- [10. Parameters of an analysis](R-package#10-parameters-of-an-analysis)
-- [Functions](R-package#functions)
-
-</details>
-
-<details><summary><a href="Results-viewer">Results viewer</a></summary>
-
-- [What visitors see](Results-viewer#what-visitors-see)
-- [Publishing a report](Results-viewer#publishing-a-report)
-  - [1. Compute the results](Results-viewer#1-compute-the-results)
-  - [2. Describe the report](Results-viewer#2-describe-the-report)
-  - [Two languages](Results-viewer#two-languages)
-  - [3. Publish to the site folder](Results-viewer#3-publish-to-the-site-folder)
-  - [4. Publish it on the internet](Results-viewer#4-publish-it-on-the-internet)
-  - [From the assistant (MCP)](Results-viewer#from-the-assistant-mcp)
-  - [From Python](Results-viewer#from-python)
-- [What each report stores](Results-viewer#what-each-report-stores)
-- [Maintenance](Results-viewer#maintenance)
-- [First reports: the National Parks Network](Results-viewer#first-reports-the-national-parks-network)
-
-</details>
-
-<details><summary><a href="Field-app">Field app</a></summary>
-
-- [Install](Field-app#install)
-  - [Android (8.0 or later)](Field-app#android-80-or-later)
-  - [iPhone](Field-app#iphone)
-  - [Update](Field-app#update)
-- [Earth Engine account](Field-app#earth-engine-account)
-- [Use in the field](Field-app#use-in-the-field)
-- [Pixel grid](Field-app#pixel-grid)
-  - [How it is computed](Field-app#how-it-is-computed)
-- [Ask (assistant)](Field-app#ask-assistant)
-- [Cite](Field-app#cite)
-- [Suggest a change or report an error](Field-app#suggest-a-change-or-report-an-error)
-- [For developers](Field-app#for-developers)
+- [Installation](MCP-server#installation)
+  - [Claude Desktop](MCP-server#claude-desktop)
+  - [Claude Code](MCP-server#claude-code)
+  - [Other clients](MCP-server#other-clients)
+  - [Environment variables](MCP-server#environment-variables)
+  - [Always the latest version](MCP-server#always-the-latest-version)
+- [Step-by-step installation (without knowing how to program)](MCP-server#step-by-step-installation-without-knowing-how-to-program)
+  - [What you are going to install](MCP-server#what-you-are-going-to-install)
+  - [Step 1. Earth Engine account and project](MCP-server#step-1-earth-engine-account-and-project)
+  - [Step 2. Claude Desktop](MCP-server#step-2-claude-desktop)
+  - [Step 3. Python (Miniforge)](MCP-server#step-3-python-miniforge)
+  - [Step 4. MonitorEO](MCP-server#step-4-monitoreo)
+  - [Step 5. Connect with your Google account and check](MCP-server#step-5-connect-with-your-google-account-and-check)
+  - [Step 6. Add MonitorEO to Claude Desktop](MCP-server#step-6-add-monitoreo-to-claude-desktop)
+  - [Step 7. The first question](MCP-server#step-7-the-first-question)
+  - [If something fails](MCP-server#if-something-fails)
+  - [Updating and uninstalling](MCP-server#updating-and-uninstalling)
+- [Examples](MCP-server#examples)
+- [Other Earth Engine data](MCP-server#other-earth-engine-data)
+- [The colours of the maps](MCP-server#the-colours-of-the-maps)
+- [Recipes of the case studies (skills)](MCP-server#recipes-of-the-case-studies-skills)
+- [Tips](MCP-server#tips)
+- [Tools](MCP-server#tools)
 
 </details>
 
