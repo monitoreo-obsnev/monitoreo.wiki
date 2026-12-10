@@ -12,7 +12,7 @@ Morgan Tassone, Howard E Epstein, Amanda H Armstrong et al. (2026). *Drivers of 
 
 El estudio cartografió Tipos Funcionales de Ecosistemas árticos con métricas estacionales del NDVI de MODIS en la península de Yamal (2001-2018) y usó su número en ventanas pequeñas como índice de diversidad funcional. La heterogeneidad del paisaje (elevación, hidrología, sustrato) y la continentalidad explican su patrón espacial, y el calentamiento estival, el deshielo más temprano y la mayor humedad su aumento en cerca de un tercio de la península.
 
-**Con MonitorEO**: NDVI (Modis), TMEAN (ERA5-Land), ELEVATION (Copernicus); tendencias, mapa de la tendencia, mapa, serie temporal; periodo 2001-01-01 / 2018-12-31; región a drawn polygon over the Yamal Peninsula (big region: MODIS, annual step). Pregúntale al asistente: *"Tendencia anual del NDVI máximo de MODIS en la península de Yamal (polígono dibujado) entre 2001 y 2018"*
+**Con MonitorEO**: NDVI (Modis), TMEAN (ERA5-Land), ELEVATION (Copernicus); tendencias, mapa de la tendencia, mapa, serie temporal; periodo 2001-01-01 / 2018-12-31; región un polígono dibujado sobre la península de Yamal (región grande: MODIS, paso anual). Pregúntale al asistente: *"Tendencia anual del NDVI máximo de MODIS en la península de Yamal (polígono dibujado) entre 2001 y 2018"*
 
 ### ¿Los Tipos Funcionales de Ecosistemas derivados del EVI de satélite explican las diferencias en el intercambio neto de CO2 medido en torres de flujo?
 
@@ -60,7 +60,7 @@ Bruno Marcos, João Gonçalves, Domingo Alcaraz-Segura et al. (2023). *Assessing
 
 Con series de MODIS de 2000 a 2018, el estudio siguió las trayectorias posteriores al fuego de cuatro dimensiones del funcionamiento de los ecosistemas tras los incendios de 2005 en el noroeste de la península ibérica. La producción primaria cayó bruscamente pero se recuperó en unos dos años, el contenido de agua se recuperó más despacio, los cambios de albedo a veces duraron años y los efectos sobre el calor sensible se disiparon en torno a un año.
 
-**Con MonitorEO**: EVI (Modis), NDWI (Modis), ALBEDO (Modis), LST (Modis); serie temporal, comparación de periodos, mapa de la comparación; periodo 2000-02-24 / 2018-12-31; región a drawn polygon over an area burned in 2005. Pregúntale al asistente: *"Serie mensual del EVI, el NDWI, el albedo y la LST de MODIS entre 2000 y 2018 en un polígono dibujado sobre un área quemada en 2005 en el norte de Portugal"*
+**Con MonitorEO**: EVI (Modis), NDWI (Modis), ALBEDO (Modis), LST (Modis); serie temporal, comparación de periodos, mapa de la comparación; periodo 2000-02-24 / 2018-12-31; región un polígono dibujado sobre un área quemada en 2005. Pregúntale al asistente: *"Serie mensual del EVI, el NDWI, el albedo y la LST de MODIS entre 2000 y 2018 en un polígono dibujado sobre un área quemada en 2005 en el norte de Portugal"*
 
 ### ¿Cómo influyen el sensor (MODIS o Landsat) y la escala en los tipos funcionales de ecosistemas y su diversidad?
 
@@ -76,7 +76,7 @@ Adrián Regos, João Gonçalves, Salvador Arenas‐Castro et al. (2022). *Mainst
 
 Esta revisión defiende que los atributos del funcionamiento de los ecosistemas obtenidos por satélite (productividad, estacionalidad y fenología de los índices de vegetación, temperatura de superficie, albedo, evapotranspiración) mejoran los modelos de nicho ecológico al recoger la dinámica del hábitat y perturbaciones como incendios, sequías o plagas. Destaca las plataformas en la nube como Google Earth Engine para calcularlos a gran escala.
 
-**Con MonitorEO**: EVI (Modis), LST (Modis), ALBEDO (Modis), ET (Modis); descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2020-12-31; región the study area of the species (a protected area, an administrative unit or a drawn polygon). Pregúntale al asistente: *"Descarga en rejillas alineadas para un modelo de distribución de especies la media, el percentil 5 y el percentil 95 del EVI de MODIS, la LST media, el albedo y la ET de 2001 a 2020 en un polígono dibujado"*
+**Con MonitorEO**: EVI (Modis), LST (Modis), ALBEDO (Modis), ET (Modis); descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2020-12-31; región el área de estudio de la especie (un área protegida, una unidad administrativa o un polígono dibujado). Pregúntale al asistente: *"Descarga en rejillas alineadas para un modelo de distribución de especies la media, el percentil 5 y el percentil 95 del EVI de MODIS, la LST media, el albedo y la ET de 2001 a 2020 en un polígono dibujado"*
 
 ### ¿Cómo afecta un incendio a la productividad, el agua de la vegetación, el albedo y el calor sensible de los ecosistemas en los dos años siguientes?
 
@@ -84,7 +84,7 @@ Bruno Marcos, João Gonçalves, Domingo Alcaraz-Segura et al. (2021). *A framewo
 
 Los autores proponen un marco para medir la severidad de un incendio en cuatro dimensiones del funcionamiento de los ecosistemas con anomalías interanuales de atributos funcionales de satélite (MODIS, 2000-2018) en el noroeste ibérico. Los bosques aleatorios separaron muy bien las zonas quemadas de las no quemadas, y los efectos fueron mayores en la productividad y el calor sensible, con respuestas bruscas y retardadas.
 
-**Con MonitorEO**: EVI (Modis), NDWI (Modis), ALBEDO (Modis), LST (Modis); comparación de periodos, mapa de la comparación, severidad del incendio; periodo 2000-02-24 / 2018-12-31; región a drawn polygon over a burned area. Pregúntale al asistente: *"Compara el EVI de MODIS del año siguiente al incendio con la media de los tres años anteriores en un polígono dibujado sobre un área quemada del norte de Portugal"*
+**Con MonitorEO**: EVI (Modis), NDWI (Modis), ALBEDO (Modis), LST (Modis); comparación de periodos, mapa de la comparación, severidad del incendio; periodo 2000-02-24 / 2018-12-31; región un polígono dibujado sobre un área quemada. Pregúntale al asistente: *"Compara el EVI de MODIS del año siguiente al incendio con la media de los tres años anteriores en un polígono dibujado sobre un área quemada del norte de Portugal"*
 
 ### ¿Pueden los tipos funcionales de ecosistemas derivados de satélite ayudar a elegir prioridades geográficas de conservación?
 
@@ -108,7 +108,7 @@ Javier Martínez-López, Bastian Bertzky, Simon Willcock et al. (2021). *Remote 
 
 Esta revisión trata los métodos de teledetección para caracterizar los hábitats y ecosistemas de los espacios protegidos terrestres a escala global, subrayando la necesidad de combinar atributos estructurales y funcionales y un conjunto amplio de variables. Discute ejemplos de escala local a global y da recomendaciones para un seguimiento sistemático y a largo plazo.
 
-**Con MonitorEO**: NDVI (Modis), LST (Modis), ET (Modis), ELEVATION (Copernicus); estadísticas de un mapa, tendencias, descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2020-12-31; región `{"find_protected_areas": "<name of the protected area>"}`. Pregúntale al asistente: *"Tendencia anual del NDVI de MODIS entre 2001 y 2020 en el espacio protegido [nombre]"*
+**Con MonitorEO**: NDVI (Modis), LST (Modis), ET (Modis), ELEVATION (Copernicus); estadísticas de un mapa, tendencias, descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2020-12-31; región `{"find_protected_areas": "<nombre del espacio protegido>"}`. Pregúntale al asistente: *"Tendencia anual del NDVI de MODIS entre 2001 y 2020 en el espacio protegido [nombre]"*
 
 ### ¿Cómo obtener atributos funcionales fiables de series de índices de vegetación de Landsat y Sentinel-2 con muchos huecos por nubes e incendios?
 
@@ -140,7 +140,7 @@ M. Vallejos, S. Aguiar, G. Baldi et al. (2020). *Social-Ecological Functional Ty
 
 Los autores propusieron tipos funcionales socioecológicos, construidos agrupando los radios censales del Chaco argentino con 17 variables humanas, ecológicas y de interacción procedentes de censos y teledetección. Las variables ecológicas, como la productividad media anual, definieron las clases principales y las humanas las subclases, lo que da una herramienta para la planificación del uso del suelo en un foco de deforestación.
 
-**Con MonitorEO**: EVI (Modis); estadísticas de un mapa, mapa; periodo 2001-01-01 / 2016-12-31; región `{"find_admin_units": "<departments of the Argentine Chaco>", "level": 2, "country": "ARG"}`. Pregúntale al asistente: *"Media anual del EVI de MODIS de 2001 a 2016 en cada departamento de la provincia de Chaco (unidades administrativas de nivel 2)"*
+**Con MonitorEO**: EVI (Modis); estadísticas de un mapa, mapa; periodo 2001-01-01 / 2016-12-31; región `{"find_admin_units": "<departamentos del Chaco argentino>", "level": 2, "country": "ARG"}`. Pregúntale al asistente: *"Media anual del EVI de MODIS de 2001 a 2016 en cada departamento de la provincia de Chaco (unidades administrativas de nivel 2)"*
 
 ### ¿Qué predictores (clima, usos del suelo o funcionamiento de los ecosistemas) hacen más transferibles en el tiempo los modelos de nicho de aves?
 
@@ -148,7 +148,7 @@ Adrián Regos, Laura Gagne, Domingo Alcaraz-Segura et al. (2019). *Effects of sp
 
 Se ajustaron modelos de nicho de 27 especies de aves con clima, usos y cubiertas del suelo y atributos funcionales de los ecosistemas derivados de satélite, solos y combinados, y se evaluaron dentro y fuera del periodo de calibración. Combinar los tres mejoró el rendimiento y la transferibilidad, pero esta siguió siendo baja para la mayoría de especies, por lo que las proyecciones bajo cambio global requieren cautela.
 
-**Con MonitorEO**: EVI (Modis), LST (Modis), PRECIP (TerraClimate), TMAX (TerraClimate); descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2010-12-31; región the study area (an administrative unit or a drawn polygon). Pregúntale al asistente: *"Descarga en rejillas alineadas la media y los percentiles 5 y 95 del EVI de MODIS, la LST media y la precipitación anual de TerraClimate de 2001 a 2010 en un polígono dibujado"*
+**Con MonitorEO**: EVI (Modis), LST (Modis), PRECIP (TerraClimate), TMAX (TerraClimate); descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2010-12-31; región el área de estudio (una unidad administrativa o un polígono dibujado). Pregúntale al asistente: *"Descarga en rejillas alineadas la media y los percentiles 5 y 95 del EVI de MODIS, la LST media y la precipitación anual de TerraClimate de 2001 a 2010 en un polígono dibujado"*
 
 ### ¿Qué indicadores de satélite detectan mejor en el espacio y en el tiempo las perturbaciones por incendios forestales?
 
@@ -156,7 +156,7 @@ Bruno Marcos, João Gonçalves, Domingo Alcaraz-Segura et al. (2019). *Improving
 
 Un marco genérico comparó, ordenó y combinó varios indicadores derivados de MODIS para discriminar las áreas quemadas, aplicando un análisis sencillo de puntos de cambio a sus series temporales en el norte de Portugal sin datos externos de incendios. El consenso de indicadores de distintas regiones del espectro cartografió mejor las perturbaciones y puede completar bases de datos de incendios incompletas.
 
-**Con MonitorEO**: NDVI (Modis), EVI (Modis), LST (Modis), ALBEDO (Modis); serie temporal, mapa de la comparación; periodo 2001-01-01 / 2016-12-31; región a drawn polygon over a burned area in northern Portugal. Pregúntale al asistente: *"Serie mensual del NDVI, la LST y el albedo de MODIS de 2001 a 2016 en un polígono dibujado sobre un área quemada del norte de Portugal"*
+**Con MonitorEO**: NDVI (Modis), EVI (Modis), LST (Modis), ALBEDO (Modis); serie temporal, mapa de la comparación; periodo 2001-01-01 / 2016-12-31; región un polígono dibujado sobre un área quemada del norte de Portugal. Pregúntale al asistente: *"Serie mensual del NDVI, la LST y el albedo de MODIS de 2001 a 2016 en un polígono dibujado sobre un área quemada del norte de Portugal"*
 
 ### ¿Predicen los atributos del funcionamiento de los ecosistemas obtenidos por satélite la abundancia local de una especie rara?
 
@@ -212,7 +212,7 @@ Domingo Alcaraz-Segura, Angela Lomba, Rita Sousa-Silva et al. (2017). *Potential
 
 El estudio usó atributos funcionales de los ecosistemas obtenidos por satélite como predictores en modelos de distribución de varias especies. Funcionaron como variables esenciales de biodiversidad con sentido ecológico, dando alertas tempranas de cambios de distribución y prediciendo fluctuaciones a corto plazo de las condiciones idóneas.
 
-**Con MonitorEO**: EVI (Modis), NDVI (Modis); descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2015-12-31; región the study area of the species. Pregúntale al asistente: *"Descarga en rejillas alineadas, una por año, la media, el mínimo y el máximo del EVI de MODIS de 2001 a 2015 en el área de estudio"*
+**Con MonitorEO**: EVI (Modis), NDVI (Modis); descarga de variables (entradas de un modelo); periodo 2001-01-01 / 2015-12-31; región el área de estudio de la especie. Pregúntale al asistente: *"Descarga en rejillas alineadas, una por año, la media, el mínimo y el máximo del EVI de MODIS de 2001 a 2015 en el área de estudio"*
 
 ### ¿Cómo cambiará la calidad del hábitat del tejón en zonas áridas del sureste de España con el cambio climático si se incluye el funcionamiento de los ecosistemas visto desde satélite?
 
@@ -228,7 +228,7 @@ Javier Martínez-López, Bastian Bertzky, Francisco Bonet-García et al. (2016).
 
 El artículo presenta eHabitat+, un servicio de modelización de hábitats del Observatorio Digital de Espacios Protegidos de la UE, y su componente que segmenta los espacios protegidos en tipos funcionales de hábitat con una segmentación automática optimizada de varias variables ambientales. Permite producir indicadores comparables de los espacios protegidos de todo el mundo, como muestran varios casos.
 
-**Con MonitorEO**: NDVI (Modis), LSWI (Landsat), SLOPE (Copernicus), ELEVATION (Copernicus); descarga de variables (entradas de un modelo); periodo 2015-01-01 / 2020-12-31; región `{"find_protected_areas": "<name of the protected area>"}`. Pregúntale al asistente: *"Descarga para eHabitat+ el NDVI (percentiles 5 y 95), el LSWI, la elevación y la pendiente de un espacio protegido y de sus ecorregiones, en rejillas alineadas"*
+**Con MonitorEO**: NDVI (Modis), LSWI (Landsat), SLOPE (Copernicus), ELEVATION (Copernicus); descarga de variables (entradas de un modelo); periodo 2015-01-01 / 2020-12-31; región `{"find_protected_areas": "<nombre del espacio protegido>"}`. Pregúntale al asistente: *"Descarga para eHabitat+ el NDVI (percentiles 5 y 95), el LSWI, la elevación y la pendiente de un espacio protegido y de sus ecorregiones, en rejillas alineadas"*
 
 ### ¿Cómo seguir con satélite el funcionamiento de los ecosistemas de los Parques Nacionales de España y detectar sus tendencias y anomalías?
 
@@ -260,7 +260,7 @@ Contreras, S., Alcaraz-Segura, D., Scanlon, B. et al. (2013). *Detecting ecosyst
 
 El capítulo detecta ecosistemas dependientes del agua subterránea con el EVI de MODIS: zonas que se mantienen más verdes de lo esperado por su lluvia (una función regional EVI-precipitación) y que conservan su verdor en los periodos secos. Ilustra el método a lo largo de un gradiente de dependencia del agua subterránea en Telteca, en el desierto del Monte (Argentina).
 
-**Con MonitorEO**: EVI (Modis), PRECIP (CHIRPS); mapa, serie temporal; periodo 2001-01-01 / 2012-12-31; región a drawn polygon. Pregúntale al asistente: *"Mapa de la media anual del EVI de MODIS y de la precipitación anual de CHIRPS de 2001 a 2012 en un polígono dibujado del desierto del Monte"*
+**Con MonitorEO**: EVI (Modis), PRECIP (CHIRPS); mapa, serie temporal; periodo 2001-01-01 / 2012-12-31; región un polígono dibujado. Pregúntale al asistente: *"Mapa de la media anual del EVI de MODIS y de la precipitación anual de CHIRPS de 2001 a 2012 en un polígono dibujado del desierto del Monte"*
 
 ### ¿Cómo evaluar con satélite la diversidad funcional y las ganancias de carbono de una red de parques nacionales para orientar su conservación?
 
@@ -268,7 +268,7 @@ Cabello, J., Lourenço, P., Reyes, A. et al. (2013). *Ecosystem services assessm
 
 El capítulo usa índices de vegetación de satélite para evaluar servicios ecosistémicos de una red de parques nacionales, centrándose en la diversidad funcional de los ecosistemas y en las ganancias de carbono como base de las estrategias de conservación. Une la conservación de la biodiversidad con la provisión de servicios para el bienestar humano.
 
-**Con MonitorEO**: EVI (Modis); estadísticas de un mapa, mapa; periodo 2001-01-01 / 2012-12-31; región the Spanish National Parks: a list of their WDPA IDs (find_protected_areas for each; Sierra Nevada is 389011). Pregúntale al asistente: *"Estadísticas de la media anual del EVI de MODIS de 2001 a 2012 en cada Parque Nacional de España"*
+**Con MonitorEO**: EVI (Modis); estadísticas de un mapa, mapa; periodo 2001-01-01 / 2012-12-31; región los Parques Nacionales de España: una lista de sus ID de WDPA (find_protected_areas para cada uno; Sierra Nevada es 389011). Pregúntale al asistente: *"Estadísticas de la media anual del EVI de MODIS de 2001 a 2012 en cada Parque Nacional de España"*
 
 ### ¿Qué factores ambientales y humanos controlan la diversidad funcional de los ecosistemas en Sudamérica templada?
 
@@ -300,7 +300,7 @@ DOMINGO ALCARAZ‐SEGURA, EMILIO CHUVIECO, HOWARD E. EPSTEIN et al. (2010). *Deb
 
 Se calcularon las tendencias del NDVI de bosque boreal quemado recientemente y no quemado del centro de Canadá con la prueba de Mann-Kendall estacional, a partir del conjunto GIMMS de 8 km y de uno de 1 km del Centro Canadiense de Teledetección. Los datos de 1 km mostraron recuperación tras el fuego y reverdecimiento, mientras que GIMMS no detectó la mayoría de las recuperaciones y mostró descensos generalizados, un sesgo con grandes implicaciones para los balances de carbono.
 
-**Con MonitorEO**: NDVI (Landsat), NDVI (Modis); tendencias, mapa de la tendencia; periodo 1985-01-01 / 2024-12-31; región a drawn polygon over the burned or unburned forest. Pregúntale al asistente: *"Tendencia mensual del NDVI de Landsat entre 1985 y 2024 en un polígono dibujado sobre un bosque boreal quemado de Canadá"*
+**Con MonitorEO**: NDVI (Landsat), NDVI (Modis); tendencias, mapa de la tendencia; periodo 1985-01-01 / 2024-12-31; región un polígono dibujado sobre el bosque quemado o sin quemar. Pregúntale al asistente: *"Tendencia mensual del NDVI de Landsat entre 1985 y 2024 en un polígono dibujado sobre un bosque boreal quemado de Canadá"*
 
 ### ¿Coinciden las tendencias del NDVI de la península ibérica entre distintas series derivadas del mismo sensor AVHRR?
 
@@ -316,7 +316,7 @@ Domingo Alcaraz-Segura, Javier Cabello, José Paruelo (2009). *Baseline characte
 
 Se describió la dinámica de referencia del NDVI (1982-1999) de las mayores manchas homogéneas de vegetación natural de la península ibérica con atributos como la media anual, el rango relativo, el máximo, el mínimo y sus meses. Los tipos eurosiberianos fueron más productivos y con máximos estivales, los mediterráneos con mínimos en verano; la precipitación controló la productividad en las zonas mediterráneas y la temperatura en las eurosiberianas.
 
-**Con MonitorEO**: NDVI (Modis), PRECIP (ERA5-Land), TMEAN (ERA5-Land); serie temporal, mapa; periodo 2001-01-01 / 2020-12-31; región a drawn polygon over a homogeneous vegetation patch. Pregúntale al asistente: *"Serie mensual del NDVI de MODIS de 2001 a 2020 en un polígono dibujado sobre un encinar homogéneo, con la precipitación y la temperatura de ERA5-Land"*
+**Con MonitorEO**: NDVI (Modis), PRECIP (ERA5-Land), TMEAN (ERA5-Land); serie temporal, mapa; periodo 2001-01-01 / 2020-12-31; región un polígono dibujado sobre una mancha de vegetación homogénea. Pregúntale al asistente: *"Serie mensual del NDVI de MODIS de 2001 a 2020 en un polígono dibujado sobre un encinar homogéneo, con la precipitación y la temperatura de ERA5-Land"*
 
 ### ¿Cómo ha cambiado el funcionamiento de los ecosistemas de los Parques Nacionales de España y cómo responde a los cambios ambientales?
 
@@ -324,7 +324,7 @@ Domingo Alcaraz-Segura, Javier Cabello, José M. Paruelo et al. (2009). *Use of 
 
 Se describieron los patrones espaciales y temporales del funcionamiento de los ecosistemas de los Parques Nacionales de España entre 1982 y 2006 con el NDVI de GIMMS AVHRR, un estimador lineal de la radiación interceptada por la vegetación. El estudio propone estos descriptores para el seguimiento de una red de parques nacionales.
 
-**Con MonitorEO**: NDVI (Modis), NDVI (Landsat); tendencias, serie temporal; periodo 2001-01-01 / 2024-12-31; región the Spanish National Parks: a list of their WDPA IDs (find_protected_areas for each; Sierra Nevada is 389011). Pregúntale al asistente: *"Tendencia mensual del NDVI de MODIS entre 2001 y 2024 en cada Parque Nacional de España"*
+**Con MonitorEO**: NDVI (Modis), NDVI (Landsat); tendencias, serie temporal; periodo 2001-01-01 / 2024-12-31; región los Parques Nacionales de España: una lista de sus ID de WDPA (find_protected_areas para cada uno; Sierra Nevada es 389011). Pregúntale al asistente: *"Tendencia mensual del NDVI de MODIS entre 2001 y 2024 en cada Parque Nacional de España"*
 
 ### ¿Cómo ha cambiado el verdor de la vegetación de los Parques Nacionales de España y se ven afectados por igual por el reverdecimiento europeo?
 
@@ -332,7 +332,7 @@ Domingo Alcaraz‐Segura, Javier Cabello, José M. Paruelo et al. (2008). *Trend
 
 Se usó el NDVI de GIMMS AVHRR para establecer una referencia de la dinámica de la vegetación de los Parques Nacionales peninsulares de España y analizar sus tendencias entre 1981 y 2003. Las tendencias difirieron entre parques y tipos de vegetación, por lo que el reverdecimiento detectado en Europa no afectó por igual a todos los espacios protegidos.
 
-**Con MonitorEO**: NDVI (Modis), NDVI (Landsat); tendencias, mapa de la tendencia; periodo 2001-01-01 / 2024-12-31; región the Spanish National Parks: a list of their WDPA IDs (find_protected_areas for each; Sierra Nevada is 389011). Pregúntale al asistente: *"Tendencia mensual del NDVI de MODIS entre 2001 y 2024 en cada Parque Nacional peninsular de España"*
+**Con MonitorEO**: NDVI (Modis), NDVI (Landsat); tendencias, mapa de la tendencia; periodo 2001-01-01 / 2024-12-31; región los Parques Nacionales de España: una lista de sus ID de WDPA (find_protected_areas para cada uno; Sierra Nevada es 389011). Pregúntale al asistente: *"Tendencia mensual del NDVI de MODIS entre 2001 y 2024 en cada Parque Nacional peninsular de España"*
 
 ### ¿Qué tipos funcionales de ecosistemas hay en la península ibérica según la dinámica anual del NDVI?
 
@@ -358,7 +358,7 @@ J. Llodrà‐Llabrés, J. C. Pérez‐Girón, T. Postma et al. (2026). *Satellit
 
 Se muestrearon cinco lagunas glaciares de Sierra Nevada en 2020, 2021 y 2023 y unas 100 medidas de clorofila-a se emparejaron con imágenes de Sentinel-2, PlanetScope y WorldView-3. Los modelos con varias bandas (sobre todo verde e infrarrojo cercano) funcionaron tan bien como los de índices espectrales; Sentinel-2 y Planet superaron al WorldView-3, más fino, y Planet siguió siendo fiable cerca de la orilla, donde el efecto de adyacencia es mayor.
 
-**Con MonitorEO**: Chl-a (Sentinel-2), NDCI (Sentinel-2); serie temporal, mapa, estadísticas de un mapa; periodo 2020-06-01 / 2023-10-31; región a drawn polygon over each lake (small lakes: Sentinel-2, 10-20 m pixels). Pregúntale al asistente: *"Serie mensual de la clorofila-a (Chl-a) de Sentinel-2 en la Laguna de la Caldera (polígono dibujado), de junio a octubre de 2020 a 2023, con el filtro de agua automático"*
+**Con MonitorEO**: Chl-a (Sentinel-2), NDCI (Sentinel-2); serie temporal, mapa, estadísticas de un mapa; periodo 2020-06-01 / 2023-10-31; región un polígono dibujado sobre cada laguna (lagunas pequeñas: Sentinel-2, píxeles de 10-20 m). Pregúntale al asistente: *"Serie mensual de la clorofila-a (Chl-a) de Sentinel-2 en la Laguna de la Caldera (polígono dibujado), de junio a octubre de 2020 a 2023, con el filtro de agua automático"*
 
 ### ¿Qué índices, modelos y correcciones atmosféricas funcionan para estimar la clorofila-a en aguas continentales con Sentinel-2?
 
@@ -366,7 +366,7 @@ Joana Llodrà-Llabrés, Javier Martínez-López, Thedmer Postma et al. (2023). *
 
 Esta revisión sintetiza los estudios que estimaron la clorofila-a, indicador del estado trófico, con Sentinel-2 en lagos, embalses y ríos, comparando índices, modelos, correcciones atmosféricas y muestreos de campo. Evalúa qué decisiones influyen más en la exactitud y cuán operativos son los métodos, y propone líneas de avance.
 
-**Con MonitorEO**: NDCI (Sentinel-2), Chl-a (Sentinel-2); serie temporal, mapa; periodo 2018-01-01 / 2024-12-31; región a drawn polygon over a lake or reservoir. Pregúntale al asistente: *"Serie mensual del NDCI de Sentinel-2 entre 2018 y 2024 en el embalse de Cubillas (polígono dibujado), con el filtro de agua automático"*
+**Con MonitorEO**: NDCI (Sentinel-2), Chl-a (Sentinel-2); serie temporal, mapa; periodo 2018-01-01 / 2024-12-31; región un polígono dibujado sobre un lago o embalse. Pregúntale al asistente: *"Serie mensual del NDCI de Sentinel-2 entre 2018 y 2024 en el embalse de Cubillas (polígono dibujado), con el filtro de agua automático"*
 
 ## Incendios
 
@@ -394,7 +394,7 @@ Alcaraz-Segura, D., Berbery, E.H., Müller, O.V. et al. (2013). *Characterizing 
 
 El capítulo defiende que la regulación del clima por los ecosistemas incluye efectos biofísicos (balance de agua y energía) además de los gases de efecto invernadero, y discute el índice de valor de regulación climática, cuya parte biofísica depende de la radiación neta y del flujo de calor latente. Muestra cómo la información de la superficie obtenida por satélite permite caracterizar y seguir este servicio.
 
-**Con MonitorEO**: LE (Modis), ALBEDO (Modis), LST (Modis); serie temporal, tendencias; periodo 2001-01-01 / 2020-12-31; región a drawn polygon or a protected area. Pregúntale al asistente: *"Serie mensual del calor latente (LE), el albedo y la LST de MODIS de 2001 a 2020 en un polígono dibujado"*
+**Con MonitorEO**: LE (Modis), ALBEDO (Modis), LST (Modis); serie temporal, tendencias; periodo 2001-01-01 / 2020-12-31; región un polígono dibujado o un área protegida. Pregúntale al asistente: *"Serie mensual del calor latente (LE), el albedo y la LST de MODIS de 2001 a 2020 en un polígono dibujado"*
 
 ## Atmósfera
 
