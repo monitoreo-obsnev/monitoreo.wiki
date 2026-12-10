@@ -2,12 +2,12 @@
 
 **Empezar**
 
-<details><summary><a href="Home">Inicio</a></summary>
+<details open><summary><a href="Home">Inicio</a></summary>
 
 - [¿Qué herramienta uso?](Home#qué-herramienta-uso)
-- [Qué se puede hacer](Home#qué-se-puede-hacer)
-- [Por dónde empezar](Home#por-dónde-empezar)
-- [Cómo citar](Home#cómo-citar)
+- [¿Qué se puede hacer?](Home#qué-se-puede-hacer)
+- [¿Por dónde empiezo?](Home#por-dónde-empiezo)
+- [¿Cómo se cita?](Home#cómo-se-cita)
 - [Agradecimientos](Home#agradecimientos)
 - [Licencia](Home#licencia)
 
@@ -452,12 +452,12 @@
 
 **Start**
 
-<details><summary><a href="English">Home</a></summary>
+<details open><summary><a href="English">Home</a></summary>
 
 - [Which tool do I use?](English#which-tool-do-i-use)
-- [What you can do](English#what-you-can-do)
-- [Where to start](English#where-to-start)
-- [How to cite](English#how-to-cite)
+- [What can I do?](English#what-can-i-do)
+- [Where do I start?](English#where-do-i-start)
+- [How do I cite it?](English#how-do-i-cite-it)
 - [Acknowledgements](English#acknowledgements)
 - [License](English#license)
 

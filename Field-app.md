@@ -189,7 +189,7 @@ values go to the provider of the model chosen.
 
 ## Cite
 
-The results of the app are cited as those of MonitorEO and Google Earth Engine (see [Home](English#how-to-cite)), with
+The results of the app are cited as those of MonitorEO and Google Earth Engine (see [Home](English#how-do-i-cite-it)), with
 the references and credits of the data of each variable.
 
 ## Suggest a change or report an error

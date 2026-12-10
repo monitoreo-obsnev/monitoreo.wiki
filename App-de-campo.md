@@ -188,7 +188,7 @@ valores van al proveedor del modelo elegido.
 
 ## Citar
 
-Los resultados de la app se citan como los de MonitorEO y Google Earth Engine (ver [Inicio](Home#cómo-citar)), con las
+Los resultados de la app se citan como los de MonitorEO y Google Earth Engine (ver [Inicio](Home#cómo-se-cita)), con las
 referencias y créditos de los datos de cada variable.
 
 ## Sugerir un cambio o informar de un error

@@ -32,7 +32,7 @@ with no server of our own and at no cost for non-commercial use.
 
 **What's new.** What each version brings is in the [changelog](https://github.com/monitoreo-obsnev/monitoreo#changelog), at the end of the README.
 
-## What you can do
+## What can I do?
 
 On a protected area, an ecoregion, a biome (whole, or its part in another region, e.g. a country), a rectangle, a point
 or your own layers, with the satellite variables of the
@@ -58,7 +58,7 @@ averaged on each pixel), from the Earth Engine data catalog or
 from the **GEE Community Catalog**, whose datasets every tool lists by theme
 ([Earth Engine data by its ID](Concepts#earth-engine-data-by-its-id)).
 
-## Where to start
+## Where do I start?
 
 1. To try it without installing anything: the [Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
 2. Install the tool you are going to use: the manual of each one begins with its installation. The
@@ -80,7 +80,7 @@ The code is in the [repository](https://github.com/monitoreo-obsnev/monitoreo) (
 published: [Development](Development)); questions and bugs go to its
 [issues](https://github.com/monitoreo-obsnev/monitoreo/issues).
 
-## How to cite
+## How do I cite it?
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23814894.svg)](https://doi.org/10.5281/zenodo.23814894)
 

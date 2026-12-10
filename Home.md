@@ -32,7 +32,7 @@ servidor propio ni coste para el uso no comercial.
 
 **Novedades.** Lo que trae cada versión está en el [registro de cambios](https://github.com/monitoreo-obsnev/monitoreo#changelog) (en inglés), al final del README.
 
-## Qué se puede hacer
+## ¿Qué se puede hacer?
 
 Sobre un área protegida, una ecorregión, un bioma (entero o su parte en otra región, p. ej. un país), un rectángulo, un
 punto o tus propias capas, con las variables de satélite
@@ -57,7 +57,7 @@ banda, o varias sumadas o promediadas en cada píxel), del
 catálogo de datos de Earth Engine o del **catálogo de la comunidad de GEE**, cuyos conjuntos de datos listan por temas
 todas las herramientas ([Datos de Earth Engine por su ID](Conceptos#datos-de-earth-engine-por-su-id)).
 
-## Por dónde empezar
+## ¿Por dónde empiezo?
 
 1. Para probar sin instalar nada: la [app de Earth Engine](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo).
 2. Instala la herramienta que vayas a usar: el manual de cada una empieza por su instalación. El plugin de
@@ -76,7 +76,7 @@ El código está en el [repositorio](https://github.com/monitoreo-obsnev/monitor
 prueba y se publica: [Desarrollo](Desarrollo)); las dudas y errores, en sus
 [issues](https://github.com/monitoreo-obsnev/monitoreo/issues).
 
-## Cómo citar
+## ¿Cómo se cita?
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23814894.svg)](https://doi.org/10.5281/zenodo.23814894)
 

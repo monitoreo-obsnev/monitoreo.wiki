@@ -55,6 +55,8 @@ SIDEBAR = {
     ],
 }
 
+OPEN = ("Home", "English")  # pages whose sections show without opening them
+
 HEAD = "**[Inicio](Home)** · **[English](English)**"
 MIDDLE = "**[English](English)**"
 FOOT = ("[Código / Code](https://github.com/monitoreo-obsnev/monitoreo) ·\n"
@@ -106,7 +108,8 @@ def page_block(page, title):
     secs = sections(page)
     if not secs:
         return f"- [{title}]({page})"
-    lines = [f'<details><summary><a href="{page}">{title}</a></summary>', ""]
+    opened = " open" if page in OPEN else ""
+    lines = [f'<details{opened}><summary><a href="{page}">{title}</a></summary>', ""]
     for level, text, anchor in secs:
         indent = "  " if level == 3 else ""
         lines.append(f"{indent}- [{text}]({page}#{anchor})")
