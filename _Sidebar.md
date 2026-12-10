@@ -2,6 +2,17 @@
 
 **Empezar**
 
+<details><summary><a href="Home">Inicio</a></summary>
+
+- [¿Qué herramienta uso?](Home#qué-herramienta-uso)
+- [Qué se puede hacer](Home#qué-se-puede-hacer)
+- [Por dónde empezar](Home#por-dónde-empezar)
+- [Cómo citar](Home#cómo-citar)
+- [Agradecimientos](Home#agradecimientos)
+- [Licencia](Home#licencia)
+
+</details>
+
 <details><summary><a href="Cuenta-de-Earth-Engine">Cuenta de Earth Engine</a></summary>
 
 - [1. Antes de empezar](Cuenta-de-Earth-Engine#1-antes-de-empezar)
@@ -440,6 +451,17 @@
 **[English](English)**
 
 **Start**
+
+<details><summary><a href="English">Home</a></summary>
+
+- [Which tool do I use?](English#which-tool-do-i-use)
+- [What you can do](English#what-you-can-do)
+- [Where to start](English#where-to-start)
+- [How to cite](English#how-to-cite)
+- [Acknowledgements](English#acknowledgements)
+- [License](English#license)
+
+</details>
 
 <details><summary><a href="Earth-Engine-account">Earth Engine account</a></summary>
 
