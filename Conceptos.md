@@ -14,15 +14,15 @@ agrupan por **temas**: primero el tema y después sus variables y sus análisis 
 
 | Tema | Variables |
 |---|---|
-| Vegetación (Vegetation) | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP, TCB, TCG, TCW, CANOPY_HEIGHT, TREE_COVER |
-| Agua (Water) | NDWI, LSWI, MSI, Chl-a, NDCI |
-| Nieve (Snow) | NDSI, SCF, SCD, SMOD |
-| Incendios (Fire) | NBR, RBR, RdNBR, BURNDATE y la severidad de un incendio |
-| Energía y temperatura (Energy and temperature) | LST, LST_NIGHT, ALBEDO, ET, LE |
-| Atmósfera (Atmosphere) | ARSL, CF |
-| Clima (Climate) | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, PDSI, SPEI1, SPEI3, SPEI6, SPEI12, BIO01 a BIO19 |
-| Relieve (Terrain) | ELEVATION, SLOPE, ASPECT, TWI |
-| Ecosistemas (Ecosystems) | ECOREGION, BIOME (capas categóricas, de clases) |
+| Vegetación (Vegetation) | [NDVI](#ndvi-índice-de-vegetación-de-diferencia-normalizada), [EVI](#evi-índice-de-vegetación-mejorado), [LAI](#lai-índice-de-área-foliar), [CLre](#clre-y-clreb7-índice-de-clorofila-del-borde-rojo), [CLreB7](#clre-y-clreb7-índice-de-clorofila-del-borde-rojo), [WAVI](#wavi-índice-de-vegetación-ajustado-al-agua), [MSAVI2](#msavi2-índice-de-vegetación-ajustado-al-suelo-modificado), [GPP](#gpp-y-npp-producción-primaria-bruta-y-neta), [NPP](#gpp-y-npp-producción-primaria-bruta-y-neta), [TCB](#tcb-tcg-y-tcw-tasseled-cap-de-landsat), [TCG](#tcb-tcg-y-tcw-tasseled-cap-de-landsat), [TCW](#tcb-tcg-y-tcw-tasseled-cap-de-landsat), [CANOPY_HEIGHT](#canopy_height-y-tree_cover-altura-del-dosel-y-cobertura-arbórea), [TREE_COVER](#canopy_height-y-tree_cover-altura-del-dosel-y-cobertura-arbórea) |
+| Agua (Water) | [NDWI](#ndwi-índice-de-agua-de-diferencia-normalizada), [LSWI](#lswi-índice-de-agua-superficial-terrestre), [MSI](#msi-índice-de-estrés-hídrico), [Chl-a](#chl-a-clorofila-a-en-el-agua), [NDCI](#ndci-índice-de-clorofila-de-diferencia-normalizada) |
+| Nieve (Snow) | [NDSI](#ndsi-índice-de-nieve-de-diferencia-normalizada), [SCF](#scf-frecuencia-de-nieve), [SCD](#scd-días-de-nieve), [SMOD](#smod-día-de-deshielo) |
+| Incendios (Fire) | [NBR](#nbr-y-rbr-incendios), [RBR](#nbr-y-rbr-incendios), [RdNBR](#rdnbr-dnbr-relativo-incendios), [BURNDATE](#burndate-fecha-de-quema) y la severidad de un incendio |
+| Energía y temperatura (Energy and temperature) | [LST](#lst-temperatura-de-la-superficie), [LST_NIGHT](#lst-temperatura-de-la-superficie), [ALBEDO](#albedo), [ET](#et-y-le-evapotranspiración-y-calor-latente), [LE](#et-y-le-evapotranspiración-y-calor-latente) |
+| Atmósfera (Atmosphere) | [ARSL](#arsl-profundidad-óptica-de-aerosoles), [CF](#cf-frecuencia-de-nubes) |
+| Clima (Climate) | [PRECIP](#clima-precipitación-temperatura-y-balance-de-agua), [TMEAN](#clima-precipitación-temperatura-y-balance-de-agua), [TMIN](#clima-precipitación-temperatura-y-balance-de-agua), [TMAX](#clima-precipitación-temperatura-y-balance-de-agua), [PET](#clima-precipitación-temperatura-y-balance-de-agua), [AET](#clima-precipitación-temperatura-y-balance-de-agua), [CWD](#clima-precipitación-temperatura-y-balance-de-agua), [SOILM](#clima-precipitación-temperatura-y-balance-de-agua), [VPD](#clima-precipitación-temperatura-y-balance-de-agua), [PDSI](#pdsi-y-spei-índices-de-sequía), [SPEI1](#pdsi-y-spei-índices-de-sequía), [SPEI3](#pdsi-y-spei-índices-de-sequía), [SPEI6](#pdsi-y-spei-índices-de-sequía), [SPEI12](#pdsi-y-spei-índices-de-sequía), [BIO01](#bio01-a-bio19-variables-bioclimáticas-de-worldclim) a [BIO19](#bio01-a-bio19-variables-bioclimáticas-de-worldclim) |
+| Relieve (Terrain) | [ELEVATION](#elevation-y-slope-elevación-y-pendiente), [SLOPE](#elevation-y-slope-elevación-y-pendiente), [ASPECT](#aspect-orientación), [TWI](#twi-índice-topográfico-de-humedad) |
+| Ecosistemas (Ecosystems) | [ECOREGION](#ecoregion-y-biome-ecorregiones-y-biomas), [BIOME](#ecoregion-y-biome-ecorregiones-y-biomas) (capas categóricas, de clases) |
 
 En Python, la línea de órdenes, R y el servidor MCP, `list_variables` da el tema de cada variable y filtra por él
 (`theme='climate'`, `--theme climate`, `mo_variables(theme = "climate")`).
@@ -35,51 +35,51 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 
 | Variable | Qué mide | Sensores (píxel) | Unidad |
 |---|---|---|---|
-| `NDVI` | Índice de vegetación de diferencia normalizada | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 y Aqua MYD13Q1 (250 m) | – |
-| `EVI` | Índice de vegetación mejorado | Sentinel-2, Landsat, MODIS MOD13Q1 y MYD13Q1 | – |
-| `LAI` | Índice de área foliar | MODIS MCD15A3H (500 m) | – |
-| `CLre` | Índice de clorofila del borde rojo (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
-| `CLreB7` | Índice de clorofila del borde rojo con B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
-| `WAVI` | Índice de vegetación ajustado al agua | Sentinel-2 (10 m) | – |
-| `MSAVI2` | Índice de vegetación ajustado al suelo modificado | Sentinel-2 (10 m), Landsat | – |
-| `TCB`, `TCG`, `TCW` | Brillo, verdor y humedad del Tasseled Cap | Landsat | – |
-| `GPP`, `NPP` | Producción primaria bruta y neta, anual | MODIS Terra MOD17A3HGF y Aqua MYD17A3HGF (500 m) | kg C/m²/año |
-| `Chl-a` | Concentración de clorofila (agua) | Sentinel-2 (20 m), MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
-| `NDCI` | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 (20 m) | – |
-| `NDWI` | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023), MOD09A1 y MYD09A1 (500 m, 8 días) | – |
-| `LSWI` | Índice de agua superficial terrestre | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 y MYD09A1 (500 m, 8 días) | – |
-| `MSI` | Índice de estrés hídrico (SWIR1 / NIR) | Sentinel-2 (20 m), Landsat | – |
-| `NDSI` | Índice de nieve de diferencia normalizada | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
-| `SCF` | Frecuencia de nieve | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 y MYD10A1 (500 m) | % |
-| `SCD` | Días de nieve | Landsat, Sentinel-2, MODIS MOD10A1 y MYD10A1 | días |
-| `SMOD` | Día de deshielo | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | día del año |
-| `ET` | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
-| `LE` | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
-| `LST` | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
-| `LST_NIGHT` | Temperatura de la superficie de noche | MODIS MOD11A1 y MYD11A1 (1 km), ECOSTRESS (70 m) | ºC |
-| `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
-| `ARSL` | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
-| `NBR` | Índice normalizado de quema (incendios) | Sentinel-2 (20 m), Landsat | – |
-| `RBR` | Relativized Burn Ratio: severidad de un incendio, continua (compara dos periodos) | Sentinel-2 (20 m), Landsat | – |
-| `RdNBR` | dNBR relativo: severidad de un incendio, con sus clases (compara dos periodos) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA y Aqua MYD09GA (500 m) | – |
-| `BURNDATE` | Fecha de quema: el día del año en que ardió cada píxel | MODIS MCD64A1 (500 m, desde 2000), ESA FireCCI51 (250 m, 2001-2020) | día del año |
-| `ELEVATION` | Elevación | Copernicus DEM GLO-30 (30 m) | m |
-| `SLOPE` | Pendiente | Copernicus DEM GLO-30 | grados |
-| `ASPECT` | Orientación: hacia dónde mira cada ladera | Copernicus DEM GLO-30 | grados desde el norte |
-| `TWI` | Índice topográfico de humedad | MERIT Hydro (90 m) | – |
-| `CANOPY_HEIGHT` | Altura del dosel (2020) | ETH Global Canopy Height (10 m) | m |
-| `TREE_COVER` | Cobertura arbórea (2000) | Hansen Global Forest Change v1.13 (30 m) | % |
-| `CF` | Frecuencia de nubes | MODIS Terra MOD09GA y Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
-| `PRECIP` | Precipitación | ERA5-Land (11 km) y TerraClimate (4,6 km), mensual; CHIRPS (5,5 km), diaria | mm/mes, mm/día |
-| `TMEAN`, `TMIN`, `TMAX` | Temperatura del aire media, mínima y máxima | ERA5-Land; `TMIN` y `TMAX`, también TerraClimate | °C |
-| `PET`, `AET`, `CWD` | Evapotranspiración de referencia y real, déficit hídrico climático | TerraClimate | mm/mes |
-| `SOILM` | Humedad del suelo | TerraClimate | mm |
-| `VPD` | Déficit de presión de vapor | TerraClimate | kPa |
-| `PDSI` | Índice de severidad de sequía de Palmer | TerraClimate, mensual | – |
-| `SPEI1`, `SPEI3`, `SPEI6`, `SPEI12` | Índice estandarizado de precipitación-evapotranspiración de 1, 3, 6 y 12 meses | SPEIbase v2.11 (0,5°, mensual, 1901-2024) | – |
-| `BIO01` a `BIO19` | Variables bioclimáticas (clima de 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
-| `ECOREGION` | Ecorregión de cada píxel (su código, `ECO_ID`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
-| `BIOME` | Bioma de cada píxel (su código, `BIOME_NUM`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
+| [`NDVI`](#ndvi-índice-de-vegetación-de-diferencia-normalizada) | Índice de vegetación de diferencia normalizada | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 y Aqua MYD13Q1 (250 m) | – |
+| [`EVI`](#evi-índice-de-vegetación-mejorado) | Índice de vegetación mejorado | Sentinel-2, Landsat, MODIS MOD13Q1 y MYD13Q1 | – |
+| [`LAI`](#lai-índice-de-área-foliar) | Índice de área foliar | MODIS MCD15A3H (500 m) | – |
+| [`CLre`](#clre-y-clreb7-índice-de-clorofila-del-borde-rojo) | Índice de clorofila del borde rojo (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
+| [`CLreB7`](#clre-y-clreb7-índice-de-clorofila-del-borde-rojo) | Índice de clorofila del borde rojo con B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
+| [`WAVI`](#wavi-índice-de-vegetación-ajustado-al-agua) | Índice de vegetación ajustado al agua | Sentinel-2 (10 m) | – |
+| [`MSAVI2`](#msavi2-índice-de-vegetación-ajustado-al-suelo-modificado) | Índice de vegetación ajustado al suelo modificado | Sentinel-2 (10 m), Landsat | – |
+| [`TCB`](#tcb-tcg-y-tcw-tasseled-cap-de-landsat), [`TCG`](#tcb-tcg-y-tcw-tasseled-cap-de-landsat), [`TCW`](#tcb-tcg-y-tcw-tasseled-cap-de-landsat) | Brillo, verdor y humedad del Tasseled Cap | Landsat | – |
+| [`GPP`](#gpp-y-npp-producción-primaria-bruta-y-neta), [`NPP`](#gpp-y-npp-producción-primaria-bruta-y-neta) | Producción primaria bruta y neta, anual | MODIS Terra MOD17A3HGF y Aqua MYD17A3HGF (500 m) | kg C/m²/año |
+| [`Chl-a`](#chl-a-clorofila-a-en-el-agua) | Concentración de clorofila (agua) | Sentinel-2 (20 m), MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
+| [`NDCI`](#ndci-índice-de-clorofila-de-diferencia-normalizada) | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 (20 m) | – |
+| [`NDWI`](#ndwi-índice-de-agua-de-diferencia-normalizada) | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023), MOD09A1 y MYD09A1 (500 m, 8 días) | – |
+| [`LSWI`](#lswi-índice-de-agua-superficial-terrestre) | Índice de agua superficial terrestre | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 y MYD09A1 (500 m, 8 días) | – |
+| [`MSI`](#msi-índice-de-estrés-hídrico) | Índice de estrés hídrico (SWIR1 / NIR) | Sentinel-2 (20 m), Landsat | – |
+| [`NDSI`](#ndsi-índice-de-nieve-de-diferencia-normalizada) | Índice de nieve de diferencia normalizada | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
+| [`SCF`](#scf-frecuencia-de-nieve) | Frecuencia de nieve | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 y MYD10A1 (500 m) | % |
+| [`SCD`](#scd-días-de-nieve) | Días de nieve | Landsat, Sentinel-2, MODIS MOD10A1 y MYD10A1 | días |
+| [`SMOD`](#smod-día-de-deshielo) | Día de deshielo | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | día del año |
+| [`ET`](#et-y-le-evapotranspiración-y-calor-latente) | Evapotranspiración | MODIS MOD16A2GF y MOD16A2 (500 m) | kg/m²/8 días |
+| [`LE`](#et-y-le-evapotranspiración-y-calor-latente) | Calor latente | MODIS MOD16A2GF y MOD16A2 | J/m²/día |
+| [`LST`](#lst-temperatura-de-la-superficie) | Temperatura de la superficie | Landsat, MODIS MOD11A1 y MYD11A1 (1 km) | ºC |
+| [`LST_NIGHT`](#lst-temperatura-de-la-superficie) | Temperatura de la superficie de noche | MODIS MOD11A1 y MYD11A1 (1 km), ECOSTRESS (70 m) | ºC |
+| [`ALBEDO`](#albedo) | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
+| [`ARSL`](#arsl-profundidad-óptica-de-aerosoles) | Profundidad óptica de aerosoles | MODIS MCD19A2 (1 km) | – |
+| [`NBR`](#nbr-y-rbr-incendios) | Índice normalizado de quema (incendios) | Sentinel-2 (20 m), Landsat | – |
+| [`RBR`](#nbr-y-rbr-incendios) | Relativized Burn Ratio: severidad de un incendio, continua (compara dos periodos) | Sentinel-2 (20 m), Landsat | – |
+| [`RdNBR`](#rdnbr-dnbr-relativo-incendios) | dNBR relativo: severidad de un incendio, con sus clases (compara dos periodos) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA y Aqua MYD09GA (500 m) | – |
+| [`BURNDATE`](#burndate-fecha-de-quema) | Fecha de quema: el día del año en que ardió cada píxel | MODIS MCD64A1 (500 m, desde 2000), ESA FireCCI51 (250 m, 2001-2020) | día del año |
+| [`ELEVATION`](#elevation-y-slope-elevación-y-pendiente) | Elevación | Copernicus DEM GLO-30 (30 m) | m |
+| [`SLOPE`](#elevation-y-slope-elevación-y-pendiente) | Pendiente | Copernicus DEM GLO-30 | grados |
+| [`ASPECT`](#aspect-orientación) | Orientación: hacia dónde mira cada ladera | Copernicus DEM GLO-30 | grados desde el norte |
+| [`TWI`](#twi-índice-topográfico-de-humedad) | Índice topográfico de humedad | MERIT Hydro (90 m) | – |
+| [`CANOPY_HEIGHT`](#canopy_height-y-tree_cover-altura-del-dosel-y-cobertura-arbórea) | Altura del dosel (2020) | ETH Global Canopy Height (10 m) | m |
+| [`TREE_COVER`](#canopy_height-y-tree_cover-altura-del-dosel-y-cobertura-arbórea) | Cobertura arbórea (2000) | Hansen Global Forest Change v1.13 (30 m) | % |
+| [`CF`](#cf-frecuencia-de-nubes) | Frecuencia de nubes | MODIS Terra MOD09GA y Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
+| [`PRECIP`](#clima-precipitación-temperatura-y-balance-de-agua) | Precipitación | ERA5-Land (11 km) y TerraClimate (4,6 km), mensual; CHIRPS (5,5 km), diaria | mm/mes, mm/día |
+| [`TMEAN`](#clima-precipitación-temperatura-y-balance-de-agua), [`TMIN`](#clima-precipitación-temperatura-y-balance-de-agua), [`TMAX`](#clima-precipitación-temperatura-y-balance-de-agua) | Temperatura del aire media, mínima y máxima | ERA5-Land; `TMIN` y `TMAX`, también TerraClimate | °C |
+| [`PET`](#clima-precipitación-temperatura-y-balance-de-agua), [`AET`](#clima-precipitación-temperatura-y-balance-de-agua), [`CWD`](#clima-precipitación-temperatura-y-balance-de-agua) | Evapotranspiración de referencia y real, déficit hídrico climático | TerraClimate | mm/mes |
+| [`SOILM`](#clima-precipitación-temperatura-y-balance-de-agua) | Humedad del suelo | TerraClimate | mm |
+| [`VPD`](#clima-precipitación-temperatura-y-balance-de-agua) | Déficit de presión de vapor | TerraClimate | kPa |
+| [`PDSI`](#pdsi-y-spei-índices-de-sequía) | Índice de severidad de sequía de Palmer | TerraClimate, mensual | – |
+| [`SPEI1`](#pdsi-y-spei-índices-de-sequía), [`SPEI3`](#pdsi-y-spei-índices-de-sequía), [`SPEI6`](#pdsi-y-spei-índices-de-sequía), [`SPEI12`](#pdsi-y-spei-índices-de-sequía) | Índice estandarizado de precipitación-evapotranspiración de 1, 3, 6 y 12 meses | SPEIbase v2.11 (0,5°, mensual, 1901-2024) | – |
+| [`BIO01`](#bio01-a-bio19-variables-bioclimáticas-de-worldclim) a [`BIO19`](#bio01-a-bio19-variables-bioclimáticas-de-worldclim) | Variables bioclimáticas (clima de 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
+| [`ECOREGION`](#ecoregion-y-biome-ecorregiones-y-biomas) | Ecorregión de cada píxel (su código, `ECO_ID`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
+| [`BIOME`](#ecoregion-y-biome-ecorregiones-y-biomas) | Bioma de cada píxel (su código, `BIOME_NUM`) | RESOLVE Ecoregions 2017 (1 km) | clase, sin unidad |
 
 Los sensores se escriben `Sentinel-2`, `Landsat` (Landsat 5, 7 hasta mayo de 2003, 8 y 9 juntos) y `Modis`; la elevación, la
 pendiente y la orientación, `Copernicus`, y el índice topográfico de humedad, `MERIT Hydro` (capas fijas, sin fechas); el clima,
