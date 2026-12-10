@@ -107,11 +107,11 @@ every tool gives with it: see [References of the results](Concepts#references-of
 
 ## Acknowledgements
 
-*MonitorEO is an output of the EVEREST Project (PID2023-151939OB-I00), funded by MICIU/AEI 10.13039/501100011033, and
+MonitorEO is an output of the EVEREST Project (PID2023-151939OB-I00), funded by MICIU/AEI 10.13039/501100011033, and
 co-funded by ERDF – European Union, as well as of the NevadEO Project (C-EXP-074-UGR23), co-funded by the ERDF
 2014-2020 Program and the Regional Ministry of Economy, Knowledge, Enterprise, and Universities of the Regional
 Government of Andalusia. It is also an output of the PRESINMED Project (Preserving the singularity of Mediterranean
-high-mountain biodiversity hotspots: a NBS approach, PCI 2025-163175) of the Biodiversa+ NBS 2023 call.*
+high-mountain biodiversity hotspots: a NBS approach, PCI 2025-163175) of the Biodiversa+ NBS 2023 call.
 
 The logos of the funding bodies are at the foot of each page.
 
