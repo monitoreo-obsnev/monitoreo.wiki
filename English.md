@@ -15,15 +15,15 @@ models** (MCP), with step-by-step examples.
 
 | I want to... | Tool | Manual |
 |---|---|---|
-| See maps, time series and trends in the browser, without installing anything or having an Earth Engine account | [Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) | [Earth Engine app](Earth-Engine-app) |
-| Make maps, time series and trends without programming, next to my own layers | QGIS plugin | [QGIS plugin](QGIS-plugin) |
-| Ask in natural language ("has the NDVI of Doñana changed in summer?") | MCP server, with Claude or another model | [MCP server](MCP-server) |
+| Publish results so anyone can see them, without an account | Results viewer (administrators) | [Results viewer](Results-viewer) |
 | Ask for computations in natural language without Claude, with an open model on my computer, and gather them in a PDF report, without interpretation | AI assistant (uses the MCP server) | [Assistant](Assistant) |
+| See maps, time series and trends in the browser, without installing anything or having an Earth Engine account | [Earth Engine app](https://ee-ugr-default-project.projects.earthengine.app/view/monitoreo) | [Earth Engine app](Earth-Engine-app) |
+| Compute the variables at points during field work, with the GPS, and see the results without coverage | Field app MonitorEO Campo (Android and iPhone) | [Field app](Field-app) |
+| Make maps, time series and trends without programming, next to my own layers | QGIS plugin | [QGIS plugin](QGIS-plugin) |
+| Work in R with `sf`, `terra`, `ggplot2` or `rgee` | R package | [R package](R-package) |
 | Automate analyses in scripts or notebooks | Python package | [Python package](Python-package) |
 | Run computations from the terminal | Command line (comes with the Python package) | [Command line](Command-line) |
-| Work in R with `sf`, `terra`, `ggplot2` or `rgee` | R package | [R package](R-package) |
-| Publish results so anyone can see them, without an account | Results viewer (administrators) | [Results viewer](Results-viewer) |
-| Compute the variables at points during field work, with the GPS, and see the results without coverage | Field app MonitorEO Campo (Android and iPhone) | [Field app](Field-app) |
+| Ask in natural language ("has the NDVI of Doñana changed in summer?") | MCP server, with Claude or another model | [MCP server](MCP-server) |
 
 They all use **the same functions** of the Python package `monitoreo` (the Earth Engine app is its translation to
 JavaScript): the same computation gives the same result in all of them. Everything is computed in
