@@ -36,30 +36,14 @@ aparecer el cursor parpadeando, sin texto nuevo) antes de pegar la siguiente.
 
 **Opcional.** Sin este paso, MonitorEO calcula con su cuenta compartida: puedes saltártelo y, en los pasos 5 y 6,
 seguir lo que se indica para la cuenta compartida. Hazlo para calcular con tu cuota o exportar a Google Drive. La
-cuenta compartida es de un proyecto de uso no comercial, así que vale para los mismos usos que se describen en el
-punto 2: para la gestión operativa de una administración, el trabajo por encargo o el de una empresa, usa tu propio
-proyecto comercial.
+cuenta compartida es de un proyecto de uso no comercial: para la gestión operativa de una administración, el trabajo
+por encargo o el de una empresa, usa tu propio proyecto comercial.
 
-1. Entra con tu cuenta de Google en https://console.cloud.google.com/earth-engine. Para uso personal vale una de
-   Gmail; si trabajas en una administración pública, Google exige la cuenta institucional de Google de tu organismo.
-2. Crea un proyecto (**Create a Cloud project**) y regístralo para uso **no comercial** (*noncommercial*,
-   *Unpaid usage*) si es para investigación, docencia, una ONG o uso personal sin ánimo de lucro. Hay que contestar
-   unas preguntas sobre el uso; no hace falta tarjeta de crédito. Detalles en
-   https://developers.google.com/earth-engine/guides/access.
-
-   > **Administraciones públicas y empresas.** Según las
-   > [condiciones de Google](https://earthengine.google.com/noncommercial/), las empresas necesitan en general un
-   > proyecto comercial (*Paid usage*), y una administración solo puede usar Earth Engine gratis para investigación
-   > académica (artículos, tesis, informes), salvo las de países menos desarrollados y los gobiernos indígenas. La
-   > gestión operativa (seguimiento continuado, herramientas o productos para la gestión) y las pruebas internas
-   > necesitan un proyecto comercial, y el uso no comercial tampoco cubre el trabajo por encargo o remunerado para
-   > administraciones o empresas. Google revisa cada caso.
-3. **Apunta el identificador del proyecto** (*Project ID*), por ejemplo `mi-proyecto-ee`: va en minúsculas y con
+1. Crea tu cuenta y tu proyecto con la guía [Cuenta de Earth Engine](Cuenta-de-Earth-Engine) (unos 10–15 minutos),
+   que dice también qué usos son no comerciales y gratuitos. Si ya usas el editor de código de Earth Engine, ya tienes
+   un proyecto: es el que aparece arriba a la derecha.
+2. **Apunta el identificador del proyecto** (*Project ID*), por ejemplo `mi-proyecto-ee`: va en minúsculas y con
    guiones, y puede ser distinto del nombre que le pusiste. Lo necesitarás en los pasos 5 y 6.
-
-Si ya usas el editor de código de Earth Engine, ya tienes un proyecto: es el que aparece arriba a la derecha.
-Para crear tu cuenta y tu proyecto paso a paso, con los problemas más frecuentes, sigue la guía
-[Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
 
 ## Paso 2. Claude Desktop
 

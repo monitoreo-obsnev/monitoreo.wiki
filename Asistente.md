@@ -35,7 +35,7 @@ pensado:
   **Settings** (la configuración), con **tu cuenta de Google y tu proyecto** de Google Cloud (cuentan en su cuota), igual que en
   QGIS, Python o el MCP. Ojo: según las condiciones de Google, la gestión operativa de una administración necesita un
   proyecto comercial de Earth Engine, no uno de uso no comercial como el de la cuenta compartida (ver
-  [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
+  [Cuenta de Earth Engine](Cuenta-de-Earth-Engine#uso-no-comercial-y-uso-comercial)).
 - **El modelo de lenguaje**, por defecto el de MonitorEO: **Claude Sonnet 5.5**, de Anthropic, a través del servidor
   de MonitorEO (no hace falta cuenta ni clave). Solo recibe el texto de la conversación, que va a Anthropic, que no lo
   usa para entrenar sus modelos ([sus condiciones](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)).
@@ -61,7 +61,7 @@ la conversación. El asistente no muestra los EECU gastados: su cuenta no era la
 El instalador lo hace todo, sin permisos de administrador ni saber usar una terminal.
 
 1. **Cuenta y proyecto de Earth Engine**, solo si quieres calcular con los tuyos: ver
-   [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine). Sin ellos, el asistente usa la cuenta
+   [Cuenta de Earth Engine](Cuenta-de-Earth-Engine). Sin ellos, el asistente usa la cuenta
    compartida de MonitorEO.
 2. **Abre el instalador**:
    - **macOS**: elige cómo instalarlo, con una orden en el Terminal o con el archivo `.command`. Los dos instalan

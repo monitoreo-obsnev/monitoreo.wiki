@@ -1123,7 +1123,7 @@ What changes from the variables of the catalog:
 - **Private assets** (e.g. `projects/my-project/assets/my_map`) are read with the account that computes. The shared
   account of MonitorEO and the Earth Engine app read **public data only**: the Earth Engine data catalog, the GEE
   Community Catalog and the assets that their owner shares with anyone. Compute yours with your Earth Engine account and
-  your project ([Getting started](Getting-started#1-earth-engine-account-and-project)).
+  your project ([Earth Engine account](Earth-Engine-account)).
 
 ### Several bands: their sum or their mean
 
@@ -2683,7 +2683,7 @@ Where to find them:
 Without a project of your own, everything is computed with the shared account of MonitorEO (in Python, with
 `mo.init(shared=True)`; [terms of use](#terms-of-use-of-the-shared-account)), whose quota all its users share; with your project, with your Earth Engine account and the quota of that project (non-commercial use is free,
 with a monthly computing quota per Google Cloud project). Exports to Google Drive need your account
-([Getting started](Getting-started#1-earth-engine-account-and-project)). Earth Engine caches what has already been
+([Earth Engine account](Earth-Engine-account)). Earth Engine caches what has already been
 computed: repeating a computation is much faster.
 
 ### EECUs and research EECUs
@@ -2699,7 +2699,7 @@ the Earth Engine app: if the project reaches that reserve, the shared account st
 next month. When you have spent your research EECUs, the shared account does not compute for you until the next month
 (it gives you no access, and the error says so; the computation that was running may continue for up to an hour):
 switch to your own Earth Engine account and project
-([Getting started](Getting-started#1-earth-engine-account-and-project)). The user is each installation of
+([Earth Engine account](Earth-Engine-account)). The user is each installation of
 MonitorEO on a computer: the first time it uses the shared account it creates a random identifier
 (`~/.config/monitoreo/user_id`, with no data of yours), which labels its computations in Earth Engine. QGIS, the
 assistant, R, Python, the command line and the MCP server of the same computer share it.

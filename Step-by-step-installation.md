@@ -36,29 +36,14 @@ again, with no new text) before pasting the next one.
 
 **Optional.** Without this step, MonitorEO computes with its shared account: you can skip it and, in steps 5 and 6,
 follow what is indicated for the shared account. Do it to compute with your own quota or to export to Google Drive. The
-shared account belongs to a non-commercial project, so it is good for the same uses described in point 2: for the
-operational management of a public administration, commissioned work or the work of a company, use your own commercial
-project.
+shared account belongs to a non-commercial project: for the operational management of a public administration,
+commissioned work or the work of a company, use your own commercial project.
 
-1. Sign in with your Google account at https://console.cloud.google.com/earth-engine. For personal use a Gmail account
-   is fine; if you work in a public administration, Google requires the institutional Google account of your body.
-2. Create a project (**Create a Cloud project**) and register it for **non-commercial** use (*noncommercial*,
-   *Unpaid usage*) if it is for research, teaching, an NGO or personal non-profit use. You have to answer a few
-   questions about the use; no credit card is needed. Details at
-   https://developers.google.com/earth-engine/guides/access.
-
-   > **Public administrations and companies.** According to
-   > [Google's terms](https://earthengine.google.com/noncommercial/), companies generally need a commercial project
-   > (*Paid usage*), and an administration can use Earth Engine for free only for academic research (papers, theses,
-   > reports), except those of less developed countries and indigenous governments. Operational management (ongoing
-   > monitoring, tools or products for management) and internal testing need a commercial project, and non-commercial
-   > use does not cover commissioned or paid work for administrations or companies either. Google reviews each case.
-3. **Write down the project ID** (*Project ID*), for example `my-ee-project`: it is in lower case and with hyphens, and
+1. Create your account and your project with the guide [Earth Engine account](Earth-Engine-account) (some 10–15
+   minutes), which also says which uses are non-commercial and free. If you already use the Earth Engine code editor,
+   you already have a project: it is the one shown at the top right.
+2. **Write down the project ID** (*Project ID*), for example `my-ee-project`: it is in lower case and with hyphens, and
    it can be different from the name you gave it. You will need it in steps 5 and 6.
-
-If you already use the Earth Engine code editor, you already have a project: it is the one shown at the top right.
-To create your account and your project step by step, with the most frequent problems, follow the guide
-[Earth Engine account](Earth-Engine-account).
 
 ## Step 2. Claude Desktop
 

@@ -11,8 +11,8 @@ project registered in Earth Engine**.
 > **Do you need it to use MonitorEO?** No: without an account of your own, MonitorEO computes with its shared account,
 > and the [Earth Engine app](Earth-Engine-app) is used in the browser without an account. With yours, the computations
 > count against the quota of your project, you can export to Google Drive and you keep computing when you have spent
-> your research EECUs of the shared account ([Getting started](Getting-started#1-earth-engine-account-and-project)).
-> You also need it to write your own Earth Engine scripts.
+> your research EECUs of the shared account ([Concepts](Concepts#eecus-and-research-eecus)). You also need it to write
+> your own Earth Engine scripts, and for any use that is not non-commercial (see below).
 
 ## 1. Before you start
 
@@ -32,10 +32,18 @@ When you register, Google asks what use you will make of it:
 | **Non-commercial** | Teaching, learning and research (bachelor's and master's theses, PhD theses, papers…), NGOs, personal non-profit use | Free |
 | **Commercial** | Paid work for companies, consulting, selling products and services | Paid |
 
-This guide registers a **non-commercial** project, that of research and teaching. A public administration can use
-Earth Engine for free only for academic research: operational management, internal testing and commissioned work need
-a commercial project ([Google's terms](https://earthengine.google.com/noncommercial/); more in
-[Getting started](Getting-started#1-earth-engine-account-and-project)).
+This guide registers a **non-commercial** project, that of research and teaching. According to
+[Google's terms](https://earthengine.google.com/noncommercial/):
+
+- **Companies** generally need a commercial project (*Paid usage*).
+- **A public administration** can use Earth Engine for free only for academic research (papers, theses, reports),
+  except those of less developed countries and indigenous governments: operational management (ongoing monitoring,
+  tools or products for management) and internal testing need a commercial project.
+- **Commissioned or paid work** for administrations or companies is not non-commercial use either.
+
+Google reviews each case. **The shared account of MonitorEO** belongs to a non-commercial project, so it is good for the
+same uses: for the operational management of a public administration, commissioned work or the work of a company, use
+your own commercial project.
 
 ### Two concepts you will see
 
@@ -56,7 +64,8 @@ different, look for the equivalent option.
    (*Noncommercial*) and, as the type of project, the academic or research one (for example, **Academia & Research**).
 3. **Create your Google Cloud project.** Choose **Create a new Google Cloud Project** and type a project ID: 6 to 30
    characters, only lower-case letters, digits and hyphens, starting with a letter (for example, `ee-namesurname`).
-   Accept the terms of service and continue.
+   Accept the terms of service and continue. (You can also create it first in the Google Cloud console,
+   https://console.cloud.google.com/earth-engine, with **Create a Cloud project**, and choose it here.)
 
    > **Write down the ID of your project**: you will need it in the code (`ee.Initialize(project='…')`) and in
    > MonitorEO.
@@ -107,7 +116,7 @@ The credentials are saved once per computer and work for every tool
 - **QGIS**: click **Authenticate…**, which opens the browser to sign in, and choose your project in the menu of
   **Projects…** (or type the ID in **Project**) ([QGIS plugin](QGIS-plugin)).
 - **AI assistant**: in the settings, **Use my Google account** and choose your project in the list **Your
-  project** (or **Another project… (write it)** and type the ID) ([Assistant](Assistant)).
+  project (optional)** (or **Another project… (write it)** and type the ID) ([Assistant](Assistant)).
 - **Python and R**: `mo.init('your-project-id')` or `mo_init("your-project-id")`, after `earthengine authenticate`;
   `mo.own_projects()` and `mo_projects()` list your projects ([Python package](Python-package), [R package](R-package)).
 - **Command line and MCP**: `--project your-project-id` or the environment variable `EE_PROJECT`; `monitoreo projects`

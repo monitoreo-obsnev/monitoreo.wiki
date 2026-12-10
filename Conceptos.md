@@ -1135,7 +1135,7 @@ Qué cambia respecto a las variables del catálogo:
 - **Los *assets* privados** (p. ej. `projects/mi-proyecto/assets/mi_mapa`) se leen con la cuenta que calcula. La cuenta
   compartida de MonitorEO y la app de Earth Engine leen **solo datos públicos**: el catálogo de datos de Earth Engine,
   el catálogo de la comunidad de GEE y los *assets* que su dueño comparte con cualquiera. Los tuyos, calcúlalos con tu
-  cuenta de Earth Engine y tu proyecto ([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
+  cuenta de Earth Engine y tu proyecto ([Cuenta de Earth Engine](Cuenta-de-Earth-Engine)).
 
 ### Varias bandas: su suma o su media
 
@@ -2726,7 +2726,7 @@ Dónde están:
 Sin proyecto propio, todo se calcula con la cuenta compartida de MonitorEO (en Python, con `mo.init(shared=True)`;
 [condiciones de uso](#condiciones-de-uso-de-la-cuenta-compartida)), cuya cuota comparten todos sus usuarios; con tu proyecto, con tu cuenta de Earth Engine y la cuota de ese proyecto (el uso no comercial es gratuito,
 con una cuota mensual de cómputo por proyecto de Google Cloud). Las exportaciones a Google Drive necesitan tu cuenta
-([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)). Earth Engine guarda en caché lo ya calculado:
+([Cuenta de Earth Engine](Cuenta-de-Earth-Engine)). Earth Engine guarda en caché lo ya calculado:
 repetir un cálculo es mucho más rápido.
 
 ### EECU y research EECUs
@@ -2742,7 +2742,7 @@ Contributor) y guarda 100 para la app de Earth Engine: si el proyecto llega a es
 calcular para todos hasta el mes siguiente. Cuando gastas tus research EECUs, la cuenta compartida no calcula para ti
 hasta el mes siguiente (no te da acceso, y el error lo dice; el cálculo que estaba en marcha puede seguir hasta una
 hora): pasa a tu propia cuenta de Earth Engine y tu proyecto
-([Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)). El usuario es cada instalación de
+([Cuenta de Earth Engine](Cuenta-de-Earth-Engine)). El usuario es cada instalación de
 MonitorEO en un ordenador: la primera vez que usa la cuenta compartida crea un identificador al azar
 (`~/.config/monitoreo/user_id`, sin ningún dato tuyo), con el que se etiquetan sus cálculos en Earth Engine. QGIS, el
 asistente, R, Python, la línea de comandos y el MCP de un mismo ordenador lo comparten.

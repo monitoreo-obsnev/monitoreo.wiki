@@ -16,31 +16,17 @@ MonitorEO calcula todo en Google Earth Engine, con una de estas dos cuentas:
   ni iniciar sesión. Calcula con el proyecto de Google Cloud de MonitorEO mapas, series, tendencias, comparaciones,
   incendios y GeoTIFF que se descargan a tu ordenador. No exporta a Google Drive, y cada usuario tiene 25 EECU-h de
   cálculo al mes, sus **research EECUs**, solo para investigación ([Conceptos](Conceptos#eecu-y-research-eecus)):
-  cuando los gastes, o si la cuenta no responde un rato, usa la tuya. Es un proyecto de
-  uso no comercial, así que vale para los mismos usos que se describen abajo: para la gestión operativa de una
-  administración, el trabajo por encargo o el de una empresa, usa tu propio proyecto comercial.
-- **Tu cuenta y tu proyecto**: los cálculos cuentan en la cuota de tu proyecto y puedes exportar a Google Drive
-  (mapas de regiones grandes a resolución completa, series largas). Basta con dar tu proyecto en la herramienta.
+  cuando los gastes, o si la cuenta no responde un rato, usa la tuya.
+- **Tu cuenta y tu proyecto**: un proyecto de Google Cloud registrado en Earth Engine, gratuito para uso no comercial.
+  Los cálculos cuentan en la cuota de tu proyecto y puedes exportar a Google Drive (mapas de regiones grandes a
+  resolución completa, series largas). Basta con dar el **identificador del proyecto** (p. ej. `mi-proyecto-ee`, no su
+  nombre visible) en cada herramienta o, una vez para todas, en la variable de entorno `EE_PROJECT`. Si ya usas el
+  editor de código de Earth Engine, ya tienes un proyecto: es el que aparece arriba a la derecha.
 
-Para usar tu cuenta necesitas:
-
-1. Una cuenta de Google. En una administración pública, Google exige la cuenta institucional de Google del organismo.
-2. Un **proyecto de Google Cloud registrado en Earth Engine**. Para uso no comercial (investigación, docencia, ONG,
-   uso personal sin ánimo de lucro) es gratuito, con una cuota mensual de cómputo. Se crea en
-   https://code.earthengine.google.com/register (elige *Unpaid usage* y el tipo de uso) o desde la consola de Google
-   Cloud; los detalles están en https://developers.google.com/earth-engine/guides/access. Según las
-   [condiciones de Google](https://earthengine.google.com/noncommercial/), las empresas necesitan en general un
-   proyecto comercial (*Paid usage*), y una administración solo puede usarlo gratis para investigación académica
-   (artículos, tesis, informes), salvo las de países menos desarrollados y los gobiernos indígenas: la gestión operativa
-   (seguimiento continuado, herramientas o productos para la gestión) y las pruebas internas necesitan un proyecto
-   comercial. El uso no comercial tampoco cubre el trabajo por encargo o remunerado para administraciones o empresas.
-   Google revisa cada caso.
-3. El **identificador del proyecto** (p. ej. `mi-proyecto-ee`, no su nombre visible): se indica en cada herramienta o,
-   una vez para todas, en la variable de entorno `EE_PROJECT`.
-
-Si ya usas el editor de código de Earth Engine, ya tienes un proyecto: es el que aparece arriba a la derecha.
-Para crear tu cuenta y tu proyecto paso a paso, con los problemas más frecuentes, sigue la guía
-[Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
+La cuenta compartida es de un proyecto de uso no comercial: para la gestión operativa de una administración, el trabajo
+por encargo o el de una empresa, usa tu propio proyecto comercial
+([qué usos cubre cada tipo de proyecto](Cuenta-de-Earth-Engine#uso-no-comercial-y-uso-comercial)). Cómo crear tu
+cuenta y tu proyecto, paso a paso y con los problemas más frecuentes: [Cuenta de Earth Engine](Cuenta-de-Earth-Engine).
 
 ## 2. Autenticación
 
@@ -57,11 +43,8 @@ Solo para usar tu cuenta, una vez por ordenador. Las credenciales se guardan en
 
   (o `rgee::ee_Initialize()` si ya usas rgee). Se abre el navegador para iniciar sesión con tu cuenta de Google.
 
-Después, cada herramienta lista los proyectos de Google Cloud de tu cuenta registrados en Earth Engine, para elegir
-uno: la lista **Your project (optional)** del asistente, **Projects…** en QGIS, `monitoreo projects`, `own_projects` en
-el MCP y en Python (`mo.own_projects()`) y `mo_projects()` en R. Google no deja que MonitorEO liste todos tus
-proyectos, así que da los que encuentra: si no está el tuyo, escríbelo
-([Cuenta de Earth Engine](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo)).
+Después, elige tu proyecto en cada herramienta, de la lista de los tuyos que da cada una (si no está, escríbelo):
+[Tu proyecto en MonitorEO](Cuenta-de-Earth-Engine#3-tu-proyecto-en-monitoreo).
 
 ## 3. Instalación
 

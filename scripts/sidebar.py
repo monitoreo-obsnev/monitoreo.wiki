@@ -67,7 +67,8 @@ def plain(text):
     """The text of a heading as GitHub shows it: without links, code and emphasis."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
-    return re.sub(r"[`*_]", "", text).strip()
+    text = re.sub(r"(?<![^\W_])_+|_+(?![^\W_])", "", text)  # _emphasis_, not the _ inside a word (CANOPY_HEIGHT)
+    return re.sub(r"[`*]", "", text).strip()
 
 
 def slug(text):

@@ -17,31 +17,17 @@ MonitorEO computes everything in Google Earth Engine, with one of these two acco
   GeoTIFFs that are downloaded to your computer. It does not export to Google Drive, and each user has 25 EECU-h of
   computation per month, their **research EECUs**, for research only
   ([Concepts](Concepts#eecus-and-research-eecus)): when you have spent them, or if the account does not respond for a
-  while, use your own. It is a non-commercial project, so it is good for the same uses described below: for the
-  operational management of a public administration, commissioned work or the work of a company, use your own
-  commercial project.
-- **Your account and your project**: the computations count against the quota of your project and you can export to
-  Google Drive (maps of large regions at full resolution, long time series). It is enough to give your project in the
-  tool.
+  while, use your own.
+- **Your account and your project**: a Google Cloud project registered in Earth Engine, free for non-commercial use.
+  The computations count against the quota of your project and you can export to Google Drive (maps of large regions
+  at full resolution, long time series). It is enough to give the **project ID** (e.g. `my-ee-project`, not its
+  display name) in each tool or, once for all of them, in the environment variable `EE_PROJECT`. If you already use the
+  Earth Engine code editor, you already have a project: it is the one shown at the top right.
 
-To use your account you need:
-
-1. A Google account. In a public administration, Google requires the institutional Google account of the body.
-2. A **Google Cloud project registered in Earth Engine**. For non-commercial use (research, teaching, NGOs, personal
-   non-profit use) it is free, with a monthly computing quota. It is created at
-   https://code.earthengine.google.com/register (choose *Unpaid usage* and the type of use) or from the Google Cloud
-   console; details at https://developers.google.com/earth-engine/guides/access. According to
-   [Google's terms](https://earthengine.google.com/noncommercial/), companies generally need a commercial project
-   (*Paid usage*), and an administration can use it for free only for academic research (papers, theses, reports),
-   except those of less developed countries and indigenous governments: operational management (ongoing monitoring,
-   tools or products for management) and internal testing need a commercial project. Non-commercial use does not cover
-   commissioned or paid work for administrations or companies either. Google reviews each case.
-3. The **project ID** (e.g. `my-ee-project`, not its display name): you give it in each tool or, once for all of them,
-   in the environment variable `EE_PROJECT`.
-
-If you already use the Earth Engine code editor, you already have a project: it is the one shown at the top right.
-To create your account and your project step by step, with the most frequent problems, follow the guide
-[Earth Engine account](Earth-Engine-account).
+The shared account belongs to a non-commercial project: for the operational management of a public administration,
+commissioned work or the work of a company, use your own commercial project
+([what each type of project covers](Earth-Engine-account#non-commercial-and-commercial-use)). How to create your
+account and your project, step by step and with the most frequent problems: [Earth Engine account](Earth-Engine-account).
 
 ## 2. Authentication
 
@@ -58,11 +44,8 @@ valid for all the tools:
 
   (or `rgee::ee_Initialize()` if you already use rgee). The browser opens to sign in with your Google account.
 
-Then each tool lists the Google Cloud projects of your account registered in Earth Engine, to choose one: the list
-**Your project (optional)** of the assistant, **Projects…** in QGIS, `monitoreo projects`, `own_projects` in the MCP
-server and in Python (`mo.own_projects()`) and `mo_projects()` in R. Google does not let MonitorEO list all your
-projects, so it gives those it finds: if yours is missing, write it
-([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
+Then choose your project in each tool, from the list of yours that each one gives (if it is missing, write it):
+[Your project in MonitorEO](Earth-Engine-account#3-your-project-in-monitoreo).
 
 ## 3. Installation
 

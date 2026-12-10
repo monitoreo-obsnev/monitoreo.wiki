@@ -39,7 +39,7 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   Settings, with **your Google account and your Google Cloud project** (they count against its quota), as in QGIS,
   Python or the MCP. Note: under Google's terms, the operational management of a public administration needs a
   commercial Earth Engine project, not a non-commercial one like that of the shared account (see
-  [Getting started](Getting-started#1-earth-engine-account-and-project)).
+  [Earth Engine account](Earth-Engine-account#non-commercial-and-commercial-use)).
 - **The language model**, by default that of MonitorEO: **Claude Sonnet 5.5**, by Anthropic, through the server of
   MonitorEO (no account or key needed). It only receives the text of the conversation, which goes to Anthropic, which
   does not use it to train its models ([its terms](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)).
@@ -65,7 +65,7 @@ Earth Engine (see [Concepts](Concepts#eecus-and-research-eecus)).
 The installer does everything, with no administrator rights and no need to know how to use a terminal.
 
 1. **Earth Engine account and project**, only if you want to compute with your own: see
-   [Getting started](Getting-started#1-earth-engine-account-and-project). Without them, the assistant uses the
+   [Earth Engine account](Earth-Engine-account). Without them, the assistant uses the
    shared account of MonitorEO.
 2. **Open the installer**:
    - **macOS**: choose how to install it, with a command in the Terminal or with the `.command` file. Both install
