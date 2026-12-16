@@ -38,7 +38,7 @@ with no server of our own and at no cost for non-commercial use.
 2. Install the tool you are going to use (the manual of each one begins with its installation):
    - [AI assistant](Assistant#installation): with its installer.
    - [QGIS plugin](QGIS-plugin#installation): a zip, without Python or a terminal.
-   - [Field app](Field-app#install): on the phone, Android or iPhone.
+   - [Field app](Field-app#install): on the phone, Android or iPhone ([download the APK of the latest release](https://github.com/monitoreo-obsnev/monitoreo/releases/latest)).
    - [R package](R-package#installation) and [Python package](Python-package#installation) (also for the command
      line): in the manual of each one.
    - [MCP server](MCP-server#installation), to use MonitorEO with Claude; if you have never used a terminal, with its

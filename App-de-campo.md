@@ -17,13 +17,17 @@ controles del mapa, los gráficos y las barras del sistema toman sus colores; el
 
 ## Instalar
 
-El APK (Android) y el `.ipa` (iPhone) se adjuntan a cada
-[versión de MonitorEO](https://github.com/monitoreo-obsnev/monitoreo/releases) como `MonitorEO-Campo-<versión>.apk` y
-`MonitorEO-Campo-<versión>.ipa`.
+**[Descargar la última versión](https://github.com/monitoreo-obsnev/monitoreo/releases/latest)** (la página de la última versión de MonitorEO en GitHub).
+
+En esa página, abajo, en **Assets**, toca `MonitorEO-Campo-<versión>.apk` (Android) o `MonitorEO-Campo-<versión>.ipa`
+(iPhone), por ejemplo `MonitorEO-Campo-0.5.5.apk`. El enlace lleva siempre a la última versión; las anteriores están
+en [todas las versiones](https://github.com/monitoreo-obsnev/monitoreo/releases). Los demás archivos de esa página
+(`monitoreo_qgis-…zip`, `asistente-monitoreo-…zip`) son de otras herramientas.
 
 ### Android (8.0 o posterior)
 
-1. Descarga el `.apk` en el teléfono, o cópialo por cable, Drive o Telegram, y ábrelo.
+1. En el teléfono, abre [la última versión](https://github.com/monitoreo-obsnev/monitoreo/releases/latest) y descarga el `.apk` de **Assets**, o descárgalo en el ordenador y
+   cópialo al teléfono por cable, Drive o Telegram. Ábrelo.
 2. Android pedirá permitir **instalar apps desconocidas** para la app desde la que lo abres (el navegador, Archivos…).
 3. Para actualizar, instala el APK nuevo encima: los puntos y los resultados se conservan.
 

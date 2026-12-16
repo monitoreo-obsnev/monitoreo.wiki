@@ -38,7 +38,7 @@ servidor propio ni coste para el uso no comercial.
 2. Instala la herramienta que vayas a usar (el manual de cada una empieza por su instalación):
    - [Asistente de IA](Asistente#instalación): con su instalador.
    - [QGIS](QGIS#instalación): un zip, sin Python ni terminal.
-   - [App de campo](App-de-campo#instalar): en el móvil, Android o iPhone.
+   - [App de campo](App-de-campo#instalar): en el móvil, Android o iPhone ([descargar el APK de la última versión](https://github.com/monitoreo-obsnev/monitoreo/releases/latest)).
    - [R](R#instalación) y [Python](Python#instalación) (también para la línea de comandos): en el manual de cada uno.
    - [MCP](MCP#instalación), para usar MonitorEO con Claude; si nunca has usado una terminal, con su
      [instalación paso a paso](MCP#instalación-paso-a-paso-sin-saber-programar).
