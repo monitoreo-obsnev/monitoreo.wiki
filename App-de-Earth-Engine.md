@@ -354,6 +354,10 @@ leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-u
 - Los colores van también en el JSON: `percentiles`, `vmin` y `vmax` de **Colour range** en el mapa, el color verdadero,
   la comparación, el mapa de tendencias y la animación (`same_colours: false` si **Same colours in every frame** está sin marcar), que
   **Apply parameters** pone en sus casillas ([Los colores de los mapas](#los-colores-de-los-mapas)).
+- La comparación de periodos en anomalías estandarizadas va en el JSON como `z: true` (la casilla **In standardized
+  anomalies (z)**), con `temporal` `period` y sin `interannual`: z toma cada periodo por años y su media
+  ([Conceptos](Conceptos#anomalías-estandarizadas)), así que **Apply parameters** lista como no aplicados un
+  `temporal` o un `interannual` dados con ella.
 
 ## Límites
 
