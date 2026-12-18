@@ -12,7 +12,9 @@ informe para imprimir o guardar en PDF.
 
 **El asistente no interpreta los resultados.** Las cifras, gráficas y mapas van directamente a tu pantalla y al
 informe. Al modelo solo le llega un acuse de recibo ("calculado y mostrado"), sin los valores, así que no puede
-describirlos ni sacar conclusiones. Si se lo pides, responde que la interpretación corresponde a personal técnico. Sí
+describirlos ni sacar conclusiones. Las anomalías estandarizadas y la recuperación tras una perturbación (sus episodios,
+S95, RRT...) son la excepción: se muestran y van al informe como los demás, y al modelo le llegan también sus valores,
+para decir qué episodios o tiempos hay. Si se lo pides, responde que la interpretación corresponde a personal técnico. Sí
 aconseja sobre qué variable, sensor, periodo o herramienta conviene, con la información del catálogo de MonitorEO,
 responde preguntas sobre MonitorEO con este manual (la wiki), lee los documentos que le subas para entender tu
 pregunta (un informe que replicar, una tabla de tus parcelas: ver [Tus documentos](#tus-documentos-informes-y-tablas))
