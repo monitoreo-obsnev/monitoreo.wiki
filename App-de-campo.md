@@ -17,13 +17,17 @@ controles del mapa, los gráficos y las barras del sistema toman sus colores; el
 
 ## Instalar
 
-El APK (Android) y el `.ipa` (iPhone) se adjuntan a cada
-[versión de MonitorEO](https://github.com/monitoreo-obsnev/monitoreo/releases) como `MonitorEO-Campo-<versión>.apk` y
-`MonitorEO-Campo-<versión>.ipa`.
+**[Descargar la última versión](https://github.com/monitoreo-obsnev/monitoreo/releases/latest)** (la página de la última versión de MonitorEO en GitHub).
+
+En esa página, abajo, en **Assets**, toca `MonitorEO-Campo-<versión>.apk` (Android) o `MonitorEO-Campo-<versión>.ipa`
+(iPhone), por ejemplo `MonitorEO-Campo-0.5.5.apk`. El enlace lleva siempre a la última versión; las anteriores están
+en [todas las versiones](https://github.com/monitoreo-obsnev/monitoreo/releases). Los demás archivos de esa página
+(`monitoreo_qgis-…zip`, `asistente-monitoreo-…zip`) son de otras herramientas.
 
 ### Android (8.0 o posterior)
 
-1. Descarga el `.apk` en el teléfono, o cópialo por cable, Drive o Telegram, y ábrelo.
+1. En el teléfono, abre [la última versión](https://github.com/monitoreo-obsnev/monitoreo/releases/latest) y descarga el `.apk` de **Assets**, o descárgalo en el ordenador y
+   cópialo al teléfono por cable, Drive o Telegram. Ábrelo.
 2. Android pedirá permitir **instalar apps desconocidas** para la app desde la que lo abres (el navegador, Archivos…).
 3. Para actualizar, instala el APK nuevo encima: los puntos y los resultados se conservan.
 
@@ -74,7 +78,7 @@ lo comprueba al momento. El aviso dice cómo instalarla:
 
 En **Ajustes → Cuenta de Earth Engine**:
 
-- **Cuenta compartida de MonitorEO** (por defecto): gratis y sin configurar nada, con 25 h EECU al mes por instalación,
+- **Cuenta compartida de MonitorEO** (por defecto): gratis y sin configurar nada, con 100 h EECU al mes por instalación,
   como las demás herramientas sin proyecto (ver [Cuenta de Earth Engine](Cuenta-de-Earth-Engine)).
 - **Mi cuenta de servicio**: copia al teléfono el JSON de una cuenta de servicio registrada en Earth Engine, pulsa
   **Elegir JSON de la cuenta de servicio** y borra después la copia de Descargas. La clave queda solo en el almacenamiento privado de la app (en
@@ -98,16 +102,77 @@ En **Ajustes → Cuenta de Earth Engine**:
     leyenda permite cambiar la opacidad u ocultarla.
 - **Radio**: el píxel del punto o un círculo de 30 a 500 m. Si el píxel de la variable es mayor que el círculo (MODIS,
   clima), se usa el píxel del punto. Cada resultado dice con qué tamaño de píxel se calculó, qué datos usó y, con ?, la
-  sección del manual de su variable.
+  sección del manual de su variable. Debajo van sus avisos (⚠, en inglés, como en las demás herramientas): los días
+  del periodo sin datos, o los valores de una variable de Landsat sin armonizar que vienen de Landsat 5 o 7 y de
+  Landsat 8 o 9 (p. ej. el NDSI a lo largo de 2013: parte de un cambio puede venir del cambio de sensor, ver
+  [Conceptos](Conceptos)). Los resultados guardados antes de la versión 0.5.2 de la app no los tienen.
 - **Opciones de calidad** de MonitorEO: corrección topográfica SCS+C de la reflectancia de Landsat (Sentinel-2 ya viene
   corregido) y nieve también por su NDSI ≥ 0,4.
 - **Mapas sin conexión**: ⤓ en el mapa. Encuadra la zona, elige el detalle máximo y el mapa base (satélite y/o
   topográfico). Antes de descargar dice el tamaño de la zona, las teselas y los MB aproximados. Las zonas descargadas se
-  ven o se borran en **Ajustes → Mapas sin conexión**. Descarga solo lo que vayas a visitar (uso personal).
+  ven o se borran en **Ajustes → Mapas sin conexión**. Descarga solo lo que vayas a visitar (uso personal). Con la
+  zona se puede descargar la [grilla de píxeles](#grilla-de-píxeles) de un sensor.
 - **Puntos**: se importan y exportan en GeoJSON o CSV.
 
 Sin cobertura no hay cálculos nuevos, porque Earth Engine está en la nube. Sí funcionan los puntos, el GPS, los
 resultados y capas guardados y el mapa base de las zonas descargadas.
+
+## Grilla de píxeles
+
+Para muestrear en el centro de los píxeles de un sensor, la app dibuja sobre una zona la grilla real de sus píxeles:
+Sentinel-2 de 10 m (por defecto) o de 20 m, Landsat de 30 m o MODIS de 250, 500 o 1000 m.
+
+- **Descargarla**: ⤓ en el mapa, como un mapa sin conexión. Debajo de los mapas base, marca **Grilla de píxeles** y
+  elige el sensor. La estimación dice cuántos píxeles tendrá; el máximo es 20 000 (acerca el mapa o elige un sensor de
+  píxel más grande). Se puede descargar solo la grilla, sin mapas base, y entonces también sin conexión. Primero se
+  calcula la grilla y después se descargan las teselas; si la grilla falla, las teselas siguen y el mensaje final dice
+  por qué. La grilla se guarda con su zona.
+- **En el mapa**: las celdas con líneas finas y sus centros, del mismo color pero más tenues: amarillo claro sobre el
+  satélite y naranja oscuro sobre el topográfico. Con el mapa lejos solo se ve el contorno punteado de la zona; al
+  acercarlo, las celdas, y después también los centros.
+- **Tocar un píxel** abre el punto nuevo en el centro exacto de ese píxel (no en el punto tocado), con la línea
+  «Centro del píxel de …» y el CRS. Fuera de la grilla, el mapa funciona como siempre.
+- **El recuadro de la grilla**, arriba a la izquierda, tiene la opacidad (se recuerda) y el botón **Quitar**, que la
+  saca del mapa sin borrarla de la zona. Se vuelve a mostrar en **Ajustes → Mapas sin conexión** (botón **Grilla**;
+  **Ver** encuadra la zona con su grilla). Se ve una grilla a la vez, y la app la recuerda al reabrirse.
+
+### Cómo se calcula
+
+Con conexión, en Earth Engine (Gorelick et al., 2017): `Geometry.coveringGrid` del rectángulo de la zona en la
+proyección de una banda de la imagen más reciente del sensor en el centro de la zona (del último año, o de cualquier
+fecha si no hay), es decir, la grilla de los propios datos: B4 o B11 de `COPERNICUS/S2_SR_HARMONIZED`, SR_B4 de
+`LANDSAT/LC08/C02/T1_L2`, sur_refl_b01 de `MODIS/061/MOD09GQ`, sur_refl_b03 de `MODIS/061/MOD09GA` y LST_Day_1km de
+`MODIS/061/MOD11A1`. El resumen dice «de Earth Engine».
+
+Sin conexión, o si Earth Engine no responde, se calcula **en el teléfono** («calculada en el teléfono»), con las mismas
+convenciones que da Earth Engine:
+
+- **Sentinel-2** (L2A): UTM de la zona del centro, con los bordes de los píxeles en múltiplos de 10 o 20 m.
+- **Landsat** (Colección 2, nivel 2): UTM, con los bordes a 15 m de los múltiplos de 30 m; en el hemisferio sur (EPSG:327zz),
+  la y a 25 m, porque el USGS lo grilla en la zona norte con y negativa.
+- **MODIS** (C6.1): proyección sinusoidal sobre la esfera de 6 371 007,181 m (SR-ORG:6974), con la grilla de sus
+  teselas (Wolfe et al., 1998).
+
+La UTM se calcula con las series de Krüger de 6.º orden (Karney, 2011). Antes de calcular, la app comprueba que sus
+proyecciones reproducen valores de Earth Engine a menos de 1 cm, y que la zona está donde esta grilla es correcta: UTM
+entre 80° S y 84° N, fuera de las excepciones de Noruega y Svalbard, sin cruzar el ecuador; MODIS a más de 5° de los
+polos. Si algo falla no hay grilla, y la app dice por qué. Con conexión, la grilla de Earth Engine se compara con la del
+teléfono (tres centros, a menos de 5 cm); si no coinciden, la lista de zonas lo dice. Las dos dan los mismos centros; el
+número de celdas puede diferir en una o dos celdas del borde.
+
+**Cerca del borde de una zona UTM** (a menos de 0,6° para Sentinel-2 o 1,6° para Landsat) la app avisa: algunas
+imágenes de esa zona pueden venir en la zona UTM vecina, con otra grilla (en −6° de longitud, Sentinel-2 tiene teselas
+en las zonas 29 y 30). Si la zona cruza el límite entre dos zonas UTM, se usa la de su centro.
+
+Referencias:
+
+- Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine:
+  Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27.
+  https://doi.org/10.1016/j.rse.2017.06.031
+- Karney, C. F. F. (2011). Transverse Mercator with an accuracy of a few nanometers. *Journal of Geodesy*, 85, 475–485.
+  https://doi.org/10.1007/s00190-011-0445-3
+- Wolfe, R. E., Roy, D. P., & Vermote, E. (1998). MODIS land data storage, gridding, and compositing methodology:
+  Level 2 grid. *IEEE Transactions on Geoscience and Remote Sensing*, 36(4), 1324–1338. https://doi.org/10.1109/36.701082
 
 ## Preguntar (asistente)
 
@@ -121,13 +186,13 @@ En **Ajustes → Asistente (Preguntar)** se elige el modelo: el de MonitorEO (gr
 [asistente](Asistente)) o tu propia clave de Claude, Gemini o GLM. Necesita conexión.
 
 A diferencia del asistente de escritorio, aquí el modelo **recibe los valores agregados** de cada resultado (la media
-del punto, la serie, la tendencia con su p) para poder explicarlos. Todo número sale de un cálculo, una tendencia solo
-es significativa con p < 0,05 y cada respuesta termina con la fuente de los datos. La conversación y esos valores van
-al proveedor del modelo elegido.
+del punto, la serie, la tendencia con su p) y sus avisos, para poder explicarlos. Todo número sale de un cálculo, una
+tendencia solo es significativa con p < 0,05 y cada respuesta termina con la fuente de los datos. La conversación y esos
+valores van al proveedor del modelo elegido.
 
 ## Citar
 
-Los resultados de la app se citan como los de MonitorEO y Google Earth Engine (ver [Inicio](Home#cómo-citar)), con las
+Los resultados de la app se citan como los de MonitorEO y Google Earth Engine (ver [Inicio](Home#cómo-se-cita)), con las
 referencias y créditos de los datos de cada variable.
 
 ## Sugerir un cambio o informar de un error

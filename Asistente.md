@@ -35,7 +35,7 @@ pensado:
   **Settings** (la configuración), con **tu cuenta de Google y tu proyecto** de Google Cloud (cuentan en su cuota), igual que en
   QGIS, Python o el MCP. Ojo: según las condiciones de Google, la gestión operativa de una administración necesita un
   proyecto comercial de Earth Engine, no uno de uso no comercial como el de la cuenta compartida (ver
-  [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)).
+  [Cuenta de Earth Engine](Cuenta-de-Earth-Engine#uso-no-comercial-y-uso-comercial)).
 - **El modelo de lenguaje**, por defecto el de MonitorEO: **Claude Sonnet 5.5**, de Anthropic, a través del servidor
   de MonitorEO (no hace falta cuenta ni clave). Solo recibe el texto de la conversación, que va a Anthropic, que no lo
   usa para entrenar sus modelos ([sus condiciones](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)).
@@ -51,7 +51,7 @@ pensado:
   él. No subas documentos confidenciales si usas el modelo de la nube.
 
 La ventana lo recuerda en su cabecera, con el proyecto y el modelo que usa. Con la cuenta compartida tienes tus
-**research EECUs** de cálculo de Earth Engine (25 EECU-h al mes, solo para investigación); cuando se acaban, hay que
+**research EECUs** de cálculo de Earth Engine (100 EECU-h al mes, solo para investigación); cuando se acaban, hay que
 pasar a tu cuenta (el error lo dice). Cuando Earth Engine pone el proyecto en modo restringido, el asistente lo avisa en
 la conversación. El asistente no muestra los EECU gastados: su cuenta no era la de Earth Engine
 (ver [Conceptos](Conceptos#eecu-y-research-eecus)).
@@ -61,7 +61,7 @@ la conversación. El asistente no muestra los EECU gastados: su cuenta no era la
 El instalador lo hace todo, sin permisos de administrador ni saber usar una terminal.
 
 1. **Cuenta y proyecto de Earth Engine**, solo si quieres calcular con los tuyos: ver
-   [Primeros pasos](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine). Sin ellos, el asistente usa la cuenta
+   [Cuenta de Earth Engine](Cuenta-de-Earth-Engine). Sin ellos, el asistente usa la cuenta
    compartida de MonitorEO.
 2. **Abre el instalador**:
    - **macOS**: elige cómo instalarlo, con una orden en el Terminal o con el archivo `.command`. Los dos instalan
@@ -199,7 +199,7 @@ ficheros.
 
 ### Con el entorno de conda
 
-Si ya tienes el entorno de MonitorEO ([Primeros pasos](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r)), no
+Si ya tienes el entorno de MonitorEO ([Python](Python#instalación)), no
 necesitas el instalador:
 
 ```bash
@@ -227,10 +227,10 @@ En **Settings**, **Language model** tiene cuatro opciones:
 - **The model of MonitorEO, in the cloud** (el modelo de MonitorEO, en la nube), solo él: Claude Sonnet 5.5, a
   través del servidor de MonitorEO. No hay que instalar ni descargar nada, pero necesita conexión. Se eligió en
   noviembre de 2026 comparando varios modelos con preguntas típicas del asistente: acertó en casi todas y es rápido.
-  Cada usuario puede hacerle hasta 400 consultas al día (un mensaje son de 1 a 8 consultas).
+  Cada usuario puede hacerle hasta 1600 consultas al día (un mensaje son de 1 a 8 consultas).
 - **GLM (Z.ai), in the cloud, with a key of its API**: los modelos gratuitos de [Z.ai](https://z.ai) (Zhipu),
   `glm-4.7-flash` (por defecto) y `glm-4.5-flash`, que se eligen en la fila **GLM (Z.ai)**. Funciona sin hacer nada,
-  con la clave de respaldo de MonitorEO, que está en su servidor (cuenta en las 400 consultas al día). Con tu propia
+  con la clave de respaldo de MonitorEO, que está en su servidor (cuenta en las 1600 consultas al día). Con tu propia
   clave, gratuita, tienes tus propios límites: créala en [z.ai/manage-apikey/apikey-list](https://z.ai/manage-apikey/apikey-list)
   (pestaña **Standard**, no una del *GLM Coding Plan*), pégala en esa fila y pulsa **Save**; **ⓘ How to get a key**
   abre una guía paso a paso, con imágenes. La clave se guarda solo en tu ordenador (`~/MonitorEO/assistant.json`), la
@@ -758,6 +758,17 @@ sobre La Palma tarda un minuto.
 Con `--browser`, si cierras la pestaña o el navegador mientras calcula, el cálculo sigue: al abrir el asistente otra
 vez, la página muestra toda la conversación, con lo que esté en marcha y los resultados que hayan llegado mientras
 tanto. En su ventana, cerrarla cierra el asistente (si está calculando, antes pregunta).
+
+### Recuperación tras una perturbación
+
+Pregunta por la severidad y la recuperación tras un incendio, una helada o un alud: «¿Cuánto tardó en recuperarse el
+NDVI tras el incendio de Lanjarón de septiembre de 2005? Compáralo con un anillo de control alrededor». El asistente
+calcula la serie del área afectada, la de su control y su diferencia, con las métricas de Marcos et al. (2023): la
+caída, el impacto y los tiempos hasta la inflexión, la recuperación y el nuevo equilibrio (`recovery_metrics`); y, si lo
+pides, el mapa de la recuperación en cada píxel (`recovery_map`) o el anillo de control como fichero (`control_ring`).
+Antes de elegir un periodo, «¿cuántas imágenes de Landsat hay cada verano de los años noventa en el parque?» le hace
+contar las imágenes y las observaciones válidas (`image_count`). Ver
+[Conceptos](Conceptos#recuperación-tras-una-perturbación).
 
 ### Repetir un análisis
 

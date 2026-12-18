@@ -2,32 +2,14 @@
 
 **Empezar**
 
-<details><summary><a href="Primeros-pasos">Primeros pasos</a></summary>
+<details open><summary><a href="Home">Inicio</a></summary>
 
-- [1. Cuenta y proyecto de Earth Engine](Primeros-pasos#1-cuenta-y-proyecto-de-earth-engine)
-- [2. Autenticación](Primeros-pasos#2-autenticación)
-- [3. Instalación](Primeros-pasos#3-instalación)
-  - [Plugin de QGIS](Primeros-pasos#plugin-de-qgis)
-  - [Paquete de Python (también para el MCP y R)](Primeros-pasos#paquete-de-python-también-para-el-mcp-y-r)
-  - [Actualizar](Primeros-pasos#actualizar)
-- [Siguiente paso](Primeros-pasos#siguiente-paso)
-
-</details>
-
-<details><summary><a href="Instalación-paso-a-paso">Instalación paso a paso</a></summary>
-
-- [Qué vas a instalar](Instalación-paso-a-paso#qué-vas-a-instalar)
-- [Paso 1. Cuenta y proyecto de Earth Engine](Instalación-paso-a-paso#paso-1-cuenta-y-proyecto-de-earth-engine)
-- [Paso 2. Claude Desktop](Instalación-paso-a-paso#paso-2-claude-desktop)
-- [Paso 3. Python (Miniforge)](Instalación-paso-a-paso#paso-3-python-miniforge)
-  - [Windows](Instalación-paso-a-paso#windows)
-  - [macOS](Instalación-paso-a-paso#macos)
-- [Paso 4. MonitorEO](Instalación-paso-a-paso#paso-4-monitoreo)
-- [Paso 5. Conectar con tu cuenta de Google y comprobar](Instalación-paso-a-paso#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)
-- [Paso 6. Añadir MonitorEO a Claude Desktop](Instalación-paso-a-paso#paso-6-añadir-monitoreo-a-claude-desktop)
-- [Paso 7. La primera pregunta](Instalación-paso-a-paso#paso-7-la-primera-pregunta)
-- [Si algo falla](Instalación-paso-a-paso#si-algo-falla)
-- [Actualizar y desinstalar](Instalación-paso-a-paso#actualizar-y-desinstalar)
+- [¿Qué herramienta uso?](Home#qué-herramienta-uso)
+- [¿Por dónde empiezo?](Home#por-dónde-empiezo)
+- [¿Qué se puede hacer?](Home#qué-se-puede-hacer)
+- [¿Cómo se cita?](Home#cómo-se-cita)
+- [Agradecimientos](Home#agradecimientos)
+- [Licencia](Home#licencia)
 
 </details>
 
@@ -54,11 +36,15 @@
   - [EVI: índice de vegetación mejorado](Conceptos#evi-índice-de-vegetación-mejorado)
   - [CLre y CLreB7: índice de clorofila del borde rojo](Conceptos#clre-y-clreb7-índice-de-clorofila-del-borde-rojo)
   - [WAVI: índice de vegetación ajustado al agua](Conceptos#wavi-índice-de-vegetación-ajustado-al-agua)
+  - [MSAVI2: índice de vegetación ajustado al suelo modificado](Conceptos#msavi2-índice-de-vegetación-ajustado-al-suelo-modificado)
+  - [TCB, TCG y TCW: Tasseled Cap de Landsat](Conceptos#tcb-tcg-y-tcw-tasseled-cap-de-landsat)
+  - [GPP y NPP: producción primaria bruta y neta](Conceptos#gpp-y-npp-producción-primaria-bruta-y-neta)
   - [LAI: índice de área foliar](Conceptos#lai-índice-de-área-foliar)
   - [Chl-a: clorofila a en el agua](Conceptos#chl-a-clorofila-a-en-el-agua)
   - [NDCI: índice de clorofila de diferencia normalizada](Conceptos#ndci-índice-de-clorofila-de-diferencia-normalizada)
   - [NDWI: índice de agua de diferencia normalizada](Conceptos#ndwi-índice-de-agua-de-diferencia-normalizada)
   - [LSWI: índice de agua superficial terrestre](Conceptos#lswi-índice-de-agua-superficial-terrestre)
+  - [MSI: índice de estrés hídrico](Conceptos#msi-índice-de-estrés-hídrico)
   - [NDSI: índice de nieve de diferencia normalizada](Conceptos#ndsi-índice-de-nieve-de-diferencia-normalizada)
   - [SCF: frecuencia de nieve](Conceptos#scf-frecuencia-de-nieve)
   - [SCD: días de nieve](Conceptos#scd-días-de-nieve)
@@ -69,10 +55,14 @@
   - [ARSL: profundidad óptica de aerosoles](Conceptos#arsl-profundidad-óptica-de-aerosoles)
   - [NBR y RBR: incendios](Conceptos#nbr-y-rbr-incendios)
   - [RdNBR: dNBR relativo (incendios)](Conceptos#rdnbr-dnbr-relativo-incendios)
+  - [BURNDATE: fecha de quema](Conceptos#burndate-fecha-de-quema)
   - [ELEVATION y SLOPE: elevación y pendiente](Conceptos#elevation-y-slope-elevación-y-pendiente)
+  - [ASPECT: orientación](Conceptos#aspect-orientación)
   - [TWI: índice topográfico de humedad](Conceptos#twi-índice-topográfico-de-humedad)
+  - [CANOPY_HEIGHT y TREE_COVER: altura del dosel y cobertura arbórea](Conceptos#canopy_height-y-tree_cover-altura-del-dosel-y-cobertura-arbórea)
   - [CF: frecuencia de nubes](Conceptos#cf-frecuencia-de-nubes)
   - [Clima: precipitación, temperatura y balance de agua](Conceptos#clima-precipitación-temperatura-y-balance-de-agua)
+  - [PDSI y SPEI: índices de sequía](Conceptos#pdsi-y-spei-índices-de-sequía)
   - [BIO01 a BIO19: variables bioclimáticas de WorldClim](Conceptos#bio01-a-bio19-variables-bioclimáticas-de-worldclim)
   - [ECOREGION y BIOME: ecorregiones y biomas](Conceptos#ecoregion-y-biome-ecorregiones-y-biomas)
 - [Datos de Earth Engine por su ID](Conceptos#datos-de-earth-engine-por-su-id)
@@ -80,6 +70,7 @@
   - [Buscar en el catálogo de datos de Earth Engine](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)
 - [Catálogo de la comunidad de GEE](Conceptos#catálogo-de-la-comunidad-de-gee)
 - [Regiones](Conceptos#regiones)
+  - [Perímetros oficiales](Conceptos#perímetros-oficiales)
   - [Biomas](Conceptos#biomas)
   - [Océanos y mares](Conceptos#océanos-y-mares)
   - [Una región dentro de otra (within)](Conceptos#una-región-dentro-de-otra-within)
@@ -110,20 +101,79 @@
 - [Tendencias estacionales (Mann-Kendall y Sen)](Conceptos#tendencias-estacionales-mann-kendall-y-sen)
   - [Valores anuales autocorrelacionados: Hamed-Rao y TFPW](Conceptos#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw)
 - [Comparación de dos periodos](Conceptos#comparación-de-dos-periodos)
+- [Anomalías estandarizadas](Conceptos#anomalías-estandarizadas)
 - [Severidad de incendios (dNBR)](Conceptos#severidad-de-incendios-dnbr)
   - [RBR (Relativized Burn Ratio)](Conceptos#rbr-relativized-burn-ratio)
   - [RdNBR (dNBR relativo, Miller y Thode 2007)](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)
+  - [Offset del dNBR](Conceptos#offset-del-dnbr)
   - [Perímetro de la superficie quemada](Conceptos#perímetro-de-la-superficie-quemada)
+- [Recuperación tras una perturbación](Conceptos#recuperación-tras-una-perturbación)
+  - [La recuperación en cada píxel](Conceptos#la-recuperación-en-cada-píxel)
+  - [El anillo de control](Conceptos#el-anillo-de-control)
 - [Ficheros que se generan](Conceptos#ficheros-que-se-generan)
 - [Parámetros de un análisis](Conceptos#parámetros-de-un-análisis)
 - [Referencias de los resultados](Conceptos#referencias-de-los-resultados)
   - [Qué es cada variable: enlaces a este manual](Conceptos#qué-es-cada-variable-enlaces-a-este-manual)
 - [Cuota y tiempos](Conceptos#cuota-y-tiempos)
   - [EECU y research EECUs](Conceptos#eecu-y-research-eecus)
+  - [Condiciones de uso de la cuenta compartida](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)
 
 </details>
 
 **Herramientas**
+
+<details><summary><a href="Visor-de-resultados">Visor de resultados</a></summary>
+
+- [Qué ve quien lo visita](Visor-de-resultados#qué-ve-quien-lo-visita)
+- [Publicar un informe](Visor-de-resultados#publicar-un-informe)
+  - [1. Calcular los resultados](Visor-de-resultados#1-calcular-los-resultados)
+  - [2. Describir el informe](Visor-de-resultados#2-describir-el-informe)
+  - [Dos idiomas](Visor-de-resultados#dos-idiomas)
+  - [3. Publicar en la carpeta del sitio](Visor-de-resultados#3-publicar-en-la-carpeta-del-sitio)
+  - [4. Publicarlo en internet](Visor-de-resultados#4-publicarlo-en-internet)
+  - [Desde el asistente (MCP)](Visor-de-resultados#desde-el-asistente-mcp)
+  - [Desde Python](Visor-de-resultados#desde-python)
+- [Qué guarda cada informe](Visor-de-resultados#qué-guarda-cada-informe)
+- [Mantenimiento](Visor-de-resultados#mantenimiento)
+- [Primeros informes: la Red de Parques Nacionales](Visor-de-resultados#primeros-informes-la-red-de-parques-nacionales)
+
+</details>
+
+<details><summary><a href="Asistente">Asistente de IA</a></summary>
+
+- [Dónde se calcula](Asistente#dónde-se-calcula)
+- [Instalación](Asistente#instalación)
+  - [Si no funciona así](Asistente#si-no-funciona-así)
+  - [Qué instala y dónde](Asistente#qué-instala-y-dónde)
+  - [Con el entorno de conda](Asistente#con-el-entorno-de-conda)
+  - [Qué modelo](Asistente#qué-modelo)
+  - [El motor de los modelos de tu ordenador (Ollama)](Asistente#el-motor-de-los-modelos-de-tu-ordenador-ollama)
+  - [Los modelos de tu ordenador](Asistente#los-modelos-de-tu-ordenador)
+  - [Ollama en un servidor](Asistente#ollama-en-un-servidor)
+  - [Siempre la última versión](Asistente#siempre-la-última-versión)
+- [Uso](Asistente#uso)
+  - [Preguntas sobre MonitorEO](Asistente#preguntas-sobre-monitoreo)
+  - [Espacios protegidos](Asistente#espacios-protegidos)
+  - [Tu área de estudio](Asistente#tu-área-de-estudio)
+  - [Ecorregiones y biomas](Asistente#ecorregiones-y-biomas)
+  - [Océanos y mares](Asistente#océanos-y-mares)
+  - [Otros datos de Earth Engine](Asistente#otros-datos-de-earth-engine)
+  - [Tus documentos: informes y tablas](Asistente#tus-documentos-informes-y-tablas)
+  - [Resultados](Asistente#resultados)
+  - [Mapas](Asistente#mapas)
+  - [Los colores de los mapas](Asistente#los-colores-de-los-mapas)
+  - [Superficie por clase](Asistente#superficie-por-clase)
+  - [Gradientes](Asistente#gradientes)
+  - [Días del año](Asistente#días-del-año)
+  - [Animaciones](Asistente#animaciones)
+  - [Comparar mapas y recorrer sus fechas](Asistente#comparar-mapas-y-recorrer-sus-fechas)
+  - [Figuras para un informe](Asistente#figuras-para-un-informe)
+  - [Informe](Asistente#informe)
+  - [Recuperación tras una perturbación](Asistente#recuperación-tras-una-perturbación)
+  - [Repetir un análisis](Asistente#repetir-un-análisis)
+- [Límites](Asistente#límites)
+
+</details>
 
 <details><summary><a href="App-de-Earth-Engine">App de Earth Engine</a></summary>
 
@@ -165,65 +215,55 @@
 
 </details>
 
-<details><summary><a href="MCP">MCP: Claude y otros asistentes</a></summary>
+<details><summary><a href="App-de-campo">App de campo</a></summary>
 
-- [Instalación](MCP#instalación)
-  - [Claude Desktop](MCP#claude-desktop)
-  - [Claude Code](MCP#claude-code)
-  - [Otros clientes](MCP#otros-clientes)
-  - [Variables de entorno](MCP#variables-de-entorno)
-  - [Siempre la última versión](MCP#siempre-la-última-versión)
-- [Ejemplos](MCP#ejemplos)
-- [Otros datos de Earth Engine](MCP#otros-datos-de-earth-engine)
-- [Los colores de los mapas](MCP#los-colores-de-los-mapas)
-- [Consejos](MCP#consejos)
-- [Herramientas](MCP#herramientas)
+- [Instalar](App-de-campo#instalar)
+  - [Android (8.0 o posterior)](App-de-campo#android-80-o-posterior)
+  - [iPhone](App-de-campo#iphone)
+  - [Actualizar](App-de-campo#actualizar)
+- [Cuenta de Earth Engine](App-de-campo#cuenta-de-earth-engine)
+- [Uso en el campo](App-de-campo#uso-en-el-campo)
+- [Grilla de píxeles](App-de-campo#grilla-de-píxeles)
+  - [Cómo se calcula](App-de-campo#cómo-se-calcula)
+- [Preguntar (asistente)](App-de-campo#preguntar-asistente)
+- [Citar](App-de-campo#citar)
+- [Sugerir un cambio o informar de un error](App-de-campo#sugerir-un-cambio-o-informar-de-un-error)
+- [Para desarrolladores](App-de-campo#para-desarrolladores)
 
 </details>
 
-<details><summary><a href="Asistente">Asistente de IA</a></summary>
+<details><summary><a href="R">R</a></summary>
 
-- [Dónde se calcula](Asistente#dónde-se-calcula)
-- [Instalación](Asistente#instalación)
-  - [Si no funciona así](Asistente#si-no-funciona-así)
-  - [Qué instala y dónde](Asistente#qué-instala-y-dónde)
-  - [Con el entorno de conda](Asistente#con-el-entorno-de-conda)
-  - [Qué modelo](Asistente#qué-modelo)
-  - [El motor de los modelos de tu ordenador (Ollama)](Asistente#el-motor-de-los-modelos-de-tu-ordenador-ollama)
-  - [Los modelos de tu ordenador](Asistente#los-modelos-de-tu-ordenador)
-  - [Ollama en un servidor](Asistente#ollama-en-un-servidor)
-  - [Siempre la última versión](Asistente#siempre-la-última-versión)
-- [Uso](Asistente#uso)
-  - [Preguntas sobre MonitorEO](Asistente#preguntas-sobre-monitoreo)
-  - [Espacios protegidos](Asistente#espacios-protegidos)
-  - [Tu área de estudio](Asistente#tu-área-de-estudio)
-  - [Ecorregiones y biomas](Asistente#ecorregiones-y-biomas)
-  - [Océanos y mares](Asistente#océanos-y-mares)
-  - [Otros datos de Earth Engine](Asistente#otros-datos-de-earth-engine)
-  - [Tus documentos: informes y tablas](Asistente#tus-documentos-informes-y-tablas)
-  - [Resultados](Asistente#resultados)
-  - [Mapas](Asistente#mapas)
-  - [Los colores de los mapas](Asistente#los-colores-de-los-mapas)
-  - [Superficie por clase](Asistente#superficie-por-clase)
-  - [Gradientes](Asistente#gradientes)
-  - [Días del año](Asistente#días-del-año)
-  - [Animaciones](Asistente#animaciones)
-  - [Comparar mapas y recorrer sus fechas](Asistente#comparar-mapas-y-recorrer-sus-fechas)
-  - [Figuras para un informe](Asistente#figuras-para-un-informe)
-  - [Informe](Asistente#informe)
-  - [Repetir un análisis](Asistente#repetir-un-análisis)
-- [Límites](Asistente#límites)
+- [Instalación](R#instalación)
+- [1. Conectar](R#1-conectar)
+- [2. Variables y regiones](R#2-variables-y-regiones)
+- [3. Serie temporal](R#3-serie-temporal)
+  - [Cuántas imágenes tiene un periodo](R#cuántas-imágenes-tiene-un-periodo)
+- [4. Mapas](R#4-mapas)
+  - [Animación (timelapse)](R#animación-timelapse)
+  - [Superficie por clase](R#superficie-por-clase)
+  - [Gradientes: franjas de altitud y perfiles](R#gradientes-franjas-de-altitud-y-perfiles)
+- [5. Tendencias](R#5-tendencias)
+- [6. Comparar dos periodos](R#6-comparar-dos-periodos)
+- [7. Severidad de un incendio](R#7-severidad-de-un-incendio)
+  - [Recuperación tras una perturbación](R#recuperación-tras-una-perturbación)
+- [8. Exportaciones y recetas](R#8-exportaciones-y-recetas)
+- [9. Otros datos de Earth Engine, por su ID](R#9-otros-datos-de-earth-engine-por-su-id)
+- [10. Parámetros de un análisis](R#10-parámetros-de-un-análisis)
+- [Funciones](R#funciones)
 
 </details>
 
 <details><summary><a href="Python">Python</a></summary>
 
+- [Instalación](Python#instalación)
 - [1. Conectar con Earth Engine](Python#1-conectar-con-earth-engine)
 - [2. Elegir la variable](Python#2-elegir-la-variable)
 - [3. Elegir la región](Python#3-elegir-la-región)
   - [Solo una parte de la región](Python#solo-una-parte-de-la-región)
 - [4. Serie temporal](Python#4-serie-temporal)
   - [Por los días del año](Python#por-los-días-del-año)
+  - [Cuántas imágenes tiene un periodo](Python#cuántas-imágenes-tiene-un-periodo)
 - [5. Mapa](Python#5-mapa)
   - [Los colores del mapa](Python#los-colores-del-mapa)
   - [Color verdadero de las imágenes](Python#color-verdadero-de-las-imágenes)
@@ -236,6 +276,7 @@
 - [8. Tendencias estacionales](Python#8-tendencias-estacionales)
 - [9. Comparar dos periodos](Python#9-comparar-dos-periodos)
   - [Severidad de un incendio](Python#severidad-de-un-incendio)
+  - [Recuperación tras una perturbación](Python#recuperación-tras-una-perturbación)
 - [10. Leer los GeoTIFF](Python#10-leer-los-geotiff)
 - [11. Exportar a Google Drive](Python#11-exportar-a-google-drive)
 - [12. Varias variables para un modelo: recetas](Python#12-varias-variables-para-un-modelo-recetas)
@@ -250,6 +291,7 @@
 
 - [Buscar variables y áreas](Línea-de-comandos#buscar-variables-y-áreas)
 - [Serie temporal](Línea-de-comandos#serie-temporal)
+  - [Cuántas imágenes tiene un periodo](Línea-de-comandos#cuántas-imágenes-tiene-un-periodo)
 - [Mapa en GeoTIFF](Línea-de-comandos#mapa-en-geotiff)
 - [Animación (timelapse)](Línea-de-comandos#animación-timelapse)
 - [Figura de un mapa](Línea-de-comandos#figura-de-un-mapa)
@@ -259,6 +301,7 @@
 - [Gradientes: franjas de altitud y perfiles](Línea-de-comandos#gradientes-franjas-de-altitud-y-perfiles)
 - [Tendencias y comparación de periodos](Línea-de-comandos#tendencias-y-comparación-de-periodos)
 - [Severidad de un incendio](Línea-de-comandos#severidad-de-un-incendio)
+- [Recuperación tras una perturbación](Línea-de-comandos#recuperación-tras-una-perturbación)
 - [Otros datos de Earth Engine, por su ID](Línea-de-comandos#otros-datos-de-earth-engine-por-su-id)
 - [Descargar variables con una receta](Línea-de-comandos#descargar-variables-con-una-receta)
 - [Parámetros de un análisis](Línea-de-comandos#parámetros-de-un-análisis)
@@ -268,54 +311,31 @@
 
 </details>
 
-<details><summary><a href="R">R</a></summary>
+<details><summary><a href="MCP">MCP: Claude y otros asistentes</a></summary>
 
-- [Instalación](R#instalación)
-- [1. Conectar](R#1-conectar)
-- [2. Variables y regiones](R#2-variables-y-regiones)
-- [3. Serie temporal](R#3-serie-temporal)
-- [4. Mapas](R#4-mapas)
-  - [Animación (timelapse)](R#animación-timelapse)
-  - [Superficie por clase](R#superficie-por-clase)
-  - [Gradientes: franjas de altitud y perfiles](R#gradientes-franjas-de-altitud-y-perfiles)
-- [5. Tendencias](R#5-tendencias)
-- [6. Comparar dos periodos](R#6-comparar-dos-periodos)
-- [7. Severidad de un incendio](R#7-severidad-de-un-incendio)
-- [8. Exportaciones y recetas](R#8-exportaciones-y-recetas)
-- [9. Otros datos de Earth Engine, por su ID](R#9-otros-datos-de-earth-engine-por-su-id)
-- [10. Parámetros de un análisis](R#10-parámetros-de-un-análisis)
-- [Funciones](R#funciones)
-
-</details>
-
-<details><summary><a href="Visor-de-resultados">Visor de resultados</a></summary>
-
-- [Qué ve quien lo visita](Visor-de-resultados#qué-ve-quien-lo-visita)
-- [Publicar un informe](Visor-de-resultados#publicar-un-informe)
-  - [1. Calcular los resultados](Visor-de-resultados#1-calcular-los-resultados)
-  - [2. Describir el informe](Visor-de-resultados#2-describir-el-informe)
-  - [3. Publicar en la carpeta del sitio](Visor-de-resultados#3-publicar-en-la-carpeta-del-sitio)
-  - [4. Publicarlo en internet](Visor-de-resultados#4-publicarlo-en-internet)
-  - [Desde el asistente (MCP)](Visor-de-resultados#desde-el-asistente-mcp)
-  - [Desde Python](Visor-de-resultados#desde-python)
-- [Qué guarda cada informe](Visor-de-resultados#qué-guarda-cada-informe)
-- [Mantenimiento](Visor-de-resultados#mantenimiento)
-- [Primeros informes: la Red de Parques Nacionales](Visor-de-resultados#primeros-informes-la-red-de-parques-nacionales)
-
-</details>
-
-<details><summary><a href="App-de-campo">App de campo</a></summary>
-
-- [Instalar](App-de-campo#instalar)
-  - [Android (8.0 o posterior)](App-de-campo#android-80-o-posterior)
-  - [iPhone](App-de-campo#iphone)
-  - [Actualizar](App-de-campo#actualizar)
-- [Cuenta de Earth Engine](App-de-campo#cuenta-de-earth-engine)
-- [Uso en el campo](App-de-campo#uso-en-el-campo)
-- [Preguntar (asistente)](App-de-campo#preguntar-asistente)
-- [Citar](App-de-campo#citar)
-- [Sugerir un cambio o informar de un error](App-de-campo#sugerir-un-cambio-o-informar-de-un-error)
-- [Para desarrolladores](App-de-campo#para-desarrolladores)
+- [Instalación](MCP#instalación)
+  - [Claude Desktop](MCP#claude-desktop)
+  - [Claude Code](MCP#claude-code)
+  - [Otros clientes](MCP#otros-clientes)
+  - [Variables de entorno](MCP#variables-de-entorno)
+  - [Siempre la última versión](MCP#siempre-la-última-versión)
+- [Instalación paso a paso (sin saber programar)](MCP#instalación-paso-a-paso-sin-saber-programar)
+  - [Qué vas a instalar](MCP#qué-vas-a-instalar)
+  - [Paso 1. Cuenta y proyecto de Earth Engine](MCP#paso-1-cuenta-y-proyecto-de-earth-engine)
+  - [Paso 2. Claude Desktop](MCP#paso-2-claude-desktop)
+  - [Paso 3. Python (Miniforge)](MCP#paso-3-python-miniforge)
+  - [Paso 4. MonitorEO](MCP#paso-4-monitoreo)
+  - [Paso 5. Conectar con tu cuenta de Google y comprobar](MCP#paso-5-conectar-con-tu-cuenta-de-google-y-comprobar)
+  - [Paso 6. Añadir MonitorEO a Claude Desktop](MCP#paso-6-añadir-monitoreo-a-claude-desktop)
+  - [Paso 7. La primera pregunta](MCP#paso-7-la-primera-pregunta)
+  - [Si algo falla](MCP#si-algo-falla)
+  - [Actualizar y desinstalar](MCP#actualizar-y-desinstalar)
+- [Ejemplos](MCP#ejemplos)
+- [Otros datos de Earth Engine](MCP#otros-datos-de-earth-engine)
+- [Los colores de los mapas](MCP#los-colores-de-los-mapas)
+- [Recetas de los casos de estudio (skills)](MCP#recetas-de-los-casos-de-estudio-skills)
+- [Consejos](MCP#consejos)
+- [Herramientas](MCP#herramientas)
 
 </details>
 
@@ -416,38 +436,30 @@
 
 </details>
 
+<details><summary><a href="Descargas-del-plugin-de-QGIS">Estadísticas de uso del plugin de QGIS</a></summary>
+
+- [MonitorEO entre los plugins de su edad](Descargas-del-plugin-de-QGIS#monitoreo-entre-los-plugins-de-su-edad)
+- [Descargas de cada versión](Descargas-del-plugin-de-QGIS#descargas-de-cada-versión)
+- [Día a día](Descargas-del-plugin-de-QGIS#día-a-día)
+- [Cómo leerlas](Descargas-del-plugin-de-QGIS#cómo-leerlas)
+- [De dónde salen](Descargas-del-plugin-de-QGIS#de-dónde-salen)
+
+</details>
+
 ---
 
 **[English](English)**
 
 **Start**
 
-<details><summary><a href="Getting-started">Getting started</a></summary>
+<details open><summary><a href="English">Home</a></summary>
 
-- [1. Earth Engine account and project](Getting-started#1-earth-engine-account-and-project)
-- [2. Authentication](Getting-started#2-authentication)
-- [3. Installation](Getting-started#3-installation)
-  - [QGIS plugin](Getting-started#qgis-plugin)
-  - [Python package (also for the MCP and R)](Getting-started#python-package-also-for-the-mcp-and-r)
-  - [Updating](Getting-started#updating)
-- [Next step](Getting-started#next-step)
-
-</details>
-
-<details><summary><a href="Step-by-step-installation">Step-by-step installation</a></summary>
-
-- [What you are going to install](Step-by-step-installation#what-you-are-going-to-install)
-- [Step 1. Earth Engine account and project](Step-by-step-installation#step-1-earth-engine-account-and-project)
-- [Step 2. Claude Desktop](Step-by-step-installation#step-2-claude-desktop)
-- [Step 3. Python (Miniforge)](Step-by-step-installation#step-3-python-miniforge)
-  - [Windows](Step-by-step-installation#windows)
-  - [macOS](Step-by-step-installation#macos)
-- [Step 4. MonitorEO](Step-by-step-installation#step-4-monitoreo)
-- [Step 5. Connect with your Google account and check](Step-by-step-installation#step-5-connect-with-your-google-account-and-check)
-- [Step 6. Add MonitorEO to Claude Desktop](Step-by-step-installation#step-6-add-monitoreo-to-claude-desktop)
-- [Step 7. The first question](Step-by-step-installation#step-7-the-first-question)
-- [If something fails](Step-by-step-installation#if-something-fails)
-- [Updating and uninstalling](Step-by-step-installation#updating-and-uninstalling)
+- [Which tool do I use?](English#which-tool-do-i-use)
+- [Where do I start?](English#where-do-i-start)
+- [What can I do?](English#what-can-i-do)
+- [How do I cite it?](English#how-do-i-cite-it)
+- [Acknowledgements](English#acknowledgements)
+- [License](English#license)
 
 </details>
 
@@ -474,11 +486,15 @@
   - [EVI: Enhanced Vegetation Index](Concepts#evi-enhanced-vegetation-index)
   - [CLre and CLreB7: Red-edge Chlorophyll Index](Concepts#clre-and-clreb7-red-edge-chlorophyll-index)
   - [WAVI: Water Adjusted Vegetation Index](Concepts#wavi-water-adjusted-vegetation-index)
+  - [MSAVI2: Modified Soil Adjusted Vegetation Index](Concepts#msavi2-modified-soil-adjusted-vegetation-index)
+  - [TCB, TCG and TCW: Tasseled Cap of Landsat](Concepts#tcb-tcg-and-tcw-tasseled-cap-of-landsat)
+  - [GPP and NPP: gross and net primary production](Concepts#gpp-and-npp-gross-and-net-primary-production)
   - [LAI: Leaf Area Index](Concepts#lai-leaf-area-index)
   - [Chl-a: chlorophyll a in water](Concepts#chl-a-chlorophyll-a-in-water)
   - [NDCI: Normalized Difference Chlorophyll Index](Concepts#ndci-normalized-difference-chlorophyll-index)
   - [NDWI: Normalized Difference Water Index](Concepts#ndwi-normalized-difference-water-index)
   - [LSWI: Land Surface Water Index](Concepts#lswi-land-surface-water-index)
+  - [MSI: Moisture Stress Index](Concepts#msi-moisture-stress-index)
   - [NDSI: Normalized Difference Snow Index](Concepts#ndsi-normalized-difference-snow-index)
   - [SCF: snow cover frequency](Concepts#scf-snow-cover-frequency)
   - [SCD: snow cover days](Concepts#scd-snow-cover-days)
@@ -489,10 +505,14 @@
   - [ARSL: Aerosol Optical Depth](Concepts#arsl-aerosol-optical-depth)
   - [NBR and RBR: fires](Concepts#nbr-and-rbr-fires)
   - [RdNBR: relative dNBR (fires)](Concepts#rdnbr-relative-dnbr-fires)
+  - [BURNDATE: burn date](Concepts#burndate-burn-date)
   - [ELEVATION and SLOPE: elevation and slope](Concepts#elevation-and-slope-elevation-and-slope)
+  - [ASPECT: aspect](Concepts#aspect-aspect)
   - [TWI: topographic wetness index](Concepts#twi-topographic-wetness-index)
+  - [CANOPY_HEIGHT and TREE_COVER: canopy height and tree cover](Concepts#canopy_height-and-tree_cover-canopy-height-and-tree-cover)
   - [CF: cloud frequency](Concepts#cf-cloud-frequency)
   - [Climate: precipitation, temperature and water balance](Concepts#climate-precipitation-temperature-and-water-balance)
+  - [PDSI and SPEI: drought indices](Concepts#pdsi-and-spei-drought-indices)
   - [BIO01 to BIO19: bioclimatic variables of WorldClim](Concepts#bio01-to-bio19-bioclimatic-variables-of-worldclim)
   - [ECOREGION and BIOME: ecoregions and biomes](Concepts#ecoregion-and-biome-ecoregions-and-biomes)
 - [Earth Engine data by its ID](Concepts#earth-engine-data-by-its-id)
@@ -500,6 +520,7 @@
   - [Searching the Earth Engine data catalog](Concepts#searching-the-earth-engine-data-catalog)
 - [GEE Community Catalog](Concepts#gee-community-catalog)
 - [Regions](Concepts#regions)
+  - [Official perimeters](Concepts#official-perimeters)
   - [Biomes](Concepts#biomes)
   - [Oceans and seas](Concepts#oceans-and-seas)
   - [A region within another (within)](Concepts#a-region-within-another-within)
@@ -530,20 +551,79 @@
 - [Seasonal trends (Mann-Kendall and Sen)](Concepts#seasonal-trends-mann-kendall-and-sen)
   - [Autocorrelated yearly values: Hamed-Rao and TFPW](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw)
 - [Comparison of two periods](Concepts#comparison-of-two-periods)
+- [Standardized anomalies](Concepts#standardized-anomalies)
 - [Burn severity (dNBR)](Concepts#burn-severity-dnbr)
   - [RBR (Relativized Burn Ratio)](Concepts#rbr-relativized-burn-ratio)
   - [RdNBR (relative dNBR, Miller and Thode 2007)](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)
+  - [Offset of the dNBR](Concepts#offset-of-the-dnbr)
   - [Perimeter of the burned area](Concepts#perimeter-of-the-burned-area)
+- [Recovery after a disturbance](Concepts#recovery-after-a-disturbance)
+  - [The recovery on each pixel](Concepts#the-recovery-on-each-pixel)
+  - [The control ring](Concepts#the-control-ring)
 - [Files that are generated](Concepts#files-that-are-generated)
 - [Parameters of an analysis](Concepts#parameters-of-an-analysis)
 - [References of the results](Concepts#references-of-the-results)
   - [What each variable is: links to this manual](Concepts#what-each-variable-is-links-to-this-manual)
 - [Quota and times](Concepts#quota-and-times)
   - [EECUs and research EECUs](Concepts#eecus-and-research-eecus)
+  - [Terms of use of the shared account](Concepts#terms-of-use-of-the-shared-account)
 
 </details>
 
 **Tools**
+
+<details><summary><a href="Results-viewer">Results viewer</a></summary>
+
+- [What visitors see](Results-viewer#what-visitors-see)
+- [Publishing a report](Results-viewer#publishing-a-report)
+  - [1. Compute the results](Results-viewer#1-compute-the-results)
+  - [2. Describe the report](Results-viewer#2-describe-the-report)
+  - [Two languages](Results-viewer#two-languages)
+  - [3. Publish to the site folder](Results-viewer#3-publish-to-the-site-folder)
+  - [4. Publish it on the internet](Results-viewer#4-publish-it-on-the-internet)
+  - [From the assistant (MCP)](Results-viewer#from-the-assistant-mcp)
+  - [From Python](Results-viewer#from-python)
+- [What each report stores](Results-viewer#what-each-report-stores)
+- [Maintenance](Results-viewer#maintenance)
+- [First reports: the National Parks Network](Results-viewer#first-reports-the-national-parks-network)
+
+</details>
+
+<details><summary><a href="Assistant">AI assistant</a></summary>
+
+- [Where it computes](Assistant#where-it-computes)
+- [Installation](Assistant#installation)
+  - [If it does not work this way](Assistant#if-it-does-not-work-this-way)
+  - [What it installs and where](Assistant#what-it-installs-and-where)
+  - [With the conda environment](Assistant#with-the-conda-environment)
+  - [Which model](Assistant#which-model)
+  - [The engine of the models on your computer (Ollama)](Assistant#the-engine-of-the-models-on-your-computer-ollama)
+  - [The models on your computer](Assistant#the-models-on-your-computer)
+  - [Ollama on a server](Assistant#ollama-on-a-server)
+  - [Always the latest version](Assistant#always-the-latest-version)
+- [Use](Assistant#use)
+  - [Questions about MonitorEO](Assistant#questions-about-monitoreo)
+  - [Protected areas](Assistant#protected-areas)
+  - [Your study area](Assistant#your-study-area)
+  - [Ecoregions and biomes](Assistant#ecoregions-and-biomes)
+  - [Oceans and seas](Assistant#oceans-and-seas)
+  - [Other Earth Engine data](Assistant#other-earth-engine-data)
+  - [Your documents: reports and tables](Assistant#your-documents-reports-and-tables)
+  - [Results](Assistant#results)
+  - [Maps](Assistant#maps)
+  - [The colours of the maps](Assistant#the-colours-of-the-maps)
+  - [Area by class](Assistant#area-by-class)
+  - [Gradients](Assistant#gradients)
+  - [Days of the year](Assistant#days-of-the-year)
+  - [Animations](Assistant#animations)
+  - [Comparing maps and going through the dates](Assistant#comparing-maps-and-going-through-the-dates)
+  - [Figures for a report](Assistant#figures-for-a-report)
+  - [Report](Assistant#report)
+  - [Recovery after a disturbance](Assistant#recovery-after-a-disturbance)
+  - [Repeat an analysis](Assistant#repeat-an-analysis)
+- [Limits](Assistant#limits)
+
+</details>
 
 <details><summary><a href="Earth-Engine-app">Earth Engine app</a></summary>
 
@@ -585,65 +665,55 @@
 
 </details>
 
-<details><summary><a href="MCP-server">MCP: Claude and other assistants</a></summary>
+<details><summary><a href="Field-app">Field app</a></summary>
 
-- [Installation](MCP-server#installation)
-  - [Claude Desktop](MCP-server#claude-desktop)
-  - [Claude Code](MCP-server#claude-code)
-  - [Other clients](MCP-server#other-clients)
-  - [Environment variables](MCP-server#environment-variables)
-  - [Always the latest version](MCP-server#always-the-latest-version)
-- [Examples](MCP-server#examples)
-- [Other Earth Engine data](MCP-server#other-earth-engine-data)
-- [The colours of the maps](MCP-server#the-colours-of-the-maps)
-- [Tips](MCP-server#tips)
-- [Tools](MCP-server#tools)
+- [Install](Field-app#install)
+  - [Android (8.0 or later)](Field-app#android-80-or-later)
+  - [iPhone](Field-app#iphone)
+  - [Update](Field-app#update)
+- [Earth Engine account](Field-app#earth-engine-account)
+- [Use in the field](Field-app#use-in-the-field)
+- [Pixel grid](Field-app#pixel-grid)
+  - [How it is computed](Field-app#how-it-is-computed)
+- [Ask (assistant)](Field-app#ask-assistant)
+- [Cite](Field-app#cite)
+- [Suggest a change or report an error](Field-app#suggest-a-change-or-report-an-error)
+- [For developers](Field-app#for-developers)
 
 </details>
 
-<details><summary><a href="Assistant">AI assistant</a></summary>
+<details><summary><a href="R-package">R package</a></summary>
 
-- [Where it computes](Assistant#where-it-computes)
-- [Installation](Assistant#installation)
-  - [If it does not work this way](Assistant#if-it-does-not-work-this-way)
-  - [What it installs and where](Assistant#what-it-installs-and-where)
-  - [With the conda environment](Assistant#with-the-conda-environment)
-  - [Which model](Assistant#which-model)
-  - [The engine of the models on your computer (Ollama)](Assistant#the-engine-of-the-models-on-your-computer-ollama)
-  - [The models on your computer](Assistant#the-models-on-your-computer)
-  - [Ollama on a server](Assistant#ollama-on-a-server)
-  - [Always the latest version](Assistant#always-the-latest-version)
-- [Use](Assistant#use)
-  - [Questions about MonitorEO](Assistant#questions-about-monitoreo)
-  - [Protected areas](Assistant#protected-areas)
-  - [Your study area](Assistant#your-study-area)
-  - [Ecoregions and biomes](Assistant#ecoregions-and-biomes)
-  - [Oceans and seas](Assistant#oceans-and-seas)
-  - [Other Earth Engine data](Assistant#other-earth-engine-data)
-  - [Your documents: reports and tables](Assistant#your-documents-reports-and-tables)
-  - [Results](Assistant#results)
-  - [Maps](Assistant#maps)
-  - [The colours of the maps](Assistant#the-colours-of-the-maps)
-  - [Area by class](Assistant#area-by-class)
-  - [Gradients](Assistant#gradients)
-  - [Days of the year](Assistant#days-of-the-year)
-  - [Animations](Assistant#animations)
-  - [Comparing maps and going through the dates](Assistant#comparing-maps-and-going-through-the-dates)
-  - [Figures for a report](Assistant#figures-for-a-report)
-  - [Report](Assistant#report)
-  - [Repeat an analysis](Assistant#repeat-an-analysis)
-- [Limits](Assistant#limits)
+- [Installation](R-package#installation)
+- [1. Connect](R-package#1-connect)
+- [2. Variables and regions](R-package#2-variables-and-regions)
+- [3. Time series](R-package#3-time-series)
+  - [How many images a period has](R-package#how-many-images-a-period-has)
+- [4. Maps](R-package#4-maps)
+  - [Animation (timelapse)](R-package#animation-timelapse)
+  - [Area by class](R-package#area-by-class)
+  - [Gradients: elevation bands and profiles](R-package#gradients-elevation-bands-and-profiles)
+- [5. Trends](R-package#5-trends)
+- [6. Compare two periods](R-package#6-compare-two-periods)
+- [7. Burn severity](R-package#7-burn-severity)
+  - [Recovery after a disturbance](R-package#recovery-after-a-disturbance)
+- [8. Exports and recipes](R-package#8-exports-and-recipes)
+- [9. Other Earth Engine data, by its ID](R-package#9-other-earth-engine-data-by-its-id)
+- [10. Parameters of an analysis](R-package#10-parameters-of-an-analysis)
+- [Functions](R-package#functions)
 
 </details>
 
 <details><summary><a href="Python-package">Python package</a></summary>
 
+- [Installation](Python-package#installation)
 - [1. Connect to Earth Engine](Python-package#1-connect-to-earth-engine)
 - [2. Choose the variable](Python-package#2-choose-the-variable)
 - [3. Choose the region](Python-package#3-choose-the-region)
   - [Only part of the region](Python-package#only-part-of-the-region)
 - [4. Time series](Python-package#4-time-series)
   - [By the days of the year](Python-package#by-the-days-of-the-year)
+  - [How many images a period has](Python-package#how-many-images-a-period-has)
 - [5. Map](Python-package#5-map)
   - [The colours of the map](Python-package#the-colours-of-the-map)
   - [True colour of the images](Python-package#true-colour-of-the-images)
@@ -656,6 +726,7 @@
 - [8. Seasonal trends](Python-package#8-seasonal-trends)
 - [9. Compare two periods](Python-package#9-compare-two-periods)
   - [Burn severity](Python-package#burn-severity)
+  - [Recovery after a disturbance](Python-package#recovery-after-a-disturbance)
 - [10. Read the GeoTIFF files](Python-package#10-read-the-geotiff-files)
 - [11. Export to Google Drive](Python-package#11-export-to-google-drive)
 - [12. Several variables for a model: recipes](Python-package#12-several-variables-for-a-model-recipes)
@@ -670,6 +741,7 @@
 
 - [Find variables and areas](Command-line#find-variables-and-areas)
 - [Time series](Command-line#time-series)
+  - [How many images a period has](Command-line#how-many-images-a-period-has)
 - [Map as GeoTIFF](Command-line#map-as-geotiff)
 - [Animation (timelapse)](Command-line#animation-timelapse)
 - [Figure of a map](Command-line#figure-of-a-map)
@@ -679,6 +751,7 @@
 - [Gradients: elevation bands and profiles](Command-line#gradients-elevation-bands-and-profiles)
 - [Trends and comparison of periods](Command-line#trends-and-comparison-of-periods)
 - [Burn severity of a fire](Command-line#burn-severity-of-a-fire)
+- [Recovery after a disturbance](Command-line#recovery-after-a-disturbance)
 - [Other Earth Engine data, by its ID](Command-line#other-earth-engine-data-by-its-id)
 - [Download variables with a recipe](Command-line#download-variables-with-a-recipe)
 - [Parameters of an analysis](Command-line#parameters-of-an-analysis)
@@ -688,54 +761,31 @@
 
 </details>
 
-<details><summary><a href="R-package">R package</a></summary>
+<details><summary><a href="MCP-server">MCP: Claude and other assistants</a></summary>
 
-- [Installation](R-package#installation)
-- [1. Connect](R-package#1-connect)
-- [2. Variables and regions](R-package#2-variables-and-regions)
-- [3. Time series](R-package#3-time-series)
-- [4. Maps](R-package#4-maps)
-  - [Animation (timelapse)](R-package#animation-timelapse)
-  - [Area by class](R-package#area-by-class)
-  - [Gradients: elevation bands and profiles](R-package#gradients-elevation-bands-and-profiles)
-- [5. Trends](R-package#5-trends)
-- [6. Compare two periods](R-package#6-compare-two-periods)
-- [7. Burn severity](R-package#7-burn-severity)
-- [8. Exports and recipes](R-package#8-exports-and-recipes)
-- [9. Other Earth Engine data, by its ID](R-package#9-other-earth-engine-data-by-its-id)
-- [10. Parameters of an analysis](R-package#10-parameters-of-an-analysis)
-- [Functions](R-package#functions)
-
-</details>
-
-<details><summary><a href="Results-viewer">Results viewer</a></summary>
-
-- [What visitors see](Results-viewer#what-visitors-see)
-- [Publishing a report](Results-viewer#publishing-a-report)
-  - [1. Compute the results](Results-viewer#1-compute-the-results)
-  - [2. Describe the report](Results-viewer#2-describe-the-report)
-  - [3. Publish to the site folder](Results-viewer#3-publish-to-the-site-folder)
-  - [4. Publish it on the internet](Results-viewer#4-publish-it-on-the-internet)
-  - [From the assistant (MCP)](Results-viewer#from-the-assistant-mcp)
-  - [From Python](Results-viewer#from-python)
-- [What each report stores](Results-viewer#what-each-report-stores)
-- [Maintenance](Results-viewer#maintenance)
-- [First reports: the National Parks Network](Results-viewer#first-reports-the-national-parks-network)
-
-</details>
-
-<details><summary><a href="Field-app">Field app</a></summary>
-
-- [Install](Field-app#install)
-  - [Android (8.0 or later)](Field-app#android-80-or-later)
-  - [iPhone](Field-app#iphone)
-  - [Update](Field-app#update)
-- [Earth Engine account](Field-app#earth-engine-account)
-- [Use in the field](Field-app#use-in-the-field)
-- [Ask (assistant)](Field-app#ask-assistant)
-- [Cite](Field-app#cite)
-- [Suggest a change or report an error](Field-app#suggest-a-change-or-report-an-error)
-- [For developers](Field-app#for-developers)
+- [Installation](MCP-server#installation)
+  - [Claude Desktop](MCP-server#claude-desktop)
+  - [Claude Code](MCP-server#claude-code)
+  - [Other clients](MCP-server#other-clients)
+  - [Environment variables](MCP-server#environment-variables)
+  - [Always the latest version](MCP-server#always-the-latest-version)
+- [Step-by-step installation (without knowing how to program)](MCP-server#step-by-step-installation-without-knowing-how-to-program)
+  - [What you are going to install](MCP-server#what-you-are-going-to-install)
+  - [Step 1. Earth Engine account and project](MCP-server#step-1-earth-engine-account-and-project)
+  - [Step 2. Claude Desktop](MCP-server#step-2-claude-desktop)
+  - [Step 3. Python (Miniforge)](MCP-server#step-3-python-miniforge)
+  - [Step 4. MonitorEO](MCP-server#step-4-monitoreo)
+  - [Step 5. Connect with your Google account and check](MCP-server#step-5-connect-with-your-google-account-and-check)
+  - [Step 6. Add MonitorEO to Claude Desktop](MCP-server#step-6-add-monitoreo-to-claude-desktop)
+  - [Step 7. The first question](MCP-server#step-7-the-first-question)
+  - [If something fails](MCP-server#if-something-fails)
+  - [Updating and uninstalling](MCP-server#updating-and-uninstalling)
+- [Examples](MCP-server#examples)
+- [Other Earth Engine data](MCP-server#other-earth-engine-data)
+- [The colours of the maps](MCP-server#the-colours-of-the-maps)
+- [Recipes of the case studies (skills)](MCP-server#recipes-of-the-case-studies-skills)
+- [Tips](MCP-server#tips)
+- [Tools](MCP-server#tools)
 
 </details>
 
@@ -833,6 +883,16 @@
 - [Earth Engine app and results viewer](Development#earth-engine-app-and-results-viewer)
 - [Field app](Development#field-app)
 - [License](Development#license)
+
+</details>
+
+<details><summary><a href="QGIS-plugin-downloads">QGIS plugin usage statistics</a></summary>
+
+- [MonitorEO among the plugins of its age](QGIS-plugin-downloads#monitoreo-among-the-plugins-of-its-age)
+- [Downloads of each version](QGIS-plugin-downloads#downloads-of-each-version)
+- [Day by day](QGIS-plugin-downloads#day-by-day)
+- [How to read them](QGIS-plugin-downloads#how-to-read-them)
+- [Where they come from](QGIS-plugin-downloads#where-they-come-from)
 
 </details>
 

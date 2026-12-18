@@ -6,17 +6,63 @@ The `monitoreo` package is the base of all the tools: the QGIS plugin, the MCP s
 functions. They are all in `monitoreo.services`, return Python dictionaries and lists (easy to pass to pandas) and can
 write CSV, PNG and GeoTIFF files.
 
-Installation and authentication: [Getting started](Getting-started). The common options (regions, periods, metrics,
+The common options (regions, periods, metrics,
 filters) are explained in [Concepts](Concepts).
 
 The examples on this page are real and use the **Sierra Nevada National Park** (WDPA ID 389011).
+
+## Installation
+
+With [Miniforge](https://github.com/conda-forge/miniforge) (conda with conda-forge only; the `defaults` channel of
+Anaconda requires a license for large organizations):
+
+```bash
+curl -O https://raw.githubusercontent.com/monitoreo-obsnev/monitoreo/main/environment.yml
+conda env create -f environment.yml
+conda activate monitoreo
+```
+
+The `monitoreo` environment brings Python 3.12, Earth Engine, GDAL (to read vector layers and write GeoTIFF),
+matplotlib (charts), the MCP server and the `monitoreo` package from GitHub.
+
+Or with pip, in any Python 3.9 or later (without GDAL, regions from files do not work):
+
+```bash
+pip install "monitoreo[mcp,plot] @ https://github.com/monitoreo-obsnev/monitoreo/archive/refs/heads/main.zip"
+```
+
+If you have never used a terminal or conda, the [step-by-step installation](MCP-server#step-3-python-miniforge)
+explains how to install Miniforge and the environment on Windows and macOS.
+
+**Your Earth Engine account**, only if you are going to use it (without it, `mo.init(shared=True)` computes with the
+shared account of MonitorEO): once per computer, in a terminal with the environment activated,
+
+```bash
+earthengine authenticate
+```
+
+(or `rgee::ee_Initialize()` if you already use rgee). The browser opens to sign in with your Google account. The
+credentials are saved in `~/.config/earthengine/credentials` and also work for the command line, the MCP server, R
+and QGIS. How to create the account and choose your project: [Earth Engine account](Earth-Engine-account).
+
+Check that everything works:
+
+```bash
+monitoreo parks "Sierra Nevada"
+```
+
+It should list the protected areas with that name and their WDPA ID, computed with the shared account; with your
+account, `monitoreo --project my-ee-project parks "Sierra Nevada"`.
+
+**Updating**: repeat the pip installation adding `--force-reinstall`. `monitoreo --version` (or
+`monitoreo.__version__`) gives the installed version.
 
 ## 1. Connect to Earth Engine
 
 ```python
 from monitoreo import services as mo
 
-mo.init()                     # without the EE_PROJECT variable: the shared account of MonitorEO
+mo.init(shared=True)          # the shared account of MonitorEO
 # mo.init('my-ee-project')    # or your account and your project (or mo.init() with EE_PROJECT)
 
 p = mo.own_projects()  # your Google Cloud projects registered in Earth Engine (after earthengine authenticate)
@@ -24,7 +70,12 @@ p = mo.own_projects()  # your Google Cloud projects registered in Earth Engine (
 #  'register': 'https://code.earthengine.google.com/register'}
 ```
 
-With the shared account you have your **research EECUs**: 25 EECU-h per month, for research only; when they run out,
+Without a project nor `shared=True`, `mo.init()` does not connect and asks for a project: the shared account is only
+for MonitorEO and its users, not for other applications built with the package
+([terms of use](Concepts#terms-of-use-of-the-shared-account)). The tools of MonitorEO (QGIS, the assistant, R, the
+command line and the MCP server) still use it when they have no project.
+
+With the shared account you have your **research EECUs**: 100 EECU-h per month, for research only; when they run out,
 `init()` does not connect to the shared account until the next month, and the error says so
 ([Concepts](Concepts#eecus-and-research-eecus)). MonitorEO does not show the EECUs spent. When Earth Engine puts the
 project in restricted mode, `mo.quota_warning()` gives the warning.
@@ -193,6 +244,11 @@ ts['warnings']      # the same text, in a list
 mo.describe_variable('NDVI', 'Sentinel-2')['data_dates']   # {'start': '2017-03-28', 'end': None}: it goes on
 ```
 
+A variable of Landsat that is not harmonized (the NDSI, for example, or any with `quality={'harmonize': False}`) whose
+values come from Landsat 5 or 7 and from Landsat 8 or 9 has a warning too, `monitoreo.coverage.LandsatSensorsWarning`
+(a `DataDatesWarning`): part of a change may come from the change of sensor (see
+[Concepts](Concepts#per-pixel-filters), Landsat 5 and 7 harmonized).
+
 With pandas:
 
 ```python
@@ -252,6 +308,16 @@ variable, by its name), `ylabel` and `other_ylabel`, `ylim` and `other_ylim` (th
 `interannual`, and `rows`, the values of each year of both variables, each with its `variable`. The axes are set with
 `ylim=(0, 0.8)` and `other_ylim=(-0.2, 1)`; with a single variable (`interannual` without `other_variable`), there is
 one axis.
+
+### How many images a period has
+
+`image_count` gives, for each year (or month, 16 days or day), the images and the valid observations of a variable over the
+region after the pixel filters, to choose a period before analysing it ([Concepts](Concepts#per-pixel-filters)):
+
+```python
+c = mo.image_count(sn, 'NDVI', 'Landsat', '1985-01-01', '2000-12-31', season=['06-01', '09-30'], csv='images.csv')
+c['summary']   # per polygon: steps, images, steps without data, minimum and median observations, minimum coverage
+```
 
 ## 5. Map
 
@@ -626,6 +692,33 @@ ndvi = mo.time_series(burned, 'NDVI', 'Sentinel-2', '2023-09-01', '2025-08-31') 
 `burned_min` changes the value from which a pixel is burned (needed with `index='RBR'`, which has no classes) and
 `min_ha`, the smallest patch and island (`min_ha=0`: every pixel).
 
+### Recovery after a disturbance
+
+`recovery_metrics` measures how much a variable changed with a fire, a frost or an avalanche and how it recovers (the
+metrics of Marcos et al., 2023: severity, impact and the times DIT, RRT and RET), over the affected area and, with a
+control, over the difference affected − control; `recovery_map`, the same on each pixel; and `control_ring`, the
+control ring around the affected area (see [Concepts](Concepts#recovery-after-a-disturbance)). The fire of Lanjarón of
+22 September 2005, with its perimeter as the region (e.g. that of `burn_severity` with `perimeter`):
+
+```python
+burned = {'file': 'lanjaron_2005.gpkg'}
+r = mo.recovery_metrics(burned, 'NDVI', 'Landsat', '1995-01-01', '2025-12-31', event='2005-09-22',
+                        reference_years=10, ring=True, csv='recovery.csv', chart='recovery.png')
+m = r['metrics']['affected']
+m.get('S95'), m.get('impact_pct'), m.get('RRT_years')   # the drop (in the unit of the variable), the impact in % of
+                                             # the reference and the recovery time, in years
+r['metrics']['difference']                   # those of the affected area minus its control ring (BACI)
+
+ring = mo.control_ring(burned, path='lanjaron_control.gpkg')   # both areas, to see them on a map
+ring['ha'], ring['where']                    # their hectares, and the condition that matches their pixels by elevation
+
+mo.recovery_map(burned, 'NDVI', 'Landsat', '1999-01-01', '2025-12-31', event='2005-09-22',
+                season=['07-01', '09-30'], path='recovery.tif')   # RRT_years and the others, a band each
+```
+
+Without `ring`, the control is another polygon of the region (`affected` and `control`, their names), and several
+pairs go in `pairs`. `time_series(..., ring=True)` also gives the series of the ring and of the difference.
+
 ## 10. Read the GeoTIFF files
 
 With GDAL (it comes in the conda environment) or rasterio:
@@ -808,7 +901,7 @@ pip install "monitoreo[notebook] @ https://github.com/monitoreo-obsnev/monitoreo
 ```python
 import monitoreo.services as mo
 from monitoreo import notebook
-mo.init()
+mo.init(shared=True)  # or mo.init('my-ee-project')
 
 m = notebook.Map()
 cite = notebook.add_map(m, {'wdpa_id': 389011}, 'NDVI', 'Sentinel-2', '2023-06-01', '2023-08-31')
@@ -855,7 +948,7 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 
 | Function | What it does | Returns |
 |---|---|---|
-| `init(project, shared)` | Connects to Earth Engine: with your project or, without it (or with `shared=True`), with the shared account of MonitorEO, which does not export to Google Drive | the project |
+| `init(project, shared)` | Connects to Earth Engine: with your project (or that of `EE_PROJECT`) or, with `shared=True`, with the shared account of MonitorEO, which does not export to Google Drive; with neither, it asks for a project | the project |
 | `own_projects(known=())` | Your Google Cloud projects registered in Earth Engine (those MonitorEO finds, without computing), to choose one | `account`, `projects` (`project`, `name`, `registration`), `register` |
 | `about(lang)` | Description, acknowledgements, logos and links | dict |
 | `parameters.save(analysis, args, path)`, `parameters.check(source)`, `parameters.run(source, **outputs)` | The parameters of an analysis as JSON: save them, say what can be applied, compute them again ([section 15](#15-the-parameters-of-an-analysis-as-json)) | path; dict (`analysis`, `parameters`, `not_applied`); the result |
@@ -884,6 +977,10 @@ res = parameters.run(p, csv='ndvi_landsat.csv')   # compute it (res['not_applied
 | `compare_series(..., other_start, other_end, step)` | Comparison of periods | `profile`, `rows`, `csv`, `chart` |
 | `compare_map(...)` / `download_comparison(..., path)` | Map of the difference | like `map_layer` / `download_image` |
 | `burn_severity(region, sensor, start, end, other_start, other_end, path, csv, index, collection)` | Burn severity (dNBR, USGS classes; with `index='RBR'`, the RBR; with `index='RdNBR'`, the RdNBR and the classes of Miller and Thode, also with MODIS) | `classes`, `burned_ha` (or `stats` of the RBR; the RdNBR, all three), `file` |
+| `image_count(region, variable, sensor, start, end, step, season)` | Images and valid observations of each step of a period ([more](#how-many-images-a-period-has)) | `rows`, `summary`, `csv`, `chart` |
+| `recovery_metrics(region, variable, sensor, start, end, event, affected, control, ring, pairs, ...)` | Severity and recovery after a disturbance (Marcos et al., 2023), with a control ([more](#recovery-after-a-disturbance)) | `metrics`, `rows`, `series`, `csv`, `chart` |
+| `recovery_map(region, variable, sensor, start, end, event, season, path, ...)` | The recovery on each pixel, as a GeoTIFF | `file`, `yearly`, `bands`, `summary` |
+| `control_ring(region, gap, width, exclude, within, match, path)` | The control ring around an affected area | `region`, `where`, `ha`, `file` |
 | `export_image(...)` / `time_series_to_drive(...)` | Exports to Google Drive | `operation`, `file`, `folder` |
 | `task_status(operation)` | State of an export | `state`, `progress`, `error` |
 | `download_variables(recipe, area, folder, ...)` | Recipe of variables as GeoTIFF | summary |

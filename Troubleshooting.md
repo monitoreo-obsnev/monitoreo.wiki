@@ -41,7 +41,7 @@ the message you saw.
 
 **"Please authorize access to your Earth Engine account" or "credentials not found".** You have not authenticated on
 this computer: `earthengine authenticate` in the terminal of the environment, or the **Authenticate…** button of QGIS
-([Getting started](Getting-started#2-authentication)).
+([Python package](Python-package#installation), [QGIS plugin](QGIS-plugin#installation)).
 
 **"Project ... is not registered" or "Caller does not have required permission to use project".** The project is not
 registered in Earth Engine or your account has no permission on it. Check the ID (not the display name) and register it
@@ -53,12 +53,23 @@ MonitorEO: sign in with your account and give your project in the tool (`mo.init
 environment variable `EE_PROJECT`. With the shared account, the GeoTIFFs of not very large regions are downloaded to
 your computer (`download_image`, **Map (GeoTIFF)** with **Add the layer to the map**).
 
+**"no Earth Engine project" (Python).** The Python package alone does not use the shared account unless asked: give
+your project (`mo.init('my-ee-project')` or the variable `EE_PROJECT`) or, as a user of MonitorEO,
+`mo.init(shared=True)` ([terms of use](Concepts#terms-of-use-of-the-shared-account)).
+
+**"the shared account of MonitorEO is only for the tools of MonitorEO: update yours" or "this installation may not use
+the shared account of MonitorEO".** Your version of the tool is older than v0.3.103 (package 0.3.113, MonitorEO Campo 0.5.4) and does not tell
+the shared account its name (update it), or that installation or address is blocked for using it outside its
+[terms of use](Concepts#terms-of-use-of-the-shared-account). Meanwhile, use your account and your project. In the
+assistant, "the language model of MonitorEO only answers the assistants of MonitorEO" means the same for its model:
+choose a model on your computer in **Settings**.
+
 **"cannot connect to Earth Engine with the shared account of MonitorEO".** The shared account does not respond: there is
 no internet connection, too many connections were made from your network in an hour or the service is down. Try again
 later or use your account and your project. The same if a large computation fails because of the quota of the shared
 account, which all its users share.
 
-**"you have spent your research EECUs of this month".** With the shared account, each user has 25 EECU-h of
+**"you have spent your research EECUs of this month".** With the shared account, each user has 100 EECU-h of
 computation per month, for research only; when they are spent, the shared account does not compute for them until the
 1st of the next month. Switch to your Earth Engine account and your project (as above) ([Concepts](Concepts#eecus-and-research-eecus)).
 
@@ -302,7 +313,7 @@ the connection is back.
 ## Python and MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** You are in another Python: activate the environment
-(`conda activate monitoreo`) or install the package in yours ([Getting started](Getting-started)).
+(`conda activate monitoreo`) or install the package in yours ([Python package](Python-package#installation)).
 
 **Strange errors when importing (`typing_extensions`, `pydantic`, `numpy`) in the MCP.** Packages installed with
 `pip install --user` in `~/.local` replace those of the environment. Put `PYTHONNOUSERSITE=1` in the `env` of the MCP
@@ -316,7 +327,7 @@ conda environment (`conda install -c conda-forge gdal`).
 opens: a comma is usually missing or extra) and that you have not deleted what the file already had, and quit Claude
 Desktop completely before opening it (macOS: `Cmd+Q`; Windows: **☰ > File > Exit**). The server logs are in the
 **Developer** menu of Claude Desktop (on macOS, in `~/Library/Logs/Claude/mcp-server-monitoreo.log`; on Windows, in
-`%APPDATA%\Claude\logs\`). Step by step: [step-by-step installation](Step-by-step-installation#step-6-add-monitoreo-to-claude-desktop).
+`%APPDATA%\Claude\logs\`). Step by step: [step-by-step installation](MCP-server#step-6-add-monitoreo-to-claude-desktop).
 
 **The MCP does not update.** It needs a connection to GitHub when it starts and the package must be installed in the
 environment (not a development copy). Restart the client so it starts again.

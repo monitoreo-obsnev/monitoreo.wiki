@@ -16,44 +16,46 @@ WIKI = Path(__file__).resolve().parent.parent
 # (heading of the group, [(page, title in the sidebar), ...]) for each language
 SIDEBAR = {
     "es": [
-        ("Empezar", [("Primeros-pasos", "Primeros pasos"),
-                     ("Instalación-paso-a-paso", "Instalación paso a paso"),
+        ("Empezar", [("Home", "Inicio"),
                      ("Cuenta-de-Earth-Engine", "Cuenta de Earth Engine"),
                      ("Conceptos", "Conceptos")]),
-        ("Herramientas", [("App-de-Earth-Engine", "App de Earth Engine"),
-                          ("QGIS", "QGIS"),
-                          ("MCP", "MCP: Claude y otros asistentes"),
+        ("Herramientas", [("Visor-de-resultados", "Visor de resultados"),
                           ("Asistente", "Asistente de IA"),
+                          ("App-de-Earth-Engine", "App de Earth Engine"),
+                          ("QGIS", "QGIS"),
+                          ("App-de-campo", "App de campo"),
+                          ("R", "R"),
                           ("Python", "Python"),
                           ("Línea-de-comandos", "Línea de comandos"),
-                          ("R", "R"),
-                          ("Visor-de-resultados", "Visor de resultados"),
-                          ("App-de-campo", "App de campo")]),
+                          ("MCP", "MCP: Claude y otros asistentes")]),
         ("Ayuda", [("Problemas-frecuentes", "Problemas frecuentes"),
                    ("Publicaciones", "Publicaciones del equipo: ejemplos de preguntas"),
                    ("https://github.com/monitoreo-obsnev/monitoreo/issues", "Issues"),
-                   ("Desarrollo", "Desarrollo")]),
+                   ("Desarrollo", "Desarrollo"),
+                   ("Descargas-del-plugin-de-QGIS", "Estadísticas de uso del plugin de QGIS")]),
     ],
     "en": [
-        ("Start", [("Getting-started", "Getting started"),
-                   ("Step-by-step-installation", "Step-by-step installation"),
+        ("Start", [("English", "Home"),
                    ("Earth-Engine-account", "Earth Engine account"),
                    ("Concepts", "Concepts")]),
-        ("Tools", [("Earth-Engine-app", "Earth Engine app"),
-                   ("QGIS-plugin", "QGIS plugin"),
-                   ("MCP-server", "MCP: Claude and other assistants"),
+        ("Tools", [("Results-viewer", "Results viewer"),
                    ("Assistant", "AI assistant"),
+                   ("Earth-Engine-app", "Earth Engine app"),
+                   ("QGIS-plugin", "QGIS plugin"),
+                   ("Field-app", "Field app"),
+                   ("R-package", "R package"),
                    ("Python-package", "Python package"),
                    ("Command-line", "Command line"),
-                   ("R-package", "R package"),
-                   ("Results-viewer", "Results viewer"),
-                   ("Field-app", "Field app")]),
+                   ("MCP-server", "MCP: Claude and other assistants")]),
         ("Help", [("Troubleshooting", "Troubleshooting"),
                   ("Publications", "Publications of the team: example questions"),
                   ("https://github.com/monitoreo-obsnev/monitoreo/issues", "Issues"),
-                  ("Development", "Development")]),
+                  ("Development", "Development"),
+                  ("QGIS-plugin-downloads", "QGIS plugin usage statistics")]),
     ],
 }
+
+OPEN = ("Home", "English")  # pages whose sections show without opening them
 
 HEAD = "**[Inicio](Home)** · **[English](English)**"
 MIDDLE = "**[English](English)**"
@@ -65,7 +67,8 @@ def plain(text):
     """The text of a heading as GitHub shows it: without links, code and emphasis."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
-    return re.sub(r"[`*_]", "", text).strip()
+    text = re.sub(r"(?<![^\W_])_+|_+(?![^\W_])", "", text)  # _emphasis_, not the _ inside a word (CANOPY_HEIGHT)
+    return re.sub(r"[`*]", "", text).strip()
 
 
 def slug(text):
@@ -105,7 +108,8 @@ def page_block(page, title):
     secs = sections(page)
     if not secs:
         return f"- [{title}]({page})"
-    lines = [f'<details><summary><a href="{page}">{title}</a></summary>', ""]
+    opened = " open" if page in OPEN else ""
+    lines = [f'<details{opened}><summary><a href="{page}">{title}</a></summary>', ""]
     for level, text, anchor in secs:
         indent = "  " if level == 3 else ""
         lines.append(f"{indent}- [{text}]({page}#{anchor})")

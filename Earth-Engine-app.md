@@ -168,6 +168,14 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   the patches and islands of less than **smallest** ha), gives their hectares, links to download it as GeoJSON or KML
   and **Use as the region**, which makes it the region of the next analyses (see
   [Concepts](Concepts#perimeter-of-the-burned-area)).
+- **Recovery after a disturbance**: **Date of the event (YYYY-MM-DD)**, **Step**, **Reference years** (3 by default) and
+  **Equilibrium (relative change)** (0.05); **Compute the recovery** gives the series of the affected region without its
+  seasonality (STL), its trend, the reference interval and the metrics of Marcos et al. (2023), with the period,
+  season, metric, statistic and pixel filters of the panel. The control (optional): **Use this region as the control**
+  with another region chosen, or **Control ring around the region** (with **Gap (m)** and **Width (m)**), one or the
+  other; with it, also the series of the control and the difference affected − control (BACI). The same ring checkbox
+  is in **Time series** (see [Concepts](Concepts#recovery-after-a-disturbance)). The map of the recovery on each pixel
+  is not in the app.
 - **About MonitorEO**: funding, **How to cite** and links.
 
 The results appear in a panel to the right of the map: the chart, the table and the buttons **Download CSV** and

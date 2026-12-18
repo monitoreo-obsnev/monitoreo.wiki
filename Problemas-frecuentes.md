@@ -42,7 +42,7 @@ con el mensaje que viste.
 
 **"Please authorize access to your Earth Engine account" o "credentials not found".** Falta autenticarse en este
 ordenador: `earthengine authenticate` en la terminal del entorno, o el botón **Authenticate…** de QGIS
-([Primeros pasos](Primeros-pasos#2-autenticación)).
+([Python](Python#instalación), [QGIS](QGIS#instalación)).
 
 **"Project ... is not registered" o "Caller does not have required permission to use project".** El proyecto no
 está registrado en Earth Engine o tu cuenta no tiene permiso en él. Comprueba el identificador (no el nombre visible)
@@ -54,12 +54,23 @@ compartida de MonitorEO: inicia sesión con tu cuenta y da tu proyecto en la her
 variable de entorno `EE_PROJECT`. Con la cuenta compartida, los GeoTIFF de regiones no muy grandes se descargan al
 ordenador (`download_image`, **Map (GeoTIFF)** con **Add the layer to the map**).
 
+**"no Earth Engine project" (Python).** El paquete de Python, solo, no usa la cuenta compartida sin que se le pida:
+da tu proyecto (`mo.init('mi-proyecto-ee')` o la variable `EE_PROJECT`) o, como usuario de MonitorEO,
+`mo.init(shared=True)` ([condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida)).
+
+**"the shared account of MonitorEO is only for the tools of MonitorEO: update yours" o "this installation may not use
+the shared account of MonitorEO".** Tu versión de la herramienta es anterior a la v0.3.103 (paquete 0.3.113, MonitorEO Campo 0.5.4) y no
+dice su nombre a la cuenta compartida (actualízala), o esa instalación o dirección está bloqueada por usarla fuera de sus
+[condiciones de uso](Conceptos#condiciones-de-uso-de-la-cuenta-compartida). Mientras tanto, usa tu cuenta y tu
+proyecto. En el asistente, «the language model of MonitorEO only answers the assistants of MonitorEO» quiere decir lo
+mismo para su modelo: elige un modelo en tu ordenador en **Settings**.
+
 **"cannot connect to Earth Engine with the shared account of MonitorEO".** La cuenta compartida no responde: no hay
 conexión a internet, se han pedido demasiadas conexiones desde tu red en una hora o el servicio está parado. Vuelve a
 intentarlo más tarde o usa tu cuenta y tu proyecto. Lo mismo si un cálculo grande falla por la cuota de la cuenta
 compartida, que comparten todos sus usuarios.
 
-**"you have spent your research EECUs of this month".** Con la cuenta compartida, cada usuario tiene 25 EECU-h de
+**"you have spent your research EECUs of this month".** Con la cuenta compartida, cada usuario tiene 100 EECU-h de
 cálculo al mes, solo para investigación; cuando los gasta, la cuenta compartida no calcula para él hasta el día 1 del
 mes siguiente. Pasa a tu cuenta de Earth Engine y tu proyecto
 (como arriba) ([Conceptos](Conceptos#eecu-y-research-eecus)).
@@ -306,7 +317,7 @@ a leer un minuto después: repite la petición cuando vuelva la conexión.
 ## Python y MCP
 
 **`ModuleNotFoundError: No module named 'monitoreo'`.** Estás en otro Python: activa el entorno
-(`conda activate monitoreo`) o instala el paquete en el tuyo ([Primeros pasos](Primeros-pasos)).
+(`conda activate monitoreo`) o instala el paquete en el tuyo ([Python](Python#instalación)).
 
 **Errores raros al importar (`typing_extensions`, `pydantic`, `numpy`) en el MCP.** Paquetes instalados con
 `pip install --user` en `~/.local` sustituyen a los del entorno. Pon `PYTHONNOUSERSITE=1` en el `env` del servidor
@@ -320,7 +331,7 @@ monitoreo` con el entorno activado), que el JSON es válido (si no lo es, Claude
 o sobrar una coma) y que no has borrado lo que ya tenía el fichero, y cierra Claude Desktop del todo antes de
 abrirlo (macOS: `Cmd+Q`; Windows: **☰ > File > Exit**). Los registros del servidor están en el menú **Developer** de
 Claude Desktop (en macOS, en `~/Library/Logs/Claude/mcp-server-monitoreo.log`; en Windows, en
-`%APPDATA%\Claude\logs\`). Paso a paso: [instalación paso a paso](Instalación-paso-a-paso#paso-6-añadir-monitoreo-a-claude-desktop).
+`%APPDATA%\Claude\logs\`). Paso a paso: [instalación paso a paso](MCP#paso-6-añadir-monitoreo-a-claude-desktop).
 
 **El MCP no se actualiza.** Necesita conexión con GitHub al arrancar y que el paquete esté instalado en el entorno
 (no una copia de desarrollo). Reinicia el cliente para que arranque de nuevo.

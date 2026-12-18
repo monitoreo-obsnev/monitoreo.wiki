@@ -17,8 +17,8 @@ The options (variables, regions, metrics, filters, trends) are explained in [Con
 3. The **MonitorEO** button appears in the toolbar (and in the **Web** menu). Open the panel.
 4. You can now compute: with the **Project** field empty, MonitorEO uses its shared account, without signing in. To
    compute with your Earth Engine account (and export to Google Drive), click **Authenticate…**, sign in with your
-   Google account on the page that opens (once per computer; no terminal or `earthengine authenticate` needed) and
-   type your project in **Project**.
+   Google account on the page that opens (once per computer; no terminal or `earthengine authenticate` needed),
+   choose your project in the menu of **Projects…** (or type it in **Project**) and press **Connect**.
 
 The zip contains the `monitoreo` package and the Earth Engine library: there is nothing else to install. It works in
 QGIS 4.0.3 or later, on Windows, macOS and Linux (in QGIS 3, the plugin versions up to 0.3.3). To update, install the
@@ -88,7 +88,7 @@ started at once. The warnings appear in the message bar, above the map, and stay
 With the **Project** field empty, MonitorEO computes with its shared account: there is nothing else to do (**Connect**
 checks it). To use your account, type the identifier of your Earth Engine project in **Project** and click
 **Connect**; the first time on the computer, click **Authenticate…** first and sign in with your Google account in
-the browser (see [Getting started](Getting-started)). The project is remembered for next time.
+the browser (see [Installation](#installation)). The project is remembered for next time.
 
 **Projects…** (next to **Authenticate…**; it also opens after you authenticate) shows a menu with your Google Cloud
 projects registered in Earth Engine and **Shared account of MonitorEO (empty project)**: the one you choose goes to
@@ -98,7 +98,7 @@ of BigQuery and, when one of them has the Resource Manager API enabled, all of t
 without computing: if yours is missing, type it in **Project**
 ([Earth Engine account](Earth-Engine-account#3-your-project-in-monitoreo)).
 
-With the shared account you have your **research EECUs** (25 EECU-h a month, for research only): when you have spent
+With the shared account you have your **research EECUs** (100 EECU-h a month, for research only): when you have spent
 them, the shared account does not compute for you until next month. When Earth Engine puts the project in restricted
 mode, the message bar warns of it. The plugin does not show the EECUs spent: its count was not that of Earth Engine
 ([Concepts](Concepts#eecus-and-research-eecus)).

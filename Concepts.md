@@ -13,15 +13,15 @@ by **themes**: first the theme, then its variables and its own analyses (the bur
 
 | Theme | Variables |
 |---|---|
-| Vegetation | NDVI, EVI, LAI, CLre, CLreB7, WAVI, MSAVI2, GPP, NPP, TCB, TCG, TCW, CANOPY_HEIGHT, TREE_COVER |
-| Water | NDWI, LSWI, MSI, Chl-a, NDCI |
-| Snow | NDSI, SCF, SCD, SMOD |
-| Fire | NBR, RBR, RdNBR, BURNDATE, and the burn severity |
-| Energy and temperature | LST, LST_NIGHT, ALBEDO, ET, LE |
-| Atmosphere | ARSL, CF |
-| Climate | PRECIP, TMEAN, TMIN, TMAX, PET, AET, CWD, SOILM, VPD, PDSI, SPEI1, SPEI3, SPEI6, SPEI12, BIO01 to BIO19 |
-| Terrain | ELEVATION, SLOPE, ASPECT, TWI |
-| Ecosystems | ECOREGION, BIOME (categorical layers, of classes) |
+| Vegetation | [NDVI](#ndvi-normalized-difference-vegetation-index), [EVI](#evi-enhanced-vegetation-index), [LAI](#lai-leaf-area-index), [CLre](#clre-and-clreb7-red-edge-chlorophyll-index), [CLreB7](#clre-and-clreb7-red-edge-chlorophyll-index), [WAVI](#wavi-water-adjusted-vegetation-index), [MSAVI2](#msavi2-modified-soil-adjusted-vegetation-index), [GPP](#gpp-and-npp-gross-and-net-primary-production), [NPP](#gpp-and-npp-gross-and-net-primary-production), [TCB](#tcb-tcg-and-tcw-tasseled-cap-of-landsat), [TCG](#tcb-tcg-and-tcw-tasseled-cap-of-landsat), [TCW](#tcb-tcg-and-tcw-tasseled-cap-of-landsat), [CANOPY_HEIGHT](#canopy_height-and-tree_cover-canopy-height-and-tree-cover), [TREE_COVER](#canopy_height-and-tree_cover-canopy-height-and-tree-cover) |
+| Water | [NDWI](#ndwi-normalized-difference-water-index), [LSWI](#lswi-land-surface-water-index), [MSI](#msi-moisture-stress-index), [Chl-a](#chl-a-chlorophyll-a-in-water), [NDCI](#ndci-normalized-difference-chlorophyll-index) |
+| Snow | [NDSI](#ndsi-normalized-difference-snow-index), [SCF](#scf-snow-cover-frequency), [SCD](#scd-snow-cover-days), [SMOD](#smod-snow-melt-out-day) |
+| Fire | [NBR](#nbr-and-rbr-fires), [RBR](#nbr-and-rbr-fires), [RdNBR](#rdnbr-relative-dnbr-fires), [BURNDATE](#burndate-burn-date), and the burn severity |
+| Energy and temperature | [LST](#lst-land-surface-temperature), [LST_NIGHT](#lst-land-surface-temperature), [ALBEDO](#albedo), [ET](#et-and-le-evapotranspiration-and-latent-heat), [LE](#et-and-le-evapotranspiration-and-latent-heat) |
+| Atmosphere | [ARSL](#arsl-aerosol-optical-depth), [CF](#cf-cloud-frequency) |
+| Climate | [PRECIP](#climate-precipitation-temperature-and-water-balance), [TMEAN](#climate-precipitation-temperature-and-water-balance), [TMIN](#climate-precipitation-temperature-and-water-balance), [TMAX](#climate-precipitation-temperature-and-water-balance), [PET](#climate-precipitation-temperature-and-water-balance), [AET](#climate-precipitation-temperature-and-water-balance), [CWD](#climate-precipitation-temperature-and-water-balance), [SOILM](#climate-precipitation-temperature-and-water-balance), [VPD](#climate-precipitation-temperature-and-water-balance), [PDSI](#pdsi-and-spei-drought-indices), [SPEI1](#pdsi-and-spei-drought-indices), [SPEI3](#pdsi-and-spei-drought-indices), [SPEI6](#pdsi-and-spei-drought-indices), [SPEI12](#pdsi-and-spei-drought-indices), [BIO01](#bio01-to-bio19-bioclimatic-variables-of-worldclim) to [BIO19](#bio01-to-bio19-bioclimatic-variables-of-worldclim) |
+| Terrain | [ELEVATION](#elevation-and-slope-elevation-and-slope), [SLOPE](#elevation-and-slope-elevation-and-slope), [ASPECT](#aspect-aspect), [TWI](#twi-topographic-wetness-index) |
+| Ecosystems | [ECOREGION](#ecoregion-and-biome-ecoregions-and-biomes), [BIOME](#ecoregion-and-biome-ecoregions-and-biomes) (categorical layers, of classes) |
 
 In Python, the command line, R and the MCP server, `list_variables` gives the theme of each variable and filters by it
 (`theme='climate'`, `--theme climate`, `mo_variables(theme = "climate")`).
@@ -32,51 +32,51 @@ Catalog**, the datasets of that catalog by its own themes ([GEE Community Catalo
 
 | Variable | What it measures | Sensors (pixel) | Unit |
 |---|---|---|---|
-| `NDVI` | Normalized difference vegetation index | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 and Aqua MYD13Q1 (250 m) | – |
-| `EVI` | Enhanced vegetation index | Sentinel-2, Landsat, MODIS MOD13Q1 and MYD13Q1 | – |
-| `LAI` | Leaf area index | MODIS MCD15A3H (500 m) | – |
-| `CLre` | Red-edge chlorophyll index (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
-| `CLreB7` | Red-edge chlorophyll index with B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
-| `WAVI` | Water adjusted vegetation index | Sentinel-2 (10 m) | – |
-| `MSAVI2` | Modified soil adjusted vegetation index | Sentinel-2 (10 m), Landsat | – |
-| `TCB`, `TCG`, `TCW` | Tasseled Cap brightness, greenness and wetness | Landsat | – |
-| `GPP`, `NPP` | Gross and net primary production, yearly | MODIS Terra MOD17A3HGF and Aqua MYD17A3HGF (500 m) | kg C/m²/year |
-| `Chl-a` | Chlorophyll concentration (water) | Sentinel-2 (20 m), MODIS Aqua and Terra L3SMI (4.6 km) | mg m⁻³ |
-| `NDCI` | Normalized difference chlorophyll index (water) | Sentinel-2 (20 m) | – |
-| `NDWI` | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023), MOD09A1 and MYD09A1 (500 m, 8 days) | – |
-| `LSWI` | Land surface water index | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 and MYD09A1 (500 m, 8 days) | – |
-| `MSI` | Moisture stress index (SWIR1 / NIR) | Sentinel-2 (20 m), Landsat | – |
-| `NDSI` | Normalized difference snow index | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
-| `SCF` | Snow cover frequency | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 and MYD10A1 (500 m) | % |
-| `SCD` | Snow cover days | Landsat, Sentinel-2, MODIS MOD10A1 and MYD10A1 | days |
-| `SMOD` | Snow melt-out day | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | day of year |
-| `ET` | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
-| `LE` | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
-| `LST` | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
-| `LST_NIGHT` | Land surface temperature of the night | MODIS MOD11A1 and MYD11A1 (1 km), ECOSTRESS (70 m) | ºC |
-| `ALBEDO` | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
-| `ARSL` | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
-| `NBR` | Normalized burn ratio (fires) | Sentinel-2 (20 m), Landsat | – |
-| `RBR` | Relativized Burn Ratio: burn severity, continuous (compares two periods) | Sentinel-2 (20 m), Landsat | – |
-| `RdNBR` | Relative dNBR: burn severity, with its classes (compares two periods) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA and Aqua MYD09GA (500 m) | – |
-| `BURNDATE` | Burn date: the day of the year when each pixel burned | MODIS MCD64A1 (500 m, since 2000), ESA FireCCI51 (250 m, 2001-2020) | day of year |
-| `ELEVATION` | Elevation | Copernicus DEM GLO-30 (30 m) | m |
-| `SLOPE` | Slope | Copernicus DEM GLO-30 | degrees |
-| `ASPECT` | Aspect: the direction each slope faces | Copernicus DEM GLO-30 | degrees from the north |
-| `TWI` | Topographic wetness index | MERIT Hydro (90 m) | – |
-| `CANOPY_HEIGHT` | Canopy height (2020) | ETH Global Canopy Height (10 m) | m |
-| `TREE_COVER` | Tree cover (2000) | Hansen Global Forest Change v1.13 (30 m) | % |
-| `CF` | Cloud frequency | MODIS Terra MOD09GA and Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
-| `PRECIP` | Precipitation | ERA5-Land (11 km) and TerraClimate (4.6 km), monthly; CHIRPS (5.5 km), daily | mm/month, mm/day |
-| `TMEAN`, `TMIN`, `TMAX` | Mean, minimum and maximum air temperature | ERA5-Land; `TMIN` and `TMAX`, also TerraClimate | °C |
-| `PET`, `AET`, `CWD` | Reference and actual evapotranspiration, climatic water deficit | TerraClimate | mm/month |
-| `SOILM` | Soil moisture | TerraClimate | mm |
-| `VPD` | Vapour pressure deficit | TerraClimate | kPa |
-| `PDSI` | Palmer drought severity index | TerraClimate, monthly | – |
-| `SPEI1`, `SPEI3`, `SPEI6`, `SPEI12` | Standardised precipitation-evapotranspiration index of 1, 3, 6 and 12 months | SPEIbase v2.11 (0.5°, monthly, 1901-2024) | – |
-| `BIO01` to `BIO19` | Bioclimatic variables (climate of 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
-| `ECOREGION` | Ecoregion of each pixel (its code, `ECO_ID`) | RESOLVE Ecoregions 2017 (1 km) | class, no unit |
-| `BIOME` | Biome of each pixel (its code, `BIOME_NUM`) | RESOLVE Ecoregions 2017 (1 km) | class, no unit |
+| [`NDVI`](#ndvi-normalized-difference-vegetation-index) | Normalized difference vegetation index | Sentinel-2 (10 m), Landsat (30 m), MODIS Terra MOD13Q1 and Aqua MYD13Q1 (250 m) | – |
+| [`EVI`](#evi-enhanced-vegetation-index) | Enhanced vegetation index | Sentinel-2, Landsat, MODIS MOD13Q1 and MYD13Q1 | – |
+| [`LAI`](#lai-leaf-area-index) | Leaf area index | MODIS MCD15A3H (500 m) | – |
+| [`CLre`](#clre-and-clreb7-red-edge-chlorophyll-index) | Red-edge chlorophyll index (B8 / B5 − 1) | Sentinel-2 (20 m) | – |
+| [`CLreB7`](#clre-and-clreb7-red-edge-chlorophyll-index) | Red-edge chlorophyll index with B7 (B7 / B5 − 1) | Sentinel-2 (20 m) | – |
+| [`WAVI`](#wavi-water-adjusted-vegetation-index) | Water adjusted vegetation index | Sentinel-2 (10 m) | – |
+| [`MSAVI2`](#msavi2-modified-soil-adjusted-vegetation-index) | Modified soil adjusted vegetation index | Sentinel-2 (10 m), Landsat | – |
+| [`TCB`](#tcb-tcg-and-tcw-tasseled-cap-of-landsat), [`TCG`](#tcb-tcg-and-tcw-tasseled-cap-of-landsat), [`TCW`](#tcb-tcg-and-tcw-tasseled-cap-of-landsat) | Tasseled Cap brightness, greenness and wetness | Landsat | – |
+| [`GPP`](#gpp-and-npp-gross-and-net-primary-production), [`NPP`](#gpp-and-npp-gross-and-net-primary-production) | Gross and net primary production, yearly | MODIS Terra MOD17A3HGF and Aqua MYD17A3HGF (500 m) | kg C/m²/year |
+| [`Chl-a`](#chl-a-chlorophyll-a-in-water) | Chlorophyll concentration (water) | Sentinel-2 (20 m), MODIS Aqua and Terra L3SMI (4.6 km) | mg m⁻³ |
+| [`NDCI`](#ndci-normalized-difference-chlorophyll-index) | Normalized difference chlorophyll index (water) | Sentinel-2 (20 m) | – |
+| [`NDWI`](#ndwi-normalized-difference-water-index) | Normalized difference water index | Sentinel-2, Landsat, MODIS MOD09GA (463 m, until 2023), MOD09A1 and MYD09A1 (500 m, 8 days) | – |
+| [`LSWI`](#lswi-land-surface-water-index) | Land surface water index | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 and MYD09A1 (500 m, 8 days) | – |
+| [`MSI`](#msi-moisture-stress-index) | Moisture stress index (SWIR1 / NIR) | Sentinel-2 (20 m), Landsat | – |
+| [`NDSI`](#ndsi-normalized-difference-snow-index) | Normalized difference snow index | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | – |
+| [`SCF`](#scf-snow-cover-frequency) | Snow cover frequency | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 and MYD10A1 (500 m) | % |
+| [`SCD`](#scd-snow-cover-days) | Snow cover days | Landsat, Sentinel-2, MODIS MOD10A1 and MYD10A1 | days |
+| [`SMOD`](#smod-snow-melt-out-day) | Snow melt-out day | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 and MYD10A1 (500 m) | day of year |
+| [`ET`](#et-and-le-evapotranspiration-and-latent-heat) | Evapotranspiration | MODIS MOD16A2GF and MOD16A2 (500 m) | kg/m²/8 days |
+| [`LE`](#et-and-le-evapotranspiration-and-latent-heat) | Latent heat | MODIS MOD16A2GF and MOD16A2 | J/m²/day |
+| [`LST`](#lst-land-surface-temperature) | Land surface temperature | Landsat, MODIS MOD11A1 and MYD11A1 (1 km) | ºC |
+| [`LST_NIGHT`](#lst-land-surface-temperature) | Land surface temperature of the night | MODIS MOD11A1 and MYD11A1 (1 km), ECOSTRESS (70 m) | ºC |
+| [`ALBEDO`](#albedo) | Albedo | Sentinel-2 (20 m), Landsat, MODIS MCD43A3 (500 m) | – |
+| [`ARSL`](#arsl-aerosol-optical-depth) | Aerosol optical depth | MODIS MCD19A2 (1 km) | – |
+| [`NBR`](#nbr-and-rbr-fires) | Normalized burn ratio (fires) | Sentinel-2 (20 m), Landsat | – |
+| [`RBR`](#nbr-and-rbr-fires) | Relativized Burn Ratio: burn severity, continuous (compares two periods) | Sentinel-2 (20 m), Landsat | – |
+| [`RdNBR`](#rdnbr-relative-dnbr-fires) | Relative dNBR: burn severity, with its classes (compares two periods) | Sentinel-2 (20 m), Landsat (30 m), MODIS Terra MOD09GA and Aqua MYD09GA (500 m) | – |
+| [`BURNDATE`](#burndate-burn-date) | Burn date: the day of the year when each pixel burned | MODIS MCD64A1 (500 m, since 2000), ESA FireCCI51 (250 m, 2001-2020) | day of year |
+| [`ELEVATION`](#elevation-and-slope-elevation-and-slope) | Elevation | Copernicus DEM GLO-30 (30 m) | m |
+| [`SLOPE`](#elevation-and-slope-elevation-and-slope) | Slope | Copernicus DEM GLO-30 | degrees |
+| [`ASPECT`](#aspect-aspect) | Aspect: the direction each slope faces | Copernicus DEM GLO-30 | degrees from the north |
+| [`TWI`](#twi-topographic-wetness-index) | Topographic wetness index | MERIT Hydro (90 m) | – |
+| [`CANOPY_HEIGHT`](#canopy_height-and-tree_cover-canopy-height-and-tree-cover) | Canopy height (2020) | ETH Global Canopy Height (10 m) | m |
+| [`TREE_COVER`](#canopy_height-and-tree_cover-canopy-height-and-tree-cover) | Tree cover (2000) | Hansen Global Forest Change v1.13 (30 m) | % |
+| [`CF`](#cf-cloud-frequency) | Cloud frequency | MODIS Terra MOD09GA and Aqua MYD09GA (1 km), Sentinel-2, Landsat | % |
+| [`PRECIP`](#climate-precipitation-temperature-and-water-balance) | Precipitation | ERA5-Land (11 km) and TerraClimate (4.6 km), monthly; CHIRPS (5.5 km), daily | mm/month, mm/day |
+| [`TMEAN`](#climate-precipitation-temperature-and-water-balance), [`TMIN`](#climate-precipitation-temperature-and-water-balance), [`TMAX`](#climate-precipitation-temperature-and-water-balance) | Mean, minimum and maximum air temperature | ERA5-Land; `TMIN` and `TMAX`, also TerraClimate | °C |
+| [`PET`](#climate-precipitation-temperature-and-water-balance), [`AET`](#climate-precipitation-temperature-and-water-balance), [`CWD`](#climate-precipitation-temperature-and-water-balance) | Reference and actual evapotranspiration, climatic water deficit | TerraClimate | mm/month |
+| [`SOILM`](#climate-precipitation-temperature-and-water-balance) | Soil moisture | TerraClimate | mm |
+| [`VPD`](#climate-precipitation-temperature-and-water-balance) | Vapour pressure deficit | TerraClimate | kPa |
+| [`PDSI`](#pdsi-and-spei-drought-indices) | Palmer drought severity index | TerraClimate, monthly | – |
+| [`SPEI1`](#pdsi-and-spei-drought-indices), [`SPEI3`](#pdsi-and-spei-drought-indices), [`SPEI6`](#pdsi-and-spei-drought-indices), [`SPEI12`](#pdsi-and-spei-drought-indices) | Standardised precipitation-evapotranspiration index of 1, 3, 6 and 12 months | SPEIbase v2.11 (0.5°, monthly, 1901-2024) | – |
+| [`BIO01`](#bio01-to-bio19-bioclimatic-variables-of-worldclim) to [`BIO19`](#bio01-to-bio19-bioclimatic-variables-of-worldclim) | Bioclimatic variables (climate of 1960-1990) | WorldClim 1.4 (1 km) | °C, mm, % |
+| [`ECOREGION`](#ecoregion-and-biome-ecoregions-and-biomes) | Ecoregion of each pixel (its code, `ECO_ID`) | RESOLVE Ecoregions 2017 (1 km) | class, no unit |
+| [`BIOME`](#ecoregion-and-biome-ecoregions-and-biomes) | Biome of each pixel (its code, `BIOME_NUM`) | RESOLVE Ecoregions 2017 (1 km) | class, no unit |
 
 The sensors are written `Sentinel-2`, `Landsat` (Landsat 5, 7 until May 2003, 8 and 9 together) and `Modis`; the elevation and the
 slope and the aspect, `Copernicus`, and the topographic wetness index, `MERIT Hydro` (fixed layers, without dates); the climate,
@@ -130,16 +130,17 @@ The basics to understand the variables and use them with care (true of any satel
 - **Clouds, shadows and snow** hide the surface: MonitorEO removes those pixels (see [Per-pixel filters](#per-pixel-filters))
   and summarizes the images that are left. In winter, in high mountains, few may be left: look at `n_images` and
   `n_pixels`.
-- **Each sensor gives somewhat different values.** Their bands are not identical, so the Sentinel-2 NDVI is not exactly
-  that of Landsat or of MODIS: do not mix sensors in a series or a trend. `Landsat` merges the surface reflectance of
-  Collection 2 Level 2 of Landsat 5, 7 (until May 2003), 8 and 9, processed by the USGS, without adjusting them to one
-  another with coefficients between sensors: the published ones
-  ([Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024)) were fitted on data processed before Collection 2.
-  Small, systematic differences remain: with Collection 2, over Europe, about 0.02 of NDVI between Landsat 5 and 7 and
-  about 0.03 between Landsat 7 and 8
-  ([Trevisiol et al., 2024](https://doi.org/10.1109/TGRS.2023.3343071)). In trends of decades, a step in 2013 (from
-  Landsat 5 and 7 to Landsat 8, after the gap of May 2012 to March 2013) may be the change of sensor: compare it with
-  MODIS (since 2000) or Sentinel-2 (since 2017). Data of Landsat given by their ID are taken as they are.
+- **Each sensor gives somewhat different values.** Their bands are not identical, so the Sentinel-2 NDVI is not
+  exactly that of Landsat or of MODIS: do not mix sensors in a series or a trend. `Landsat` merges the surface
+  reflectance of Collection 2 Level 2 of Landsat 5, 7 (until May 2003), 8 and 9, processed by the USGS. Without
+  adjustment, small, systematic differences remain: with Collection 2, over Europe, about 0.02 of NDVI between Landsat
+  5 and 7 and about 0.03 between Landsat 7 and 8 ([Trevisiol et al.,
+  2024](https://doi.org/10.1109/TGRS.2023.3343071)); Landsat 8 and 9 carry almost the same sensor. That is why, by
+  default, MonitorEO turns the reflectance of Landsat 5 and 7 into that of Landsat 8 and 9 ([Landsat 5 and 7
+  harmonized](#per-pixel-filters), with functions that MonitorEO fitted on Collection 2). Even so, in trends of
+  decades a step in 2013 (from Landsat 5 and 7 to Landsat 8, after the gap of May 2012 to March 2013) may be the
+  change of sensor: compare it with MODIS (since 2000) or Sentinel-2 (since 2017). Data of Landsat given by their ID
+  are taken as they are.
 - **It is an estimate.** For management decisions, check the values against field data or knowledge of the place.
 
 On the sensors: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.rse.2011.11.026)), Landsat
@@ -229,8 +230,8 @@ are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B7 (red edge, 783 nm
 - **How to read them**: without unit. In a summer of the pine forest of the valley of Ordesa, TCB about 0.2, TCG 0.1 to
   0.16 and TCW about −0.04; bare soil and rock raise the brightness, and a fire, a harvest or a pest lowers the wetness,
   which recovers more slowly than the greenness.
-- **Beware**: for series that cross 2013, quality `harmonize` (Landsat 5 and 7 as Landsat 8 and 9); the brightness can
-  go up or down after a fire, so the greenness and the wetness say more of the recovery.
+- **Beware**: series that cross 2013 have Landsat 5 and 7 harmonized with Landsat 8 and 9 by default (quality
+  `harmonize`); the brightness can go up or down after a fire, so the greenness and the wetness say more of the recovery.
 
 ### GPP and NPP: gross and net primary production
 
@@ -1122,7 +1123,7 @@ What changes from the variables of the catalog:
 - **Private assets** (e.g. `projects/my-project/assets/my_map`) are read with the account that computes. The shared
   account of MonitorEO and the Earth Engine app read **public data only**: the Earth Engine data catalog, the GEE
   Community Catalog and the assets that their owner shares with anyone. Compute yours with your Earth Engine account and
-  your project ([Getting started](Getting-started#1-earth-engine-account-and-project)).
+  your project ([Earth Engine account](Earth-Engine-account)).
 
 ### Several bands: their sum or their mean
 
@@ -1322,7 +1323,9 @@ With any of them, `within` keeps only its part inside another region
   or without accents: `find_admin_units('monachil', level=3)`, `mo_admin_units("monachil", level = 3)`,
   `monitoreo units monachil --level 3`, level 3 in QGIS and the app, or the assistant. Names repeat (Castejón,
   Torrent...): each one comes with its province. The shared lands (mancomunidades, facerías) are not municipalities,
-  so they are not there. Every result of a municipality credits the IGN.
+  so they are not there. Every result of a municipality credits the IGN, and every municipality of the table carries
+  the properties `source`, `citation`, `license`, `license_url` and `modifications`, which stay with the geometries
+  exported from Earth Engine (the asset has them too, with a `description`).
 - Islands are those of more than 1 km² of Global Islands (Sayre et al. 2019, licence CC BY-SA 4.0), with their name
   if they have one (in English: *Majorca*).
 - Vector files need GDAL (the conda environment and QGIS bring it).
@@ -1421,6 +1424,13 @@ Engine app too. (*IHO Sea Areas* itself, of 2018, has a licence CC BY-NC-SA 4.0:
   *Mediterranean* give it first. A list of seas, instead, gives a result per sea.
 - Most seas (75 of the 101) have more than 100,000 km²: they are [large areas](#large-areas).
 - The results of a sea cite Marine Regions, with its credit line.
+- **The table carries its attribution**: every sea of the public table of Earth Engine
+  (`projects/ee-ugr-default-project/assets/monitoreo/seas_iho`) has the properties `source`, `citation`, `doi`,
+  `license` (`CC-BY-4.0`), `license_url` and `modifications` (what MonitorEO changed: the dissolution by sea, the
+  repairs, the simplification and the rounding of the coordinates), which stay with the geometries exported from Earth
+  Engine; the asset has them too, with a `description` and the disclaimer of Marine Regions (the data have no legal
+  value and are not meant for navigation). The original data and their current versions are at
+  [marineregions.org](https://www.marineregions.org).
 
 | Tool | How |
 |---|---|
@@ -1846,7 +1856,7 @@ quality={'scene_clouds': 20}                  # only scenes with less than 20 % 
 quality={'topographic': True}                 # Landsat: topographic correction (see below)
 quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-2 and Landsat, see below)
 quality={'water': 'permanent'}                # the permanent water of the JRC, not that flagged in each image (see below)
-quality={'harmonize': True}                   # Landsat 5 and 7 as Landsat 8 and 9 (see below)
+quality={'harmonize': False}                  # Landsat 5 and 7 as they are, not as Landsat 8 and 9 (see below)
 quality={'landsat7': True}                    # Landsat 7 after 2003 too, with its stripes (see below)
 ```
 
@@ -1871,15 +1881,43 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   observations of 1984 to 2021. The flag of each image takes dark surfaces for water: after the fire of Lanjarón of
   2005, Landsat 5 flagged as water 442 of the 3384 ha burned. The burn severity uses it whenever the water filter is on,
   and the series of a burned area should use it too.
-- **Landsat 5 and 7 harmonized** (`{'harmonize': True}`, off by default): the sensors of Landsat 5 (TM) and 7 (ETM+)
+- **Landsat 5 and 7 harmonized** (`{'harmonize': True}`, on by default): the sensors of Landsat 5 (TM) and 7 (ETM+)
   see the same surface with other reflectances than that of Landsat 8 and 9 (OLI), whose bands are narrower: its NDVI
-  is higher. In a series from 1985 to 2025 that is a step in 2013 that a trend takes for a change. With `harmonize`,
-  each reflectance band of Landsat 5 and 7 is turned into that of OLI with the ordinary least squares functions of ETM+
-  to OLI of [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024) (OLI = 0.0412 + 0.8462 × NIR of ETM+, for
-  example), before the variable is computed. Only for the variables of Landsat computed from its reflectance (not
-  the LST, the SCF, the SCD, the SMOD or the CF). In the command line, `--harmonize`; in QGIS and the Earth Engine app,
-  the check box **Harmonize Landsat 5 and 7 with Landsat 8 and 9**. The difference between a burned area and its
-  control (both with the same sensors) does not need it; the trend of one area over the change of sensor does.
+  is higher, also in Collection 2 (on average over the land, that of OLI is 0.031 above that of ETM+, and that of ETM+
+  0.015 above that of TM). In a series from 1985 to 2025 that is a step in 2013 that a trend takes for a change. So,
+  by default, each reflectance band of Landsat 5 and 7 is turned into that of OLI before the variable is computed,
+  with functions that MonitorEO fitted on Collection 2: one for Landsat 7 (ETM+ to OLI; for example, OLI = 0.0048 +
+  1.0225 × NIR of ETM+) and one for Landsat 5 (TM to OLI); Landsat 8 and 9 do not change. They were fitted with the
+  method of [Roy et al., 2016](https://doi.org/10.1016/j.rse.2015.12.024), on images of two satellites that sensed the
+  same ground one day apart where the swaths of adjacent paths overlap: 6853 pairs of ETM+ and OLI (2013–2016) and
+  9775 of TM and ETM+ (1999–2011), at random points of the 14 biomes of the Earth weighted by their land area, by
+  reduced major axis ([Warton et al., 2006](https://doi.org/10.1017/S1464793106007007)), which treats both sensors
+  alike. With them, the NDVI of Landsat 7 differs from that of Landsat 8 by 0.003 on average (by about 0.01 at most in
+  any biome), and that of Landsat 5 from that of Landsat 7 by 0.001; the folder
+  [harmonization](https://github.com/monitoreo-obsnev/monitoreo/tree/main/harmonization) of the repository has the
+  sample, the fit and its validation. Until v0.3.103 they were the functions of ETM+ to OLI of Roy et al. (2016)
+  themselves, fitted on data processed before Collection 2, whose slopes (0.85 to 0.91) lowered the dNBR of a fire by
+  about 15 %. It applies to the variables of Landsat computed from its reflectance, the NBR of the burn severity too:
+  the dNBR of a fire between images of Landsat 5 or 7 is a little lower than without it (in an example, 0.62 instead
+  of 0.64), as it would be seen by Landsat 8. The TM changed over its life: the difference of the NDVI between ETM+
+  and TM grew from about 0.007 in 1999 to 0.021 in 2011, and one function for the whole period leaves about −0.008 in
+  1999 and +0.004 in 2011 (before 1999 there is no ETM+ to check it with). Nor was the function of Landsat 7 checked
+  after 2016 (its images after 2003 come with **Also Landsat 7 after 2003**), when its orbit drifted. It does not
+  apply to the LST, the SCF, the SCD, the SMOD or the CF, nor to the NDWI and the NDSI, which measure water and snow:
+  the pixels of water and snow were left out of the sample of the functions; on the dark reflectance of open water a
+  small error of a function is a large change of the NDWI (that of open water, 0.33, would become 0.25 or less), and
+  on the bright one of snow it moves the NDSI across its threshold of snow (about 0.4; that of the SCF, SCD and SMOD
+  of Landsat is 0.35). To use the reflectance of each sensor as it is, `{'harmonize': False}`; in the command line,
+  `--no-harmonize`; in QGIS and the Earth Engine app, uncheck the box **Harmonize Landsat 5 and 7 with Landsat 8 and 9
+  (Collection 2)**. The difference between a burned area and its control (both with the same sensors) does not need
+  it; the trend of one area over the change of sensor does. When a variable of Landsat without it (those that cannot
+  have it, as the snow, or any with `{'harmonize': False}`) takes its values from Landsat 5 or 7 and from Landsat 8 or
+  9, in a period with images of both (one that crosses 2013, or any after 2013 with Landsat 7 after 2003) or in the
+  two periods of a comparison (one before and one after), the result says so in its warnings: part of the change may
+  come from the change of sensor, not from the surface. For example, the NDSI or the SCF from 1985 to 2025: the
+  warning does not stop the computation, but a trend with a step in 2013 has to be read with care (compare, for
+  example, the trends before and after 2013). It does not warn of the counts of images (`image_count`, metric
+  `count`), which do not read the reflectance.
 - **Landsat 7 after 2003** (`{'landsat7': True}`, off by default): MonitorEO uses Landsat 7 only until 2003-05-31,
   when the scan line corrector of its sensor failed; after it, each image has stripes without data (about 22 % of the
   scene). With `landsat7` its images after that day are used too: more images in cloudy places, and images from
@@ -2651,10 +2689,10 @@ Where to find them:
 
 ## Quota and times
 
-Without a project of your own, everything is computed with the shared account of MonitorEO, whose quota all its users
-share; with your project, with your Earth Engine account and the quota of that project (non-commercial use is free,
+Without a project of your own, everything is computed with the shared account of MonitorEO (in Python, with
+`mo.init(shared=True)`; [terms of use](#terms-of-use-of-the-shared-account)), whose quota all its users share; with your project, with your Earth Engine account and the quota of that project (non-commercial use is free,
 with a monthly computing quota per Google Cloud project). Exports to Google Drive need your account
-([Getting started](Getting-started#1-earth-engine-account-and-project)). Earth Engine caches what has already been
+([Earth Engine account](Earth-Engine-account)). Earth Engine caches what has already been
 computed: repeating a computation is much faster.
 
 ### EECUs and research EECUs
@@ -2664,13 +2702,13 @@ processors. Each non-commercial project has a monthly quota of EECUs, renewed on
 Pacific time. MonitorEO does not show the EECUs spent: its count was not that of Earth Engine and confused users; the
 usage of your project can be seen in the Google Cloud console.
 
-**With the shared account**, each user has their **research EECUs**: **25 EECU-h per month**, for research only, so
-that nobody spends everybody's. The project of MonitorEO has 1,000 EECU-h a month (Contributor tier) and keeps 100 for
-the Earth Engine app: if the project reaches that reserve, the shared account stops computing for everyone until the
+**With the shared account**, each user has their **research EECUs**: **100 EECU-h per month**, for research only, so
+that nobody spends everybody's. The project of MonitorEO has 100,000 EECU-h a month (Partner tier, since December
+2026) and keeps 10 % (10,000) for the Earth Engine app: if the project reaches that reserve, the shared account stops computing for everyone until the
 next month. When you have spent your research EECUs, the shared account does not compute for you until the next month
 (it gives you no access, and the error says so; the computation that was running may continue for up to an hour):
 switch to your own Earth Engine account and project
-([Getting started](Getting-started#1-earth-engine-account-and-project)). The user is each installation of
+([Earth Engine account](Earth-Engine-account)). The user is each installation of
 MonitorEO on a computer: the first time it uses the shared account it creates a random identifier
 (`~/.config/monitoreo/user_id`, with no data of yours), which labels its computations in Earth Engine. QGIS, the
 assistant, R, Python, the command line and the MCP server of the same computer share it.
@@ -2704,3 +2742,19 @@ Times measured in the Sierra Nevada National Park (860 km²), the first time eac
 
 Very long time series over large areas (years of daily data, or many regions) work better with a monthly or annual
 step, or exported to Google Drive.
+
+### Terms of use of the shared account
+
+The shared Earth Engine account and the language model of the assistant are **only for the tools of MonitorEO and
+their users**: QGIS, the assistant, R, Python, the command line, the MCP server and the field app. They are not for
+other applications, even if they are built with the code of MonitorEO, which is open. An application based on
+MonitorEO computes with its own Earth Engine project and its own model, or with a broker of its own (the folder
+`broker/` of the repository and the variable `MONITOREO_BROKER`). So:
+
+- the Python package uses the shared account only when asked, with `mo.init(shared=True)`; without a project nor
+  `shared=True`, it asks for a project ([Python package](Python-package#1-connect-to-earth-engine));
+- each tool of MonitorEO tells the broker of the shared account its name;
+- the language model of MonitorEO only answers the assistants of MonitorEO (that of the package and that of the field
+  app), with their tools.
+
+The team may block an installation or an address that uses the shared account outside these terms.

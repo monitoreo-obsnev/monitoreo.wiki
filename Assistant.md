@@ -39,7 +39,7 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   Settings, with **your Google account and your Google Cloud project** (they count against its quota), as in QGIS,
   Python or the MCP. Note: under Google's terms, the operational management of a public administration needs a
   commercial Earth Engine project, not a non-commercial one like that of the shared account (see
-  [Getting started](Getting-started#1-earth-engine-account-and-project)).
+  [Earth Engine account](Earth-Engine-account#non-commercial-and-commercial-use)).
 - **The language model**, by default that of MonitorEO: **Claude Sonnet 5.5**, by Anthropic, through the server of
   MonitorEO (no account or key needed). It only receives the text of the conversation, which goes to Anthropic, which
   does not use it to train its models ([its terms](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)).
@@ -55,7 +55,7 @@ It uses the same tools as the [MCP server](MCP-server), with the same results. T
   does not leave it. Do not upload confidential documents if you use the cloud model.
 
 The window reminds you in its header, with the project and the model it uses. With the shared account you have your
-Earth Engine computing **research EECUs** (25 EECU-h a month, for research only); when they run out you have to switch
+Earth Engine computing **research EECUs** (100 EECU-h a month, for research only); when they run out you have to switch
 to your own account (the error says so). When Earth Engine puts the project in restricted mode, the assistant warns of
 it in the conversation. The assistant does not show the EECUs spent: its count was not that of
 Earth Engine (see [Concepts](Concepts#eecus-and-research-eecus)).
@@ -65,7 +65,7 @@ Earth Engine (see [Concepts](Concepts#eecus-and-research-eecus)).
 The installer does everything, with no administrator rights and no need to know how to use a terminal.
 
 1. **Earth Engine account and project**, only if you want to compute with your own: see
-   [Getting started](Getting-started#1-earth-engine-account-and-project). Without them, the assistant uses the
+   [Earth Engine account](Earth-Engine-account). Without them, the assistant uses the
    shared account of MonitorEO.
 2. **Open the installer**:
    - **macOS**: choose how to install it, with a command in the Terminal or with the `.command` file. Both install
@@ -198,7 +198,7 @@ too.
 
 ### With the conda environment
 
-If you already have the MonitorEO environment ([Getting started](Getting-started#python-package-also-for-the-mcp-and-r)), you
+If you already have the MonitorEO environment ([Python package](Python-package#installation)), you
 do not need the installer:
 
 ```bash
@@ -225,11 +225,11 @@ In **Settings**, **Language model** has four options:
   first one again.
 - **The model of MonitorEO, in the cloud**, only that one: Claude Sonnet 5.5, through the server of MonitorEO. There is
   nothing to install or download, but it needs a connection. It was chosen in November 2026 by comparing several models
-  on typical questions of the assistant: it got almost all of them right and it is fast. Each user can ask it up to 400
+  on typical questions of the assistant: it got almost all of them right and it is fast. Each user can ask it up to 1600
   times a day (a message takes from 1 to 8 requests).
 - **GLM (Z.ai), in the cloud, with a key of its API**: the free models of [Z.ai](https://z.ai) (Zhipu),
   `glm-4.7-flash` (the default) and `glm-4.5-flash`, chosen in the row **GLM (Z.ai)**. It works with nothing to do,
-  with the backup key of MonitorEO, which is in its server (it counts in the 400 requests a day). With your own free
+  with the backup key of MonitorEO, which is in its server (it counts in the 1600 requests a day). With your own free
   key you have limits of your own: create it at [z.ai/manage-apikey/apikey-list](https://z.ai/manage-apikey/apikey-list)
   (tab **Standard**, not a *GLM Coding Plan* one), paste it in that row and press **Save**; **ⓘ How to get a key**
   opens a step-by-step guide, with pictures. The key stays on your computer only (`~/MonitorEO/assistant.json`), the
@@ -751,6 +751,17 @@ the mean of the cloud frequency of MODIS of 2001-2025 over La Palma takes a minu
 With `--browser`, if you close the tab or the browser while it computes, the computation goes on: when you open the
 assistant again, the page shows the whole conversation, with what is running and the results that have arrived
 meanwhile. In its own window, closing it closes the assistant (if it is computing, it asks first).
+
+### Recovery after a disturbance
+
+Ask about the severity and the recovery after a fire, a frost or an avalanche: «How long did the NDVI take to recover
+after the Lanjarón fire of September 2005? Compare it with a control ring around it». The assistant computes the
+series of the affected area, that of its control and their difference, with the metrics of Marcos et al. (2023): the
+drop, the impact and the times to the inflection, the recovery and the new equilibrium (`recovery_metrics`); and, if
+you ask for them, the map of the recovery on each pixel (`recovery_map`) or the control ring as a file
+(`control_ring`). Before choosing a period, «how many Landsat images are there each summer of the 1990s in the park?»
+makes it count the images and the valid observations (`image_count`). See
+[Concepts](Concepts#recovery-after-a-disturbance).
 
 ### Repeat an analysis
 

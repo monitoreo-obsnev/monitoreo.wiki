@@ -3,7 +3,7 @@
 # Development
 
 For those who change the code of MonitorEO or publish its versions. To use the tools, start with
-[Getting started](Getting-started).
+[Home](English#where-do-i-start).
 
 ## How a change is made
 
@@ -99,7 +99,7 @@ them; the Earth Engine app is the JavaScript translation of the core of the pack
 | AI assistant | `src/monitoreo/assistant.py` (web server, window and MCP client), `ui/assistant.html` (the page, with Leaflet in `ui/vendor`), `report.py` (the report and the map views), `engine.py` (Ollama) and `manual.py` (search in this wiki); `wiki.py`, the section of this wiki of each variable, for the links of the results (`manual`; its copy in `gee/core.js`, `wikiSection`; `tests/test_wiki_links.py` checks that every variable of the catalog has its own and that their headings are those of Conceptos and Concepts) | [Assistant](Assistant) |
 | R package `monitoreo` | `r/monitoreo` | [R package](R-package) |
 | Results viewer | `src/monitoreo/viewer`, `monitoreo publish` | [Results viewer](Results-viewer) |
-| Field app **MonitorEO Campo** (Android and iPhone) | `campo` (a git subtree of its repository of development; see [Field app](#field-app)) | [Field app](Field-app) |
+| Field app **MonitorEO Campo** (Android and iPhone) | `campo` (see [Field app](#field-app)) | [Field app](Field-app) |
 
 Everything is computed in Google Earth Engine: with the account and project of each user or, without a project, with
 the [shared account](#shared-account) of MonitorEO (the app, always with the project of MonitorEO). The only server is
@@ -311,6 +311,13 @@ Details of the computation, in the code:
   245, 259, 286, 316, 317, 453 and 763) are those that the example of the Earth Engine catalog sets, because those of
   the asset may be older.
 - WDPA changed its schema in Earth Engine: the ID is now `SITE_ID` (before, `WDPAID`).
+- The public tables of Earth Engine that MonitorEO derives from the data of others (the seas of Marine Regions,
+  `monitoreo.seas`, and the municipalities of the IGN, `monitoreo.municipalities`) carry, in every feature and in the
+  asset, their source, citation, licence and modifications (`monitoreo.tables`), as CC BY 4.0 asks: an export of Earth
+  Engine keeps the properties of the features, not those of the asset. `upload` writes them; for a table that lacks
+  them, `python -m monitoreo.seas attribute --project ee-ugr-default-project` (or `monitoreo.municipalities`) exports
+  it with them and replaces it, without its harvest. If MonitorEO changes how a table is made, change its
+  `MODIFICATIONS` too.
 
 ## Tests
 
@@ -508,6 +515,10 @@ another branch `release-*` started before it is on GitHub.
 
 To attach the zip to a release that already exists: *Actions > QGIS plugin > Run workflow*, with its tag.
 
+**Its downloads**, day by day and compared with the plugins of its age: [QGIS plugin usage statistics](QGIS-plugin-downloads).
+The action *Plugin stats* (`.github/plugin_stats.py`) collects them every day and keeps them in the branch
+`plugin-stats`.
+
 ## Python and R packages
 
 The version is in `pyproject.toml`, `src/monitoreo/__init__.py` and `r/monitoreo/DESCRIPTION`. They are installed from
@@ -517,22 +528,52 @@ merged; the MCP server updates itself to the latest version of GitHub every time
 
 ## Shared account
 
-Without a project (`init()` without `EE_PROJECT`, `init(shared=True)`, the project field empty in QGIS and in the
-assistant, `mo_init("")` in R), the tools compute with the service account `monitoreo-public` of the project
+With `init(shared=True)`, or without a project in a tool of MonitorEO (the project field empty in QGIS and in the
+assistant, `mo_init("")` in R, the command line without `--project` nor `EE_PROJECT`, the MCP server), the tools
+compute with the service account `monitoreo-public` of the project
 `ee-ugr-default-project`. Its token, valid for one hour and only for Earth Engine, is given by the broker in `broker/`
 (`main.py`, only with the Python standard library), deployed in Cloud Run at
 https://monitoreo-broker-872770286973.europe-west1.run.app (`GET /token`; its address is in `services.BROKER`, and
 `MONITOREO_BROKER` changes it). The package asks for another token when it expires and does not allow exporting to
 Google Drive with this account.
 
+The shared account is only for the tools of MonitorEO ([terms of use](Concepts#terms-of-use-of-the-shared-account)).
+Each one names itself with `services.set_app(...)` (`qgis`, `cli`, `mcp`, `assistant`, `r`; `python` is the package
+alone, with `init(shared=True)`; the field app sends `campo`), and only then does `init()` without a project use the
+shared account: the package alone asks for a project (`services.NO_PROJECT`), so that an application built with it does
+not use it unawares. `services._broker` sends the name and the version of the package in each request
+(`?app=...&version=...`). In the broker:
+
+- `REQUIRE_APP=1` (0 by default, until few versions from before v0.3.103, package 0.3.113 and MonitorEO Campo 0.5.4,
+  are left) gives no tokens nor answers to requests without a tool (400, `code: app`);
+- `BLOCKED` (addresses, user IDs or tools separated by commas) gives nothing to those it names (403, `code: blocked`);
+- `/chat` only answers the assistants of MonitorEO (`ASSISTANTS`), from the tool `assistant`, from `campo` or from a
+  version that does not say its tool. Those of the package begin their instructions with `ASSISTANT` ("You are the
+  assistant of MonitorEO"), and those of the field app with `CAMPO` ("Eres el asistente de MonitorEO Campo"). The model
+  only gets the tools of that assistant (`ASSISTANT_TOOLS` or `CAMPO_TOOLS`); the others are dropped and their names go
+  to the log (`dropped_tools=`), and without any the answer is 403, `code: scope`. The only request without tools is the
+  test of the model in the settings of the field app (`CAMPO_TEST`). A new tool of an assistant also goes in its list
+  (`tests/test_offline.py` checks both), and the broker is deployed with the version that brings it;
+- `CHAT_DAY` (4000 by default, 1000 before 2026-12-10; at most 78 a day in November 2026) limits the requests of `/chat` of everyone together a
+  day (429, `code: all`), whatever their IDs. Each instance of Cloud Run counts its own from the start of the day (UTC)
+  or of the instance, and there are at most 2, so it is a limit of the cost, not an exact count;
+- `/usage` gives `project_other_hours`: what the project computed without the ID of a user (the Earth Engine app, the
+  team, or someone with a token outside the tools), to watch it.
+
+They are changed when deploying: `REQUIRE_APP=1 BLOCKED=203.0.113.7 broker/deploy.sh ee-ugr-default-project`. Unlike
+the others, `deploy.sh` keeps them from the broker deployed when they are not given, so that a deploy of someone else
+does not end a block; `REQUIRE_APP=0` and `BLOCKED=` (empty) undo them. Whoever copies on purpose the name of a tool and the instructions of the assistant can still
+use them: with open code and without user accounts, these measures prevent the use by default or by oversight, not the
+deliberate one, which `BLOCKED` cuts off once it is seen.
+
 There is no key that can leak: the service runs as `monitoreo-broker`, which can only create tokens of
 `monitoreo-public`, and this one has the role `monitoreoCompute`, which only computes (values, pixels, maps, thumbnails
 and tables of the public Earth Engine catalog): it does not read the assets of the project nor its tasks, nor export.
 That is why the role `earthengine.viewer` is not used, as it would let anyone with a token read the assets of the
-project. The container is built by `monitoreo-build` (role `run.builder`). Each address can ask for 60 tokens per hour;
+project. The container is built by `monitoreo-build` (role `run.builder`). Each address can ask for `LIMIT` tokens per hour (240 by default, 60 before 2026-12-10: the participants of a workshop all come from the same address);
 the Earth Engine quota is that of the project, shared with the app.
 
-Each user of the shared account has their **research EECUs**: `USER_LIMIT` EECU-h per month (10 by default), so that
+Each user of the shared account has their **research EECUs**: `USER_LIMIT` EECU-h per month (100 by default, 25 before 2026-12-10), so that
 nobody spends the quota of the project, which belongs to everyone. The user is the anonymous identifier of each
 installation (`services.user_id()`: `mo-` and 16 random hexadecimal digits, in `~/.config/monitoreo/user_id`), which
 the package sends when asking for the token (`/token?user=`) and sets as the Earth Engine *workload tag* of everything
@@ -606,29 +647,45 @@ architecture, the bridge to the native code and the assistant.
   uses (`mo.<name>` in `app.js` and `ai.js`). Renaming or removing one of those functions requires changing the app in
   the same PR.
 
-**Its repository of development.** The app is developed and tried in its own repository, `kampax/monitoreo-campo`
-(private). `campo/` is a git subtree of that repository. Its changes come into MonitorEO like this, on a branch of the
-change and with no changes pending:
+**Developed here.** Since 2026-12-03 the app is developed in this repository, in `campo/`, like the other tools: a
+branch from `origin/main`, its tests, its entry `**Field app**` in the changelog and a PR. So a change of the core that
+users see in a result (a new warning, a field of the answer) reaches the screens of the app (`app.js`) and its
+assistant (`ai.js`) in the same PR. A change of the app raises its version (`versionName` and `versionCode` of
+`campo/app/build.gradle`): its notice of a new version compares it with the APK of the last release.
+
+Until then it was developed in its own repository, `kampax/monitoreo-campo` (private), of which `campo/` was a git
+subtree; nothing goes back to it now. Its last changes not yet here come in once, before it is archived, on a branch of
+the change and with no changes pending (by someone with access to it):
 
 ```bash
-git switch -c campo-<topic> origin/main
-python campo/sync.py pull            # brings its commits into campo/ and copies the core of gee/
+git switch -c campo-last-changes origin/main
+python campo/sync.py pull            # brings its last commits into campo/ and copies the core of gee/
 ```
 
-`pull` takes the folder in `$MONITOREO_CAMPO`, `../MCP monitoreo/monitoreo-campo` or `../monitoreo-campo`, and if there
-is none, its GitHub repository. Then test it, add its entry to the changelog (`**Field app**`) and open the PR like any
-other change. What is changed in `campo/` inside MonitorEO goes back to its repository with
-`python campo/sync.py push`, to a branch `monitoreo-<branch>` that is merged there.
-
-In the repository of the app, `python preparar.py` copies the core of `../monitoreo/gee` (or of `$MONITOREO/gee`), and
-`python preparar.py --check` says whether it has it. So the app is tried with the local `monitoreo` before it is
-brought in.
+`python campo/preparar.py` copies the core of `gee/` into the app too, and `--check` says whether it has it.
 
 **Build.**
 
 - Android: JDK 17 and the Android SDK (compileSdk 35). `cd campo && ./gradlew assembleRelease` leaves the APK in
   `campo/app/build/outputs/apk/release/`.
 - iPhone: only on a Mac, with XcodeGen (`campo/ios/project.yml`).
+
+In the iPhone simulator (Xcode and `brew install xcodegen`), with a simulator open (`open -a Simulator`), and with the
+version of `campo/app/build.gradle`, as the workflow does:
+
+```bash
+cd campo
+(cd ios && xcodegen generate)
+V=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" app/build.gradle); C=$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' app/build.gradle)
+xcodebuild -project ios/Campo.xcodeproj -scheme Campo -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build MARKETING_VERSION=$V CURRENT_PROJECT_VERSION=$C build
+xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Campo.app
+xcrun simctl launch booted es.ugr.monitoreo.campo
+```
+
+The app uses the UIKit scene life cycle (`SceneDelegate` in `campo/ios/Campo/AppDelegate.swift` and
+`UIApplicationSceneManifest` in `campo/ios/Info.plist`): built with the iOS 27 SDK, an app without scenes closes at
+launch. On iOS, `style.css` gives the fields 16 px (with less, iOS zooms the page in when typing and does not zoom back)
+and takes the native look off the date fields (iOS draws them wider than half the screen, and they overlap).
 
 The workflow `.github/workflows/campo.yml` (**Field app**) builds both:
 

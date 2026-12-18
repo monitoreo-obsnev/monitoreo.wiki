@@ -11,8 +11,9 @@ son reales y usan el Parque Nacional de Sierra Nevada (ID de WDPA 389011).
 
 ## Instalación
 
-1. **El Python de MonitorEO.** Lo más sencillo es el entorno de conda de [Primeros pasos](Primeros-pasos) (y
-   `earthengine authenticate`, solo para usar tu cuenta de Earth Engine).
+1. **El Python de MonitorEO.** Lo más sencillo es el entorno de conda de la [instalación de Python](Python#instalación)
+   (y `earthengine authenticate`, o `rgee::ee_Initialize()` si ya usas rgee, solo para usar tu cuenta de Earth
+   Engine).
 2. **El paquete de R**, desde GitHub:
 
    ```r
@@ -32,6 +33,9 @@ son reales y usan el Parque Nacional de Sierra Nevada (ID de WDPA 389011).
 
    Si ya usas rgee con su propio Python, puedes instalar en él el paquete de Python con `mo_install()`.
 
+**Actualizar**: el paquete de Python, con `mo_install()` o como dice la [instalación de Python](Python#instalación);
+el de R, repitiendo `remotes::install_github(...)`.
+
 ## 1. Conectar
 
 ```r
@@ -42,7 +46,7 @@ p <- mo_projects()               # tus proyectos de Google Cloud registrados en 
 # mo_init(p$project[1])
 ```
 
-Con la cuenta compartida tienes tus **research EECUs** (25 EECU-h al mes, solo para investigación): cuando se acaban,
+Con la cuenta compartida tienes tus **research EECUs** (100 EECU-h al mes, solo para investigación): cuando se acaban,
 la cuenta compartida no calcula hasta el mes siguiente, y el error lo dice
 ([Conceptos](Conceptos#eecu-y-research-eecus)). MonitorEO no muestra los EECU gastados. Cuando Earth Engine pone el
 proyecto en modo restringido, `mo_init()` y las funciones que calculan dan un `warning()`.
@@ -214,6 +218,15 @@ Más ejemplos:
 mo_time_series(sn, "LST", "Landsat", "2015-01-01", "2023-12-31", step = "annual", metric = "max")
 mo_time_series(zonas, "NDVI", "Sentinel-2", "2023-01-01", "2023-12-31", season = c("06-01", "09-30"))
 mo_time_series(sn, "NDSI", "Modis", "2022-10-01", "2023-06-30", step = "16-day", quality = list(snow = FALSE))
+```
+
+### Cuántas imágenes tiene un periodo
+
+`mo_image_count()` da las imágenes y las observaciones válidas de cada año (o mes, 16 días o día) después de los filtros
+por píxel, para elegir un periodo ([Conceptos](Conceptos#filtros-por-píxel)):
+
+```r
+mo_image_count(sn, "NDVI", "Landsat", "1985-01-01", "2000-12-31", season = c("06-01", "09-30"))
 ```
 
 ## 4. Mapas
@@ -476,6 +489,23 @@ quemado <- sf::read_sf("perimetro.gpkg")
 ndvi <- mo_time_series(mo_sf(quemado, "region"), "NDVI", "Sentinel-2", "2023-09-01", "2025-08-31")
 ```
 
+### Recuperación tras una perturbación
+
+`mo_recovery_metrics()` mide cuánto cambió una variable con una perturbación y cómo se recupera (Marcos et al., 2023),
+en el área afectada, en su control y en su diferencia; `mo_recovery_map()`, en cada píxel; y `mo_control_ring()`
+escribe el anillo de control alrededor del área afectada (ver [Conceptos](Conceptos#recuperación-tras-una-perturbación)).
+El incendio de Lanjarón de 2005, con su perímetro como región:
+
+```r
+quemado <- mo_sf(sf::st_read("lanjaron_2005.gpkg"))
+r <- mo_recovery_metrics(quemado, "NDVI", "Landsat", "1995-01-01", "2025-12-31", event = "2005-09-22",
+                         reference_years = 10, ring = TRUE, csv = "recuperacion.csv", chart = "recuperacion.png")
+attr(r, "metrics")$affected$RRT_years      # el tiempo de recuperación, en años (r es la tabla de las métricas)
+mo_control_ring(quemado, path = "lanjaron_control.gpkg")
+mo_recovery_map(quemado, "NDVI", "Landsat", "1999-01-01", "2025-12-31", event = "2005-09-22",
+                season = c("07-01", "09-30"), path = "recuperacion.tif")
+```
+
 ## 8. Exportaciones y recetas
 
 ```r
@@ -611,6 +641,9 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_anomalies()` | [Anomalías estandarizadas](Conceptos#anomalías-estandarizadas) y sus episodios (`z = TRUE` en `mo_compare_map()` y `mo_download_comparison()`: su mapa) |
 | `mo_compare_series()`, `mo_compare_map()`, `mo_download_comparison()` | Comparación de periodos |
 | `mo_burn_severity()` | Severidad de un incendio (dNBR, clases del USGS; el RBR con `index = "RBR"`; o el RdNBR y las clases de Miller y Thode con `index = "RdNBR"`, también con MODIS) |
+| `mo_image_count()` | Imágenes y observaciones válidas de cada paso de un periodo ([más](#cuántas-imágenes-tiene-un-periodo)) |
+| `mo_recovery_metrics()`, `mo_recovery_map()`, `mo_control_ring()` | Severidad y recuperación tras una perturbación, en la región y en cada píxel, y el anillo de control ([más](#recuperación-tras-una-perturbación)) |
+| `mo_recipes()` | Las recetas de los casos de estudio hechos con MonitorEO: la lista, o una ([más](MCP#recetas-de-los-casos-de-estudio-skills)) |
 | `mo_export_image()`, `mo_export_time_series()`, `mo_task_status()` | Exportaciones a Google Drive |
 
 Los argumentos son los de las funciones de [Python](Python) del mismo nombre: las que calculan aceptan también

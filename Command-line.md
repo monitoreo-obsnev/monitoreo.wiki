@@ -4,7 +4,8 @@
 
 The Python package installs the `monitoreo` command, which does the same as the functions of the
 [Python package](Python-package) from the terminal: useful for shell scripts, scheduled tasks or a quick look without
-opening Python. Installation: [Getting started](Getting-started).
+opening Python. Installation:
+[Python package](Python-package#installation).
 
 Without a project, it computes with the shared account of MonitorEO. To use your Earth Engine account (and export to
 Google Drive), give your project with `--project` (before the command) or with the environment variable `EE_PROJECT`:
@@ -542,6 +543,26 @@ monitoreo burn --sensor Landsat --region '{"bbox": [-3.60, 36.88, -3.36, 37.06]}
     --end 2005-09-15 --other-start 2005-10-01 --other-end 2005-11-30 --perimeter lanjaron.gpkg \
     --seed -3.486 36.977 --offset-region '{"file": "ring.geojson"}'
 ```
+
+## Recovery after a disturbance
+
+`monitoreo recovery` measures how much a variable changed with a disturbance and how it recovers (Marcos et al., 2023),
+over the affected area and, with a control, over the difference affected − control; `monitoreo recovery-map`, on each
+pixel; and `monitoreo ring` writes the control ring around the affected area (see
+[Concepts](Concepts#recovery-after-a-disturbance)). The fire of Lanjarón of 2005, with its perimeter as the region and
+its control ring:
+
+```bash
+monitoreo recovery NDVI --sensor Landsat --region '{"file": "lanjaron_2005.gpkg"}' --start 1995-01-01 \
+    --end 2025-12-31 --event 2005-09-22 --reference-years 10 --ring --csv recovery.csv --png recovery.png
+monitoreo ring --region '{"file": "lanjaron_2005.gpkg"}' --out lanjaron_control.gpkg
+monitoreo recovery-map NDVI --sensor Landsat --region '{"file": "lanjaron_2005.gpkg"}' --start 1999-01-01 \
+    --end 2025-12-31 --event 2005-09-22 --season 07-01 09-30 --out recovery.tif
+```
+
+Without `--ring`, the control is another polygon of the region (`--affected` and `--control`, their names), and
+several pairs go in `--pairs`. `--ring-gap`, `--ring-width`, `--ring-exclude`, `--ring-within` and `--ring-match`
+change the ring, which `monitoreo series --ring` also gives.
 
 ## Other Earth Engine data, by its ID
 
