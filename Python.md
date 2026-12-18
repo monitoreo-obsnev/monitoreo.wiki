@@ -767,6 +767,7 @@ variables:
   - {index: NDVI, sensor: Sentinel-2, metric: [p95, p5]}                       # un fichero por métrica
   - {index: LST, sensor: Modis, temporal: annual, metric: max, interannual: median}
   - {name: pendiente, image: COPERNICUS/DEM/GLO30_2024_1, band: DEM, terrain: slope}  # cualquier imagen de Earth Engine
+  - {name: usos, image: ESA/WorldCover/v200, band: Map, categorical: true}  # clases: la clase mayoritaria
 ```
 
 Primero, un ensayo (`dry_run`) para ver el tamaño de las rejillas y el número de imágenes:

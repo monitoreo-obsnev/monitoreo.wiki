@@ -762,6 +762,7 @@ variables:
   - {index: NDVI, sensor: Sentinel-2, metric: [p95, p5]}                       # one file per metric
   - {index: LST, sensor: Modis, temporal: annual, metric: max, interannual: median}
   - {name: slope, image: COPERNICUS/DEM/GLO30_2024_1, band: DEM, terrain: slope}  # any Earth Engine image
+  - {name: landcover, image: ESA/WorldCover/v200, band: Map, categorical: true}  # classes: the majority class
 ```
 
 First, a trial run (`dry_run`) to see the size of the grids and the number of images:
