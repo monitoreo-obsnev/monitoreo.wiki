@@ -317,6 +317,13 @@ Detalles del cálculo, en el código:
   ecorregiones (ECO_ID 204, 245, 259, 286, 316, 317, 453 y 763) son los que fija el ejemplo del catálogo de Earth Engine,
   porque los del *asset* pueden ser más antiguos.
 - WDPA cambió su esquema en Earth Engine: el ID es ahora `SITE_ID` (antes `WDPAID`).
+- Las tablas públicas de Earth Engine que MonitorEO deriva de datos de otros (los mares de Marine Regions,
+  `monitoreo.seas`, y los municipios del IGN, `monitoreo.municipalities`) llevan, en cada elemento y en el *asset*, su
+  fuente, cita, licencia y modificaciones (`monitoreo.tables`), como pide la CC BY 4.0: una exportación de Earth Engine
+  conserva las propiedades de los elementos, no las del *asset*. `upload` las escribe; para una tabla que no las tiene,
+  `python -m monitoreo.seas attribute --project ee-ugr-default-project` (o `monitoreo.municipalities`) la exporta con
+  ellas y la sustituye, sin su descarga. Si MonitorEO cambia cómo se hace una tabla, cambia también sus
+  `MODIFICATIONS`.
 
 ## Pruebas
 

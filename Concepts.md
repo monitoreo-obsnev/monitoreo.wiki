@@ -1323,7 +1323,9 @@ With any of them, `within` keeps only its part inside another region
   or without accents: `find_admin_units('monachil', level=3)`, `mo_admin_units("monachil", level = 3)`,
   `monitoreo units monachil --level 3`, level 3 in QGIS and the app, or the assistant. Names repeat (Castejón,
   Torrent...): each one comes with its province. The shared lands (mancomunidades, facerías) are not municipalities,
-  so they are not there. Every result of a municipality credits the IGN.
+  so they are not there. Every result of a municipality credits the IGN, and every municipality of the table carries
+  the properties `source`, `citation`, `license`, `license_url` and `modifications`, which stay with the geometries
+  exported from Earth Engine (the asset has them too, with a `description`).
 - Islands are those of more than 1 km² of Global Islands (Sayre et al. 2019, licence CC BY-SA 4.0), with their name
   if they have one (in English: *Majorca*).
 - Vector files need GDAL (the conda environment and QGIS bring it).
@@ -1422,6 +1424,13 @@ Engine app too. (*IHO Sea Areas* itself, of 2018, has a licence CC BY-NC-SA 4.0:
   *Mediterranean* give it first. A list of seas, instead, gives a result per sea.
 - Most seas (75 of the 101) have more than 100,000 km²: they are [large areas](#large-areas).
 - The results of a sea cite Marine Regions, with its credit line.
+- **The table carries its attribution**: every sea of the public table of Earth Engine
+  (`projects/ee-ugr-default-project/assets/monitoreo/seas_iho`) has the properties `source`, `citation`, `doi`,
+  `license` (`CC-BY-4.0`), `license_url` and `modifications` (what MonitorEO changed: the dissolution by sea, the
+  repairs, the simplification and the rounding of the coordinates), which stay with the geometries exported from Earth
+  Engine; the asset has them too, with a `description` and the disclaimer of Marine Regions (the data have no legal
+  value and are not meant for navigation). The original data and their current versions are at
+  [marineregions.org](https://www.marineregions.org).
 
 | Tool | How |
 |---|---|

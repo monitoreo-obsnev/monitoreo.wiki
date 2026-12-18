@@ -311,6 +311,13 @@ Details of the computation, in the code:
   245, 259, 286, 316, 317, 453 and 763) are those that the example of the Earth Engine catalog sets, because those of
   the asset may be older.
 - WDPA changed its schema in Earth Engine: the ID is now `SITE_ID` (before, `WDPAID`).
+- The public tables of Earth Engine that MonitorEO derives from the data of others (the seas of Marine Regions,
+  `monitoreo.seas`, and the municipalities of the IGN, `monitoreo.municipalities`) carry, in every feature and in the
+  asset, their source, citation, licence and modifications (`monitoreo.tables`), as CC BY 4.0 asks: an export of Earth
+  Engine keeps the properties of the features, not those of the asset. `upload` writes them; for a table that lacks
+  them, `python -m monitoreo.seas attribute --project ee-ugr-default-project` (or `monitoreo.municipalities`) exports
+  it with them and replaces it, without its harvest. If MonitorEO changes how a table is made, change its
+  `MODIFICATIONS` too.
 
 ## Tests
 
