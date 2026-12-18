@@ -723,6 +723,19 @@ monitoreo image NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 3
     --end 2021-09-30 --metric median --out ndvi_mulhacen.tif --topographic-correction
 ```
 
+## Pixel filters
+
+The clouds, water, snow and aerosols of each image are removed by default (see
+[Per-pixel filters](Concepts#per-pixel-filters)). `--no-clouds`, `--no-water`, `--no-snow` and `--no-aerosols` keep
+them, in every command that computes a variable of the catalog (not the data by their ID). A filter that removes what
+the variable measures gives a warning: the snow filter with the NDSI, the water filter with the NDWI, Chl-a, NDCI and
+WAVI, the aerosols filter with the ARSL. The NDSI of the Sierra Nevada National Park, with its snow:
+
+```bash
+monitoreo series NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2023-01-01 --end 2023-06-30 \
+    --step monthly --no-snow
+```
+
 ## Snow by its NDSI (Sentinel-2 and Landsat)
 
 `--snow-ndsi 0.4`, with the snow filter on, also removes from each image the pixels whose NDSI (green, SWIR1) is 0.4

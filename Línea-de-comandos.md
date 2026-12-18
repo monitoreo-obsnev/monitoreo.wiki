@@ -723,6 +723,19 @@ monitoreo image NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 3
     --end 2021-09-30 --metric median --out ndvi_mulhacen.tif --topographic-correction
 ```
 
+## Filtros por píxel
+
+Las nubes, el agua, la nieve y los aerosoles de cada imagen se quitan por defecto (ver
+[Filtros por píxel](Conceptos#filtros-por-píxel)). `--no-clouds`, `--no-water`, `--no-snow` y `--no-aerosols` los
+conservan, en todas las órdenes que calculan una variable del catálogo (no los datos por su ID). Un filtro que quita lo
+que mide la variable da un aviso: el de nieve con el NDSI, el de agua con el NDWI, la Chl-a, el NDCI y el WAVI, el de
+aerosoles con el ARSL. El NDSI del Parque Nacional de Sierra Nevada, con su nieve:
+
+```bash
+monitoreo series NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2023-01-01 --end 2023-06-30 \
+    --step monthly --no-snow
+```
+
 ## Nieve por su NDSI (Sentinel-2 y Landsat)
 
 `--snow-ndsi 0.4`, con el filtro de nieve activado, quita además de cada imagen los píxeles cuyo NDSI (verde, SWIR1)

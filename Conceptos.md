@@ -1897,7 +1897,8 @@ quality={'landsat7': True}                    # también Landsat 7 después de 2
   Sentinel-2.
 - **Cuidado con las variables que miden lo que quita un filtro**: el NDSI mide la nieve, el NDWI, la Chl-a y el
   NDCI miden el agua, y el WAVI la vegetación en el agua y a su alrededor. Para ellas, desactiva ese filtro (`{'snow': False}` con el NDSI, `{'water': False}` con el
-  NDWI) o usa `'auto'`.
+  NDWI) o usa `'auto'`. Si está activado, el resultado lo avisa en sus advertencias (la línea de comandos, el servidor
+  MCP, el asistente y los paquetes de Python y R); el complemento de QGIS y la app de Earth Engine lo desactivan solos.
 - **Nieve por su NDSI** (`snow_ndsi`, desactivado por defecto): con el filtro de nieve activado, cada imagen de
   Sentinel-2 y Landsat pierde además los píxeles cuyo NDSI (verde e infrarrojo de onda corta,
   [Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P)) es ese número o más, p. ej. 0,4: los restos y

@@ -1865,7 +1865,8 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   used.
 - **Beware of the variables that measure what a filter removes**: the NDSI measures snow, the NDWI, Chl-a and NDCI
   measure water, and the WAVI the vegetation in and around water. For them, switch that filter off (`{'snow': False}` with the NDSI, `{'water': False}` with the NDWI) or
-  use `'auto'`.
+  use `'auto'`. When it is on, the result says so in its warnings (the command line, the MCP server, the assistant,
+  the Python and R packages); the QGIS plugin and the Earth Engine app switch it off themselves.
 - **Snow by its NDSI** (`snow_ndsi`, off by default): with the snow filter on, each image of Sentinel-2 and Landsat
   also loses the pixels whose NDSI (green and shortwave infrared,
   [Hall et al., 1995](https://doi.org/10.1016/0034-4257(95)00137-P)) is that number or more, e.g. 0.4: the patches and
