@@ -2747,7 +2747,9 @@ step, or exported to Google Drive.
 ### Terms of use of the shared account
 
 The shared Earth Engine account and the language model of the assistant are **only for the tools of MonitorEO and
-their users**: QGIS, the assistant, R, Python, the command line, the MCP server and the field app. They are not for
+their users**: QGIS, the assistant, R, Python, the command line, the MCP server, the field app and
+[ecoser](https://github.com/monitoreo-obsnev/ecoser), the app of ecosystem services of the team, which downloads its
+data with the Python package. They are not for
 other applications, even if they are built with the code of MonitorEO, which is open. An application based on
 MonitorEO computes with its own Earth Engine project and its own model, or with a broker of its own (the folder
 `broker/` of the repository and the variable `MONITOREO_BROKER`). So:

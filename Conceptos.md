@@ -2790,7 +2790,9 @@ anual, o exportadas a Google Drive.
 ### Condiciones de uso de la cuenta compartida
 
 La cuenta compartida de Earth Engine y el modelo de lenguaje del asistente son **solo para las herramientas de
-MonitorEO y sus usuarios**: QGIS, el asistente, R, Python, la línea de comandos, el servidor MCP y la app de campo. No
+MonitorEO y sus usuarios**: QGIS, el asistente, R, Python, la línea de comandos, el servidor MCP, la app de campo y
+[ecoser](https://github.com/monitoreo-obsnev/ecoser), la app de servicios ecosistémicos del equipo, que descarga sus
+datos con el paquete de Python. No
 son para otras aplicaciones, aunque estén hechas con el código de MonitorEO, que es abierto. Una aplicación basada en
 MonitorEO calcula con su propio proyecto de Earth Engine y su propio modelo, o con un intermediario propio (la carpeta
 `broker/` del repositorio y la variable `MONITOREO_BROKER`). Por eso:
