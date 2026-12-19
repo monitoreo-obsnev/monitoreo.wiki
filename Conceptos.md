@@ -2385,11 +2385,13 @@ Earth Engine no ordena millones de píxeles: da un **histograma de log10 p** de 
 del último intervalo cuyo número de p-valores hasta él, C, cumple e ≤ (C / m) · q. Ese p\* es el del procedimiento o
 algo menor: nunca más píxeles significativos que el procedimiento exacto (con p-valores simulados, a menos de un 1 % de
 ellos). El mapa es entonces la tendencia con solo los píxeles con p ≤ p\*. En `download_trend`, los p-valores son los de
-los píxeles de la malla del GeoTIFF (su resolución); en `trend_map`, los de los píxeles de los datos.
+los píxeles de la malla del GeoTIFF (su resolución); en `trend_map` y la app de Earth Engine, los de los píxeles de los
+datos, o de píxeles más grandes en una región grande, para que tenga como mucho unos 250 000 (como el rango de colores
+del mapa), lo que mantiene rápido el mapa: el resultado da su tamaño (`scale`).
 
-El resultado lo dice: `fdr` = {`q`, `p_star`, `m` (píxeles con tendencia), `significant` (píxeles que quedan)}, también
+El resultado lo dice: `fdr` = {`q`, `p_star`, `m` (píxeles con tendencia), `significant` (píxeles que quedan), `scale`}, también
 en el nombre de la capa, los metadatos del GeoTIFF (`monitoreo`) y el README de los resultados, p. ej. *FDR q = 0.1
-(Benjamini-Hochberg): p <= 0.0031, 1520 of 48210 pixels*. `fdr` y `alpha` son dos umbrales de los mismos p-valores: da
+(Benjamini-Hochberg): p <= 0.0031, 1520 of 48210 pixels of 30 m*. `fdr` y `alpha` son dos umbrales de los mismos p-valores: da
 uno de los dos.
 
 - **Autocorrelación espacial**: los píxeles vecinos tienen valores parecidos, así que sus pruebas no son
