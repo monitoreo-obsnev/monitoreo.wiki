@@ -235,8 +235,10 @@ standard deviation or the count, also between years). The trend map and the burn
 The button **Query pixel**, at the bottom right of the map, turns the query on and off. On, a click on the map is not a
 region: it gives, under the button, the value at that point of each layer of the results shown on the map (the index,
 the trend with its bands, the comparison, the burn severity...), at the scale of the map view, as the Inspector of the
-Code Editor (zoom in to read the pixel of the data). If a time series was computed, it also draws the series of that
-pixel with the same data, dates, step and metric. Each click asks Earth Engine for those values with your account; the
+Code Editor (zoom in to read the pixel of the data); a map of classes gives the code of the class (its name is in the
+legend). The outlines of the region, of the control ring and of the burnt areas are left out. If a time series was
+computed in that region, it also draws the series of that pixel with the same data, dates, step and metric: the value of
+the pixel at the scale of that series (said under the chart), not the statistic of the region. Each click asks Earth Engine for those values with your account; the
 series of a pixel takes as long as a short series. Off, a click chooses the regions again (ecoregion, biome, island,
 sea).
 

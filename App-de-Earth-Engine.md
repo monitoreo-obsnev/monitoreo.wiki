@@ -242,8 +242,10 @@ típica o el recuento, también entre años). El mapa de tendencias y la severid
 El botón **Query pixel** (**Consultar píxel** en español), abajo a la derecha del mapa, activa y desactiva la consulta.
 Activa, un clic en el mapa no es una región: da, bajo el botón, el valor en ese punto de cada capa de los resultados que
 se ven en el mapa (el índice, la tendencia con sus bandas, la comparación, la severidad de un incendio...), a la escala
-de la vista del mapa, como el Inspector del Code Editor (acerca el mapa para leer el píxel de los datos). Si se ha
-calculado una serie temporal, dibuja también la serie de ese píxel con los mismos datos, fechas, paso y métrica. Cada
+de la vista del mapa, como el Inspector del Code Editor (acerca el mapa para leer el píxel de los datos); un mapa de clases da el código de la clase (su nombre está
+en la leyenda). Se dejan fuera los contornos de la región, del anillo de control y de las áreas quemadas. Si se ha
+calculado una serie temporal en esa región, dibuja también la serie de ese píxel con los mismos datos, fechas, paso y
+métrica: el valor del píxel a la escala de esa serie (dicha bajo el gráfico), no el estadístico de la región. Cada
 clic pide esos valores a Earth Engine con tu cuenta; la serie de un píxel tarda como una serie corta. Desactiva, un clic
 vuelve a elegir regiones (ecorregión, bioma, isla, mar).
 
