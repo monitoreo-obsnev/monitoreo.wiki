@@ -2328,6 +2328,45 @@ the test of every trend (table, map, GeoTIFF and areas by trend class):
   years or more. On each pixel, Hamed-Rao compares every pair of years: over large areas and long periods it takes
   longer than the other tests.
 
+### False discovery rate of the trend maps
+
+A map of a trend tests each pixel: with `alpha` = 0.05, about 5 % of the pixels **without** a trend come out
+significant, and a region has thousands of pixels, so a map of "significant" pixels can have many false ones. The option
+`fdr` (off by default; `--fdr` in the command line, **or those significant at a false discovery rate q =** in the QGIS
+plugin and the Earth Engine app) keeps instead the pixels significant at the **false discovery rate** q of the procedure
+of Benjamini and Hochberg (1995): of the pixels kept, at most a share q is expected to be false discoveries.
+
+1. The m p-values of the pixels of the region with a trend are sorted: p(1) ≤ p(2) ≤ … ≤ p(m).
+2. The threshold is p\* = the largest p(i) with p(i) ≤ (i / m) · q.
+3. The pixels with p ≤ p\* are significant (none if no p(i) passes).
+
+Earth Engine does not sort millions of pixels: it gives a **histogram of log10 p** of the region (1200 bins from
+10⁻¹² to 1, 100 per decade, each about 2.3 % of p wide; finer near 0, where p\* is), and p\* is the upper edge e of the
+last bin whose count of p-values up to it, C, passes e ≤ (C / m) · q. That p\* is that of the procedure or a little
+smaller: never more significant pixels than the exact procedure (on simulated p-values, within 1 % of them). The map is
+then the trend with only the pixels with p ≤ p\*. In `download_trend`, the p-values are those of the pixels of the grid
+of the GeoTIFF (its resolution); in `trend_map`, those of the pixels of the data.
+
+The result says it: `fdr` = {`q`, `p_star`, `m` (pixels with a trend), `significant` (pixels kept)}, also in the name of
+the layer, the metadata of the GeoTIFF (`monitoreo`) and the README of the results, e.g. *FDR q = 0.1
+(Benjamini-Hochberg): p ≤ 0.0031, 1520 of 48210 pixels*. `fdr` and `alpha` are two thresholds of the same p-values:
+give one of them.
+
+- **Spatial autocorrelation**: neighbouring pixels have similar values, so their tests are not independent. With that
+  positive dependence the procedure stays valid, or a bit conservative, and Wilks (2016) recommends **q = 2·alpha**
+  (e.g. q = 0.1 for alpha = 0.05) to keep the power of the test.
+- The test of each pixel is that of `test` (Mann-Kendall, Hamed-Rao or TFPW): with autocorrelated years, Hamed-Rao or
+  TFPW give better p-values to start with.
+- The FDR is that of the pixels of the region: the same pixel can be significant in a small region and not in a large
+  one (or the other way round), as m and the share of pixels with a trend change.
+
+Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to
+multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological)*, 57(1), 289–300.
+[doi:10.1111/j.2517-6161.1995.tb02031.x](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) ·
+Wilks, D. S. (2016). "The stippling shows statistically significant grid points": how research results are routinely
+overstated and overinterpreted, and what to do about it. *Bulletin of the American Meteorological Society*, 97(12),
+2263–2273. [doi:10.1175/BAMS-D-15-00267.1](https://doi.org/10.1175/BAMS-D-15-00267.1)
+
 ## Comparison of two periods
 
 A **reference period** (`start` to `end`) and **the other period** (`other_start` to `other_end`).

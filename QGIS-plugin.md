@@ -8,6 +8,10 @@ arrive as GeoTIFF layers with values that you can query with **Identify Features
 
 The options (variables, regions, metrics, filters, trends) are explained in [Concepts](Concepts).
 
+**Language**: with QGIS in Spanish (*Settings → Options → General → User interface translation*), the panel is in
+Spanish: its tabs, groups, buttons, options and lists, and the windows of the results (the help of the ⓘ buttons stays
+in English). With QGIS in any other language, it is in English, as in this page.
+
 ## Installation
 
 1. Download `monitoreo_qgis-<version>.zip` from the
@@ -354,7 +358,9 @@ In the example, the EVI rises in almost every month, but only significantly in A
 trend. See [Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw).
 
 **Trend map**: choose the **Part of the year of the map** (a month, a 16-day block or the year), check if you want
-**only pixels with a significant trend (p < 0.05)** and click **Trend map**. A GeoTIFF is added with six bands per
+**only pixels with a significant trend (p < 0.05)**, or **or those significant at a false discovery rate q =** (0.1 by
+default: see [Concepts](Concepts#false-discovery-rate-of-the-trend-maps); the name of the layer gives its threshold p\*
+and the pixels kept), and click **Trend map**. A GeoTIFF is added with six bands per
 pixel: Sen's slope (the one that is painted, from red, decrease, to green, increase, symmetric around 0 up to the
 largest of its percentiles of **Colour range** in absolute value), τ, Z, p-value, initial value and number of years.
 **Identify Features** gives all six.

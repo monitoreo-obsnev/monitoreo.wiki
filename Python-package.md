@@ -598,6 +598,10 @@ mo.trend_map(sn, 'NDVI', 'Modis', '2005-01-01', '2024-12-31', step='annual', out
 
 ![Sen's slope of the annual MODIS NDVI from 2005 to 2024, only the pixels with p < 0.05: green, increase; red, decrease](images/tendencia_ndvi_anual.png)
 
+With `fdr=0.1` instead of `alpha`, only the pixels significant at a false discovery rate of 0.1 over the pixels of the
+region (Benjamini-Hochberg; the result has `fdr`: its threshold `p_star`, `m` and `significant`): see
+[Concepts](Concepts#false-discovery-rate-of-the-trend-maps).
+
 Green: increase; red: decrease; white, the pixels without a significant trend. With values, as GeoTIFF:
 
 ```python

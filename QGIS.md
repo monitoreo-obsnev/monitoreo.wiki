@@ -9,6 +9,11 @@ Features*).
 
 Las opciones (variables, regiones, métricas, filtros, tendencias) se explican en [Conceptos](Conceptos).
 
+**Idioma**: con QGIS en español (*Configuración → Opciones → General → Idioma de la interfaz*), el panel está en
+español: sus pestañas, grupos, botones, opciones y listas, y las ventanas de los resultados (la ayuda de los botones ⓘ
+sigue en inglés). Esta página da los nombres en inglés del panel, que son los que se ven con QGIS en otro idioma: en
+español, p. ej., **Trend map** es **Mapa de tendencia** y **Options of the map**, **Opciones del mapa**.
+
 ## Instalación
 
 1. Descarga `monitoreo_qgis-<versión>.zip` de la
@@ -360,7 +365,9 @@ En el ejemplo, el EVI sube en casi todos los meses, pero solo de forma significa
 tendencia. Ver [Conceptos](Conceptos#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw).
 
 **Trend map**: elige la **Part of the year of the map** (un mes, un bloque de 16 días o el año), marca si quieres
-**only pixels with a significant trend (p < 0.05)** y pulsa **Trend map**. Se añade un GeoTIFF con seis
+**only pixels with a significant trend (p < 0.05)**, u **or those significant at a false discovery rate q =** (0,1
+por defecto: ver [Conceptos](Conceptos#tasa-de-falsos-descubrimientos-de-los-mapas-de-tendencia); el nombre de la capa
+da su umbral p\* y los píxeles que quedan), y pulsa **Trend map**. Se añade un GeoTIFF con seis
 bandas por píxel: pendiente de Sen (la que se pinta, de rojo, descenso, a verde, aumento, simétrica en torno a 0
 hasta el mayor de sus percentiles de **Colour range** en valor absoluto), τ, Z, p-valor, valor inicial y número de
 años. **Identificar objetos** da las seis.

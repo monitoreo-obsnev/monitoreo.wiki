@@ -603,6 +603,10 @@ mo.trend_map(sn, 'NDVI', 'Modis', '2005-01-01', '2024-12-31', step='annual', out
 
 ![Pendiente de Sen del NDVI anual de MODIS de 2005 a 2024, solo los píxeles con p < 0,05: verde, aumento; rojo, descenso](images/tendencia_ndvi_anual.png)
 
+Con `fdr=0.1` en vez de `alpha`, solo los píxeles significativos a una tasa de falsos descubrimientos de 0,1 sobre los
+píxeles de la región (Benjamini-Hochberg; el resultado tiene `fdr`: su umbral `p_star`, `m` y `significant`): ver
+[Conceptos](Conceptos#tasa-de-falsos-descubrimientos-de-los-mapas-de-tendencia).
+
 Verde: aumento; rojo: descenso; en blanco, los píxeles sin tendencia significativa. Con valores, en GeoTIFF:
 
 ```python

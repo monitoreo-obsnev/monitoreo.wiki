@@ -2367,6 +2367,46 @@ clase de tendencia):
   o más. En cada píxel, Hamed-Rao compara cada par de años: en áreas grandes y periodos largos tarda más que los otros
   tests.
 
+### Tasa de falsos descubrimientos de los mapas de tendencia
+
+Un mapa de tendencia hace una prueba en cada píxel: con `alpha` = 0,05, alrededor de un 5 % de los píxeles **sin**
+tendencia salen significativos, y una región tiene miles de píxeles, así que un mapa de píxeles «significativos» puede
+tener muchos falsos. La opción `fdr` (apagada por defecto; `--fdr` en la línea de comandos, **o los significativos con
+una tasa de falsos descubrimientos q =** en el plugin de QGIS y la app de Earth Engine) deja en cambio los píxeles
+significativos con la **tasa de falsos descubrimientos** q del procedimiento de Benjamini y Hochberg (1995): de los
+píxeles que quedan, se espera que como mucho una fracción q sean falsos descubrimientos.
+
+1. Se ordenan los m p-valores de los píxeles de la región con tendencia: p(1) ≤ p(2) ≤ … ≤ p(m).
+2. El umbral es p\* = el mayor p(i) con p(i) ≤ (i / m) · q.
+3. Son significativos los píxeles con p ≤ p\* (ninguno si ningún p(i) lo cumple).
+
+Earth Engine no ordena millones de píxeles: da un **histograma de log10 p** de la región (1200 intervalos de 10⁻¹² a 1,
+100 por década, de un 2,3 % de p de ancho cada uno; más finos cerca de 0, donde está p\*), y p\* es el borde superior e
+del último intervalo cuyo número de p-valores hasta él, C, cumple e ≤ (C / m) · q. Ese p\* es el del procedimiento o
+algo menor: nunca más píxeles significativos que el procedimiento exacto (con p-valores simulados, a menos de un 1 % de
+ellos). El mapa es entonces la tendencia con solo los píxeles con p ≤ p\*. En `download_trend`, los p-valores son los de
+los píxeles de la malla del GeoTIFF (su resolución); en `trend_map`, los de los píxeles de los datos.
+
+El resultado lo dice: `fdr` = {`q`, `p_star`, `m` (píxeles con tendencia), `significant` (píxeles que quedan)}, también
+en el nombre de la capa, los metadatos del GeoTIFF (`monitoreo`) y el README de los resultados, p. ej. *FDR q = 0.1
+(Benjamini-Hochberg): p <= 0.0031, 1520 of 48210 pixels*. `fdr` y `alpha` son dos umbrales de los mismos p-valores: da
+uno de los dos.
+
+- **Autocorrelación espacial**: los píxeles vecinos tienen valores parecidos, así que sus pruebas no son
+  independientes. Con esa dependencia positiva el procedimiento sigue siendo válido, o algo conservador, y Wilks (2016)
+  recomienda **q = 2·alfa** (p. ej. q = 0,1 para alfa = 0,05) para no perder potencia.
+- La prueba de cada píxel es la de `test` (Mann-Kendall, Hamed-Rao o TFPW): con años autocorrelacionados, Hamed-Rao o
+  TFPW dan de partida mejores p-valores.
+- La tasa es la de los píxeles de la región: un mismo píxel puede ser significativo en una región pequeña y no en una
+  grande (o al revés), porque cambian m y la fracción de píxeles con tendencia.
+
+Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to
+multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological)*, 57(1), 289–300.
+[doi:10.1111/j.2517-6161.1995.tb02031.x](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) ·
+Wilks, D. S. (2016). "The stippling shows statistically significant grid points": how research results are routinely
+overstated and overinterpreted, and what to do about it. *Bulletin of the American Meteorological Society*, 97(12),
+2263–2273. [doi:10.1175/BAMS-D-15-00267.1](https://doi.org/10.1175/BAMS-D-15-00267.1)
+
 ## Comparación de dos periodos
 
 Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `other_end`).

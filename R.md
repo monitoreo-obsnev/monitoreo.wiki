@@ -418,7 +418,9 @@ de cada mes con su recta de Sen.
 
 Con `test = "hamed-rao"` o `test = "tfpw"`, el test se corrige por la autocorrelación de los valores anuales
 (columnas `n_ratio` o `r1`; ver [Conceptos](Conceptos#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw)); también
-en `mo_trend_map()`, `mo_download_trend()` y `mo_area_by_class(trend = TRUE)`.
+en `mo_trend_map()`, `mo_download_trend()` y `mo_area_by_class(trend = TRUE)`. En `mo_trend_map()` y
+`mo_download_trend()`, `fdr = 0.1` deja solo los píxeles significativos a esa tasa de falsos descubrimientos sobre los
+píxeles de la región, en vez de `alpha` (ver [Conceptos](Conceptos#tasa-de-falsos-descubrimientos-de-los-mapas-de-tendencia)).
 
 En cada píxel, en GeoTIFF con las bandas `slope`, `tau`, `z`, `p_value`, `intercept` y `n`:
 

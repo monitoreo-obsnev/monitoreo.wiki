@@ -153,7 +153,10 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   slope, τ, Z, p-value, initial value or years with data), with the **Colour range** of **Map**: the slope and Z,
   symmetric around 0; τ (−1 to 1) and the p-value (0 to 0.1), with fixed colours. **Test**: Mann-Kendall, or
   corrected for the autocorrelation of the yearly values, Hamed-Rao or TFPW (see
-  [Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw)).
+  [Concepts](Concepts#autocorrelated-yearly-values-hamed-rao-and-tfpw)). **Only pixels with a significant trend
+  (p < 0.05)**, or **Or those significant at a false discovery rate q =** (0.1 by default): Earth Engine first computes
+  the threshold p\* of Benjamini-Hochberg from the p-values of the region, and the name of the layer gives it with the
+  pixels kept (see [Concepts](Concepts#false-discovery-rate-of-the-trend-maps)); the parameters keep it as `fdr`.
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** and periods **Before the fire** and **After the fire**; **Compute the severity** gives the map of the USGS classes
   and the area of each one with the dNBR, the continuous map of the RBR and its statistics (see
   [Concepts](Concepts#rbr-relativized-burn-ratio)), or, with **RdNBR (Miller & Thode 2007 classes)**, the map of the
