@@ -2269,6 +2269,9 @@ Has the variable changed over the years, and in which part of the year?
    - `'monthly'`: the 12 months, keys `m01` (January) ... `m12`.
    - `'16-day'`: 23 blocks of 16 days from 1 January (days 1-16, 17-32... 353-366), keys `p01` ... `p23`.
 
+   The CSV of the table has, after `region`, the column `part`: the part as a number (the month 1-12, the block 1-23,
+   or 0 for the year), the `part` of the map of that part (`trend_map`, `download_trend`, `monitoreo trend-map --part`).
+
    That value is the metric (`metric`, the mean by default) of the images of that part in that year: in the table, the
    statistic (`stat`) of the region; in the map, at each pixel.
 2. The trend of each part is computed on its annual values:

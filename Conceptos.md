@@ -2307,6 +2307,9 @@ o 926,6 m), cada píxel una vez, y no en píxeles de 1000 m de la zona UTM (desd
    - `'monthly'`: los 12 meses, claves `m01` (enero) ... `m12`.
    - `'16-day'`: 23 bloques de 16 días desde el 1 de enero (días 1-16, 17-32... 353-366), claves `p01` ... `p23`.
 
+   El CSV de la tabla tiene, tras `region`, la columna `part`: la parte como número (el mes 1-12, el bloque 1-23, o 0
+   para el año), el `part` del mapa de esa parte (`trend_map`, `download_trend`, `monitoreo trend-map --part`).
+
    Ese valor es la métrica (`metric`, la media por defecto) de las imágenes de esa parte en ese año: en la tabla, el
    estadístico (`stat`) de la región; en el mapa, en cada píxel.
 2. La tendencia de cada parte se calcula sobre sus valores anuales:

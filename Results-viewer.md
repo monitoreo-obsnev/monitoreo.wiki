@@ -74,6 +74,13 @@ the PNOA orthophoto.
   comparison, with the same colours (from the lowest of their percentiles 1 to the highest of their percentiles 99, or
   of those chosen for the map; its legend says so: *stretched between the lowest percentile 1 and the highest percentile
   99 of the two periods*).
+  The layer on the left has its own legend too, above that of the main layer, and each one says its side (**Left:**,
+  **Right:**).
+- **The parameters of each result**: under **How it was computed**, **Download `<id>.parameters.json`** and **Copy the
+  parameters**: the file of [Parameters](Concepts#parameters-of-an-analysis) that every tool opens (the QGIS plugin, the assistant, the command
+  line `monitoreo run`, Python and R) to repeat the analysis with other dates or another region.
+- **Suggest a change or report an error**, in the footer of every page: a new issue of GitHub (public, with an account)
+  or the anonymous form, both filled with the viewer and its version.
 - **One chart with a line per year** for a time series published with `doy: true` (`time_series` with `doy`): the
   value over the days of the year, from January to December, one line per calendar year from the oldest (light) to the
   newest (dark, thicker), with a selector of the region when there are several (see
