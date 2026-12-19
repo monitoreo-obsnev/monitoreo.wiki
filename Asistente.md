@@ -360,8 +360,8 @@ opción y pregunta.
 
 **Con el teclado y un lector de pantalla.** Se llega a cada control con Tab, y muestra un contorno. En una ventana
 estrecha (un portátil con mucho zoom, una tableta) los paneles **Conversación** y **Resultados** son pestañas: las
-flechas izquierda y derecha, Inicio y Fin pasan de una a otra. Un lector de pantalla anuncia el estado de un cálculo y la
-leyenda del mapa cuando cambian, y lee los nombres de los grupos de botones (las acciones de la conversación, los
+flechas izquierda y derecha, Inicio y Fin pasan de una a otra. Un lector de pantalla anuncia una vez el estado de un
+cálculo, y lee los nombres de los grupos de botones (las acciones de la conversación, los
 controles del mapa, la comparación de dos mapas) y de las ventanas (Crear informe, Enviar los registros).
 
 ### Preguntas sobre MonitorEO
