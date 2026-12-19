@@ -1195,15 +1195,18 @@ dataset). Then describe it by its ID (its bands, units and how to cite it) and c
 
 ### Images of MonitorEO: depth to bedrock
 
-None of the Earth Engine catalogs has a global depth to bedrock (only iSDAsoil, of Africa), so MonitorEO keeps one in
-a public image that every account can read: the absolute depth to bedrock of SoilGrids250m 2017 (BDTICM, in cm, a
+None of the Earth Engine catalogs has a global depth to bedrock (only iSDAsoil, of Africa), so MonitorEO keeps that of
+Spain in a public image that every account can read: the absolute depth to bedrock of SoilGrids250m 2017 (BDTICM, in cm, a
 pixel of 1/480 degree, about 250 m) of Shangguan et al. (2017,
 [10.1002/2016MS000686](https://doi.org/10.1002/2016MS000686)), ISRIC - World Soil Information. It is the GeoTIFF of
-ISRIC with the same values and grid. Use it as any image by its ID:
+ISRIC clipped to three rectangles (west, south, east, north, in degrees): the Iberian Peninsula (-9.6, 35.9, 3.4, 43.9,
+which takes in Portugal, Andorra and a strip of the south of France), the Balearic Islands (1.1, 38.6, 4.4, 40.1) and
+the Canary Islands (-18.2, 27.6, -13.3, 29.5); not Ceuta nor Melilla. It has the same values and grid, and no data
+between the rectangles. Use it as any image by its ID:
 
 | Argument | Value |
 |---|---|
-| `image` | `projects/ee-ugr-default-project/assets/monitoreo/depth_to_bedrock_soilgrids2017` |
+| `image` | `projects/ee-ugr-default-project/assets/monitoreo/depth_to_bedrock_soilgrids2017_es` |
 | `band` | `BDTICM` |
 | `unit` | `cm` (or `band_scale` 10 and `unit` `mm`) |
 
@@ -1215,8 +1218,12 @@ package, the command line, the MCP server, the assistant, the R package and the 
 SoilGrids250m, Hengl et al. 2017, [10.1371/journal.pone.0169748](https://doi.org/10.1371/journal.pone.0169748)) and
 give that credit; in the Earth Engine app, the asset (its link) has them in its description. The original file,
 without an account of Earth Engine:
-[BDTICM_M_250m_ll.tif](https://files.isric.org/soilgrids/former/2017-03-10/data/BDTICM_M_250m_ll.tif) (8.5 GB). Its
-maintainers make the image with `python -m monitoreo.bedrock download DIR` and `upload` (see the module).
+[BDTICM_M_250m_ll.tif](https://files.isric.org/soilgrids/former/2017-03-10/data/BDTICM_M_250m_ll.tif) (8.5 GB, the
+world). **Elsewhere**, clip it to your area with `python -m monitoreo.bedrock clip DIR --bbox W S E N` (GDAL reads
+only the rows of the rectangle, without downloading the whole file) and, with an Earth Engine project of your own,
+make it an image of your project with `python -m monitoreo.bedrock upload DIR/BDTICM_M_250m_ll_clip.tif --bbox W S E N
+--project YOUR_PROJECT --bucket YOUR_BUCKET --asset projects/YOUR_PROJECT/assets/...`; or use the clipped GeoTIFF
+as a local file. Its maintainers make the image of Spain with `clip DIR` and `upload` (see the module).
 
 ## GEE Community Catalog
 
