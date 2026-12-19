@@ -2347,7 +2347,9 @@ smaller: never more significant pixels than the exact procedure (on simulated p-
 then the trend with only the pixels with p ≤ p\*. In `download_trend`, the p-values are those of the pixels of the grid
 of the GeoTIFF (its resolution); in `trend_map` and the Earth Engine app, those of the pixels of the data, or of bigger
 pixels in a big region, so that it has about 250 000 at most (as the colour range of the map), which keeps the map
-quick: the result gives their size (`scale`).
+quick: the result gives their size (`scale`). There, the rate is approximate: p\* comes from those pixels, and the
+tiles apply it to the pixels shown at each zoom; the GeoTIFF of `download_trend` (and the QGIS plugin) has the exact one
+of its pixels.
 
 The result says it: `fdr` = {`q`, `p_star`, `m` (pixels with a trend), `significant` (pixels kept), `scale`}, also in the name of
 the layer, the metadata of the GeoTIFF (`monitoreo`) and the README of the results, e.g. *FDR q = 0.1

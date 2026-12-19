@@ -2387,7 +2387,9 @@ algo menor: nunca más píxeles significativos que el procedimiento exacto (con 
 ellos). El mapa es entonces la tendencia con solo los píxeles con p ≤ p\*. En `download_trend`, los p-valores son los de
 los píxeles de la malla del GeoTIFF (su resolución); en `trend_map` y la app de Earth Engine, los de los píxeles de los
 datos, o de píxeles más grandes en una región grande, para que tenga como mucho unos 250 000 (como el rango de colores
-del mapa), lo que mantiene rápido el mapa: el resultado da su tamaño (`scale`).
+del mapa), lo que mantiene rápido el mapa: el resultado da su tamaño (`scale`). Ahí la tasa es aproximada: p\* sale
+de esos píxeles, y las teselas lo aplican a los píxeles que se ven en cada zoom; el GeoTIFF de `download_trend` (y el
+plugin de QGIS) tiene la exacta de sus píxeles.
 
 El resultado lo dice: `fdr` = {`q`, `p_star`, `m` (píxeles con tendencia), `significant` (píxeles que quedan), `scale`}, también
 en el nombre de la capa, los metadatos del GeoTIFF (`monitoreo`) y el README de los resultados, p. ej. *FDR q = 0.1
