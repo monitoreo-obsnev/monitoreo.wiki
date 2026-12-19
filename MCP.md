@@ -662,3 +662,5 @@ of RESOLVE Ecoregions 2017); ...*), no *Ecoregion [793, 794]*. Las herramientas 
 opcionales, pero las fechas no: `time_series`, `export_time_series_to_drive`, `trend_table`, `trend_map` y
 `download_trend` piden `start` y `end`, y `compare_series`, `compare_map` y `download_comparison`, también `other_start`
 y `other_end`.
+
+Una cuenca de [HydroBASINS](Conceptos#regiones) (HydroSHEDS) es `{"basin_at": [-3.6, 37.1], "level": 8}` (la cuenca de ese nivel, de 1, gruesa, a 12, detallada, en un punto) o `{"basin_id": 2080703400}` (su HYBAS_ID, o una lista de un nivel); con `"upstream": true`, la cuenca entera aguas arriba de ella (la cuenca y todas las que drenan a ella).

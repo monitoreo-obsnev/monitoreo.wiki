@@ -44,6 +44,8 @@ sobre un mar llevan un aviso. Una región de más de 100 000 km² (un país, un 
 [área grande](Conceptos#áreas-grandes): se calcula por defecto en píxeles de 1 a 10 km, nunca más finos que los de los
 datos; un `--scale` o `--resolution` dado se usa tal cual.
 
+Una cuenca de [HydroBASINS](Conceptos#regiones) (HydroSHEDS) es `'{"basin_at": [-3.6, 37.1], "level": 8}'` (la cuenca de ese nivel, de 1, gruesa, a 12, detallada, en un punto) o `'{"basin_id": 2080703400}'` (su HYBAS_ID, o una lista de un nivel); con `"upstream": true`, la cuenca entera aguas arriba de ella (la cuenca y todas las que drenan a ella).
+
 Escribe las opciones enteras (`--csv`, `--temporal`): algunas abreviaturas que antes funcionaban, como `--c` o `--te`,
 ahora también podrían ser `--collection` o `--terrain`, y la orden se para con `ambiguous option`.
 
