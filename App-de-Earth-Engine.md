@@ -237,6 +237,16 @@ verdadero (solo lo tienen las de Sentinel-2 y Landsat y la frecuencia de nubes d
 period** marcado (el mapa es la diferencia de los dos periodos) y con las métricas que no dan colores (la desviación
 típica o el recuento, también entre años). El mapa de tendencias y la severidad de un incendio no tienen **Layer**.
 
+### Consultar píxel
+
+El botón **Query pixel** (**Consultar píxel** en español), abajo a la derecha del mapa, activa y desactiva la consulta.
+Activa, un clic en el mapa no es una región: da, bajo el botón, el valor en ese punto de cada capa de los resultados que
+se ven en el mapa (el índice, la tendencia con sus bandas, la comparación, la severidad de un incendio...), a la escala
+de la vista del mapa, como el Inspector del Code Editor (acerca el mapa para leer el píxel de los datos). Si se ha
+calculado una serie temporal, dibuja también la serie de ese píxel con los mismos datos, fechas, paso y métrica. Cada
+clic pide esos valores a Earth Engine con tu cuenta; la serie de un píxel tarda como una serie corta. Desactiva, un clic
+vuelve a elegir regiones (ecorregión, bioma, isla, mar).
+
 ### Los colores de los mapas
 
 La rampa de colores de cada mapa (también la comparación, el mapa de tendencias, cada fotograma de la animación y el
