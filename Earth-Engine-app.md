@@ -90,7 +90,9 @@ From top to bottom:
   [Topographic correction](Concepts#topographic-correction) (Sentinel-2 comes already corrected). With a variable of
   Sentinel-2 or Landsat that does not measure water, the box **snow also by its NDSI ≥ 0.4** (unchecked; enabled with
   the snow filter) also removes the patches of snow that the quality band misses: see
-  [Per-pixel filters](Concepts#per-pixel-filters).
+  [Per-pixel filters](Concepts#per-pixel-filters). The list **water:** chooses which water is removed, in every
+  analysis: that flagged in each image (the default), the permanent water of the JRC Global Surface Water (the default
+  of the fires; after a fire, the flags take the dark ash for water) or none.
 - **Only the pixels where**: with **a variable is between two values**, a variable and its min and max (empty: no
   limit), e.g. `ELEVATION · Copernicus` between `1500` and nothing, or `TWI · MERIT Hydro` from `10` (the wet valley
   bottoms); with dates, its mean over the period. Maps, series, trends, comparisons and fires keep only those pixels

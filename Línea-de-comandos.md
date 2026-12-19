@@ -505,6 +505,9 @@ El Teide: burned area (dNBR >= 0.1) 849.8 ha
 Burn severity (dNBR, USGS) Sentinel-2 (median) | before 2023-05-15 / 2023-08-14, after 2023-09-15 / 2023-11-30 | pixels of 20 m | CSV severidad.csv | README severidad.README.txt
 ```
 
+`--season MM-DD MM-DD` toma solo esos días de cada año en los dos periodos, y `--water qa` el agua marcada en cada
+imagen en lugar del agua permanente.
+
 Las hectáreas de cada clase del USGS y la superficie quemada (dNBR ≥ 0,1) de cada región, como en el
 [paquete de Python](Python#severidad-de-un-incendio). Con `--out severidad.tif`, también el GeoTIFF, con las bandas
 `dnbr`, `severity` (clase −2 a 4), `nbr_before` y `nbr_after`. Con `--index RBR`, el Relativized Burn Ratio, continuo y
@@ -752,7 +755,11 @@ monitoreo image NDVI --sensor Landsat --region '{"bbox": [-3.40, 37.03, -3.25, 3
 Las nubes, el agua, la nieve y los aerosoles de cada imagen se quitan por defecto (ver
 [Filtros por píxel](Conceptos#filtros-por-píxel)). `--no-clouds`, `--no-water`, `--no-snow` y `--no-aerosols` los
 conservan, en las órdenes que calculan una variable del catálogo (no los datos por su ID). Un filtro que quita lo que
-mide la variable da un aviso: el de nieve con el NDSI, el de agua con el NDWI, la Chl-a, el NDCI y el WAVI. El NDSI del Parque Nacional de Sierra Nevada, con su nieve:
+mide la variable da un aviso: el de nieve con el NDSI, el de agua con el NDWI, la Chl-a, el NDCI y el WAVI.
+`--water qa|permanent|off` elige qué agua quita el filtro de agua: la marcada en cada imagen (`qa`, por defecto), el
+agua permanente del JRC Global Surface Water (`permanent`, la de `burn` por defecto), que conserva la ceniza oscura de
+un área quemada que las marcas confunden con agua, o ninguna (`off`, como `--no-water`); ver
+[Filtros por píxel](Conceptos#filtros-por-píxel). El NDSI del Parque Nacional de Sierra Nevada, con su nieve:
 
 ```bash
 monitoreo series NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2023-01-01 --end 2023-06-30 \
