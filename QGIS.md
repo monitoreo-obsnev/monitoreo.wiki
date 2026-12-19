@@ -194,6 +194,11 @@ más de él ([Conceptos](Conceptos#máscara-de-usos-del-suelo)).
   las imágenes de Landsat se corrige del efecto del relieve (SCS+C) antes de calcular la variable: en montaña, para
   comparar solanas y umbrías. Solo se activa con las variables de Landsat que son reflectancias (Sentinel-2 ya viene
   corregido). Cuándo usarla: [Corrección topográfica](Conceptos#corrección-topográfica).
+- **Only the pixels seen at a view zenith angle of at most (degrees)** (solo los píxeles vistos con un ángulo cenital de
+  visión de hasta tantos grados): marcada, con 40, por defecto. Solo para el NDWI y el LSWI diarios de MODIS
+  (`MODIS/061/MOD09GA` y `MYD09GA`): cada imagen se queda con los píxeles vistos a esos grados o menos (banda
+  `SensorZenith`); sin marcar, con todos los de la franja. Ver
+  [NDWI y LSWI diarios de MODIS](Conceptos#ndwi-y-lswi-diarios-de-modis).
 
 - **Only the pixels where** (solo los píxeles donde): hasta dos condiciones, cada una una variable entre un mínimo y un
   máximo (vacío: sin límite); por ejemplo `ELEVATION · Copernicus` entre `1500` y nada para los píxeles por encima de

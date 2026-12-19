@@ -90,7 +90,9 @@ From top to bottom:
   [Topographic correction](Concepts#topographic-correction) (Sentinel-2 comes already corrected). With a variable of
   Sentinel-2 or Landsat that does not measure water, the box **snow also by its NDSI ≥ 0.4** (unchecked; enabled with
   the snow filter) also removes the patches of snow that the quality band misses: see
-  [Per-pixel filters](Concepts#per-pixel-filters). The list **water:** chooses which water is removed, in every
+  [Per-pixel filters](Concepts#per-pixel-filters). With the daily NDWI or LSWI of MODIS (`MOD09GA`, `MYD09GA`), the box
+  **only the pixels seen at a view zenith angle of at most (degrees):** (checked, 40) and its degrees: see
+  [Daily NDWI and LSWI of MODIS](Concepts#daily-ndwi-and-lswi-of-modis). The list **water:** chooses which water is removed, in every
   analysis: that flagged in each image (the default), the permanent water of the JRC Global Surface Water (the default
   of the fires; after a fire, the flags take the dark ash for water) or none.
 - **Only the pixels where**: with **a variable is between two values**, a variable and its min and max (empty: no

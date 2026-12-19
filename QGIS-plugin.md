@@ -188,6 +188,10 @@ more ([Concepts](Concepts#land-cover-mask)).
   corrected for the relief (SCS+C) before the variable is computed: in the mountains, to compare slopes facing the sun
   and facing away. Enabled only for the variables of Landsat that are reflectances (Sentinel-2 comes already
   corrected). When to use it: [Topographic correction](Concepts#topographic-correction).
+- **Only the pixels seen at a view zenith angle of at most (degrees)**: checked, with 40, by default. Only for the daily
+  NDWI and LSWI of MODIS (`MODIS/061/MOD09GA` and `MYD09GA`): each image keeps the pixels seen at those degrees or
+  less (band `SensorZenith`); unchecked, every pixel of the swath. See
+  [Daily NDWI and LSWI of MODIS](Concepts#daily-ndwi-and-lswi-of-modis).
 
 - **Only the pixels where**: up to two conditions, each a variable between a min and a max (empty: no limit), e.g.
   `ELEVATION · Copernicus` between `1500` and nothing for the pixels above 1,500 m, or `TWI · MERIT Hydro` with min `10`

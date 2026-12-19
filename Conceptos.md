@@ -46,8 +46,8 @@ comunidad de GEE), los conjuntos de datos de ese catálogo por sus propios temas
 | [`GPP`](#gpp-y-npp-producción-primaria-bruta-y-neta), [`NPP`](#gpp-y-npp-producción-primaria-bruta-y-neta) | Producción primaria bruta y neta, anual | MODIS Terra MOD17A3HGF y Aqua MYD17A3HGF (500 m) | kg C/m²/año |
 | [`Chl-a`](#chl-a-clorofila-a-en-el-agua) | Concentración de clorofila (agua) | Sentinel-2 (20 m), MODIS Aqua y Terra L3SMI (4,6 km) | mg m⁻³ |
 | [`NDCI`](#ndci-índice-de-clorofila-de-diferencia-normalizada) | Índice de clorofila de diferencia normalizada (agua) | Sentinel-2 (20 m) | – |
-| [`NDWI`](#ndwi-índice-de-agua-de-diferencia-normalizada) | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09GA (463 m, hasta 2023), MOD09A1 y MYD09A1 (500 m, 8 días) | – |
-| [`LSWI`](#lswi-índice-de-agua-superficial-terrestre) | Índice de agua superficial terrestre | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 y MYD09A1 (500 m, 8 días) | – |
+| [`NDWI`](#ndwi-índice-de-agua-de-diferencia-normalizada) | Índice de agua de diferencia normalizada | Sentinel-2, Landsat, MODIS MOD09A1 y MYD09A1 (500 m, 8 días), MOD09GA y MYD09GA (500 m, diario) | – |
+| [`LSWI`](#lswi-índice-de-agua-superficial-terrestre) | Índice de agua superficial terrestre | Sentinel-2 (20 m), Landsat, MODIS MOD09A1 y MYD09A1 (500 m, 8 días), MOD09GA y MYD09GA (500 m, diario) | – |
 | [`MSI`](#msi-índice-de-estrés-hídrico) | Índice de estrés hídrico (SWIR1 / NIR) | Sentinel-2 (20 m), Landsat | – |
 | [`NDSI`](#ndsi-índice-de-nieve-de-diferencia-normalizada) | Índice de nieve de diferencia normalizada | Sentinel-2 (20 m), Landsat, MODIS MOD10A1 y MYD10A1 (500 m) | – |
 | [`SCF`](#scf-frecuencia-de-nieve) | Frecuencia de nieve | Landsat, Sentinel-2 (20 m), MODIS MOD10A1 y MYD10A1 (500 m) | % |
@@ -314,11 +314,12 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
 - **MODIS: el NDWI de agua de la vegetación**
   ([Gao, 1996](https://doi.org/10.1016/S0034-4257(96)00067-3)), con el NIR (banda 2) y un infrarrojo de ~1,24 µm
   (banda 5): sube con el agua de las hojas. **No es comparable** con el de Sentinel-2 y Landsat. Sin `collection`, el
-  de MOD09GA (463 m, diario, de 2000 a febrero de 2023, un NDWI calculado por Earth Engine); para fechas posteriores,
-  las mismas bandas de la reflectancia de superficie de 8 días a 500 m, `collection='MODIS/061/MOD09A1'` (Terra, desde
-  el 18-2-2000) o `'MODIS/061/MYD09A1'` (Aqua, desde el 4-7-2002), con los filtros de píxeles de su banda `StateQA`
-  (nubes, sombras de nubes, agua, nieve y aerosoles altos, los de la reflectancia diaria de MODIS). Se quedan las dos
-  colecciones: la primera, para que no cambien los resultados calculados con ella.
+  de la reflectancia de superficie de 8 días a 500 m de Terra, `MODIS/061/MOD09A1` (desde el 18-2-2000; el de Aqua,
+  `'MODIS/061/MYD09A1'`, desde el 4-7-2002), con los filtros de píxeles de su banda `StateQA` (nubes, sombras de nubes,
+  agua, nieve y aerosoles altos). El NDWI calculado por Earth Engine con la reflectancia diaria,
+  `collection='MODIS/MOD09GA_006_NDWI'` (463 m, de 2000 a febrero de 2023), se queda, para que no cambien los
+  resultados calculados con él. Para valores diarios, mira [el NDWI y el LSWI diarios de
+  MODIS](#ndwi-y-lswi-diarios-de-modis).
 - **Cuidado**: con el NDWI de agua libre, desactiva el filtro de agua (`{'water': False}` o `'auto'`); si no, quita
   justo lo que se quiere medir.
 
@@ -329,9 +330,28 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
 - **En MonitorEO**: (NIR − SWIR1) / (NIR + SWIR1), con B8 y B11 en Sentinel-2 (20 m) y `nir` y `swir1` en Landsat: la
   fórmula del NDWI de Gao con el infrarrojo de ~1,6 µm. En MODIS, las bandas 2 y 6 de la reflectancia de superficie de
   8 días a 500 m, las del artículo: `collection='MODIS/061/MOD09A1'` (Terra, la primera) o `'MODIS/061/MYD09A1'`
-  (Aqua), con los filtros de píxeles de su banda `StateQA`.
+  (Aqua), con los filtros de píxeles de su banda `StateQA`. Para valores diarios, mira [el NDWI y el LSWI diarios de
+  MODIS](#ndwi-y-lswi-diarios-de-modis).
 - **Cómo se lee**: más alto, más agua.
 - **Cuidado**: suma la señal de las hojas y la del suelo, y no las separa.
+
+### NDWI y LSWI diarios de MODIS
+
+- **Qué son**: el NDWI (bandas 2 y 5) y el LSWI (bandas 2 y 6) de MODIS, como arriba, con la reflectancia de superficie
+  diaria a 500 m de Terra, `collection='MODIS/061/MOD09GA'` (desde el 24-2-2000), o de Aqua, `'MODIS/061/MYD09GA'`
+  (desde el 4-7-2002), Colección 6.1. Solo se calculan si se da la colección: sin ella, el NDWI y el LSWI de MODIS son
+  los de 8 días de `MOD09A1`.
+- **Filtros de píxeles**: los de su banda `state_1km` (nubes, sombras de nubes, agua, nieve y aerosoles altos), como la
+  reflectancia de 8 días.
+- **Ángulo cenital de visión** (`{'view_zenith': 40}`, por defecto): una imagen diaria de MODIS guarda toda la franja
+  de barrido, y lejos del nadir sus píxeles son mayores (hasta unos 2 × 4,8 km en el borde) y atraviesan más atmósfera,
+  así que solo se quedan los píxeles vistos a 40° o menos (banda `SensorZenith`); da otros grados
+  (`{'view_zenith': 30}`) o `false` para todos los píxeles. La reflectancia de 8 días ya se queda, entre otros
+  criterios, con la observación de cada píxel de menor ángulo de visión. En la línea de órdenes, `--view-zenith 30` (u
+  `off`); en QGIS y en la app de Earth Engine, la casilla **Only the pixels seen at a view zenith angle of at most
+  (degrees)** con sus grados, solo para estas cuatro variables.
+- **Cuándo usarlos**: para cambios de pocos días (una inundación, un riego, los primeros días tras una tormenta) o para
+  tener más imágenes en lugares nubosos; para series de meses o años, los de 8 días tienen menos huecos y menos ruido.
 
 ### MSI: índice de estrés hídrico
 

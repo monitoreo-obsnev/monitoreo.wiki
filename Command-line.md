@@ -780,6 +780,20 @@ monitoreo image LSWI --sensor Sentinel-2 --region '{"bbox": [-3.40, 37.03, -3.25
     --end 2021-09-30 --metric std --out ndmi_sd_mulhacen.tif --snow-ndsi 0.4
 ```
 
+## Daily NDWI and LSWI of MODIS: the view zenith angle
+
+The NDWI and the LSWI of MODIS are those of the 8-day reflectance (`MOD09A1`); with `--collection MODIS/061/MOD09GA`
+(Terra) or `MODIS/061/MYD09GA` (Aqua), those of the daily reflectance, with the filters of its band `state_1km` and
+only the pixels seen at a view zenith angle of 40° or less (see
+[Daily NDWI and LSWI of MODIS](Concepts#daily-ndwi-and-lswi-of-modis)). `--view-zenith 30` keeps those seen at 30° or
+less; `--view-zenith off`, every pixel of the swath. The daily NDWI of Terra in the marshes of Doñana in the autumn of
+2023, without the water filter, which would remove the flooded pixels:
+
+```bash
+monitoreo series NDWI --sensor Modis --collection MODIS/061/MOD09GA --region '{"bbox": [-6.45, 36.85, -6.15, 37.10]}' \
+    --start 2023-09-01 --end 2023-12-31 --step daily --view-zenith 30 --no-water
+```
+
 ## Other commands
 
 ```bash

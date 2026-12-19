@@ -92,7 +92,9 @@ De arriba abajo:
   comparar solanas y umbrías: ver [Corrección topográfica](Conceptos#corrección-topográfica) (Sentinel-2 ya viene
   corregido). Con una variable de Sentinel-2 o Landsat que no mide agua, la casilla **nieve también por su NDSI ≥ 0,4**
   (sin marcar; activa con el filtro de nieve) quita además los restos de nieve que no marca la banda de calidad: ver
-  [Filtros por píxel](Conceptos#filtros-por-píxel). La lista **agua:** elige qué agua se quita, en todos los análisis:
+  [Filtros por píxel](Conceptos#filtros-por-píxel). Con el NDWI o el LSWI diarios de MODIS (`MOD09GA`, `MYD09GA`), la
+  casilla **solo los píxeles vistos con un ángulo cenital de visión de hasta (grados):** (marcada, 40) y sus grados: ver
+  [NDWI y LSWI diarios de MODIS](Conceptos#ndwi-y-lswi-diarios-de-modis). La lista **agua:** elige qué agua se quita, en todos los análisis:
   la marcada en cada imagen (por defecto), el agua permanente del JRC Global Surface Water (la de los incendios por
   defecto; tras un incendio, las marcas confunden la ceniza oscura con agua) o ninguna.
 - **Only the pixels where** (solo los píxeles donde): con **a variable is between two values**, una variable y su

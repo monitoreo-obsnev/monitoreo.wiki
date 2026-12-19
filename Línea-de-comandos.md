@@ -782,6 +782,20 @@ monitoreo image LSWI --sensor Sentinel-2 --region '{"bbox": [-3.40, 37.03, -3.25
     --end 2021-09-30 --metric std --out ndmi_sd_mulhacen.tif --snow-ndsi 0.4
 ```
 
+## NDWI y LSWI diarios de MODIS: el ángulo cenital de visión
+
+El NDWI y el LSWI de MODIS son los de la reflectancia de 8 días (`MOD09A1`); con `--collection MODIS/061/MOD09GA`
+(Terra) o `MODIS/061/MYD09GA` (Aqua), los de la reflectancia diaria, con los filtros de su banda `state_1km` y solo los
+píxeles vistos con un ángulo cenital de visión de 40° o menos (ver
+[NDWI y LSWI diarios de MODIS](Conceptos#ndwi-y-lswi-diarios-de-modis)). `--view-zenith 30` se queda con los vistos a
+30° o menos; `--view-zenith off`, con todos los píxeles de la franja. El NDWI diario de Terra en las marismas de Doñana
+en el otoño de 2023, sin el filtro de agua, que quitaría los píxeles inundados:
+
+```bash
+monitoreo series NDWI --sensor Modis --collection MODIS/061/MOD09GA --region '{"bbox": [-6.45, 36.85, -6.15, 37.10]}' \
+    --start 2023-09-01 --end 2023-12-31 --step daily --view-zenith 30 --no-water
+```
+
 ## Otras órdenes
 
 ```bash
