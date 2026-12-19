@@ -655,3 +655,5 @@ their names (*Iberian sclerophyllous and semi-deciduous forests (ecoregion 793 o
 data](#other-earth-engine-data)). So `variable` and `sensor` are optional, but the dates are not: `time_series`,
 `export_time_series_to_drive`, `trend_table`, `trend_map` and `download_trend` require `start` and `end`, and
 `compare_series`, `compare_map` and `download_comparison` also `other_start` and `other_end`.
+
+A watershed of [HydroBASINS](Concepts#regions) (HydroSHEDS) is `{"basin_at": [-3.6, 37.1], "level": 8}` (the watershed of that level, 1 coarse to 12 detailed, at a point) or `{"basin_id": 2080703400}` (its HYBAS_ID, or a list of one level); with `"upstream": true`, the whole watershed upstream of it (the basin and every basin that drains into it).

@@ -1312,6 +1312,8 @@ these keys:
 | The island of a point (of more than 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
 | An [ocean or sea](#oceans-and-seas) of the IHO by its MRGID or its English name | `{'sea': 3324}` or `{'sea': 'Alboran Sea'}` (Alboran Sea), or a list | `mo_sea(3324)`, `mo_sea("Alboran Sea")` | Sea or ocean (IHO) |
 | The sea of a point | `{'sea_at': [-2.5, 36.0]}` | `mo_sea(lon = -2.5, lat = 36)` | Sea at the center of the map |
+| A watershed of [HydroBASINS](https://doi.org/10.1002/hyp.9740) (HydroSHEDS) by its HYBAS_ID; with `upstream`, the whole watershed upstream of it | `{'basin_id': 2080703400}` or a list (of one level), and `'upstream': True` | `mo_basin(2080703400, upstream = TRUE)` | – |
+| The watershed of HydroBASINS of a level (1, coarse, to 12, detailed) at a point | `{'basin_at': [-3.6, 37.1], 'level': 8}` (and `'upstream': True`) | `mo_basin(lon = -3.6, lat = 37.1, level = 8)` | – |
 | Rectangle (degrees) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (west, south, east, north) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Point, with a buffer in meters | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometry, Feature or FeatureCollection) | `{'geojson': ..., 'name_field': 'name'}` | `mo_geojson(...)` | – |

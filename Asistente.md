@@ -464,6 +464,8 @@ inventa. Los mares encontrados llegan en una tarjeta, **Oceans and seas named «
 pulsa uno para calcular sobre él (si coinciden varios y ninguno tiene el nombre exacto que escribiste, el asistente
 espera a que elijas). *"El mar del punto 36, -2.5"* es el mar de un punto (`{"sea_at": [-2.5, 36]}`).
 
+*"La cuenca aguas arriba del punto 37.1, -3.6"* es una cuenca de [HydroBASINS](Conceptos#regiones) con todo lo que drena a ella (`{"basin_at": [-3.6, 37.1], "level": 8, "upstream": true}`); el nivel va de 1 (cuencas grandes) a 12 (pequeñas).
+
 Los océanos son lo que queda de ellos fuera de sus mares (el North Atlantic Ocean no tiene ni el mar del Norte ni el
 Mediterráneo), y el Mediterráneo entero son varias áreas marinas, una lista (Alboran Sea, Balearic (Iberian Sea),
 Ligurian Sea, Tyrrhenian Sea, Adriatic Sea, Ionian Sea, Aegean Sea, Mediterranean Sea - Western Basin y Mediterranean

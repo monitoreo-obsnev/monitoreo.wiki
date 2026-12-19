@@ -44,6 +44,8 @@ of the land, and their results over a sea carry a warning. A region of more than
 seas) is a [large area](Concepts#large-areas): it is computed by default on pixels of 1 to 10 km, never finer than those
 of the data; a `--scale` or `--resolution` given is used as given.
 
+A watershed of [HydroBASINS](Concepts#regions) (HydroSHEDS) is `'{"basin_at": [-3.6, 37.1], "level": 8}'` (the watershed of that level, 1 coarse to 12 detailed, at a point) or `'{"basin_id": 2080703400}'` (its HYBAS_ID, or a list of one level); with `"upstream": true`, the whole watershed upstream of it (the basin and every basin that drains into it).
+
 Write the options in full (`--csv`, `--temporal`): some abbreviations that used to work, such as `--c` or `--te`, could
 now also be `--collection` or `--terrain`, and the command stops with `ambiguous option`.
 

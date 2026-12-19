@@ -461,6 +461,8 @@ a card, **Oceans and seas named «…»**, each with its area and its MRGID: pre
 and none has the very name you wrote, the assistant waits for you to choose). *"The sea at the point 36, -2.5"* is the
 sea at a point (`{"sea_at": [-2.5, 36]}`).
 
+*"The watershed upstream of the point 37.1, -3.6"* is a watershed of [HydroBASINS](Concepts#regions) with everything that drains into it (`{"basin_at": [-3.6, 37.1], "level": 8, "upstream": true}`); the level goes from 1 (large basins) to 12 (small ones).
+
 The oceans are what is left of them out of their seas (the North Atlantic Ocean has neither the North Sea nor the
 Mediterranean), and the whole Mediterranean is several sea areas, a list (Alboran Sea, Balearic (Iberian Sea),
 Ligurian Sea, Tyrrhenian Sea, Adriatic Sea, Ionian Sea, Aegean Sea, Mediterranean Sea - Western Basin and Mediterranean
