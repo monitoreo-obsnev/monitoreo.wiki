@@ -177,7 +177,8 @@ Options: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (in time:
 `cv`, `p95`...), `--stat` (over the region: `mean`, `median`, `min`, `max`, `std`, `cv` or `pN`; `cv`, the coefficient
 of variation in %, see [Concepts](Concepts#standard-deviation-and-coefficient-of-variation)), `--scale` (pixel in
 metres; by default that of the data, or bigger in big regions: 1 to 10 km in a [large area](Concepts#large-areas)),
-`--csv` and `--png`.
+`--csv` and `--png`. Without `--metric` and `--step`, `mean` and `monthly`, but a variable with only one metric takes
+it: the mean of SCF and CF, the days of SCD and the melt-out day of SMOD, the latter with `--step annual` (one per year).
 
 If the period begins before the first image of the data, or ends after the last one of data that ended, the command says
 so in a `WARNING:` line before computing (a period that ends before the first image, falls between Landsat 5 and Landsat
@@ -197,7 +198,7 @@ monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019
 
 With `--doy` and `--interannual` (the metric between the years of each step of the year: `mean`, `median`, `min`,
 `max`, `std`, `cv` or `pN`) or `--other-variable` (a second variable of the catalog, on the right axis; its sensor,
-`--other-sensor`, by default that of `--sensor`), the **seasonal profile** instead, a line per variable (see
+`--other-sensor`, by default that of `--sensor`; its metric, `--other-metric`, by default its only one, or `mean`), the **seasonal profile** instead, a line per variable (see
 [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). `--ylim` and `--other-ylim` give the minimum and the
 maximum of the left and right axes when you want them; by default, each axis goes from the minimum to the maximum of
 the values of its variable. The median of the years of the monthly NDSI of MODIS (from 0 to 100) and of its NDVI, from
@@ -580,7 +581,8 @@ monitoreo recovery-map NDVI --sensor Landsat --region '{"file": "lanjaron_2005.g
 
 Without `--ring`, the control is another polygon of the region (`--affected` and `--control`, their names), and
 several pairs go in `--pairs`. `--ring-gap`, `--ring-width`, `--ring-exclude`, `--ring-within` and `--ring-match`
-change the ring, which `monitoreo series --ring` also gives.
+change the ring, which `monitoreo series --ring` also gives. `recovery` and `recovery-map` also take data of Earth
+Engine by its ID (`--collection`, `--band`..., see below).
 
 ## Other Earth Engine data, by its ID
 

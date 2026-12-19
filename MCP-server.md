@@ -574,6 +574,9 @@ regions and periods, the results to expect with the file of each number, the pit
 - The more specific the request, the better: variable, sensor, region (better with its WDPA ID), period and step.
 - Long series over large areas take minutes: ask for a monthly or annual step, or for the export to Google Drive.
 - Ask for the CSV to check the data and to use them in other programs.
+- Without a metric, each tool takes its default (the median in maps, the mean in series, trends and recovery), but a
+  variable with only one metric takes it: the mean of SCF and CF, the days of SCD and the melt-out day of SMOD (one per
+  year).
 - If a value stands out, ask how many valid images and pixels it has (`n_images`, `n_pixels`).
 - The results say which data their values come from (`data_source`, e.g. *COPERNICUS/S2_SR_HARMONIZED (Harmonized
   Sentinel-2 MSI, Level-2A (SR))*, also under the charts) and, if the period begins before the first image of the data
@@ -612,7 +615,7 @@ regions and periods, the results to expect with the file of each number, the pit
 | `find_admin_units` | Administrative units of FAO GAUL 2025 by name, with their code; level 3, the municipalities of Spain (IGN) |
 | `find_seas` | [Oceans and seas](Concepts#oceans-and-seas) (the sea areas of the IHO, Marine Regions) by their English name, with their MRGID, area and bounds (without Earth Engine) |
 | `find_burnt_areas` | Burnt areas of EFFIS (2000 to today) that touch a region or in a country, the largest first, with their date, hectares and place, and the region of the perimeter of each, `{"effis_id": ID}` ([official perimeters](Concepts#official-perimeters)) |
-| `time_series` | Time series (table, CSV and chart); with `doy`, a line per year over the days of the year or, with `interannual` (the metric between the years) or `other_variable` (a second variable of the catalog on the right axis, with `other_sensor`), the seasonal profile of one or two variables; `ylim` and `other_ylim`, the y axes, e.g. `[-1, 1]` |
+| `time_series` | Time series (table, CSV and chart); with `doy`, a line per year over the days of the year or, with `interannual` (the metric between the years) or `other_variable` (a second variable of the catalog on the right axis, with `other_sensor` and `other_metric`), the seasonal profile of one or two variables; `ylim` and `other_ylim`, the y axes, e.g. `[-1, 1]` |
 | `map_layer` | Map: tile URL and preview; with `figure: true`, instead of them, a figure for a report or a paper (PNG with grid, scale bar, north arrow, colour ramp and credits; its path in `file`). A categorical layer (`ECOREGION`, `BIOME`) has the colour of each class and, instead of the colour ramp, the legend of the classes of the region (`classes`), also in the figure |
 | `region_stats` | Statistics of a map in each polygon (`stats`: mean, median, minimum, maximum, `std`, `cv` —coefficient of variation, %— and percentiles); of a categorical layer, the majority class (`mode`, the default, with `mode_label`, its code and name) and `count` |
 | `download_image` | Map as GeoTIFF on the computer; `crs` `auto`: the UTM zone of the region, or EPSG:6933 if it spans more than 40° of longitude ([Concepts](Concepts#projection-of-the-computations)). A categorical layer gives the codes of its classes, with the legend of those in the file (`classes`) and its README |

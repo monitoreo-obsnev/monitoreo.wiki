@@ -616,7 +616,9 @@ mapas de tendencia, la casilla **Significant pixels only (p < 0.05)** deja solo 
 significativa según la prueba de Mann-Kendall; se mantiene al cambiar de mes y se puede desmarcar en cualquier momento.
 La vista que se añade al informe es la que se ve, con la casilla marcada o no.
 
-También se elige:
+También se elige, en **Map settings**, un menú sobre el mapa (con **Significant pixels only** y **Colours**, para que la
+barra sobre el mapa tenga siempre la misma altura y el mapa no salte al cargarse; se cierra con un clic fuera de él o
+con Esc):
 
 - **Base map**: **Map (OpenStreetMap)**; **Sentinel-2 cloudless (EOX, whole world)**, el mosaico de Sentinel-2 de
   2023 de EOX, que sirve de ortofoto fuera de España (hasta unos 10 m de píxel; licencia
@@ -637,7 +639,9 @@ También se elige:
 
 Para consultar un píxel, pulsa **Query pixel** (el cursor pasa a ser una flecha) y pincha en el mapa: sale el
 valor del píxel en ese mapa (en uno de tendencia, su pendiente de Sen y su p-valor) y la **serie temporal de ese
-píxel** (con el paso de la serie del resultado; en un mapa, de 16 días, mensual o anual según el periodo), calculados
+píxel** (con el paso de la serie del resultado; en un mapa, de 16 días, mensual o anual según el periodo; y con la métrica
+del mapa que ves, para que la serie y el valor del píxel coincidan: la mediana de un mapa salvo que eligiera otra, la
+única métrica de SCF, CF, SCD y SMOD, esta con un valor por año), calculados
 en Google Earth Engine con tu cuenta. Vuelve a pulsar el botón para terminar y mover el mapa sin consultar.
 **Keep the series as a result** la añade a los resultados, para el informe. En una capa fija no hay serie; en una capa
 categórica (ecorregiones, biomas), el píxel da su **clase**, con su código y su nombre (*class on the map: 12

@@ -584,6 +584,9 @@ los problemas y las fuentes.
 - Cuanto más concreta la petición, mejor: variable, sensor, región (mejor con su ID de WDPA), periodo y paso.
 - Las series largas sobre áreas grandes tardan minutos: pide paso mensual o anual, o la exportación a Google Drive.
 - Pide el CSV para comprobar los datos y para usarlos en otros programas.
+- Sin métrica, cada herramienta toma la suya por defecto (la mediana en los mapas, la media en series, tendencias y
+  recuperación), pero una variable con una sola métrica la toma: la media de SCF y CF, los días de SCD y el día de
+  fusión de SMOD (uno por año).
 - Si un valor llama la atención, pregunta cuántas imágenes y píxeles válidos tiene (`n_images`, `n_pixels`).
 - Los resultados dicen de qué datos salen sus valores (`data_source`, p. ej. *COPERNICUS/S2_SR_HARMONIZED (Harmonized
   Sentinel-2 MSI, Level-2A (SR))*, también bajo las gráficas) y, si el periodo empieza antes de la primera imagen de los
@@ -622,7 +625,7 @@ los problemas y las fuentes.
 | `find_admin_units` | Unidades administrativas de FAO GAUL 2025 por nombre, con su código; nivel 3, los municipios de España (IGN) |
 | `find_seas` | [Océanos y mares](Conceptos#océanos-y-mares) (las áreas marinas de la OHI, Marine Regions) por su nombre en inglés, con su MRGID, área y límites (sin Earth Engine) |
 | `find_burnt_areas` | Áreas quemadas de EFFIS (de 2000 a hoy) que tocan una región o en un país, de mayor a menor, con su fecha, hectáreas y lugar, y la región del perímetro de cada una, `{"effis_id": ID}` ([perímetros oficiales](Conceptos#perímetros-oficiales)) |
-| `time_series` | Serie temporal (tabla, CSV y gráfica); con `doy`, una línea por año sobre los días del año o, con `interannual` (la métrica entre años) u `other_variable` (una segunda variable del catálogo en el eje derecho, con `other_sensor`), el perfil estacional de una o dos variables; `ylim` y `other_ylim`, los ejes y, p. ej. `[-1, 1]` |
+| `time_series` | Serie temporal (tabla, CSV y gráfica); con `doy`, una línea por año sobre los días del año o, con `interannual` (la métrica entre años) u `other_variable` (una segunda variable del catálogo en el eje derecho, con `other_sensor` y `other_metric`), el perfil estacional de una o dos variables; `ylim` y `other_ylim`, los ejes y, p. ej. `[-1, 1]` |
 | `map_layer` | Mapa: URL de teselas y vista previa; con `figure: true`, en su lugar, una figura para un informe o un artículo (PNG con retícula, barra de escala, flecha del norte, escala de colores y créditos; su ruta en `file`). Una capa categórica (`ECOREGION`, `BIOME`) tiene el color de cada clase y, en lugar de la escala de colores, la leyenda de las clases de la región (`classes`), también en la figura |
 | `region_stats` | Estadísticas de un mapa en cada polígono (`stats`: media, mediana, mínimo, máximo, `std`, `cv` —coeficiente de variación, %— y percentiles); de una capa categórica, la clase mayoritaria (`mode`, por defecto, con `mode_label`, su código y nombre) y `count` |
 | `download_image` | Mapa en GeoTIFF en el ordenador; `crs` `auto`: la zona UTM de la región, o EPSG:6933 si abarca más de 40° de longitud ([Conceptos](Conceptos#proyección-de-los-cálculos)). Una capa categórica da los códigos de sus clases, con la leyenda de las del fichero (`classes`) y su README |

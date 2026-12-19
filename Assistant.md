@@ -611,7 +611,9 @@ trend maps, the **Significant pixels only (p < 0.05)** box leaves only the pixel
 to the Mann-Kendall test; it is kept when you change month and can be unchecked at any time. The view added to the
 report is the one you see, with the box checked or not.
 
-You also choose:
+You also choose, in **Map settings**, a menu over the map (with **Significant pixels only** and **Colours**, so that
+the bar above the map keeps one height and the map does not jump when it loads; it closes with a click out of it or
+with Esc):
 
 - **Base map**: **Map (OpenStreetMap)**; **Sentinel-2 cloudless (EOX, whole world)**, the EOX Sentinel-2 mosaic of
   2023, which serves as an orthophoto outside Spain (up to about 10 m pixel; license
@@ -632,7 +634,9 @@ You also choose:
 
 To query a pixel, click **Query pixel** (the cursor becomes an arrow) and click on the map: you get the value of the
 pixel in that map (in a trend map, its Sen's slope and its p-value) and the **time series of that pixel** (with the
-step of the series of the result; in a map, 16-day, monthly or annual according to the period), computed in Google
+step of the series of the result; in a map, 16-day, monthly or annual according to the period; and with the metric of
+the map you see, so that the series and the value of the pixel agree: the median of a map unless it chose another one,
+the only metric of SCF, CF, SCD and SMOD, the latter with one value per year), computed in Google
 Earth Engine with your account. Click the button again to finish and move the map without querying.
 **Keep the series as a result** adds it to the results, for the report. A fixed layer has no series; in a categorical
 layer (ecoregions, biomes), the pixel gives its **class**, with its code and name (*class on the map: 12 Mediterranean

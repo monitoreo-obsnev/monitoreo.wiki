@@ -179,7 +179,8 @@ Opciones: `--step` (`daily`, `16-day`, `monthly`, `annual`), `--metric` (en el t
 `std`, `cv`, `p95`...), `--stat` (sobre la región: `mean`, `median`, `min`, `max`, `std`, `cv` o `pN`; `cv`, el
 coeficiente de variación en %, ver [Conceptos](Conceptos#desviación-típica-y-coeficiente-de-variación)), `--scale`
 (píxel en metros; por defecto el de los datos, o mayor en regiones grandes: de 1 a 10 km en un
-[área grande](Conceptos#áreas-grandes)), `--csv` y `--png`.
+[área grande](Conceptos#áreas-grandes)), `--csv` y `--png`. Sin `--metric` ni `--step`, `mean` y `monthly`, pero una variable con una sola métrica la toma: la
+media de SCF y CF, los días de SCD y el día de fusión de SMOD, este con `--step annual` (uno por año).
 
 Si el periodo empieza antes de la primera imagen de los datos, o termina después de la última de datos que terminaron,
 la orden lo dice en una línea `WARNING:` antes de calcular (un periodo que termina antes de la primera imagen, cae entre
@@ -199,7 +200,7 @@ monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019
 
 Con `--doy` y `--interannual` (la métrica entre años de cada paso del año: `mean`, `median`, `min`, `max`, `std`, `cv`
 o `pN`) u `--other-variable` (una segunda variable del catálogo, en el eje derecho; su sensor, `--other-sensor`, por
-defecto el de `--sensor`), en cambio, el **perfil estacional**, una línea por variable (ver
+defecto el de `--sensor`; su métrica, `--other-metric`, por defecto la única que tenga, o `mean`), en cambio, el **perfil estacional**, una línea por variable (ver
 [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-variables)). `--ylim` y `--other-ylim` dan el mínimo y el máximo
 del eje izquierdo y del derecho cuando los quieras; por defecto, cada eje va del mínimo al máximo de los valores de su
 variable. La mediana de los años del NDSI mensual de MODIS (de 0 a 100) y de su NDVI, de 2018 a 2024:
@@ -584,7 +585,8 @@ monitoreo recovery-map NDVI --sensor Landsat --region '{"file": "lanjaron_2005.g
 
 Sin `--ring`, el control es otro polígono de la región (`--affected` y `--control`, sus nombres), y varias parejas van
 en `--pairs`. `--ring-gap`, `--ring-width`, `--ring-exclude`, `--ring-within` y `--ring-match` cambian el anillo, que
-también da `monitoreo series --ring`.
+también da `monitoreo series --ring`. `recovery` y `recovery-map` toman también datos de Earth Engine por su ID
+(`--collection`, `--band`..., ver abajo).
 
 ## Otros datos de Earth Engine, por su ID
 

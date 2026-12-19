@@ -70,7 +70,7 @@ the PNOA orthophoto.
   or, with `same_colours=False`, that of each frame) and credits written on each frame, and its MP4 video to download if it
   was made (if it was deleted or moved, the animation is published without it).
 - **A swipe between two layers** of a GeoTIFF of several layers: **Compare with (left)** shows another layer on the left
-  of a line that you move with **Line**, e.g. the reference period on the left and the other one on the right of a
+  of a line, drawn on the map, that you move with **Line**, e.g. the reference period on the left and the other one on the right of a
   comparison, with the same colours (from the lowest of their percentiles 1 to the highest of their percentiles 99, or
   of those chosen for the map; its legend says so: *stretched between the lowest percentile 1 and the highest percentile
   99 of the two periods*).

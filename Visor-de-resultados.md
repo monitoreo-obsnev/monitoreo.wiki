@@ -71,7 +71,7 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   en todos o, con `same_colours=False`, la de cada fotograma) y créditos escritos en cada fotograma, y su vídeo MP4 para
   descargar si se hizo (si se borró o se movió, la animación se publica sin él).
 - **Una cortina entre dos capas** de un GeoTIFF de varias capas: **Compare with (left)** muestra otra capa a la
-  izquierda de una línea que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha
+  izquierda de una línea, dibujada sobre el mapa, que mueves con **Line**, p. ej. el periodo de referencia a la izquierda y el otro a la derecha
   de una comparación, con los mismos colores (del menor de sus percentiles 1 al mayor de sus percentiles 99, o de los
   elegidos para el mapa; su leyenda lo dice: *stretched between the lowest percentile 1 and the highest percentile 99 of
   the two periods*).
