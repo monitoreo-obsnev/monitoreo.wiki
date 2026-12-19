@@ -2375,9 +2375,10 @@ test in each one.
   chance, grouped in patches by the spatial autocorrelation. An "X % of the sierra is greening" would be inflated.
 - **With FDR** q = 0.1 (Benjamini-Hochberg): of the pixels marked, at most 10 % on average are false positives.
 
-The threshold of p that results: **p\* = q · R / m** (R = pixels marked, m = total). With q = 0.1 and m = 27 000:
+The threshold of p that results: **p\* ≤ q · R / m** (about equal; R = pixels marked, m = total). With q = 0.1 and
+m = 27 000, the values of the table are upper bounds of p\*:
 
-| Pixels with a trend | p\* |
+| Pixels with a trend | p\* (upper bound) |
 | --- | --- |
 | no signal | ≈ 0.1 / 27 000 ≈ 0.000004 (almost as Bonferroni) |
 | 10 % | ≈ 0.01 |

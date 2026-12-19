@@ -2417,9 +2417,10 @@ Mann-Kendall en cada uno.
 - **Con FDR** q = 0,1 (Benjamini-Hochberg): de los píxeles marcados, como mucho un 10 % en promedio son falsos
   positivos.
 
-Qué umbral de p resulta: **p\* = q · R / m** (R = píxeles marcados, m = total). Con q = 0,1 y m = 27 000:
+Qué umbral de p resulta: **p\* ≤ q · R / m** (aproximadamente igual; R = píxeles marcados, m = total). Con q = 0,1 y
+m = 27 000, los valores de la tabla son cotas superiores de p\*:
 
-| Píxeles con tendencia | p\* |
+| Píxeles con tendencia | p\* (cota superior) |
 | --- | --- |
 | sin señal | ≈ 0,1 / 27 000 ≈ 0,000004 (casi como Bonferroni) |
 | 10 % | ≈ 0,01 |
