@@ -100,6 +100,10 @@ En **Ajustes → Cuenta de Earth Engine**:
     [Conceptos](Conceptos)).
   - **Capa en el mapa**: la variable en un círculo de 3 km, guardada como imagen. Se ve también sin cobertura, y su
     leyenda permite cambiar la opacidad u ocultarla.
+  - Una variable de una sola métrica la muestra fija: los días con nieve de SCD, el día de fusión de SMOD (cuyo paso
+    es anual, fijo), la media de SCF y CF, el mínimo de BURNDATE. Las fechas, la temporada y el paso se comprueban
+    antes de conectar con Earth Engine, y **Cancelar el cálculo** deja de esperar un cálculo en curso: Earth Engine
+    puede acabarlo, pero su resultado no se guarda.
 - **Radio**: el píxel del punto o un círculo de 30 a 500 m. Si el píxel de la variable es mayor que el círculo (MODIS,
   clima), se usa el píxel del punto. Cada resultado dice con qué tamaño de píxel se calculó, qué datos usó y, con ?, la
   sección del manual de su variable. Debajo van sus avisos (⚠, en inglés, como en las demás herramientas): los días
