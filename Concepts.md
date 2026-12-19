@@ -1972,7 +1972,7 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   2012-05-05 to 2013-03-18, between the last of Landsat 5 and the first of Landsat 8, a period that without it has no
   data (the tools refuse it and say so). In the command line, `--landsat7`; in QGIS and the Earth Engine app, the check
   box **Also Landsat 7 after 2003**. The stripes lower the valid pixels of each step: use it with the minimum coverage.
-  With `{'landsat7': 'gap'}` (command line `--landsat7 gap`; in QGIS and the Earth Engine app, also the check box
+  With `{'landsat7': 'gap'}` (command line `--landsat7-gap`; in QGIS and the Earth Engine app, also the check box
   **Only in the gap between Landsat 5 and 8**), only its images of 2011-11-18 to 2013-03-17, when Landsat 5 had
   stopped its regular acquisitions and Landsat 8 had not begun: the series of the other years keep Landsat 5, 8 and 9
   alone. Every result with images of Landsat 7 after 2003-05-31 warns of their stripes and of their days, and cites

@@ -2002,7 +2002,7 @@ quality={'landsat7': True}                    # también Landsat 7 después de 2
   lugares nubosos, e imágenes del 2012-05-05 al 2013-03-18, entre la última de Landsat 5 y la primera de Landsat 8, un
   periodo que sin ella no tiene datos (las herramientas lo rechazan y lo dicen). En la línea de órdenes, `--landsat7`;
   en QGIS y en la app de Earth Engine, la casilla **Also Landsat 7 after 2003**. Las franjas bajan los píxeles válidos
-  de cada paso: úsala con la cobertura mínima. Con `{'landsat7': 'gap'}` (en la línea de órdenes, `--landsat7 gap`; en
+  de cada paso: úsala con la cobertura mínima. Con `{'landsat7': 'gap'}` (en la línea de órdenes, `--landsat7-gap`; en
   QGIS y en la app de Earth Engine, también la casilla **Only in the gap between Landsat 5 and 8**), solo sus imágenes
   del 2011-11-18 al 2013-03-17, cuando Landsat 5 ya había dejado sus adquisiciones regulares y Landsat 8 no había
   empezado: las series de los demás años siguen con Landsat 5, 8 y 9 solos. Todo resultado con imágenes de Landsat 7
