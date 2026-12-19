@@ -1235,8 +1235,8 @@ sin cuenta de Earth Engine:
 mundo). **En otras zonas**, recórtelo a su zona con `python -m monitoreo.bedrock clip DIR --bbox O S E N` (GDAL lee
 solo las filas del rectángulo, sin descargar el fichero entero) y, con un proyecto de Earth Engine propio, súbalo como
 imagen de su proyecto con `python -m monitoreo.bedrock upload DIR/BDTICM_M_250m_ll_clip.tif --bbox O S E N --project
-SU_PROYECTO --bucket SU_BUCKET --asset projects/SU_PROYECTO/assets/...`; o use el GeoTIFF recortado como fichero
-local. Sus mantenedores hacen la imagen de España con `clip DIR` y `upload` (ver el módulo).
+SU_PROYECTO --bucket SU_BUCKET --asset projects/SU_PROYECTO/assets/...` (queda privada y sin propiedades: póngale la
+cita y la licencia de ISRIC, ODbL 1.0, antes de compartirla); o use el GeoTIFF recortado como fichero local. Sus mantenedores hacen la imagen de España con `clip DIR` y `upload` (ver el módulo).
 
 ## Catálogo de la comunidad de GEE
 

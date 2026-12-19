@@ -1222,7 +1222,8 @@ without an account of Earth Engine:
 world). **Elsewhere**, clip it to your area with `python -m monitoreo.bedrock clip DIR --bbox W S E N` (GDAL reads
 only the rows of the rectangle, without downloading the whole file) and, with an Earth Engine project of your own,
 make it an image of your project with `python -m monitoreo.bedrock upload DIR/BDTICM_M_250m_ll_clip.tif --bbox W S E N
---project YOUR_PROJECT --bucket YOUR_BUCKET --asset projects/YOUR_PROJECT/assets/...`; or use the clipped GeoTIFF
+--project YOUR_PROJECT --bucket YOUR_BUCKET --asset projects/YOUR_PROJECT/assets/...` (it stays private and without
+properties: give it the citation and the licence of ISRIC, ODbL 1.0, before you share it); or use the clipped GeoTIFF
 as a local file. Its maintainers make the image of Spain with `clip DIR` and `upload` (see the module).
 
 ## GEE Community Catalog
