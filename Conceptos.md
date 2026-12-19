@@ -1222,8 +1222,12 @@ con los mismos valores y la misma rejilla. Se usa como cualquier imagen por su I
 
 por ejemplo, la profundidad de la capa que limita las raíces del modelo Annual Water Yield de InVEST. Su **licencia es
 la [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**: hay que reconocer su autoría en todo uso público de
-ella o de una obra hecha con ella, dejar clara su licencia y ofrecer con la ODbL toda versión adaptada que se use en
-público. Los resultados la citan y dan ese crédito. El fichero original, sin cuenta de Earth Engine:
+ella o de una obra hecha con ella, dejar clara su licencia, ofrecer con la ODbL toda versión adaptada que se use en
+público y, si se redistribuye tras restricciones (como una cuenta), también una versión sin ellas. Los resultados del
+paquete de Python, la línea de comandos, el servidor MCP, el asistente, el paquete de R y el complemento de QGIS la
+citan (con SoilGrids250m, Hengl et al. 2017, [10.1371/journal.pone.0169748](https://doi.org/10.1371/journal.pone.0169748))
+y dan ese crédito; en la app de Earth Engine, el asset (su enlace) los tiene en su descripción. El fichero original,
+sin cuenta de Earth Engine:
 [BDTICM_M_250m_ll.tif](https://files.isric.org/soilgrids/former/2017-03-10/data/BDTICM_M_250m_ll.tif) (8,5 GB). Sus
 mantenedores hacen la imagen con `python -m monitoreo.bedrock download DIR` y `upload` (ver el módulo).
 

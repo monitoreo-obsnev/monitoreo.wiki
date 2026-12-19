@@ -1209,8 +1209,12 @@ ISRIC with the same values and grid. Use it as any image by its ID:
 
 e.g. the depth to the root restricting layer of the InVEST model Annual Water Yield. Its **licence is the
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**: attribute any public use of it, or of a work produced
-from it, keep its licence clear, and offer under the ODbL any adapted version that you use in public. The results
-cite it and give that credit. The original file, without an account of Earth Engine:
+from it, keep its licence clear, offer under the ODbL any adapted version that you use in public and, if you
+redistribute it behind restrictions (such as an account), also a version without them. The results of the Python
+package, the command line, the MCP server, the assistant, the R package and the QGIS plugin cite it (with
+SoilGrids250m, Hengl et al. 2017, [10.1371/journal.pone.0169748](https://doi.org/10.1371/journal.pone.0169748)) and
+give that credit; in the Earth Engine app, the asset (its link) has them in its description. The original file,
+without an account of Earth Engine:
 [BDTICM_M_250m_ll.tif](https://files.isric.org/soilgrids/former/2017-03-10/data/BDTICM_M_250m_ll.tif) (8.5 GB). Its
 maintainers make the image with `python -m monitoreo.bedrock download DIR` and `upload` (see the module).
 
