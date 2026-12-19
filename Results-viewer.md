@@ -70,7 +70,9 @@ the PNOA orthophoto.
   step with its z, red below the usual and blue above it, and dashed lines at the threshold of its episodes (± 1.5 by
   default), with a selector of the region when there are several. The recovery after a disturbance
   (`recovery_metrics`, `recovery_map`), the number of images (`image_count`) and the statistics of regions
-  (`region_stats` without zones) are types of analysis of their own too, with their tables and maps.
+  (`region_stats` without zones) are types of analysis of their own too, with their tables and maps. The number of
+  images has its chart: the valid observations of each step as bars and the fraction of the region with data as a line
+  (right axis, 0 to 1), with a selector of the region when there are several.
 - **One figure per figure of a map** (`map_figure`, or `map_layer` with `figure` of the MCP server and the assistant),
   with its file (PNG, PDF or SVG) to download.
 - **One animation per GIF** (a timelapse, `timelapse`), playing, with its date, title, colour ramp (the same in every frame

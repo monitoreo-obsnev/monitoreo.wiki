@@ -36,8 +36,9 @@ From top to bottom:
 - **Suggest a change or report an error**: shows two links, a new issue on GitHub (public, with a GitHub account; you
   can paste screenshots) and the anonymous form (no account, name or email), both filled with the app and its version.
 - **Theme**: Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain, Ecosystems or **All
-  the variables**. The **Variable** list shows those of the theme, and the section **Burn severity of a fire** appears only
-  in **Fire** (and in **All the variables**). The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**
+  the variables**. The **Variable** list shows those of the theme; the section **Burn severity of a fire** is there with
+  every theme, open in **Fire** (and in **All the variables**) and folded in the others. The chlorophyll-a of MODIS has
+  two entries, **MODIS-Aqua/L3SMI** and **MODIS-Terra/L3SMI**, by their collection. The themes **Earth Engine data (by its ID)** and **GEE Community Catalog**
   compute, instead of a variable, any image or collection of Earth Engine (see
   [Earth Engine data by its ID](#earth-engine-data-by-its-id)).
 - **Region**: a **Protected area (WDPA)** (type part of the name, **Search** and choose it; large ones take a few seconds
@@ -137,6 +138,10 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   date, value, images and valid pixels); with the daily **Step**, a bar per day with images: the share of its clear
   pixels with snow, from 0 to 1 day. With
   **Compare with another period** checked, it compares the two periods by month, 16 days or year.
+  **Count images and observations** gives, before computing a series, the images of each step and their valid
+  observations after the pixel filters (bars) and the fraction of the region with at least one (a line, with one
+  region), a summary per region, the table and its CSV (`image_count`; see
+  [How many images a period has](Concepts#how-many-images-a-period-has)).
   - With **A line per year, over the days of the year** checked, **Metric between years** (**A line per year**, or a
     metric: mean, median, minimum, maximum, percentiles, standard deviation or coefficient of variation) and **Other
     index (right axis)** (**None**, or another variable of the catalog with dates, e.g. the NDVI with the NDSI) make the
@@ -169,7 +174,9 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   [Concepts](Concepts#rdnbr-relative-dnbr-miller-and-thode-2007)). For the classes of the RdNBR, the period after
   goes about one year after the fire, in the same season as the period before. Only with the RdNBR, **Sensor** also
   offers **MODIS Terra (500 m)** (since 2000) and **MODIS Aqua (500 m)** (since July 2002), for large fires, with
-  approximate classes.
+  approximate classes. **Metric of the images of each period** (the median by default; the mean, the minimum, the
+  maximum or a percentile) and **Only this season of each year, in both periods (MM-DD)** go in the parameters as
+  `metric` and `season`.
   Under each result, **Perimeter of the burned area**: **Compute the perimeter** draws the outline of the burned
   polygons (from the value of **Burned from**, empty for that of the classes of the index; the RBR needs it; without
   the patches and islands of less than **smallest** ha), gives their hectares, links to download it as GeoJSON or KML
@@ -359,7 +366,10 @@ JSON that every tool of MonitorEO reads ([Concepts](Concepts#parameters-of-an-an
   analysis, and says which button computes it. It never computes by itself.
 - What cannot be applied stays listed under the buttons, each with the reason: parameters that the app does not have
   (`scale`, `resolution`, `ylim`...), a variable that is not in the catalog, a region the app cannot use (a file, as
-  `{"file": ...}` of Python, R or the command line, or a country), a value that a list does not have. A JSON saved by another version says so.
+  `{"file": ...}` of Python, R or the command line, or a country), a value that a list does not have. An official
+  perimeter (`effis_id`, `ems`, a `wfs` or a `url`) says that the app does not download perimeters, and where to compute
+  it (QGIS, Python, R, `monitoreo run`) or to paste its GeoJSON. A view zenith angle for a variable that is not the daily
+  NDWI or LSWI of MODIS, on either axis, is listed too. A JSON saved by another version says so.
 - The app computes on the screen: a GeoTIFF or a table of the other tools (`download_image`, `download_trend`...) is
   applied as its map (`map_layer`, `trend_map`...), and the list says so.
 - The colours go in the JSON too: `percentiles`, `vmin` and `vmax` of **Colour range** in the map, the true colour, the

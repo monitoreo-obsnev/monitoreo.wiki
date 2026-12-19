@@ -123,6 +123,8 @@ In **Region** there are these options:
 | **Island at the center of the map** | The island (of more than 1 km²) of the center of the view |
 | **Sea or ocean (IHO)** | Type part of the English name of an ocean or sea (e.g. `Alboran`), click **Search** (or Enter) and choose it in **Sea**: up to 30 of the 101 sea areas of the IHO ([oceans and seas](Concepts#oceans-and-seas)), each with its area and its MRGID (*Alboran Sea · 54,482 km² (MRGID 3324)*), found at once, without Earth Engine |
 | **Sea at the center of the map** | The sea area of the IHO of the center of the view |
+| **Burnt area (EFFIS)** | The official perimeter of a fire of the European Forest Fire Information System: the year of the fire and, if you like, the smallest area (**min. ha**), click **Search** and choose it in **Burnt area** (those that touch the map extent, the largest first, found without Earth Engine: [official perimeters](Concepts#official-perimeters)); in the parameters, `{"effis_id": ...}` |
+| **Copernicus EMS activation** | The perimeter of an activation of the Copernicus Emergency Management Service: its code (e.g. `EMSR686`), and optionally the number of an **AOI** (empty: all of them), the **Product** (grading, else the last delineation; or one of them) and a **monitoring** product; in the parameters, `{"ems": {"code": ...}}` |
 
 A whole biome spans continents, so **Biome at the center of the map** keeps its part in the map view (the region
 `{"biome_at": [lon, lat], "within": {"bbox": [...]}}`, with the center and the extent of the view): zoom out for more of
@@ -300,6 +302,16 @@ from 0 to 1 day.
 Steps: `Monthly`, `Annual`, `16 days` or `Daily (days with images)`. With a layer of several polygons, there is one line
 per polygon.
 
+**Count images and observations**, under it, counts before computing a series: the images of the variable in each step
+of the **Step** and their valid observations (after the pixel filters), as bars, and the fraction of the region with at
+least one, as a line (see [How many images a period has](Concepts#how-many-images-a-period-has)). Its window has the
+summary of each feature of the region and the table of each step, and **Save CSV…**.
+
+The chlorophyll-a of MODIS (`Chl-a`) has two entries in **Variable**, **MODIS-Aqua/L3SMI** and **MODIS-Terra/L3SMI**,
+by their collection; applying parameters or changing the theme keeps the one chosen. With a profile by day of the year
+and a variable on the right axis, **Only the pixels seen at a view zenith angle of at most (degrees)** applies to it too
+when it is the daily NDWI or LSWI of MODIS.
+
 **The map of each date**: in the window of the series, **Map of** offers the map of the whole period and that of each
 date of the series: each month, year or 16-day block according to the **Step** (with the daily step, each month; only
 those with images of the data: none before the first image or after today), with the **Metric of each step**. Choose one
@@ -410,8 +422,11 @@ The fire of August 2023 in Teide National Park, as in the [Python package](Pytho
 
 1. **Region**: **Protected area (WDPA)**, search `Teide` and choose in **Area** the national park *El Teide* (WDPA
    389013).
-2. **Theme**: **Fire**. The group **Burn severity of a fire (dNBR, RBR or RdNBR)** appears in the tab **Fire**; it is
-   not in the other themes.
+2. The group **Burn severity of a fire (dNBR, RBR or RdNBR)**, in the tab **Fire**, is there with every theme: it
+   unfolds when you choose the theme **Fire** and folds when you leave it (click its title to open or close it).
+   **Metric of the images** (**Median** by default; also the mean, the minimum, the maximum or a percentile) is the
+   metric of the images of each period on each pixel, and **Season**, with **only**, keeps the same days of each year
+   (MM-DD) in both periods: in the parameters, `metric` and `season`.
 3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (20 m)** (**Landsat (30 m)** for fires before 2017).
 4. **Before the fire**: `2023-05-15` to `2023-08-14`; **After the fire**: `2023-09-15` to `2023-11-30` (the dates the
    panel brings the first time). Each period is the median of its images on each pixel, with the per-pixel filters you

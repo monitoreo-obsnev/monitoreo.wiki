@@ -38,8 +38,9 @@ De arriba abajo:
   nuevo en GitHub (público, con una cuenta de GitHub; puedes pegar pantallazos) y el formulario anónimo (sin cuenta,
   nombre ni correo), los dos rellenos con la app y su versión.
 - **Theme** (Tema): Vegetation, Water, Snow, Fire, Energy and temperature, Atmosphere, Climate, Terrain, Ecosystems o
-  **All the variables**. La lista **Variable** muestra las de ese tema, y la sección **Burn severity of a fire** solo aparece en
-  **Fire** (y en **All the variables**). Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**
+  **All the variables**. La lista **Variable** muestra las de ese tema; la sección **Burn severity of a fire** está con
+  todos los temas, abierta en **Fire** (y en **All the variables**) y plegada en los demás. La clorofila a de MODIS
+  tiene dos entradas, **MODIS-Aqua/L3SMI** y **MODIS-Terra/L3SMI**, por su colección. Los temas **Earth Engine data (by its ID)** y **GEE Community Catalog**
   calculan, en lugar de una variable, cualquier imagen o colección de Earth Engine (ver
   [Datos de Earth Engine por su ID](#datos-de-earth-engine-por-su-id)).
 - **Region**: un **Protected area (WDPA)** (escribe parte del nombre, **Search** y elígela; las grandes tardan unos
@@ -143,6 +144,10 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
   fecha, valor, imágenes y píxeles válidos); con **Step** diario, una barra por día con imágenes: la parte de sus
   píxeles sin nubes con nieve, de 0 a 1 día. Con
   **Compare with another period** marcado, compara los dos periodos por mes, 16 días o año.
+  **Count images and observations** (contar imágenes y observaciones) da, antes de calcular una serie, las imágenes de
+  cada paso y sus observaciones válidas tras los filtros por píxel (barras) y la fracción de la región con al menos
+  una (una línea, con una región), un resumen por región, la tabla y su CSV (`image_count`; ver
+  [Cuántas imágenes tiene un periodo](Conceptos#cuántas-imágenes-tiene-un-periodo)).
   - Con **A line per year, over the days of the year** marcado, **Metric between years** (métrica entre años: **A line
     per year**, o una métrica: media, mediana, mínimo, máximo, percentiles, desviación típica o coeficiente de
     variación) y **Other index (right axis)** (otro índice en el eje derecho: **None**, u otra variable del catálogo con
@@ -176,7 +181,9 @@ las hectáreas de cada par de usos generales y la superficie que cambió (cada p
   [Conceptos](Conceptos#rdnbr-dnbr-relativo-miller-y-thode-2007)). Para las clases del RdNBR, el periodo después va
   alrededor de un año tras el incendio, en la misma época que el periodo antes. Solo con el RdNBR, **Sensor** ofrece
   también **MODIS Terra (500 m)** (desde 2000) y **MODIS Aqua (500 m)** (desde julio de 2002), para incendios grandes,
-  con clases aproximadas.
+  con clases aproximadas. **Metric of the images of each period** (la mediana por defecto; la media, el mínimo, el
+  máximo o un percentil) y **Only this season of each year, in both periods (MM-DD)** van en los parámetros como
+  `metric` y `season`.
   Debajo de cada resultado, **Perimeter of the burned area**: con **Compute the perimeter** dibuja el contorno de los
   polígonos quemados (desde el valor de **Burned from**, vacío para el de las clases del índice; el RBR lo necesita;
   sin los parches ni las islas de menos de **smallest** ha), da sus hectáreas, enlaces para descargarlo en GeoJSON o
@@ -372,7 +379,10 @@ leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-u
   condiciones y las opciones del análisis, y dice qué botón lo calcula. Nunca calcula por sí solo.
 - Lo que no se puede aplicar queda en una lista bajo los botones, cada cosa con su razón: parámetros que la app no tiene
   (`scale`, `resolution`, `ylim`...), una variable que no está en el catálogo, una región que la app no puede usar (un
-  fichero, como `{"file": ...}` de Python, R o la línea de órdenes, o un país), un valor que una lista no tiene. Si el JSON es de otra versión, lo dice.
+  fichero, como `{"file": ...}` de Python, R o la línea de órdenes, o un país), un valor que una lista no tiene. Un
+  perímetro oficial (`effis_id`, `ems`, un `wfs` o una `url`) dice que la app no descarga perímetros y dónde calcularlo
+  (QGIS, Python, R, `monitoreo run`) o que se pegue su GeoJSON. Un ángulo cenital de visión para una variable que no es
+  el NDWI o el LSWI diario de MODIS, en ninguno de los dos ejes, sale también en la lista. Si el JSON es de otra versión, lo dice.
 - La app calcula en pantalla: un GeoTIFF o una tabla de las otras herramientas (`download_image`, `download_trend`...)
   se aplica como su mapa (`map_layer`, `trend_map`...), y la lista lo dice.
 - Los colores van también en el JSON: `percentiles`, `vmin` y `vmax` de **Colour range** en el mapa, el color verdadero,

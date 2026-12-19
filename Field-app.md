@@ -105,6 +105,11 @@ In **Settings → Earth Engine account**:
     is yearly, fixed), the mean of SCF and CF, the minimum of BURNDATE. The dates, the season and the step are checked
     before connecting with Earth Engine, and **Cancelar el cálculo** (**Cancel the computation**) stops waiting for a
     computation that is running: Earth Engine may still finish it, but its result is not kept.
+  - The warnings of the choices come under the form before computing (⚠), and stay with the result: the days of the
+    period without data (e.g. BURNDATE of FireCCI51, ref 183, whose images end in 2020: for later fires, MCD64A1, ref
+    182), a BURNDATE over several years (the day of the year of each burn: its minimum mixes days of different years,
+    so a period within a year, or a monthly or yearly series) or another metric asked for a variable with a single
+    one (it is computed with its own).
 - **Radius**: the pixel of the point or a circle of 30 to 500 m. If the pixel of the variable is larger than the circle
   (MODIS, climate), the pixel of the point is used. Each result says the pixel size it was computed with, the data it
   used and, with ?, the section of the manual of its variable. Its warnings come under it (⚠), as in the other tools:
@@ -114,7 +119,11 @@ In **Settings → Earth Engine account**:
 - **Quality options** of MonitorEO: the SCS+C topographic correction of the reflectance of Landsat (Sentinel-2 comes
   corrected), snow also by its NDSI ≥ 0.4, and **Agua que se quita** (Water removed): the water flagged in each image
   (the default), the permanent water of the JRC Global Surface Water (after a fire: the flags take the dark ash for
-  water) or none. Not for the variables that measure water, which keep it.
+  water) or none. Not for the variables that measure water, which keep it. For the variables of Landsat,
+  **Armonizar Landsat 5 y 7 con Landsat 8 y 9** (Harmonize Landsat 5 and 7 with Landsat 8 and 9, checked by default)
+  and **Landsat 7 después de 2003** (Landsat 7 after 2003): no, only in the gap between Landsat 5 and 8 (2011-11-18 to
+  2013-03-17), or all its images, with the stripes without data of its scan line corrector (see
+  [Per-pixel filters](Concepts#per-pixel-filters)).
 - **Offline maps**: ⤓ on the map. Frame the area, choose the highest detail and the base map (satellite and/or
   topographic). Before downloading it says the size of the area, the tiles and the approximate MB. The areas downloaded
   are seen or deleted in **Settings → Offline maps**. Download only what you will visit (personal use). With the
@@ -194,7 +203,9 @@ map or typing its coordinates.
 
 Unlike the desktop assistant, here the model **receives the aggregated values** of each result (the mean of the point,
 the series, the trend with its p) and its warnings, so that it can explain them. Every number comes from a computation,
-a trend is significant only with p < 0.05 and every answer ends with the source of the data. The conversation and those
+a trend is significant only with p < 0.05 and every answer ends with the source of the data. It knows the rules of
+BURNDATE (its single metric, a period within a year, FireCCI51 until 2020) and of Landsat (harmonized by default; Landsat 7
+after 2003 only when it is asked for or there are few images), and can ask for Landsat 7 or no harmonization too. The conversation and those
 values go to the provider of the model chosen.
 
 ## Cite

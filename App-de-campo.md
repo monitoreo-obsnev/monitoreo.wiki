@@ -104,6 +104,11 @@ En **Ajustes → Cuenta de Earth Engine**:
     es anual, fijo), la media de SCF y CF, el mínimo de BURNDATE. Las fechas, la temporada y el paso se comprueban
     antes de conectar con Earth Engine, y **Cancelar el cálculo** deja de esperar un cálculo en curso: Earth Engine
     puede acabarlo, pero su resultado no se guarda.
+  - Los avisos de lo elegido salen bajo el formulario antes de calcular (⚠) y se quedan con el resultado: los días del
+    periodo sin datos (p. ej. BURNDATE de FireCCI51, ref 183, cuyas imágenes terminan en 2020: para incendios
+    posteriores, MCD64A1, ref 182), un BURNDATE de varios años (el día del año de cada quema: su mínimo mezcla días de
+    años distintos, así que un periodo dentro de un año, o una serie mensual o anual) u otra métrica pedida para una
+    variable de una sola (se calcula con la suya).
 - **Radio**: el píxel del punto o un círculo de 30 a 500 m. Si el píxel de la variable es mayor que el círculo (MODIS,
   clima), se usa el píxel del punto. Cada resultado dice con qué tamaño de píxel se calculó, qué datos usó y, con ?, la
   sección del manual de su variable. Debajo van sus avisos (⚠, en inglés, como en las demás herramientas): los días
@@ -113,7 +118,10 @@ En **Ajustes → Cuenta de Earth Engine**:
 - **Opciones de calidad** de MonitorEO: corrección topográfica SCS+C de la reflectancia de Landsat (Sentinel-2 ya viene
   corregido), nieve también por su NDSI ≥ 0,4 y **Agua que se quita**: la marcada en cada imagen (por defecto), el
   agua permanente del JRC Global Surface Water (tras un incendio: las marcas confunden la ceniza oscura con agua) o
-  ninguna. No en las variables que miden agua, que la conservan.
+  ninguna. No en las variables que miden agua, que la conservan. Para las variables de Landsat, **Armonizar Landsat 5
+  y 7 con Landsat 8 y 9** (marcada por defecto) y **Landsat 7 después de 2003**: no, solo en el hueco entre Landsat 5 y
+  8 (2011-11-18 a 2013-03-17), o todas sus imágenes, con las franjas sin datos de su corrector de líneas de barrido (ver
+  [Filtros por píxel](Conceptos#filtros-por-píxel)).
 - **Mapas sin conexión**: ⤓ en el mapa. Encuadra la zona, elige el detalle máximo y el mapa base (satélite y/o
   topográfico). Antes de descargar dice el tamaño de la zona, las teselas y los MB aproximados. Las zonas descargadas se
   ven o se borran en **Ajustes → Mapas sin conexión**. Descarga solo lo que vayas a visitar (uso personal). Con la
@@ -193,7 +201,9 @@ En **Ajustes → Asistente (Preguntar)** se elige el modelo: el de MonitorEO (gr
 
 A diferencia del asistente de escritorio, aquí el modelo **recibe los valores agregados** de cada resultado (la media
 del punto, la serie, la tendencia con su p) y sus avisos, para poder explicarlos. Todo número sale de un cálculo, una
-tendencia solo es significativa con p < 0,05 y cada respuesta termina con la fuente de los datos. La conversación y esos
+tendencia solo es significativa con p < 0,05 y cada respuesta termina con la fuente de los datos. Conoce las reglas de
+BURNDATE (su única métrica, un periodo dentro de un año, FireCCI51 hasta 2020) y de Landsat (armonizado por defecto;
+Landsat 7 después de 2003 solo si se pide o faltan imágenes), y puede pedir también Landsat 7 o quitar la armonización. La conversación y esos
 valores van al proveedor del modelo elegido.
 
 ## Citar

@@ -128,6 +128,8 @@ En **Region** hay estas opciones:
 | **Island at the center of the map** | La isla (de más de 1 km²) del centro de la vista |
 | **Sea or ocean (IHO)** | Escribe parte del nombre en inglés de un océano o mar (p. ej. `Alboran`), pulsa **Search** (o Intro) y elígelo en **Sea**: hasta 30 de las 101 áreas marinas de la OHI ([océanos y mares](Conceptos#océanos-y-mares)), cada una con su área y su MRGID (*Alboran Sea · 54,482 km² (MRGID 3324)*); se encuentran al momento, sin Earth Engine |
 | **Sea at the center of the map** | El área marina de la OHI del centro de la vista |
+| **Burnt area (EFFIS)** | El perímetro oficial de un incendio del Sistema Europeo de Información sobre Incendios Forestales: el año del incendio y, si quieres, el área mínima (**min. ha**), pulsa **Search** y elígelo en **Burnt area** (los que tocan la extensión del mapa, primero los mayores, encontrados sin Earth Engine: [perímetros oficiales](Conceptos#perímetros-oficiales)); en los parámetros, `{"effis_id": ...}` |
+| **Copernicus EMS activation** | El perímetro de una activación del Servicio de Gestión de Emergencias de Copernicus: su código (p. ej. `EMSR686`) y, si quieres, el número de un **AOI** (vacío: todos), el **Product** (gradación, si no la última delimitación; o uno de ellos) y un producto de **monitoring**; en los parámetros, `{"ems": {"code": ...}}` |
 
 Un bioma entero abarca continentes, así que **Biome at the center of the map** se queda con su parte en la vista del
 mapa (la región `{"biome_at": [lon, lat], "within": {"bbox": [...]}}`, con el centro y la extensión de la vista): aleja
@@ -310,6 +312,17 @@ nieve, de 0 a 1 día.
 Pasos: `Monthly`, `Annual`, `16 days` o `Daily (days with images)`. Con una capa de varios polígonos, hay una línea
 por polígono.
 
+**Count images and observations** (contar imágenes y observaciones), debajo, cuenta antes de calcular una serie: las
+imágenes de la variable en cada paso del **Step** y sus observaciones válidas (tras los filtros por píxel), como barras,
+y la fracción de la región con al menos una, como línea (ver
+[Cuántas imágenes tiene un periodo](Conceptos#cuántas-imágenes-tiene-un-periodo)). Su ventana trae el resumen de cada
+polígono de la región y la tabla de cada paso, y **Save CSV…**.
+
+La clorofila a de MODIS (`Chl-a`) tiene dos entradas en **Variable**, **MODIS-Aqua/L3SMI** y **MODIS-Terra/L3SMI**,
+por su colección; al aplicar parámetros o cambiar de tema se mantiene la elegida. Con un perfil por día del año y una
+variable en el eje derecho, **Only the pixels seen at a view zenith angle of at most (degrees)** se le aplica también
+cuando es el NDWI o el LSWI diario de MODIS.
+
 **El mapa de cada fecha**: en la ventana de la serie, **Map of** ofrece el mapa de todo el periodo y el de cada fecha de
 la serie: cada mes, año o bloque de 16 días según el **Step** (con el paso diario, cada mes; solo los que tienen
 imágenes de los datos: ninguno antes de la primera imagen ni después de hoy), con la **Metric of each step**. Elige uno
@@ -417,8 +430,11 @@ El incendio de agosto de 2023 en el Parque Nacional del Teide, como en el [paque
 
 1. **Region**: **Protected area (WDPA)**, busca `Teide` y elige en **Area** el parque nacional *El Teide* (WDPA
    389013).
-2. **Theme**: **Fire**. El grupo **Burn severity of a fire (dNBR, RBR or RdNBR)** aparece en la pestaña **Fire**; no está en los
-   demás temas.
+2. El grupo **Burn severity of a fire (dNBR, RBR or RdNBR)**, en la pestaña **Fire**, está con todos los temas: se
+   despliega al elegir el tema **Fire** y se pliega al dejarlo (pulsa su título para abrirlo o cerrarlo). **Metric of
+   the images** (**Median** por defecto; también la media, el mínimo, el máximo o un percentil) es la métrica de las
+   imágenes de cada periodo en cada píxel, y **Season**, con **only**, se queda con los mismos días de cada año (MM-DD)
+   en los dos periodos: en los parámetros, `metric` y `season`.
 3. **Index**: **dNBR (USGS classes)**. **Sensor**: **Sentinel-2 (20 m)** (**Landsat (30 m)** para incendios
    anteriores a 2017).
 4. **Before the fire**: `2023-05-15` a `2023-08-14`; **After the fire**: `2023-09-15` a `2023-11-30` (las fechas que
