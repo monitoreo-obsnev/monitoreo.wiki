@@ -17,7 +17,9 @@ Spanish answer). The titles of the results, their tables and the reports stay in
 
 **The assistant does not interpret the results.** The figures, charts and maps go straight to your screen and to the
 report. The model only receives an acknowledgement ("computed and shown"), without the values, so it cannot describe
-them or draw conclusions. If you ask, it answers that interpretation is a job for technical staff. It does advise on
+them or draw conclusions. The standardized anomalies and the recovery after a disturbance (their episodes, S95, RRT...)
+are the exception: they are shown and go to the report like the others, and the model also gets their values, to say
+which episodes or times there are. If you ask, it answers that interpretation is a job for technical staff. It does advise on
 which variable, sensor, period or tool to use, with the information of the MonitorEO catalog, answers questions about
 MonitorEO with this manual (the wiki), reads the documents you upload to understand your question (a report to
 replicate, a table of your plots: see [Your documents](#your-documents-reports-and-tables)) and, if something cannot be

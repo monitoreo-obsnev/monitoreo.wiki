@@ -60,6 +60,11 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   cuáles), y un perfil a lo largo de una línea sobre su elevación (`transect`). Las estadísticas de una capa
   categórica (`region_stats` de `ECOREGION` o `BIOME`) dan su clase mayoritaria (**Majority class**), con su código y
   su nombre.
+- **Un gráfico de las anomalías estandarizadas** (`anomalies`, el tipo de análisis Standardized anomalies): una barra
+  por paso con su z, roja por debajo de lo habitual y azul por encima, y líneas discontinuas en el umbral de sus
+  episodios (± 1,5 por defecto), con un selector de la región cuando hay varias. La recuperación tras una perturbación
+  (`recovery_metrics`, `recovery_map`), el número de imágenes (`image_count`) y las estadísticas de regiones
+  (`region_stats` sin zonas) son también tipos de análisis propios, con sus tablas y mapas.
 - **Una figura por cada figura de un mapa** (`map_figure`, o `map_layer` con `figure` del servidor MCP y del
   asistente), con su fichero (PNG, PDF o SVG) para descargar.
 - **Una animación por cada GIF** (un timelapse, `timelapse`), en marcha, con su fecha, título, escala de colores (la misma
