@@ -355,6 +355,12 @@ Type in the box at the bottom (Enter to send, Shift+Enter for another line) or c
 The more specific the request (variable, sensor, place and dates), the better. If something is missing, the assistant
 suggests an option and asks.
 
+**With the keyboard and a screen reader.** Every control is reached with Tab and shows an outline. In a narrow window
+(a laptop with a big zoom, a tablet) the panels **Conversation** and **Results** are tabs: the left and right arrows,
+Home and End move between them. A screen reader announces the status of a computation and the legend of the map when
+it changes, and reads the names of the groups of buttons (the actions of the conversation, the controls of the map, the
+comparison of two maps) and of the windows (Create report, Send the logs).
+
 ### Questions about MonitorEO
 
 It also answers questions about the tool with this manual, which it downloads from GitHub (and saves in
