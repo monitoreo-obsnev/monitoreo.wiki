@@ -183,6 +183,13 @@ ts <- mo_time_series(sn, "NDVI", "Sentinel-2", "2016-01-01", "2026-12-31", step 
 attr(ts, "data_source")
 ```
 
+A part of a result keeps these attributes (its title, unit, references, credits, data source...), so `mo_plot()`,
+`mo_references()` and `mo_manual()` work on it as on the whole one: `mo_plot(ts[ts$date >= as.Date("2020-01-01"), ])`,
+`subset(ts, region == "park")` or `head(ts)`. `data.frame(ts)` drops them.
+
+If the R package and the Python package monitoreo are not the same version, the first call warns and points to
+`mo_install()`: install both of the same release.
+
 `doy = TRUE` draws a line per year over the days of the year (with `chart`, and with `mo_plot()`), and adds the columns
 year and doy:
 
@@ -621,7 +628,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_find_datasets()` | Search of the Earth Engine data catalog by words, dates and area ([more](Concepts#searching-the-earth-engine-data-catalog)) |
 | `mo_community_themes()`, `mo_community()` | Themes and datasets of the GEE Community Catalog ([more](Concepts#gee-community-catalog)) |
 | `mo_protected_areas()` | Search WDPA protected areas (`designation = "ramsar"`: only Ramsar sites) |
-| `mo_admin_units()` | Search administrative units of FAO GAUL 2025, and the municipalities of Spain (level 3) |
+| `mo_admin_units()` | Search administrative units of FAO GAUL 2025, and the municipalities of Spain (level 3). `mo_admin("Monachil", level = 3)` takes the name of a municipality of Spain too (an error lists them if several have it) |
 | `mo_seas()` | Search oceans and seas (the sea areas of the IHO, Marine Regions) by their English name, with their MRGID, without Earth Engine ([more](Concepts#oceans-and-seas)) |
 | `mo_burnt_areas()` | Burnt areas of EFFIS (2000 to today) in a region or a country, the largest first ([official perimeters](Concepts#official-perimeters)) |
 | `mo_ems()`, `mo_effis()`, `mo_wfs()`, `mo_url()` | Official perimeters as regions: an activation of Copernicus EMS, burnt areas of EFFIS, a layer of a WFS, a vector file on the web |
