@@ -190,6 +190,25 @@ así que `mo_plot()`, `mo_references()` y `mo_manual()` funcionan con ella como 
 `mo_plot(ts[ts$date >= as.Date("2020-01-01"), ])`, `subset(ts, region == "park")` o `head(ts)`. `data.frame(ts)` los
 quita.
 
+`mo_plot()` dibuja también los resultados de los otros análisis, como las gráficas de Python, con ggplot2 (o con los
+gráficos base):
+
+| Resultado | Gráfica de `mo_plot()` |
+|---|---|
+| `mo_recovery_metrics()` | La serie de cada elemento, la fecha del evento (negro), el intervalo de referencia del área afectada (mediana ± MAD, gris) y sus tiempos tINF, tREF y tEQ (discontinuos) |
+| `mo_anomalies()` | La z de cada paso (no el valor) en barras, marrón bajo 0 y verde sobre 0, con las líneas de ± el umbral; un panel por región |
+| `mo_image_count()` | Las observaciones válidas por píxel de cada paso en barras, y la cobertura (fracción de la región con datos) en una línea roja sobre un eje derecho de 0 a 1; un panel por región |
+| `mo_area_by_class()` | Las hectáreas de cada clase en su color, con su %, un panel por región; con `other_year`, los 15 mayores cambios de una clase a otra, en el color de la clase a la que van. Los colores están en el atributo `classes` (class, label, colour) |
+| `mo_burn_severity()` | Las hectáreas de cada clase en los colores de su leyenda, un panel por región; para el RBR, su rango en cada región (mínimo a máximo, p10 a p90 y la mediana) |
+
+```r
+x <- mo_anomalies(mo_wdpa(555700945), "NDVI", "Modis", "2001-01-01", "2024-12-31", step = "annual")
+mo_plot(x)                                       # la z de cada año
+cs <- mo_area_by_class(mo_wdpa(389011), landcover = "CORINE", year = 2018)
+attr(cs, "classes")                              # la paleta de las cubiertas generales
+mo_plot(cs) + ggplot2::labs(subtitle = "CORINE 2018")
+```
+
 Si el paquete de R y el paquete de Python monitoreo no son de la misma versión, la primera llamada avisa y remite a
 `mo_install()`: instala los dos de la misma versión.
 
