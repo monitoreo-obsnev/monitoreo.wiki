@@ -457,6 +457,10 @@ has risen. It can go on: *"And by month?"* (monthly `step`) or *"Make me the map
 - *"Prepare the input variables of a model: NDVI p5 and p95 of Sentinel-2 and annual maximum LST of MODIS from 2021 to
   2023 over Sierra Nevada National Park; first tell me how much space they would take."* (`download_variables`, with
   `dry_run`)
+- *"For Sierra Nevada, download the mean number of days of each month with 1 mm of rain or more of ERA5-Land from 1991
+  to 2020"* (`download_variables`: a variable of `ECMWF/ERA5_LAND/DAILY_AGGR` with `above: 1`, which makes each day 1
+  at or above 1 mm and 0 below, and the metric `sum`; only in recipes, see
+  [Python package](Python-package#13-other-earth-engine-data-by-its-id))
 
 ## Other Earth Engine data
 
