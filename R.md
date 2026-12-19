@@ -183,6 +183,14 @@ ts <- mo_time_series(sn, "NDVI", "Sentinel-2", "2016-01-01", "2026-12-31", step 
 attr(ts, "data_source")
 ```
 
+Una parte de un resultado conserva estos atributos (su título, unidad, referencias, créditos, fuente de los datos...),
+así que `mo_plot()`, `mo_references()` y `mo_manual()` funcionan con ella como con el resultado entero:
+`mo_plot(ts[ts$date >= as.Date("2020-01-01"), ])`, `subset(ts, region == "park")` o `head(ts)`. `data.frame(ts)` los
+quita.
+
+Si el paquete de R y el paquete de Python monitoreo no son de la misma versión, la primera llamada avisa y remite a
+`mo_install()`: instala los dos de la misma versión.
+
 `doy = TRUE` dibuja una línea por año sobre los días del año (con `chart`, y con `mo_plot()`), y añade las columnas
 year y doy:
 
@@ -623,7 +631,7 @@ x <- mo_run_parameters(p, csv = "ndvi_landsat.csv")
 | `mo_find_datasets()` | Búsqueda en el catálogo de datos de Earth Engine por palabras, fechas y zona ([más](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)) |
 | `mo_community_themes()`, `mo_community()` | Temas y conjuntos de datos del catálogo de la comunidad de GEE ([más](Conceptos#catálogo-de-la-comunidad-de-gee)) |
 | `mo_protected_areas()` | Buscar áreas protegidas de WDPA (`designation = "ramsar"`: solo sitios Ramsar) |
-| `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025, y los municipios de España (nivel 3) |
+| `mo_admin_units()` | Buscar unidades administrativas de FAO GAUL 2025, y los municipios de España (nivel 3). `mo_admin("Monachil", level = 3)` acepta también el nombre de un municipio de España (un error los lista si varios lo tienen) |
 | `mo_seas()` | Buscar océanos y mares (las áreas marinas de la OHI, Marine Regions) por su nombre en inglés, con su MRGID, sin Earth Engine ([más](Conceptos#océanos-y-mares)) |
 | `mo_burnt_areas()` | Áreas quemadas de EFFIS (de 2000 a hoy) en una región o un país, de mayor a menor ([perímetros oficiales](Conceptos#perímetros-oficiales)) |
 | `mo_ems()`, `mo_effis()`, `mo_wfs()`, `mo_url()` | Perímetros oficiales como regiones: una activación de Copernicus EMS, áreas quemadas de EFFIS, una capa de un WFS, un fichero vectorial de la web |
