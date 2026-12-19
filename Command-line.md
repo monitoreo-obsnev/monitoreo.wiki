@@ -505,6 +505,9 @@ El Teide: burned area (dNBR >= 0.1) 849.8 ha
 Burn severity (dNBR, USGS) Sentinel-2 (median) | before 2023-05-15 / 2023-08-14, after 2023-09-15 / 2023-11-30 | pixels of 20 m | CSV severity.csv | README severity.README.txt
 ```
 
+`--season MM-DD MM-DD` takes only those days of each year in both periods, and `--water qa` the water flagged in
+each image instead of the permanent water.
+
 The hectares of each class of the USGS and the burned area (dNBR ≥ 0.1) of each region, as in the
 [Python package](Python-package#burn-severity). With `--out severity.tif`, also the GeoTIFF, with the bands `dnbr`,
 `severity` (class −2 to 4), `nbr_before` and `nbr_after`. With `--index RBR`, the Relativized Burn Ratio, continuous and
@@ -753,7 +756,10 @@ The clouds, water, snow and aerosols of each image are removed by default (see
 [Per-pixel filters](Concepts#per-pixel-filters)). `--no-clouds`, `--no-water`, `--no-snow` and `--no-aerosols` keep
 them, in the commands that compute a variable of the catalog (not the data by their ID). A filter that removes what
 the variable measures gives a warning: the snow filter with the NDSI, the water filter with the NDWI, Chl-a, NDCI and
-WAVI. The NDSI of the Sierra Nevada National Park, with its snow:
+WAVI. `--water qa|permanent|off` chooses which water the water filter removes: that flagged in each image (`qa`, the
+default), the permanent water of the JRC Global Surface Water (`permanent`, the default of `burn`), which keeps the
+dark ash of a burned area that the flags take for water, or none (`off`, as `--no-water`); see
+[Per-pixel filters](Concepts#per-pixel-filters). The NDSI of the Sierra Nevada National Park, with its snow:
 
 ```bash
 monitoreo series NDSI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' --start 2023-01-01 --end 2023-06-30 \

@@ -1923,6 +1923,7 @@ quality={'scene_clouds': 20}                  # solo escenas con menos del 20 % 
 quality={'topographic': True}                 # Landsat: corrección topográfica (ver abajo)
 quality={'snow_ndsi': 0.4}                    # nieve también por su NDSI (Sentinel-2 y Landsat, ver abajo)
 quality={'water': 'permanent'}                # el agua permanente del JRC, no la marcada en cada imagen (ver abajo)
+quality={'water': 'qa'}                       # el agua marcada en cada imagen (por defecto; también en la severidad)
 quality={'harmonize': False}                  # Landsat 5 y 7 tal cual, no como Landsat 8 y 9 (ver abajo)
 quality={'landsat7': True}                    # también Landsat 7 después de 2003, con sus franjas (ver abajo)
 ```
@@ -1948,7 +1949,14 @@ quality={'landsat7': True}                    # también Landsat 7 después de 2
   ([Pekel et al., 2016](https://doi.org/10.1038/nature20584)): los píxeles donde se vio agua en al menos el 50 % de
   las observaciones de 1984 a 2021. La marca de cada imagen confunde las superficies oscuras con agua: tras el incendio
   de Lanjarón de 2005, Landsat 5 marcó como agua 442 de las 3384 ha quemadas. La severidad de incendios la usa siempre
-  que el filtro de agua está activado, y conviene usarla en las series de un área quemada.
+  que el filtro de agua está activado, y conviene usarla en cualquier otro análisis de un área quemada (series, mapas,
+  tendencias, recuperación, anomalías). Por eso el filtro de agua tiene tres estados en todos los análisis y
+  herramientas: el agua marcada en cada imagen (`'qa'`, el estado por defecto, y `True`), el agua permanente
+  (`'permanent'`, el estado por defecto de la severidad de incendios) y ninguna (`False` u `'off'`). En la línea de
+  órdenes, `--water qa|permanent|off`; en el plugin de QGIS, la lista **Water** bajo las casillas de los filtros (su
+  primer elemento es el estado por defecto de cada análisis); en la app de Earth Engine, la lista **agua:** junto a
+  ellas; en la app de campo, **Agua que se quita**. `{'water': 'qa'}` da a la severidad de incendios las marcas de
+  cada imagen, como antes de la v0.3.77; los parámetros de un análisis (`.parameters.json`) guardan el estado.
 - **Landsat 5 y 7 armonizados** (`{'harmonize': True}`, activado por defecto): los sensores de Landsat 5 (TM) y 7
   (ETM+) ven la misma superficie con otras reflectancias que el de Landsat 8 y 9 (OLI), de bandas más estrechas: su
   NDVI es más alto, también en la Collection 2 (de media en tierra, el de OLI supera en 0,031 al de ETM+, y el de ETM+
@@ -2775,7 +2783,11 @@ para llevarlo de una herramienta a otra:
 `analysis` es la función del paquete de Python que lo calcula (`time_series`, `download_image`, `trend_table`,
 `compare_series`, `burn_severity`...) y `parameters`, sus argumentos, con sus nombres (los de R, la línea de órdenes y
 el servidor MCP también), sin sus ficheros: cada herramienta escribe los suyos. Cada resultado que escribe ficheros los
-escribe junto a ellos, `<nombre>.parameters.json`, y todas las herramientas los guardan y los aplican.
+escribe junto a ellos, `<nombre>.parameters.json`, y todas las herramientas los guardan y los aplican. La
+recuperación tras una perturbación (`recovery_metrics`, `recovery_map`), su anillo de control (`control_ring`), las
+anomalías (`anomalies`) y el recuento de imágenes (`image_count`) también los escriben, y `monitoreo run`, los paquetes
+de Python y R y el servidor MCP los repiten; el plugin de QGIS y la app de Earth Engine, que no calculan esos análisis,
+lo dicen.
 
 Al aplicarlos, lo que no se puede aplicar se deja fuera y se dice, con la razón: un parámetro que el análisis no tiene
 en esta versión, una variable o un sensor que no están en el catálogo, una salida (`csv`, `path`) o, en QGIS y en la app

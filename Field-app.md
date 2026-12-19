@@ -112,7 +112,9 @@ In **Settings → Earth Engine account**:
   and from Landsat 8 or 9 (e.g. the NDSI across 2013: part of a change may come from the change of sensor, see
   [Concepts](Concepts)). The results kept before version 0.5.2 of the app have none.
 - **Quality options** of MonitorEO: the SCS+C topographic correction of the reflectance of Landsat (Sentinel-2 comes
-  corrected) and snow also by its NDSI ≥ 0.4.
+  corrected), snow also by its NDSI ≥ 0.4, and **Agua que se quita** (Water removed): the water flagged in each image
+  (the default), the permanent water of the JRC Global Surface Water (after a fire: the flags take the dark ash for
+  water) or none. Not for the variables that measure water, which keep it.
 - **Offline maps**: ⤓ on the map. Frame the area, choose the highest detail and the base map (satellite and/or
   topographic). Before downloading it says the size of the area, the tiles and the approximate MB. The areas downloaded
   are seen or deleted in **Settings → Offline maps**. Download only what you will visit (personal use). With the

@@ -111,7 +111,9 @@ En **Ajustes → Cuenta de Earth Engine**:
   Landsat 8 o 9 (p. ej. el NDSI a lo largo de 2013: parte de un cambio puede venir del cambio de sensor, ver
   [Conceptos](Conceptos)). Los resultados guardados antes de la versión 0.5.2 de la app no los tienen.
 - **Opciones de calidad** de MonitorEO: corrección topográfica SCS+C de la reflectancia de Landsat (Sentinel-2 ya viene
-  corregido) y nieve también por su NDSI ≥ 0,4.
+  corregido), nieve también por su NDSI ≥ 0,4 y **Agua que se quita**: la marcada en cada imagen (por defecto), el
+  agua permanente del JRC Global Surface Water (tras un incendio: las marcas confunden la ceniza oscura con agua) o
+  ninguna. No en las variables que miden agua, que la conservan.
 - **Mapas sin conexión**: ⤓ en el mapa. Encuadra la zona, elige el detalle máximo y el mapa base (satélite y/o
   topográfico). Antes de descargar dice el tamaño de la zona, las teselas y los MB aproximados. Las zonas descargadas se
   ven o se borran en **Ajustes → Mapas sin conexión**. Descarga solo lo que vayas a visitar (uso personal). Con la

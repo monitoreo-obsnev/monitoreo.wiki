@@ -1892,6 +1892,7 @@ quality={'scene_clouds': 20}                  # only scenes with less than 20 % 
 quality={'topographic': True}                 # Landsat: topographic correction (see below)
 quality={'snow_ndsi': 0.4}                    # snow also by its NDSI (Sentinel-2 and Landsat, see below)
 quality={'water': 'permanent'}                # the permanent water of the JRC, not that flagged in each image (see below)
+quality={'water': 'qa'}                       # the water flagged in each image (the default; also in the burn severity)
 quality={'harmonize': False}                  # Landsat 5 and 7 as they are, not as Landsat 8 and 9 (see below)
 quality={'landsat7': True}                    # Landsat 7 after 2003 too, with its stripes (see below)
 ```
@@ -1917,7 +1918,14 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   ([Pekel et al., 2016](https://doi.org/10.1038/nature20584)): the pixels where water was seen in at least 50 % of the
   observations of 1984 to 2021. The flag of each image takes dark surfaces for water: after the fire of Lanjarón of
   2005, Landsat 5 flagged as water 442 of the 3384 ha burned. The burn severity uses it whenever the water filter is on,
-  and the series of a burned area should use it too.
+  and any other analysis of a burned area (series, maps, trends, recovery, anomalies) should use it too.
+  So the water filter has three states in every analysis and tool: the water flagged in each image (`'qa'`, the
+  default, and `True`), the permanent water (`'permanent'`, the default of the burn severity) and none (`False` or
+  `'off'`). In the command line, `--water qa|permanent|off`; in the QGIS plugin, the list **Water** under the check
+  boxes of the filters (its first item is the default of each analysis); in the Earth Engine app, the list
+  **water:** next to them; in the Field app, **Agua que se quita** (Water removed). `{'water': 'qa'}` gives the burn
+  severity the flags of each image, as before v0.3.77; the parameters of an analysis (`.parameters.json`) keep the
+  state.
 - **Landsat 5 and 7 harmonized** (`{'harmonize': True}`, on by default): the sensors of Landsat 5 (TM) and 7 (ETM+)
   see the same surface with other reflectances than that of Landsat 8 and 9 (OLI), whose bands are narrower: its NDVI
   is higher, also in Collection 2 (on average over the land, that of OLI is 0.031 above that of ETM+, and that of ETM+
@@ -2731,7 +2739,10 @@ to another:
 `analysis` is the function of the Python package that computes it (`time_series`, `download_image`, `trend_table`,
 `compare_series`, `burn_severity`...) and `parameters` its arguments, with their names (those of R, the command line
 and the MCP server too), without its files: each tool writes its own. Every result that writes files writes them next
-to the files, `<name>.parameters.json`, and every tool saves them and applies them.
+to the files, `<name>.parameters.json`, and every tool saves them and applies them. The recovery after a disturbance
+(`recovery_metrics`, `recovery_map`), its control ring (`control_ring`), the anomalies (`anomalies`) and the image
+count (`image_count`) write them too, and `monitoreo run`, the Python and R packages and the MCP server repeat them;
+the QGIS plugin and the Earth Engine app, which do not compute those analyses, say so.
 
 When they are applied, what cannot be applied is left out and listed, with the reason: a parameter that the analysis
 does not have in this version, a variable or a sensor that is not in the catalog, an output (`csv`, `path`), or, in
