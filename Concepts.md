@@ -1193,6 +1193,27 @@ and page in the catalog; a collection **without an end date** goes on (its last 
 copy of the index, or at most 30 days after it, that of a forecast: there are data up to now, with the delay of each
 dataset). Then describe it by its ID (its bands, units and how to cite it) and compute it as above.
 
+### Images of MonitorEO: depth to bedrock
+
+None of the Earth Engine catalogs has a global depth to bedrock (only iSDAsoil, of Africa), so MonitorEO keeps one in
+a public image that every account can read: the absolute depth to bedrock of SoilGrids250m 2017 (BDTICM, in cm, a
+pixel of 1/480 degree, about 250 m) of Shangguan et al. (2017,
+[10.1002/2016MS000686](https://doi.org/10.1002/2016MS000686)), ISRIC - World Soil Information. It is the GeoTIFF of
+ISRIC with the same values and grid. Use it as any image by its ID:
+
+| Argument | Value |
+|---|---|
+| `image` | `projects/ee-ugr-default-project/assets/monitoreo/depth_to_bedrock_soilgrids2017` |
+| `band` | `BDTICM` |
+| `unit` | `cm` (or `band_scale` 10 and `unit` `mm`) |
+
+e.g. the depth to the root restricting layer of the InVEST model Annual Water Yield. Its **licence is the
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**: attribute any public use of it, or of a work produced
+from it, keep its licence clear, and offer under the ODbL any adapted version that you use in public. The results
+cite it and give that credit. The original file, without an account of Earth Engine:
+[BDTICM_M_250m_ll.tif](https://files.isric.org/soilgrids/former/2017-03-10/data/BDTICM_M_250m_ll.tif) (8.5 GB). Its
+maintainers make the image with `python -m monitoreo.bedrock download DIR` and `upload` (see the module).
+
 ## GEE Community Catalog
 
 The [GEE Community Catalog](https://gee-community-catalog.org) gathers datasets that the users of Earth Engine share as

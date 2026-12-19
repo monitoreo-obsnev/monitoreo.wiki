@@ -1206,6 +1206,27 @@ sigue (su última imagen es como mucho 120 días anterior a la copia del índice
 predicción: hay datos hasta hoy, con el retraso de cada conjunto). Después descríbelo por su ID (sus bandas, unidades y
 cómo citarlo) y calcúlalo como arriba.
 
+### Imágenes de MonitorEO: profundidad hasta la roca
+
+Ningún catálogo de Earth Engine tiene una profundidad hasta la roca global (solo iSDAsoil, de África), así que
+MonitorEO guarda una en una imagen pública que cualquier cuenta puede leer: la profundidad absoluta hasta la roca de
+SoilGrids250m 2017 (BDTICM, en cm, píxel de 1/480 de grado, unos 250 m) de Shangguan et al. (2017,
+[10.1002/2016MS000686](https://doi.org/10.1002/2016MS000686)), ISRIC - World Soil Information. Es el GeoTIFF de ISRIC
+con los mismos valores y la misma rejilla. Se usa como cualquier imagen por su ID:
+
+| Argumento | Valor |
+|---|---|
+| `image` | `projects/ee-ugr-default-project/assets/monitoreo/depth_to_bedrock_soilgrids2017` |
+| `band` | `BDTICM` |
+| `unit` | `cm` (o `band_scale` 10 y `unit` `mm`) |
+
+por ejemplo, la profundidad de la capa que limita las raíces del modelo Annual Water Yield de InVEST. Su **licencia es
+la [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**: hay que reconocer su autoría en todo uso público de
+ella o de una obra hecha con ella, dejar clara su licencia y ofrecer con la ODbL toda versión adaptada que se use en
+público. Los resultados la citan y dan ese crédito. El fichero original, sin cuenta de Earth Engine:
+[BDTICM_M_250m_ll.tif](https://files.isric.org/soilgrids/former/2017-03-10/data/BDTICM_M_250m_ll.tif) (8,5 GB). Sus
+mantenedores hacen la imagen con `python -m monitoreo.bedrock download DIR` y `upload` (ver el módulo).
+
 ## Catálogo de la comunidad de GEE
 
 El [catálogo de la comunidad de GEE](https://gee-community-catalog.org) (*GEE Community Catalog*) reúne conjuntos de
