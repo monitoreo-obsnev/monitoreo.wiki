@@ -230,6 +230,19 @@ colour (only those of Sentinel-2 and Landsat and the cloud frequency of MODIS ha
 period** checked (the map is the difference of the two periods) and with the metrics that give no colours (the
 standard deviation or the count, also between years). The trend map and the burn severity have no **Layer**.
 
+### Query pixel
+
+The button **Query pixel**, at the bottom right of the map, turns the query on and off. On, a click on the map is not a
+region: it gives, under the button, the value at that point of each layer of the results shown on the map (the index,
+the trend with its bands, the comparison, the burn severity...), at the scale of the map view, as the Inspector of the
+Code Editor (zoom in to read the pixel of the data); a map of classes gives the code of the class (its name is in the
+legend). The outlines of the region, of the control ring and of the burnt areas are left out. If a time series was
+computed in that region, it also draws the series of that pixel with the same data, dates, step and metric: the value of
+the pixel at the scale of that series (said under the chart), not the statistic of the region. While a pixel is being
+computed, a click on another one is left out (the app says so): wait for its values and its series. Each click asks Earth Engine for those values with your account; the
+series of a pixel takes as long as a short series. Off, a click chooses the regions again (ecoregion, biome, island,
+sea).
+
 ### The colours of the maps
 
 The colour ramp of every map (also the comparison, the trend map, each frame of the animation and the true colour) is
