@@ -245,7 +245,8 @@ se ven en el mapa (el índice, la tendencia con sus bandas, la comparación, la 
 de la vista del mapa, como el Inspector del Code Editor (acerca el mapa para leer el píxel de los datos); un mapa de clases da el código de la clase (su nombre está
 en la leyenda). Se dejan fuera los contornos de la región, del anillo de control y de las áreas quemadas. Si se ha
 calculado una serie temporal en esa región, dibuja también la serie de ese píxel con los mismos datos, fechas, paso y
-métrica: el valor del píxel a la escala de esa serie (dicha bajo el gráfico), no el estadístico de la región. Cada
+métrica: el valor del píxel a la escala de esa serie (dicha bajo el gráfico), no el estadístico de la región. Mientras se
+calcula un píxel, un clic en otro se ignora (la app lo dice): espera a sus valores y a su serie. Cada
 clic pide esos valores a Earth Engine con tu cuenta; la serie de un píxel tarda como una serie corta. Desactiva, un clic
 vuelve a elegir regiones (ecorregión, bioma, isla, mar).
 
