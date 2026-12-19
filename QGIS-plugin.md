@@ -321,6 +321,10 @@ Below it, **Between years** and **Right axis** make the **seasonal profile** ins
   or the CF in **Variable**, whose filters are fixed (greyed out), it takes the filters checked before choosing them.
   With a variable here, **Between years** is a metric (**Median**, if it was **A line per year**), and going back to
   **A line per year** leaves **Right axis** at **None**.
+  The variables that cannot be computed with the metric of the images are greyed out: SCD only with **Days (snow
+  cover)**, SMOD only with **Melt-out day (snow)**, the SCF and the CF only with the mean, no other one with those two,
+  and not the variable of **Variable** itself. With the annual step (SMOD has only that one), **Line per year** is
+  greyed out, and so is **Each month, then between years** in **Temporal aggregation**.
 
 The window of the series draws a line per variable over the days of the year: the first one blue on the left axis, the
 other red on the right axis, each axis in the colour of its line and from the minimum to the maximum of the values

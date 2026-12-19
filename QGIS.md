@@ -328,6 +328,10 @@ línea por variable (ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-va
   SCF o la CF en **Variable**, cuyos filtros son fijos (en gris), toma los filtros marcados antes de elegirlas. Con una
   variable aquí, **Between years** es una métrica (**Median**, si era **A line per year**), y volver a **A line per
   year** deja **Right axis** en **None**.
+  Las variables que no se pueden calcular con la métrica de las imágenes salen en gris: SCD solo con **Days (snow
+  cover)**, SMOD solo con **Melt-out day (snow)**, la SCF y la CF solo con la media, ninguna otra con esas dos, y no la
+  propia variable de **Variable**. Con el paso anual (SMOD solo tiene ese), **Line per year** sale en gris, y también
+  **Each month, then between years** en **Temporal aggregation**.
 
 La ventana de la serie dibuja una línea por variable sobre los días del año: la primera azul en el eje izquierdo, la
 otra roja en el eje derecho, cada eje del color de su línea y del mínimo al máximo de los valores de su variable, un
