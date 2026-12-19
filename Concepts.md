@@ -647,9 +647,9 @@ severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next
   [Howe et al. (2022)](https://doi.org/10.3390/rs14205249), so as not to divide by zero where the NBR before is 0.
 - **In MonitorEO**: the variable `RdNBR`, with the NBR of:
   - **Sentinel-2** (since 28-3-2017): bands B8A and B12, 20 m, as the dNBR and the RBR (see
-    [The NBR of Sentinel-2](#the-nbr-of-sentinel-2-b8a-and-b12)). Howe et al. (2022) compared the RdNBR of Sentinel-2
-    and that of Landsat 8 in western North America, and the thresholds of their classes came out close to those of the
-    article.
+    [The NBR of Sentinel-2](#the-nbr-of-sentinel-2-b8a-and-b12)). Howe et al. (2022) compared the RdNBR of Sentinel-2,
+    with B8, and that of Landsat 8 in western North America, and the thresholds of their classes came out close to
+    those of the article.
   - **Landsat** (since 1984; Landsat 5, 7 until May 2003, 8 and 9): NIR and SWIR2, 30 m (bands 4 and 7 of the Landsat
     TM of the article).
   - **MODIS** (sensor `Modis`, 500 m): bands 2 (NIR, 841-876 nm) and 7 (SWIR, 2105-2155 nm) of the daily surface
@@ -2546,9 +2546,11 @@ relative dNBR of Miller and Thode (2007), with its own classes and also with MOD
 The NBR of Sentinel-2 of the three indices (dNBR, RBR and RdNBR, and the variable `NBR`) is that of **B8A** (narrow
 near infrared, 865 nm, 20 m) and **B12** (shortwave infrared, 2190 nm, 20 m); in Landsat, NIR and SWIR2.
 
-- **Why B8A**: the NBR was defined with the broad near infrared of Landsat TM, its band 4 (Key and Benson, 2006). B8A
-  is narrow as the near infrared of Landsat OLI (band 5, 865 nm) and has the pixel of B12 (20 m), whereas B8 (842 nm)
-  is broad and of 10 m. With the same NIR in the three indices, the RBR (dNBR / (NBR before + 1.001),
+- **Why B8A**: the NBR was defined with the broad near infrared of Landsat TM, its band 4
+  ([García and Caselles, 1991](https://doi.org/10.1080/10106049109354290); Key and Benson, 2006), and both near
+  infrared bands of Sentinel-2 approximate it. B8A is narrow as the near infrared of Landsat OLI (band 5, 865 nm, that
+  of the NBR of Landsat 8 and 9 in MonitorEO) and has the pixel of B12 (20 m), whereas B8 (842 nm) is broad and of
+  10 m. With the same NIR in the three indices, the RBR (dNBR / (NBR before + 1.001),
   [Parks et al., 2014](https://doi.org/10.3390/rs6031827)) is coherent with the dNBR it divides.
 - **Values of earlier versions**: until MonitorEO v0.3.127 the NBR, the dNBR and the RdNBR of Sentinel-2 used B8 (the
   RBR already used B8A). **Their values changed and are not comparable** with those of earlier versions: recompute a

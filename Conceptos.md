@@ -651,8 +651,9 @@ la severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr) y, para
   [Howe et al. (2022)](https://doi.org/10.3390/rs14205249), para no dividir por cero donde el NBR de antes es 0.
 - **En MonitorEO**: la variable `RdNBR`, con el NBR de:
   - **Sentinel-2** (desde el 28-3-2017): bandas B8A y B12, 20 m, como el dNBR y el RBR (ver
-    [El NBR de Sentinel-2](#el-nbr-de-sentinel-2-b8a-y-b12)). Howe et al. (2022) compararon el RdNBR de Sentinel-2 y
-    el de Landsat 8 en el oeste de Norteamérica, y los umbrales de sus clases salieron parecidos a los del artículo.
+    [El NBR de Sentinel-2](#el-nbr-de-sentinel-2-b8a-y-b12)). Howe et al. (2022) compararon el RdNBR de Sentinel-2,
+    con B8, y el de Landsat 8 en el oeste de Norteamérica, y los umbrales de sus clases salieron parecidos a los del
+    artículo.
   - **Landsat** (desde 1984; Landsat 5, 7 hasta mayo de 2003, 8 y 9): NIR y SWIR2, 30 m (las bandas 4 y 7 del Landsat
     TM del artículo).
   - **MODIS** (sensor `Modis`, 500 m): bandas 2 (NIR, 841-876 nm) y 7 (SWIR, 2105-2155 nm) de la reflectancia de
@@ -2589,9 +2590,11 @@ de Miller y Thode (2007), con sus propias clases y también con MODIS.
 El NBR de Sentinel-2 de los tres índices (dNBR, RBR y RdNBR, y la variable `NBR`) es el de **B8A** (infrarrojo cercano
 estrecho, 865 nm, 20 m) y **B12** (infrarrojo de onda corta, 2190 nm, 20 m); en Landsat, NIR y SWIR2.
 
-- **Por qué B8A**: el NBR se definió con el infrarrojo cercano ancho de Landsat TM, su banda 4 (Key y Benson, 2006).
-  B8A es estrecha como el infrarrojo cercano de Landsat OLI (banda 5, 865 nm) y tiene el píxel de B12 (20 m), mientras
-  que B8 (842 nm) es ancha y de 10 m. Con el mismo NIR en los tres índices, el RBR (dNBR / (NBR antes + 1,001),
+- **Por qué B8A**: el NBR se definió con el infrarrojo cercano ancho de Landsat TM, su banda 4
+  ([García y Caselles, 1991](https://doi.org/10.1080/10106049109354290); Key y Benson, 2006), y las dos bandas de
+  infrarrojo cercano de Sentinel-2 se le aproximan. B8A es estrecha como el infrarrojo cercano de Landsat OLI (banda 5,
+  865 nm, la del NBR de Landsat 8 y 9 en MonitorEO) y tiene el píxel de B12 (20 m), mientras que B8 (842 nm) es ancha y
+  de 10 m. Con el mismo NIR en los tres índices, el RBR (dNBR / (NBR antes + 1,001),
   [Parks et al., 2014](https://doi.org/10.3390/rs6031827)) es coherente con el dNBR que divide.
 - **Valores de versiones anteriores**: hasta MonitorEO v0.3.127 el NBR, el dNBR y el RdNBR de Sentinel-2 usaban B8 (el
   RBR ya usaba B8A). **Sus valores cambian y no son comparables** con los de versiones anteriores: recalcula un
