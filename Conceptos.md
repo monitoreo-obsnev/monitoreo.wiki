@@ -1294,6 +1294,8 @@ Una región es un diccionario (en Python), una lista (en R) o un objeto JSON (en
 | La isla de un punto (de más de 1 km², [Global Islands](https://doi.org/10.1080/1755876X.2018.1529714)) | `{'island_at': [2.9, 39.6]}` | `mo_island(2.9, 39.6)` | Island at the center of the map |
 | Un [océano o mar](#océanos-y-mares) de la OHI por su MRGID o su nombre en inglés | `{'sea': 3324}` o `{'sea': 'Alboran Sea'}` (mar de Alborán), o una lista | `mo_sea(3324)`, `mo_sea("Alboran Sea")` | Sea or ocean (IHO) |
 | El mar de un punto | `{'sea_at': [-2.5, 36.0]}` | `mo_sea(lon = -2.5, lat = 36)` | Sea at the center of the map |
+| Una cuenca de [HydroBASINS](https://doi.org/10.1002/hyp.9740) (HydroSHEDS) por su HYBAS_ID; con `upstream`, la cuenca entera aguas arriba de ella | `{'basin_id': 2080703400}` o una lista (de un nivel), y `'upstream': True` | `mo_basin(2080703400, upstream = TRUE)` | – |
+| La cuenca de HydroBASINS de un nivel (1, gruesa, a 12, detallada) en un punto | `{'basin_at': [-3.6, 37.1], 'level': 8}` (y `'upstream': True`) | `mo_basin(lon = -3.6, lat = 37.1, level = 8)` | – |
 | Rectángulo (grados) | `{'bbox': [-3.6, 36.9, -2.6, 37.3]}` (oeste, sur, este, norte) | `mo_bbox(-3.6, 36.9, -2.6, 37.3)` | Map extent |
 | Punto, con un radio en metros | `{'point': [-3.31, 37.05], 'buffer': 500}` | `mo_point(-3.31, 37.05, 500)` | – |
 | GeoJSON (geometría, Feature o FeatureCollection) | `{'geojson': ..., 'name_field': 'nombre'}` | `mo_geojson(...)` | – |
