@@ -889,6 +889,12 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_pendiente.tif')   
   annual, metric: sum}`; varias bandas, en una lista con `band_reducer` en esa variable: `{name: bio_temp, image:
   WORLDCLIM/V1/BIO, band: [bio05, bio06], band_reducer: mean, scale: 0.1, unit: degC}`. Una `unit` vacía (`unit: ''`)
   es una unidad no indicada, como en las funciones, no una adimensional (`unit: '1'`).
+- Solo en una receta, una variable de una `collection` puede contar sus imágenes iguales o mayores que un número,
+  `above` (en la unidad de su banda, tras `scale` y `offset`): cada imagen vale 1 ahí y 0 por debajo (sus píxeles sin
+  datos siguen sin datos), así que la métrica `sum` las cuenta y `mean` es su fracción, en unidad 1. Los días con 1 mm
+  de lluvia o más de cada enero de ERA5-Land: `{name: dias_lluvia, collection: ECMWF/ERA5_LAND/DAILY_AGGR, band:
+  total_precipitation_sum, scale: 1000, unit: mm, above: 1, metric: sum, temporal: annual, season: ['01-01',
+  '01-31']}`. El README del fichero lo dice.
 
 
 Busca en el catálogo de datos de Earth Engine por palabras en inglés, fechas y zona (ver [Conceptos](Conceptos#buscar-en-el-catálogo-de-datos-de-earth-engine)):

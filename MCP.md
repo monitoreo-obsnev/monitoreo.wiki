@@ -463,6 +463,9 @@ subido. Puede seguir: *"¿Y por meses?"* (`step` mensual) o *"Hazme el mapa de l
 - *"Prepara las variables de entrada de un modelo: NDVI p5 y p95 de Sentinel-2 y LST máxima anual de MODIS de 2021 a
   2023 sobre el Parque Nacional de Sierra Nevada; primero dime cuánto ocuparían."* (`download_variables`, con
   `dry_run`)
+- *"Descarga para Sierra Nevada el número medio de días de cada mes con 1 mm de lluvia o más de ERA5-Land de 1991 a
+  2020"* (`download_variables`: una variable de `ECMWF/ERA5_LAND/DAILY_AGGR` con `above: 1`, que hace cada día 1 si
+  llega a 1 mm y 0 si no, y la métrica `sum`; solo en recetas, ver [Python](Python#13-otros-datos-de-earth-engine-por-su-id))
 
 ## Otros datos de Earth Engine
 

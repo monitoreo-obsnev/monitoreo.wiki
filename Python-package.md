@@ -883,6 +883,11 @@ mo.download_image(sn, **fabdem, terrain='slope', path='fabdem_slope.tif')   # it
   annual, metric: sum}`; several bands, in a list with `band_reducer` in that variable: `{name: bio_temp, image:
   WORLDCLIM/V1/BIO, band: [bio05, bio06], band_reducer: mean, scale: 0.1, unit: degC}`. An empty `unit` (`unit: ''`) is
   a unit not given, as in the functions, not a dimensionless one (`unit: '1'`).
+- Only in a recipe, a variable of a `collection` can count its images at or above a number, `above` (in the unit of
+  its band, after `scale` and `offset`): each image is 1 there and 0 below (its pixels without data stay so), so the
+  metric `sum` counts them and `mean` is their fraction, in unit 1. The days with 1 mm of rain or more of each January
+  of ERA5-Land: `{name: wet_days, collection: ECMWF/ERA5_LAND/DAILY_AGGR, band: total_precipitation_sum, scale: 1000,
+  unit: mm, above: 1, metric: sum, temporal: annual, season: ['01-01', '01-31']}`. The README of the file says it.
 
 
 Search the Earth Engine data catalog by words in English, dates and area (see [Concepts](Concepts#searching-the-earth-engine-data-catalog)):
