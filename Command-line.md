@@ -112,6 +112,10 @@ monitoreo parks "Doñana" --ramsar
 monitoreo units Granada --level 2 --country ESP
 ```
 
+At level 3 (the municipalities of Spain), when no name contains the text (a typo: `monitoreo units Monachill --level
+3`), it lists the closest names and says they are suggestions. A sensor Terra or Aqua for a variable of MODIS is an
+error that says both are sensor `Modis` and gives the collection of Aqua (`--collection MODIS/061/MYD13Q1`).
+
 ```
 SITE_ID    NAME                  DESIG                                           ISO3  REP_AREA
 555588792  Doñana                Zona de Importancia Comunitaria ZIC (ZEPA/ZEC)  ESP   1139
@@ -456,6 +460,20 @@ monitoreo anomalies NDVI --sensor Modis --region '{"wdpa_id": 555700945}' --star
 monitoreo compare NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2005-01-01 --end 2009-12-31 \
     --other-start 2020-01-01 --other-end 2024-12-31 --step monthly --csv comparison.csv --png comparison.png
 ```
+
+The same on each pixel, as GeoTIFFs: `trend-map` (bands slope, tau, z, p_value, intercept and n; `--part 7` with
+`--step monthly` for July, `--alpha 0.05` to keep only the significant pixels) and `compare-map` (bands difference,
+reference and other; with `--z`, the standardized anomaly of the other period against the years of the reference):
+
+```bash
+monitoreo trend-map NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
+    --season 06-01 09-30 --alpha 0.05 --out ndvi_trend.tif
+monitoreo compare-map NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2005-01-01 --end 2009-12-31 \
+    --other-start 2020-01-01 --other-end 2024-12-31 --out ndvi_difference.tif
+```
+
+Every command with dates takes `--season MM-DD MM-DD`: only those days of each year (e.g. `06-01 09-30`, the summer,
+or `12-01 02-28`, a winter across the new year).
 
 ## Burn severity of a fire
 
