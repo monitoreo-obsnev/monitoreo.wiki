@@ -343,6 +343,9 @@ leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-u
 
 - **Analysis** sigue al último que se ha calculado (se puede cambiar): **Show the parameters** escribe su JSON en el
   cuadro, para copiarlo (Ctrl+A, Ctrl+C) y guardarlo, compartirlo o abrirlo en QGIS, Python, R o la línea de órdenes.
+  El cuadro tiene una línea: debajo sale el mismo JSON con un parámetro por línea, para leerlo y comprobarlo. Con los
+  parámetros a la vista, calcular otro análisis escribe en el cuadro los del nuevo (y lo dice), para que el JSON que se
+  copia sea siempre el del último resultado. **Empty the box** lo vacía.
 - Pega en el cuadro un JSON (guardado por cualquier herramienta, p. ej. un `….parameters.json` escrito junto a los
   ficheros de un resultado) y pulsa **Apply parameters**: el panel toma su región, variable, fechas, filtros,
   condiciones y las opciones del análisis, y dice qué botón lo calcula. Nunca calcula por sí solo.

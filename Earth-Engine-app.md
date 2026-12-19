@@ -331,6 +331,9 @@ JSON that every tool of MonitorEO reads ([Concepts](Concepts#parameters-of-an-an
 
 - **Analysis** follows the last one computed (it can be changed): **Show the parameters** writes its JSON in the box,
   to copy (Ctrl+A, Ctrl+C) and keep, share, or open in QGIS, Python, R or the command line.
+  The box has one line: under it, the same JSON one parameter per line, to read and check it. With the parameters
+  shown, computing another analysis writes those of the new one in the box (and says so), so that the JSON copied is
+  always that of the last result. **Empty the box** clears it.
 - Paste a JSON in the box (saved by any tool, e.g. a `….parameters.json` written next to the files of a result) and
   press **Apply parameters**: the panel takes its region, variable, dates, filters, conditions and the options of the
   analysis, and says which button computes it. It never computes by itself.
