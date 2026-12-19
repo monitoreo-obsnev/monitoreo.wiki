@@ -75,6 +75,13 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   de una comparación, con los mismos colores (del menor de sus percentiles 1 al mayor de sus percentiles 99, o de los
   elegidos para el mapa; su leyenda lo dice: *stretched between the lowest percentile 1 and the highest percentile 99 of
   the two periods*).
+  La capa de la izquierda tiene también su leyenda, encima de la de la capa principal, y cada una dice su lado
+  (**Izquierda:**, **Derecha:**).
+- **Los parámetros de cada resultado**: en **Cómo se calculó**, **Descargar `<id>.parameters.json`** y **Copiar los
+  parámetros**: el archivo de [Parámetros](Conceptos#parámetros-de-un-análisis) que abre cualquier herramienta (el complemento de QGIS, el
+  asistente, la línea de comandos `monitoreo run`, Python y R) para repetir el análisis con otras fechas u otra región.
+- **Sugerir un cambio o informar de un error**, en el pie de todas las páginas: una issue nueva de GitHub (pública, con
+  una cuenta) o el formulario anónimo, los dos rellenos con el visor y su versión.
 - **Un gráfico con una línea por año** para una serie temporal publicada con `doy: true` (`time_series` con `doy`): el
   valor a lo largo de los días del año, de enero a diciembre, una línea por año natural desde el más antiguo (claro)
   hasta el más reciente (oscuro, más gruesa), con un selector de la región cuando hay varias (ver
