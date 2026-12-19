@@ -2345,11 +2345,12 @@ Earth Engine does not sort millions of pixels: it gives a **histogram of log10 p
 last bin whose count of p-values up to it, C, passes e ≤ (C / m) · q. That p\* is that of the procedure or a little
 smaller: never more significant pixels than the exact procedure (on simulated p-values, within 1 % of them). The map is
 then the trend with only the pixels with p ≤ p\*. In `download_trend`, the p-values are those of the pixels of the grid
-of the GeoTIFF (its resolution); in `trend_map` and the Earth Engine app, those of the pixels of the data, or of bigger
-pixels in a big region, so that it has about 250 000 at most (as the colour range of the map), which keeps the map
-quick: the result gives their size (`scale`). There, the rate is approximate: p\* comes from those pixels, and the
-tiles apply it to the pixels shown at each zoom; the GeoTIFF of `download_trend` (and the QGIS plugin) has the exact one
-of its pixels.
+of the GeoTIFF (its resolution); in `trend_map` and the Earth Engine app, those of every pixel of the data or, in a
+region with more than 250 000 of them, of a random sample of 250 000 (`sampled` in the result), which keeps the map
+quick. Each is the p-value of one pixel of the data (at their scale, `scale`): never that of a bigger pixel, which Earth
+Engine would compute from the images averaged over it, nor an average of p-values. With a sample, p\* is an estimate
+of that of all the pixels (the shares of p-values of a sample of 250 000 are those of the region within a fraction of a
+percentage point); the GeoTIFF of `download_trend` (and the QGIS plugin) uses every pixel of its grid.
 
 The result says it: `fdr` = {`q`, `p_star`, `m` (pixels with a trend), `significant` (pixels kept), `scale`}, also in the name of
 the layer, the metadata of the GeoTIFF (`monitoreo`) and the README of the results, e.g. *FDR q = 0.1

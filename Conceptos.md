@@ -2385,11 +2385,13 @@ Earth Engine no ordena millones de píxeles: da un **histograma de log10 p** de 
 del último intervalo cuyo número de p-valores hasta él, C, cumple e ≤ (C / m) · q. Ese p\* es el del procedimiento o
 algo menor: nunca más píxeles significativos que el procedimiento exacto (con p-valores simulados, a menos de un 1 % de
 ellos). El mapa es entonces la tendencia con solo los píxeles con p ≤ p\*. En `download_trend`, los p-valores son los de
-los píxeles de la malla del GeoTIFF (su resolución); en `trend_map` y la app de Earth Engine, los de los píxeles de los
-datos, o de píxeles más grandes en una región grande, para que tenga como mucho unos 250 000 (como el rango de colores
-del mapa), lo que mantiene rápido el mapa: el resultado da su tamaño (`scale`). Ahí la tasa es aproximada: p\* sale
-de esos píxeles, y las teselas lo aplican a los píxeles que se ven en cada zoom; el GeoTIFF de `download_trend` (y el
-plugin de QGIS) tiene la exacta de sus píxeles.
+los píxeles de la malla del GeoTIFF (su resolución); en `trend_map` y la app de Earth Engine, los de todos los píxeles
+de los datos o, en una región con más de 250 000, los de una muestra aleatoria de 250 000 (`sampled` en el resultado),
+lo que mantiene rápido el mapa. Cada uno es el p-valor de un píxel de los datos (a su escala, `scale`): nunca el de un
+píxel más grande, que Earth Engine calcularía con las imágenes promediadas en él, ni una media de p-valores. Con una
+muestra, p\* es una estimación del de todos los píxeles (las proporciones de p-valores de una muestra de 250 000 son
+las de la región con un error de una fracción de punto porcentual); el GeoTIFF de `download_trend` (y el plugin de
+QGIS) usa todos los píxeles de su malla.
 
 El resultado lo dice: `fdr` = {`q`, `p_star`, `m` (píxeles con tendencia), `significant` (píxeles que quedan), `scale`}, también
 en el nombre de la capa, los metadatos del GeoTIFF (`monitoreo`) y el README de los resultados, p. ej. *FDR q = 0.1
