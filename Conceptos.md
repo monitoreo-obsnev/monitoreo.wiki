@@ -154,7 +154,7 @@ Sobre los sensores: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.
 
 Qué mide cada variable del catálogo, cómo la calcula MonitorEO y qué conviene tener en cuenta al leerla. Los valores
 que se dan son **orientativos**: dependen del lugar, la época y el sensor. Las bandas de Sentinel-2 que aparecen son B2
-(azul), B3 (verde), B4 (rojo), B5 (borde rojo, 705 nm), B7 (borde rojo, 783 nm), B8 (infrarrojo cercano), B11 y B12 (infrarrojo de onda corta,
+(azul), B3 (verde), B4 (rojo), B5 (borde rojo, 705 nm), B7 (borde rojo, 783 nm), B8 (infrarrojo cercano), B8A (infrarrojo cercano estrecho, 865 nm, 20 m), B11 y B12 (infrarrojo de onda corta,
 20 m).
 
 ### NDVI: índice de vegetación de diferencia normalizada
@@ -650,9 +650,9 @@ la severidad: ver [Severidad de incendios](#severidad-de-incendios-dnbr) y, para
   imágenes con los filtros por píxel. |NBR antes| vale al menos 0,001, como en
   [Howe et al. (2022)](https://doi.org/10.3390/rs14205249), para no dividir por cero donde el NBR de antes es 0.
 - **En MonitorEO**: la variable `RdNBR`, con el NBR de:
-  - **Sentinel-2** (desde el 28-3-2017): bandas B8 y B12, 20 m (el píxel de B12). Howe et al. (2022) compararon el RdNBR de Sentinel-2
-    con estas bandas y el de Landsat 8 en el oeste de Norteamérica, y los umbrales de sus clases salieron parecidos a
-    los del artículo.
+  - **Sentinel-2** (desde el 28-3-2017): bandas B8A y B12, 20 m, como el dNBR y el RBR (ver
+    [El NBR de Sentinel-2](#el-nbr-de-sentinel-2-b8a-y-b12)). Howe et al. (2022) compararon el RdNBR de Sentinel-2 y
+    el de Landsat 8 en el oeste de Norteamérica, y los umbrales de sus clases salieron parecidos a los del artículo.
   - **Landsat** (desde 1984; Landsat 5, 7 hasta mayo de 2003, 8 y 9): NIR y SWIR2, 30 m (las bandas 4 y 7 del Landsat
     TM del artículo).
   - **MODIS** (sensor `Modis`, 500 m): bandas 2 (NIR, 841-876 nm) y 7 (SWIR, 2105-2155 nm) de la reflectancia de
@@ -2584,6 +2584,21 @@ Además del dNBR (`index="dNBR"`, el de por defecto), `burn_severity` calcula ot
 [RBR](#rbr-relativized-burn-ratio), continuo, y el [RdNBR](#rdnbr-dnbr-relativo-miller-y-thode-2007), el dNBR relativo
 de Miller y Thode (2007), con sus propias clases y también con MODIS.
 
+### El NBR de Sentinel-2: B8A y B12
+
+El NBR de Sentinel-2 de los tres índices (dNBR, RBR y RdNBR, y la variable `NBR`) es el de **B8A** (infrarrojo cercano
+estrecho, 865 nm, 20 m) y **B12** (infrarrojo de onda corta, 2190 nm, 20 m); en Landsat, NIR y SWIR2.
+
+- **Por qué B8A**: el NBR se definió con el infrarrojo cercano ancho de Landsat TM, su banda 4 (Key y Benson, 2006).
+  B8A es estrecha como el infrarrojo cercano de Landsat OLI (banda 5, 865 nm) y tiene el píxel de B12 (20 m), mientras
+  que B8 (842 nm) es ancha y de 10 m. Con el mismo NIR en los tres índices, el RBR (dNBR / (NBR antes + 1,001),
+  [Parks et al., 2014](https://doi.org/10.3390/rs6031827)) es coherente con el dNBR que divide.
+- **Valores de versiones anteriores**: hasta MonitorEO v0.3.127 el NBR, el dNBR y el RdNBR de Sentinel-2 usaban B8 (el
+  RBR ya usaba B8A). **Sus valores cambian y no son comparables** con los de versiones anteriores: recalcula un
+  incendio calculado antes con Sentinel-2 para compararlo con uno nuevo. Landsat y MODIS no cambian.
+- **Las clases no cambian**: los umbrales del USGS (Key y Benson, 2006) para el dNBR y de Miller y Thode (2007) para el
+  RdNBR son los mismos; se calibraron con Landsat TM, y los dos NIR de Sentinel-2 son aproximaciones a él.
+
 ### RBR (Relativized Burn Ratio)
 
 Como alternativa al dNBR, `burn_severity` con `index="RBR"` (**Index** > **RBR** en la app de Earth Engine y en el
@@ -2619,7 +2634,7 @@ del incendio, **con las clases de severidad del artículo** (qué mide, sus clas
 
 RdNBR = dNBR / √|NBR antes|, con |NBR antes| de al menos 0,001
 
-- **Sensores**: `Sentinel-2` (B8 y B12, 20 m, desde 2017), `Landsat` (NIR y SWIR2, 30 m, desde 1984) y `Modis` (bandas
+- **Sensores**: `Sentinel-2` (B8A y B12, 20 m, desde 2017), `Landsat` (NIR y SWIR2, 30 m, desde 1984) y `Modis` (bandas
   2 y 7 de la reflectancia diaria, 500 m): Terra (`MODIS/061/MOD09GA`, desde 2000), la de por defecto, o Aqua con
   `collection="MODIS/061/MYD09GA"` (desde julio de 2002). MODIS solo está con el RdNBR (el dNBR y el RBR lo
   rechazan), y `collection` solo vale para el RdNBR de MODIS.

@@ -151,7 +151,7 @@ On the sensors: Sentinel-2 ([Drusch et al., 2012](https://doi.org/10.1016/j.rse.
 
 What each variable of the catalog measures, how MonitorEO computes it and what to bear in mind when reading it. The
 values given are **indicative**: they depend on the place, the season and the sensor. The Sentinel-2 bands that appear
-are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B7 (red edge, 783 nm), B8 (near infrared), B11 and B12 (shortwave infrared, 20 m).
+are B2 (blue), B3 (green), B4 (red), B5 (red edge, 705 nm), B7 (red edge, 783 nm), B8 (near infrared), B8A (narrow near infrared, 865 nm, 20 m), B11 and B12 (shortwave infrared, 20 m).
 
 ### NDVI: Normalized Difference Vegetation Index
 
@@ -646,9 +646,10 @@ severity: see [Burn severity](#burn-severity-dnbr) and, for the RdNBR, [the next
   with the per-pixel filters. |NBR before| is at least 0.001, as in
   [Howe et al. (2022)](https://doi.org/10.3390/rs14205249), so as not to divide by zero where the NBR before is 0.
 - **In MonitorEO**: the variable `RdNBR`, with the NBR of:
-  - **Sentinel-2** (since 28-3-2017): bands B8 and B12, 20 m (the pixel of B12). Howe et al. (2022) compared the RdNBR of Sentinel-2
-    with these bands and that of Landsat 8 in western North America, and the thresholds of their classes came out
-    close to those of the article.
+  - **Sentinel-2** (since 28-3-2017): bands B8A and B12, 20 m, as the dNBR and the RBR (see
+    [The NBR of Sentinel-2](#the-nbr-of-sentinel-2-b8a-and-b12)). Howe et al. (2022) compared the RdNBR of Sentinel-2
+    and that of Landsat 8 in western North America, and the thresholds of their classes came out close to those of the
+    article.
   - **Landsat** (since 1984; Landsat 5, 7 until May 2003, 8 and 9): NIR and SWIR2, 30 m (bands 4 and 7 of the Landsat
     TM of the article).
   - **MODIS** (sensor `Modis`, 500 m): bands 2 (NIR, 841-876 nm) and 7 (SWIR, 2105-2155 nm) of the daily surface
@@ -2540,6 +2541,22 @@ Besides the dNBR (`index="dNBR"`, the default), `burn_severity` computes two oth
 [RBR](#rbr-relativized-burn-ratio), continuous, and the [RdNBR](#rdnbr-relative-dnbr-miller-and-thode-2007), the
 relative dNBR of Miller and Thode (2007), with its own classes and also with MODIS.
 
+### The NBR of Sentinel-2: B8A and B12
+
+The NBR of Sentinel-2 of the three indices (dNBR, RBR and RdNBR, and the variable `NBR`) is that of **B8A** (narrow
+near infrared, 865 nm, 20 m) and **B12** (shortwave infrared, 2190 nm, 20 m); in Landsat, NIR and SWIR2.
+
+- **Why B8A**: the NBR was defined with the broad near infrared of Landsat TM, its band 4 (Key and Benson, 2006). B8A
+  is narrow as the near infrared of Landsat OLI (band 5, 865 nm) and has the pixel of B12 (20 m), whereas B8 (842 nm)
+  is broad and of 10 m. With the same NIR in the three indices, the RBR (dNBR / (NBR before + 1.001),
+  [Parks et al., 2014](https://doi.org/10.3390/rs6031827)) is coherent with the dNBR it divides.
+- **Values of earlier versions**: until MonitorEO v0.3.127 the NBR, the dNBR and the RdNBR of Sentinel-2 used B8 (the
+  RBR already used B8A). **Their values changed and are not comparable** with those of earlier versions: recompute a
+  fire computed before with Sentinel-2 to compare it with a new one. Landsat and MODIS do not change.
+- **The classes do not change**: the thresholds of the USGS (Key and Benson, 2006) for the dNBR and of Miller and
+  Thode (2007) for the RdNBR are the same; they were calibrated with Landsat TM, and both NIR of Sentinel-2 are
+  approximations of it.
+
 ### RBR (Relativized Burn Ratio)
 
 As an alternative to the dNBR, `burn_severity` with `index="RBR"` (**Index** > **RBR** in the Earth Engine app and
@@ -2575,7 +2592,7 @@ before the fire, **with the severity classes of the article** (what it measures,
 
 RdNBR = dNBR / √|NBR before|, with |NBR before| of at least 0.001
 
-- **Sensors**: `Sentinel-2` (B8 and B12, 20 m, since 2017), `Landsat` (NIR and SWIR2, 30 m, since 1984) and `Modis`
+- **Sensors**: `Sentinel-2` (B8A and B12, 20 m, since 2017), `Landsat` (NIR and SWIR2, 30 m, since 1984) and `Modis`
   (bands 2 and 7 of the daily reflectance, 500 m): Terra (`MODIS/061/MOD09GA`, since 2000), the default, or Aqua with
   `collection="MODIS/061/MYD09GA"` (since July 2002). MODIS is only for the RdNBR (the dNBR and the RBR refuse it),
   and `collection` is only for the RdNBR of MODIS.
