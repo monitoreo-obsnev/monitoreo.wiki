@@ -1206,6 +1206,38 @@ sigue (su última imagen es como mucho 120 días anterior a la copia del índice
 predicción: hay datos hasta hoy, con el retraso de cada conjunto). Después descríbelo por su ID (sus bandas, unidades y
 cómo citarlo) y calcúlalo como arriba.
 
+### Imágenes de MonitorEO: profundidad hasta la roca
+
+Ningún catálogo de Earth Engine tiene una profundidad hasta la roca global (solo iSDAsoil, de África), así que
+MonitorEO guarda la de España en una imagen pública que cualquier cuenta puede leer: la profundidad absoluta hasta la roca de
+SoilGrids250m 2017 (BDTICM, en cm, píxel de 1/480 de grado, unos 250 m) de Shangguan et al. (2017,
+[10.1002/2016MS000686](https://doi.org/10.1002/2016MS000686)), ISRIC - World Soil Information. Es el GeoTIFF de ISRIC
+recortado a tres rectángulos (oeste, sur, este, norte, en grados): la península ibérica (-9,6, 35,9, 3,4, 43,9, que
+incluye Portugal, Andorra y una franja del sur de Francia), Baleares (1,1, 38,6, 4,4, 40,1) y Canarias (-18,2, 27,6,
+-13,3, 29,5); no Ceuta ni Melilla. Tiene los mismos valores y la misma rejilla, y no tiene datos entre los
+rectángulos. Se usa como cualquier imagen por su ID:
+
+| Argumento | Valor |
+|---|---|
+| `image` | `projects/ee-ugr-default-project/assets/monitoreo/depth_to_bedrock_soilgrids2017_es` |
+| `band` | `BDTICM` |
+| `unit` | `cm` (o `band_scale` 10 y `unit` `mm`) |
+
+por ejemplo, la profundidad de la capa que limita las raíces del modelo Annual Water Yield de InVEST. Su **licencia es
+la [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**: hay que reconocer su autoría en todo uso público de
+ella o de una obra hecha con ella, dejar clara su licencia, ofrecer con la ODbL toda versión adaptada que se use en
+público y, si se redistribuye tras restricciones (como una cuenta), también una versión sin ellas. Los resultados del
+paquete de Python, la línea de comandos, el servidor MCP, el asistente, el paquete de R y el complemento de QGIS la
+citan (con SoilGrids250m, Hengl et al. 2017, [10.1371/journal.pone.0169748](https://doi.org/10.1371/journal.pone.0169748))
+y dan ese crédito; en la app de Earth Engine, el asset (su enlace) los tiene en su descripción. El fichero original,
+sin cuenta de Earth Engine:
+[BDTICM_M_250m_ll.tif](https://files.isric.org/soilgrids/former/2017-03-10/data/BDTICM_M_250m_ll.tif) (8,5 GB, el
+mundo). **En otras zonas**, recórtelo a su zona con `python -m monitoreo.bedrock clip DIR --bbox O S E N` (GDAL lee
+solo las filas del rectángulo, sin descargar el fichero entero) y, con un proyecto de Earth Engine propio, súbalo como
+imagen de su proyecto con `python -m monitoreo.bedrock upload DIR/BDTICM_M_250m_ll_clip.tif --bbox O S E N --project
+SU_PROYECTO --bucket SU_BUCKET --asset projects/SU_PROYECTO/assets/...` (queda privada y sin propiedades: póngale la
+cita y la licencia de ISRIC, ODbL 1.0, antes de compartirla); o use el GeoTIFF recortado como fichero local. Sus mantenedores hacen la imagen de España con `clip DIR` y `upload` (ver el módulo).
+
 ## Catálogo de la comunidad de GEE
 
 El [catálogo de la comunidad de GEE](https://gee-community-catalog.org) (*GEE Community Catalog*) reúne conjuntos de
