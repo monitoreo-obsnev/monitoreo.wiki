@@ -329,7 +329,9 @@ Below it, **Between years** and **Right axis** make the **seasonal profile** ins
   **Remove pixels with**, **Only the pixels where** and **Land cover mask**) and drawn on a right y axis. With the SCF
   or the CF in **Variable**, whose filters are fixed (greyed out), it takes the filters checked before choosing them.
   With a variable here, **Between years** is a metric (**Median**, if it was **A line per year**), and going back to
-  **A line per year** leaves **Right axis** at **None**.
+  **A line per year** leaves **Right axis** at **None**. A variable with several collections has one item for each,
+  with its collection, first the one it has without a collection: e.g. `NDWI (Modis, MODIS/061/MOD09A1)` (Terra) and
+  `NDWI (Modis, MODIS/061/MYD09A1)` (Aqua), which can go on the right axis of the NDWI of Terra.
   The variables that cannot be computed with the metric of the images are greyed out: SCD only with **Days (snow
   cover)**, SMOD only with **Melt-out day (snow)**, the SCF and the CF only with the mean, no other one with those two,
   and not the variable of **Variable** itself. With the annual step (SMOD has only that one), **Line per year** is

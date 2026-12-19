@@ -200,7 +200,7 @@ monitoreo series NDSI --sensor Modis --region '{"wdpa_id": 389011}' --start 2019
 
 With `--doy` and `--interannual` (the metric between the years of each step of the year: `mean`, `median`, `min`,
 `max`, `std`, `cv` or `pN`) or `--other-variable` (a second variable of the catalog, on the right axis; its sensor,
-`--other-sensor`, by default that of `--sensor`; its metric, `--other-metric`, by default its only one, or that of the left axis), the **seasonal profile** instead, a line per variable (see
+`--other-sensor`, by default that of `--sensor`; its collection, `--other-collection`, when several have it; its metric, `--other-metric`, by default its only one, or that of the left axis), the **seasonal profile** instead, a line per variable (see
 [Concepts](Concepts#seasonal-profile-of-one-or-two-variables)). `--ylim` and `--other-ylim` give the minimum and the
 maximum of the left and right axes when you want them; by default, each axis goes from the minimum to the maximum of
 the values of its variable. The median of the years of the monthly NDSI of MODIS (from 0 to 100) and of its NDVI, from

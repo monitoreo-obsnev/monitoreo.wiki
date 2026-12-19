@@ -337,7 +337,9 @@ línea por variable (ver [Conceptos](Conceptos#perfil-estacional-de-una-o-dos-va
   **Remove pixels with**, **Only the pixels where** y **Land cover mask**) y dibujada en un eje y a la derecha. Con la
   SCF o la CF en **Variable**, cuyos filtros son fijos (en gris), toma los filtros marcados antes de elegirlas. Con una
   variable aquí, **Between years** es una métrica (**Median**, si era **A line per year**), y volver a **A line per
-  year** deja **Right axis** en **None**.
+  year** deja **Right axis** en **None**. Una variable con varias colecciones tiene un elemento por cada una, con su
+  colección, primero la que tiene sin colección: p. ej. `NDWI (Modis, MODIS/061/MOD09A1)` (Terra) y
+  `NDWI (Modis, MODIS/061/MYD09A1)` (Aqua), que puede ir en el eje derecho del NDWI de Terra.
   Las variables que no se pueden calcular con la métrica de las imágenes salen en gris: SCD solo con **Days (snow
   cover)**, SMOD solo con **Melt-out day (snow)**, la SCF y la CF solo con la media, ninguna otra con esas dos, y no la
   propia variable de **Variable**. Con el paso anual (SMOD solo tiene ese), **Line per year** sale en gris, y también

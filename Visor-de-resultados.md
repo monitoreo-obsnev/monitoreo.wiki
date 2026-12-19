@@ -32,6 +32,10 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
 - La zona (con su enlace a la WDPA), su superficie, las variables, los periodos, los análisis, la fecha, la autoría y
   la serie a la que pertenece y sus etiquetas (cada una lleva al catálogo con los informes de esa etiqueta).
 - El resultado.
+- Bajo el título de cada resultado, si los tiene, **sus avisos sobre los datos** («Avisos sobre los datos», con el
+  detalle en inglés, como lo dan las herramientas): días sin imágenes, sensores de Landsat sin armonizar, Landsat 7
+  después de 2003 con sus franjas sin datos, un filtro por píxel que quita lo que la variable mide o el mar abierto; y
+  bajo el resultado, una línea **Datos:** con las colecciones de Earth Engine de sus valores y su nivel de producto.
 - **Un mapa por cada GeoTIFF**, sobre «Mapa (OpenStreetMap)» u «Ortofoto PNOA (España)» (o «Sin mapa de fondo»): el que
   eligió quien lo publicó (`basemap`; si no, OpenStreetMap), y se puede cambiar en **Mapa de fondo**. Se abre con el
   mapa entero o, si el informe lo dice (`view`), en una parte de él (p. ej. donde se ven sus manchas pequeñas); el
@@ -349,7 +353,8 @@ idiomas, cuyos informes no tienen `lang`, están en inglés y siguen siendo vál
 
 `report.json` describe cada resultado: un mapa (su COG, su sistema de referencia, sus límites en grados, su resolución
 y, de cada capa, su nombre, su unidad, su leyenda y sus estadísticas) o un gráfico (su CSV, su tipo y su unidad), con
-la herramienta y los argumentos que lo produjeron y la llamada equivalente en Python. Son datos abiertos: cualquiera
+la herramienta y los argumentos que lo produjeron y la llamada equivalente en Python, y sus avisos (`warnings`) y los
+datos de sus valores (`data_source`), si el resultado los tiene. Son datos abiertos: cualquiera
 puede usar `catalog.json` y `report.json` para leer los resultados desde otro programa.
 
 ## Mantenimiento

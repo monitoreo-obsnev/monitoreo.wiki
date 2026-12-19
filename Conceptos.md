@@ -1559,8 +1559,9 @@ los datos, o uno mayor para cerca de un millón de píxeles, como antes.
 Cada colección de imágenes tiene sus fechas. El Sentinel-2 de MonitorEO es su reflectancia de superficie
 (`COPERNICUS/S2_SR_HARMONIZED`, nivel 2A, SR), que empieza el 28-3-2017, aunque la reflectancia en el techo de la
 atmósfera de Sentinel-2 en Earth Engine (`COPERNICUS/S2_HARMONIZED`, nivel 1C, TOA, sin corrección atmosférica)
-empieza en junio de 2015; y algunas colecciones terminaron (`MODIS/MOD09GA_006_NDWI`, el NDWI de MODIS, en febrero de
-2023). Todas las herramientas comprueban el periodo con ellas antes de calcular, con las fechas de la copia del índice
+empieza en junio de 2015; y algunas colecciones terminaron (`MODIS/MOD09GA_006_NDWI`, el NDWI diario de MODIS, en
+febrero de 2023: sin colección, el NDWI de MODIS es el de la reflectancia de 8 días de Terra, `MODIS/061/MOD09A1`, que
+sigue; el diario, solo dando su colección). Todas las herramientas comprueban el periodo con ellas antes de calcular, con las fechas de la copia del índice
 del [catálogo de datos de Earth Engine](https://developers.google.com/earth-engine/datasets) que guarda MonitorEO (se
 actualiza en cada versión):
 
@@ -1694,7 +1695,8 @@ el año nuevo (la nieve de octubre a mayo) empieza a la derecha del gráfico y t
 mismo nombre (un espacio protegido con varias figuras) quedan aparte: el segundo es `Sierra Nevada (2)`, como en el
 visor de resultados.
 
-**Dos variables, dos ejes y.** `other_variable` (y `other_sensor`, por defecto el sensor de la primera) añade una
+**Dos variables, dos ejes y.** `other_variable` (y `other_sensor`, por defecto el sensor de la primera, y
+`other_collection`, cuando varias colecciones la tienen: p. ej. `MODIS/061/MYD09A1`, el NDWI de MODIS de Aqua) añade una
 segunda variable del catálogo en el **eje derecho**: p. ej. el NDSI y el NDVI, para ver cuándo se va la nieve y
 reverdece la vegetación. Se calcula exactamente como la primera: la misma región, periodo, temporada, paso, métrica,
 estadístico, filtros por píxel (`quality`), condiciones del área de estudio (`where`) y regla del tamaño del píxel (cada
@@ -2000,7 +2002,13 @@ quality={'landsat7': True}                    # también Landsat 7 después de 2
   lugares nubosos, e imágenes del 2012-05-05 al 2013-03-18, entre la última de Landsat 5 y la primera de Landsat 8, un
   periodo que sin ella no tiene datos (las herramientas lo rechazan y lo dicen). En la línea de órdenes, `--landsat7`;
   en QGIS y en la app de Earth Engine, la casilla **Also Landsat 7 after 2003**. Las franjas bajan los píxeles válidos
-  de cada paso: úsala con la cobertura mínima.
+  de cada paso: úsala con la cobertura mínima. Con `{'landsat7': 'gap'}` (en la línea de órdenes, `--landsat7 gap`; en
+  QGIS y en la app de Earth Engine, también la casilla **Only in the gap between Landsat 5 and 8**), solo sus imágenes
+  del 2011-11-18 al 2013-03-17, cuando Landsat 5 ya había dejado sus adquisiciones regulares y Landsat 8 no había
+  empezado: las series de los demás años siguen con Landsat 5, 8 y 9 solos. Todo resultado con imágenes de Landsat 7
+  posteriores al 2003-05-31 avisa de sus franjas y de sus días, y cita a
+  [Roy et al. (2016)](https://doi.org/10.1016/j.rse.2015.12.024), que compararon la reflectancia y el NDVI de ETM+
+  (Landsat 7) y OLI (Landsat 8): no son iguales, así que armonízalas donde se pueda (activado por defecto).
 - **Cobertura mínima** de las series temporales, su comparación, la tabla de tendencias y la exportación de las series
   (`min_coverage`, una fracción, p. ej. 0,5): un paso (un mes, un año) cuyos píxeles válidos, tras los filtros, son
   menos que esa fracción de los píxeles de la región se queda sin valor, y las filas (y el CSV) dan la cobertura de

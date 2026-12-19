@@ -32,6 +32,10 @@ the PNOA orthophoto.
 - The area (with its link to the WDPA), its surface, the variables, the periods, the analyses, the date, the authorship
   the series it belongs to and its tags (each one leads to the catalog with the reports of that tag).
 - The result.
+- Under the title of each result, if it has any, **its warnings about the data** («Warnings about the data»): days
+  without images, Landsat sensors not harmonized, Landsat 7 after 2003 with its stripes without data, a pixel filter
+  that removes what the variable measures or the open sea; and under the result, a line **Data:** with the Earth
+  Engine collections of its values and their product level.
 - **One map per GeoTIFF**, over “Map (OpenStreetMap)” or “PNOA orthophoto (Spain)” (or “No base map”): the one chosen by
   whoever published it (`basemap`; otherwise OpenStreetMap), which can be changed in **Base map**. It opens with the
   whole map or, if the report says so (`view`), on a part of it (e.g. where its small patches are seen); the button
@@ -348,7 +352,8 @@ languages, whose reports have no `lang`, are in English and stay valid.
 
 `report.json` describes each result: a map (its COG, its reference system, its bounds in degrees, its resolution and,
 for each layer, its name, its unit, its legend and its statistics) or a chart (its CSV, its type and its unit), with the
-tool and the arguments that produced it and the equivalent Python call. They are open data: anyone can use
+tool and the arguments that produced it and the equivalent Python call, and its warnings (`warnings`) and the data of
+its values (`data_source`), if the result has them. They are open data: anyone can use
 `catalog.json` and `report.json` to read the results from another program.
 
 ## Maintenance

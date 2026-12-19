@@ -1540,7 +1540,9 @@ pixels, as before.
 Each collection of images has its dates. The Sentinel-2 of MonitorEO is its surface reflectance
 (`COPERNICUS/S2_SR_HARMONIZED`, Level-2A, SR), which starts on 28-3-2017, although the reflectance at the top of the
 atmosphere of Sentinel-2 in Earth Engine (`COPERNICUS/S2_HARMONIZED`, Level-1C, TOA, without atmospheric correction)
-starts in June 2015; and some collections ended (`MODIS/MOD09GA_006_NDWI`, the NDWI of MODIS, in February 2023). Every
+starts in June 2015; and some collections ended (`MODIS/MOD09GA_006_NDWI`, the daily NDWI of MODIS, in February 2023:
+without a collection, the NDWI of MODIS is that of the 8-day reflectance of Terra, `MODIS/061/MOD09A1`, which goes on;
+the daily one, only when its collection is given). Every
 tool checks the period against them before computing, with the dates of the copy of the index of the
 [Earth Engine data catalog](https://developers.google.com/earth-engine/datasets) that MonitorEO keeps (refreshed at
 each release):
@@ -1671,7 +1673,8 @@ the value of a few years says less of a typical year. A step without a value in 
 on the right of the chart and ends on its left. Polygons of the same name (a protected area with several
 designations) stay apart: the second one is `Sierra Nevada (2)`, as in the results viewer.
 
-**Two variables, two y axes.** `other_variable` (and `other_sensor`, by default the sensor of the first one) adds a
+**Two variables, two y axes.** `other_variable` (and `other_sensor`, by default the sensor of the first one, and
+`other_collection`, when several collections have it: e.g. `MODIS/061/MYD09A1`, the NDWI of MODIS of Aqua) adds a
 second variable of the catalog on the **right axis**: e.g. the NDSI and the NDVI, to see when the snow goes and the
 vegetation greens. It is computed exactly as the first one: the same region, period, season, step, metric, statistic,
 pixel filters (`quality`), conditions of the study area (`where`) and rule for the pixel size (each variable with its
@@ -1969,6 +1972,12 @@ quality={'landsat7': True}                    # Landsat 7 after 2003 too, with i
   2012-05-05 to 2013-03-18, between the last of Landsat 5 and the first of Landsat 8, a period that without it has no
   data (the tools refuse it and say so). In the command line, `--landsat7`; in QGIS and the Earth Engine app, the check
   box **Also Landsat 7 after 2003**. The stripes lower the valid pixels of each step: use it with the minimum coverage.
+  With `{'landsat7': 'gap'}` (command line `--landsat7 gap`; in QGIS and the Earth Engine app, also the check box
+  **Only in the gap between Landsat 5 and 8**), only its images of 2011-11-18 to 2013-03-17, when Landsat 5 had
+  stopped its regular acquisitions and Landsat 8 had not begun: the series of the other years keep Landsat 5, 8 and 9
+  alone. Every result with images of Landsat 7 after 2003-05-31 warns of their stripes and of their days, and cites
+  [Roy et al. (2016)](https://doi.org/10.1016/j.rse.2015.12.024), who compared the reflectance and the NDVI of ETM+
+  (Landsat 7) and OLI (Landsat 8): they are not the same, so harmonize them where it applies (on by default).
 - **Minimum coverage** of the time series, their comparison, the trend table and the export of the series
   (`min_coverage`, a fraction, e.g. 0.5): a step (a month, a year) whose valid pixels, after the pixel filters, are
   less than that fraction of the pixels of the region has no value, and the rows (and the CSV) get the coverage of each
