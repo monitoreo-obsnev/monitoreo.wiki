@@ -2366,47 +2366,37 @@ give one of them.
 - The FDR is that of the pixels of the region: the same pixel can be significant in a small region and not in a large
   one (or the other way round), as m and the share of pixels with a trend change.
 
-#### q and alpha: how strict is it?
+#### When to use the FDR: an example
 
-q is not a threshold of p. **alpha** is the share of the pixels **without** a real trend that come out significant;
-**q** is the share of false discoveries tolerated **among the pixels kept**, and the threshold of p, p\*, follows from
-all the p-values of the region. Roughly, **p\* ≈ q × the share of the pixels that end up significant**, and never more
-than q (it is q only if every pixel is significant). With q = 0.1:
+Example: the trend of the NDVI in Sierra Nevada 2001-2024 with MODIS at 250 m: about 27 000 pixels, a Mann-Kendall
+test in each one.
 
-| Pixels significant | p\* (about) |
+- **Without FDR** (alpha = 0.05): even if nothing changed, ~5 % of the pixels (~1350) would come out significant by
+  chance, grouped in patches by the spatial autocorrelation. An "X % of the sierra is greening" would be inflated.
+- **With FDR** q = 0.1 (Benjamini-Hochberg): of the pixels marked, at most 10 % on average are false positives.
+
+The threshold of p that results: **p\* = q · R / m** (R = pixels marked, m = total). With q = 0.1 and m = 27 000:
+
+| Pixels with a trend | p\* |
 | --- | --- |
-| 30 % of the region | 0.03 |
-| 9 % | 0.009 |
-| almost none with a real trend | 0.0001, or no pixel |
+| no signal | ≈ 0.1 / 27 000 ≈ 0.000004 (almost as Bonferroni) |
+| 10 % | ≈ 0.01 |
+| 50 % | ≈ 0.05 |
+| more than 50 % (widespread change) | > 0.05: more permissive than alpha = 0.05, and that is right |
 
-So q = 0.1 (2·alpha, as Wilks 2016 recommends) is stricter than p < 0.05 whenever less than half of the region has a
-significant trend, which is the usual case. The threshold adapts to the region: more permissive where there is much
-real change, stricter where there is little. A bigger q keeps more pixels (q = 0.2: a bigger p\*), a smaller one fewer.
+q is not a threshold of p: the FDR is demanding with little signal and relaxes with much. That is why Wilks (2016)
+recommends q = 2·alpha. MonitorEO shows p\* in the result.
 
-#### An example: when to use it
-
-An illustration (the numbers are not a result): the trend of the NDVI of Sentinel-2 from 2017 to 2025 in the Sierra
-Nevada National Park, about 860 km², is about 8.6 million pixels of 10 m, one test of Mann-Kendall each. If 90 % of
-them have no real change, p < 0.05 marks about 5 % of those as significant by chance: about 390 000 pixels (39 km²) of
-false trends, specks over the whole map, mixed with the real changes (a pine forest drying out, scrub moving uphill).
-With `fdr` = 0.1, only the pixels with p ≤ p\* are left, of which at most about 10 % are expected to be false: mostly
-coherent patches, changes that hold against millions of tests.
-
-```
-monitoreo trend-map NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' \
-  --start 2017-01-01 --end 2025-12-31 --fdr 0.1
-```
-
-In a region that large, `m` is the random points with a value, and the note is like *FDR q = 0.1 (Benjamini-Hochberg):
-p <= 0.0041, 1830 of 19640 pixels of 10 m (random points)*: 9 % of the points are significant, and the map shows every
-pixel with p ≤ 0.0041.
-
-- **Use it** when the map says "here it changed" and someone will act on it or write about it (a report of management,
-  a paper, where to sample in the field); in regions with tens of thousands of pixels or more; to compare regions or
-  periods with a criterion that does not depend on their number of pixels.
-- **It is not needed** to explore patterns (the map of the slope without a filter is enough); for the trend of a point
-  or of the mean of an area (one test: alpha = 0.05); or when no possible change should be missed (areas to check),
-  even with false ones: the FDR is stricter and leaves out weak trends.
+- **When to use it**: when the result is the map (where there is a trend, what area changes), when comparing the
+  shares of pixels with a trend between areas, and in maps of significance that are published.
+- **When it is not needed**: a single regional series (one test), a pixel or plot chosen beforehand, or exploring
+  without claiming significance.
+- **Caution**: the FDR does not correct the temporal autocorrelation of each series; with autocorrelated residuals use
+  Hamed-Rao or TFPW too ([above](#autocorrelated-yearly-values-hamed-rao-and-tfpw); Hamed and Rao 1998,
+  [doi:10.1016/S0022-1694(97)00125-X](https://doi.org/10.1016/S0022-1694(97)00125-X)).
+- **Interactive map**: in regions of more than 250 000 pixels p\* is estimated with 20 000 random points; if the
+  significant pixels are very few (< 0.5 %) the threshold is unstable: for conclusions, use the GeoTIFF of
+  `download_trend`, which applies BH to all the pixels.
 
 Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to
 multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological)*, 57(1), 289–300.

@@ -2407,47 +2407,38 @@ uno de los dos.
 - La tasa es la de los píxeles de la región: un mismo píxel puede ser significativo en una región pequeña y no en una
   grande (o al revés), porque cambian m y la fracción de píxeles con tendencia.
 
-#### q y alfa: ¿cuánto exige?
+#### Cuándo usar el FDR: un ejemplo
 
-q no es un umbral de p. **alfa** es la proporción de los píxeles **sin** tendencia real que salen significativos; **q**
-es la proporción de falsos descubrimientos que se tolera **entre los píxeles que quedan**, y el umbral de p, p\*, sale
-de todos los p de la región. Aproximadamente, **p\* ≈ q × la proporción de píxeles que acaban siendo significativos**,
-y nunca pasa de q (solo es q si todos los píxeles son significativos). Con q = 0,1:
+Ejemplo: tendencia del NDVI en Sierra Nevada 2001-2024 con MODIS a 250 m: unos 27 000 píxeles, un test de
+Mann-Kendall en cada uno.
 
-| Píxeles significativos | p\* (aprox.) |
+- **Sin FDR** (alfa = 0,05): aunque nada cambiara, ~5 % de los píxeles (~1350) saldrían significativos por azar,
+  agrupados en manchas por la autocorrelación espacial. Un «X % de la sierra reverdece» estaría inflado.
+- **Con FDR** q = 0,1 (Benjamini-Hochberg): de los píxeles marcados, como mucho un 10 % en promedio son falsos
+  positivos.
+
+Qué umbral de p resulta: **p\* = q · R / m** (R = píxeles marcados, m = total). Con q = 0,1 y m = 27 000:
+
+| Píxeles con tendencia | p\* |
 | --- | --- |
-| 30 % de la región | 0,03 |
-| 9 % | 0,009 |
-| casi ninguno con tendencia real | 0,0001, o ningún píxel |
+| sin señal | ≈ 0,1 / 27 000 ≈ 0,000004 (casi como Bonferroni) |
+| 10 % | ≈ 0,01 |
+| 50 % | ≈ 0,05 |
+| más del 50 % (cambio generalizado) | > 0,05: más permisivo que alfa = 0,05, y es correcto |
 
-Así, q = 0,1 (2·alfa, como recomienda Wilks 2016) es más estricto que p < 0,05 siempre que menos de la mitad de la
-región tenga tendencia significativa, que es lo normal. El umbral se adapta a la región: más permisivo donde hay mucho
-cambio real, más estricto donde hay poco. Una q mayor deja más píxeles (q = 0,2: un p\* mayor), una menor, menos.
+q no es un umbral de p: el FDR es exigente con poca señal y se relaja con mucha. Por eso Wilks (2016) recomienda
+q = 2·alfa. MonitorEO muestra p\* en el resultado.
 
-#### Un ejemplo: cuándo usarlo
-
-Una ilustración (los números no son un resultado): la tendencia del NDVI de Sentinel-2 de 2017 a 2025 en el Parque
-Nacional de Sierra Nevada, unos 860 km², son unos 8,6 millones de píxeles de 10 m, un test de Mann-Kendall en cada uno.
-Si el 90 % no tiene un cambio real, p < 0,05 marca por azar como significativo un 5 % de ellos: unos 390 000 píxeles
-(39 km²) de falsas tendencias, motas por todo el mapa, mezcladas con los cambios reales (un pinar que se seca, el
-matorral que sube). Con `fdr` = 0,1 solo quedan los píxeles con p ≤ p\*, de los que se espera que como mucho un 10 %
-sean falsos: sobre todo manchas coherentes, cambios que aguantan frente a millones de tests.
-
-```
-monitoreo trend-map NDVI --sensor Sentinel-2 --region '{"wdpa_id": 389011}' \
-  --start 2017-01-01 --end 2025-12-31 --fdr 0.1
-```
-
-En una región tan grande, `m` son los puntos aleatorios con valor, y la nota es como *FDR q = 0.1 (Benjamini-Hochberg):
-p <= 0.0041, 1830 of 19640 pixels of 10 m (random points)*: el 9 % de los puntos es significativo, y el mapa muestra
-todos los píxeles con p ≤ 0,0041.
-
-- **Úsalo** cuando el mapa dice «aquí ha cambiado» y alguien va a actuar o a escribir sobre ello (un informe de
-  gestión, un artículo, dónde muestrear en campo); en regiones de decenas de miles de píxeles o más; para comparar
-  regiones o periodos con un criterio que no depende de su número de píxeles.
-- **No hace falta** para explorar patrones (basta el mapa de la pendiente sin filtro); para la tendencia de un punto o
-  de la media de un área (un solo test: alfa = 0,05); o cuando no se quiere perder ningún cambio posible (zonas que
-  revisar), aunque haya falsos: el FDR es más estricto y deja fuera las tendencias débiles.
+- **Cuándo usarlo**: cuando el resultado es el mapa (dónde hay tendencia, qué superficie cambia), al comparar
+  proporciones de píxeles con tendencia entre zonas y en mapas de significancia que se publican.
+- **Cuándo no hace falta**: una sola serie regional (un único test), un píxel o parcela elegidos de antemano, o la
+  exploración sin afirmar significancia.
+- **Cautela**: el FDR no corrige la autocorrelación temporal de cada serie; con residuos autocorrelacionados usar
+  también Hamed-Rao o TFPW ([más arriba](#valores-anuales-autocorrelacionados-hamed-rao-y-tfpw); Hamed y Rao 1998,
+  [doi:10.1016/S0022-1694(97)00125-X](https://doi.org/10.1016/S0022-1694(97)00125-X)).
+- **Mapa interactivo**: en regiones de más de 250 000 píxeles p\* se estima con 20 000 puntos aleatorios; si los
+  píxeles significativos son muy pocos (< 0,5 %) el umbral es inestable: para conclusiones, usar el GeoTIFF de
+  `download_trend`, que aplica BH a todos los píxeles.
 
 Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to
 multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological)*, 57(1), 289–300.
