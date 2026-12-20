@@ -208,7 +208,9 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   is in **Time series** (see [Concepts](Concepts#recovery-after-a-disturbance)). The map of the recovery on each pixel
   is not in the app. Its parameters (`recovery_metrics`) keep the event, the step, the metric, the statistic, the
   reference years, the equilibrium and the ring; a control chosen as another region is not kept (it is a drawn region),
-  and **Apply parameters** lists `affected`, `control` and `pairs` as not applied.
+  and **Apply parameters** lists `affected`, `control` and `pairs` as not applied. A region of several parts is one
+  affected area in the app; its parameters note that the other tools need `affected` (the name of the affected part)
+  or a region of one part.
 - **About MonitorEO**: funding, **How to cite** and links.
 
 The results appear in a panel to the right of the map: the chart, the table and the buttons **Download CSV** and

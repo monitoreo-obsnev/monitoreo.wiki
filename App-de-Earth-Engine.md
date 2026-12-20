@@ -219,7 +219,9 @@ CSV). Con
   (ver [Conceptos](Conceptos#recuperación-tras-una-perturbación)). El mapa de la recuperación en cada píxel no está en
   la app. Sus parámetros (`recovery_metrics`) guardan el evento, el paso, la métrica, el estadístico, los años de
   referencia, el equilibrio y el anillo; un control elegido como otra región no se guarda (es una región dibujada), y
-  **Apply parameters** lista `affected`, `control` y `pairs` como no aplicados.
+  **Apply parameters** lista `affected`, `control` y `pairs` como no aplicados. Una región de varias partes es un área
+  afectada en la app; sus parámetros avisan de que las otras herramientas necesitan `affected` (el nombre de la parte
+  afectada) o una región de una parte.
 - **About MonitorEO**: financiación, cómo citar (**How to cite**) y enlaces.
 
 Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y los botones **Download CSV** y
