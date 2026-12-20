@@ -738,6 +738,25 @@ monitoreo parameters ndvi.parameters.json            # el análisis y sus parám
 monitoreo run ndvi.parameters.json --out ndvi_otra   # ndvi_otra.csv, ndvi_otra.png...
 ```
 
+## Tablas en JSON (`--json`)
+
+Las órdenes que escriben tablas (`list`, `classes`, `parks`, `units`, `seas`, `burnt`, `datasets`, `community`,
+`landcover`, `projects`, `series`, `count`, `trend`, `compare`, `stats`, `areas`, `transect`, `timelapse`, `anomalies`,
+`recovery`, `burn` y `run`) admiten `--json`: sus tablas salen por la salida estándar en JSON, `{"rows": [...]}` (y
+las demás tablas de la orden por su nombre: `episodes` de `anomalies`, `classes` y `stats` de `burn`, `maps` y
+`classes` de `landcover`), cada fila con las columnas de la tabla y los valores tal como se calculan (sin redondear;
+NaN como `null`), y el resto de lo que dice la orden (notas, ficheros escritos, avisos) va a la salida de errores. Para
+usarlas en un script o con `jq`:
+
+```bash
+monitoreo series NDVI --sensor Sentinel-2 --region '{"wdpa_id": 555513}' --start 2020-01-01 --end 2020-12-31 --json | jq '.rows[] | [.date, .value]'
+monitoreo anomalies NDVI --sensor Modis --region '{"wdpa_id": 555513}' --start 2010-01-01 --end 2024-12-31 --json > anomalias.json
+```
+
+Los errores de los argumentos (una región que no lo es, una fecha, una métrica, un estadístico de la región, una
+variable o un sensor que no está en el catálogo, un periodo de referencia de las anomalías demasiado corto...) paran la
+orden antes de conectar con Earth Engine, con su mensaje.
+
 ## Corrección topográfica (Landsat)
 
 En montaña, `--topographic-correction` corrige la reflectancia de las imágenes de Landsat del efecto del relieve antes

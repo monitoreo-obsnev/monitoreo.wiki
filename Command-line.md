@@ -736,6 +736,25 @@ monitoreo parameters ndvi.parameters.json            # the analysis and its para
 monitoreo run ndvi.parameters.json --out ndvi_again  # ndvi_again.csv, ndvi_again.png...
 ```
 
+## Tables as JSON (`--json`)
+
+The commands that print tables (`list`, `classes`, `parks`, `units`, `seas`, `burnt`, `datasets`, `community`,
+`landcover`, `projects`, `series`, `count`, `trend`, `compare`, `stats`, `areas`, `transect`, `timelapse`, `anomalies`,
+`recovery`, `burn` and `run`) take `--json`: their tables go to the standard output as JSON, `{"rows": [...]}` (and the
+other tables of the command by name: `episodes` of `anomalies`, `classes` and `stats` of `burn`, `maps` and `classes`
+of `landcover`), each row with the columns of the table and the values as computed (unrounded; NaN as `null`), and the
+rest of what the command says (notes, files written, warnings) goes to the standard error. To use them in a script or
+with `jq`:
+
+```bash
+monitoreo series NDVI --sensor Sentinel-2 --region '{"wdpa_id": 555513}' --start 2020-01-01 --end 2020-12-31 --json | jq '.rows[] | [.date, .value]'
+monitoreo anomalies NDVI --sensor Modis --region '{"wdpa_id": 555513}' --start 2010-01-01 --end 2024-12-31 --json > anomalies.json
+```
+
+The errors of the arguments (a region that is not one, a date, a metric, a statistic of the region, a variable or a
+sensor that is not in the catalog, a reference period of the anomalies that is too short...) stop the command before
+it connects to Earth Engine, with their message.
+
 ## Topographic correction (Landsat)
 
 In the mountains, `--topographic-correction` corrects the reflectance of the Landsat images for the relief before the
