@@ -2576,8 +2576,12 @@ estandarizada de cada píxel de un episodio es una [comparación de periodos](#c
 del año del episodio (del primer día de su primer paso al último día del último; en una serie anual, su temporada) en
 sus años, frente a esos mismos días en los años de referencia. `anomalies` da los argumentos de ese mapa para cada
 episodio (`episode_maps`: `start` y `end` de la referencia, `other_start`, `other_end`, `season`, `metric` y `z`), para
-`compare_map` o `download_comparison` con la misma región y variable; un episodio que cruza el año nuevo no lo tiene
-(sus días no son los de un año: el mapa de cada año). La línea de comandos escribe los del episodio más fuerte, el
+`compare_map` o `download_comparison` con la misma región, variable y filtros; un episodio que cruza el año nuevo no
+lo tiene (sus días no son los de un año: el mapa de cada año), ni una referencia de menos de 3 años (la z los
+necesita). En una serie anual con una temporada que cruza el año nuevo (p. ej., `11-01` a `03-31`), el mapa toma las
+temporadas enteras del episodio y de la referencia. El mapa de un episodio diario compara sus días con esos mismos días
+de los años de referencia, no con los 15 días de alrededor como su z: con nubes, muchos píxeles pueden quedar sin
+valor. La línea de comandos escribe los del episodio más fuerte, el
 complemento de QGIS añade al mapa el del episodio elegido en la ventana de las anomalías (**Map of**) y la app de Earth
 Engine tiene **Map of the episode** bajo la tabla de los episodios.
 

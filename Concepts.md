@@ -2530,8 +2530,11 @@ standardized anomaly on each pixel of an episode is a [comparison of periods](#c
 days of the year of the episode (from the first day of its first step to the last day of its last one; in an annual
 series, its season) in its years, against the same days in the reference years. `anomalies` gives the arguments of
 that map for each episode (`episode_maps`: `start` and `end` of the reference, `other_start`, `other_end`, `season`,
-`metric` and `z`), for `compare_map` or `download_comparison` with the same region and variable; an episode across
-the new year has none (its days are not those of one year: map each year). The command line prints those of the
+`metric` and `z`), for `compare_map` or `download_comparison` with the same region, variable and filters; an episode
+across the new year has none (its days are not those of one year: map each year), nor a reference of less than 3 years
+(z needs them). In an annual series with a season across the new year (e.g. `11-01` to `03-31`), the map takes the
+whole seasons of the episode and of the reference. The map of a daily episode compares its days with the same days of
+the reference years, not with the 15 days around them as its z does: with clouds, many pixels may have no value. The command line prints those of the
 strongest episode, the QGIS plugin adds the map of the episode chosen in the window of the anomalies (**Map of**), and
 the Earth Engine app has **Map of the episode** under the table of the episodes.
 
