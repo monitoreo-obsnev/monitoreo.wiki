@@ -2502,8 +2502,8 @@ A **reference period** (`start` to `end`) and **the other period** (`other_start
   mean of those of the years of the reference period (at least 3), divided by their standard deviation between years:
   z = −2 is two standard deviations below the usual of the reference years. The GeoTIFF has the bands `z`,
   `difference`, `reference`, `reference_std`, `other` and `p_value`.
-- **With FDR** (`fdr=0.05` with `z=True`; `--fdr 0.05` in the command line; the box **FDR** next to **z** in QGIS and
-  in the app): only the pixels whose difference is significant with the false discovery rate of Benjamini-Hochberg are
+- **With FDR** (`fdr=0.05` with `z=True`; `--fdr 0.05` in the command line; the box **Only the pixels significant at a false
+  discovery rate q =** next to that of z in QGIS and in the app): only the pixels whose difference is significant with the false discovery rate of Benjamini-Hochberg are
   kept (see [False discovery rate](#false-discovery-rate-of-the-trend-maps)). The `p_value` of each pixel is that of a t test of Student of the mean
   of the other period against that of the reference: t = difference / (standard deviation × √(1/k + 1/n)), with n − 1
   degrees of freedom (n: the years of the reference; k: those of the other period). With few reference years (e.g. 3,

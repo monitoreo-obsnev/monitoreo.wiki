@@ -2548,8 +2548,8 @@ Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `othe
   de las de los años del periodo de referencia (al menos 3), dividida por su desviación típica entre años: z = −2 es
   dos desviaciones típicas por debajo de lo habitual en los años de referencia. El GeoTIFF tiene las bandas `z`,
   `difference`, `reference`, `reference_std`, `other` y `p_value`.
-- **Con FDR** (`fdr=0.05` junto a `z=True`; `--fdr 0.05` en la línea de órdenes; la casilla **FDR** junto a **z** en
-  QGIS y en la app): solo se quedan los píxeles cuya diferencia es significativa con la tasa de falsos descubrimientos
+- **Con FDR** (`fdr=0.05` junto a `z=True`; `--fdr 0.05` en la línea de órdenes; la casilla **Only the pixels significant at a
+  false discovery rate q =** junto a la de z en QGIS y en la app): solo se quedan los píxeles cuya diferencia es significativa con la tasa de falsos descubrimientos
   de Benjamini-Hochberg (ver [Tasa de falsos descubrimientos](#tasa-de-falsos-descubrimientos-de-los-mapas-de-tendencia)). La `p_value` de cada píxel es la de una
   prueba t de Student de la media del otro periodo frente a la de la referencia: t = diferencia / (desviación típica ×
   √(1/k + 1/n)), con n − 1 grados de libertad (n: los años de la referencia; k: los del otro periodo). Con pocos años
