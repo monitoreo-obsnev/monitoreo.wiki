@@ -2371,7 +2371,9 @@ cambio en los días despejados puede parecer una tendencia. Un año necesita la 
 mapas de la tendencia en cada píxel (`trend_map`, `download_trend`, `monitoreo trend-map --deseasonalize`,
 `mo_trend_map()`) lo calculan igual en cada píxel: los meses de cada píxel, su climatología y sus anomalías, y un año
 donde el píxel tiene la mitad de los meses con valor; en el asistente, el mapa de los píxeles de una tendencia de un
-área, y la tendencia del píxel en el que se pincha, lo conservan (y el test de tendencia).
+área, y la tendencia del píxel en el que se pincha, lo conservan (y el test de tendencia). Con los días de nieve
+(`SCD`, métrica `days`), el valor de un año es entonces la media de los días de nieve de sus meses, no su suma: la
+pendiente está en días al mes por año.
 
 **El estadístico sobre la región** (`stat`): las series temporales, las tendencias de un área, las comparaciones, las
 anomalías y la recuperación reducen los píxeles de la región con la **media**, salvo que `stat` dé otro (`median`,

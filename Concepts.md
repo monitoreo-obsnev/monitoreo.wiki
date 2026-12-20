@@ -2332,7 +2332,8 @@ change in the clear days can look like a trend. A year needs half of the months 
 on each pixel (`trend_map`, `download_trend`, `monitoreo trend-map --deseasonalize`, `mo_trend_map()`) compute it in
 the same way on each pixel: the months of each pixel, its climatology and its anomalies, a year where the pixel has
 half of the months with values; in the assistant, the map of the pixels of a trend of an area, and the trend at a
-pixel clicked on it, keep it (and the trend test).
+pixel clicked on it, keep it (and the trend test). With the snow cover days (`SCD`, metric `days`), the value of a
+year is then the mean of the days of snow of its months, not their sum: the slope is in days a month per year.
 
 **The statistic over the region** (`stat`): the time series, the trends of an area, the comparisons, the anomalies and
 the recovery reduce the pixels of the region with the **mean** unless `stat` gives another (`median`, `p90`...); the
