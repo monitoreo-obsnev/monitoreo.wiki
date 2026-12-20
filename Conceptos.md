@@ -2764,7 +2764,8 @@ mediana de referencia menos el valor del año siguiente: positivo, una pérdida;
 pequeñas (un incendio, un canal de aludes). En el área quemada de Lanjarón (2005), el NDVI de Landsat de los veranos de
 1999 a 2025 a 60 m da un 62 % de los píxeles de vuelta en su referencia, en una mediana de 4,8 años. Las métricas de
 todos los píxeles se calculan a la vez con NumPy (juntos los que tienen el mismo primer y último año con valor): 200 × 200
-píxeles y 21 años tardan unos 0,1 s. El plugin de QGIS y la app de Earth Engine no lo tienen.
+píxeles y 21 años tardan unos 0,1 s, con los mismos valores que píxel a píxel, y 1000 × 1000 píxeles y 35 años
+unos 7 s y menos de 1 GB de memoria (100 000 píxeles a la vez). El plugin de QGIS y la app de Earth Engine no lo tienen.
 
 ### El anillo de control
 

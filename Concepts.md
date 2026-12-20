@@ -2725,7 +2725,8 @@ value of the year after: positive, a loss; with one value a year, both are the s
 another with a band per year. Every year is downloaded, so it is for small areas (a fire, an avalanche path). Over the
 burned area of Lanjarón (2005), the NDVI of Landsat of the summers of 1999 to 2025 at 60 m gives 62 % of the pixels
 back in their reference, in a median of 4.8 years. The metrics of all the pixels are computed at once with NumPy (those
-with the same first and last year with a value together): 200 × 200 pixels and 21 years take about 0.1 s. The QGIS
+with the same first and last year with a value together): 200 × 200 pixels and 21 years take about 0.1 s, the same values as one
+pixel at a time, and 1000 × 1000 pixels and 35 years some 7 s and less than 1 GB of memory (100 000 pixels at a time). The QGIS
 plugin and the Earth Engine app do not have it.
 
 ### The control ring

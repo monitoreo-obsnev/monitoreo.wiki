@@ -61,7 +61,7 @@ the PNOA orthophoto.
   for the changes of a land cover map, a chart of each region (a bar per broad land cover of the first year, split by
   its land cover in the other year, each in its colour; its tooltip gives the hectares and the % of the region, and a
   click on the legend keeps one land cover), in the language of the report, and the table of the pairs of classes
-  (reports published before, without the broad land covers in their CSV, show the Sankey diagram of the first region). The classes of a categorical layer have their own colours, and the table of the ecoregions, the
+  (the reports published before this version show the Sankey diagram of the first region). The classes of a categorical layer have their own colours, and the table of the ecoregions, the
   column **Biome** (the biome of each one).
 - **One chart per gradient** (the type of analysis Gradients): the median of each elevation band with its percentiles
   25 and 75 (`region_stats` with `zones`; without the median among the statistics chosen, the mean or else the first
@@ -269,7 +269,8 @@ and the downloads. If the file of one language is not the same as that of the ot
 draws each chart from its CSV, in Spanish), unless its result gives one with `png: path/of/the/chart.png`. Other
 images that the tools draw are shown as they are, with their texts in English: the animations (GIF and MP4 of
 `timelapse`), the figures of maps (`map_figure`, or `map_layer` with `figure`) and the Sankey diagram of the changes of
-a land cover of a CSV without its broad land covers (`area_by_class` with two years, of earlier versions). Publishing a report in Spanish with them prints a warning for each one;
+a land cover in a table without its broad land covers (`area_by_class` with two years drew it; the viewer now draws
+the chart of each region instead). Publishing a report in Spanish with them prints a warning for each one;
 to have them in Spanish, give your own file (`file:` of the figure or animation, `png:` of the diagram).
 
 
