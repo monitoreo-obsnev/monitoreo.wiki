@@ -2367,7 +2367,16 @@ estadísticas zonales por grupo y los transectos de geemap (Wu, 2020):
 año es la media de los valores mensuales de la climatología más la anomalía media de sus meses (cada mes frente a su
 propia media de los años), de modo que cada mes pesa lo mismo y un mes que falta no mueve el año. Sin ello, el valor
 anual es la media de las imágenes del año: con la LST de una montaña, sobre todo los días despejados de verano, y un
-cambio en los días despejados puede parecer una tendencia. Un año necesita la mitad de los meses con valor.
+cambio en los días despejados puede parecer una tendencia. Un año necesita la mitad de los meses con valor. Los
+mapas de la tendencia en cada píxel (`trend_map`, `download_trend`, `monitoreo trend-map --deseasonalize`,
+`mo_trend_map()`) lo calculan igual en cada píxel: los meses de cada píxel, su climatología y sus anomalías, y un año
+donde el píxel tiene la mitad de los meses con valor; en el asistente, el mapa de los píxeles de una tendencia de un
+área, y la tendencia del píxel en el que se pincha, lo conservan (y el test de tendencia).
+
+**El estadístico sobre la región** (`stat`): las series temporales, las tendencias de un área, las comparaciones, las
+anomalías y la recuperación reducen los píxeles de la región con la **media**, salvo que `stat` dé otro (`median`,
+`p90`...); la tarjeta del asistente y los informes lo dicen («mean of the pixels (the default)»). La mediana se mueve menos con unos
+pocos píxeles extremos (agua, nubes que quedan): en un área de montaña, su NDVI puede diferir en algunas centésimas.
 
 **MODIS en su propia rejilla**: a la resolución de los datos, las estadísticas de una variable de MODIS (series,
 tendencias, anomalías, `region_stats`) se calculan en la rejilla sinusoidal de sus productos (píxeles de 231,7, 463,3

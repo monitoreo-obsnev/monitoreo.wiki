@@ -2328,7 +2328,16 @@ as the zonal statistics by group and the transects of geemap (Wu, 2020):
 the mean of the monthly values of the climatology plus the mean anomaly of its months (each month against its own mean
 over the years), so every month weighs the same and a missing month does not move the year. Without it, the annual
 value is the mean of the images of the year: with the LST of a mountain, mostly the clear days of summer, so that a
-change in the clear days can look like a trend. A year needs half of the months with values.
+change in the clear days can look like a trend. A year needs half of the months with values. The maps of the trend
+on each pixel (`trend_map`, `download_trend`, `monitoreo trend-map --deseasonalize`, `mo_trend_map()`) compute it in
+the same way on each pixel: the months of each pixel, its climatology and its anomalies, a year where the pixel has
+half of the months with values; in the assistant, the map of the pixels of a trend of an area, and the trend at a
+pixel clicked on it, keep it (and the trend test).
+
+**The statistic over the region** (`stat`): the time series, the trends of an area, the comparisons, the anomalies and
+the recovery reduce the pixels of the region with the **mean** unless `stat` gives another (`median`, `p90`...); the
+card of the assistant and the reports say it («mean of the pixels (the default)»). The median is less moved by a few extreme pixels
+(water, clouds left): in a mountain area, their NDVI can differ by some hundredths.
 
 **MODIS on its own grid**: at the resolution of the data, the statistics of a variable of MODIS (time series, trends,
 anomalies, `region_stats`) are computed on the sinusoidal grid of its products (pixels of 231.7, 463.3 or 926.6 m),
