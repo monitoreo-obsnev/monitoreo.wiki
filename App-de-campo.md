@@ -94,7 +94,9 @@ En **Ajustes → Cuenta de Earth Engine**:
   momento.
 - **Análisis** de un punto:
   - **Ficha rápida**: NDVI, EVI, NDWI y NDSI de Sentinel-2 de los últimos 60 días, LST de Landsat de 90 días,
-    precipitación de ERA5-Land del último año, elevación y pendiente.
+    precipitación de ERA5-Land del último año, elevación y pendiente. Quita el agua de la lista **Agua que se quita**
+    (la marcada en cada imagen, el agua permanente del JRC o ninguna), como los demás análisis; con otra que la de
+    cada imagen, es una ficha aparte, que lo dice.
   - **Valor del periodo**, **serie temporal** (mensual, 16 días o anual) y **tendencia anual** (Mann-Kendall, Hamed-Rao
     o TFPW, con la pendiente de Sen y la temporada opcional), como en las demás herramientas (ver
     [Conceptos](Conceptos)).

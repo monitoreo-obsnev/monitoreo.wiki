@@ -345,7 +345,8 @@ There are two indices with this name, and MonitorEO uses one or the other depend
   `false` for every pixel. The 8-day reflectance already keeps the observation of each pixel with the lowest view
   angle, among other criteria. In the command line, `--view-zenith 30` (or `off`); in QGIS and the Earth Engine app, the
   check box **Only the pixels seen at a view zenith angle of at most (degrees)** with its degrees, for these four
-  variables only.
+  variables only. The same filter (40° by default, other degrees or `false`) applies too to the RdNBR of MODIS (to the
+  NBR before and after the fire) and to the cloud frequency (CF) of MODIS, which use those same daily images.
 - **When to use them**: for changes of a few days (a flood, irrigation, the first days after a storm) or for more
   images in cloudy places; for series of months or years, the 8-day ones have fewer gaps and less noise.
 
@@ -2500,7 +2501,13 @@ A **reference period** (`start` to `end`) and **the other period** (`other_start
   anomalies (z)** of the app): the metric of each year of the other period (in its season), their mean, minus the
   mean of those of the years of the reference period (at least 3), divided by their standard deviation between years:
   z = −2 is two standard deviations below the usual of the reference years. The GeoTIFF has the bands `z`,
-  `difference`, `reference`, `reference_std` and `other`.
+  `difference`, `reference`, `reference_std`, `other` and `p_value`.
+- **With FDR** (`fdr=0.05` with `z=True`; `--fdr 0.05` in the command line; the box **FDR** next to **z** in QGIS and
+  in the app): only the pixels whose difference is significant with the false discovery rate of Benjamini-Hochberg are
+  kept (see [False discovery rate](#false-discovery-rate-of-the-trend-maps)). The `p_value` of each pixel is that of a t test of Student of the mean
+  of the other period against that of the reference: t = difference / (standard deviation × √(1/k + 1/n)), with n − 1
+  degrees of freedom (n: the years of the reference; k: those of the other period). With few reference years (e.g. 3,
+  2 degrees of freedom), only very large differences are significant.
 
 ## Standardized anomalies
 

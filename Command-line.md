@@ -468,7 +468,9 @@ The same on each pixel, as GeoTIFFs: `trend-map` (bands slope, tau, z, p_value, 
 `--step monthly` for July, `--alpha 0.05` to keep only the significant pixels, or `--fdr 0.1` for those significant at
 a false discovery rate of 0.1 over the pixels of the region: see
 [Concepts](Concepts#false-discovery-rate-of-the-trend-maps)) and `compare-map` (bands difference,
-reference and other; with `--z`, the standardized anomaly of the other period against the years of the reference):
+reference and other; with `--z`, the standardized anomaly of the other period against the years of the reference,
+and with `--z --fdr 0.05` only the pixels whose difference is significant at that false discovery rate, from the band
+p_value of a t test of Student: see [Concepts](Concepts#comparison-of-two-periods)):
 
 ```bash
 monitoreo trend-map NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
@@ -815,7 +817,8 @@ The NDWI and the LSWI of MODIS are those of the 8-day reflectance (`MOD09A1`); w
 (Terra) or `MODIS/061/MYD09GA` (Aqua), those of the daily reflectance, with the filters of its band `state_1km` and
 only the pixels seen at a view zenith angle of 40° or less (see
 [Daily NDWI and LSWI of MODIS](Concepts#daily-ndwi-and-lswi-of-modis)). `--view-zenith 30` keeps those seen at 30° or
-less; `--view-zenith off`, every pixel of the swath. The daily NDWI of Terra in the marshes of Doñana in the autumn of
+less; `--view-zenith off`, every pixel of the swath. The RdNBR of MODIS (`burn`) and the cloud frequency `CF` of MODIS,
+which use the same daily images, take it too (40° by default). The daily NDWI of Terra in the marshes of Doñana in the autumn of
 2023, without the water filter, which would remove the flooded pixels:
 
 ```bash

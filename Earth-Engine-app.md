@@ -402,7 +402,9 @@ JSON that every tool of MonitorEO reads ([Concepts](Concepts#parameters-of-an-an
 - The comparison of periods in standardized anomalies goes in the JSON as `z: true` (the box **In standardized
   anomalies (z)**), with `temporal` `period` and no `interannual`: z takes each period by years and their mean
   ([Concepts](Concepts#standardized-anomalies)), so **Apply parameters** lists a `temporal` or an `interannual` given
-  with it as not applied.
+  with it as not applied. With the box **Only the pixels significant at a false discovery rate q =** (under **In
+  standardized anomalies (z)**, with its q), `fdr` goes too: the map keeps only the pixels whose difference is
+  significant ([Concepts](Concepts#comparison-of-two-periods)), and its name says so.
 
 ## Limits
 

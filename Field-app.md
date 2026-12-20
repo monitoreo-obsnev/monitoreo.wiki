@@ -96,7 +96,9 @@ In **Settings → Earth Engine account**:
   coverage it is computed at once.
 - **Analysis** of a point:
   - **Quick sheet**: NDVI, EVI, NDWI and NDSI of Sentinel-2 of the last 60 days, LST of Landsat of 90 days,
-    precipitation of ERA5-Land of the last year, elevation and slope.
+    precipitation of ERA5-Land of the last year, elevation and slope. It removes the water of the list **Water
+    removed** (that flagged in each image, the permanent water of the JRC or none), as the other analyses; with other
+    than that of each image, it is a card of its own, which says it.
   - **Value of the period**, **time series** (monthly, 16 days or yearly) and **yearly trend** (Mann-Kendall, Hamed-Rao
     or TFPW, with the slope of Sen and the optional season), as in the other tools (see [Concepts](Concepts)).
   - **Layer on the map**: the variable in a circle of 3 km, kept as an image. It can be seen without coverage too, and

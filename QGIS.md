@@ -425,6 +425,9 @@ referencia `2005-01-01` – `2009-12-31` y otro periodo `2020-01-01` – `2024-1
 - **Add the layer to the map** añade la diferencia (otro − referencia) de la métrica del mapa, con las bandas
   `difference`, `reference` y `other`; con **Standardized** marcada (grupo **Map**), la diferencia en anomalías
   estandarizadas (z) de los valores anuales (`z` en los parámetros; ver [Conceptos](Conceptos#anomalías-estandarizadas)).
+  Con **only the pixels significant at a false discovery rate q =** (junto a **Standardized**, con su q, p. ej. 0,1),
+  solo los píxeles cuya diferencia es significativa (`fdr` en los parámetros; ver
+  [Conceptos](Conceptos#comparación-de-dos-periodos)).
 
 ### 8. Exportar a Google Drive
 

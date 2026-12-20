@@ -416,7 +416,9 @@ reference `2005-01-01` – `2009-12-31` and the other period `2020-01-01` – `2
 - **Add the layer to the map** adds the difference (other − reference) of the metric of the map, with the bands
   `difference`, `reference` and `other`; with **Standardized** checked (group **Map**), the difference in standardized
   anomalies (z) of the yearly values instead (`z` in the parameters; see
-  [Concepts](Concepts#standardized-anomalies)).
+  [Concepts](Concepts#standardized-anomalies)). With **only the pixels significant at a false discovery rate q =**
+  (next to **Standardized**, with its q, e.g. 0.1), only the pixels whose difference is significant (`fdr` in the
+  parameters; see [Concepts](Concepts#comparison-of-two-periods)).
 
 ### 8. Export to Google Drive
 

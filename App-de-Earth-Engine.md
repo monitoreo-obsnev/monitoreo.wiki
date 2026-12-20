@@ -418,7 +418,9 @@ leen todas las herramientas de MonitorEO ([Conceptos](Conceptos#parámetros-de-u
 - La comparación de periodos en anomalías estandarizadas va en el JSON como `z: true` (la casilla **In standardized
   anomalies (z)**), con `temporal` `period` y sin `interannual`: z toma cada periodo por años y su media
   ([Conceptos](Conceptos#anomalías-estandarizadas)), así que **Apply parameters** lista como no aplicados un
-  `temporal` o un `interannual` dados con ella.
+  `temporal` o un `interannual` dados con ella. Con la casilla **Only the pixels significant at a false discovery rate
+  q =** (bajo **In standardized anomalies (z)**, con su q) va también `fdr`: el mapa se queda solo con los píxeles cuya
+  diferencia es significativa ([Conceptos](Conceptos#comparación-de-dos-periodos)), y su nombre lo dice.
 
 ## Límites
 

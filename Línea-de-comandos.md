@@ -469,7 +469,9 @@ Lo mismo en cada píxel, como GeoTIFF: `trend-map` (bandas slope, tau, z, p_valu
 significativos a una tasa de falsos descubrimientos de 0,1 sobre los píxeles de la región: ver
 [Conceptos](Conceptos#tasa-de-falsos-descubrimientos-de-los-mapas-de-tendencia)) y `compare-map` (bandas
 difference, reference y other; con `--z`, la anomalía estandarizada del otro periodo frente a los años de la
-referencia):
+referencia, y con `--z --fdr 0.05` solo los píxeles cuya diferencia es significativa a esa tasa de falsos
+descubrimientos, a partir de la banda p_value de una prueba t de Student: ver
+[Conceptos](Conceptos#comparación-de-dos-periodos)):
 
 ```bash
 monitoreo trend-map NDVI --sensor Modis --region '{"wdpa_id": 389011}' --start 2001-01-01 --end 2024-12-31 \
@@ -817,7 +819,8 @@ El NDWI y el LSWI de MODIS son los de la reflectancia de 8 días (`MOD09A1`); co
 (Terra) o `MODIS/061/MYD09GA` (Aqua), los de la reflectancia diaria, con los filtros de su banda `state_1km` y solo los
 píxeles vistos con un ángulo cenital de visión de 40° o menos (ver
 [NDWI y LSWI diarios de MODIS](Conceptos#ndwi-y-lswi-diarios-de-modis)). `--view-zenith 30` se queda con los vistos a
-30° o menos; `--view-zenith off`, con todos los píxeles de la franja. El NDWI diario de Terra en las marismas de Doñana
+30° o menos; `--view-zenith off`, con todos los píxeles de la franja. El RdNBR de MODIS (`burn`) y la frecuencia de
+nubes `CF` de MODIS, que usan las mismas imágenes diarias, también lo aplican (40° por defecto). El NDWI diario de Terra en las marismas de Doñana
 en el otoño de 2023, sin el filtro de agua, que quitaría los píxeles inundados:
 
 ```bash

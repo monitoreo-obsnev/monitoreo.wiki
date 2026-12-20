@@ -349,7 +349,9 @@ Hay dos índices con este nombre, y MonitorEO usa uno u otro según el sensor:
   (`{'view_zenith': 30}`) o `false` para todos los píxeles. La reflectancia de 8 días ya se queda, entre otros
   criterios, con la observación de cada píxel de menor ángulo de visión. En la línea de órdenes, `--view-zenith 30` (u
   `off`); en QGIS y en la app de Earth Engine, la casilla **Only the pixels seen at a view zenith angle of at most
-  (degrees)** con sus grados, solo para estas cuatro variables.
+  (degrees)** con sus grados, solo para estas cuatro variables. El mismo filtro (40° por defecto, otros grados o
+  `false`) se aplica también al RdNBR de MODIS (al NBR de antes y de después del incendio) y a la frecuencia de nubes
+  (CF) de MODIS, que usan esas mismas imágenes diarias.
 - **Cuándo usarlos**: para cambios de pocos días (una inundación, un riego, los primeros días tras una tormenta) o para
   tener más imágenes en lugares nubosos; para series de meses o años, los de 8 días tienen menos huecos y menos ruido.
 
@@ -2545,7 +2547,13 @@ Un **periodo de referencia** (`start` a `end`) y **otro** (`other_start` a `othe
   estandarizadas (z)** de la app): la métrica de cada año del otro periodo (en su temporada), su media, menos la media
   de las de los años del periodo de referencia (al menos 3), dividida por su desviación típica entre años: z = −2 es
   dos desviaciones típicas por debajo de lo habitual en los años de referencia. El GeoTIFF tiene las bandas `z`,
-  `difference`, `reference`, `reference_std` y `other`.
+  `difference`, `reference`, `reference_std`, `other` y `p_value`.
+- **Con FDR** (`fdr=0.05` junto a `z=True`; `--fdr 0.05` en la línea de órdenes; la casilla **FDR** junto a **z** en
+  QGIS y en la app): solo se quedan los píxeles cuya diferencia es significativa con la tasa de falsos descubrimientos
+  de Benjamini-Hochberg (ver [Tasa de falsos descubrimientos](#tasa-de-falsos-descubrimientos-de-los-mapas-de-tendencia)). La `p_value` de cada píxel es la de una
+  prueba t de Student de la media del otro periodo frente a la de la referencia: t = diferencia / (desviación típica ×
+  √(1/k + 1/n)), con n − 1 grados de libertad (n: los años de la referencia; k: los del otro periodo). Con pocos años
+  de referencia (p. ej., 3, 2 grados de libertad), solo diferencias muy grandes resultan significativas.
 
 ## Anomalías estandarizadas
 
