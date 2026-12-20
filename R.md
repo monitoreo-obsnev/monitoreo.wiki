@@ -205,7 +205,7 @@ gráficos base):
 x <- mo_anomalies(mo_wdpa(555700945), "NDVI", "Modis", "2001-01-01", "2024-12-31", step = "annual")
 mo_plot(x)                                       # la z de cada año
 cs <- mo_area_by_class(mo_wdpa(389011), landcover = "CORINE", year = 2018)
-attr(cs, "classes")                              # la paleta de las cubiertas generales
+attr(cs, "classes")                              # cada clase con el color de su cubierta general
 mo_plot(cs) + ggplot2::labs(subtitle = "CORINE 2018")
 ```
 

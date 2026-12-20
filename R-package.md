@@ -203,7 +203,7 @@ A part of a result keeps these attributes (its title, unit, references, credits,
 x <- mo_anomalies(mo_wdpa(555700945), "NDVI", "Modis", "2001-01-01", "2024-12-31", step = "annual")
 mo_plot(x)                                       # the z of each year
 lc <- mo_area_by_class(mo_wdpa(389011), landcover = "CORINE", year = 2018)
-attr(lc, "classes")                              # the palette of the broad land covers
+attr(lc, "classes")                              # each class with the colour of its broad land cover
 mo_plot(lc) + ggplot2::labs(subtitle = "CORINE 2018")
 ```
 
