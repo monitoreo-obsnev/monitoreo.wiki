@@ -132,7 +132,11 @@ CSV). Con
   las zonas, sin cortes (*%s by classes of %s*: los percentiles 25, 50 y 75 y la media del mapa en cada clase con
   píxeles en la región, en una tabla, y su CSV). Una capa categórica como variable no tiene percentiles por franjas (su
   estadística es la clase mayoritaria, en el paquete de Python `region_stats`) ni perfil. Ver
-  [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
+  [Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles). **Statistics of the region** (estadísticas de la
+  región), junto a **Statistics of each band**, da las estadísticas del mapa en toda la región, sin franjas: la media,
+  la desviación típica, el coeficiente de variación (%), el mínimo, los percentiles 5, 50 y 95, el máximo y los píxeles
+  con valor de cada región (como `region_stats` sin `zones` en el paquete), en una tabla y su CSV; no para una variable
+  categórica.
 
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** o **16 days**), **Metric of each frame** y **Make the
   animation**: reproduce los fotogramas en el panel de resultados, con **Same colours in every frame** (los mismos
@@ -177,6 +181,18 @@ CSV). Con
   por defecto): Earth Engine calcula primero el umbral p\* de Benjamini-Hochberg con los p-valores de la región, y el
   nombre de la capa lo da con los píxeles que quedan (ver
   [Conceptos](Conceptos#tasa-de-falsos-descubrimientos-de-los-mapas-de-tendencia)); los parámetros lo guardan como `fdr`.
+  Con el paso **The year**, **Each year from its months (annual step)** (cada año a partir de sus meses) calcula cada
+  año con sus anomalías mensuales, todos los meses con el mismo peso (la media de las climatologías de los meses más la
+  anomalía media de los meses de ese año; un año necesita la mitad de los meses con valor), en la tabla y en cada píxel
+  del mapa, para que un año con huecos en invierno o en verano no quede sesgado (`deseasonalize` en los parámetros; ver
+  [Conceptos](Conceptos#tendencias-estacionales-mann-kendall-y-sen)).
+- **Standardized anomalies (z)** (anomalías estandarizadas): con el **Step**, la **Metric of each step** y el
+  **Statistic of the region** de **Time series**, un **Reference period** (periodo de referencia) dentro del periodo (al
+  menos 3 años; vacío: todo el periodo) y un **Threshold |z|** (umbral, 1,5 por defecto), **Compute the anomalies** da
+  un gráfico de barras de la z de cada paso (su valor menos la media de la misma parte del año en la referencia,
+  dividido por su desviación típica) con líneas en ± el umbral, un resumen de cada región, la tabla de los episodios
+  (pasos seguidos más allá del umbral con el mismo signo: su inicio, fin, pasos, pico, intensidad y z media) y el CSV de
+  las anomalías y de los episodios (`anomalies` en los parámetros; ver [Conceptos](Conceptos#anomalías-estandarizadas)).
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** y periodos **Before the fire** y **After the fire**; con **Compute the severity** da el mapa de las clases del USGS
   y la superficie de cada una con el dNBR, el mapa continuo del RBR y sus estadísticas (ver
   [Conceptos](Conceptos#rbr-relativized-burn-ratio)) o, con **RdNBR (Miller & Thode 2007 classes)**, el mapa de las
@@ -201,7 +217,9 @@ CSV). Con
   the region** (anillo de control alrededor de la región, con **Gap (m)** y **Width (m)**), uno u otro; con él, también
   la serie del control y la diferencia afectada − control (BACI). La misma casilla del anillo está en **Time series**
   (ver [Conceptos](Conceptos#recuperación-tras-una-perturbación)). El mapa de la recuperación en cada píxel no está en
-  la app.
+  la app. Sus parámetros (`recovery_metrics`) guardan el evento, el paso, la métrica, el estadístico, los años de
+  referencia, el equilibrio y el anillo; un control elegido como otra región no se guarda (es una región dibujada), y
+  **Apply parameters** lista `affected`, `control` y `pairs` como no aplicados.
 - **About MonitorEO**: financiación, cómo citar (**How to cite**) y enlaces.
 
 Los resultados salen en un panel a la derecha del mapa: la gráfica, la tabla y los botones **Download CSV** y

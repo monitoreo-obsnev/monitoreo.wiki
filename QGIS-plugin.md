@@ -362,6 +362,11 @@ variable takes the pixel filters you chose, without that of what it measures: wi
 the NDSI keeps its snow and the NDVI is computed without it, on either axis (as `quality={'snow': 'auto'}` in Python, R
 or the assistant).
 
+**Control ring** (in the row of **Line per year**), with its **gap** and **width** in metres (150 and 1500 by default),
+also computes the series of a ring around the region, outside it, as a control with the same filters (a second line;
+`ring` in the parameters; not with **Compare with** or **Line per year**). See
+[Concepts](Concepts#the-control-ring).
+
 ### 6. Trends
 
 Has the vegetation of the park changed in the last 20 years, and in which months? For long series MODIS is advisable
@@ -395,6 +400,10 @@ the colours of its first map, to compare the months with each other (**Same colo
 trends**, checked by default) or, with it unchecked, with its own colours (those of **Colour range** of the group
 **Trends**).
 
+With **Parts of the year** `The year`, **Deseasonalize** computes each year from its monthly anomalies, every month
+weighing the same, in the table and on each pixel of the map, so that a year with gaps in winter or summer is not
+biased (`deseasonalize` in the parameters).
+
 How they are computed and how to read them: [Concepts](Concepts#seasonal-trends-mann-kendall-and-sen).
 
 ### 7. Compare two periods
@@ -405,7 +414,9 @@ reference `2005-01-01` – `2009-12-31` and the other period `2020-01-01` – `2
 - **Compute the time series** compares the two periods: the mean of each month (or 16 days, or year, according to the
   **Step**) in each period, the reference in blue and the other in red, with the table of values and differences.
 - **Add the layer to the map** adds the difference (other − reference) of the metric of the map, with the bands
-  `difference`, `reference` and `other`.
+  `difference`, `reference` and `other`; with **Standardized** checked (group **Map**), the difference in standardized
+  anomalies (z) of the yearly values instead (`z` in the parameters; see
+  [Concepts](Concepts#standardized-anomalies)).
 
 ### 8. Export to Google Drive
 
@@ -491,7 +502,10 @@ fixed layers of **Bands of** are the elevation, the slope, the TWI (`TWI · MERI
 slopes, middle zones and wet valley bottoms) and the variables of WorldClim, and also the categorical layers
 `ECOREGION · RESOLVE` and `BIOME · RESOLVE`: with them the breaks are greyed out and each of their classes in the region
 is a zone (the variable in each ecoregion or biome). A categorical layer as the variable gives the majority class of
-each zone, and has no profile along a line. See [Concepts](Concepts#gradients-elevation-bands-and-profiles).
+each zone, and has no profile along a line. See [Concepts](Concepts#gradients-elevation-bands-and-profiles). With the box
+of **Bands of** unchecked, **Statistics of the region or each band** gives the statistics of the map over the whole
+region, without bands: mean, standard deviation, coefficient of variation (%), minimum, percentiles 5, 50 and 95,
+maximum and pixels with a value (`region_stats` without `zones`).
 
 ### 12. Animation (timelapse)
 
@@ -505,6 +519,26 @@ those of the median of the frames). Unchecked, each frame has its own colours, b
 values, and the table of the window gives its range (**Colours from**, **Colours to**). On each one are written its date, title, colour ramp and credits; the pixels without data in a frame are light
 grey. It takes some minutes (Earth Engine computes each frame), at most 120 frames. The fixed layers (elevation, slope,
 TWI, WorldClim, ecoregions and biomes) have no animation. See [Concepts](Concepts#animations-timelapses).
+
+### 13. Standardized anomalies (z)
+
+Was the summer of a year unusually dry? The group **Standardized anomalies (z)**, with the **Step**, **Metric of each
+step** and **Statistic of the region** of **Time series**: a **Reference period** inside the period (at least 3 years;
+empty: the whole period) and a **Threshold |z|** (1.5 by default). **Compute the anomalies** opens a window with a bar
+chart of the z of each step (its value minus the mean of the same part of the year in the reference, divided by its
+standard deviation) with lines at ± the threshold, the table of the anomalies and the table of the episodes
+(consecutive steps beyond the threshold with the same sign: start, end, steps, peak, intensity and mean z), with
+**Save CSV…** and **Save episodes…**. See [Concepts](Concepts#standardized-anomalies).
+
+### 14. Recovery after a disturbance
+
+The group **Recovery after a disturbance**: the **Event** (YYYY-MM-DD, e.g. the day of a fire), its **Step**
+(`Monthly`, `16 days` or `Annual`), the **Years of the reference** before it (3 by default) and the **Equilibrium**
+(0.05). **Compute the recovery** takes the period, season, metric, statistic and pixel filters of the panel, and opens
+a window with the series of the affected region without its seasonality, its trend, the reference interval and the
+metrics of Marcos et al. (2023) (direction, S95, impact, DIT, RRT, RET and recovered share), in a table and a chart.
+With **Control ring** checked in **Time series** (its gap and width in metres), also those of the ring around the
+region and the difference affected − control (BACI). See [Concepts](Concepts#recovery-after-a-disturbance).
 ## Parameters of an analysis
 
 The parameters of each analysis can be saved and applied again, in the JSON that every tool of MonitorEO reads

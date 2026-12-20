@@ -125,7 +125,10 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   classes of %s*: the percentiles 25, 50 and 75 and the mean of the map in each class with pixels in the region, in a
   table, and its CSV). A categorical layer as the variable has no percentiles by zones (its statistic is the majority
   class, in the Python package `region_stats`) nor a profile. See
-  [Concepts](Concepts#gradients-elevation-bands-and-profiles).
+  [Concepts](Concepts#gradients-elevation-bands-and-profiles). **Statistics of the region**, next to **Statistics of each
+  band**, gives the statistics of the map over the whole region, without bands: the mean, standard deviation,
+  coefficient of variation (%), minimum, percentiles 5, 50 and 95, maximum and pixels with a value of each region (as
+  `region_stats` without `zones` in the package), in a table and its CSV; not for a categorical variable.
 
 - **Animation (timelapse)**: **A frame per** (**Year**, **Month** or **16 days**), **Metric of each frame** and **Make
   the animation**: it plays the frames in the panel of results, with **Same colours in every frame** (checked by
@@ -168,6 +171,18 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   (p < 0.05)**, or **Or those significant at a false discovery rate q =** (0.1 by default): Earth Engine first computes
   the threshold p\* of Benjamini-Hochberg from the p-values of the region, and the name of the layer gives it with the
   pixels kept (see [Concepts](Concepts#false-discovery-rate-of-the-trend-maps)); the parameters keep it as `fdr`.
+  With the step **The year**, **Each year from its months (annual step)** computes each year from its monthly anomalies,
+  every month weighing the same (the mean of the climatologies of the months plus the mean anomaly of the months of
+  that year; a year needs half of the months with values), in the table and on each pixel of the map, so that a year
+  with gaps in winter or summer is not biased (`deseasonalize` in the parameters; see
+  [Concepts](Concepts#seasonal-trends-mann-kendall-and-sen)).
+- **Standardized anomalies (z)**: with the **Step**, **Metric of each step** and **Statistic of the region** of **Time
+  series**, a **Reference period** inside the period (at least 3 years; empty: the whole period) and a **Threshold
+  |z|** (1.5 by default), **Compute the anomalies** gives a bar chart of the z of each step (its value minus the mean of
+  the same part of the year in the reference, divided by its standard deviation) with lines at ± the threshold, a
+  summary of each region, the table of the episodes (consecutive steps beyond the threshold with the same sign: their
+  start, end, steps, peak, intensity and mean z) and the CSV of the anomalies and of the episodes (`anomalies` in the
+  parameters; see [Concepts](Concepts#standardized-anomalies)).
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** and periods **Before the fire** and **After the fire**; **Compute the severity** gives the map of the USGS classes
   and the area of each one with the dNBR, the continuous map of the RBR and its statistics (see
   [Concepts](Concepts#rbr-relativized-burn-ratio)), or, with **RdNBR (Miller & Thode 2007 classes)**, the map of the
@@ -191,7 +206,9 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   with another region chosen, or **Control ring around the region** (with **Gap (m)** and **Width (m)**), one or the
   other; with it, also the series of the control and the difference affected − control (BACI). The same ring checkbox
   is in **Time series** (see [Concepts](Concepts#recovery-after-a-disturbance)). The map of the recovery on each pixel
-  is not in the app.
+  is not in the app. Its parameters (`recovery_metrics`) keep the event, the step, the metric, the statistic, the
+  reference years, the equilibrium and the ring; a control chosen as another region is not kept (it is a drawn region),
+  and **Apply parameters** lists `affected`, `control` and `pairs` as not applied.
 - **About MonitorEO**: funding, **How to cite** and links.
 
 The results appear in a panel to the right of the map: the chart, the table and the buttons **Download CSV** and

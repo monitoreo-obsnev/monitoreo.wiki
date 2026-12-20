@@ -372,6 +372,11 @@ toma los filtros por píxel que elegiste, sin el de lo que mide: con el NDSI de 
 nieve y el NDVI se calcula sin ella, en cualquiera de los dos ejes (como `quality={'snow': 'auto'}` en Python, R o el
 asistente).
 
+**Control ring** (anillo de control, en la fila de **Line per year**), con su **gap** (separación) y **width** (anchura)
+en metros (150 y 1500 por defecto), calcula también la serie de un anillo alrededor de la región, fuera de ella, como control con los mismos
+filtros (una segunda línea; `ring` en los parámetros; no con **Compare with** ni **Line per year**). Ver
+[Conceptos](Conceptos#el-anillo-de-control).
+
 ### 6. Tendencias
 
 ¿Ha cambiado la vegetación del parque en los últimos 20 años, y en qué meses? Para series largas conviene MODIS
@@ -404,6 +409,10 @@ tendencias y con los colores de su primer mapa, para comparar los meses entre s�
 series or trends**, marcada por defecto) o, sin marcar, con sus propios colores (los de **Colour range** del grupo
 **Trends**).
 
+Con **Parts of the year** `The year`, **Deseasonalize** (desestacionalizar) calcula cada año con sus anomalías
+mensuales, todos los meses con el mismo peso, en la tabla y en cada píxel del mapa, para que un año con huecos en
+invierno o en verano no quede sesgado (`deseasonalize` en los parámetros).
+
 Cómo se calculan y cómo leerlas: [Conceptos](Conceptos#tendencias-estacionales-mann-kendall-y-sen).
 
 ### 7. Comparar dos periodos
@@ -414,7 +423,8 @@ referencia `2005-01-01` – `2009-12-31` y otro periodo `2020-01-01` – `2024-1
 - **Compute the time series** compara los dos periodos: la media de cada mes (o 16 días, o año, según el **Step**)
   en cada periodo, en azul la referencia y en rojo el otro, con la tabla de valores y diferencias.
 - **Add the layer to the map** añade la diferencia (otro − referencia) de la métrica del mapa, con las bandas
-  `difference`, `reference` y `other`.
+  `difference`, `reference` y `other`; con **Standardized** marcada (grupo **Map**), la diferencia en anomalías
+  estandarizadas (z) de los valores anuales (`z` en los parámetros; ver [Conceptos](Conceptos#anomalías-estandarizadas)).
 
 ### 8. Exportar a Google Drive
 
@@ -502,7 +512,9 @@ primera). Las capas fijas de **Bands of** son la elevación, la pendiente, el TW
 capas categóricas `ECOREGION · RESOLVE` y `BIOME · RESOLVE`: con ellas los cortes salen en gris y cada una de sus clases
 en la región es una zona (la variable en cada ecorregión o bioma). Una capa categórica como variable da la clase
 mayoritaria de cada zona, y no tiene perfil a lo largo de una línea. Ver
-[Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles).
+[Conceptos](Conceptos#gradientes-franjas-de-altitud-y-perfiles). Con la casilla de **Bands of** sin marcar, **Statistics
+of the region or each band** da las estadísticas del mapa en toda la región, sin franjas: media, desviación típica,
+coeficiente de variación (%), mínimo, percentiles 5, 50 y 95, máximo y píxeles con valor (`region_stats` sin `zones`).
 
 ### 12. Animación (timelapse)
 
@@ -517,6 +529,28 @@ percentiles de sus propios valores, y la tabla de la ventana da su rango (**Colo
 datos en un fotograma quedan en gris claro. Tarda unos minutos (Earth Engine calcula cada fotograma), como mucho 120
 fotogramas. Las capas fijas (elevación, pendiente, TWI, WorldClim, ecorregiones y biomas) no tienen animación. Ver
 [Conceptos](Conceptos#animaciones-timelapses).
+
+### 13. Anomalías estandarizadas (z)
+
+¿Fue el verano de un año anormalmente seco? El grupo **Standardized anomalies (z)**, con el **Step**, la **Metric of
+each step** y el **Statistic of the region** de **Time series**: un **Reference period** (periodo de referencia) dentro
+del periodo (al menos 3 años; vacío: todo el periodo) y un **Threshold |z|** (umbral, 1,5 por defecto). **Compute the
+anomalies** abre una ventana con un gráfico de barras de la z de cada paso (su valor menos la media de la misma parte
+del año en la referencia, dividido por su desviación típica) con líneas en ± el umbral, la tabla de las anomalías y la
+de los episodios (pasos seguidos más allá del umbral con el mismo signo: inicio, fin, pasos, pico, intensidad y z
+media), con **Save CSV…** y **Save episodes…**. Ver [Conceptos](Conceptos#anomalías-estandarizadas).
+
+### 14. Recuperación tras una perturbación
+
+El grupo **Recovery after a disturbance**: el **Event** (evento, AAAA-MM-DD, p. ej. el día de un incendio), su **Step**
+(`Monthly`, `16 days` o `Annual`), los **Years of the reference** (años de referencia) antes de él (3 por defecto) y el
+**Equilibrium** (equilibrio, 0,05). **Compute the recovery** toma el periodo, la temporada, la métrica, el estadístico y
+los filtros de píxeles del panel, y abre una ventana con la serie de la región afectada sin su estacionalidad, su
+tendencia, el intervalo de referencia y las métricas de Marcos et al. (2023) (dirección, S95, impacto, DIT, RRT, RET y
+parte recuperada), en una tabla y un gráfico. Con **Control ring** marcado en **Time series** (su separación y anchura
+en metros), también las del anillo alrededor de la región y la diferencia afectada − control (BACI). Ver
+[Conceptos](Conceptos#recuperación-tras-una-perturbación).
+
 ## Parámetros de un análisis
 
 Los parámetros de cada análisis se pueden guardar y volver a aplicar, en el JSON que leen todas las herramientas de
