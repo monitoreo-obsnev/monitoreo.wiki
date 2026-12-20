@@ -247,7 +247,9 @@ In **Settings**, **Language model** has four options:
 
 The header of the window says which model answers. The models of the cloud also get longer instructions: they give
 step-by-step explanations of how to use the assistant and of the concepts of remote sensing, with more sections of this
-manual.
+manual, and their tools have options that those of Ollama leave to their defaults: the pixel size, the range of the
+colours of a map and its coordinate system, so that you can ask for them («a map with pixels of 100 m», «colours from 0
+to 0.8»).
 
 ### The engine of the models on your computer (Ollama)
 

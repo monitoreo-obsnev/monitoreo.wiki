@@ -213,7 +213,8 @@ referencias y créditos de los datos de cada variable.
 
 ## Sugerir un cambio o informar de un error
 
-En **Ajustes**, al final: en GitHub o con el formulario anónimo, como en las demás herramientas.
+En **Ajustes**, al final, o con el botón ✉ de la cabecera: en GitHub o con el formulario anónimo, como en las demás
+herramientas.
 
 ## Para desarrolladores
 

@@ -249,7 +249,9 @@ En **Settings**, **Language model** tiene cuatro opciones:
 
 La cabecera de la ventana dice qué modelo responde. Los modelos de la nube tienen además instrucciones más largas: dan
 explicaciones paso a paso de cómo usar el asistente y de los conceptos de teledetección, con más apartados de este
-manual.
+manual, y sus herramientas tienen opciones que las de Ollama dejan por defecto: el tamaño de píxel, el rango de colores
+de un mapa y su sistema de coordenadas, para que puedas pedirlos («un mapa con píxeles de 100 m», «colores de 0 a
+0,8»).
 
 ### El motor de los modelos de tu ordenador (Ollama)
 

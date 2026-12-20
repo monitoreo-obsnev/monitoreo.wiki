@@ -528,7 +528,9 @@ empty: the whole period) and a **Threshold |z|** (1.5 by default). **Compute the
 chart of the z of each step (its value minus the mean of the same part of the year in the reference, divided by its
 standard deviation) with lines at ± the threshold, the table of the anomalies and the table of the episodes
 (consecutive steps beyond the threshold with the same sign: start, end, steps, peak, intensity and mean z), with
-**Save CSV…** and **Save episodes…**. See [Concepts](Concepts#standardized-anomalies).
+**Save CSV…** and **Save episodes…**. **Map of** lists the episodes (the strongest first): **Add to the map** adds
+where the episode chosen was, the standardized anomaly of each pixel in its days against the reference years (a
+GeoTIFF, as a comparison of periods in z). See [Concepts](Concepts#standardized-anomalies).
 
 ### 14. Recovery after a disturbance
 

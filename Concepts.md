@@ -2525,6 +2525,22 @@ The z says how unusual a step is against the variation of the reference years, n
 that, the [trends](#seasonal-trends-mann-kendall-and-sen) or the [recovery](#recovery-after-a-disturbance)). With
 few reference years (3 to 5) the standard deviation is uncertain, and so is the z.
 
+**Where an episode was.** The z of the series is that of the region (its spatial statistic); the map of the
+standardized anomaly on each pixel of an episode is a [comparison of periods](#comparison-of-two-periods) with `z`: the
+days of the year of the episode (from the first day of its first step to the last day of its last one; in an annual
+series, its season) in its years, against the same days in the reference years. `anomalies` gives the arguments of
+that map for each episode (`episode_maps`: `start` and `end` of the reference, `other_start`, `other_end`, `season`,
+`metric` and `z`), for `compare_map` or `download_comparison` with the same region and variable; an episode across
+the new year has none (its days are not those of one year: map each year). The command line prints those of the
+strongest episode, the QGIS plugin adds the map of the episode chosen in the window of the anomalies (**Map of**), and
+the Earth Engine app has **Map of the episode** under the table of the episodes.
+
+```python
+res = mo.anomalies(region, 'NDVI', 'Modis', '2010-01-01', '2024-12-31', reference=['2010-01-01', '2019-12-31'])
+m = max((e for e in res['episode_maps'] if e['map']), key=lambda e: e['start'])['map']
+mo.download_comparison(region, 'NDVI', 'Modis', path='episode.tif', **m)
+```
+
 ## Burn severity (dNBR)
 
 The severity of a fire is measured with the **dNBR**: the NBR of a period before the fire minus that of a period after

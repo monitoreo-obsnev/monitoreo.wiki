@@ -92,8 +92,9 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
 - **Los parámetros de cada resultado**: en **Cómo se calculó**, **Descargar `<id>.parameters.json`** y **Copiar los
   parámetros**: el archivo de [Parámetros](Conceptos#parámetros-de-un-análisis) que abre cualquier herramienta (el complemento de QGIS, el
   asistente, la línea de comandos `monitoreo run`, Python y R) para repetir el análisis con otras fechas u otra región.
-- **Sugerir un cambio o informar de un error**, en el pie de todas las páginas: una issue nueva de GitHub (pública, con
-  una cuenta) o el formulario anónimo, los dos rellenos con el visor y su versión.
+- **Sugerir un cambio o informar de un error**, en el pie de todas las páginas (el enlace **Sugerencias y errores** de
+  su cabecera lleva allí): una issue nueva de GitHub (pública, con una cuenta) o el formulario anónimo, los dos rellenos
+  con el visor y su versión.
 - **Un gráfico con una línea por año** para una serie temporal publicada con `doy: true` (`time_series` con `doy`): el
   valor a lo largo de los días del año, de enero a diciembre, una línea por año natural desde el más antiguo (claro)
   hasta el más reciente (oscuro, más gruesa), con un selector de la región cuando hay varias (ver

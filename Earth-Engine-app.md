@@ -182,7 +182,9 @@ and with the ecoregions also a table of the hectares of each biome. See [Concept
   the same part of the year in the reference, divided by its standard deviation) with lines at ± the threshold, a
   summary of each region, the table of the episodes (consecutive steps beyond the threshold with the same sign: their
   start, end, steps, peak, intensity and mean z) and the CSV of the anomalies and of the episodes (`anomalies` in the
-  parameters; see [Concepts](Concepts#standardized-anomalies)).
+  parameters; see [Concepts](Concepts#standardized-anomalies)). Under the episodes, **Map of the episode** maps where
+  the episode chosen (the strongest first) was: the standardized anomaly of each pixel in its days against the reference
+  years; it sets the dates, the season and **Compare with** (in z) of the panel.
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** and periods **Before the fire** and **After the fire**; **Compute the severity** gives the map of the USGS classes
   and the area of each one with the dNBR, the continuous map of the RBR and its statistics (see
   [Concepts](Concepts#rbr-relativized-burn-ratio)), or, with **RdNBR (Miller & Thode 2007 classes)**, the map of the

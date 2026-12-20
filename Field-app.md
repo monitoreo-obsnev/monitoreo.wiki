@@ -215,7 +215,8 @@ the references and credits of the data of each variable.
 
 ## Suggest a change or report an error
 
-At the end of **Settings**: on GitHub or with the anonymous form, as in the other tools.
+At the end of **Settings**, or with the button ✉ of the header: on GitHub or with the anonymous form, as in the other
+tools.
 
 ## For developers
 

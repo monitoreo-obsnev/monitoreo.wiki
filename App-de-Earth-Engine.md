@@ -193,6 +193,9 @@ CSV). Con
   dividido por su desviación típica) con líneas en ± el umbral, un resumen de cada región, la tabla de los episodios
   (pasos seguidos más allá del umbral con el mismo signo: su inicio, fin, pasos, pico, intensidad y z media) y el CSV de
   las anomalías y de los episodios (`anomalies` en los parámetros; ver [Conceptos](Conceptos#anomalías-estandarizadas)).
+  Bajo los episodios, **Map of the episode** (mapa del episodio) muestra dónde fue el episodio elegido (el más fuerte
+  primero): la anomalía estandarizada de cada píxel en sus días frente a los años de referencia; pone las fechas, la
+  temporada y **Compare with** (en z) del panel.
 - **Burn severity of a fire (dNBR, RBR or RdNBR)**: **Index**, **Sensor** y periodos **Before the fire** y **After the fire**; con **Compute the severity** da el mapa de las clases del USGS
   y la superficie de cada una con el dNBR, el mapa continuo del RBR y sus estadísticas (ver
   [Conceptos](Conceptos#rbr-relativized-burn-ratio)) o, con **RdNBR (Miller & Thode 2007 classes)**, el mapa de las

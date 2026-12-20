@@ -90,8 +90,8 @@ the PNOA orthophoto.
 - **The parameters of each result**: under **How it was computed**, **Download `<id>.parameters.json`** and **Copy the
   parameters**: the file of [Parameters](Concepts#parameters-of-an-analysis) that every tool opens (the QGIS plugin, the assistant, the command
   line `monitoreo run`, Python and R) to repeat the analysis with other dates or another region.
-- **Suggest a change or report an error**, in the footer of every page: a new issue of GitHub (public, with an account)
-  or the anonymous form, both filled with the viewer and its version.
+- **Suggest a change or report an error**, in the footer of every page (the link **Feedback** at its top goes there): a
+  new issue of GitHub (public, with an account) or the anonymous form, both filled with the viewer and its version.
 - **One chart with a line per year** for a time series published with `doy: true` (`time_series` with `doy`): the
   value over the days of the year, from January to December, one line per calendar year from the oldest (light) to the
   newest (dark, thicker), with a selector of the region when there are several (see

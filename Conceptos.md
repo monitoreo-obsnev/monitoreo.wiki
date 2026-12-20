@@ -2570,6 +2570,22 @@ mo.anomalies({'wdpa_id': 555700945}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31'
 La z dice lo inusual que es un paso frente a la variación de los años de referencia, no si el cambio es duradero (para
 eso, las [tendencias](#tendencias-estacionales-mann-kendall-y-sen) o la [recuperación](#recuperación-tras-una-perturbación)).
 Con pocos años de referencia (3 a 5) la desviación típica es incierta, y también la z.
+
+**Dónde fue un episodio.** La z de la serie es la de la región (su estadístico espacial); el mapa de la anomalía
+estandarizada de cada píxel de un episodio es una [comparación de periodos](#comparación-de-dos-periodos) con `z`: los días
+del año del episodio (del primer día de su primer paso al último día del último; en una serie anual, su temporada) en
+sus años, frente a esos mismos días en los años de referencia. `anomalies` da los argumentos de ese mapa para cada
+episodio (`episode_maps`: `start` y `end` de la referencia, `other_start`, `other_end`, `season`, `metric` y `z`), para
+`compare_map` o `download_comparison` con la misma región y variable; un episodio que cruza el año nuevo no lo tiene
+(sus días no son los de un año: el mapa de cada año). La línea de comandos escribe los del episodio más fuerte, el
+complemento de QGIS añade al mapa el del episodio elegido en la ventana de las anomalías (**Map of**) y la app de Earth
+Engine tiene **Map of the episode** bajo la tabla de los episodios.
+
+```python
+res = mo.anomalies(region, 'NDVI', 'Modis', '2010-01-01', '2024-12-31', reference=['2010-01-01', '2019-12-31'])
+m = max((e for e in res['episode_maps'] if e['map']), key=lambda e: e['start'])['map']
+mo.download_comparison(region, 'NDVI', 'Modis', path='episodio.tif', **m)
+```
 ## Severidad de incendios (dNBR)
 
 La severidad de un incendio se mide con el **dNBR**: el NBR de un periodo antes del fuego menos el de un periodo

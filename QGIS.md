@@ -538,7 +538,9 @@ del periodo (al menos 3 años; vacío: todo el periodo) y un **Threshold |z|** (
 anomalies** abre una ventana con un gráfico de barras de la z de cada paso (su valor menos la media de la misma parte
 del año en la referencia, dividido por su desviación típica) con líneas en ± el umbral, la tabla de las anomalías y la
 de los episodios (pasos seguidos más allá del umbral con el mismo signo: inicio, fin, pasos, pico, intensidad y z
-media), con **Save CSV…** y **Save episodes…**. Ver [Conceptos](Conceptos#anomalías-estandarizadas).
+media), con **Save CSV…** y **Save episodes…**. **Map of** lista los episodios (el más fuerte primero): **Add to the
+map** añade dónde fue el episodio elegido, la anomalía estandarizada de cada píxel en sus días frente a los años de
+referencia (un GeoTIFF, como una comparación de periodos en z). Ver [Conceptos](Conceptos#anomalías-estandarizadas).
 
 ### 14. Recuperación tras una perturbación
 

@@ -753,6 +753,16 @@ monitoreo series NDVI --sensor Sentinel-2 --region '{"wdpa_id": 555513}' --start
 monitoreo anomalies NDVI --sensor Modis --region '{"wdpa_id": 555513}' --start 2010-01-01 --end 2024-12-31 --json > anomalias.json
 ```
 
+Las órdenes que escriben ficheros (`image`, `trend-map`, `compare-map`, `figure`, `recovery-map` y `ring`) también
+admiten `--json`: `{"files": [...]}`, cada fichero escrito con lo que es, su README, sus parámetros, su rango, sus
+avisos y sus referencias; y las órdenes con tablas añaden a su JSON los ficheros que escriben. `anomalies --json` tiene
+además `episode_maps`, los argumentos del mapa de cada episodio con `compare-map --z` (y sin `--json` escribe los del
+episodio más fuerte).
+
+```bash
+monitoreo image NDVI --sensor Sentinel-2 --region '{"wdpa_id": 555513}' --start 2023-06-01 --end 2023-08-31 --out ndvi.tif --json | jq -r '.files[0].readme'
+```
+
 Los errores de los argumentos (una región que no lo es, una fecha, una métrica, un estadístico de la región, una
 variable o un sensor que no está en el catálogo, un periodo de referencia de las anomalías demasiado corto...) paran la
 orden antes de conectar con Earth Engine, con su mensaje.
