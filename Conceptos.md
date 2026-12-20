@@ -2329,7 +2329,9 @@ hectáreas y el % de cada par de clases y de cada par de usos del suelo generale
 **no cambió** en cada región (por clase del mapa: un cambio entre dos clases del mismo uso general también es un cambio)
 y un **diagrama de Sankey** de los usos del suelo generales, el primer año a la izquierda y el otro a la derecha, cada
 banda tan ancha como sus hectáreas, como los diagramas de cambios de usos del suelo de geemap (el del primer polígono
-de la región, con su nombre en el título, si tiene varios). Compara años del mismo
+de la región, con su nombre en el título, si tiene varios). El [visor de resultados](Visor-de-resultados) y la app de
+Earth Engine dibujan en su lugar un gráfico de cada región: una barra por cada uso general del primer año, dividida
+según el uso que tiene en el otro año, cada uno en su color. Compara años del mismo
 mapa: cada mapa tiene sus clases y sus errores, y algunos cambios entre años son cambios en cómo se hizo el mapa, no del
 terreno (CORINE 2006 y 2018 clasifican de forma distinta algunos matorrales).
 
@@ -2722,8 +2724,11 @@ métricas de las trayectorias posincendio de [Marcos et al. (2023)](https://doi.
   statsmodels) en estacionalidad, tendencia y resto.
 - **La referencia**: la mediana ± 1 MAD de la serie sin estacionalidad en los `reference_years` anteriores al evento
   (3 por defecto).
-- **Severidad**: S95 = la mediana de referencia menos el percentil 95 del primer año tras el evento, y el impacto (el
-  extremo de ese año frente a la mediana, en % y en MAD); `direction` dice si la variable bajó o subió.
+- **Severidad**: S95 = la mediana de referencia menos el percentil 95 del primer año tras el evento, y el impacto
+  (`impact`: la mediana de referencia menos el extremo de ese año, el percentil 5 en una bajada y el 95 en una subida; y
+  el extremo frente a la mediana en % y en MAD, `impact_pct` e `impact_mad`); `direction` dice si la variable bajó o
+  subió. La tabla de `recovery_metrics` y el GeoTIFF de `recovery_map` tienen las mismas columnas: `S95`, `impact`,
+  `impact_pct` e `impact_mad`.
 - **Tiempos, en años desde el evento**: DIT, hasta la inflexión de la tendencia (el punto más profundo); RRT, hasta que
   la tendencia y la mediana móvil de un año vuelven al intervalo de referencia (el **tiempo de recuperación**; vacío si
   aún no se ha recuperado); RET, hasta que dos medianas anuales seguidas cambian menos de `equilibrium` (5 %): un nuevo
@@ -2752,13 +2757,14 @@ anillo de control, con una referencia de 10 años, da una caída del 61 % (S95 d
 cartografía dónde se ha recuperado el área: la métrica temporal de cada año del periodo (dentro de una estación, p. ej.
 el verano, para que todos los años comparen la misma época), y en cada píxel las métricas de una serie anual (sin
 estacionalidad: sin STL, la tendencia es una mediana móvil de 3 años), las mismas que da `recovery_metrics` con el paso
-`annual` (en los píxeles con al menos 3 años con valor). Una estación que cruza el año nuevo se rechaza. Escribe un GeoTIFF con una banda cada una: `reference_median`, `reference_mad`, `impact` (la mediana de
-referencia menos el valor del año siguiente: positivo, una pérdida), `impact_pct` e `impact_mad` (negativos, una
-bajada), `direction`, `DIT_years`, `RRT_years` (el tiempo de recuperación; sin valor donde no se ha recuperado),
+`annual` (en los píxeles con al menos 3 años con valor). Una estación que cruza el año nuevo se rechaza. Escribe un GeoTIFF con una banda cada una: `reference_median`, `reference_mad`, `S95` e `impact` (la
+mediana de referencia menos el valor del año siguiente: positivo, una pérdida; con un valor al año, los dos son iguales),
+`impact_pct` e `impact_mad` (negativos, una bajada), `direction`, `DIT_years`, `RRT_years` (el tiempo de recuperación; sin valor donde no se ha recuperado),
 `RET_years`, `recovered_pct` y `n_years`; y otro con una banda por año. Descarga todos los años, así que es para áreas
 pequeñas (un incendio, un canal de aludes). En el área quemada de Lanjarón (2005), el NDVI de Landsat de los veranos de
-1999 a 2025 a 60 m da un 62 % de los píxeles de vuelta en su referencia, en una mediana de 4,8 años. El plugin de QGIS
-y la app de Earth Engine no lo tienen.
+1999 a 2025 a 60 m da un 62 % de los píxeles de vuelta en su referencia, en una mediana de 4,8 años. Las métricas de
+todos los píxeles se calculan a la vez con NumPy (juntos los que tienen el mismo primer y último año con valor): 200 × 200
+píxeles y 21 años tardan unos 0,1 s. El plugin de QGIS y la app de Earth Engine no lo tienen.
 
 ### El anillo de control
 

@@ -59,8 +59,11 @@ sobre la ortofoto (`basemap: pnoa`) es su primer mapa sobre la ortofoto del PNOA
   [Conceptos](Conceptos#colores-de-los-mapas)).
 - **Un gráfico de barras por cada superficie por clase** (`area_by_class`): las hectáreas de cada clase con su color y
   su %, y una leyenda con el color de cada clase (y la de la severidad de un incendio, la de sus clases); de una región con varios polígonos, uno cada vez, elegido en **Region** (los del mismo nombre numerados:
-  «Sierra Nevada (2)»); para los cambios de un mapa de usos del suelo, su diagrama de Sankey (el de la primera región,
-  con su tabla) y la tabla de los pares de clases. Las clases de una capa categórica llevan sus propios colores, y la
+  «Sierra Nevada (2)»); para los cambios de un mapa de usos del suelo, un gráfico de cada región (una barra por
+  cada uso general del primer año, dividida según su uso en el otro año, cada uno en su color; al pasar sobre ella da
+  las hectáreas y el % de la región, y un clic en la leyenda deja un uso), en el idioma del informe, y la tabla de los
+  pares de clases (los informes publicados antes, sin los usos generales en su CSV, muestran el diagrama de Sankey de la
+  primera región). Las clases de una capa categórica llevan sus propios colores, y la
   tabla de las ecorregiones, la columna **Biome** (el bioma de cada una).
 - **Un gráfico por cada gradiente** (el tipo de análisis Gradients): la mediana de cada franja de altitud con sus
   percentiles 25 y 75 (`region_stats` con `zones`; sin la mediana entre los estadísticos elegidos, la media o si no
@@ -268,7 +271,7 @@ o SVG) y las descargas. Si el fichero de un idioma no es igual que el del otro, 
 partir de su CSV, en español), salvo que su resultado dé uno con `png: ruta/del/grafico.png`. Otras imágenes que
 dibujan las herramientas se muestran tal cual, con sus textos en inglés: las animaciones (GIF y MP4 de `timelapse`),
 las figuras de mapas (`map_figure`, o `map_layer` con `figure`) y el diagrama de Sankey de los cambios de una cubierta del
-suelo (`area_by_class` con dos años). Al publicar un informe en español que las tiene se avisa de cada una; para tenerlas
+suelo de un CSV sin sus usos generales (`area_by_class` con dos años, de versiones anteriores). Al publicar un informe en español que las tiene se avisa de cada una; para tenerlas
 en español, da tu propio fichero (`file:` de la figura o de la animación, `png:` del diagrama).
 
 ### 3. Publicar en la carpeta del sitio

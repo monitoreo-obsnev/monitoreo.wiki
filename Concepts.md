@@ -2291,7 +2291,8 @@ and % of each pair of classes and of each pair of broad land covers, the **chang
 region (by class of the map: a change between two classes of the same broad land cover is a change too) and a
 **Sankey diagram** of the broad land covers, the first year on the left and the other on the right, each band as wide as
 its hectares, as the land cover change diagrams of geemap (of the first feature of the region, named in its title, when
-it has several). Compare years of the same map: each map has its own classes
+it has several). The [results viewer](Results-viewer) and the Earth Engine app draw instead a chart of each region: a
+bar per broad land cover of the first year, split by the land cover it has in the other year, each in its colour. Compare years of the same map: each map has its own classes
 and its own errors, and some changes between years are changes of how the map was made, not of the land (CORINE 2006
 and 2018 classify some shrublands differently).
 
@@ -2683,8 +2684,10 @@ metrics of the post-fire trajectories of [Marcos et al. (2023)](https://doi.org/
 - **The reference**: the median ± 1 MAD of the series without seasonality in the `reference_years` before the event
   (3 by default).
 - **Severity**: S95 = the reference median minus the percentile 95 of the first year after the event, and the impact
-  (the extreme of that year against the median, in % and in MADs); `direction` says whether the variable dropped or
-  rose.
+  (`impact`: the reference median minus the extreme of that year, the percentile 5 in a drop and 95 in a rise; and the
+  extreme against the median in % and in MADs, `impact_pct` and `impact_mad`); `direction` says whether the variable
+  dropped or rose. The table of `recovery_metrics` and the GeoTIFF of `recovery_map` have the same columns: `S95`,
+  `impact`, `impact_pct` and `impact_mad`.
 - **Times, in years from the event**: DIT, to the inflection of the trend (the deepest point); RRT, until the trend and
   the running median of a year are back in the reference interval (the **recovery time**; empty if it has not
   recovered yet); RET, until two yearly medians in a row change less than `equilibrium` (5 %): a new equilibrium, which
@@ -2715,12 +2718,15 @@ where the area recovered: the temporal metric of each year of the period (within
 every year compares the same time), and on each pixel the metrics of an annual series (without seasonality: no STL,
 the trend is a running median of 3 years), the same that `recovery_metrics` gives with the step `annual` (on the pixels with at least 3 years with a value). A
 season across the new year is refused. It writes a
-GeoTIFF with a band each: `reference_median`, `reference_mad`, `impact` (the reference median minus the value of the
-year after: positive, a loss), `impact_pct` and `impact_mad` (negative, a decrease), `direction`, `DIT_years`,
+GeoTIFF with a band each: `reference_median`, `reference_mad`, `S95` and `impact` (the reference median minus the
+value of the year after: positive, a loss; with one value a year, both are the same), `impact_pct` and `impact_mad`
+(negative, a decrease), `direction`, `DIT_years`,
 `RRT_years` (the recovery time; no value where it has not recovered), `RET_years`, `recovered_pct` and `n_years`; and
 another with a band per year. Every year is downloaded, so it is for small areas (a fire, an avalanche path). Over the
 burned area of Lanjarón (2005), the NDVI of Landsat of the summers of 1999 to 2025 at 60 m gives 62 % of the pixels
-back in their reference, in a median of 4.8 years. The QGIS plugin and the Earth Engine app do not have it.
+back in their reference, in a median of 4.8 years. The metrics of all the pixels are computed at once with NumPy (those
+with the same first and last year with a value together): 200 × 200 pixels and 21 years take about 0.1 s. The QGIS
+plugin and the Earth Engine app do not have it.
 
 ### The control ring
 

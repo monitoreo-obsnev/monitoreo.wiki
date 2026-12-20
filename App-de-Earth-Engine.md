@@ -114,9 +114,13 @@ De arriba abajo:
   map**.
 - **Area by class**: **Classes of** (clases de) un mapa de usos del suelo (**Map and year**), de la variable cortada en
   unos valores (**Breaks**, con las opciones de **Map**) o de su tendencia (con las de **Trends**); **Compute the
-  areas** da un gráfico de barras, las hectáreas y el % de cada clase, y su CSV; con un mapa de usos del suelo, **Its
+  areas** da un gráfico de barras, las hectáreas y el % de cada clase (las de los cortes con el color del centro de
+  cada intervalo a lo largo de la rampa de colores, como las otras herramientas), y su CSV; con un mapa de usos del
+  suelo, **Its
 changes to** (sus cambios hasta) otro año (dos años distintos: al marcarlo, el primero es el año anterior al otro) da
-las hectáreas de cada par de usos generales y la superficie que cambió (cada par de clases en el CSV). Con
+un gráfico de cada región (una barra apilada por cada uso general del primer año, dividida según su uso en el otro año,
+cada uno en su color), las hectáreas de cada par de usos generales y la superficie que cambió (cada par de clases en el
+CSV). Con
   `ECOREGION` o `BIOME` como variable, **The classes of a categorical layer** (las clases de una capa categórica) da sus
   propias clases con superficie en la región, cada una con su color, y con las ecorregiones también una tabla de las
   hectáreas de cada bioma. Ver [Conceptos](Conceptos#superficie-por-clase).

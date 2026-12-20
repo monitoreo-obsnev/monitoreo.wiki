@@ -110,9 +110,11 @@ From top to bottom:
   **Min** and **Max** (see [The colours of the maps](#the-colours-of-the-maps)) and **Add to the map**.
 - **Area by class**: **Classes of** a land cover map (**Map and year**), of the variable cut at some values (**Breaks**,
   with the options of **Map**) or of its trend (with the options of **Trends**); **Compute the areas** gives a bar
-  chart, the hectares and % of each class, and its CSV; with a land cover map, **Its changes to** another year (two
-different years: when it is ticked, the first one is the year before the other) gives the hectares of each pair of
-broad land covers and the changed area (each pair of classes in the CSV). With `ECOREGION` or `BIOME` as the
+  chart, the hectares and % of each class (those of breaks with the colours of the middle of each interval along the
+  colour ramp, as the other tools), and its CSV; with a land cover map, **Its changes to** another year (two
+different years: when it is ticked, the first one is the year before the other) gives a chart of each region (a stacked
+bar per broad land cover of the first year, split by its land cover in the other year, each in its colour), the
+hectares of each pair of broad land covers and the changed area (each pair of classes in the CSV). With `ECOREGION` or `BIOME` as the
 variable, **The classes of a categorical layer** gives its own classes with area in the region, each with its colour,
 and with the ecoregions also a table of the hectares of each biome. See [Concepts](Concepts#area-by-class).
 - **Gradients**: **Bands of** a fixed layer (ELEVATION by default) cut at the values written: **Statistics of each band**
