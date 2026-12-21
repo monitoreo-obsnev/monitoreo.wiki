@@ -2403,14 +2403,23 @@ o 926,6 m), cada píxel una vez, y no en píxeles de 1000 m de la zona UTM (desd
    | Columna o banda | Significado |
    |---|---|
    | `n` | años con datos (al menos 2; mejor 8-10 o más) |
-   | `tau` | τ de Kendall: de −1 (siempre baja) a 1 (siempre sube) |
-   | `z` | Z de Mann-Kendall: τ·√(9n(n−1) / (2(2n+5))), aproximación normal sin corrección por empates |
+   | `tau` | τ de Kendall: S / (n(n−1)/2), de −1 (siempre baja) a 1 (siempre sube); en los mapas, S se cuenta par a par como en las tablas (no con la τ-b de Earth Engine, que con valores empatados, como días o recuentos, daba tendencias significativas de más) |
+   | `z` | Z de Mann-Kendall: (S − signo(S)) / √(n(n−1)(2n+5)/18), con S = τ·n(n−1)/2 (pares de años que suben menos los que bajan); aproximación normal con la corrección de continuidad, sin corrección por empates |
    | `p_value` | p-valor bilateral de Z: 2·(1 − Φ(\|Z\|)) |
    | `significant` | `p_value < alpha` (0,05 por defecto) |
    | `slope` | pendiente de Sen: la mediana de las pendientes entre cada par de años (unidades de la variable por año) |
    | `intercept` | valor de la recta de Sen en el primer año del periodo |
 
 `n` es el número de años con datos de cada píxel o región, no el del periodo.
+
+**La corrección de continuidad.** S solo toma unos pocos valores enteros, y sin la corrección la aproximación normal
+encuentra demasiadas tendencias significativas con pocos años. Sin tendencia y con valores independientes, la
+proporción de series significativas con α = 0,05 era del 8,3 % con 4 años, 5,6 % con 6 y 6,1 % con 8; con la corrección
+es del 0 %, 1,7 % y 3,1 % (cálculo exacto, todas las ordenaciones posibles de los valores). Desde 9 años las dos dan
+un 4-5 %. Por eso una tendencia de 4 años o menos nunca es significativa con 0,05 (la pendiente sí se da), y con menos
+de unos 8 años los p-valores toman tan pocos valores que la FDR de un mapa apenas encuentra píxeles significativos. Es
+la corrección de pyMannKendall (Hussain y Mahmud, 2019, [doi:10.21105/joss.01556](https://doi.org/10.21105/joss.01556))
+y la de las tendencias de `recovery_metrics`; MonitorEO la aplica en las tendencias desde la versión que sigue a v0.3.135.
 
 Interpretación: una pendiente de +0,0019 NDVI/año con p = 0,005 en agosto de 2005 a 2024 es un aumento de unas
 0,036 unidades de NDVI en 19 años, poco probable por azar. Un p-valor alto no prueba que no haya cambio: con pocos
@@ -2452,6 +2461,41 @@ clase de tendencia):
 - Una corrección necesita al menos 3 años con datos, y con pocos años la autocorrelación se estima mal: mejor 10 años
   o más. En cada píxel, Hamed-Rao compara cada par de años: en áreas grandes y periodos largos tarda más que los otros
   tests.
+
+### Tendencia común de varias series: Kendall estacional y regional
+
+Las tablas de tendencias (`trend_table`, `monitoreo trend`, `mo_trend_table()`) añaden dos pruebas que combinan los
+Mann-Kendall de varias series en una sola tendencia:
+
+- **Kendall estacional** (*seasonal Kendall*, [Hirsch et al., 1982](https://doi.org/10.1029/WR018i001p00107)), con
+  paso `monthly` o `16-day`, en cada región (`seasonal`): ¿hay una tendencia del año entero, sin el ciclo estacional?
+  Cada mes se compara solo con el mismo mes de los otros años (enero con enero), así que la estacionalidad no
+  interviene, y se suman las S de Mann-Kendall de los meses.
+- **Kendall regional** ([Helsel y Frans, 2006](https://doi.org/10.1021/es051650b)), con dos o más polígonos en la
+  región, en cada parte del año (`regional`): ¿hay una tendencia común de todos los lugares? Detecta un cambio
+  extendido aunque ningún polígono solo tenga años suficientes para que su tendencia sea significativa.
+
+Cómo se calcula: S = suma de las S de las series (las que tienen al menos 2 años con valor), z = (S − signo(S)) / √varianza
+(con la **corrección por continuidad** de Hirsch et al., 1982) y la pendiente es la **mediana de las pendientes entre
+pares de años dentro de cada serie** (la pendiente de Sen estacional o regional, en unidades por año). La varianza se da
+de dos formas, y por eso hay dos valores p:
+
+| Columna | Varianza | Supone |
+|---|---|---|
+| `p_independent` | suma de las varianzas de las series (corregidas por empates) | series independientes |
+| `p_corrected` | más sus covarianzas, con el estimador de Dietz y Killeen como lo usan [Hirsch y Slack (1984)](https://doi.org/10.1029/WR020i006p00727) con años sin dato | series correlacionadas |
+
+Los meses de un mismo año, o los lugares vecinos, **están correlacionados**: un año seco baja el NDVI de todos. Entonces
+`p_independent` encuentra tendencias que no existen: en simulaciones sin tendencia, con 12 meses y una perturbación anual
+común, `p_independent` < 0,05 salió en un 49 % de los casos y `p_corrected` < 0,05 en un 4–5 % (6, 12 y 20 años, 400
+simulaciones cada uno). Por eso `significant` es el de `p_corrected`. Las covarianzas se estiman de los propios años:
+con pocos años (menos de unos 10) son ruidosas, y `p_corrected` también. En el NDVI mensual de MODIS de dos cuadros de
+Sierra Nevada (2005–2020), el oeste daba p = 0,0003 suponiendo meses independientes y p = 0,063 con sus covarianzas.
+
+Comprobado con pyMannKendall 1.4.3 (`seasonal_test` y la varianza de `correlated_seasonal_test`, que no aplica la
+corrección por continuidad). Cada serie usa siempre la prueba de Mann-Kendall, sea cual sea `test` (Hamed-Rao o TFPW
+corrigen la autocorrelación de los años de una serie, no la de las series entre sí). Aún no está en los mapas de
+tendencia, el plugin de QGIS ni la app de Earth Engine.
 
 ### Tasa de falsos descubrimientos de los mapas de tendencia
 
@@ -2577,7 +2621,23 @@ mo.anomalies({'wdpa_id': 555700945}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31'
 
 La z dice lo inusual que es un paso frente a la variación de los años de referencia, no si el cambio es duradero (para
 eso, las [tendencias](#tendencias-estacionales-mann-kendall-y-sen) o la [recuperación](#recuperación-tras-una-perturbación)).
-Con pocos años de referencia (3 a 5) la desviación típica es incierta, y también la z.
+
+**Cuán inusual es una z: `p_value`.** La media y la desviación típica de la referencia son estimaciones de n valores, y
+con pocos años fallan mucho. Sin ningún cambio (valores independientes y normales), la z de un paso fuera de la
+referencia es √(1 + 1/n) veces una t de Student con n − 1 grados de libertad: |z| ≥ 1,5 sale en el 32 % de los pasos
+con 3 años de referencia, en el 19 % con 10 y en el 13 % con muchos (la distribución normal). Por eso cada paso tiene
+también `p_value`, la probabilidad bilateral de un valor tan alejado de la media sin ningún cambio, con esa t
+predictiva: (valor − media) / (sd·√(1 + 1/n)). Un paso dentro de la referencia forma parte de su propia media y
+desviación típica, así que su |z| no puede pasar de (n − 1)/√n (1,15 con 3 años: nunca llega al umbral de 1,5); su
+`p_value` lo deja fuera de la referencia (n − 1 valores, n − 2 grados de libertad). `in_reference` dice si el paso está
+dentro de la referencia. Un paso diario no tiene `p_value`: sus días de referencia mezclan días del mismo año y de años
+distintos, que no son independientes.
+
+El resumen de cada región da `reference_n_min` (los valores de referencia de la parte del año que menos tiene),
+`steps_in_reference` y `false_alarm`, la proporción esperada de pasos fuera de la referencia con |z| ≥ `threshold`
+sin ningún cambio con esos valores. Las herramientas **avisan** cuando la referencia tiene menos de 10 años y cuando
+todos los pasos están dentro de ella (la referencia por defecto es todo el periodo) o la cota de su z queda por debajo
+del umbral. Lo mejor es una referencia anterior a los años que se estudian, de 10 años o más.
 
 **Dónde fue un episodio.** La z de la serie es la de la región (su estadístico espacial); el mapa de la anomalía
 estandarizada de cada píxel de un episodio es una [comparación de periodos](#comparación-de-dos-periodos) con `z`: los días
@@ -2750,6 +2810,65 @@ la casilla **Perimeter** en el plugin de QGIS y **Compute the perimeter** en la 
   Landsat, 500 m con MODIS) y los filtros de píxeles y las condiciones de **Only the pixels where** dejan huecos donde
   no hay datos (los de menos de `min_ha`, rellenos).
 
+### Calibrar los umbrales con parcelas de campo (CBI o GeoCBI)
+
+Los umbrales de las clases de MonitorEO son los publicados: los del USGS para el dNBR (Key y Benson, 2006) y los de
+Miller y Thode (2007) para el RdNBR, calibrados con Landsat TM en bosques de coníferas de Norteamérica. En un matorral
+mediterráneo, con Sentinel-2 o un año después, **no tienen por qué separar igual las clases**. Con parcelas de campo
+de un incendio (o mejor, de varios) en las que se midió el **CBI** (*Composite Burn Index*, de 0 a 3; Key y Benson,
+2006) o el **GeoCBI** ([De Santis y Chuvieco, 2009](https://doi.org/10.1016/j.rse.2008.10.011), que pondera cada estrato
+por su fracción de cubierta), `calibrate_severity` (Python y el servidor MCP; `monitoreo calibrate-severity` en la línea
+de comandos; `mo_calibrate_severity()` en R) calcula los umbrales propios:
+
+- **El modelo**: ajusta a las parcelas la curva **índice = a + b·exp(c·CBI)**, la forma no lineal con la que Miller y
+  Thode (2007) relacionaron el RdNBR con el CBI (c se busca en una rejilla de −3 a 3, y a y b por mínimos cuadrados
+  para cada c), y da el valor del índice en los **límites de las clases de CBI** de Miller y Thode (2007): 0,1
+  (sin cambio / baja), 1,25 (baja / moderada) y 2,25 (moderada / alta).
+- **La incertidumbre**: intervalos del 95 % de cada umbral con 1000 remuestreos *bootstrap* de las parcelas, y el
+  **error de predicción por validación cruzada dejando una fuera** (`loo_rmse`, *leave-one-out*) junto al del ajuste
+  (`rmse`). Si `loo_rmse` es claramente mayor que `rmse`, la curva sigue a las parcelas más que al incendio
+  (**sobreajuste**). Con menos de 10 parcelas no calcula; con menos de 30, o sin parcelas de alguna clase (su umbral se
+  extrapola), lo avisa.
+- **La sensibilidad**: con el mapa del índice (`--index-map`, p. ej. el GeoTIFF de `burn`), las hectáreas de cada
+  clase con los umbrales calibrados, con los de MonitorEO y con los calibrados desplazados juntos −0,1, −0,05, 0, 0,05 y
+  0,1 (en la unidad del índice): cuánto cambia la superficie de cada clase con una elección razonable de los umbrales.
+- **Las escalas**: el índice, como lo da MonitorEO, sin el factor 1000 de los artículos (un RdNBR de 0,641 aquí es 641
+  allí). Sin Earth Engine: lee un fichero de puntos con el índice y el CBI de cada parcela.
+
+Precauciones: las parcelas de un solo incendio dan umbrales **de ese incendio**; para una región, parcelas de varios
+incendios y validación por incendio (dejar uno fuera entero), no por parcela. El índice de cada parcela debe ser el de
+su píxel (o la media de una ventana de 3 × 3 si la posición GPS tiene varios metros de error).
+
+## Exactitud de un mapa de clases y áreas ajustadas
+
+Contar los píxeles de cada clase de un mapa (las hectáreas de `burn`, de `areas`) da una **superficie sesgada por sus
+errores**: si el mapa confunde severidad moderada con alta, las hectáreas de alta salen de más o de menos. Las
+**buenas prácticas** de [Olofsson et al. (2014)](https://doi.org/10.1016/j.rse.2014.02.015) estiman la exactitud del
+mapa y la superficie de cada clase sin ese sesgo, con un intervalo de confianza, a partir de una **muestra aleatoria
+estratificada** por las clases del mapa, etiquetada con su clase verdadera:
+
+1. **La muestra**: `accuracy_sample` (`monitoreo accuracy-sample MAPA.tif`, `mo_accuracy_sample()`) sortea los puntos
+   al azar dentro de cada clase de un GeoTIFF de clases en un sistema de coordenadas proyectado: **50 por clase como
+   mínimo** (todos los píxeles de una clase más pequeña) y el resto en proporción a su superficie (100 por clase por
+   defecto; `--points` para otro total, `--seed` para repetir el sorteo). Escribe un GeoPackage de puntos en el centro de
+   sus píxeles con el campo `map_class` y el campo `reference_class` vacío.
+2. **El etiquetado**: rellena `reference_class` con la **clase verdadera** de cada punto, de campo o de imágenes de más
+   resolución (ortofotos del PNOA, imágenes de muy alta resolución), **sin mirar el mapa** (para no copiar sus errores).
+   Es la parte que cuesta tiempo y la que da valor al resultado.
+3. **La estimación**: `adjusted_area` (`monitoreo adjusted-area MAPA.tif MUESTRA.gpkg`, `mo_adjusted_area()`) da:
+   - la **matriz de error en proporciones de superficie** (p<sub>ij</sub> = W<sub>i</sub>·n<sub>ij</sub>/n<sub>i</sub>,
+     con W<sub>i</sub> la fracción del mapa de la clase i);
+   - la **exactitud del usuario** (de lo que el mapa dice que es la clase, cuánto lo es: el contrario de la comisión),
+     la **del productor** (de lo que es la clase, cuánto recoge el mapa: el contrario de la omisión) y la **global**, cada
+     una con su error típico;
+   - la **superficie ajustada de cada clase** (Â<sub>j</sub> = A·Σ<sub>i</sub> p<sub>ij</sub>), con su error típico y su
+     **intervalo del 95 %** (± 1,96 errores típicos), junto a la superficie contada en el mapa.
+
+Comprobado con el ejemplo del artículo (sección 5): deforestación 21.158 ± 6.158 ha, ganancia de bosque
+11.686 ± 3.756 ha, exactitud global 0,947. La muestra tiene que ser **la estratificada de ese mismo mapa** (una muestra
+por conveniencia, o de otro mapa, no vale para estos estimadores), y los puntos sin etiquetar se dejan fuera (lo dice).
+Sin Earth Engine.
+
 ## Recuperación tras una perturbación
 
 `recovery_metrics` (Python y el servidor MCP; `monitoreo recovery` en la línea de comandos; `mo_recovery_metrics()` en
@@ -2762,7 +2881,11 @@ métricas de las trayectorias posincendio de [Marcos et al. (2023)](https://doi.
   parte), descompuesta con un **STL** robusto (Cleveland et al. 1990; MonitorEO lo calcula con código propio, igual que
   statsmodels) en estacionalidad, tendencia y resto.
 - **La referencia**: la mediana ± 1 MAD de la serie sin estacionalidad en los `reference_years` anteriores al evento
-  (3 por defecto).
+  (3 por defecto). En una serie anual, los años son sus ventanas (el año natural, o la estación): el año cuya ventana
+  contiene el evento no está ni en la referencia ni es el primer año tras él, porque parte de sus imágenes son de antes
+  del evento y parte de después (un verano del 1 de julio al 30 de septiembre y un incendio el 22 de septiembre: ese
+  verano queda fuera; da una estación que acabe antes del evento, p. ej. 07-01 a 09-15, para que entre en la
+  referencia).
 - **Severidad**: S95 = la mediana de referencia menos el percentil 95 del primer año tras el evento, y el impacto
   (`impact`: la mediana de referencia menos el extremo de ese año, el percentil 5 en una bajada y el 95 en una subida; y
   el extremo frente a la mediana en % y en MAD, `impact_pct` e `impact_mad`); `direction` dice si la variable bajó o
@@ -2801,10 +2924,58 @@ mediana de referencia menos el valor del año siguiente: positivo, una pérdida;
 `impact_pct` e `impact_mad` (negativos, una bajada), `direction`, `DIT_years`, `RRT_years` (el tiempo de recuperación; sin valor donde no se ha recuperado),
 `RET_years`, `recovered_pct` y `n_years`; y otro con una banda por año. Descarga todos los años, así que es para áreas
 pequeñas (un incendio, un canal de aludes). En el área quemada de Lanjarón (2005), el NDVI de Landsat de los veranos de
-1999 a 2025 a 60 m da un 62 % de los píxeles de vuelta en su referencia, en una mediana de 4,8 años. Las métricas de
+1999 a 2025 (del 1 de julio al 30 de septiembre) a 60 m da un 41 % de los píxeles de vuelta en su referencia
+(2002-2004), en una mediana de 5,8 años; con los veranos hasta el 15 de septiembre, la referencia es 2003-2005 y vuelve
+un 55 % de los píxeles, en una mediana de 4,8 años: con 3 años de referencia, la parte recuperada depende mucho de
+qué años sean. Las métricas de
 todos los píxeles se calculan a la vez con NumPy (juntos los que tienen el mismo primer y último año con valor): 200 × 200
 píxeles y 21 años tardan unos 0,1 s, con los mismos valores que píxel a píxel, y 1000 × 1000 píxeles y 35 años
 unos 7 s y menos de 1 GB de memoria (100 000 píxeles a la vez). El plugin de QGIS y la app de Earth Engine no lo tienen.
+
+- **Una referencia corta**: con pocos años de referencia, el intervalo mediana ± MAD es estrecho e incierto. Con
+  valores normales independientes, un píxel sin ningún cambio solo está dentro de él un 28 % de los años con 3 años de
+  referencia (36 % con 5, 43 % con 10, 46 % con 20; simulado), así que su RRT es en parte azar. `recovery_map` avisa
+  por debajo de 5 años.
+- **La distribución nula del anillo de control** (`ring`: `ring=True` en Python y R, `--ring` en la línea de comandos,
+  `ring: true` en el servidor MCP, o las opciones de [el anillo de control](#el-anillo-de-control)): las mismas métricas
+  en los píxeles del anillo alrededor del área, emparejados por altitud, que no tuvieron la perturbación. Sus valores
+  son lo que dan las métricas sin ella: `null` en el resumen tiene sus píxeles, la parte con RRT y sus percentiles 50 y
+  90, y los percentiles 2,5 y 97,5 de su impacto (y en %). La banda `beyond_null` es 1 en los píxeles del área afectada
+  cuyo impacto está fuera de esos percentiles (un impacto que el terreno sin perturbar no tiene), 0 dentro; las demás
+  bandas son solo las del área afectada. En Lanjarón (veranos hasta el 30 de septiembre, 3 años de referencia), el 82 %
+  de los píxeles del anillo también tienen RRT (una mediana de 3,8 años) y el impacto del 95 % está entre −18 % y
+  +6 %, mientras que el 76 % de los píxeles quemados queda fuera: el impacto del incendio es claro, su tiempo de
+  recuperación mucho menos. El anillo no siempre es del mismo ecosistema (ver [el anillo de control](#el-anillo-de-control)):
+  solo es una distribución nula donde es comparable.
+
+### El mayor cambio de cada píxel (LandTrendr)
+
+`breaks_map` (Python y el servidor MCP; `monitoreo breaks-map` en la línea de comandos; `mo_breaks_map()` en R)
+cartografía cuándo y cuánto cambió cada píxel con LandTrendr ([Kennedy et al. 2010](https://doi.org/10.1016/j.rse.2010.07.008);
+en Earth Engine, [Kennedy et al. 2018](https://doi.org/10.3390/rs10050691)): toma la métrica temporal de cada año (dentro
+de una estación, p. ej. el verano; al menos 6 años) y ajusta a la serie de cada píxel unos segmentos rectos unidos en
+vértices (como mucho `max_segments`, 6), quitando los picos de un año y quedándose con el modelo más sencillo cuyo
+ajuste se acerca al del mejor (los parámetros de la tabla 1 de Kennedy et al. 2018). De los segmentos, el de mayor
+cambio en la dirección de la perturbación (`direction`: `decrease`, una pérdida, como el NDVI tras un incendio, o
+`increase`) da las bandas del GeoTIFF:
+
+- `year`: el primer año del cambio (el siguiente al vértice donde empieza, como el año de detección de LandTrendr);
+- `magnitude`: el valor ajustado al final menos al principio (negativo en una bajada), en la unidad de la variable;
+- `duration_years`: los años del segmento (1: brusco, un incendio, una corta; varios: gradual, un decaimiento, una
+  sequía);
+- `pre_value`: el valor ajustado antes del cambio; `rate`: la magnitud por año;
+- `rmse`: la raíz del error cuadrático medio del ajuste de toda la serie; `n_segments`: los segmentos del modelo.
+
+**Un cambio no es una perturbación**: todo píxel tiene un mayor cambio, también el ruido de uno sin perturbar.
+`min_magnitude` (positivo, en la unidad de la variable, p. ej. 0,1 de NDVI) deja solo los cambios de al menos ese
+tamaño; elígelo mirando su distribución en un área sin perturbar (como el anillo de control). **El año es el del
+segmento, no el del evento**: alrededor de Lanjarón, con el NDVI de Landsat de los veranos (del 1 de julio al 15 de
+septiembre, antes del incendio del 22 de septiembre de 2005) de 1999 a 2015 a 60 m y `min_magnitude` 0,1, el 97 % de
+los píxeles con cambio lo empiezan en 2005 (59 %) o 2006 (37 %): donde la sequía de 2005 ya había bajado el NDVI, el
+segmento empieza en el vértice de 2004. Por la misma razón, solo el 56 % de los cambios es de un año. Tarda unos segundos
+en un área de 30 km². El plugin de QGIS, la app de Earth Engine y el asistente aún no lo tienen. CCDC
+([Zhu y Woodcock 2014](https://doi.org/10.1016/j.rse.2014.01.011)), que ajusta modelos armónicos a todas las imágenes en
+vez de a un valor por año, no está.
 
 ### El anillo de control
 
@@ -2827,6 +2998,37 @@ Alrededor de las 3.383 ha quemadas en Lanjarón en 2005, el anillo tiene 5.142 h
 entre 1.300 y 2.292 m. El anillo no siempre es del mismo ecosistema: míralo en el mapa y añade condiciones de where (una
 cubierta) o dibuja otro control cuando no lo sea. Las islas sin quemar del interior del perímetro que quedan a más de
 `gap` del terreno quemado forman parte del anillo, como en los casos de EVEREST.
+
+**¿Es un buen control?** El emparejamiento por percentiles recorta las colas de la altitud, pero no iguala su
+distribución dentro de ellas ni las demás covariables. Por eso cada análisis con anillo comprueba dos cosas:
+
+- **El equilibrio de los píxeles** (`balance` en la respuesta de `control_ring` y en `ring` de `time_series` y
+  `recovery_metrics`; una línea bajo el anillo en la app de Earth Engine): la media de la altitud, la pendiente y la
+  orientación norte (*northness*, el coseno de la orientación: 1 al norte, −1 al sur) en los píxeles que quedan de
+  cada área, después de todas las condiciones de where, y su diferencia de medias estandarizada (SMD, *standardized
+  mean difference*): (media del área afectada − media del anillo) / √((varianza de una + varianza de la otra) / 2).
+  No tiene unidades, así que compara covariables de unidades distintas, y no depende del número de píxeles (un test
+  sí: con miles de píxeles, cualquier diferencia mínima es «significativa»). Es el diagnóstico de equilibrio de los
+  estudios observacionales emparejados ([Austin 2009](https://doi.org/10.1002/sim.3697);
+  [Stuart 2010](https://doi.org/10.1214/09-STS313)). Un |SMD| por encima de 0,25 avisa de un desequilibrio que la
+  diferencia afectada − control puede arrastrar: estrecha el anillo, añade condiciones (una cubierta, la pendiente) o
+  usa otro control.
+- **El ajuste antes del evento** (`pre_fit` en la respuesta de `recovery_metrics` con un control, con el anillo o en
+  cada pareja de `pairs`; una línea bajo la tabla en la app): un diseño BACI (*Before-After Control-Impact*,
+  [Stewart-Oaten et al. 1986](https://doi.org/10.2307/1939815)) supone que, antes del evento, la diferencia afectada −
+  control es estable. Se comprueba en los pasos de los años anteriores al del evento con: `r`, la correlación de
+  Pearson de las anomalías de las dos series (cada valor menos la media de su mes o de sus 16 días en esos años; los
+  valores en una serie anual), porque la estacionalidad sola correlaciona dos series cualesquiera; `difference_sd`,
+  la desviación típica de la diferencia (el ruido frente al que se ve su cambio tras el evento); y `trend`, el test de
+  Mann-Kendall (con su corrección de continuidad) y la pendiente de Sen de las medias anuales de la diferencia. Avisa
+  cuando la diferencia tenía una tendencia significativa (0,05) o cuando las anomalías no van juntas (r ≤ 0). Con 4
+  años antes del evento, el test de Mann-Kendall no puede ser significativo: sin aviso no quiere decir que no haya
+  divergencia, solo que no se puede comprobar con tan pocos años.
+
+En Lanjarón, el anillo está equilibrado (|SMD| de 0,04 en la altitud, 0,05 en la pendiente y 0,12 en la orientación
+norte) y el NDVI de MODIS de 2001 a 2004 del área quemada y del anillo va junto (r de sus anomalías 0,88, sin tendencia
+de la diferencia). No es un emparejamiento píxel a píxel (Mahalanobis, *propensity score*) ni un control sintético:
+el diagnóstico dice si el anillo sirve; si no sirve, la solución es cambiar el control.
 
 ## Ficheros que se generan
 

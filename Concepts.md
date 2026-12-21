@@ -2362,14 +2362,23 @@ Has the variable changed over the years, and in which part of the year?
    | Column or band | Meaning |
    |---|---|
    | `n` | years with data (at least 2; better 8-10 or more) |
-   | `tau` | Kendall's τ: from −1 (always goes down) to 1 (always goes up) |
-   | `z` | Mann-Kendall Z: τ·√(9n(n−1) / (2(2n+5))), normal approximation without correction for ties |
+   | `tau` | Kendall's τ: S / (n(n−1)/2), from −1 (always goes down) to 1 (always goes up); in the maps, S is counted pair by pair as in the tables (not with the τ-b of Earth Engine, which with tied values, as days or counts, gave too many significant trends) |
+   | `z` | Mann-Kendall Z: (S − sign(S)) / √(n(n−1)(2n+5)/18), with S = τ·n(n−1)/2 (pairs of years that rise minus those that fall); normal approximation with the continuity correction, without correction for ties |
    | `p_value` | two-sided p-value of Z: 2·(1 − Φ(\|Z\|)) |
    | `significant` | `p_value < alpha` (0.05 by default) |
    | `slope` | Sen's slope: the median of the slopes between each pair of years (units of the variable per year) |
    | `intercept` | value of Sen's line in the first year of the period |
 
 `n` is the number of years with data of each pixel or region, not that of the period.
+
+**The continuity correction.** S takes only a few integer values, and without the correction the normal approximation
+finds too many significant trends with few years. Without a trend and with independent values, the share of the
+series significant at α = 0.05 was 8.3 % with 4 years, 5.6 % with 6 and 6.1 % with 8; with the correction it is 0 %,
+1.7 % and 3.1 % (exact, every possible order of the values). From 9 years both give 4-5 %. So a trend of 4 years or
+fewer is never significant at 0.05 (its slope is still given), and with fewer than about 8 years the p-values take so
+few values that the FDR of a map finds hardly any significant pixel. It is the correction of pyMannKendall (Hussain
+and Mahmud, 2019, [doi:10.21105/joss.01556](https://doi.org/10.21105/joss.01556)) and that of the trends of
+`recovery_metrics`; MonitorEO applies it to the trends since the version after v0.3.135.
 
 Interpretation: a slope of +0.0019 NDVI/year with p = 0.005 in August from 2005 to 2024 is an increase of about 0.036
 NDVI units in 19 years, unlikely by chance. A high p-value does not prove that there is no change: with few years or a
@@ -2410,6 +2419,42 @@ the test of every trend (table, map, GeoTIFF and areas by trend class):
 - A correction needs at least 3 years with data, and with few years the autocorrelation is poorly estimated: better 10
   years or more. On each pixel, Hamed-Rao compares every pair of years: over large areas and long periods it takes
   longer than the other tests.
+
+### A common trend of several series: seasonal and regional Kendall
+
+The trend tables (`trend_table`, `monitoreo trend`, `mo_trend_table()`) add two tests that combine the Mann-Kendall
+tests of several series into one trend:
+
+- **Seasonal Kendall** ([Hirsch et al., 1982](https://doi.org/10.1029/WR018i001p00107)), with step `monthly` or
+  `16-day`, in each region (`seasonal`): is there a trend of the whole year, without the seasonal cycle? Each month is
+  compared only with the same month of the other years (January with January), so the seasonality plays no part, and
+  the S of Mann-Kendall of the months are added.
+- **Regional Kendall** ([Helsel and Frans, 2006](https://doi.org/10.1021/es051650b)), with two or more polygons in the
+  region, in each part of the year (`regional`): is there a trend common to all the places? It detects a widespread
+  change even when no polygon alone has years enough for its trend to be significant.
+
+How it is computed: S = the sum of the S of the series (those with 2 years with a value at least), z = (S − sign(S)) /
+√variance (with the **continuity correction** of Hirsch et al., 1982), and the slope is the **median of the slopes
+between pairs of years within each series** (the seasonal or regional Sen slope, in units per year). The variance is
+given in two ways, hence two p-values:
+
+| Column | Variance | Assumes |
+|---|---|---|
+| `p_independent` | the sum of the variances of the series (corrected for ties) | independent series |
+| `p_corrected` | plus their covariances, with the estimator of Dietz and Killeen as [Hirsch and Slack (1984)](https://doi.org/10.1029/WR020i006p00727) use it with missing years | correlated series |
+
+The months of a year, or neighbouring places, **are correlated**: a dry year lowers the NDVI of all of them. Then
+`p_independent` finds trends that do not exist: in simulations without a trend, with 12 months and a common yearly shock,
+`p_independent` < 0.05 came out in 49 % of the cases and `p_corrected` < 0.05 in 4–5 % (6, 12 and 20 years, 400 simulations
+each). That is why `significant` is that of `p_corrected`. The covariances are estimated from the years themselves:
+with few years (fewer than about 10) they are noisy, and so is `p_corrected`. In the monthly NDVI of MODIS of two boxes
+of Sierra Nevada (2005–2020), the western one gave p = 0.0003 assuming independent months and p = 0.063 with their
+covariances.
+
+Checked against pyMannKendall 1.4.3 (`seasonal_test`, and the variance of `correlated_seasonal_test`, which does not
+apply the continuity correction). Each series always uses the Mann-Kendall test, whatever `test` (Hamed-Rao or TFPW
+correct the autocorrelation of the years of one series, not that between the series). Not yet in the trend maps, the
+QGIS plugin and the Earth Engine app.
 
 ### False discovery rate of the trend maps
 
@@ -2529,8 +2574,24 @@ mo.anomalies({'wdpa_id': 555700945}, 'NDVI', 'Modis', '2001-01-01', '2024-12-31'
 ```
 
 The z says how unusual a step is against the variation of the reference years, not whether the change is lasting (for
-that, the [trends](#seasonal-trends-mann-kendall-and-sen) or the [recovery](#recovery-after-a-disturbance)). With
-few reference years (3 to 5) the standard deviation is uncertain, and so is the z.
+that, the [trends](#seasonal-trends-mann-kendall-and-sen) or the [recovery](#recovery-after-a-disturbance)).
+
+**How unusual a z is: `p_value`.** The mean and the standard deviation of the reference are estimates from n values,
+and with few years they miss a lot. Without any change (independent, normal values), the z of a step outside the
+reference is √(1 + 1/n) times a Student's t with n − 1 degrees of freedom: |z| ≥ 1.5 comes up in 32 % of the steps
+with 3 reference years, 19 % with 10 and 13 % with many (the normal distribution). So each step also has `p_value`,
+the two-sided probability of a value so far from the mean without any change, with that predictive t:
+(value − mean) / (sd·√(1 + 1/n)). A step inside the reference is part of its own mean and standard deviation, so its
+|z| cannot exceed (n − 1)/√n (1.15 with 3 years: never the threshold of 1.5); its `p_value` leaves it out of the
+reference (n − 1 values, n − 2 degrees of freedom). `in_reference` says whether the step is inside the reference. A
+daily step has no `p_value`: its reference days mix days of the same year and of different years, which are not
+independent.
+
+The summary of each region gives `reference_n_min` (the reference values of the part of the year with fewest),
+`steps_in_reference` and `false_alarm`, the expected share of the steps outside the reference with |z| ≥ `threshold`
+without any change with those values. The tools **warn** when the reference has fewer than 10 years and when every
+step is inside it (the default reference is the whole period) or the bound of their z is below the threshold. Best is
+a reference before the years studied, of 10 years or more.
 
 **Where an episode was.** The z of the series is that of the region (its spatial statistic); the map of the
 standardized anomaly on each pixel of an episode is a [comparison of periods](#comparison-of-two-periods) with `z`: the
@@ -2706,6 +2767,65 @@ Python and R, `--perimeter` in the command line, `perimeter: true` in the MCP se
   with Landsat, 500 m with MODIS), and the pixel filters and the conditions of **Only the pixels where** leave holes
   where there are no data (those of less than `min_ha`, filled).
 
+### Calibrating the thresholds with field plots (CBI or GeoCBI)
+
+The class thresholds of MonitorEO are the published ones: those of the USGS for the dNBR (Key and Benson, 2006) and
+those of Miller and Thode (2007) for the RdNBR, calibrated with Landsat TM in North American conifer forests. In a
+Mediterranean shrubland, with Sentinel-2 or one year later, **they need not separate the classes equally well**. With
+field plots of a fire (or better, of several) where the **CBI** (Composite Burn Index, 0 to 3; Key and Benson, 2006) or
+the **GeoCBI** ([De Santis and Chuvieco, 2009](https://doi.org/10.1016/j.rse.2008.10.011), which weights each stratum
+by its fraction of cover) was measured, `calibrate_severity` (Python and the MCP server; `monitoreo calibrate-severity`
+on the command line; `mo_calibrate_severity()` in R) computes your own thresholds:
+
+- **The model**: it fits to the plots the curve **index = a + b·exp(c·CBI)**, the non-linear form with which Miller and
+  Thode (2007) related the RdNBR to the CBI (c searched on a grid from −3 to 3, a and b by least squares for each c),
+  and gives the value of the index at the **limits of the CBI classes** of Miller and Thode (2007): 0.1 (unchanged /
+  low), 1.25 (low / moderate) and 2.25 (moderate / high).
+- **The uncertainty**: 95 % intervals of each threshold from 1000 bootstrap resamples of the plots, and the
+  **prediction error by leave-one-out cross-validation** (`loo_rmse`) next to that of the fit (`rmse`). If `loo_rmse`
+  is clearly above `rmse`, the curve follows the plots more than the fire (**overfitting**). With fewer than 10 plots
+  it refuses; with fewer than 30, or with no plot of a class (its threshold is extrapolated), it warns.
+- **The sensitivity**: with the map of the index (`--index-map`, e.g. the GeoTIFF of `burn`), the hectares of each
+  class with the calibrated thresholds, with those of MonitorEO and with the calibrated ones shifted together by −0.1,
+  −0.05, 0, 0.05 and 0.1 (in the unit of the index): how much the area of each class changes with a reasonable choice
+  of the thresholds.
+- **The scales**: the index as MonitorEO gives it, without the factor 1000 of the papers (an RdNBR of 0.641 here is
+  641 there). Without Earth Engine: it reads a file of points with the index and the CBI of each plot.
+
+Caveats: plots of a single fire give thresholds **for that fire**; for a region, use plots of several fires and
+validate by fire (leave a whole fire out), not by plot. The index of each plot must be that of its pixel (or the mean
+of a 3 × 3 window if the GPS position has an error of several metres).
+
+## Accuracy of a map of classes and adjusted areas
+
+Counting the pixels of each class of a map (the hectares of `burn`, of `areas`) gives an **area biased by its
+errors**: if the map confuses moderate with high severity, the hectares of high come out too many or too few. The
+**good practices** of [Olofsson et al. (2014)](https://doi.org/10.1016/j.rse.2014.02.015) estimate the accuracy of the
+map and the area of each class without that bias, with a confidence interval, from a **stratified random sample** by
+the classes of the map, labelled with its true class:
+
+1. **The sample**: `accuracy_sample` (`monitoreo accuracy-sample MAP.tif`, `mo_accuracy_sample()`) draws the points at
+   random inside each class of a GeoTIFF of classes in a projected coordinate system: **50 per class at least** (all
+   the pixels of a smaller class) and the rest in proportion to its area (100 per class by default; `--points` for
+   another total, `--seed` to repeat the draw). It writes a GeoPackage of points at the centres of their pixels with the
+   field `map_class` and the field `reference_class` empty.
+2. **The labelling**: fill `reference_class` with the **true class** of each point, from the field or from images of
+   higher resolution (PNOA orthophotos, very high resolution images), **without looking at the map** (not to copy its
+   errors). It is the part that takes time and the one that gives the result its value.
+3. **The estimate**: `adjusted_area` (`monitoreo adjusted-area MAP.tif SAMPLE.gpkg`, `mo_adjusted_area()`) gives:
+   - the **error matrix in proportions of area** (p<sub>ij</sub> = W<sub>i</sub>·n<sub>ij</sub>/n<sub>i</sub>, with
+     W<sub>i</sub> the fraction of the map of class i);
+   - the **user's accuracy** (of what the map says is the class, how much is: the complement of commission), the
+     **producer's** (of what is the class, how much the map gets: the complement of omission) and the **overall**, each
+     with its standard error;
+   - the **adjusted area of each class** (Â<sub>j</sub> = A·Σ<sub>i</sub> p<sub>ij</sub>), with its standard error and
+     its **95 % interval** (± 1.96 standard errors), next to the area counted on the map.
+
+Checked against the example of the paper (section 5): deforestation 21,158 ± 6,158 ha, forest gain 11,686 ± 3,756 ha,
+overall accuracy 0.947. The sample must be **the stratified one of that same map** (a convenience sample, or one of
+another map, is not valid for these estimators), and the unlabelled points are left out (it says so). Without Earth
+Engine.
+
 ## Recovery after a disturbance
 
 `recovery_metrics` (Python and the MCP server; `monitoreo recovery` in the command line; `mo_recovery_metrics()` in R;
@@ -2718,7 +2838,10 @@ metrics of the post-fire trajectories of [Marcos et al. (2023)](https://doi.org/
   their share), decomposed with a robust **STL** (Cleveland et al. 1990; MonitorEO computes it with its own code, the
   same as statsmodels) into seasonality, trend and remainder.
 - **The reference**: the median ± 1 MAD of the series without seasonality in the `reference_years` before the event
-  (3 by default).
+  (3 by default). In an annual series, the years are their windows (the calendar year, or the season): the year whose
+  window holds the event is neither in the reference nor the first year after it, as part of its images are before
+  the event and part after it (a summer from 1 July to 30 September and a fire on 22 September: that summer is out;
+  give a season that ends before the event, e.g. 07-01 to 09-15, to keep it in the reference).
 - **Severity**: S95 = the reference median minus the percentile 95 of the first year after the event, and the impact
   (`impact`: the reference median minus the extreme of that year, the percentile 5 in a drop and 95 in a rise; and the
   extreme against the median in % and in MADs, `impact_pct` and `impact_mad`); `direction` says whether the variable
@@ -2759,11 +2882,55 @@ value of the year after: positive, a loss; with one value a year, both are the s
 (negative, a decrease), `direction`, `DIT_years`,
 `RRT_years` (the recovery time; no value where it has not recovered), `RET_years`, `recovered_pct` and `n_years`; and
 another with a band per year. Every year is downloaded, so it is for small areas (a fire, an avalanche path). Over the
-burned area of Lanjarón (2005), the NDVI of Landsat of the summers of 1999 to 2025 at 60 m gives 62 % of the pixels
-back in their reference, in a median of 4.8 years. The metrics of all the pixels are computed at once with NumPy (those
+burned area of Lanjarón (2005), the NDVI of Landsat of the summers (1 July to 30 September) of 1999 to 2025 at 60 m
+gives 41 % of the pixels back in their reference (2002-2004), in a median of 5.8 years; with the summers to 15
+September, the reference is 2003-2005 and 55 % of the pixels are back, in a median of 4.8 years: with 3 reference years
+the share recovered depends much on which years they are. The metrics of all the pixels are computed at once with NumPy (those
 with the same first and last year with a value together): 200 × 200 pixels and 21 years take about 0.1 s, the same values as one
 pixel at a time, and 1000 × 1000 pixels and 35 years some 7 s and less than 1 GB of memory (100 000 pixels at a time). The QGIS
 plugin and the Earth Engine app do not have it.
+
+- **A short reference**: with few reference years the interval median ± MAD is narrow and unsure. For independent
+  normal values, a pixel without any change is back in it only about 28 % of the years with 3 reference years (36 %
+  with 5, 43 % with 10, 46 % with 20; simulated), so that its RRT is partly chance. `recovery_map` warns below 5 years.
+- **The null distribution of the control ring** (`ring`: `ring=True` in Python and R, `--ring` in the command line,
+  `ring: true` in the MCP server, or the options of [the control ring](#the-control-ring)): the same metrics on the
+  pixels of the ring around the area, matched by elevation, which had no disturbance. Their values are what the
+  metrics give without it: `null` in the summary has its pixels, the share with an RRT and its percentiles 50 and 90,
+  and the percentiles 2.5 and 97.5 of its impact (and in %). The band `beyond_null` is 1 on the pixels of the affected
+  area whose impact is outside those percentiles (an impact that the undisturbed land does not have), 0 inside; the
+  other bands are those of the affected area only. In Lanjarón (summers to 30 September, 3 reference years), 82 % of
+  the pixels of the ring also have an RRT (a median of 3.8 years) and the impact of 95 % of them is between −18 % and
+  +6 %, while 76 % of the burned pixels are beyond it: the impact of the fire is clear, its recovery time much less
+  so. The ring is not always of the same ecosystem (see [the control ring](#the-control-ring)): it is a null
+  distribution only where it is comparable.
+
+### The greatest change of each pixel (LandTrendr)
+
+`breaks_map` (Python and the MCP server; `monitoreo breaks-map` in the command line; `mo_breaks_map()` in R) maps when
+and how much each pixel changed with LandTrendr ([Kennedy et al. 2010](https://doi.org/10.1016/j.rse.2010.07.008); in
+Earth Engine, [Kennedy et al. 2018](https://doi.org/10.3390/rs10050691)): it takes the temporal metric of each year
+(within a season, e.g. the summer; 6 years at least) and fits to the series of each pixel straight segments joined at
+vertices (at most `max_segments`, 6), removing the spikes of one year and keeping the simplest model whose fit is close
+to that of the best (the parameters of table 1 of Kennedy et al. 2018). Of the segments, that of the greatest change in
+the direction of the disturbance (`direction`: `decrease`, a loss, as the NDVI after a fire, or `increase`) gives the
+bands of the GeoTIFF:
+
+- `year`: the first year of the change (that after the vertex where it starts, as LandTrendr's year of detection);
+- `magnitude`: the fitted value at its end minus at its start (negative for a decrease), in the unit of the variable;
+- `duration_years`: the years of the segment (1: abrupt, a fire, a harvest; several: gradual, a dieback, a drought);
+- `pre_value`: the fitted value before the change; `rate`: the magnitude per year;
+- `rmse`: the root mean square error of the fit of the whole series; `n_segments`: the segments of the model.
+
+**A change is not a disturbance**: every pixel has a greatest change, also the noise of an undisturbed one.
+`min_magnitude` (positive, in the unit of the variable, e.g. 0.1 of NDVI) keeps only the changes at least that big;
+choose it from its distribution over an undisturbed area (as the control ring). **The year is that of the segment, not
+that of the event**: around Lanjarón, with the Landsat NDVI of the summers (1 July to 15 September, before the fire of
+22 September 2005) of 1999 to 2015 at 60 m and `min_magnitude` 0.1, 97 % of the pixels with a change start it in 2005
+(59 %) or 2006 (37 %): where the drought of 2005 had already lowered the NDVI, the segment starts at the vertex of 2004.
+For the same reason, only 56 % of the changes last one year. It takes a few seconds over 30 km². The QGIS plugin, the Earth
+Engine app and the assistant do not have it yet. CCDC ([Zhu and Woodcock 2014](https://doi.org/10.1016/j.rse.2014.01.011)),
+which fits harmonic models to every image instead of one value a year, is not here.
 
 ### The control ring
 
@@ -2784,6 +2951,36 @@ Around the 3,383 ha burned in Lanjarón in 2005, the ring has 5,142 ha, and the 
 and 2,292 m. The ring is not always of the same ecosystem: check it on the map, and add conditions of where (a land
 cover) or draw another control when it differs. The unburned islands inside the perimeter farther than `gap` from the
 burned land are part of the ring, as in the EVEREST cases.
+
+**Is it a good control?** The matching by percentiles trims the tails of the elevation, but it does not make its
+distribution inside them equal, nor the other covariates. So every analysis with the ring checks two things:
+
+- **The balance of the pixels** (`balance` in the answer of `control_ring` and in `ring` of `time_series` and
+  `recovery_metrics`; a line under the ring in the Earth Engine app): the mean of the elevation, the slope and the
+  northness (the cosine of the aspect: 1 to the north, −1 to the south) on the pixels kept of each area, after every
+  condition of where, and their standardized mean difference (SMD): (mean of the affected area − mean of the ring) /
+  √((variance of one + variance of the other) / 2). It has no unit, so that it compares covariates of different
+  units, and it does not depend on the number of pixels (a test does: with thousands of pixels, any tiny difference is
+  "significant"). It is the balance diagnostic of matched observational studies
+  ([Austin 2009](https://doi.org/10.1002/sim.3697); [Stuart 2010](https://doi.org/10.1214/09-STS313)). An |SMD| above
+  0.25 warns of an imbalance that the difference affected − control may carry: narrow the ring, add conditions (a land
+  cover, the slope) or use another control.
+- **The fit before the event** (`pre_fit` in the answer of `recovery_metrics` with a control, with the ring or in each
+  pair of `pairs`; a line under the table in the app): a BACI design (Before-After Control-Impact,
+  [Stewart-Oaten et al. 1986](https://doi.org/10.2307/1939815)) assumes that, before the event, the difference
+  affected − control is stable. It is checked on the steps of the years before that of the event with: `r`, Pearson's
+  correlation of the anomalies of both series (each value minus the mean of its month or its 16 days in those years;
+  the values in an annual series), because the seasonality alone correlates any two series; `difference_sd`, the
+  standard deviation of the difference (the noise against which its change after the event is seen); and `trend`, the
+  Mann-Kendall test (with its continuity correction) and the Sen slope of the yearly means of the difference. It warns
+  when the difference had a significant trend (0.05) or when the anomalies do not go together (r ≤ 0). With 4 years
+  before the event, the Mann-Kendall test cannot be significant: no warning does not mean no divergence, only that so
+  few years cannot show it.
+
+In Lanjarón, the ring is balanced (|SMD| of 0.04 in the elevation, 0.05 in the slope and 0.12 in the northness) and the
+NDVI of MODIS of 2001 to 2004 of the burned area and of the ring go together (r of their anomalies 0.88, no trend of
+the difference). It is not a pixel-to-pixel matching (Mahalanobis, propensity score) nor a synthetic control: the
+diagnostic says whether the ring serves; if it does not, the remedy is to change the control.
 
 ## Files that are generated
 
